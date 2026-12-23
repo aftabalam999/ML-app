@@ -194,10 +194,13 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
 
     override fun onBroken(message: String, outOfMemory: Boolean) {
         labState = LabState.Off
+        val cell = runningCell ?: lesson.cells.first().id
         waiting = null
         measured["Problem"] = if (outOfMemory) "out of memory" else message.take(300)
-        problem = if (outOfMemory) "Phone ki memory kam pad gayi, isliye Android ne Python band kar diya. Doosre apps band karke dobara Run karo."
-        else "Python shuru nahi hua. Play Store se Chrome aur Android System WebView update karke dobara try karo."
+        val help = if (outOfMemory) "Phone ki memory kam pad gayi, isliye Android ne Python band kar diya. Doosre apps band karke dobara Run karo."
+        else "Dobara Run karo. Phir bhi na chale toh Play Store se Chrome aur Android System WebView update karo."
+        // Shown at the cell the learner is looking at, not at the top of the page.
+        results[cell] = (results[cell] ?: CellResult()).copy(error = "Python band ho gaya.", help = help)
         finish()
     }
 

@@ -54,5 +54,9 @@ fun badgesFor(catalog: Catalog): List<Badge> {
     }
 }
 
+/** The badge the learner is closest to, or null when all are earned. Between equals, the first in the list. */
+fun nextBadge(badges: List<Badge>, earned: Set<String>, work: Work): Badge? =
+    badges.filter { it.id !in earned }.maxByOrNull { it.progress(work).toFloat() / it.goal }
+
 /** What one finished quiz or solved challenge brought: shown once, below the result. */
 data class Reward(val streak: Int?, val badges: List<Badge>)

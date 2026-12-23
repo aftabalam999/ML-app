@@ -44,12 +44,13 @@ class LaunchSmokeTest {
         shot("0-login")
         rule.onNodeWithText("Bina login ke aage badho").performClick()
         rule.onNodeWithText("Aaj kya seekhna hai?").assertIsDisplayed()
+        rule.onNodeWithText("0 din ki streak").assertIsDisplayed()
         shot("0-home")
         // A test build has no update address, so the button says there is nothing newer.
         rule.onNodeWithText("Update check karo").performScrollTo().performClick()
         rule.waitUntil(5_000) { rule.onAllNodesWithText("Tumhare paas sabse naya version hai.").fetchSemanticsNodes().isNotEmpty() }
-        rule.onNodeWithText("Meri progress").performScrollTo().performClick()
-        rule.onNodeWithText("lagataar padhai").assertIsDisplayed()
+        rule.onNodeWithText("Mere badges: 0 / 14").performScrollTo().performClick()
+        rule.onNodeWithText("Mere badges").assertIsDisplayed()
         rule.onNodeWithText("ML Lab champion").performScrollTo().assertIsDisplayed()
         rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         rule.onNodeWithText("Python").performClick()

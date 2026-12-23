@@ -36,7 +36,7 @@ data class CellResult(val output: String = "", val error: String? = null, val he
 sealed interface Screen {
     data object Login : Screen
     data object Home : Screen
-    data object Progress : Screen
+    data object Badges : Screen
     data class Lessons(val track: Track) : Screen
     data object LessonOpen : Screen
 }
@@ -117,14 +117,14 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
 
     fun enter() { if (account.signedIn) screen = Screen.Home }
     fun leave() { screen = Screen.Login }
-    fun showProgress() { screen = Screen.Progress }
+    fun showBadges() { screen = Screen.Badges }
     fun show(track: Track) { screen = Screen.Lessons(track) }
 
     /** One step back. False on the first screen, where the phone's back button should close the app. */
     fun back(): Boolean {
         screen = when (screen) {
             Screen.LessonOpen -> Screen.Lessons(catalog.trackOf(lesson))
-            is Screen.Lessons, Screen.Progress -> Screen.Home
+            is Screen.Lessons, Screen.Badges -> Screen.Home
             else -> return false
         }
         return true

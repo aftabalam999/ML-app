@@ -67,6 +67,13 @@ class RewardsTest {
         assertEquals("kept after a restart", vm.earned, LessonViewModel(app).earned)
     }
 
+    @Test fun theNextBadgeIsTheClosestOne() {
+        val badges = LessonViewModel(app).badges
+        assertEquals("first-lesson", nextBadge(badges, emptySet(), Work(emptySet(), 0, 0))!!.id)
+        assertEquals("streak-3", nextBadge(badges, setOf("first-lesson", "quiz-1"), Work(setOf(1), 1, 2))!!.id)
+        assertNull(nextBadge(badges, badges.map { it.id }.toSet(), Work(emptySet(), 0, 0)))
+    }
+
     @Test fun earlierWorkCountsAndSectionsGiveBadges() {
         val catalog = Catalog.parse(File("src/main/assets/courses.json").readText()) { File("src/main/assets/$it").readText() }
         val badges = badgesFor(catalog)

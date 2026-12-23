@@ -81,6 +81,9 @@ To publish an update: raise `appVersionCode` and `appVersionName` in `gradle.pro
 
 ## Streak and badges
 
+The streak comes first on the home screen, with the last seven days and whether today is done; a thin row under it
+shows the newest badges and the closest one, and opens the rest.
+
 A day counts when the learner finishes a quiz or solves a challenge; opening the app does not. A streak stands until
 the next day is over without either. Days follow the phone's own clock and time zone.
 
@@ -121,7 +124,7 @@ The Python runner is tested in Chromium with the app's own address, headers and 
 | `Theme.kt`, `Components.kt` | Colours, fonts and the shared cards, top bar and progress bar |
 | `Account.kt`, `HomeScreens.kt` | Google login, the home screen and the list of lessons |
 | `Quiz.kt` | One go at a quiz |
-| `Rewards.kt`, `ProgressScreen.kt` | Streak and badges: the rules, and how they look |
+| `Rewards.kt`, `StreakAndBadges.kt` | Streak and badges: the rules, and how they look |
 | `PythonRunner.kt` | Hidden WebView; serves only the runner and the downloaded files, never the internet |
 | `CodeLab.kt` | One-time download: resumes, checks SHA-256 |
 | `LessonScreen.kt`, `HouseChart.kt`, `CodeCell.kt` | Screens |

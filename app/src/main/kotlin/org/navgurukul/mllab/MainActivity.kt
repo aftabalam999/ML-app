@@ -19,7 +19,7 @@ class MainActivity : ComponentActivity() {
                 when (val screen = vm.screen) {
                     Screen.Login -> LoginScreen(vm)
                     Screen.Home -> HomeScreen(vm)
-                    Screen.Progress -> ProgressScreen(vm)
+                    Screen.Badges -> BadgesScreen(vm)
                     is Screen.Lessons -> LessonsScreen(vm, screen.track)
                     Screen.LessonOpen -> LessonScreen(vm)
                 }

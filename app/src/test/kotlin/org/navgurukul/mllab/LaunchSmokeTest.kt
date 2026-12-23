@@ -45,6 +45,10 @@ class LaunchSmokeTest {
         rule.onNodeWithText("Bina login ke aage badho").performClick()
         rule.onNodeWithText("Aaj kya seekhna hai?").assertIsDisplayed()
         shot("0-home")
+        rule.onNodeWithText("Meri progress").performScrollTo().performClick()
+        rule.onNodeWithText("lagataar padhai").assertIsDisplayed()
+        rule.onNodeWithText("ML Lab champion").performScrollTo().assertIsDisplayed()
+        rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         rule.onNodeWithText("Python").performClick()
         rule.onNodeWithText("Variables aur print").performClick()
         rule.onNodeWithText("Variable: value ka naam").assertIsDisplayed()

@@ -77,6 +77,15 @@ To publish an update: raise `appVersionCode` and `appVersionName` in `gradle.pro
 - **Remove this before a Play release** (`Updater.kt` and `REQUEST_INSTALL_PACKAGES`): Play updates apps itself and
   does not allow apps to update themselves.
 
+## Streak and badges
+
+A day counts when the learner finishes a quiz or solves a challenge; opening the app does not. A streak stands until
+the next day is over without either. Days follow the phone's own clock and time zone.
+
+`badgesFor` in `Rewards.kt` lists the badges. Each section and track gets one by itself. A badge's `id` is saved on
+phones, so it never changes, and an earned badge is never taken back. New ones are shown under the result that earned
+them, never as a pop-up. Everything stays on the phone and is lost if the app is uninstalled.
+
 ## Look
 
 Laid out like NavGurukul's Ella app, from its Play screenshots: a pale page, raised white cards, pill buttons, bright
@@ -110,6 +119,7 @@ The Python runner is tested in Chromium with the app's own address, headers and 
 | `Theme.kt`, `Components.kt` | Colours, fonts and the shared cards, top bar and progress bar |
 | `Account.kt`, `HomeScreens.kt` | Google login, the home screen and the list of lessons |
 | `Quiz.kt` | One go at a quiz |
+| `Rewards.kt`, `ProgressScreen.kt` | Streak and badges: the rules, and how they look |
 | `PythonRunner.kt` | Hidden WebView; serves only the runner and the downloaded files, never the internet |
 | `CodeLab.kt` | One-time download: resumes, checks SHA-256 |
 | `LessonScreen.kt`, `HouseChart.kt`, `CodeCell.kt` | Screens |

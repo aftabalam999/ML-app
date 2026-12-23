@@ -35,6 +35,25 @@ app uses, and fails if a lesson breaks or an answer in a file is wrong (`--write
     npm i pyodide@314.0.8        # once, in any folder
     node <repo>/tools/check_lessons.mjs
 
+## Updates for installed apps
+
+The app is not on Play yet, so it updates itself. When the phone is online, a release build reads `update.json` from
+this repo's `main` branch. If that names a newer version, the home screen shows a card; "Update karo" downloads the
+APK from the GitHub release, checks its SHA-256, and hands it to Android's installer. Code and progress are kept.
+
+To publish an update: raise `appVersionCode` and `appVersionName` in `gradle.properties`, merge to `main`, then
+
+    tools/release.sh "what is new, for learners"
+
+- **The signing key must never change.** Android refuses an update signed with another key, and learners would have
+  to uninstall (and lose their progress). Today the APK is signed with the debug key of the laptop that made the first
+  release; its fingerprint is in `tools/signing-cert.sha256`, and `release.sh` refuses any other key. Move to a proper
+  keystore kept safely outside the repo before the app has many learners.
+- The first time, Android asks the learner to allow ML Lab to install apps.
+- A phone with a version from before 0.3 has no updater: install 0.3 by hand once.
+- **Remove this before a Play release** (`Updater.kt` and `REQUEST_INSTALL_PACKAGES`): Play updates apps itself and
+  does not allow apps to update themselves.
+
 ## Build and test
 
 Needs JDK 21 and the Android SDK (platform 36).
@@ -54,6 +73,7 @@ The Python runner is tested in Chromium with the app's own address, headers and 
 | `app/src/main/assets/runner/` | Python side: page, worker, `mllab` helper module |
 | `app/src/main/assets/lessons/` | Lesson data and code |
 | `Lesson.kt` | Lessons, tracks and the catalog |
+| `Updater.kt` | Finds, downloads and installs a newer version |
 | `Account.kt`, `HomeScreens.kt` | Google login, the home screen and the list of lessons |
 | `PythonRunner.kt` | Hidden WebView; serves only the runner and the downloaded files, never the internet |
 | `CodeLab.kt` | One-time download: resumes, checks SHA-256 |

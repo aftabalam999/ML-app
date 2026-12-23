@@ -15,6 +15,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -80,6 +81,24 @@ fun HomeScreen(vm: LessonViewModel) {
     val scope = rememberCoroutineScope()
     Page {
         Text("Namaste, ${vm.account.name.orEmpty()}", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(top = 24.dp))
+        vm.update?.let { update ->
+            val bytes = vm.updateBytes
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color.White).padding(16.dp), Arrangement.spacedBy(8.dp)) {
+                Text("Naya version aa gaya hai: ${update.versionName}", style = MaterialTheme.typography.titleMedium, color = Ink.good)
+                if (update.notes.isNotEmpty()) Text(update.notes, style = MaterialTheme.typography.bodyLarge)
+                if (bytes != null) {
+                    Text("Download ho raha hai: ${(bytes / 100_000) / 10.0} / ${(update.size / 100_000) / 10.0} MB", style = MaterialTheme.typography.bodyLarge)
+                    LinearProgressIndicator({ bytes.toFloat() / update.size }, Modifier.fillMaxWidth())
+                } else {
+                    if (vm.updateFailed) Text("Update nahi ho paya. Internet check karke dobara try karo.", color = Ink.miss, style = MaterialTheme.typography.bodyLarge)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(vm::installUpdate) { Text("Update karo") }
+                        TextButton(vm::skipUpdate) { Text("Baad mein") }
+                    }
+                    Text("Tumhara code aur progress waise hi rahenge.", color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
         Text("Aaj kya seekhna hai?", style = MaterialTheme.typography.titleLarge)
         vm.catalog.tracks.forEach { track ->
             Card({ vm.show(track) }) {
@@ -89,6 +108,7 @@ fun HomeScreen(vm: LessonViewModel) {
             }
         }
         TextButton({ scope.launch { vm.account.signOut(context); vm.leave() } }) { Text("Logout") }
+        Text("Version ${BuildConfig.VERSION_NAME}", color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
     }
 }
 

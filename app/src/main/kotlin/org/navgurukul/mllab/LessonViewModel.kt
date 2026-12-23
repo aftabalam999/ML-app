@@ -57,6 +57,41 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         private set
     val next get() = catalog.after(lesson)
 
+    // Updates
+    private val updater = Updater(app)
+    /** A newer version the learner can install, or null. */
+    var update by mutableStateOf<Update?>(null)
+        private set
+    /** Bytes of the update downloaded so far, or null when no download is running. */
+    var updateBytes by mutableStateOf<Long?>(null)
+        private set
+    var updateFailed by mutableStateOf(false)
+        private set
+
+    init {
+        viewModelScope.launch { update = withContext(Dispatchers.IO) { updater.check() } }
+    }
+
+    fun skipUpdate() { update = null }
+
+    fun installUpdate() {
+        val wanted = update ?: return
+        if (updateBytes != null) return
+        updateBytes = 0
+        updateFailed = false
+        viewModelScope.launch {
+            val apk = withContext(Dispatchers.IO) {
+                val job = coroutineContext
+                var shown = 0L
+                runCatching {
+                    updater.download(wanted, { bytes -> if (bytes - shown > 100_000) { shown = bytes; viewModelScope.launch { if (updateBytes != null) updateBytes = bytes } } }, { job.isActive })
+                }.getOrNull()
+            }
+            updateBytes = null
+            if (apk == null) updateFailed = true else runCatching { updater.install(apk) }.onFailure { updateFailed = true }
+        }
+    }
+
     fun enter() { if (account.signedIn) screen = Screen.Home }
     fun leave() { screen = Screen.Login }
     fun show(track: Track) { screen = Screen.Lessons(track) }

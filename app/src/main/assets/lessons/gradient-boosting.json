@@ -1,0 +1,35 @@
+{
+  "id": 121,
+  "title": "Boosting: galtiyon se seekhna",
+  "intro": [
+    "Random forest mein sab ped alag-alag bante hain. Boosting mein ped ek ke baad ek bante hain, aur har naya ped pichhle pedon ki galti theek karne ki koshish karta hai.",
+    "Pehla ped mota-mota andaza lagata hai. Doosra ped dekhta hai ki pehla kahan galat tha aur sirf utna sudharta hai. Is tarah error dheere-dheere ghatta hai.",
+    "learning_rate batata hai ki har ped kitna sudhaar kare. Chhota rate aur zyada ped aksar behtar nateeja dete hain, par time zyada lagta hai."
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Ped badhao, error ghatao",
+      "text": "Har naye ped ke baad test error dekho.",
+      "code": "import numpy as np\nfrom sklearn.ensemble import GradientBoostingRegressor\nfrom sklearn.metrics import mean_squared_error\n\nrng = np.random.default_rng(4)\nX = rng.uniform(0, 6, size=(80, 1))\ny = np.sin(X[:, 0]) * 10 + rng.normal(scale=1.5, size=80)\nX_train, y_train, X_test, y_test = X[:60], y[:60], X[60:], y[60:]\n\nmodel = GradientBoostingRegressor(n_estimators=60, learning_rate=0.1, max_depth=2, random_state=0).fit(X_train, y_train)\nfor n, guess in enumerate(model.staged_predict(X_test), start=1):\n    if n in [1, 5, 20, 60]:\n        print(n, \"ped -> test error\", round(mean_squared_error(y_test, guess), 2))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Seedhi line se muqabla",
+      "text": "Yeh data lehar jaisa hai, line ise nahi pakad sakti.",
+      "code": "from sklearn.linear_model import LinearRegression\n\nline = LinearRegression().fit(X_train, y_train)\nprint(\"Line ka test error:\", round(mean_squared_error(y_test, line.predict(X_test)), 2))\nprint(\"Boosting ka test error:\", round(mean_squared_error(y_test, model.predict(X_test)), 2))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Isi data par sirf 3 pedon wala model banao (baaki settings wahi). Uska test error (MSE) answer mein rakho.",
+    "code": "import numpy as np\nfrom sklearn.ensemble import GradientBoostingRegressor\nfrom sklearn.metrics import mean_squared_error\n\nrng = np.random.default_rng(4)\nX = rng.uniform(0, 6, size=(80, 1))\ny = np.sin(X[:, 0]) * 10 + rng.normal(scale=1.5, size=80)\nX_train, y_train, X_test, y_test = X[:60], y[:60], X[60:], y[60:]\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nfrom sklearn.ensemble import GradientBoostingRegressor\nfrom sklearn.metrics import mean_squared_error\n\nrng = np.random.default_rng(4)\nX = rng.uniform(0, 6, size=(80, 1))\ny = np.sin(X[:, 0]) * 10 + rng.normal(scale=1.5, size=80)\nX_train, y_train, X_test, y_test = X[:60], y[:60], X[60:], y[60:]\n\nsmall = GradientBoostingRegressor(n_estimators=3, learning_rate=0.1, max_depth=2, random_state=0).fit(X_train, y_train)\nanswer = mean_squared_error(y_test, small.predict(X_test))\nprint(answer)",
+    "hint": "Hint: n_estimators=3 wala model banao, phir mean_squared_error(y_test, small.predict(X_test))",
+    "success": "Sirf 3 ped abhi bahut kachche hain. Ped badhne par error ghatta hai.",
+    "tolerance": 0.05,
+    "answer": 31.468331
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": 123,
+  "title": "Sahi settings dhoondhna",
+  "intro": [
+    "Model ki kuch settings hum khud tay karte hain, jaise KNN mein K ya ped ki gehrai. Inhe hyperparameters kehte hain. Model inhe data se nahi seekhta.",
+    "Sahi setting dhoondhne ka seedha tareeka: kai values aazmao aur har ek ko cross-validation se jaancho. GridSearchCV yeh sab khud kar deta hai.",
+    "Dhyan rahe: settings chunne ke liye test data mat dekho. Test data sirf aakhiri imtihaan ke liye hai."
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Haath se aazmao",
+      "text": "Har K ka cross-validation score.",
+      "code": "import numpy as np\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.model_selection import cross_val_score\n\nrng = np.random.default_rng(7)\nhours = rng.uniform(0, 10, size=60)\nattendance = rng.uniform(40, 100, size=60)\nsleep = rng.uniform(4, 9, size=60)\nscore = 6 * hours + 0.4 * attendance + 2 * sleep + rng.normal(scale=6, size=60)\nX = np.column_stack([hours, attendance, sleep])\ny = (score > 65).astype(int)            # 1 = pass\n\nfor k in [1, 3, 5, 9, 15]:\n    score = cross_val_score(KNeighborsClassifier(n_neighbors=k), X, y, cv=5).mean()\n    print(\"K =\", k, \"->\", round(score, 3))"
+    },
+    {
+      "id": "c2",
+      "title": "2. GridSearchCV se",
+      "text": "Wahi kaam, ek baar mein.",
+      "code": "from sklearn.model_selection import GridSearchCV\n\nsearch = GridSearchCV(KNeighborsClassifier(), {\"n_neighbors\": [1, 3, 5, 9, 15]}, cv=5).fit(X, y)\nprint(\"Sabse achha:\", search.best_params_)\nprint(\"Score:\", round(search.best_score_, 3))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Decision tree ke liye max_depth 1 se 6 tak aazmao (cv=5, random_state=0). Sabse achhi max_depth answer mein rakho.",
+    "code": "import numpy as np\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.model_selection import GridSearchCV\n\nrng = np.random.default_rng(7)\nhours = rng.uniform(0, 10, size=60)\nattendance = rng.uniform(40, 100, size=60)\nsleep = rng.uniform(4, 9, size=60)\nscore = 6 * hours + 0.4 * attendance + 2 * sleep + rng.normal(scale=6, size=60)\nX = np.column_stack([hours, attendance, sleep])\ny = (score > 65).astype(int)            # 1 = pass\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.model_selection import GridSearchCV\n\nrng = np.random.default_rng(7)\nhours = rng.uniform(0, 10, size=60)\nattendance = rng.uniform(40, 100, size=60)\nsleep = rng.uniform(4, 9, size=60)\nscore = 6 * hours + 0.4 * attendance + 2 * sleep + rng.normal(scale=6, size=60)\nX = np.column_stack([hours, attendance, sleep])\ny = (score > 65).astype(int)            # 1 = pass\n\nsearch = GridSearchCV(DecisionTreeClassifier(random_state=0), {\"max_depth\": [1, 2, 3, 4, 5, 6]}, cv=5).fit(X, y)\nanswer = search.best_params_[\"max_depth\"]\nprint(answer)",
+    "hint": "Hint: GridSearchCV(DecisionTreeClassifier(random_state=0), {\"max_depth\": [1, 2, 3, 4, 5, 6]}, cv=5)",
+    "success": "Yahan sabse chhota ped hi sabse achha nikla. Zyada gehra hamesha behtar nahi hota.",
+    "tolerance": 0.5,
+    "answer": 1
+  }
+}

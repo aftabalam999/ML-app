@@ -1,0 +1,35 @@
+{
+  "id": 104,
+  "title": "Kai features wala regression",
+  "intro": [
+    "Ghar ki keemat sirf size par nahi tikti. Kamre kitne hain aur ghar kitna purana hai, yeh bhi asar daalte hain.",
+    "Multiple regression mein model har feature ke liye ek alag number seekhta hai, jise coefficient kehte hain. Coefficient batata hai ki woh feature 1 badhne par keemat kitni badalti hai, jab baaki features wahi rahein.",
+    "Code lagbhag wahi rehta hai. Bas X mein ab ek ki jagah kai columns hain."
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Teen features se seekho",
+      "text": "Har row: size, kamre, umar (saal).",
+      "code": "from sklearn.linear_model import LinearRegression\n\nX = [[800, 2, 10], [1000, 2, 4], [1200, 3, 5], [1400, 3, 12],\n     [1500, 3, 2], [1700, 4, 6], [2000, 4, 8], [2200, 5, 1]]\ny = [29, 39, 47, 48, 62, 68, 76, 92]\n\nmodel = LinearRegression().fit(X, y)\nfor name, c in zip([\"size\", \"kamre\", \"umar\"], model.coef_):\n    print(name, \"->\", round(c, 3))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Naye ghar ka andaza",
+      "text": "Values badal kar dekho ki keemat kaise badalti hai.",
+      "code": "print(\"Naya ghar:\", round(model.predict([[1300, 3, 1]])[0], 1))\nprint(\"Wahi ghar, 15 saal purana:\", round(model.predict([[1300, 3, 15]])[0], 1))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "1600 sq ft, 3 kamre, 5 saal purane ghar ki keemat ka andaza answer mein rakho.",
+    "code": "from sklearn.linear_model import LinearRegression\n\nX = [[800, 2, 10], [1000, 2, 4], [1200, 3, 5], [1400, 3, 12],\n     [1500, 3, 2], [1700, 4, 6], [2000, 4, 8], [2200, 5, 1]]\ny = [29, 39, 47, 48, 62, 68, 76, 92]\nmodel = LinearRegression().fit(X, y)\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "from sklearn.linear_model import LinearRegression\n\nX = [[800, 2, 10], [1000, 2, 4], [1200, 3, 5], [1400, 3, 12],\n     [1500, 3, 2], [1700, 4, 6], [2000, 4, 8], [2200, 5, 1]]\ny = [29, 39, 47, 48, 62, 68, 76, 92]\nmodel = LinearRegression().fit(X, y)\n\nanswer = model.predict([[1600, 3, 5]])\nprint(answer)",
+    "hint": "Hint: answer = model.predict([[1600, 3, 5]])",
+    "success": "Model ne teeno features milakar andaza lagaya.",
+    "tolerance": 0.5,
+    "answer": 62.07302
+  }
+}

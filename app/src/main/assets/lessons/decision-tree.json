@@ -1,0 +1,35 @@
+{
+  "id": 119,
+  "title": "Decision tree: sawaalon ka ped",
+  "intro": [
+    "Decision tree haan/na wale sawaal poochta hai: kya padhai 5 ghante se zyada hai? Kya attendance 70 se upar hai? Har sawaal data ko do hisson mein baant deta hai, aur aakhir mein jawab milta hai.",
+    "Sabse achhi baat: is model ko padh sakte hain. Tum dekh sakte ho ki usne faisla kyun liya.",
+    "Ped ko jitna gehra hone do, woh utna train data ratne lagta hai. max_depth se gehrai rokte hain."
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Ped banao aur padho",
+      "text": "Har row: padhai ke ghante, attendance, neend.",
+      "code": "import numpy as np\nfrom sklearn.tree import DecisionTreeClassifier, export_text\n\nrng = np.random.default_rng(7)\nhours = rng.uniform(0, 10, size=60)\nattendance = rng.uniform(40, 100, size=60)\nsleep = rng.uniform(4, 9, size=60)\nscore = 6 * hours + 0.4 * attendance + 2 * sleep + rng.normal(scale=6, size=60)\nX = np.column_stack([hours, attendance, sleep])\ny = (score > 65).astype(int)            # 1 = pass\n\ntree = DecisionTreeClassifier(max_depth=2, random_state=0).fit(X, y)\nprint(export_text(tree, feature_names=[\"hours\", \"attendance\", \"sleep\"]))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Gehrai aur ratna",
+      "text": "Train par 100% achhi baat nahi hai agar test gir jaaye.",
+      "code": "from sklearn.model_selection import train_test_split\n\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nfor depth in [1, 2, 3, None]:\n    t = DecisionTreeClassifier(max_depth=depth, random_state=0).fit(X_train, y_train)\n    print(\"depth\", depth, \"-> train\", round(t.score(X_train, y_train), 2), \" test\", round(t.score(X_test, y_test), 2))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Bina max_depth ke ped ko poore data par banao. Woh kitna gehra bana? tree.get_depth() ko answer mein rakho.",
+    "code": "import numpy as np\nfrom sklearn.tree import DecisionTreeClassifier\n\nrng = np.random.default_rng(7)\nhours = rng.uniform(0, 10, size=60)\nattendance = rng.uniform(40, 100, size=60)\nsleep = rng.uniform(4, 9, size=60)\nscore = 6 * hours + 0.4 * attendance + 2 * sleep + rng.normal(scale=6, size=60)\nX = np.column_stack([hours, attendance, sleep])\ny = (score > 65).astype(int)            # 1 = pass\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nfrom sklearn.tree import DecisionTreeClassifier\n\nrng = np.random.default_rng(7)\nhours = rng.uniform(0, 10, size=60)\nattendance = rng.uniform(40, 100, size=60)\nsleep = rng.uniform(4, 9, size=60)\nscore = 6 * hours + 0.4 * attendance + 2 * sleep + rng.normal(scale=6, size=60)\nX = np.column_stack([hours, attendance, sleep])\ny = (score > 65).astype(int)            # 1 = pass\n\ntree = DecisionTreeClassifier(random_state=0).fit(X, y)\nanswer = tree.get_depth()\nprint(answer)",
+    "hint": "Hint: DecisionTreeClassifier(random_state=0).fit(X, y).get_depth()",
+    "success": "Rok na ho toh ped tab tak badhta hai jab tak har example alag na ho jaaye.",
+    "tolerance": 0.5,
+    "answer": 6
+  }
+}

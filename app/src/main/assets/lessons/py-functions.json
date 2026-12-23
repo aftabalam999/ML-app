@@ -1,0 +1,35 @@
+{
+  "id": 4,
+  "title": "Function",
+  "intro": [
+    "Function ek chhota program hai jise naam dekar baar-baar use kar sakte hain. def se banta hai aur return se jawab wapas deta hai.",
+    "scikit-learn ke model.fit() aur model.predict() bhi functions hi hain, jo kisi aur ne hamare liye likhe hain.",
+    "Function ke bracket mein jo values dete hain unhe arguments kehte hain."
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Apna function",
+      "text": "Line ka formula ek function mein.",
+      "code": "def predict(size):\n    return 0.04 * size + 2\n\nprint(predict(1000))\nprint(predict(1500))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Do arguments",
+      "text": "Error nikalne ka function.",
+      "code": "def error(actual, guess):\n    return (actual - guess) ** 2\n\nprint(error(50, 45))\nprint(error(50, 50))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "area naam ka function likho jo lambai aur chaudai lekar area de. Phir 12 x 15 ke kamre ka area answer mein rakho.",
+    "code": "def area(length, width):\n    return 0   # ise theek karo\n\nanswer = area(12, 15)\nprint(answer)",
+    "watch": "answer",
+    "solution": "def area(length, width):\n    return length * width\n\nanswer = area(12, 15)\nprint(answer)",
+    "hint": "Hint: return length * width",
+    "success": "Kamre ka area 180 hai.",
+    "tolerance": 0.5,
+    "answer": 180
+  }
+}

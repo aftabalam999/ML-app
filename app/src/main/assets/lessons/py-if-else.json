@@ -1,0 +1,35 @@
+{
+  "id": 3,
+  "title": "if aur else",
+  "intro": [
+    "if se Python faisla leta hai: agar shart sahi hai toh ek kaam, warna else wala kaam.",
+    "Barabar check karne ke liye == likhte hain (ek = value rakhne ke liye hai). Bada-chhota ke liye >, <, >=, <= hain.",
+    "Classification mein model bhi aisa hi faisla karta hai, jaise pass ya fail. Fark yeh hai ki wahan shart model khud seekhta hai."
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Pass ya fail",
+      "text": "marks badal kar dekho.",
+      "code": "marks = 55\nif marks >= 40:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")"
+    },
+    {
+      "id": "c2",
+      "title": "2. Loop ke andar if",
+      "text": "Har student ka result.",
+      "code": "all_marks = [35, 62, 48, 20, 91]\nfor m in all_marks:\n    if m >= 75:\n        print(m, \"-> bahut badhiya\")\n    elif m >= 40:\n        print(m, \"-> pass\")\n    else:\n        print(m, \"-> fail\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Kitne students pass hue (marks 40 ya usse zyada)? Ginti answer mein rakho.",
+    "code": "all_marks = [35, 62, 48, 20, 91, 40, 39]\nanswer = 0\nfor m in all_marks:\n    pass   # yahan if likho\nprint(answer)",
+    "watch": "answer",
+    "solution": "all_marks = [35, 62, 48, 20, 91, 40, 39]\nanswer = 0\nfor m in all_marks:\n    if m >= 40:\n        answer = answer + 1\nprint(answer)",
+    "hint": "Hint: if m >= 40: answer = answer + 1",
+    "success": "4 students pass hue.",
+    "tolerance": 0.5,
+    "answer": 4
+  }
+}

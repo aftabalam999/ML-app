@@ -1,0 +1,35 @@
+{
+  "id": 105,
+  "title": "Polynomial regression: tedhi line",
+  "intro": [
+    "Har data seedhi line par nahi hota. Gaadi ki speed badhne par rukne ki doori seedhi nahi, tezi se badhti hai.",
+    "Polynomial regression mein hum feature ka square (aur chaho toh cube) bhi ek naye feature ki tarah jod dete hain. Model wahi linear regression hai, par ab woh tedhi line bana sakta hai.",
+    "R2 score batata hai ki model data ko kitna achha samjhata hai. 1 ke paas matlab bahut achha, 0 ke paas matlab bekaar."
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Seedhi line kaafi nahi",
+      "text": "Speed (km/h) aur rukne ki doori (metre).",
+      "code": "from sklearn.linear_model import LinearRegression\n\nspeed = [[10], [20], [30], [40], [50], [60], [70], [80]]\ndistance = [3, 8, 16, 26, 40, 56, 75, 97]\n\nline = LinearRegression().fit(speed, distance)\nprint(\"Seedhi line ka R2:\", round(line.score(speed, distance), 3))\nprint(\"10 km/h par andaza:\", round(line.predict([[10]])[0], 1), \"(asli 3)\")"
+    },
+    {
+      "id": "c2",
+      "title": "2. Square jod do",
+      "text": "PolynomialFeatures speed ka square khud bana deta hai.",
+      "code": "from sklearn.preprocessing import PolynomialFeatures\n\npoly = PolynomialFeatures(degree=2, include_bias=False)\nspeed2 = poly.fit_transform(speed)\nprint(\"Pehli row ab:\", speed2[0])\n\ncurve = LinearRegression().fit(speed2, distance)\nprint(\"Tedhi line ka R2:\", round(curve.score(speed2, distance), 4))\nprint(\"10 km/h par andaza:\", round(curve.predict(poly.transform([[10]]))[0], 1), \"(asli 3)\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Degree 2 wale model se 100 km/h par rukne ki doori ka andaza lagao aur answer mein rakho.",
+    "code": "from sklearn.linear_model import LinearRegression\nfrom sklearn.preprocessing import PolynomialFeatures\n\nspeed = [[10], [20], [30], [40], [50], [60], [70], [80]]\ndistance = [3, 8, 16, 26, 40, 56, 75, 97]\npoly = PolynomialFeatures(degree=2, include_bias=False)\ncurve = LinearRegression().fit(poly.fit_transform(speed), distance)\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "from sklearn.linear_model import LinearRegression\nfrom sklearn.preprocessing import PolynomialFeatures\n\nspeed = [[10], [20], [30], [40], [50], [60], [70], [80]]\ndistance = [3, 8, 16, 26, 40, 56, 75, 97]\npoly = PolynomialFeatures(degree=2, include_bias=False)\ncurve = LinearRegression().fit(poly.fit_transform(speed), distance)\n\nanswer = curve.predict(poly.transform([[100]]))\nprint(answer)",
+    "hint": "Hint: curve.predict(poly.transform([[100]]))",
+    "success": "Speed thodi badhne par rukne ki doori bahut badh jaati hai.",
+    "tolerance": 1,
+    "answer": 149.184524
+  }
+}

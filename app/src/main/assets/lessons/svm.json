@@ -1,0 +1,35 @@
+{
+  "id": 117,
+  "title": "SVM: sabse chaudi sadak",
+  "intro": [
+    "Do groups ko alag karne wali kai lines ho sakti hain. Support vector machine woh line chunta hai jo dono groups se sabse door ho, yaani dono ke beech sabse chaudi sadak banaye.",
+    "Sadak ke kinare par jo examples hote hain unhe support vectors kehte hain. Line sirf inhi par tiki hoti hai. Baaki examples hata do toh bhi line wahi rahegi.",
+    "Jab groups seedhi line se alag na hon, toh kernel (jaise 'rbf') line ko tedha hone deta hai."
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Seedhi line wala SVM",
+      "text": "Seb aur santre ko alag karo.",
+      "code": "from sklearn.svm import SVC\n\n# har row: wazan (gram), chhilke ka khurdurapan (1-10)\nX = [[150, 2], [170, 3], [140, 1], [160, 2], [130, 3],\n     [120, 7], [140, 8], [110, 6], [150, 9], [130, 7]]\ny = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1]     # 0 = seb, 1 = santra\n\nmodel = SVC(kernel=\"linear\").fit(X, y)\nprint(\"Train accuracy:\", model.score(X, y))\nprint(\"Support vectors:\")\nprint(model.support_vectors_)"
+    },
+    {
+      "id": "c2",
+      "title": "2. Gol ghera: seedhi line fail",
+      "text": "Andar ek group, bahar doosra.",
+      "code": "import numpy as np\n\nrng = np.random.default_rng(2)\nP = rng.uniform(-2, 2, size=(80, 2))\ninside = (P[:, 0] ** 2 + P[:, 1] ** 2 < 1.5).astype(int)\n\nfor kernel in [\"linear\", \"rbf\"]:\n    print(kernel, \"->\", SVC(kernel=kernel).fit(P, inside).score(P, inside))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Seb-santre wale linear SVM mein kitne support vectors hain? Ginti answer mein rakho.",
+    "code": "from sklearn.svm import SVC\n\n# har row: wazan (gram), chhilke ka khurdurapan (1-10)\nX = [[150, 2], [170, 3], [140, 1], [160, 2], [130, 3],\n     [120, 7], [140, 8], [110, 6], [150, 9], [130, 7]]\ny = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1]     # 0 = seb, 1 = santra\nmodel = SVC(kernel=\"linear\").fit(X, y)\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "from sklearn.svm import SVC\n\n# har row: wazan (gram), chhilke ka khurdurapan (1-10)\nX = [[150, 2], [170, 3], [140, 1], [160, 2], [130, 3],\n     [120, 7], [140, 8], [110, 6], [150, 9], [130, 7]]\ny = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1]     # 0 = seb, 1 = santra\nmodel = SVC(kernel=\"linear\").fit(X, y)\n\nanswer = len(model.support_vectors_)\nprint(answer)",
+    "hint": "Hint: len(model.support_vectors_)",
+    "success": "Poori line sirf in thode se examples par tiki hai.",
+    "tolerance": 0.5,
+    "answer": 3
+  }
+}

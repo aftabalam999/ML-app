@@ -1,0 +1,36 @@
+{
+  "id": 102,
+  "title": "Data: features aur label",
+  "intro": [
+    "Supervised learning ka data ek table hota hai. Har row ek example hai, jaise ek ghar.",
+    "Jin columns se hum andaza lagate hain unhe features kehte hain (size, kamre, umar). Jis column ka andaza lagana hai use label ya target kehte hain (keemat).",
+    "Features ko X aur label ko y likhne ka rivaaj hai. X hamesha table hota hai (rows ki list), chahe feature ek hi ho. Isiliye [[1000]] mein do bracket lagte hain.",
+    "Model ko data dene se pehle hamesha dekho: kitni rows hain, kitne features hain, aur values theek dikh rahi hain ya nahi."
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. X aur y banao",
+      "text": "Har row: size, kamre, ghar ki umar.",
+      "code": "X = [\n    [800, 2, 10],\n    [1200, 3, 5],\n    [1500, 3, 2],\n    [2000, 4, 8],\n]\ny = [30, 52, 66, 80]\n\nprint(\"Examples:\", len(X))\nprint(\"Features:\", len(X[0]))\nprint(\"Pehla ghar:\", X[0], \"-> keemat\", y[0])"
+    },
+    {
+      "id": "c2",
+      "title": "2. NumPy se dekho",
+      "text": "shape (rows, columns) batata hai.",
+      "code": "import numpy as np\n\nX = np.array([[800, 2, 10], [1200, 3, 5], [1500, 3, 2], [2000, 4, 8]])\nprint(\"Shape:\", X.shape)\nprint(\"Size wala column:\", X[:, 0])\nprint(\"Har feature ka average:\", X.mean(axis=0))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Is data mein kitne features hain? Code se nikalo aur answer mein rakho.",
+    "code": "students = [\n    [5, 80, 7, 1],\n    [2, 60, 5, 0],\n    [8, 95, 8, 1],\n]\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "students = [\n    [5, 80, 7, 1],\n    [2, 60, 5, 0],\n    [8, 95, 8, 1],\n]\nanswer = len(students[0])\nprint(answer)",
+    "hint": "Hint: ek row mein kitni values hain? len(students[0])",
+    "success": "Har row mein 4 features hain.",
+    "tolerance": 0.5,
+    "answer": 4
+  }
+}

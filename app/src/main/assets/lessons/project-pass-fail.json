@@ -1,0 +1,35 @@
+{
+  "id": 125,
+  "title": "Project 2: pass hoga ya nahi?",
+  "intro": [
+    "Doosra project classification ka hai. 60 students ke data se batana hai ki naya student pass hoga ya nahi.",
+    "Is baar sirf accuracy mat dekho. Confusion matrix se dekho ki model kis tarah ki galti kar raha hai: pass ko fail bol raha hai ya fail ko pass.",
+    "Aakhir mein ek model chuno aur use naye student par aazmao. Yahi poora supervised learning hai: data, model, jaanch, aur phir naye sawaal ka jawab."
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Teen models ko jaancho",
+      "text": "Cross-validation se, taaki nateeja kismat par na tike.",
+      "code": "import numpy as np\nfrom sklearn.model_selection import train_test_split, cross_val_score\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.tree import DecisionTreeClassifier\n\nrng = np.random.default_rng(7)\nhours = rng.uniform(0, 10, size=60)\nattendance = rng.uniform(40, 100, size=60)\nsleep = rng.uniform(4, 9, size=60)\nscore = 6 * hours + 0.4 * attendance + 2 * sleep + rng.normal(scale=6, size=60)\nX = np.column_stack([hours, attendance, sleep])\ny = (score > 65).astype(int)            # 1 = pass\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)\n\nmodels = {\n    \"Logistic\": make_pipeline(StandardScaler(), LogisticRegression()),\n    \"KNN\": make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5)),\n    \"Tree\": DecisionTreeClassifier(max_depth=3, random_state=0),\n}\nscores = {}\nfor name, model in models.items():\n    scores[name] = cross_val_score(model, X_train, y_train, cv=5).mean()\n    print(name, round(scores[name], 3))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Chune hue model ka aakhiri imtihaan",
+      "text": "Jiska cross-validation score sabse achha tha, use test data par jaancho.",
+      "code": "from sklearn.metrics import confusion_matrix, accuracy_score\n\nname = max(scores, key=scores.get)\nprint(\"Chuna hua model:\", name)\nbest = models[name].fit(X_train, y_train)\nguess = best.predict(X_test)\nprint(\"Test accuracy:\", round(accuracy_score(y_test, guess), 3))\nprint(confusion_matrix(y_test, guess))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Logistic wale pipeline ko train data par fit karo. Ek student 6 ghante padhta hai, attendance 75 hai aur 7 ghante sota hai. Uske pass hone ki probability answer mein rakho.",
+    "code": "import numpy as np\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n\nrng = np.random.default_rng(7)\nhours = rng.uniform(0, 10, size=60)\nattendance = rng.uniform(40, 100, size=60)\nsleep = rng.uniform(4, 9, size=60)\nscore = 6 * hours + 0.4 * attendance + 2 * sleep + rng.normal(scale=6, size=60)\nX = np.column_stack([hours, attendance, sleep])\ny = (score > 65).astype(int)            # 1 = pass\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)\n\nanswer = -1\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n\nrng = np.random.default_rng(7)\nhours = rng.uniform(0, 10, size=60)\nattendance = rng.uniform(40, 100, size=60)\nsleep = rng.uniform(4, 9, size=60)\nscore = 6 * hours + 0.4 * attendance + 2 * sleep + rng.normal(scale=6, size=60)\nX = np.column_stack([hours, attendance, sleep])\ny = (score > 65).astype(int)            # 1 = pass\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)\n\nmodel = make_pipeline(StandardScaler(), LogisticRegression()).fit(X_train, y_train)\nanswer = model.predict_proba([[6, 75, 7]])[0][1]\nprint(answer)",
+    "hint": "Hint: model.predict_proba([[6, 75, 7]])[0][1]",
+    "success": "Badhai ho! Tumne supervised learning ka poora safar tay kar liya.",
+    "tolerance": 0.01,
+    "answer": 0.836227
+  }
+}

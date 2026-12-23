@@ -1,0 +1,35 @@
+{
+  "id": 115,
+  "title": "KNN: padosi dekh kar faisla",
+  "intro": [
+    "K-nearest neighbours sabse seedha model hai. Naya example aaye toh woh dekhta hai ki train data mein uske sabse paas ke K examples kaun se hain, aur unme jo group zyada hai wahi jawab deta hai.",
+    "K chhota ho (jaise 1) toh model ek akele ajeeb example se bhatak sakta hai. K bahut bada ho toh woh door ke examples bhi gin leta hai. Aksar 3, 5 ya 7 se shuru karte hain.",
+    "KNN doori naapta hai, isliye features ki scaling yahan bahut zaroori hai."
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Seb ya santra",
+      "text": "Padosi dekh kar pehchano.",
+      "code": "from sklearn.neighbors import KNeighborsClassifier\n\n# har row: wazan (gram), chhilke ka khurdurapan (1-10)\nX = [[150, 2], [170, 3], [140, 1], [160, 2], [130, 3],\n     [120, 7], [140, 8], [110, 6], [150, 9], [130, 7]]\ny = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1]     # 0 = seb, 1 = santra\n\nmodel = KNeighborsClassifier(n_neighbors=3).fit(X, y)\nprint(\"160 gram, chikna:\", model.predict([[160, 2]])[0])\nprint(\"125 gram, khurdura:\", model.predict([[125, 8]])[0])"
+    },
+    {
+      "id": "c2",
+      "title": "2. Kaun se padosi mile?",
+      "text": "kneighbors paas wale examples ke number batata hai.",
+      "code": "distance, index = model.kneighbors([[135, 5]])\nprint(\"Paas wale examples:\", index[0])\nprint(\"Unke group:\", [y[i] for i in index[0]])\nprint(\"Faisla:\", model.predict([[135, 5]])[0])"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "K = 5 wala model banao. 138 gram aur khurdurapan 4 wale phal ke 5 padosiyon mein kitne santre (1) hain? Ginti answer mein rakho.",
+    "code": "from sklearn.neighbors import KNeighborsClassifier\n\n# har row: wazan (gram), chhilke ka khurdurapan (1-10)\nX = [[150, 2], [170, 3], [140, 1], [160, 2], [130, 3],\n     [120, 7], [140, 8], [110, 6], [150, 9], [130, 7]]\ny = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1]     # 0 = seb, 1 = santra\n\nanswer = -1\nprint(answer)",
+    "watch": "answer",
+    "solution": "from sklearn.neighbors import KNeighborsClassifier\n\n# har row: wazan (gram), chhilke ka khurdurapan (1-10)\nX = [[150, 2], [170, 3], [140, 1], [160, 2], [130, 3],\n     [120, 7], [140, 8], [110, 6], [150, 9], [130, 7]]\ny = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1]     # 0 = seb, 1 = santra\n\nmodel = KNeighborsClassifier(n_neighbors=5).fit(X, y)\ndistance, index = model.kneighbors([[138, 4]])\nanswer = sum(y[i] for i in index[0])\nprint(answer)",
+    "hint": "Hint: model.kneighbors([[138, 4]]) se index lo, phir un y ko jodo",
+    "success": "Jis group ke padosi zyada, model wahi jawab deta hai.",
+    "tolerance": 0.5,
+    "answer": 2
+  }
+}

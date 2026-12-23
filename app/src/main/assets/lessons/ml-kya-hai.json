@@ -1,0 +1,36 @@
+{
+  "id": 101,
+  "title": "Machine learning kya hai?",
+  "intro": [
+    "Aam program mein hum rule khud likhte hain: agar size 1000 hai toh keemat itni. Machine learning mein hum rule nahi likhte. Hum computer ko examples dete hain aur woh rule khud dhoondta hai.",
+    "Supervised learning mein har example ke saath sahi jawab bhi hota hai. Jaise ghar ka size (sawaal) aur uski keemat (jawab). Model in examples se seekhta hai, phir naye ghar ki keemat ka andaza lagata hai.",
+    "Jab jawab ek number ho (keemat, marks) toh use regression kehte hain. Jab jawab ek group ho (pass ya fail, spam ya nahi) toh use classification kehte hain.",
+    "Is course mein tum dono seekhoge, aur har model ko khud chala kar dekhoge."
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Rule khud likhna",
+      "text": "Yahan rule humne socha hai. Agar data badle toh rule bhi humein hi badalna padega.",
+      "code": "def marks_guess(hours):\n    return 10 * hours + 20     # yeh rule humne khud socha\n\nprint(\"4 ghante:\", marks_guess(4))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Rule data se seekhna",
+      "text": "Ab wahi rule model data dekhkar khud nikalta hai. Pehli baar library khulne mein thoda time lagega.",
+      "code": "from sklearn.linear_model import LinearRegression\n\nhours = [[1], [2], [3], [4], [5], [6]]      # sawaal\nmarks = [32, 41, 48, 62, 69, 81]            # sahi jawab\n\nmodel = LinearRegression()\nmodel.fit(hours, marks)                     # yahan model seekhta hai\nprint(\"Har ghante par marks badhte hain:\", round(model.coef_[0], 1))\nprint(\"4 ghante:\", round(model.predict([[4]])[0], 1))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Model se poocho: 8 ghante padhne par kitne marks aayenge? Jawab answer mein rakho.",
+    "code": "from sklearn.linear_model import LinearRegression\n\nhours = [[1], [2], [3], [4], [5], [6]]\nmarks = [32, 41, 48, 62, 69, 81]\nmodel = LinearRegression()\nmodel.fit(hours, marks)\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "from sklearn.linear_model import LinearRegression\n\nhours = [[1], [2], [3], [4], [5], [6]]\nmarks = [32, 41, 48, 62, 69, 81]\nmodel = LinearRegression()\nmodel.fit(hours, marks)\n\nanswer = model.predict([[8]])\nprint(answer)",
+    "hint": "Hint: answer = model.predict([[8]])",
+    "success": "Model ne data se rule seekha aur naye sawaal ka jawab diya.",
+    "tolerance": 0.5,
+    "answer": 99.6
+  }
+}

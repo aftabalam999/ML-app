@@ -2,7 +2,7 @@
 import { loadPyodide } from "/codelab/pyodide.mjs";
 
 const MAX_OUTPUT = 20000;
-let py, bootstrap, runId = null, sent = 0;
+let py, bootstrap, lesson, runId = null, sent = 0;
 
 const post = (m) => self.postMessage(m);
 function out(text) {
@@ -13,7 +13,7 @@ function out(text) {
   post({ type: "stdout", runId, text: t });
 }
 
-async function init(lesson) {
+async function init() {
   const t0 = performance.now();
   py = await loadPyodide({ indexURL: "/codelab/" });
   // Each keeps its own decoder: a Hindi letter can be split between two writes.
@@ -57,6 +57,9 @@ async function run(m) {
 
 self.onmessage = (e) => {
   const m = e.data;
-  if (m.type === "init") init(m.lesson).catch((err) => post({ type: "fatal", message: String(err && err.message || err) }));
+  if (m.type === "lesson" || m.type === "init") lesson = m.lesson;
+  // Opening another lesson keeps Python and its libraries, and clears the notebook.
+  if (m.type === "lesson" && bootstrap && runId === null) bootstrap.get("setup")(JSON.stringify(lesson));
+  if (m.type === "init") init().catch((err) => post({ type: "fatal", message: String(err && err.message || err) }));
   if (m.type === "run") run(m);
 };

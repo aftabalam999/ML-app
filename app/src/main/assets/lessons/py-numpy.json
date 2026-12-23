@@ -1,0 +1,36 @@
+{
+  "id": 6,
+  "title": "NumPy: numbers ki table",
+  "intro": [
+    "NumPy Python ki library hai jo bahut saare numbers par ek saath kaam karti hai. scikit-learn andar se NumPy hi use karta hai.",
+    "NumPy array list jaisa dikhta hai, par usme poore array par ek saath hisaab hota hai: prices * 2 har value ko double kar deta hai, loop ki zaroorat nahi.",
+    "2D array ek table hai. Uska shape (rows, columns) batata hai. ML mein har row ek example hoti hai aur har column ek feature.",
+    "Pehli baar NumPy khulne mein thoda time lagta hai."
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Array banao",
+      "text": "Ek saath hisaab.",
+      "code": "import numpy as np\n\nprices = np.array([22, 27, 36, 38, 47])\nprint(prices * 2)\nprint(\"Average:\", prices.mean())\nprint(\"Sabse mehenga:\", prices.max())"
+    },
+    {
+      "id": "c2",
+      "title": "2. Table (2D array)",
+      "text": "Rows aur columns.",
+      "code": "import numpy as np\n\nX = np.array([[800, 2], [1200, 3], [1500, 3], [2000, 4]])\nprint(\"Shape:\", X.shape)\nprint(\"Pehli row:\", X[0])\nprint(\"Pehla column:\", X[:, 0])"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "sizes ko square metre mein badlo (1 sq ft = 0.0929 sq m) aur unka average answer mein rakho.",
+    "code": "import numpy as np\n\nsizes = np.array([800, 1200, 1500, 2000])\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\n\nsizes = np.array([800, 1200, 1500, 2000])\nanswer = (sizes * 0.0929).mean()\nprint(answer)",
+    "hint": "Hint: (sizes * 0.0929).mean()",
+    "success": "Average size kareeb 127.7 square metre hai.",
+    "tolerance": 0.05,
+    "answer": 127.7375
+  }
+}

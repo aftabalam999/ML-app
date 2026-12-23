@@ -33,22 +33,72 @@ sealed interface LabState {
 
 data class CellResult(val output: String = "", val error: String? = null, val help: String? = null, val ms: Long? = null)
 
+sealed interface Screen {
+    data object Login : Screen
+    data object Home : Screen
+    data class Lessons(val track: Track) : Screen
+    data object LessonOpen : Screen
+}
+
 class LessonViewModel(private val app: Application) : AndroidViewModel(app), RunnerEvents {
-    val lesson = Lesson.parse(asset("lessons/linear-regression.json"))
+    val account = Account(app)
+    val catalog = Catalog.parse(asset("courses.json"), ::asset)
     val lab = CodeLab(asset("codelab.json"), app.noBackupFilesDir)
     private val saved = app.getSharedPreferences("cells", Context.MODE_PRIVATE)
-    private val runner = PythonRunner(app, lab, lesson.json, this)
+    private val progress = app.getSharedPreferences("progress", Context.MODE_PRIVATE)
+    private val runner = PythonRunner(app, lab, this)
+
+    var screen by mutableStateOf<Screen>(if (account.signedIn) Screen.Home else Screen.Login)
+        private set
+    var lesson by mutableStateOf(catalog.tracks.first().lessons.first())
+        private set
+    /** Ids of lessons whose challenge was solved. */
+    var done by mutableStateOf(progress.getStringSet("done", emptySet())!!.mapNotNull { it.toIntOrNull() }.toSet())
+        private set
+    val next get() = catalog.after(lesson)
+
+    fun enter() { if (account.signedIn) screen = Screen.Home }
+    fun leave() { screen = Screen.Login }
+    fun show(track: Track) { screen = Screen.Lessons(track) }
+
+    /** One step back. False on the first screen, where the phone's back button should close the app. */
+    fun back(): Boolean {
+        screen = when (screen) {
+            Screen.LessonOpen -> Screen.Lessons(catalog.trackOf(lesson))
+            is Screen.Lessons -> Screen.Home
+            else -> return false
+        }
+        return true
+    }
+
+    fun open(lesson: Lesson) {
+        if (runningCell != null) stop()
+        finish()
+        waiting = null
+        this.lesson = lesson
+        results.clear()
+        challengeCorrect = null
+        problem = null
+        line = FIRST
+        steps = 0
+        errorBefore = null
+        descentLine = START
+        runner.setLesson(lesson.pythonJson)
+        screen = Screen.LessonOpen
+    }
 
     // One line for the whole lesson: fingers, gradient descent and Python all move the same one.
-    var line by mutableStateOf(Line(0.02, 20.0))
+    var line by mutableStateOf(FIRST)
     var steps by mutableIntStateOf(0)
         private set
     /** Error before the last press of Next, or null at the start. */
     var errorBefore by mutableStateOf<Double?>(null)
         private set
     private var descentLine = START
-    val bestError = lesson.points.mse(lesson.points.bestLine())
-    val error get() = lesson.points.mse(line)
+    /** The house-price data, for the lessons that draw it. */
+    private val points get() = lesson.points ?: NO_POINTS
+    val bestError get() = points.mse(points.bestLine())
+    val error get() = points.mse(line)
 
     var labState by mutableStateOf(if (lab.isReady) LabState.Off else LabState.NotDownloaded(lab.downloadedBytes))
         private set
@@ -70,7 +120,6 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     private val measured = linkedMapOf<String, String>()
 
     private fun asset(path: String) = app.assets.open(path).bufferedReader().use { it.readText() }
-    private val allCells = lesson.cells + lesson.challenge
 
     // Gradient descent
     fun restartDescent() { steps = 0; errorBefore = null; descentLine = START; line = START }
@@ -79,16 +128,17 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     fun openDescent() { line = descentLine }
 
     fun descend(times: Int) {
-        errorBefore = lesson.points.mse(descentLine)
-        repeat(times) { descentLine = lesson.points.descend(descentLine) }
+        errorBefore = points.mse(descentLine)
+        repeat(times) { descentLine = points.descend(descentLine) }
         line = descentLine
         steps += times
     }
 
     // Code
-    fun code(cell: Cell) = saved.getString(cell.id, null) ?: cell.code
-    fun saveCode(cell: Cell, code: String) = saved.edit().putString(cell.id, code).apply()
-    fun resetCode(cell: Cell) { saved.edit().remove(cell.id).apply(); results.remove(cell.id); if (cell.watch != null) challengeCorrect = null }
+    private fun key(cell: Cell) = "${lesson.id}/${cell.id}"
+    fun code(cell: Cell) = saved.getString(key(cell), null) ?: cell.code
+    fun saveCode(cell: Cell, code: String) = saved.edit().putString(key(cell), code).apply()
+    fun resetCode(cell: Cell) { saved.edit().remove(key(cell)).apply(); results.remove(cell.id); if (cell.watch != null) challengeCorrect = null }
 
     fun run(cell: Cell) {
         if (runningCell != null) return
@@ -194,8 +244,14 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         results[cell] = (results[cell] ?: CellResult()).copy(ms = ms)
         if (loadingPackage) measured["$cell (pehli baar)"] = "$ms ms" else measured[cell] = "$ms ms"
         measured["Python memory"] = "$heapMb MB"
-        allCells.first { it.id == cell }.watch?.let { name ->
-            challengeCorrect = values[name]?.let { abs(it - lesson.challengeAnswer) < 0.5 } ?: false
+        val challenge = lesson.challenge
+        if (cell == challenge.cell.id) {
+            val correct = values[challenge.cell.watch]?.let { abs(it - challenge.answer) < challenge.tolerance } ?: false
+            challengeCorrect = correct
+            if (correct && lesson.id !in done) {
+                done = done + lesson.id
+                progress.edit().putStringSet("done", done.map { it.toString() }.toSet()).apply()
+            }
         }
         finish()
     }
@@ -249,6 +305,8 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
 
     private companion object {
         val START = Line(0.0, 10.0)
+        val FIRST = Line(0.02, 20.0)
+        val NO_POINTS = Points(listOf(0.0, 1.0), listOf(0.0, 1.0))
     }
 }
 

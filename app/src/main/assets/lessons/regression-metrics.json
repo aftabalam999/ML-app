@@ -1,0 +1,36 @@
+{
+  "id": 107,
+  "title": "Model kitna sahi hai? MAE, MSE, R2",
+  "intro": [
+    "Model banane ke baad sabse zaroori sawaal: iske andaze kitne galat hain? Iske liye kuch naap hain.",
+    "MAE (mean absolute error): andaza average kitna door hai. Samajhna sabse aasan. MAE 3 ka matlab andaza average 3 lakh idhar-udhar hai.",
+    "MSE (mean squared error): galti ka square lekar average. Badi galti par zyada saza milti hai. RMSE uska square root hai, jo wapas lakh mein aa jaata hai.",
+    "R2: 1 matlab ekdum sahi, 0 matlab model average bolne jitna hi kaam ka hai."
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Haath se nikalo",
+      "text": "Asli keemat aur model ka andaza.",
+      "code": "actual = [30, 45, 52, 61, 80]\nguess = [33, 44, 49, 66, 74]\n\nmisses = [a - g for a, g in zip(actual, guess)]\nprint(\"Galtiyan:\", misses)\nmae = sum(abs(m) for m in misses) / len(misses)\nmse = sum(m ** 2 for m in misses) / len(misses)\nprint(\"MAE:\", mae)\nprint(\"MSE:\", mse)\nprint(\"RMSE:\", round(mse ** 0.5, 2))"
+    },
+    {
+      "id": "c2",
+      "title": "2. scikit-learn se",
+      "text": "Wahi numbers, ek line mein.",
+      "code": "from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score\n\nprint(\"MAE:\", mean_absolute_error(actual, guess))\nprint(\"MSE:\", mean_squared_error(actual, guess))\nprint(\"R2:\", round(r2_score(actual, guess), 3))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Is doosre model ka MAE nikalo aur answer mein rakho.",
+    "code": "from sklearn.metrics import mean_absolute_error\n\nactual = [30, 45, 52, 61, 80]\nguess_b = [28, 50, 52, 55, 90]\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "from sklearn.metrics import mean_absolute_error\n\nactual = [30, 45, 52, 61, 80]\nguess_b = [28, 50, 52, 55, 90]\nanswer = mean_absolute_error(actual, guess_b)\nprint(answer)",
+    "hint": "Hint: mean_absolute_error(actual, guess_b)",
+    "success": "Is model ka MAE 4.6 hai, yaani pehle model (3.6) se thoda kharab.",
+    "tolerance": 0.05,
+    "answer": 4.6
+  }
+}

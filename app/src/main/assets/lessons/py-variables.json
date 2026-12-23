@@ -1,0 +1,35 @@
+{
+  "id": 1,
+  "title": "Variables aur print",
+  "intro": [
+    "Python mein kisi value ko naam dene ko variable kehte hain. Jaise price = 45 likhne se 'price' naam ka dabba ban jaata hai jisme 45 rakha hai.",
+    "print() se hum kisi bhi value ko screen par dekh sakte hain. Machine learning mein hum baar-baar print karke dekhte hain ki data aur model mein kya chal raha hai.",
+    "Numbers par +, -, *, / chalta hai. ** ka matlab power hai, jaise 3 ** 2 = 9."
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Naam do aur print karo",
+      "text": "Values badlo aur Run dabao.",
+      "code": "name = \"Asha\"\nage = 19\nprint(\"Naam:\", name)\nprint(\"Agle saal umar:\", age + 1)"
+    },
+    {
+      "id": "c2",
+      "title": "2. Thoda hisaab",
+      "text": "Python ek calculator ki tarah kaam karta hai.",
+      "code": "price = 45        # lakh mein\nrooms = 3\nprint(\"Ek kamre ki keemat:\", price / rooms)\nprint(\"Do ghar:\", price * 2)\nprint(\"3 ka square:\", 3 ** 2)"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Ek ghar 45 lakh ka hai. 10% discount ke baad keemat kitni hogi? Jawab answer mein rakho.",
+    "code": "price = 45\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "price = 45\nanswer = price - price * 10 / 100\nprint(answer)",
+    "hint": "Hint: discount = price * 10 / 100",
+    "success": "Discount ke baad ghar 40.5 lakh ka hai.",
+    "tolerance": 0.05,
+    "answer": 40.5
+  }
+}

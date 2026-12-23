@@ -30,12 +30,13 @@ interface RunnerEvents {
 }
 
 /** Python inside a hidden WebView. The WebView can only read the bundled runner and the Code Lab files. */
-class PythonRunner(private val context: Context, private val lab: CodeLab, private val lessonJson: String, private val events: RunnerEvents) {
+class PythonRunner(private val context: Context, private val lab: CodeLab, private val events: RunnerEvents) {
     private val main = Handler(Looper.getMainLooper())
     private val config = JSONObject(context.assets.open("runner/headers.json").bufferedReader().use { it.readText() })
     private val headers = config.getJSONObject("headers").let { h -> h.keys().asSequence().associateWith { h.getString(it) } }
     private val mime = config.getJSONObject("mime")
     private var web: WebView? = null
+    private var lessonJson = "{}"
 
     /**
      * The first WebView of an app blocks the main thread while it loads. Let the tap finish and "starting" appear
@@ -60,6 +61,12 @@ class PythonRunner(private val context: Context, private val lab: CodeLab, priva
         view.webViewClient = Client()
         view.addJavascriptInterface(Bridge(view), "Host")
         view.loadUrl("https://$HOST/runner/index.html")
+    }
+
+    /** Gives Python a clean notebook with this lesson's data. Python and its libraries stay loaded. */
+    fun setLesson(json: String) {
+        lessonJson = json
+        js("runner.setLesson($json)")
     }
 
     fun run(runId: Int, code: String, watch: String?) =

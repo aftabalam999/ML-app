@@ -5,27 +5,66 @@ import org.json.JSONObject
 
 data class Cell(val id: String, val title: String, val text: String, val code: String, val watch: String? = null)
 
-data class Lesson(val title: String, val points: Points, val cells: List<Cell>, val challenge: Cell, val predictFor: Double, val json: String) {
-    /** Worked out from the data, never typed. */
-    val challengeAnswer get() = points.bestLine().at(predictFor)
+/** [answer] is written into the lesson file by tools/check_lessons.mjs, which runs the solution in real Python. */
+data class Challenge(val cell: Cell, val answer: Double, val tolerance: Double, val hint: String, val success: String)
 
+/**
+ * One lesson. [id] is a number that never changes and is never reused: saved code and progress are kept under it.
+ * [points] is set only for lessons that use the house-price graph.
+ */
+data class Lesson(
+    val id: Int, val slug: String, val title: String, val intro: List<String>, val points: Points?,
+    val cells: List<Cell>, val challenge: Challenge, val pythonJson: String,
+) {
     companion object {
-        fun parse(json: String): Lesson {
+        fun parse(slug: String, json: String): Lesson {
             val root = JSONObject(json)
-            val data = root.getJSONObject("data")
+            val data = root.optJSONObject("data") ?: JSONObject()
             val challenge = root.getJSONObject("challenge")
             return Lesson(
+                id = root.getInt("id"),
+                slug = slug,
                 title = root.getString("title"),
-                points = Points(data.getJSONArray("sizes").doubles(), data.getJSONArray("prices").doubles()),
+                intro = root.optJSONArray("intro")?.let { a -> List(a.length()) { a.getString(it) } }.orEmpty(),
+                points = if (root.optString("visual") == "house") Points(data.getJSONArray("sizes").doubles(), data.getJSONArray("prices").doubles()) else null,
                 cells = root.getJSONArray("cells").let { a -> List(a.length()) { cell(a.getJSONObject(it)) } },
-                challenge = cell(challenge),
-                predictFor = challenge.getDouble("predictFor"),
-                json = json,
+                challenge = Challenge(cell(challenge), challenge.getDouble("answer"), challenge.optDouble("tolerance", 0.5), challenge.optString("hint"), challenge.optString("success")),
+                // Python gets only the data, not the solution.
+                pythonJson = JSONObject().put("data", data).toString(),
             )
         }
 
         private fun JSONArray.doubles() = List(length()) { getDouble(it) }
         private fun cell(o: JSONObject) =
             Cell(o.getString("id"), o.getString("title"), o.getString("text"), o.getString("code"), o.optString("watch").ifEmpty { null })
+    }
+}
+
+data class Section(val title: String, val lessons: List<Lesson>)
+
+data class Track(val id: String, val title: String, val text: String, val sections: List<Section>) {
+    val lessons = sections.flatMap { it.lessons }
+}
+
+/** Everything the app teaches, in order. Read from assets/courses.json and assets/lessons/. */
+class Catalog(val tracks: List<Track>) {
+    fun trackOf(lesson: Lesson) = tracks.first { lesson in it.lessons }
+
+    /** The next lesson of the same track, or null after the last one. */
+    fun after(lesson: Lesson): Lesson? = trackOf(lesson).lessons.let { it.getOrNull(it.indexOf(lesson) + 1) }
+
+    companion object {
+        fun parse(json: String, read: (path: String) -> String): Catalog {
+            val tracks = JSONObject(json).getJSONArray("tracks")
+            return Catalog(List(tracks.length()) { t ->
+                val track = tracks.getJSONObject(t)
+                val sections = track.getJSONArray("sections")
+                Track(track.getString("id"), track.getString("title"), track.getString("text"), List(sections.length()) { s ->
+                    val section = sections.getJSONObject(s)
+                    val slugs = section.getJSONArray("lessons")
+                    Section(section.getString("title"), List(slugs.length()) { slugs.getString(it).let { slug -> Lesson.parse(slug, read("lessons/$slug.json")) } })
+                })
+            })
+        }
     }
 }

@@ -17,25 +17,44 @@ import java.security.MessageDigest
 @RunWith(RobolectricTestRunner::class) // for the real org.json
 class LogicTest {
     @get:Rule val tmp = TemporaryFolder()
-    private val lesson = Lesson.parse(File("src/main/assets/lessons/linear-regression.json").readText())
+    private val lesson = Lesson.parse("linear-regression", File("src/main/assets/lessons/linear-regression.json").readText())
+    private val points = lesson.points!!
+    private val catalog = Catalog.parse(File("src/main/assets/courses.json").readText()) { File("src/main/assets/$it").readText() }
+
+    @Test fun everyLessonLoads() {
+        val all = catalog.tracks.flatMap { it.lessons }
+        assertEquals("python and ml", listOf("python", "ml"), catalog.tracks.map { it.id })
+        assertEquals("supervised learning lessons", 25, catalog.tracks[1].lessons.size)
+        assertEquals("ids are never reused", all.size, all.map { it.id }.toSet().size)
+        assertEquals("every lesson file is in the catalog", File("src/main/assets/lessons").list()!!.size, all.size)
+        all.forEach {
+            assertTrue(it.slug, it.cells.isNotEmpty() && it.challenge.cell.watch == "answer" && it.challenge.answer.isFinite())
+            assertTrue(it.slug, it.points != null || it.intro.isNotEmpty())
+            assertTrue(it.slug, it.challenge.hint.isNotEmpty() && it.challenge.tolerance > 0)
+        }
+        val ml = catalog.tracks[1]
+        assertEquals(ml.lessons[1], catalog.after(ml.lessons[0]))
+        assertEquals(null, catalog.after(ml.lessons.last()))
+        assertEquals(ml, catalog.trackOf(lesson.let { l -> ml.lessons.first { it.id == l.id } }))
+    }
 
     @Test fun bestLineMatchesScikitLearn() {
         // tools/test_runner.mjs runs the real scikit-learn on the same data and prints these.
-        val best = lesson.points.bestLine()
+        val best = points.bestLine()
         assertEquals(0.0371, best.slope, 0.00005)
         assertEquals(2.62, best.intercept, 0.005)
-        assertEquals(62.058, lesson.challengeAnswer, 0.0005)
-        assertTrue("the Dekho step asks for an error under 5", lesson.points.mse(best) * 1.5 < 5)
+        assertEquals("the app and Python agree", lesson.challenge.answer, best.at(1600.0), 0.0005)
+        assertTrue("the Dekho step asks for an error under 5", points.mse(best) * 1.5 < 5)
     }
 
     @Test fun descentAlwaysImprovesAndReachesTheBest() {
         var line = Line(0.0, 10.0)
         repeat(60) {
-            val next = lesson.points.descend(line)
-            assertTrue(lesson.points.mse(next) <= lesson.points.mse(line))
+            val next = points.descend(line)
+            assertTrue(points.mse(next) <= points.mse(line))
             line = next
         }
-        assertEquals(lesson.points.mse(lesson.points.bestLine()), lesson.points.mse(line), 0.001)
+        assertEquals(points.mse(points.bestLine()), points.mse(line), 0.001)
     }
 
     private val a = ByteArray(200_000) { (it % 251).toByte() }

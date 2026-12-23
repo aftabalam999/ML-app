@@ -1,0 +1,64 @@
+// Runs every lesson in the real Python the app uses (Pyodide) and checks each challenge.
+// Answers are worked out here, never typed: `--write` stores them in the lesson files.
+// Usage, from a folder where `npm i pyodide@<version in codelab.json>` was run:
+//   node <repo>/tools/check_lessons.mjs [--write] [--show]   (--show prints what each cell prints)
+import { createRequire } from "module";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+const assets = path.join(path.dirname(fileURLToPath(import.meta.url)), "../app/src/main/assets");
+const write = process.argv.includes("--write");
+const lab = JSON.parse(fs.readFileSync(assets + "/codelab.json"));
+const shipped = new Set(lab.files.map((f) => f.name));
+const require = createRequire(process.cwd() + "/");
+const { loadPyodide, version } = require("pyodide");
+if (version !== lab.version) throw Error(`pyodide ${version} here, the app uses ${lab.version}`);
+
+const py = await loadPyodide();
+let out = "";
+const sink = { write: (b) => { out += new TextDecoder().decode(b); return b.length; } };
+py.setStdout(sink); py.setStderr(sink);
+globalThis.mllabDraw = () => {};
+const boot = py.globals.get("dict")();
+py.runPython(fs.readFileSync(assets + "/runner/bootstrap.py", "utf8"), { globals: boot });
+
+async function run(code, watch = []) {
+  out = "";
+  await py.loadPackagesFromImports(code, { messageCallback: () => {}, errorCallback: () => {} });
+  return { ...JSON.parse(boot.get("run_cell")(code, JSON.stringify(watch))), out };
+}
+
+const catalog = JSON.parse(fs.readFileSync(assets + "/courses.json"));
+const slugs = catalog.tracks.flatMap((t) => t.sections.flatMap((s) => s.lessons));
+const problems = [], ids = new Set();
+for (const slug of slugs) {
+  const file = `${assets}/lessons/${slug}.json`;
+  const lesson = JSON.parse(fs.readFileSync(file));
+  const bad = (m) => problems.push(`${slug}: ${m}`);
+  if (ids.has(lesson.id)) bad(`id ${lesson.id} is used twice`);
+  ids.add(lesson.id);
+  boot.get("setup")(JSON.stringify(lesson));
+  for (const cell of lesson.cells) {
+    const r = await run(cell.code);
+    if (!r.ok) bad(`cell ${cell.id}: ${r.name}: ${r.message} (line ${r.line})`);
+    else if (!r.out.trim()) bad(`cell ${cell.id} prints nothing`);
+    if (process.argv.includes("--show")) console.log(`--- ${slug} ${cell.id}\n${r.out.trimEnd()}`);
+  }
+  const c = lesson.challenge, tolerance = c.tolerance ?? 0.5;
+  let r = await run(c.code, [c.watch]);
+  if (!r.ok) bad(`the challenge's starting code fails: ${r.name}: ${r.message}`);
+  const start = r.values?.[c.watch];
+  r = await run(c.solution, [c.watch]);
+  const answer = r.values?.[c.watch];
+  if (!r.ok || answer === undefined) { bad(`the solution fails: ${r.name || "no value"}: ${r.message || ""}`); continue; }
+  if (start !== undefined && Math.abs(start - answer) < tolerance) bad("the starting code already passes");
+  const rounded = Math.round(answer * 1e6) / 1e6;
+  if (write) { lesson.challenge.answer = rounded; fs.writeFileSync(file, JSON.stringify(lesson, null, 2) + "\n"); }
+  else if (c.answer === undefined || Math.abs(c.answer - rounded) > 1e-6) bad(`answer is ${c.answer} in the file, Python gives ${rounded}`);
+  console.log(`ok - ${slug}: ${rounded}`);
+}
+const loaded = Object.keys(py.loadedPackages).map((n) => py.lockfile?.packages?.[n]?.file_name).filter(Boolean);
+for (const f of loaded) if (!shipped.has(f)) problems.push(`a lesson imports ${f}, which the app does not download`);
+for (const f of fs.readdirSync(assets + "/lessons")) if (!slugs.includes(f.replace(".json", ""))) problems.push(`${f} is not in courses.json`);
+console.log(problems.length ? "\nPROBLEMS\n" + problems.join("\n") : `\nall ${slugs.length} lessons pass`);
+process.exit(problems.length ? 1 : 0);

@@ -11,6 +11,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -49,10 +50,7 @@ class LaunchSmokeTest {
         // A test build has no update address, so the button says there is nothing newer.
         rule.onNodeWithText("Update check karo").performScrollTo().performClick()
         rule.waitUntil(5_000) { rule.onAllNodesWithText("Tumhare paas sabse naya version hai.").fetchSemanticsNodes().isNotEmpty() }
-        rule.onNodeWithText("Mere badges: 0 / 14").performScrollTo().performClick()
-        rule.onNodeWithText("Mere badges").assertIsDisplayed()
-        rule.onNodeWithText("ML Lab champion").performScrollTo().assertIsDisplayed()
-        rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        assertEquals("badges are hidden until the first one", 0, rule.onAllNodesWithText("Tumhare badges").fetchSemanticsNodes().size)
         rule.onNodeWithText("Python").performClick()
         rule.onNodeWithText("Variables aur print").performClick()
         rule.onNodeWithText("Variable: value ka naam").assertIsDisplayed()
@@ -62,10 +60,22 @@ class LaunchSmokeTest {
         shot("0-quiz")
         rule.onNodeWithText("Agla sawaal").performScrollTo().performClick()
         rule.onNodeWithText("3 ** 2 ka jawab kya hai?").assertIsDisplayed()
+        listOf("9", "house_price", "20").forEachIndexed { i, right ->
+            rule.onNodeWithText(right).performClick()
+            rule.onNodeWithText(if (i == 2) "Nateeja dekho" else "Agla sawaal").performScrollTo().performClick()
+        }
+        rule.onNodeWithText("Naya badge unlock hua!").assertIsDisplayed()
+        rule.onNodeWithText("Full marks").assertIsDisplayed()
+        rule.onNodeWithText("Badhiya!").performClick()
+        rule.onNodeWithText("Streak shuru!").assertIsDisplayed()
         shot("0-padho")
         rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
-        rule.onNodeWithText("Machine Learning").performClick()
+        rule.onNodeWithText("Tumhare badges").performClick()
+        rule.onNodeWithText("Full marks").assertIsDisplayed()
+        assertEquals("locked badges are not listed", 0, rule.onAllNodesWithText("ML Lab champion").fetchSemanticsNodes().size)
+        rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        rule.onNodeWithText("Machine Learning").performScrollTo().performClick()
         shot("0-lessons")
         rule.onNodeWithText("Linear regression").performScrollTo().performClick()
         rule.onNodeWithText("Linear regression").assertIsDisplayed()

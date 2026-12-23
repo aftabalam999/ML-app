@@ -1,5 +1,8 @@
 package org.navgurukul.mllab
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -23,12 +26,15 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -36,6 +42,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
 
 private val flameOrange = Color(0xFFFF8A1F)
 
@@ -58,10 +65,10 @@ fun Flame(lit: Boolean, modifier: Modifier, color: Color = flameOrange) = Canvas
     drawPath(drop(0.5f, 0.95f), if (lit) Color(0xFFFFD98A) else Ink.card)
 }
 
-/** A medal with ribbon tails; pale until it is earned. */
+/** A medal with ribbon tails. */
 @Composable
-fun Medal(badge: Badge, earned: Boolean, size: Dp = 64.dp) {
-    val color = if (earned) Ink.sections[badge.color % Ink.sections.size] else Ink.edge
+fun Medal(badge: Badge, size: Dp = 64.dp) {
+    val color = Ink.sections[badge.color % Ink.sections.size]
     Box(Modifier.size(size), Alignment.TopCenter) {
         Canvas(Modifier.size(size)) {
             val w = this.size.width
@@ -74,12 +81,12 @@ fun Medal(badge: Badge, earned: Boolean, size: Dp = 64.dp) {
                 close()
             }, color.copy(alpha = 0.55f))
             drawCircle(color, w * 0.40f, Offset(w / 2, w * 0.40f))
-            drawCircle(Color.White.copy(alpha = if (earned) 0.9f else 0.6f), w * 0.31f, Offset(w / 2, w * 0.40f))
+            drawCircle(Color.White.copy(alpha = 0.9f), w * 0.31f, Offset(w / 2, w * 0.40f))
         }
         Box(Modifier.size(size * 0.8f), Alignment.Center) {
             // Fixed to the medal, not to the phone's text size: it must stay inside the circle.
             val fit = (size.value * if (badge.symbol.length > 2) 0.24f else 0.32f) / androidx.compose.ui.platform.LocalDensity.current.fontScale
-            Text(badge.symbol, color = if (earned) color else Ink.soft, style = MaterialTheme.typography.titleMedium.copy(fontSize = fit.sp, lineHeight = fit.sp), maxLines = 1, softWrap = false)
+            Text(badge.symbol, color = color, style = MaterialTheme.typography.titleMedium.copy(fontSize = fit.sp, lineHeight = fit.sp), maxLines = 1, softWrap = false)
         }
     }
 }
@@ -88,12 +95,13 @@ fun Medal(badge: Badge, earned: Boolean, size: Dp = 64.dp) {
 fun BadgesScreen(vm: LessonViewModel) {
     val streak = vm.streak
     val work = vm.work
+    val mine = vm.badges.filter { it.id in vm.earned }
     Column(Modifier.fillMaxSize().background(Ink.page).statusBarsPadding()) {
-        TopBar("Mere badges", { vm.back() })
+        TopBar("Tumhare badges", { vm.back() })
         Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).navigationBarsPadding().padding(16.dp), Arrangement.spacedBy(16.dp)) {
             val stats = listOf(
                 "${vm.done.size} / ${vm.catalog.tracks.sumOf { it.lessons.size }}" to "Lessons poore", "${work.fullQuizzes}" to "Quiz mein sab sahi",
-                "${streak.best} din" to "Sabse lambi streak", "${vm.earned.size} / ${vm.badges.size}" to "Badges",
+                "${streak.best} din" to "Sabse lambi streak", "${mine.size}" to "Badges mile",
             )
             stats.chunked(2).forEach { pair ->
                 Row(Modifier.height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp)) {
@@ -105,12 +113,13 @@ fun BadgesScreen(vm: LessonViewModel) {
                     }
                 }
             }
-            vm.badges.chunked(2).forEach { pair ->
+            mine.chunked(2).forEach { pair ->
                 Row(Modifier.height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp)) {
-                    pair.forEach { badge -> BadgeTile(badge, badge.id in vm.earned, badge.progress(work), Modifier.weight(1f).fillMaxHeight()) }
+                    pair.forEach { badge -> BadgeTile(badge, Modifier.weight(1f).fillMaxHeight()) }
                     if (pair.size == 1) Box(Modifier.weight(1f))
                 }
             }
+            Text(if (mine.size < vm.badges.size) "Aur bhi badges chhupe hain. Padhte raho, woh apne aap khulenge." else "Saare badges mil gaye. Kamaal!", Modifier.fillMaxWidth(), color = Ink.soft, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
         }
     }
 }
@@ -152,20 +161,14 @@ fun StreakCard(streak: Streak) =
         }
     }
 
-/** A thin row under the streak: the newest badges, and the one that is closest. Opens all of them. */
+/** A thin row under the streak with the learner's newest badges. Opens all the earned ones. */
 @Composable
 fun BadgeRow(vm: LessonViewModel) =
     Panel(onClick = vm::showBadges, padding = 12.dp) {
         val mine = vm.badges.filter { it.id in vm.earned }
-        val next = nextBadge(vm.badges, vm.earned, vm.work)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy((-10).dp)) {
-                if (mine.isEmpty()) next?.let { Medal(it, false, 40.dp) } else mine.takeLast(3).forEach { Medal(it, true, 40.dp) }
-            }
-            Column(Modifier.weight(1f)) {
-                Text("Mere badges: ${mine.size} / ${vm.badges.size}", style = MaterialTheme.typography.titleMedium)
-                if (next != null) Text("Agla: ${next.title}" + if (next.goal > 1) " (${next.progress(vm.work)} / ${next.goal})" else "", color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
-            }
+            Text("Tumhare badges", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+            Row(horizontalArrangement = Arrangement.spacedBy((-6).dp)) { mine.takeLast(4).forEach { Medal(it, 40.dp) } }
             Chevron()
         }
     }
@@ -173,39 +176,44 @@ fun BadgeRow(vm: LessonViewModel) =
 private val DAYS = listOf("Som", "Mangal", "Budh", "Guru", "Shukra", "Shani", "Ravi").map { it.take(3) }
 
 @Composable
-private fun BadgeTile(badge: Badge, earned: Boolean, progress: Int, modifier: Modifier) =
+private fun BadgeTile(badge: Badge, modifier: Modifier) =
     Column(
-        modifier.clip(RoundedCornerShape(20.dp)).background(if (earned) Ink.card else Ink.card.copy(alpha = 0.6f)).semantics(mergeDescendants = true) {}.padding(14.dp),
+        modifier.clip(RoundedCornerShape(20.dp)).background(Ink.card).semantics(mergeDescendants = true) {}.padding(14.dp),
         Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally,
     ) {
-        Medal(badge, earned)
-        Text(badge.title, color = if (earned) Ink.text else Ink.soft, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
+        Medal(badge)
+        Text(badge.title, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
         Text(badge.text, color = Ink.soft, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium)
-        if (earned) Text("Mil gaya", color = Ink.good, style = MaterialTheme.typography.labelLarge)
-        else if (badge.goal > 1) Text("$progress / ${badge.goal}", color = Ink.soft, style = MaterialTheme.typography.labelLarge)
     }
 
-/** Shown once, under a quiz result or a solved challenge. Not a pop-up: it never gets in the way. */
+/** Shown under a quiz result or a solved challenge when it was the first of the day. */
 @Composable
-fun RewardCard(reward: Reward) {
-    if (reward.streak != null) Panel(raised = false, color = Ink.accentSoft) {
+fun NewStreakCard(days: Int) =
+    Panel(raised = false, color = Ink.accentSoft) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Flame(true, Modifier.size(36.dp))
             Column {
-                Text(if (reward.streak == 1) "Streak shuru!" else "${reward.streak} din ki streak!", style = MaterialTheme.typography.titleMedium)
+                Text(if (days == 1) "Streak shuru!" else "$days din ki streak!", style = MaterialTheme.typography.titleMedium)
                 Text("Aaj ka kaam ho gaya. Kal phir aana.", color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
             }
         }
     }
-    reward.badges.forEach { badge ->
-        Panel(raised = false, color = Ink.violetSoft) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Medal(badge, true, 56.dp)
-                Column {
-                    Label("Naya badge", Ink.violet)
-                    Text(badge.title, style = MaterialTheme.typography.titleLarge)
-                }
-            }
-        }
+
+/** Opens by itself the moment a badge is earned. */
+@Composable
+fun BadgeUnlocked(badge: Badge, onClose: () -> Unit) = Dialog(onClose) {
+    // Grows a little as it appears. Each badge starts again from small.
+    val size = remember(badge.id) { Animatable(0.6f) }
+    LaunchedEffect(badge.id) { size.animateTo(1f, spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessLow)) }
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(30.dp)).background(Ink.card).verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 26.dp),
+        Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally,
+    ) {
+        Label("Badhai ho!", Ink.violet)
+        Text("Naya badge unlock hua!", textAlign = TextAlign.Center, style = MaterialTheme.typography.headlineSmall)
+        Box(Modifier.padding(vertical = 10.dp).graphicsLayer { scaleX = size.value; scaleY = size.value }) { Medal(badge, 132.dp) }
+        Text(badge.title, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge)
+        Text(badge.text, Modifier.padding(bottom = 8.dp), color = Ink.soft, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
+        MainButton("Badhiya!", onClick = onClose)
     }
 }

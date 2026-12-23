@@ -106,7 +106,7 @@ fun LessonScreen(vm: LessonViewModel) {
                     when (vm.challengeCorrect) {
                         true -> {
                             Feedback("Sahi!", challenge.success, Ink.good, Ink.goodSoft, happy = true)
-                            vm.reward?.let { RewardCard(it) }
+                            vm.newStreak?.let { NewStreakCard(it) }
                             val next = vm.next
                             if (next != null) MainButton("Agla lesson: ${next.title}") { vm.open(next) }
                             else MainButton("Yeh track poora hua!") { vm.back() }
@@ -193,7 +193,7 @@ private fun QuizStep(vm: LessonViewModel, onNext: () -> Unit) {
     if (quiz.finished) {
         val all = quiz.score == quiz.questions.size
         Feedback("${quiz.score} / ${quiz.questions.size} sahi", if (all) "Sab sahi! Ab code chalane ka time hai." else "Achhi koshish. Cards dobara dekh kar phir khel sakte ho.", if (all) Ink.good else Ink.brandDeep, if (all) Ink.goodSoft else Ink.brandSoft, happy = true)
-        vm.reward?.let { RewardCard(it) }
+        vm.newStreak?.let { NewStreakCard(it) }
         MainButton("Ab code chalao", onClick = onNext)
         TextButton(vm::restartQuiz, Modifier.fillMaxWidth()) { Text("Quiz dobara khelo") }
         return

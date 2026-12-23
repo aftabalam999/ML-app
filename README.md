@@ -82,14 +82,14 @@ To publish an update: raise `appVersionCode` and `appVersionName` in `gradle.pro
 ## Streak and badges
 
 The streak comes first on the home screen, with the last seven days and whether today is done; a thin row under it
-shows the newest badges and the closest one, and opens the rest.
+shows the badges earned so far. Badges are a surprise: nothing tells the learner which others exist.
 
 A day counts when the learner finishes a quiz or solves a challenge; opening the app does not. A streak stands until
 the next day is over without either. Days follow the phone's own clock and time zone.
 
 `badgesFor` in `Rewards.kt` lists the badges. Each section and track gets one by itself. A badge's `id` is saved on
-phones, so it never changes, and an earned badge is never taken back. New ones are shown under the result that earned
-them, never as a pop-up. Everything stays on the phone and is lost if the app is uninstalled.
+phones, so it never changes, and an earned badge is never taken back. A new one opens by itself the
+moment it is earned ("Naya badge unlock hua!"). Everything stays on the phone and is lost if the app is uninstalled.
 
 ## Look
 

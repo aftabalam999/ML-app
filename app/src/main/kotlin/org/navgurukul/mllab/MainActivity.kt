@@ -23,6 +23,7 @@ class MainActivity : ComponentActivity() {
                     is Screen.Lessons -> LessonsScreen(vm, screen.track)
                     Screen.LessonOpen -> LessonScreen(vm)
                 }
+                vm.unlocked.firstOrNull()?.let { BadgeUnlocked(it, vm::closeUnlocked) }
             }
         }
     }

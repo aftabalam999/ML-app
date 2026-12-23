@@ -94,7 +94,8 @@ fun HomeScreen(vm: LessonViewModel) {
             Dotty(Modifier.width(118.dp).height(72.dp).offset(y = 16.dp), happy = vm.streak.doneToday)
         }
         StreakCard(vm.streak)
-        BadgeRow(vm)
+        // Badges stay a surprise: nothing here until the first one is earned.
+        if (vm.earned.isNotEmpty()) BadgeRow(vm)
         vm.suggested?.let { lesson ->
             Panel {
                 Label(if (vm.started) "Yahan se aage" else "Pehla lesson")

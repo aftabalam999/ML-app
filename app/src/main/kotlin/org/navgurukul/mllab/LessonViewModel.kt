@@ -140,7 +140,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         last = lesson.id
         progress.edit().putInt("last", lesson.id).apply()
         results.clear()
-        reward = null
+        newStreak = null
         challengeCorrect = null
         problem = null
         line = FIRST
@@ -206,7 +206,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         if (quiz.finished) countToday()
     }
 
-    fun restartQuiz() { quiz = QuizRun(lesson.quiz); reward = null }
+    fun restartQuiz() { quiz = QuizRun(lesson.quiz); newStreak = null }
 
     // Streak and badges
     /** Replaced in tests. */
@@ -219,7 +219,12 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     /** Ids of earned badges. Saved, so a badge stays even if its section gets more lessons later. */
     var earned by mutableStateOf(progress.getStringSet("badges", emptySet())!!.toSet())
         private set
-    var reward by mutableStateOf<Reward?>(null)
+    /** Badges earned just now and not seen yet, shown one at a time over whatever screen is open. */
+    var unlocked by mutableStateOf(emptyList<Badge>())
+        private set
+    fun closeUnlocked() { unlocked = unlocked.drop(1) }
+    /** The streak, when the quiz or challenge on screen was the first of the day. */
+    var newStreak by mutableStateOf<Int?>(null)
         private set
 
     init { award() } // work done before badges existed counts too
@@ -244,7 +249,8 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
             days = days + today
             progress.edit().putStringSet("days", days.map { it.toString() }.toSet()).apply()
         }
-        reward = Reward(if (first) streak.current else null, award()).takeIf { it.streak != null || it.badges.isNotEmpty() }
+        newStreak = if (first) streak.current else null
+        unlocked = unlocked + award()
     }
 
     // Gradient descent
@@ -292,7 +298,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         runningCell = cell.id
         loadingPackage = false
         results[cell.id] = CellResult()
-        if (cell.watch != null) { challengeCorrect = null; reward = null }
+        if (cell.watch != null) { challengeCorrect = null; newStreak = null }
         runner.run(++runId, code(cell), cell.watch)
     }
 

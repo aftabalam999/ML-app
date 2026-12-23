@@ -29,34 +29,26 @@ data class Work(val done: Set<Int>, val fullQuizzes: Int, val bestStreak: Int)
 
 /** [id] is saved on phones, so it never changes. [symbol] is drawn on the medal. */
 data class Badge(val id: String, val title: String, val text: String, val symbol: String, val color: Int, val goal: Int, val count: (Work) -> Int) {
-    fun progress(work: Work) = count(work).coerceAtMost(goal)
     fun isEarned(work: Work) = count(work) >= goal
 }
 
-/** Every badge, in the order they are shown. A new section or track gets its badge by itself. */
+/** Every badge. The learner sees only the ones already earned; the rest are a surprise. A new section or track gets its badge by itself. */
 fun badgesFor(catalog: Catalog): List<Badge> {
     fun part(id: String, title: String, text: String, symbol: String, color: Int, lessons: List<Lesson>) =
         Badge(id, title, text, symbol, color, lessons.size) { work -> lessons.count { it.id in work.done } }
     val all = catalog.tracks.flatMap { it.lessons }
     return buildList {
-        add(Badge("first-lesson", "Pehla kadam", "Pehla lesson poora karo", "1", 0, 1) { it.done.size })
-        add(Badge("streak-3", "3 din lagataar", "3 din roz ek quiz ya challenge", "3", 3, 3) { it.bestStreak })
-        add(Badge("streak-7", "Poora hafta", "7 din lagataar", "7", 3, 7) { it.bestStreak })
-        add(Badge("streak-30", "Poora mahina", "30 din lagataar", "30", 3, 30) { it.bestStreak })
-        add(Badge("quiz-1", "Full marks", "Ek quiz mein sab sahi", "4/4", 4, 1) { it.fullQuizzes })
-        add(Badge("quiz-10", "Quiz ustaad", "10 quiz mein sab sahi", "10", 4, 10) { it.fullQuizzes })
+        add(Badge("first-lesson", "Pehla kadam", "Pehla lesson poora kiya", "1", 0, 1) { it.done.size })
+        add(Badge("streak-3", "3 din lagataar", "3 din roz padhai ki", "3", 3, 3) { it.bestStreak })
+        add(Badge("streak-7", "Poora hafta", "7 din roz padhai ki", "7", 3, 7) { it.bestStreak })
+        add(Badge("streak-30", "Poora mahina", "30 din roz padhai ki", "30", 3, 30) { it.bestStreak })
+        add(Badge("quiz-1", "Full marks", "Ek quiz mein sab jawab sahi", "4/4", 4, 1) { it.fullQuizzes })
+        add(Badge("quiz-10", "Quiz ustaad", "10 quiz mein sab jawab sahi", "10", 4, 10) { it.fullQuizzes })
         catalog.tracks.forEach { track ->
-            if (track.sections.size == 1) add(part("track-${track.id}", "${track.title} pakka", "${track.title} ke saare lessons", track.title.take(2), 1, track.lessons))
+            if (track.sections.size == 1) add(part("track-${track.id}", "${track.title} pakka", "${track.title} ke saare lessons poore", track.title.take(2), 1, track.lessons))
             // Named after its first lesson's id: section titles may change, lesson ids may not.
-            else track.sections.forEachIndexed { i, s -> add(part("section-${s.lessons.first().id}", s.title, "Is hisse ke saare lessons", "${i + 1}", i, s.lessons)) }
+            else track.sections.forEachIndexed { i, s -> add(part("section-${s.lessons.first().id}", s.title, "${s.title}: saare lessons poore", "${i + 1}", i, s.lessons)) }
         }
-        add(part("all", "ML Lab champion", "Saare lessons", "ML", 2, all))
+        add(part("all", "ML Lab champion", "Saare lessons poore", "ML", 2, all))
     }
 }
-
-/** The badge the learner is closest to, or null when all are earned. Between equals, the first in the list. */
-fun nextBadge(badges: List<Badge>, earned: Set<String>, work: Work): Badge? =
-    badges.filter { it.id !in earned }.maxByOrNull { it.progress(work).toFloat() / it.goal }
-
-/** What one finished quiz or solved challenge brought: shown once, below the result. */
-data class Reward(val streak: Int?, val badges: List<Badge>)

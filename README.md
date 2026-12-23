@@ -70,6 +70,9 @@ To publish an update: raise `appVersionCode` and `appVersionName` in `gradle.pro
 
     tools/release.sh "what is new, for learners"
 
+The script ends by making the mirror show the new version. If it says the mirror still shows an old one, run
+`tools/refresh_mirror.sh` again a few minutes later.
+
 - **The signing key must never change.** Android refuses an update signed with another key, and learners would have
   to uninstall (and lose their progress). Today the APK is signed with the debug key of the laptop that made the first
   release; its fingerprint is in `tools/signing-cert.sha256`, and `release.sh` refuses any other key. Move to a proper

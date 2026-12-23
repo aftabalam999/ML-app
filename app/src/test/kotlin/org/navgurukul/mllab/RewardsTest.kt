@@ -51,14 +51,17 @@ class RewardsTest {
         assertEquals("opening a lesson is not enough", 0, vm.streak.current)
 
         solveQuiz(vm)
-        assertEquals(1, vm.reward!!.streak)
-        assertEquals(listOf("quiz-1"), vm.reward!!.badges.map { it.id })
+        assertEquals(1, vm.newStreak)
+        assertEquals(listOf("quiz-1"), vm.unlocked.map { it.id })
+        vm.closeUnlocked()
+        assertTrue(vm.unlocked.isEmpty())
         solveQuiz(vm)
-        assertNull("nothing new the second time that day", vm.reward)
+        assertNull("nothing new the second time that day", vm.newStreak)
+        assertTrue(vm.unlocked.isEmpty())
 
         repeat(2) { now += dayMs; solveQuiz(vm) }
         assertEquals(3, vm.streak.current)
-        assertEquals(listOf("streak-3"), vm.reward!!.badges.map { it.id })
+        assertEquals(listOf("streak-3"), vm.unlocked.map { it.id })
 
         now += 3 * dayMs
         vm.refreshDay()
@@ -76,7 +79,7 @@ class RewardsTest {
         prefs().edit().clear().putStringSet("done", python).commit()
         val vm = LessonViewModel(app)
         assertEquals(setOf("first-lesson", "track-python"), vm.earned)
-        assertNull("not announced: it was not earned just now", vm.reward)
+        assertTrue("not announced: it was not earned just now", vm.unlocked.isEmpty())
         val everything = Work(catalog.tracks.flatMap { it.lessons }.map { it.id }.toSet(), 31, 30)
         assertTrue(badges.all { it.isEarned(everything) })
     }

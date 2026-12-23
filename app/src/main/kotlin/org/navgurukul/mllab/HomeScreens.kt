@@ -90,18 +90,18 @@ fun HomeScreen(vm: LessonViewModel) {
                 Text("Namaste, ${vm.account.name.orEmpty()}!", style = MaterialTheme.typography.headlineSmall)
                 Text("Aaj kya seekhna hai?", color = Ink.soft, style = MaterialTheme.typography.bodyLarge)
             }
-            StreakChip(vm.streak, vm::showProgress)
+            // Dotty looks over the streak, glad once today's work is done.
+            Dotty(Modifier.width(118.dp).height(72.dp).offset(y = 16.dp), happy = vm.streak.doneToday)
         }
-        // The next lesson, with Dotty looking over the card.
+        StreakCard(vm.streak)
+        // Badges stay a surprise: nothing here until the first one is earned.
+        if (vm.earned.isNotEmpty()) BadgeRow(vm)
         vm.suggested?.let { lesson ->
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Dotty(Modifier.width(210.dp).height(120.dp).offset(y = 14.dp))
-                Panel {
-                    Label(if (vm.started) "Yahan se aage" else "Pehla lesson")
-                    Text(lesson.title, style = MaterialTheme.typography.titleLarge)
-                    Text(vm.catalog.trackOf(lesson).title, color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
-                    MainButton(if (vm.started) "Aage badho" else "Shuru karo") { vm.open(lesson) }
-                }
+            Panel {
+                Label(if (vm.started) "Yahan se aage" else "Pehla lesson")
+                Text(lesson.title, style = MaterialTheme.typography.titleLarge)
+                Text(vm.catalog.trackOf(lesson).title, color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
+                MainButton(if (vm.started) "Aage badho" else "Shuru karo") { vm.open(lesson) }
             }
         } ?: Panel {
             Text("Badhai ho! Saare lessons poore ho gaye.", style = MaterialTheme.typography.titleLarge)
@@ -120,16 +120,6 @@ fun HomeScreen(vm: LessonViewModel) {
                         Chip("${track.lessons.count { it.id in vm.done }} / ${track.lessons.size} lessons")
                     }
                 }
-            }
-        }
-        Panel(onClick = vm::showProgress, padding = 14.dp) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                Medal(vm.badges.lastOrNull { it.id in vm.earned } ?: vm.badges.first(), vm.earned.isNotEmpty(), 48.dp)
-                Column(Modifier.weight(1f)) {
-                    Text("Meri progress", style = MaterialTheme.typography.titleMedium)
-                    Text("${vm.earned.size} / ${vm.badges.size} badges, ${vm.done.size} lessons poore", color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
-                }
-                Chevron()
             }
         }
         UpdatePanel(vm)

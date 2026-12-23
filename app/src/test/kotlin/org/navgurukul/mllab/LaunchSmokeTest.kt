@@ -45,6 +45,9 @@ class LaunchSmokeTest {
         rule.onNodeWithText("Bina login ke aage badho").performClick()
         rule.onNodeWithText("Aaj kya seekhna hai?").assertIsDisplayed()
         shot("0-home")
+        // A test build has no update address, so the button says there is nothing newer.
+        rule.onNodeWithText("Update check karo").performScrollTo().performClick()
+        rule.waitUntil(5_000) { rule.onAllNodesWithText("Tumhare paas sabse naya version hai.").fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithText("Meri progress").performScrollTo().performClick()
         rule.onNodeWithText("lagataar padhai").assertIsDisplayed()
         rule.onNodeWithText("ML Lab champion").performScrollTo().assertIsDisplayed()

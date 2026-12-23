@@ -60,9 +60,11 @@ app uses, and fails if a lesson breaks or an answer in a file is wrong (`--write
 
 ## Updates for installed apps
 
-The app is not on Play yet, so it updates itself. When the phone is online, a release build reads `update.json` from
-this repo's `main` branch. If that names a newer version, the home screen shows a card; "Update karo" downloads the
-APK from the GitHub release, checks its SHA-256, and hands it to Android's installer. Code and progress are kept.
+The app is not on Play yet, so it updates itself. The home screen has one button, "Update check karo". It reads
+`update.json` from this repo's `main` branch, or from a public mirror if a network blocks that address. If that names a
+newer version, the app downloads the APK from the GitHub release, checks its SHA-256, and hands it to Android's
+installer, which asks the learner. Code and progress are kept. The app never looks by itself (the owner's choice,
+23 Dec 2026), so learners must be told when there is something new.
 
 To publish an update: raise `appVersionCode` and `appVersionName` in `gradle.properties`, merge to `main`, then
 

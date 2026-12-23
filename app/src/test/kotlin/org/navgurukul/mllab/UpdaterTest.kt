@@ -23,42 +23,55 @@ class UpdaterTest {
         """{"versionCode":$code,"versionName":"9.9","apk":"$link","sha256":"$hash","size":${apk.size},"notes":"Naye lessons"}"""
 
     private fun updater(json: String, served: ByteArray = apk) =
-        Updater(RuntimeEnvironment.getApplication(), "https://x/update.json", current = 3) { url ->
+        Updater(RuntimeEnvironment.getApplication(), listOf("https://x/update.json"), current = 3) { url ->
             ByteArrayInputStream(if (url.endsWith("update.json")) json.toByteArray() else served)
         }
 
+    private fun Updater.found() = (check() as? Updater.Result.Newer)?.update
+
+    @Test fun asksTheNextAddressWhenOneIsBlocked() {
+        val asked = mutableListOf<String>()
+        fun with(open: (String) -> String) = Updater(RuntimeEnvironment.getApplication(), listOf("a", "b"), 3) { asked += it; ByteArrayInputStream(open(it).toByteArray()) }
+        assertEquals("9.9", with { if (it == "a") throw IOException("blocked") else json(4) }.found()!!.versionName)
+        assertEquals("9.9", with { if (it == "a") "<html>sign in to the Wi-Fi</html>" else json(4) }.found()!!.versionName)
+        asked.clear()
+        assertEquals(Updater.Result.UpToDate, with { json(3) }.check())
+        assertEquals("the first answer is enough", listOf("a"), asked)
+        assertEquals(Updater.Result.Unreachable, with { throw IOException("offline") }.check())
+    }
+
     @Test fun offersOnlyANewerVersion() {
-        assertEquals("9.9", updater(json(4)).check()!!.versionName)
-        assertEquals("Naye lessons", updater(json(4)).check()!!.notes)
-        assertNull(updater(json(3)).check())
-        assertNull(updater(json(2)).check())
+        assertEquals("9.9", updater(json(4)).found()!!.versionName)
+        assertEquals("Naye lessons", updater(json(4)).found()!!.notes)
+        assertNull(updater(json(3)).found())
+        assertNull(updater(json(2)).found())
     }
 
     @Test fun ignoresWhatItCannotTrust() {
-        assertNull(updater("not json").check())
-        assertNull(updater("""{"versionCode":9}""").check())
-        assertNull(updater(json(4, link = "http://x/app.apk")).check())
-        assertNull(updater(json(4, hash = "abc")).check())
-        assertNull(Updater(RuntimeEnvironment.getApplication(), "https://x/update.json", 3) { throw IOException("offline") }.check())
-        assertNull(Updater(RuntimeEnvironment.getApplication(), "", 3) { throw AssertionError("must not ask") }.check())
+        assertNull(updater("not json").found())
+        assertNull(updater("""{"versionCode":9}""").found())
+        assertNull(updater(json(4, link = "http://x/app.apk")).found())
+        assertNull(updater(json(4, hash = "abc")).found())
+        assertNull(Updater(RuntimeEnvironment.getApplication(), listOf("https://x/update.json"), 3) { throw IOException("offline") }.found())
+        assertNull(Updater(RuntimeEnvironment.getApplication(), emptyList(), 3) { throw AssertionError("must not ask") }.found())
     }
 
     @Test fun downloadsAndChecksTheFile() {
         val good = updater(json(4))
         var seen = 0L
-        val file = good.download(good.check()!!, { seen = it }, { true })
+        val file = good.download(good.found()!!, { seen = it }, { true })
         assertTrue(file.readBytes().contentEquals(apk))
         assertEquals(apk.size.toLong(), seen)
         // A second call does not download again.
-        val again = Updater(RuntimeEnvironment.getApplication(), "https://x/update.json", 3) { url ->
+        val again = Updater(RuntimeEnvironment.getApplication(), listOf("https://x/update.json"), 3) { url ->
             if (url.endsWith(".apk")) throw AssertionError("downloaded twice") else ByteArrayInputStream(json(4).toByteArray())
         }
-        assertEquals(file, again.download(again.check()!!, {}, { true }))
+        assertEquals(file, again.download(again.found()!!, {}, { true }))
     }
 
     @Test fun aDamagedDownloadIsThrownAway() {
         val bad = updater(json(4), served = apk.copyOf().also { it[5] = 1 })
-        val update = bad.check()!!
+        val update = bad.found()!!
         assertThrows(IOException::class.java) { bad.download(update, {}, { true }) }
         assertTrue(!File(RuntimeEnvironment.getApplication().cacheDir, "updates/ML-Lab.apk").exists())
     }

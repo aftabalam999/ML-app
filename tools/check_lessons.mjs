@@ -31,6 +31,7 @@ async function run(code, watch = []) {
 const catalog = JSON.parse(fs.readFileSync(assets + "/courses.json"));
 const slugs = catalog.tracks.flatMap((t) => t.sections.flatMap((s) => s.lessons));
 const problems = [], ids = new Set();
+let checked = 0;
 for (const slug of slugs) {
   const file = `${assets}/lessons/${slug}.json`;
   const lesson = JSON.parse(fs.readFileSync(file));
@@ -43,6 +44,16 @@ for (const slug of slugs) {
     if (!r.ok) bad(`cell ${cell.id}: ${r.name}: ${r.message} (line ${r.line})`);
     else if (!r.out.trim()) bad(`cell ${cell.id} prints nothing`);
     if (process.argv.includes("--show")) console.log(`--- ${slug} ${cell.id}\n${r.out.trimEnd()}`);
+  }
+  // Quiz: the right option comes first; where a question has `check`, Python must print exactly that option.
+  if (lesson.quiz?.length !== 4) bad(`has ${lesson.quiz?.length ?? 0} quiz questions, not 4`);
+  for (const [i, q] of (lesson.quiz ?? []).entries()) {
+    if (q.options.length < 3 || new Set(q.options).size !== q.options.length) bad(`quiz ${i + 1}: needs 3 different options`);
+    if (!q.why) bad(`quiz ${i + 1}: has no why`);
+    if (!q.check) continue;
+    const r = await run(`print(${q.check})`);
+    if (r.out.trim() !== q.options[0]) bad(`quiz ${i + 1}: Python gives "${r.out.trim() || r.message}", the right option says "${q.options[0]}"`);
+    checked++;
   }
   const c = lesson.challenge, tolerance = c.tolerance ?? 0.5;
   let r = await run(c.code, [c.watch]);
@@ -60,5 +71,5 @@ for (const slug of slugs) {
 const loaded = Object.keys(py.loadedPackages).map((n) => py.lockfile?.packages?.[n]?.file_name).filter(Boolean);
 for (const f of loaded) if (!shipped.has(f)) problems.push(`a lesson imports ${f}, which the app does not download`);
 for (const f of fs.readdirSync(assets + "/lessons")) if (!slugs.includes(f.replace(".json", ""))) problems.push(`${f} is not in courses.json`);
-console.log(problems.length ? "\nPROBLEMS\n" + problems.join("\n") : `\nall ${slugs.length} lessons pass`);
+console.log(problems.length ? "\nPROBLEMS\n" + problems.join("\n") : `\nall ${slugs.length} lessons pass (${checked} quiz answers worked out by Python)`);
 process.exit(problems.length ? 1 : 0);

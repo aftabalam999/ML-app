@@ -78,6 +78,44 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "Boosting mein naya ped kya karta hai?",
+      "options": [
+        "Pichhle pedon ki galti sudharta hai",
+        "Shuru se alag seekhta hai",
+        "Purane ped hata deta hai"
+      ],
+      "why": "Isliye ped ek ke baad ek bante hain."
+    },
+    {
+      "text": "Random forest aur boosting mein bada fark?",
+      "options": [
+        "Forest mein ped alag-alag, boosting mein ek ke baad ek",
+        "Forest mein ped nahi hote",
+        "Dono ek hi cheez hain"
+      ],
+      "why": "Boosting ka har ped pichhle par tika hota hai."
+    },
+    {
+      "text": "Learning rate chhota rakhein toh?",
+      "options": [
+        "Zyada ped chahiye honge",
+        "Kam ped chahiye honge",
+        "Ped ki zaroorat nahi"
+      ],
+      "why": "Har ped kam sudhaar karta hai."
+    },
+    {
+      "text": "Is lesson mein pedon ki ginti 1 se 60 karne par test error?",
+      "options": [
+        "Ghat gaya",
+        "Badh gaya",
+        "Wahi raha"
+      ],
+      "why": "45.92 se ghat kar 2.69 ho gaya."
+    }
+  ],
   "cells": [
     {
       "id": "c1",

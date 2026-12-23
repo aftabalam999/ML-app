@@ -113,6 +113,44 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "Train error 0.3, test error 917. Yeh kya hai?",
+      "options": [
+        "Overfitting",
+        "Underfitting",
+        "Sahi model"
+      ],
+      "why": "Train par bahut achha, test par bahut kharab: model ne rat liya."
+    },
+    {
+      "text": "Underfitting mein kya hota hai?",
+      "options": [
+        "Train aur test dono kharab",
+        "Sirf test kharab",
+        "Dono bahut achhe"
+      ],
+      "why": "Model itna seedha hai ki pattern pakad hi nahi pata."
+    },
+    {
+      "text": "Kis model ko chunna chahiye?",
+      "options": [
+        "Jiska test error sabse kam ho",
+        "Jiska train error sabse kam ho",
+        "Jo sabse tedha ho"
+      ],
+      "why": "Asli kaam naye data par hota hai."
+    },
+    {
+      "text": "Overfitting kam karne ka ek tareeka?",
+      "options": [
+        "Zyada data ya seedha model lena",
+        "Degree aur badhana",
+        "Test data ko train mein milana"
+      ],
+      "why": "Test data ko train mein milane se jaanch hi jhoothi ho jaati hai."
+    }
+  ],
   "cells": [
     {
       "id": "c1",

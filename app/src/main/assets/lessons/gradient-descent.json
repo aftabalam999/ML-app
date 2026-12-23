@@ -72,6 +72,44 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "Gradient descent har step mein kya karta hai?",
+      "options": [
+        "Error ghatne ki taraf thoda badhta hai",
+        "Naya data laata hai",
+        "Seedha sabse achha jawab deta hai"
+      ],
+      "why": "Chhote-chhote kadam, baar-baar."
+    },
+    {
+      "text": "Learning rate bahut bada ho toh?",
+      "options": [
+        "Error badh sakta hai",
+        "Model aur sahi ho jaata hai",
+        "Kuch nahi badalta"
+      ],
+      "why": "Model sahi jagah ke upar se kood jaata hai."
+    },
+    {
+      "text": "Learning rate bahut chhota ho toh?",
+      "options": [
+        "Seekhna bahut dheema hota hai",
+        "Error turant 0 ho jaata hai",
+        "Error badhta hai"
+      ],
+      "why": "Har kadam itna chhota hota hai ki bahut steps lagte hain."
+    },
+    {
+      "text": "Shuru aur baad ke steps mein kya fark dikhta hai?",
+      "options": [
+        "Shuru mein error tezi se girta hai, baad mein dheere",
+        "Error hamesha barabar girta hai",
+        "Baad mein tezi se girta hai"
+      ],
+      "why": "Jaise-jaise sahi jagah paas aati hai, kadam chhote hote jaate hain."
+    }
+  ],
   "cells": [
     {
       "id": "c1",

@@ -88,6 +88,46 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "price = 45 likhne ka kya matlab hai?",
+      "options": [
+        "price naam mein 45 rakh do",
+        "Check karo ki price 45 hai ya nahi",
+        "Screen par 45 dikhao"
+      ],
+      "why": "Ek = value rakhta hai. Check karne ke liye == lagta hai."
+    },
+    {
+      "text": "3 ** 2 ka jawab kya hai?",
+      "options": [
+        "9",
+        "6",
+        "5"
+      ],
+      "why": "** power hai: 3 x 3 = 9.",
+      "check": "3 ** 2"
+    },
+    {
+      "text": "Inme se kaun sa naam variable ke liye sahi hai?",
+      "options": [
+        "house_price",
+        "house price",
+        "2price"
+      ],
+      "why": "Naam mein space nahi hota, aur naam number se shuru nahi hota."
+    },
+    {
+      "text": "age = 19 ke baad print(age + 1) kya dikhayega?",
+      "options": [
+        "20",
+        "191",
+        "age + 1"
+      ],
+      "why": "Python age ki jagah 19 rakhta hai: 19 + 1 = 20.",
+      "check": "19 + 1"
+    }
+  ],
   "cells": [
     {
       "id": "c1",

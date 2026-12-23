@@ -14,7 +14,7 @@ data class Challenge(val cell: Cell, val answer: Double, val tolerance: Double, 
  */
 data class Lesson(
     val id: Int, val slug: String, val title: String, val cards: List<Card>, val points: Points?,
-    val cells: List<Cell>, val challenge: Challenge, val pythonJson: String,
+    val quiz: List<Question>, val cells: List<Cell>, val challenge: Challenge, val pythonJson: String,
 ) {
     companion object {
         fun parse(slug: String, json: String): Lesson {
@@ -27,6 +27,12 @@ data class Lesson(
                 title = root.getString("title"),
                 cards = root.optJSONArray("cards")?.let { a -> List(a.length()) { card(a.getJSONObject(it)) } }.orEmpty(),
                 points = if (root.optString("visual") == "house") Points(data.getJSONArray("sizes").doubles(), data.getJSONArray("prices").doubles()) else null,
+                quiz = root.optJSONArray("quiz")?.let { a ->
+                    List(a.length()) { i ->
+                        val q = a.getJSONObject(i)
+                        Question(q.getString("text"), q.getJSONArray("options").let { o -> List(o.length()) { o.getString(it) } }, q.optString("why"))
+                    }
+                }.orEmpty(),
                 cells = root.getJSONArray("cells").let { a -> List(a.length()) { cell(a.getJSONObject(it)) } },
                 challenge = Challenge(cell(challenge), challenge.getDouble("answer"), challenge.optDouble("tolerance", 0.5), challenge.optString("hint"), challenge.optString("success")),
                 // Python gets only the data, not the solution.

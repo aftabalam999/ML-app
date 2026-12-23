@@ -104,6 +104,44 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "SVM kaun si line chunta hai?",
+      "options": [
+        "Jo dono groups se sabse door ho",
+        "Jo sabse chhoti ho",
+        "Jo pehle dot se guzre"
+      ],
+      "why": "Dono ke beech sabse chaudi sadak."
+    },
+    {
+      "text": "Support vectors kaun hain?",
+      "options": [
+        "Sadak ke kinare wale examples",
+        "Saare examples",
+        "Galat examples"
+      ],
+      "why": "Line sirf inhi par tiki hoti hai."
+    },
+    {
+      "text": "Ek group beech mein, doosra charon taraf. Kaun sa kernel?",
+      "options": [
+        "rbf",
+        "linear",
+        "Koi nahi"
+      ],
+      "why": "Seedhi line gol ghere ko alag nahi kar sakti."
+    },
+    {
+      "text": "Support vectors ke alawa baaki examples hata dein toh?",
+      "options": [
+        "Line wahi rahegi",
+        "Line gayab ho jaayegi",
+        "Line ulti ho jaayegi"
+      ],
+      "why": "Baaki examples line tay karne mein kaam nahi aate."
+    }
+  ],
   "cells": [
     {
       "id": "c1",

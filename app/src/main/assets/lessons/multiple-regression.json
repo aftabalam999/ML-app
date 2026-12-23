@@ -105,6 +105,44 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "Multiple regression mein kya zyada hota hai?",
+      "options": [
+        "Features",
+        "Labels",
+        "Models"
+      ],
+      "why": "Ek hi label ka andaza kai features se lagate hain."
+    },
+    {
+      "text": "Umar ka coefficient -0.9 hai. Matlab?",
+      "options": [
+        "Ghar purana hone par keemat ghatti hai",
+        "Ghar purana hone par keemat badhti hai",
+        "Umar ka koi asar nahi"
+      ],
+      "why": "Minus ka matlab ulta rishta hai."
+    },
+    {
+      "text": "3 features hain. Model kitne coefficients seekhega?",
+      "options": [
+        "3",
+        "1",
+        "9"
+      ],
+      "why": "Har feature ka apna ek coefficient, aur alag se ek intercept."
+    },
+    {
+      "text": "Coefficient ka matlab kab sahi baithta hai?",
+      "options": [
+        "Jab baaki features wahi rahein",
+        "Jab sab features ek saath badlein",
+        "Jab data na ho"
+      ],
+      "why": "Woh sirf us ek feature ka asar batata hai."
+    }
+  ],
   "cells": [
     {
       "id": "c1",

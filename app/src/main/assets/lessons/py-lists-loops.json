@@ -78,6 +78,46 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "prices = [22, 27, 36]. prices[0] kya dega?",
+      "options": [
+        "22",
+        "27",
+        "36"
+      ],
+      "why": "Ginti 0 se shuru hoti hai, isliye pehli value index 0 par hai.",
+      "check": "[22, 27, 36][0]"
+    },
+    {
+      "text": "len([22, 27, 36, 38]) kya dega?",
+      "options": [
+        "4",
+        "38",
+        "3"
+      ],
+      "why": "len ginti batata hai ki list mein kitni values hain.",
+      "check": "len([22, 27, 36, 38])"
+    },
+    {
+      "text": "prices ki sabse aakhri value kaise milegi?",
+      "options": [
+        "prices[-1]",
+        "prices[last]",
+        "prices[len]"
+      ],
+      "why": "-1 peeche se pehli, yaani aakhri value hai."
+    },
+    {
+      "text": "Loop ke andar ki line kaise pehchani jaati hai?",
+      "options": [
+        "Woh 4 space aage likhi hoti hai",
+        "Uske aakhir mein : hota hai",
+        "Woh bracket mein hoti hai"
+      ],
+      "why": "Python khaali jagah dekh kar samajhta hai ki kaun si line loop ka hissa hai."
+    }
+  ],
   "cells": [
     {
       "id": "c1",

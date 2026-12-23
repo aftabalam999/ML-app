@@ -106,6 +106,45 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "Naive Bayes faisla kis par karta hai?",
+      "options": [
+        "Chance (probability) par",
+        "Doori par",
+        "Sawaalon ke ped par"
+      ],
+      "why": "Woh dekhta hai ki aisi values kis group mein zyada milti hain."
+    },
+    {
+      "text": "'Naive' kyun kehte hain?",
+      "options": [
+        "Woh features ko ek doosre se alag maanta hai",
+        "Woh hamesha galat hota hai",
+        "Use naye log banate hain"
+      ],
+      "why": "Yeh baat poori sach nahi hoti, par model phir bhi aksar kaam karta hai."
+    },
+    {
+      "text": "aam message ka chance 0.127 hai. Spam ka?",
+      "options": [
+        "0.873",
+        "0.127",
+        "1.127"
+      ],
+      "why": "Do hi groups hain, isliye dono ka jod 1 hota hai.",
+      "check": "round(1 - 0.127, 3)"
+    },
+    {
+      "text": "Iski ek khoobi?",
+      "options": [
+        "Bahut tez aur kam data mein bhi chalta hai",
+        "Kabhi galti nahi karta",
+        "Use data nahi chahiye"
+      ],
+      "why": "Isiliye spam pakadne mein yeh purana saathi hai."
+    }
+  ],
   "cells": [
     {
       "id": "c1",

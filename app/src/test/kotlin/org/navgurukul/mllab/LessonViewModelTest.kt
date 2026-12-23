@@ -72,12 +72,67 @@ class LessonViewModelTest {
         assertEquals(LabState.Off, vm.labState)
     }
 
-    @Test fun stopWorksWhilePythonIsStillStarting() {
+    /** A view model that believes Python is downloaded. */
+    private fun readyToRun(): LessonViewModel {
         // Stand-ins of the right size, so the lab counts as downloaded.
         val dir = File(RuntimeEnvironment.getApplication().noBackupFilesDir, "codelab/${JSONObject(File("src/main/assets/codelab.json").readText()).getString("version")}")
         dir.mkdirs()
         vm.lab.files.forEach { RandomAccessFile(File(dir, it.name), "rw").use { f -> f.setLength(it.size) } }
-        val ready = LessonViewModel(RuntimeEnvironment.getApplication()).also { it.open(it.houses()) }
+        return LessonViewModel(RuntimeEnvironment.getApplication()).also { it.open(it.houses()) }
+    }
+
+    @Test fun aLaterCellFirstRunsTheEarlierOnesItNeeds() {
+        val vm = readyToRun()
+        val (first, second) = vm.catalog.tracks[1].lessons.first { it.slug == "knn" }.also(vm::open).cells
+        vm.run(second)
+        vm.onReady(10)
+        assertEquals("the skipped cell goes first", first.id, vm.runningCell)
+        vm.onDone(1, 5, 30, emptyMap())
+        assertEquals(second.id, vm.runningCell)
+        vm.onDone(2, 5, 30, emptyMap())
+        assertNull(vm.runningCell)
+        vm.run(second)
+        assertEquals("not again while Python remembers it", second.id, vm.runningCell)
+        vm.onDone(3, 5, 30, emptyMap())
+
+        // Stop starts a new Python, which has forgotten everything.
+        vm.run(second)
+        vm.onStopped(4, timedOut = false)
+        vm.onReady(10)
+        vm.run(second)
+        assertEquals(first.id, vm.runningCell)
+        vm.onError(5, "NameError", "name 'x' is not defined", 1)
+        assertNull("the later cell must not run after an error", vm.runningCell)
+        assertEquals("Cell 1 mein error hai.", vm.results[second.id]?.error)
+
+        // The challenge stands on its own.
+        vm.run(vm.lesson.challenge.cell)
+        assertEquals("challenge", vm.runningCell)
+    }
+
+    @Test fun quizKeepsTheBestScore() {
+        fun play(vm: LessonViewModel, right: Int) {
+            vm.restartQuiz()
+            repeat(4) { i ->
+                val q = vm.quiz.question
+                vm.quiz.pick(if (i < right) q.right else q.options.last())
+                vm.quiz.pick(q.right) // a second tap changes nothing
+                vm.nextQuestion()
+            }
+            assertTrue(vm.quiz.finished)
+            assertEquals(right, vm.quiz.score)
+        }
+        play(vm, 3)
+        play(vm, 1)
+        assertEquals(3, vm.quizBest[vm.lesson.id])
+        assertEquals("kept after a restart", 3, LessonViewModel(RuntimeEnvironment.getApplication()).quizBest[vm.lesson.id])
+        vm.restartQuiz()
+        vm.nextQuestion()
+        assertEquals("no going on without an answer", 0, vm.quiz.index)
+    }
+
+    @Test fun stopWorksWhilePythonIsStillStarting() {
+        val ready = readyToRun()
         val cell = ready.lesson.cells.first()
         ready.run(cell)
         assertEquals(LabState.Starting, ready.labState)

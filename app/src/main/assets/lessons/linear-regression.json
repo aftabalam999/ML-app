@@ -75,7 +75,8 @@
           2.6
         ],
         "highlight": 1
-      }
+      },
+      "caption": "Andaze wali line ka error 95.6 hai, sabse achhi line ka sirf 2.6."
     },
     {
       "title": "Ab tum karke dekho",
@@ -84,6 +85,45 @@
         "Samjho: dekho ki computer yeh kaam step by step kaise karta hai.",
         "Chalao: wahi kaam Python aur scikit-learn se karo."
       ]
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Slope kya batata hai?",
+      "options": [
+        "Size 1 badhne par keemat kitni badhti hai",
+        "Line kahan se shuru hoti hai",
+        "Kitne ghar hain"
+      ],
+      "why": "Line kahan se shuru hoti hai, yeh intercept batata hai."
+    },
+    {
+      "text": "Kaun si line sabse achhi hai?",
+      "options": [
+        "Jiska error sabse kam ho",
+        "Jo sabse upar ho",
+        "Jo sabse zyada dots ko chhuye"
+      ],
+      "why": "Hum poore data ka error dekhte hain, kuch dots ka nahi."
+    },
+    {
+      "text": "slope 2, intercept 5 hai. x = 10 par line ka andaza?",
+      "options": [
+        "25",
+        "17",
+        "52"
+      ],
+      "why": "2 x 10 + 5 = 25.",
+      "check": "2 * 10 + 5"
+    },
+    {
+      "text": "MSE mein galti ka square kyun lete hain?",
+      "options": [
+        "Taaki plus aur minus galtiyan ek doosre ko na kaatein",
+        "Taaki number chhota ho",
+        "Taaki line tedhi ho"
+      ],
+      "why": "Square hamesha plus hota hai, aur badi galti par zyada saza milti hai."
     }
   ],
   "data": {

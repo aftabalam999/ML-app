@@ -1,22 +1,25 @@
 package org.navgurukul.mllab
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.isImeVisible
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
@@ -41,29 +44,39 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 
-private enum class Step(val label: String) { SEE("Dekho"), UNDERSTAND("Samjho"), READ("Padho"), RUN("Chalao"), DO("Karo") }
+private enum class Step(val label: String) { SEE("Dekho"), UNDERSTAND("Samjho"), READ("Padho"), QUIZ("Quiz"), RUN("Chalao"), DO("Karo") }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun LessonScreen(vm: LessonViewModel) {
     val points = vm.lesson.points
-    val steps = if (points != null) listOf(Step.READ, Step.SEE, Step.UNDERSTAND, Step.RUN, Step.DO) else listOf(Step.READ, Step.RUN, Step.DO)
+    val steps = if (points != null) listOf(Step.READ, Step.SEE, Step.UNDERSTAND, Step.QUIZ, Step.RUN, Step.DO) else listOf(Step.READ, Step.QUIZ, Step.RUN, Step.DO)
     var step by rememberSaveable(vm.lesson.id) { mutableIntStateOf(0) }
-    Column(Modifier.fillMaxSize().background(Ink.page).statusBarsPadding().navigationBarsPadding().imePadding()) {
-        // The graph stays in view on every step, so the learner sees code move it. It makes room for the keyboard.
-        if (!WindowInsets.isImeVisible) {
-            TopBar(vm.lesson.title, { vm.back() }) {
-                if (points != null && steps[step] != Step.READ) Chip("Error ${errorText(vm.error)}", Ink.miss, Ink.missSoft)
-            }
-            // The graph stays in view while the learner drags, steps and runs code.
-            if (points != null && steps[step] != Step.READ) Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp).raised(26.dp).clip(RoundedCornerShape(26.dp)).background(Ink.card).padding(horizontal = 12.dp, vertical = 8.dp)) {
-                HouseChart(points, vm.line, if (steps[step] == Step.SEE) { l -> vm.line = l } else null, Modifier.fillMaxWidth().height(200.dp))
-            }
+    val graph = points != null && steps[step] in listOf(Step.SEE, Step.UNDERSTAND, Step.RUN, Step.DO)
+    val screen = LocalConfiguration.current
+    // On a phone held sideways the graph goes beside the text; above it, it would leave no room.
+    val beside = graph && screen.screenWidthDp > screen.screenHeightDp && screen.screenHeightDp < 480
+    val typing = WindowInsets.isImeVisible
+    // The bar and the graph make room for the keyboard. They come before the text, so it keeps its focus when they go.
+    val bar = @Composable { TopBar(vm.lesson.title, { vm.back() }) { if (graph) Chip("Error ${errorText(vm.error)}", Ink.miss, Ink.missSoft) } }
+    val chart = @Composable { modifier: Modifier ->
+        if (points != null) Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp).raised(26.dp).clip(RoundedCornerShape(26.dp)).background(Ink.card).padding(horizontal = 12.dp, vertical = 8.dp)) {
+            HouseChart(points, vm.line, if (steps[step] == Step.SEE) { l -> vm.line = l } else null, modifier.fillMaxWidth())
+        }
+    }
+    Row(Modifier.fillMaxSize().background(Ink.page).safeDrawingPadding()) {
+      if (beside && !typing) Column(Modifier.weight(1f).fillMaxHeight()) { bar(); chart(Modifier.fillMaxHeight()) }
+      Column(Modifier.weight(1f).fillMaxHeight()) {
+        if (!beside && !typing) {
+            bar()
+            if (graph) chart(Modifier.height(200.dp))
         }
         PillTabs(steps.map { it.label }, step) { i ->
             step = i
@@ -77,8 +90,9 @@ fun LessonScreen(vm: LessonViewModel) {
                 Step.UNDERSTAND -> Panel { Understand(vm) }
                 Step.READ -> {
                     vm.lesson.cards.forEachIndexed { i, card -> CardView(card, Ink.tints[i % Ink.tints.size]) }
-                    MainButton(if (points != null) "Ab graph ke saath khelo" else "Ab code chalao") { step += 1 }
+                    MainButton(if (points != null) "Ab graph ke saath khelo" else "Ab chhota quiz") { step += 1 }
                 }
+                Step.QUIZ -> QuizStep(vm) { step += 1 }
                 Step.RUN -> {
                     Download(vm)
                     vm.lesson.cells.forEach { CodeCell(vm, it) }
@@ -102,6 +116,7 @@ fun LessonScreen(vm: LessonViewModel) {
                 }
             }
         }
+      }
     }
     if (vm.askDownload) AlertDialog(
         onDismissRequest = vm::cancelAsk,
@@ -128,10 +143,11 @@ private fun See(vm: LessonViewModel) {
     Slider(vm.line.intercept.toFloat(), { vm.line = vm.line.copy(intercept = it.toDouble()) }, Modifier.semantics { contentDescription = "Intercept" }, valueRange = -60f..100f)
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Understand(vm: LessonViewModel) {
     Body("Computer line ko ek jhatke mein nahi dhoondta. Har step mein woh dekhta hai ki error kis taraf ghatega, aur line ko thoda us taraf le jaata hai. Ise gradient descent kehte hain.")
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Button({ vm.descend(1) }) { Text("Next") }
         OutlinedButton({ vm.descend(10) }) { Text("10 steps") }
         TextButton(vm::restartDescent) { Text("Shuru se") }
@@ -167,6 +183,47 @@ private fun Report(vm: LessonViewModel) {
     if (open) {
         SelectionContainer { Text(vm.report(), style = MaterialTheme.typography.bodyMedium) }
         OutlinedButton({ clipboard.setText(AnnotatedString(vm.report())) }) { Text("Copy report") }
+    }
+}
+
+@Composable
+private fun QuizStep(vm: LessonViewModel, onNext: () -> Unit) {
+    val quiz = vm.quiz
+    if (quiz.finished) {
+        val all = quiz.score == quiz.questions.size
+        Feedback("${quiz.score} / ${quiz.questions.size} sahi", if (all) "Sab sahi! Ab code chalane ka time hai." else "Achhi koshish. Cards dobara dekh kar phir khel sakte ho.", if (all) Ink.good else Ink.brandDeep, if (all) Ink.goodSoft else Ink.brandSoft, happy = true)
+        MainButton("Ab code chalao", onClick = onNext)
+        TextButton(vm::restartQuiz, Modifier.fillMaxWidth()) { Text("Quiz dobara khelo") }
+        return
+    }
+    val picked = quiz.picked
+    Progress((quiz.index + if (picked != null) 1 else 0).toFloat() / quiz.questions.size, Ink.brand)
+    Panel {
+        Label("Sawaal ${quiz.index + 1} / ${quiz.questions.size}")
+        Text(quiz.question.text, style = MaterialTheme.typography.titleMedium)
+        quiz.options.forEach { option ->
+            val right = option == quiz.question.right
+            val (back, front) = when {
+                picked == null -> Ink.brandSoft to Ink.text
+                right -> Ink.goodSoft to Ink.good
+                option == picked -> Ink.missSoft to Ink.miss
+                else -> Ink.page to Ink.soft
+            }
+            // Colour is not the only sign: the result is also written on the option.
+            Row(
+                Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(RoundedCornerShape(18.dp)).background(back).clickable(picked == null, role = Role.Button) { quiz.pick(option) }.padding(horizontal = 16.dp, vertical = 12.dp),
+                Arrangement.spacedBy(8.dp), Alignment.CenterVertically,
+            ) {
+                Text(option, Modifier.weight(1f), color = front, style = MaterialTheme.typography.bodyLarge)
+                if (picked != null && right) Tick(Ink.good, Modifier.size(18.dp).semantics { contentDescription = "Sahi jawab" })
+                if (option == picked && !right) Text("Galat", color = Ink.miss, style = MaterialTheme.typography.labelLarge)
+            }
+        }
+    }
+    if (picked != null) {
+        val right = picked == quiz.question.right
+        Feedback(if (right) "Sahi!" else "Yeh nahi.", quiz.question.why, if (right) Ink.good else Ink.miss, if (right) Ink.goodSoft else Ink.missSoft)
+        MainButton(if (quiz.index == quiz.questions.lastIndex) "Nateeja dekho" else "Agla sawaal", onClick = vm::nextQuestion)
     }
 }
 

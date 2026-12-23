@@ -81,6 +81,45 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "Ghar ki keemat ka andaza lagana hai. Label kya hai?",
+      "options": [
+        "keemat",
+        "size",
+        "kamre"
+      ],
+      "why": "Jis cheez ka andaza lagana hai wahi label hai."
+    },
+    {
+      "text": "X mein kya rakhte hain?",
+      "options": [
+        "Features ka table",
+        "Sahi jawab",
+        "Model"
+      ],
+      "why": "X features hain, y label."
+    },
+    {
+      "text": "Ek ghar ke liye bhi [[1000]] mein do bracket kyun?",
+      "options": [
+        "Kyunki X hamesha table hota hai",
+        "Kyunki 1000 bada number hai",
+        "Yeh sirf style hai"
+      ],
+      "why": "Bahar wala bracket rows ki list hai, andar wala ek row."
+    },
+    {
+      "text": "students = [[5, 80, 7], [2, 60, 5]]. Isme kitne examples hain?",
+      "options": [
+        "2",
+        "3",
+        "6"
+      ],
+      "why": "Har andar wali list ek row, yaani ek example hai.",
+      "check": "len([[5, 80, 7], [2, 60, 5]])"
+    }
+  ],
   "cells": [
     {
       "id": "c1",

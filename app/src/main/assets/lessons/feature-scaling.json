@@ -89,6 +89,44 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "StandardScaler ke baad column ka average kya hota hai?",
+      "options": [
+        "0",
+        "1",
+        "100"
+      ],
+      "why": "Average 0 aur failaav 1."
+    },
+    {
+      "text": "Kis model ko scaling ki sabse zyada zaroorat hai?",
+      "options": [
+        "KNN",
+        "Decision tree",
+        "Random forest"
+      ],
+      "why": "KNN doori naapta hai. Trees ek waqt par ek hi feature dekhte hain."
+    },
+    {
+      "text": "Scaler ko kis data par fit karte hain?",
+      "options": [
+        "Sirf train",
+        "Sirf test",
+        "Dono par"
+      ],
+      "why": "Warna test ki jaankari model tak pahunch jaati hai."
+    },
+    {
+      "text": "Bina scaling ke KNN size aur kamre mein kise zyada maanega?",
+      "options": [
+        "Size ko",
+        "Kamron ko",
+        "Dono ko barabar"
+      ],
+      "why": "Size hazaaron mein hai, isliye doori par wahi haavi ho jaata hai."
+    }
+  ],
   "cells": [
     {
       "id": "c1",

@@ -164,7 +164,7 @@ fun LessonsScreen(vm: LessonViewModel, track: Track) {
                     Label(section.title, color)
                     section.lessons.forEachIndexed { i, lesson ->
                         number++
-                        LessonRow(number, lesson, color, lesson.id in vm.done, lesson == here, last = i == section.lessons.lastIndex) { vm.open(lesson) }
+                        LessonRow(number, lesson, color, lesson.id in vm.done, vm.quizBest[lesson.id], lesson == here, last = i == section.lessons.lastIndex) { vm.open(lesson) }
                     }
                 }
             }
@@ -174,7 +174,7 @@ fun LessonsScreen(vm: LessonViewModel, track: Track) {
 
 /** One stop on the path through a section: a numbered circle joined to the next one. Every lesson can be opened. */
 @Composable
-private fun LessonRow(number: Int, lesson: Lesson, color: Color, done: Boolean, here: Boolean, last: Boolean, onClick: () -> Unit) =
+private fun LessonRow(number: Int, lesson: Lesson, color: Color, done: Boolean, quiz: Int?, here: Boolean, last: Boolean, onClick: () -> Unit) =
     Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).clickable(onClick = onClick).height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp)) {
         Column(Modifier.width(52.dp).fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
             Box(Modifier.size(52.dp)) {
@@ -196,6 +196,7 @@ private fun LessonRow(number: Int, lesson: Lesson, color: Color, done: Boolean, 
                 Text(lesson.title, style = MaterialTheme.typography.titleMedium)
                 if (done) Text("Ho gaya", color = Ink.good, style = MaterialTheme.typography.labelLarge.copy(fontSize = MaterialTheme.typography.bodyMedium.fontSize))
                 else if (here) Text("Tum yahan ho", color = color, style = MaterialTheme.typography.labelLarge.copy(fontSize = MaterialTheme.typography.bodyMedium.fontSize))
+                if (quiz != null) Text("Quiz: $quiz / ${lesson.quiz.size}", color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
             }
             Chevron()
         }

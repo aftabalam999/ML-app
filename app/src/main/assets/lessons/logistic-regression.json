@@ -86,6 +86,44 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "Logistic regression kis kaam ka model hai?",
+      "options": [
+        "Classification",
+        "Regression",
+        "Data saaf karna"
+      ],
+      "why": "Naam se dhokha mat khao: jawab ek group hota hai."
+    },
+    {
+      "text": "S jaisa curve kya deta hai?",
+      "options": [
+        "0 aur 1 ke beech ki probability",
+        "Koi bhi number",
+        "Sirf 0"
+      ],
+      "why": "Score chahe jitna bada ho, probability 0 se 1 ke beech rehti hai."
+    },
+    {
+      "text": "Pass hone ki probability 0.61 hai. predict() kya bolega?",
+      "options": [
+        "Pass",
+        "Fail",
+        "Kuch nahi"
+      ],
+      "why": "0.5 se upar matlab pass."
+    },
+    {
+      "text": "Probability jaanne ke liye kya likhte hain?",
+      "options": [
+        "predict_proba()",
+        "predict()",
+        "fit()"
+      ],
+      "why": "predict() sirf group batata hai."
+    }
+  ],
   "cells": [
     {
       "id": "c1",

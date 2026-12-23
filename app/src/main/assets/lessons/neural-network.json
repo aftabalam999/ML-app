@@ -69,7 +69,8 @@
           1,
           1
         ]
-      }
+      },
+      "caption": "Narangi dots upar-baayein aur neeche-daayein hain, neele dots baaki do kono mein."
     },
     {
       "title": "Hidden layer ka kamaal",
@@ -94,6 +95,45 @@
         "Zyada neurons: zyada tedhe pattern, par ratne ka khatra bhi.",
         "Neural network ko scaling aur zyada data chahiye."
       ]
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Neuron kya karta hai?",
+      "options": [
+        "Inputs ko weights se guna karke jodta hai",
+        "Data saaf karta hai",
+        "Sawaal poochta hai"
+      ],
+      "why": "Phir nateeja aage bhejta hai."
+    },
+    {
+      "text": "Hidden layer kyun chahiye?",
+      "options": [
+        "Tedhe-medhe pattern seekhne ke liye",
+        "Data chhupane ke liye",
+        "Model chhota karne ke liye"
+      ],
+      "why": "Iske bina network seedhi line jaisa hi reh jaata hai."
+    },
+    {
+      "text": "3 inputs aur 5 neurons ke beech kitne weights?",
+      "options": [
+        "15",
+        "8",
+        "5"
+      ],
+      "why": "Har input har neuron se juda hai: 3 x 5 = 15.",
+      "check": "3 * 5"
+    },
+    {
+      "text": "Neural network kaise seekhta hai?",
+      "options": [
+        "Gradient descent se",
+        "Vote se",
+        "Padosi dekh kar"
+      ],
+      "why": "Wahi tareeka jo tumne pehle dekha, bas weights bahut saare."
     }
   ],
   "cells": [

@@ -90,6 +90,45 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "Dictionary mein value kaise dhoondhte hain?",
+      "options": [
+        "Key ke naam se",
+        "Index number se",
+        "Value ke size se"
+      ],
+      "why": "Isiliye house[\"size\"] likhte hain, house[0] nahi."
+    },
+    {
+      "text": "house = {\"size\": 1200, \"rooms\": 3}. house[\"rooms\"] kya dega?",
+      "options": [
+        "3",
+        "1200",
+        "rooms"
+      ],
+      "why": "rooms key ke saamne 3 rakha hai.",
+      "check": "{'size': 1200, 'rooms': 3}['rooms']"
+    },
+    {
+      "text": "house mein nayi key price kaise jodenge?",
+      "options": [
+        "house[\"price\"] = 50",
+        "house.add(50)",
+        "price = 50"
+      ],
+      "why": "Nayi key par value rakhte hi woh jud jaati hai."
+    },
+    {
+      "text": "Jo key hai hi nahi, use maangne par kya hota hai?",
+      "options": [
+        "KeyError",
+        "0 milta hai",
+        "Khaali text milta hai"
+      ],
+      "why": "Python bata deta hai ki yeh key dictionary mein nahi hai."
+    }
+  ],
   "cells": [
     {
       "id": "c1",

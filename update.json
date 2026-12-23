@@ -1,8 +1,8 @@
 {
-  "versionCode": 8,
-  "versionName": "0.8",
-  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v8/ML-Lab-0.8.apk",
-  "sha256": "e3b8069d9323b1f23b2618dc0cf80e126aaef23be9a551798dbea0071e86558d",
+  "versionCode": 9,
+  "versionName": "0.9",
+  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v9/ML-Lab-0.9.apk",
+  "sha256": "7a155e633975aae77c64c553a86d0a8f31a43af1a5904c2aa3c8b5eeb2bef686",
   "size": 2281364,
-  "notes": "Update ke liye ab ek hi button: home par Update check karo."
+  "notes": "Streak ab home par sabse upar, aur badges milte hi apne aap khulte hain."
 }

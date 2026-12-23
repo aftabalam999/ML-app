@@ -38,4 +38,6 @@ PY
 git add update.json
 git commit -q -m "Release $name: tell installed apps about the update"
 git push -q
-echo "Released $name (version $code). Installed apps will offer it the next time they open with internet."
+# The mirror that phones use when GitHub is blocked keeps old copies for hours; ask it to forget this one.
+curl -s -m 20 "https://purge.jsdelivr.net/gh/$repo@main/update.json" >/dev/null || echo "Could not refresh the mirror; it catches up by itself."
+echo "Released $name (version $code). Learners get it with \"Update check karo\" on the home screen."

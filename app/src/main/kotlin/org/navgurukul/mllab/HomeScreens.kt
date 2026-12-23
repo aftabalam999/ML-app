@@ -24,9 +24,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -91,24 +92,6 @@ fun HomeScreen(vm: LessonViewModel) {
             }
             StreakChip(vm.streak, vm::showProgress)
         }
-        vm.update?.let { update ->
-            val bytes = vm.updateBytes
-            Panel {
-                Text("Naya version aa gaya hai: ${update.versionName}", style = MaterialTheme.typography.titleMedium, color = Ink.good)
-                if (update.notes.isNotEmpty()) Text(update.notes, style = MaterialTheme.typography.bodyLarge)
-                if (bytes != null) {
-                    Text("Download ho raha hai: ${(bytes / 100_000) / 10.0} / ${(update.size / 100_000) / 10.0} MB", style = MaterialTheme.typography.bodyLarge)
-                    LinearProgressIndicator({ bytes.toFloat() / update.size }, Modifier.fillMaxWidth())
-                } else {
-                    if (vm.updateFailed) Text("Update nahi ho paya. Internet check karke dobara try karo.", color = Ink.miss, style = MaterialTheme.typography.bodyLarge)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(vm::installUpdate) { Text("Update karo") }
-                        TextButton(vm::skipUpdate) { Text("Baad mein") }
-                    }
-                    Text("Tumhara code aur progress waise hi rahenge.", color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
-                }
-            }
-        }
         // The next lesson, with Dotty looking over the card.
         vm.suggested?.let { lesson ->
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -149,10 +132,39 @@ fun HomeScreen(vm: LessonViewModel) {
                 Chevron()
             }
         }
-        Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-            TextButton({ scope.launch { vm.account.signOut(context); vm.leave() } }) { Text("Logout") }
-            Text("Version ${BuildConfig.VERSION_NAME}", color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
+        UpdatePanel(vm)
+        TextButton({ scope.launch { vm.account.signOut(context); vm.leave() } }) { Text("Logout") }
+    }
+}
+
+/** The app's version and the one button that looks for a newer one and installs it. */
+@Composable
+private fun UpdatePanel(vm: LessonViewModel) = Panel(padding = 16.dp) {
+    val found = vm.updateCheck
+    val bytes = vm.updateBytes
+    val newer = (found as? Updater.Result.Newer)?.update
+    Text("App ka version ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.titleMedium)
+    if (newer != null) {
+        Text("Naya version aa gaya hai: ${newer.versionName}", color = Ink.good, style = MaterialTheme.typography.titleMedium)
+        if (newer.notes.isNotEmpty()) Text(newer.notes, style = MaterialTheme.typography.bodyLarge)
+    }
+    if (bytes != null && newer != null) {
+        Text("Download ho raha hai: ${(bytes / 100_000) / 10.0} / ${(newer.size / 100_000) / 10.0} MB", style = MaterialTheme.typography.bodyMedium)
+        LinearProgressIndicator({ bytes.toFloat() / newer.size }, Modifier.fillMaxWidth())
+    }
+    if (!vm.updating) {
+        val failed = vm.updateFailed || found == Updater.Result.Unreachable
+        val message = when {
+            vm.updateFailed -> "Update nahi ho paya. Internet check karke dobara dabao."
+            found == Updater.Result.Unreachable -> "Check nahi ho paya. Internet check karke dobara dabao."
+            found == Updater.Result.UpToDate -> "Tumhare paas sabse naya version hai."
+            newer != null -> "Phone pooche toh Update dabao. Tumhara code aur progress waise hi rahenge."
+            else -> null
         }
+        if (message != null) Text(message, color = if (failed) Ink.miss else Ink.soft, style = MaterialTheme.typography.bodyMedium)
+    }
+    OutlinedButton(vm::checkForUpdate, Modifier.fillMaxWidth().heightIn(min = 48.dp), enabled = !vm.updating, colors = ButtonDefaults.outlinedButtonColors(contentColor = Ink.brand)) {
+        Text(if (vm.updating && newer == null) "Dekh raha hai..." else if (newer != null) "Update karo" else "Update check karo")
     }
 }
 

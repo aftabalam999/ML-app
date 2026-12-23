@@ -72,10 +72,12 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
             return (track.lessons + all).firstOrNull { it.id !in done }
         }
 
-    // Updates
+    // Updates. The app looks for one only when the learner taps the button on the home screen.
     private val updater = Updater(app)
-    /** A newer version the learner can install, or null. */
-    var update by mutableStateOf<Update?>(null)
+    /** What the last look found, or null before the first. */
+    var updateCheck by mutableStateOf<Updater.Result?>(null)
+        private set
+    var updating by mutableStateOf(false)
         private set
     /** Bytes of the update downloaded so far, or null when no download is running. */
     var updateBytes by mutableStateOf<Long?>(null)
@@ -83,28 +85,34 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     var updateFailed by mutableStateOf(false)
         private set
 
-    init {
-        viewModelScope.launch { update = withContext(Dispatchers.IO) { updater.check() } }
+    /** Looks for a newer version and, if there is one, downloads it and opens Android's installer. */
+    fun checkForUpdate() {
+        if (updating) return
+        updating = true
+        updateFailed = false
+        updateCheck = null
+        viewModelScope.launch {
+            try {
+                val result = withContext(Dispatchers.IO) { updater.check() }
+                updateCheck = result
+                if (result is Updater.Result.Newer) install(result.update)
+            } finally {
+                updateBytes = null
+                updating = false
+            }
+        }
     }
 
-    fun skipUpdate() { update = null }
-
-    fun installUpdate() {
-        val wanted = update ?: return
-        if (updateBytes != null) return
+    private suspend fun install(update: Update) {
         updateBytes = 0
-        updateFailed = false
-        viewModelScope.launch {
-            val apk = withContext(Dispatchers.IO) {
-                val job = coroutineContext
-                var shown = 0L
-                runCatching {
-                    updater.download(wanted, { bytes -> if (bytes - shown > 100_000) { shown = bytes; viewModelScope.launch { if (updateBytes != null) updateBytes = bytes } } }, { job.isActive })
-                }.getOrNull()
-            }
-            updateBytes = null
-            if (apk == null) updateFailed = true else runCatching { updater.install(apk) }.onFailure { updateFailed = true }
+        val apk = withContext(Dispatchers.IO) {
+            val job = coroutineContext
+            var shown = 0L
+            runCatching {
+                updater.download(update, { bytes -> if (bytes - shown > 100_000) { shown = bytes; viewModelScope.launch { if (updateBytes != null) updateBytes = bytes } } }, { job.isActive })
+            }.getOrNull()
         }
+        updateFailed = apk == null || runCatching { updater.install(apk) }.isFailure
     }
 
     fun enter() { if (account.signedIn) screen = Screen.Home }

@@ -21,18 +21,28 @@ data class Update(val versionCode: Int, val versionName: String, val apk: String
  */
 class Updater(
     private val context: Context,
-    private val url: String = BuildConfig.UPDATE_URL,
+    /** Addresses of update.json, best first. */
+    private val urls: List<String> = BuildConfig.UPDATE_URLS.split(' ').filter { it.isNotEmpty() },
     private val current: Int = BuildConfig.VERSION_CODE,
     private val open: (String) -> InputStream = ::httpGet,
 ) {
     private val file = File(context.cacheDir, "updates/ML-Lab.apk")
 
-    /** Blocking. Null when there is nothing newer, no internet, or update.json cannot be read. */
-    fun check(): Update? {
-        if (url.isEmpty()) return null
-        val update = runCatching { parse(open(url).bufferedReader().use { it.readText() }) }.getOrNull()
-        if (update == null || update.versionCode <= current) file.delete() // an old download is of no use now
-        return update?.takeIf { it.versionCode > current }
+    /** What a look for updates found. */
+    sealed interface Result {
+        data class Newer(val update: Update) : Result
+        data object UpToDate : Result
+        /** No address gave a readable update.json: no internet, or the network blocks them. */
+        data object Unreachable : Result
+    }
+
+    /** Blocking. Asks each address in turn until one answers. */
+    fun check(): Result {
+        val update = urls.firstNotNullOfOrNull { url -> runCatching { parse(open(url).bufferedReader().use { it.readText() }) }.getOrNull() }
+            ?: return if (urls.isEmpty()) Result.UpToDate else Result.Unreachable
+        if (update.versionCode > current) return Result.Newer(update)
+        file.delete() // an old download is of no use now
+        return Result.UpToDate
     }
 
     /** Blocking. Downloads the APK and returns it only if its SHA-256 matches update.json. */

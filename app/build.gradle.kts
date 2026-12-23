@@ -18,9 +18,10 @@ android {
     }
     buildTypes {
         // Only release builds look for updates: update.json in the repo names the newest version (tools/release.sh).
-        debug { buildConfigField("String", "UPDATE_URL", "\"\"") }
+        debug { buildConfigField("String", "UPDATE_URLS", "\"\"") }
         release {
-            buildConfigField("String", "UPDATE_URL", "\"https://raw.githubusercontent.com/aftabalam999/ML-app/main/update.json\"")
+            // Some networks in India block the first address; the second is a public mirror of the repo that can lag.
+            buildConfigField("String", "UPDATE_URLS", "\"https://raw.githubusercontent.com/aftabalam999/ML-app/main/update.json https://cdn.jsdelivr.net/gh/aftabalam999/ML-app@main/update.json\"")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))

@@ -88,7 +88,7 @@ fun CodeCell(vm: LessonViewModel, cell: Cell) {
         dismissButton = { TextButton({ askReset = false }) { Text("Rehne do") } },
     )
     Panel {
-        Text(cell.title, style = MaterialTheme.typography.titleMedium, color = Ink.brandDeep)
+        Text(cell.title, style = MaterialTheme.typography.titleLarge)
         Text(cell.text, style = MaterialTheme.typography.bodyLarge)
         Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Ink.code).horizontalScroll(rememberScrollState()).padding(12.dp)) {
             BasicTextField(
@@ -130,7 +130,7 @@ fun CodeCell(vm: LessonViewModel, cell: Cell) {
         }
         if (result != null && (result.output.isNotEmpty() || result.error != null)) {
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Ink.page).padding(12.dp), Arrangement.spacedBy(6.dp)) {
-                Text("Output", color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
+                Label("Output")
                 if (result.output.isNotEmpty()) Text(result.output.trimEnd(), Modifier.horizontalScroll(rememberScrollState()), style = mono)
                 result.error?.let { Text(it, style = mono, color = Ink.miss) }
                 result.help?.let { Text(it, style = MaterialTheme.typography.bodyLarge) }

@@ -2,25 +2,31 @@ package org.navgurukul.mllab
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -33,25 +39,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
-
-private val band = Brush.linearGradient(listOf(Ink.brandDeep, Ink.brand))
-
-/** The app's mark: dots with the line a model draws through them. */
-@Composable
-private fun Mark(modifier: Modifier, dots: Color = Color.White, line: Color = Ink.accent) = Canvas(modifier) {
-    val points = listOf(0.12f to 0.80f, 0.30f to 0.72f, 0.42f to 0.50f, 0.60f to 0.46f, 0.74f to 0.24f, 0.90f to 0.20f)
-    drawLine(line, Offset(size.width * 0.05f, size.height * 0.88f), Offset(size.width * 0.96f, size.height * 0.12f), size.width * 0.05f, StrokeCap.Round)
-    points.forEach { (x, y) -> drawCircle(dots, size.width * 0.055f, Offset(size.width * x, size.height * y)) }
-}
 
 @Composable
 fun LoginScreen(vm: LessonViewModel) {
@@ -59,14 +52,15 @@ fun LoginScreen(vm: LessonViewModel) {
     val scope = rememberCoroutineScope()
     var problem by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
-    Column(Modifier.fillMaxSize().background(Ink.page).verticalScroll(rememberScrollState())) {
-        Column(Modifier.fillMaxWidth().background(band).statusBarsPadding().padding(horizontal = 24.dp, vertical = 36.dp), Arrangement.spacedBy(10.dp)) {
-            Mark(Modifier.size(84.dp))
-            Text("ML Lab", color = Color.White, style = MaterialTheme.typography.headlineLarge)
-            Text("Machine learning seekho: dekho, code chalao, khud karke dekho.", color = Color.White.copy(alpha = 0.9f), style = MaterialTheme.typography.bodyLarge)
+    // Blue to the bottom edge on any phone. It scrolls when a small phone or large text makes it taller than the screen.
+    Column(Modifier.fillMaxSize().background(Ink.brand).verticalScroll(rememberScrollState())) {
+        Column(Modifier.fillMaxWidth().background(Ink.page).statusBarsPadding().padding(start = 24.dp, end = 24.dp, top = 40.dp), Arrangement.spacedBy(8.dp)) {
+            Text("ML Lab", style = MaterialTheme.typography.headlineLarge)
+            Text("Machine learning seekho: dekho, code chalao, khud karke dekho.", color = Ink.soft, style = MaterialTheme.typography.bodyLarge)
         }
+        Dotty(Modifier.fillMaxWidth().background(Ink.page).height(220.dp).padding(top = 12.dp))
         Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(24.dp), Arrangement.spacedBy(14.dp)) {
-            Button({
+            MainButton("Google account se login karo", vm.account.canSignIn && !busy, Ink.text) {
                 busy = true
                 problem = null
                 scope.launch {
@@ -74,13 +68,13 @@ fun LoginScreen(vm: LessonViewModel) {
                     busy = false
                     vm.enter()
                 }
-            }, Modifier.fillMaxWidth().height(52.dp), enabled = vm.account.canSignIn && !busy) { Text("Google account se login karo") }
-            problem?.let { Text(it, color = Ink.miss, style = MaterialTheme.typography.bodyLarge) }
-            if (!vm.account.canSignIn) Panel {
-                Text("Is test build mein Google login abhi set nahi hua hai.", style = MaterialTheme.typography.bodyLarge)
-                OutlinedButton({ vm.account.enterWithoutLogin(); vm.enter() }) { Text("Bina login ke aage badho") }
             }
-            Text("Login sirf tumhara naam jaanne ke liye hai. Tumhara code aur jawab isi phone mein rehte hain.", color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
+            problem?.let { Text(it, Modifier.clip(RoundedCornerShape(16.dp)).background(Ink.missSoft).padding(12.dp), color = Ink.miss, style = MaterialTheme.typography.bodyLarge) }
+            if (!vm.account.canSignIn) {
+                Text("Is test build mein Google login abhi set nahi hua hai.", color = Color.White, style = MaterialTheme.typography.bodyLarge)
+                MainButton("Bina login ke aage badho", color = Ink.text) { vm.account.enterWithoutLogin(); vm.enter() }
+            }
+            Text("Login sirf tumhara naam jaanne ke liye hai. Tumhara code aur jawab isi phone mein rehte hain.", color = Color.White, style = MaterialTheme.typography.bodyMedium)
         }
     }
 }
@@ -89,86 +83,120 @@ fun LoginScreen(vm: LessonViewModel) {
 fun HomeScreen(vm: LessonViewModel) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    Column(Modifier.fillMaxSize().background(Ink.page).verticalScroll(rememberScrollState())) {
-        Row(Modifier.fillMaxWidth().background(band).statusBarsPadding().padding(horizontal = 20.dp, vertical = 24.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
-            Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) {
-                Text("Namaste, ${vm.account.name.orEmpty()}", color = Color.White, style = MaterialTheme.typography.headlineSmall)
-                Text("Aaj kya seekhna hai?", color = Color.White.copy(alpha = 0.9f), style = MaterialTheme.typography.bodyLarge)
+    val all = vm.catalog.tracks.flatMap { it.lessons }
+    Column(Modifier.fillMaxSize().background(Ink.page).verticalScroll(rememberScrollState()).statusBarsPadding().navigationBarsPadding().padding(16.dp), Arrangement.spacedBy(14.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("Namaste, ${vm.account.name.orEmpty()}!", style = MaterialTheme.typography.headlineSmall)
+                Text("Aaj kya seekhna hai?", color = Ink.soft, style = MaterialTheme.typography.bodyLarge)
             }
-            Mark(Modifier.size(56.dp))
+            Chip("${all.count { it.id in vm.done }} / ${all.size} poore")
         }
-        Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp), Arrangement.spacedBy(14.dp)) {
-            vm.update?.let { update ->
-                val bytes = vm.updateBytes
+        vm.update?.let { update ->
+            val bytes = vm.updateBytes
+            Panel {
+                Text("Naya version aa gaya hai: ${update.versionName}", style = MaterialTheme.typography.titleMedium, color = Ink.good)
+                if (update.notes.isNotEmpty()) Text(update.notes, style = MaterialTheme.typography.bodyLarge)
+                if (bytes != null) {
+                    Text("Download ho raha hai: ${(bytes / 100_000) / 10.0} / ${(update.size / 100_000) / 10.0} MB", style = MaterialTheme.typography.bodyLarge)
+                    LinearProgressIndicator({ bytes.toFloat() / update.size }, Modifier.fillMaxWidth())
+                } else {
+                    if (vm.updateFailed) Text("Update nahi ho paya. Internet check karke dobara try karo.", color = Ink.miss, style = MaterialTheme.typography.bodyLarge)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(vm::installUpdate) { Text("Update karo") }
+                        TextButton(vm::skipUpdate) { Text("Baad mein") }
+                    }
+                    Text("Tumhara code aur progress waise hi rahenge.", color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
+        // The next lesson, with Dotty looking over the card.
+        vm.suggested?.let { lesson ->
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Dotty(Modifier.width(210.dp).height(120.dp).offset(y = 14.dp))
                 Panel {
-                    Text("Naya version aa gaya hai: ${update.versionName}", style = MaterialTheme.typography.titleMedium, color = Ink.good)
-                    if (update.notes.isNotEmpty()) Text(update.notes, style = MaterialTheme.typography.bodyLarge)
-                    if (bytes != null) {
-                        Text("Download ho raha hai: ${(bytes / 100_000) / 10.0} / ${(update.size / 100_000) / 10.0} MB", style = MaterialTheme.typography.bodyLarge)
-                        LinearProgressIndicator({ bytes.toFloat() / update.size }, Modifier.fillMaxWidth())
-                    } else {
-                        if (vm.updateFailed) Text("Update nahi ho paya. Internet check karke dobara try karo.", color = Ink.miss, style = MaterialTheme.typography.bodyLarge)
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Button(vm::installUpdate) { Text("Update karo") }
-                            TextButton(vm::skipUpdate) { Text("Baad mein") }
-                        }
-                        Text("Tumhara code aur progress waise hi rahenge.", color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
-                    }
+                    Label(if (vm.started) "Yahan se aage" else "Pehla lesson")
+                    Text(lesson.title, style = MaterialTheme.typography.titleLarge)
+                    Text(vm.catalog.trackOf(lesson).title, color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
+                    MainButton(if (vm.started) "Aage badho" else "Shuru karo") { vm.open(lesson) }
                 }
             }
+        } ?: Panel {
+            Text("Badhai ho! Saare lessons poore ho gaye.", style = MaterialTheme.typography.titleLarge)
+        }
+        Text("Kya padhna hai?", style = MaterialTheme.typography.titleMedium)
+        Row(Modifier.height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp)) {
             vm.catalog.tracks.forEach { track ->
-                val done = track.lessons.count { it.id in vm.done }
                 val python = track.id == "python"
-                Panel(onClick = { vm.show(track) }) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Box(Modifier.size(56.dp).clip(RoundedCornerShape(16.dp)).background(if (python) Ink.accentSoft else Ink.brandSoft), Alignment.Center) {
-                            if (python) Text("py", color = Ink.accent, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 20.sp)
-                            else Mark(Modifier.size(36.dp), dots = Ink.brand, line = Ink.accent)
-                        }
-                        Column(Modifier.weight(1f)) {
-                            Text(track.title, style = MaterialTheme.typography.titleLarge)
-                            Text("${track.lessons.size} lessons", color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
-                        }
-                        Chevron()
+                Box(
+                    Modifier.weight(1f).fillMaxHeight().heightIn(min = 216.dp).raised(26.dp, if (python) Color(0xFFB04C00) else Color(0xFF2C6106))
+                        .clip(RoundedCornerShape(26.dp)).background(if (python) Ink.accent else Ink.good).clickable { vm.show(track) },
+                ) {
+                    Dotty(Modifier.align(Alignment.BottomEnd).width(128.dp).height(96.dp).offset(x = 14.dp), if (python) Color(0xFFFFC38F) else Color(0xFFB5E08A), happy = python)
+                    Column(Modifier.padding(start = 16.dp, end = 12.dp, top = 16.dp, bottom = 100.dp), Arrangement.spacedBy(8.dp)) {
+                        Text(track.title, color = Color.White, style = MaterialTheme.typography.titleLarge)
+                        Chip("${track.lessons.count { it.id in vm.done }} / ${track.lessons.size} lessons")
                     }
-                    Text(track.text, style = MaterialTheme.typography.bodyLarge)
-                    Progress(done.toFloat() / track.lessons.size)
-                    Text("$done / ${track.lessons.size} lessons poore", color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
                 }
             }
-            Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-                TextButton({ scope.launch { vm.account.signOut(context); vm.leave() } }) { Text("Logout") }
-                Text("Version ${BuildConfig.VERSION_NAME}", color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
-            }
+        }
+        Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+            TextButton({ scope.launch { vm.account.signOut(context); vm.leave() } }) { Text("Logout") }
+            Text("Version ${BuildConfig.VERSION_NAME}", color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
         }
     }
 }
 
 @Composable
 fun LessonsScreen(vm: LessonViewModel, track: Track) {
-    val done = track.lessons.count { it.id in vm.done }
-    Column(Modifier.fillMaxSize().background(Ink.page)) {
-        TopBar(track.title, { vm.back() })
-        Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).navigationBarsPadding().padding(16.dp), Arrangement.spacedBy(10.dp)) {
-            Panel {
-                Text("$done / ${track.lessons.size} lessons poore", style = MaterialTheme.typography.titleMedium)
-                Progress(done.toFloat() / track.lessons.size)
+    val here = track.lessons.firstOrNull { it.id !in vm.done }
+    Column(Modifier.fillMaxSize().background(Ink.page).statusBarsPadding()) {
+        TopBar(track.title, { vm.back() }) { Chip("${track.lessons.count { it.id in vm.done }} / ${track.lessons.size}") }
+        Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).navigationBarsPadding().padding(16.dp), Arrangement.spacedBy(16.dp)) {
+            Panel(color = Ink.brand, raised = false) {
+                Text(track.text, color = Color.White, style = MaterialTheme.typography.bodyLarge)
+                Progress(track.lessons.count { it.id in vm.done }.toFloat() / track.lessons.size, Color.White, Ink.brandDeep)
             }
             var number = 0
-            track.sections.forEach { section ->
-                Text(section.title, Modifier.padding(top = 10.dp, start = 4.dp), style = MaterialTheme.typography.titleMedium, color = Ink.soft)
-                section.lessons.forEach { lesson ->
-                    number++
-                    Panel(onClick = { vm.open(lesson) }, padding = 12.dp) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                            NumberDot(number, lesson.id in vm.done)
-                            Text(lesson.title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                            Chevron()
-                        }
+            track.sections.forEachIndexed { s, section ->
+                val color = Ink.sections[s % Ink.sections.size]
+                Panel(padding = 14.dp) {
+                    Label(section.title, color)
+                    section.lessons.forEachIndexed { i, lesson ->
+                        number++
+                        LessonRow(number, lesson, color, lesson.id in vm.done, lesson == here, last = i == section.lessons.lastIndex) { vm.open(lesson) }
                     }
                 }
             }
-            Spacer(Modifier.height(8.dp))
         }
     }
 }
+
+/** One stop on the path through a section: a numbered circle joined to the next one. Every lesson can be opened. */
+@Composable
+private fun LessonRow(number: Int, lesson: Lesson, color: Color, done: Boolean, here: Boolean, last: Boolean, onClick: () -> Unit) =
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).clickable(onClick = onClick).height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.width(52.dp).fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Box(Modifier.size(52.dp)) {
+                val filled = done || here
+                Box(
+                    Modifier.size(52.dp).clip(CircleShape).background(if (here) color.copy(alpha = 0.2f) else Color.Transparent).padding(4.dp)
+                        .clip(CircleShape).background(if (filled) color else Ink.card).border(2.dp, if (filled) color else Ink.line, CircleShape),
+                    Alignment.Center,
+                ) { Text("$number", color = if (filled) Color.White else Ink.soft, style = MaterialTheme.typography.titleMedium) }
+                if (done) Box(Modifier.align(Alignment.BottomEnd).size(20.dp).clip(CircleShape).background(Ink.card), Alignment.Center) { Tick(Ink.good, Modifier.size(12.dp)) }
+            }
+            if (!last) Canvas(Modifier.width(4.dp).weight(1f).heightIn(min = 14.dp)) {
+                drawLine(if (done) color else Ink.edge, Offset(size.width / 2, 3.dp.toPx()), Offset(size.width / 2, size.height - 3.dp.toPx()), size.width, StrokeCap.Round,
+                    pathEffect = if (done) null else PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 7.dp.toPx())))
+            }
+        }
+        Row(Modifier.weight(1f).heightIn(min = 52.dp).padding(bottom = if (last) 0.dp else 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(lesson.title, style = MaterialTheme.typography.titleMedium)
+                if (done) Text("Ho gaya", color = Ink.good, style = MaterialTheme.typography.labelLarge.copy(fontSize = MaterialTheme.typography.bodyMedium.fontSize))
+                else if (here) Text("Tum yahan ho", color = color, style = MaterialTheme.typography.labelLarge.copy(fontSize = MaterialTheme.typography.bodyMedium.fontSize))
+            }
+            Chevron()
+        }
+    }

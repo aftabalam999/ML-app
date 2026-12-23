@@ -69,6 +69,15 @@ To publish an update: raise `appVersionCode` and `appVersionName` in `gradle.pro
 - **Remove this before a Play release** (`Updater.kt` and `REQUEST_INSTALL_PACKAGES`): Play updates apps itself and
   does not allow apps to update themselves.
 
+## Look
+
+Laid out like NavGurukul's Ella app, from its Play screenshots: a pale page, raised white cards, pill buttons, bright
+tiles, heavy Baloo headings and a path of numbered lessons. The colours (`Theme.kt`) and the character, Dotty
+(`Components.kt`), are ML Lab's own; Ella stays in her own app.
+
+`CardsTest` draws the cards of every lesson at the width of a small phone into `app/build/screens/cards/`. Look through
+them after changing a lesson or a picture: the test catches crashes, not words that wrap badly.
+
 ## Build and test
 
 Needs JDK 21 and the Android SDK (platform 36).

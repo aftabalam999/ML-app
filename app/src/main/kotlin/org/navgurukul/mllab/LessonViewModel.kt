@@ -57,6 +57,20 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         private set
     val next get() = catalog.after(lesson)
 
+    /** Id of the lesson opened last, or -1. */
+    private var last by mutableIntStateOf(progress.getInt("last", -1))
+    val started get() = last >= 0
+    /** What to do next: the lesson left unfinished, or the first unfinished one of its track, or of any track. */
+    val suggested: Lesson?
+        get() {
+            val all = catalog.tracks.flatMap { it.lessons }
+            val recent = all.find { it.id == last }
+            if (recent != null && recent.id !in done) return recent
+            // A newcomer starts with machine learning; the Python revision is one tap away.
+            val track = recent?.let(catalog::trackOf) ?: catalog.tracks.last()
+            return (track.lessons + all).firstOrNull { it.id !in done }
+        }
+
     // Updates
     private val updater = Updater(app)
     /** A newer version the learner can install, or null. */
@@ -111,6 +125,8 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         finish()
         waiting = null
         this.lesson = lesson
+        last = lesson.id
+        progress.edit().putInt("last", lesson.id).apply()
         results.clear()
         challengeCorrect = null
         problem = null

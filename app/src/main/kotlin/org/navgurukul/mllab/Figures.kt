@@ -21,7 +21,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
@@ -95,7 +97,8 @@ private fun range(values: List<Double>): Pair<Double, Double> {
     val low = values.min()
     val high = values.max()
     val pad = ((high - low).takeIf { it > 0 } ?: 1.0) * 0.1
-    return Math.floor(low - pad) to Math.ceil(high + pad)
+    // Whole numbers at the ends, unless the values lie so close together that this would squash them.
+    return if (high - low < 5) low - pad to high + pad else Math.floor(low - pad) to Math.ceil(high + pad)
 }
 
 @Composable
@@ -189,14 +192,29 @@ private fun SplitView(f: Figure.Split) = Column(Modifier.fillMaxWidth(), Arrange
 @Composable
 private fun TableView(f: Figure.Table) {
     val shape = RoundedCornerShape(12.dp)
+    val all = listOf(f.headers) + f.rows
+    // Room by the longest word, so no word breaks in the middle on a small phone, and a little more for long cells.
+    val weights = f.headers.indices.map { c ->
+        val cells = all.map { it.getOrElse(c) { "" } }
+        cells.maxOf { cell -> cell.split(' ').maxOf { it.length } }.coerceAtLeast(3) + cells.maxOf { it.length }.coerceAtMost(24) * 0.25f
+    }
+    val fontSize = if (f.headers.size > 5) 12.sp else 14.sp
     Column(Modifier.fillMaxWidth().clip(shape).border(1.dp, Ink.line, shape)) {
-        (listOf(f.headers) + f.rows).forEachIndexed { r, cells ->
-            Row(Modifier.fillMaxWidth().background(if (r == 0) Ink.brandSoft else Ink.card)) {
+        all.forEachIndexed { r, cells ->
+            Row(
+                // The marked column is painted on the row, so it is as tall as the tallest cell.
+                Modifier.fillMaxWidth().background(if (r == 0) Ink.brandSoft else Ink.card).drawBehind {
+                    if (f.mark in weights.indices) {
+                        val unit = size.width / weights.sum()
+                        drawRect(Ink.accentSoft, Offset(weights.take(f.mark).sum() * unit, 0f), Size(weights[f.mark] * unit, size.height))
+                    }
+                },
+            ) {
                 cells.forEachIndexed { c, cell ->
                     Text(
-                        cell, Modifier.weight(1f).background(if (c == f.mark) Ink.accentSoft else Color.Transparent).padding(vertical = 8.dp, horizontal = 4.dp),
+                        cell, Modifier.weight(weights.getOrElse(c) { 1f }).padding(vertical = 8.dp, horizontal = 3.dp),
                         textAlign = TextAlign.Center, color = if (r == 0) Ink.brandDeep else Ink.text,
-                        style = if (r == 0) MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp) else MaterialTheme.typography.bodyMedium,
+                        style = if (r == 0) MaterialTheme.typography.labelLarge.copy(fontSize = fontSize, letterSpacing = 0.sp) else MaterialTheme.typography.bodyMedium.copy(fontSize = fontSize),
                     )
                 }
             }
@@ -243,10 +261,11 @@ private fun SigmoidView(modifier: Modifier) {
 
 /** A lesson card: a title, a few lines, a picture with its caption, and points to remember. */
 @Composable
-fun CardView(card: Card) = Panel {
-    if (card.title.isNotEmpty()) Text(card.title, style = MaterialTheme.typography.titleMedium, color = Ink.brandDeep)
+fun CardView(card: Card, tint: Color) = Panel(color = tint, raised = false) {
+    if (card.title.isNotEmpty()) Text(card.title, style = MaterialTheme.typography.titleLarge)
     if (card.text.isNotEmpty()) Text(card.text, style = MaterialTheme.typography.bodyLarge)
-    card.figure?.let { FigureView(it, card.caption) }
+    // Pictures sit on white, so their colours read the same on every card.
+    card.figure?.let { Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Ink.card).padding(12.dp)) { FigureView(it, card.caption) } }
     if (card.caption.isNotEmpty()) Text(card.caption, color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
     card.points.forEach { point ->
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {

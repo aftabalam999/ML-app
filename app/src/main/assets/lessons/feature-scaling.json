@@ -1,0 +1,35 @@
+{
+  "id": 111,
+  "title": "Feature scaling: sabko ek naap par laana",
+  "intro": [
+    "Size hazaaron mein hota hai aur kamre 2 ya 3. Kai models doori naapte hain, aur unke liye bada number hi sab kuch ban jaata hai. Kamron ka asar gum ho jaata hai.",
+    "Scaling har feature ko ek jaisi naap par le aati hai. StandardScaler har column ka average 0 aur failaav 1 kar deta hai.",
+    "Zaroori niyam: scaler ko sirf train data par fit karo, phir usi se test data badlo. Warna test ki jaankari model tak pahunch jaati hai."
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Pehle aur baad",
+      "text": "Dono columns ab ek jaisi naap par hain.",
+      "code": "import numpy as np\nfrom sklearn.preprocessing import StandardScaler\n\nX = np.array([[800, 2], [1200, 3], [1500, 3], [2000, 4], [2500, 5]], dtype=float)\nscaler = StandardScaler().fit(X)\nscaled = scaler.transform(X)\nprint(np.round(scaled, 2))\nprint(\"Average:\", np.round(scaled.mean(axis=0), 2))"
+    },
+    {
+      "id": "c2",
+      "title": "2. KNN par asar",
+      "text": "Bina scaling ke KNN sirf size dekhta hai.",
+      "code": "from sklearn.neighbors import KNeighborsClassifier\n\ny = [0, 0, 1, 1, 1]          # 1 = mehenga ilaaka\nnew = [[1250, 5]]           # chhota par 5 kamre wala ghar\n\nraw = KNeighborsClassifier(n_neighbors=1).fit(X, y)\ngood = KNeighborsClassifier(n_neighbors=1).fit(scaled, y)\nprint(\"Bina scaling:\", raw.predict(new)[0])\nprint(\"Scaling ke saath:\", good.predict(scaler.transform(new))[0])"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "StandardScaler ke baad 2500 sq ft wale ghar ke size ki value kya hai? answer mein rakho.",
+    "code": "import numpy as np\nfrom sklearn.preprocessing import StandardScaler\n\nX = np.array([[800, 2], [1200, 3], [1500, 3], [2000, 4], [2500, 5]], dtype=float)\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nfrom sklearn.preprocessing import StandardScaler\n\nX = np.array([[800, 2], [1200, 3], [1500, 3], [2000, 4], [2500, 5]], dtype=float)\nscaled = StandardScaler().fit_transform(X)\nanswer = scaled[4, 0]\nprint(answer)",
+    "hint": "Hint: StandardScaler().fit_transform(X), phir aakhri row ka pehla column",
+    "success": "Yeh ghar average se kareeb 1.5 failaav bada hai.",
+    "tolerance": 0.01,
+    "answer": 1.508403
+  }
+}

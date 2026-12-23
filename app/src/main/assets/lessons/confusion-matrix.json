@@ -1,0 +1,35 @@
+{
+  "id": 118,
+  "title": "Confusion matrix, precision aur recall",
+  "intro": [
+    "Accuracy batati hai ki kitne jawab sahi the. Par woh dhokha de sakti hai. Agar 100 mein 5 log beemar hon aur model sabko 'theek' bol de, toh accuracy 95% hai, jabki model ne ek bhi beemar nahi pakda.",
+    "Confusion matrix chaar ginti dikhata hai: sahi pakde, sahi chhode, galat pakde (false alarm) aur chhoot gaye.",
+    "Precision: jinhe model ne beemar bola, unme se kitne sach mein beemar the. Recall: jo sach mein beemar the, unme se kitne model ne pakde. Beemari jaise maamlon mein recall zyada zaroori hota hai."
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Chaar ginti",
+      "text": "1 = beemar, 0 = theek.",
+      "code": "from sklearn.metrics import confusion_matrix, accuracy_score\n\nactual = [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]\nguess  = [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]\n\nprint(confusion_matrix(actual, guess))\nprint(\"Accuracy:\", round(accuracy_score(actual, guess), 2))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Precision aur recall",
+      "text": "Accuracy achhi dikhti hai, par aadhe beemar chhoot gaye.",
+      "code": "from sklearn.metrics import precision_score, recall_score, f1_score\n\nprint(\"Precision:\", round(precision_score(actual, guess), 2))\nprint(\"Recall:\", round(recall_score(actual, guess), 2))\nprint(\"F1:\", round(f1_score(actual, guess), 2))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Is doosre model ka recall nikalo aur answer mein rakho.",
+    "code": "from sklearn.metrics import recall_score\n\nactual  = [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]\nguess_b = [1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0]\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "from sklearn.metrics import recall_score\n\nactual  = [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]\nguess_b = [1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0]\nanswer = recall_score(actual, guess_b)\nprint(answer)",
+    "hint": "Hint: recall_score(actual, guess_b)",
+    "success": "Is model ne 4 mein se 3 beemar pakde: recall 0.75.",
+    "tolerance": 0.005,
+    "answer": 0.75
+  }
+}

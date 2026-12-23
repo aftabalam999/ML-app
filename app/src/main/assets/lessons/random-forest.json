@@ -1,0 +1,35 @@
+{
+  "id": 120,
+  "title": "Random forest: kai pedon ki rai",
+  "intro": [
+    "Ek akela ped aasani se bhatak jaata hai. Random forest bahut saare ped banata hai. Har ped data ka thoda alag hissa aur thode alag features dekhta hai.",
+    "Faisle ke waqt sab ped vote dete hain, aur jis jawab ko zyada vote milein wahi chuna jaata hai. Kai kamzor rai milkar ek mazboot rai banati hain.",
+    "Forest yeh bhi batata hai ki kaun sa feature kitna kaam aaya. Ise feature importance kehte hain."
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Ek ped aur jungle",
+      "text": "Wahi data, test par muqabla.",
+      "code": "import numpy as np\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import train_test_split\n\nrng = np.random.default_rng(7)\nhours = rng.uniform(0, 10, size=60)\nattendance = rng.uniform(40, 100, size=60)\nsleep = rng.uniform(4, 9, size=60)\nscore = 6 * hours + 0.4 * attendance + 2 * sleep + rng.normal(scale=6, size=60)\nX = np.column_stack([hours, attendance, sleep])\ny = (score > 65).astype(int)            # 1 = pass\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\n\ntree = DecisionTreeClassifier(random_state=0).fit(X_train, y_train)\nforest = RandomForestClassifier(n_estimators=30, random_state=0).fit(X_train, y_train)\nprint(\"Ek ped:\", round(tree.score(X_test, y_test), 2))\nprint(\"30 ped:\", round(forest.score(X_test, y_test), 2))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Kaun sa feature kaam ka hai?",
+      "text": "Teeno ka jod 1 hota hai.",
+      "code": "for name, value in zip([\"hours\", \"attendance\", \"sleep\"], forest.feature_importances_):\n    print(name, round(value, 2))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Poore data par 30 pedon ka forest banao (random_state=0). Sabse zaroori feature ka number answer mein rakho: 0 = hours, 1 = attendance, 2 = sleep.",
+    "code": "import numpy as np\nfrom sklearn.ensemble import RandomForestClassifier\n\nrng = np.random.default_rng(7)\nhours = rng.uniform(0, 10, size=60)\nattendance = rng.uniform(40, 100, size=60)\nsleep = rng.uniform(4, 9, size=60)\nscore = 6 * hours + 0.4 * attendance + 2 * sleep + rng.normal(scale=6, size=60)\nX = np.column_stack([hours, attendance, sleep])\ny = (score > 65).astype(int)            # 1 = pass\n\nanswer = -1\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nfrom sklearn.ensemble import RandomForestClassifier\n\nrng = np.random.default_rng(7)\nhours = rng.uniform(0, 10, size=60)\nattendance = rng.uniform(40, 100, size=60)\nsleep = rng.uniform(4, 9, size=60)\nscore = 6 * hours + 0.4 * attendance + 2 * sleep + rng.normal(scale=6, size=60)\nX = np.column_stack([hours, attendance, sleep])\ny = (score > 65).astype(int)            # 1 = pass\n\nforest = RandomForestClassifier(n_estimators=30, random_state=0).fit(X, y)\nanswer = forest.feature_importances_.argmax()\nprint(answer)",
+    "hint": "Hint: forest.feature_importances_.argmax()",
+    "success": "Forest ne khud bataya ki result par sabse zyada asar kis cheez ka hai.",
+    "tolerance": 0.5,
+    "answer": 0
+  }
+}

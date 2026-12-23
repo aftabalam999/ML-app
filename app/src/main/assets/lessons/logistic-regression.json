@@ -1,0 +1,35 @@
+{
+  "id": 114,
+  "title": "Logistic regression: haan ya na",
+  "intro": [
+    "Ab jawab number nahi, ek group hai: pass ya fail. Ise classification kehte hain.",
+    "Logistic regression pehle ek seedhi line jaisa score banata hai, phir use 0 aur 1 ke beech ki probability mein badal deta hai. 0.5 se upar ho toh 'pass', neeche ho toh 'fail'.",
+    "Naam mein regression hai, par yeh classification ka model hai. predict() group batata hai aur predict_proba() batata hai ki model kitna pakka hai."
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Ghante aur result",
+      "text": "0 = fail, 1 = pass.",
+      "code": "from sklearn.linear_model import LogisticRegression\n\nhours = [[1], [2], [3], [4], [5], [6], [7], [8], [9], [10]]\npassed = [0, 0, 0, 0, 1, 0, 1, 1, 1, 1]\n\nmodel = LogisticRegression().fit(hours, passed)\nprint(\"3 ghante:\", model.predict([[3]])[0])\nprint(\"8 ghante:\", model.predict([[8]])[0])"
+    },
+    {
+      "id": "c2",
+      "title": "2. Model kitna pakka hai?",
+      "text": "Pass hone ki probability.",
+      "code": "for h in [2, 4, 5, 6, 8]:\n    p = model.predict_proba([[h]])[0][1]\n    print(h, \"ghante -> pass hone ka chance\", round(p * 100), \"%\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "7 ghante padhne wale student ke pass hone ki probability (0 se 1 ke beech) answer mein rakho.",
+    "code": "from sklearn.linear_model import LogisticRegression\n\nhours = [[1], [2], [3], [4], [5], [6], [7], [8], [9], [10]]\npassed = [0, 0, 0, 0, 1, 0, 1, 1, 1, 1]\nmodel = LogisticRegression().fit(hours, passed)\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "from sklearn.linear_model import LogisticRegression\n\nhours = [[1], [2], [3], [4], [5], [6], [7], [8], [9], [10]]\npassed = [0, 0, 0, 0, 1, 0, 1, 1, 1, 1]\nmodel = LogisticRegression().fit(hours, passed)\n\nanswer = model.predict_proba([[7]])[0][1]\nprint(answer)",
+    "hint": "Hint: model.predict_proba([[7]])[0][1]",
+    "success": "Model sirf jawab nahi deta, yeh bhi batata hai ki woh kitna pakka hai.",
+    "tolerance": 0.01,
+    "answer": 0.795528
+  }
+}

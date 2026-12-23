@@ -39,6 +39,21 @@ class LaunchSmokeTest {
     }
 
     @Test fun everyStepOpens() {
+        // No Google client id in a test build, so the login screen offers a way in.
+        rule.onNodeWithText("Google account se login karo").assertIsDisplayed()
+        shot("0-login")
+        rule.onNodeWithText("Bina login ke aage badho").performClick()
+        rule.onNodeWithText("Aaj kya seekhna hai?").assertIsDisplayed()
+        shot("0-home")
+        rule.onNodeWithText("Python").performClick()
+        rule.onNodeWithText("1. Variables aur print").performClick()
+        rule.onNodeWithText("Ab code chalao").performScrollTo().assertIsDisplayed()
+        shot("0-padho")
+        rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        rule.onNodeWithText("Machine Learning").performClick()
+        shot("0-lessons")
+        rule.onNodeWithText("3. Linear regression").performScrollTo().performClick()
         rule.onNodeWithText("Linear regression").assertIsDisplayed()
         rule.onNodeWithText("Error 95.6").assertIsDisplayed()
         shot("1-dekho")

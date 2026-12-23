@@ -1,0 +1,35 @@
+{
+  "id": 110,
+  "title": "Overfitting aur underfitting",
+  "intro": [
+    "Underfitting: model itna seedha hai ki data ka pattern pakad hi nahi pata. Train aur test dono par kharab.",
+    "Overfitting: model itna tedha-medha hai ki usne train data ka shor bhi rat liya. Train par bahut achha, test par kharab.",
+    "Sahi model beech mein hota hai. Use pehchanne ka tareeka: train error aur test error dono dekho. Agar train error bahut kam aur test error bahut zyada hai, toh model rat raha hai."
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Teen model, ek data",
+      "text": "Degree 1 seedhi line hai, degree 9 bahut tedhi.",
+      "code": "import numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.preprocessing import PolynomialFeatures\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.metrics import mean_squared_error\n\nrng = np.random.default_rng(3)\nx = np.sort(rng.uniform(0, 4, size=24))\ny = x ** 2 + rng.normal(scale=1.0, size=24)\nX = x.reshape(-1, 1)\nX_train, y_train = X[::2], y[::2]\nX_test, y_test = X[1::2], y[1::2]\n\ndef errors(degree):\n    model = make_pipeline(PolynomialFeatures(degree), LinearRegression()).fit(X_train, y_train)\n    return (mean_squared_error(y_train, model.predict(X_train)),\n            mean_squared_error(y_test, model.predict(X_test)))\n\nfor degree in [1, 2, 9]:\n    train, test = errors(degree)\n    print(\"degree\", degree, \"-> train\", round(train, 2), \" test\", round(test, 2))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Kaun rat raha hai?",
+      "text": "Train aur test error ka fark dekho.",
+      "code": "for degree in [1, 2, 9]:\n    train, test = errors(degree)\n    print(\"degree\", degree, \"-> test error train se\", round(test / train, 1), \"guna\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Degree 1 se 6 tak sab aazmao. Kis degree par test error sabse kam hai? Woh degree answer mein rakho.",
+    "code": "import numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.preprocessing import PolynomialFeatures\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.metrics import mean_squared_error\n\nrng = np.random.default_rng(3)\nx = np.sort(rng.uniform(0, 4, size=24))\ny = x ** 2 + rng.normal(scale=1.0, size=24)\nX = x.reshape(-1, 1)\nX_train, y_train = X[::2], y[::2]\nX_test, y_test = X[1::2], y[1::2]\n\ndef test_error(degree):\n    model = make_pipeline(PolynomialFeatures(degree), LinearRegression()).fit(X_train, y_train)\n    return mean_squared_error(y_test, model.predict(X_test))\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.preprocessing import PolynomialFeatures\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.metrics import mean_squared_error\n\nrng = np.random.default_rng(3)\nx = np.sort(rng.uniform(0, 4, size=24))\ny = x ** 2 + rng.normal(scale=1.0, size=24)\nX = x.reshape(-1, 1)\nX_train, y_train = X[::2], y[::2]\nX_test, y_test = X[1::2], y[1::2]\n\ndef test_error(degree):\n    model = make_pipeline(PolynomialFeatures(degree), LinearRegression()).fit(X_train, y_train)\n    return mean_squared_error(y_test, model.predict(X_test))\n\nanswer = min([1, 2, 3, 4, 5, 6], key=test_error)\nprint(answer)",
+    "hint": "Hint: loop mein har degree ka test_error print karo aur sabse chhota dhoondo",
+    "success": "Sabse kam test error wala model hi sabse achha hai, sabse tedha wala nahi.",
+    "tolerance": 0.5,
+    "answer": 3
+  }
+}

@@ -28,11 +28,14 @@ def _no_input(*_args):
 
 
 def setup(lesson_json):
+    """Called when Python starts and each time a lesson opens: a clean notebook with that lesson's data."""
     lesson = json.loads(lesson_json)
+    _globals.clear()
+    _globals["__name__"] = "__main__"
     module = types.ModuleType("mllab")
     module.__doc__ = "Is app ka chhota helper: lesson ka data aur graph."
-    for name, values in lesson["data"].items():
-        setattr(module, name, list(values))
+    for name, values in (lesson.get("data") or {}).items():
+        setattr(module, name, values)
     module.show_line = _show_line
     sys.modules["mllab"] = module
     builtins.input = _no_input

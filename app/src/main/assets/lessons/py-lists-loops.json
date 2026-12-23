@@ -1,0 +1,35 @@
+{
+  "id": 2,
+  "title": "List aur loop",
+  "intro": [
+    "List mein kai values ek saath rakhi jaati hain: prices = [22, 27, 36]. ML ka data aksar aisi hi lists mein hota hai.",
+    "Ginti 0 se shuru hoti hai, isliye prices[0] pehli value hai. len(prices) batata hai ki kitni values hain.",
+    "for loop list ki har value par ek-ek karke kaam karta hai. Loop ke andar ki lines 4 space aage likhi jaati hain."
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. List banao",
+      "text": "Index badal kar dekho.",
+      "code": "prices = [22, 27, 36, 38, 47]\nprint(\"Pehli:\", prices[0])\nprint(\"Aakhri:\", prices[-1])\nprint(\"Kitni hain:\", len(prices))\nprices.append(49)\nprint(prices)"
+    },
+    {
+      "id": "c2",
+      "title": "2. Loop chalao",
+      "text": "Har ghar ke liye ek line print hogi.",
+      "code": "sizes = [500, 700, 850]\nprices = [22, 27, 36]\nfor size, price in zip(sizes, prices):\n    print(size, \"sq ft ka ghar\", price, \"lakh ka hai\")\nprint(\"Total:\", sum(prices))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "In gharon ki average keemat nikalo aur answer mein rakho.",
+    "code": "prices = [22, 27, 36, 38, 47]\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "prices = [22, 27, 36, 38, 47]\nanswer = sum(prices) / len(prices)\nprint(answer)",
+    "hint": "Hint: average = sum(prices) / len(prices)",
+    "success": "Average keemat 34 lakh hai.",
+    "tolerance": 0.05,
+    "answer": 34
+  }
+}

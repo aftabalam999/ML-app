@@ -1,0 +1,35 @@
+{
+  "id": 112,
+  "title": "Data saaf karna",
+  "intro": [
+    "Asli data kabhi saaf nahi hota. Kahin value khaali hoti hai, kahin number ki jagah text likha hota hai. Model sirf numbers samajhta hai, aur khaali jagah par ruk jaata hai.",
+    "Khaali value (NaN) ko bharne ka aasan tareeka: us column ka average ya median daal do. Ise imputation kehte hain.",
+    "Text wale columns (jaise shehar ka naam) ko numbers mein badalna padta hai. One-hot encoding har shehar ke liye ek alag 0/1 wala column bana deti hai."
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Khaali values bharo",
+      "text": "np.nan matlab value nahi hai.",
+      "code": "import numpy as np\nfrom sklearn.impute import SimpleImputer\n\nX = np.array([[800, 2], [1200, np.nan], [np.nan, 3], [2000, 4]])\nprint(\"Khaali values:\", np.isnan(X).sum())\n\nfilled = SimpleImputer(strategy=\"mean\").fit_transform(X)\nprint(np.round(filled, 1))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Text ko number banao",
+      "text": "Har shehar ka apna column.",
+      "code": "from sklearn.preprocessing import OneHotEncoder\n\ncities = [[\"Pune\"], [\"Delhi\"], [\"Pune\"], [\"Jaipur\"]]\nencoder = OneHotEncoder(sparse_output=False).fit(cities)\nprint(encoder.categories_[0])\nprint(encoder.transform(cities))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Marks ke is column mein ek value khaali hai. Use median se bharo, aur bhari hui value answer mein rakho.",
+    "code": "import numpy as np\nfrom sklearn.impute import SimpleImputer\n\nmarks = np.array([[40], [55], [np.nan], [90], [65]])\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nfrom sklearn.impute import SimpleImputer\n\nmarks = np.array([[40], [55], [np.nan], [90], [65]])\nfilled = SimpleImputer(strategy=\"median\").fit_transform(marks)\nanswer = filled[2, 0]\nprint(answer)",
+    "hint": "Hint: SimpleImputer(strategy=\"median\").fit_transform(marks), phir teesri row",
+    "success": "Khaali jagah par median 60 aaya.",
+    "tolerance": 0.5,
+    "answer": 60
+  }
+}

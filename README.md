@@ -1,15 +1,39 @@
 # ML Lab (prototype)
 
-An Android app to learn machine learning by seeing it, running it and changing it. This prototype has one lesson,
-linear regression, in Hinglish.
+An Android app to learn machine learning by seeing it, running it and changing it, in Hinglish.
 
-- **Dekho:** drag a line through the data and watch the error.
-- **Samjho:** gradient descent, one step at a time.
-- **Chalao:** editable Python cells with real scikit-learn, which move the same graph.
-- **Karo:** a challenge the app checks.
+- **Login** with a Google account, then a choice of two tracks.
+- **Python:** 6 short revision lessons (variables, lists and loops, if/else, functions, dictionaries, NumPy).
+- **Machine Learning:** supervised learning from the start, 25 lessons: regression, building a good model,
+  classification, trees and beyond, and two projects.
+- Every lesson has text to read (**Padho**), editable Python cells with real scikit-learn (**Chalao**) and a
+  challenge the app checks (**Karo**). The linear regression lesson also has a graph to drag (**Dekho**) and gradient
+  descent step by step (**Samjho**); the other lessons do not have interactive pictures yet.
 
-No login and no server of ours. Python (Pyodide, about 35 MB) downloads once, the first time code is run, and then
-works offline. Code and answers stay on the phone.
+No server of ours. Python (Pyodide, about 35 MB) downloads once, the first time code is run, and then works offline.
+Code, answers and progress stay on the phone.
+
+## Login
+
+The app's owner asked for a Google login before anything else (23 Dec 2026). This goes against our playbook's default
+of no login until a feature needs one, so it is written down here. Only the learner's first name is kept, on the phone.
+
+Google login needs a "Web application" OAuth client id from Google Cloud, and an "Android" client for the app's
+package name and signing key (SHA-1) in the same project. Put the web client id in `gradle.properties` as
+`googleClientId=...` (it is not a secret). While it is empty, the login screen says so and offers a way in without
+login, so the app can still be tested. Login with a real Google account has not been tested yet.
+
+## Lessons
+
+`app/src/main/assets/courses.json` lists the tracks, sections and lessons in order. Each lesson is one file in
+`app/src/main/assets/lessons/`. A lesson's `id` never changes and is never reused: saved code and progress are kept
+under it. Lessons are long text with code, so they live in the repo and not in a Google Sheet.
+
+Answers are worked out, never typed. This runs every cell and every challenge of every lesson in the same Python the
+app uses, and fails if a lesson breaks or an answer in a file is wrong (`--write` stores the answers):
+
+    npm i pyodide@314.0.8        # once, in any folder
+    node <repo>/tools/check_lessons.mjs
 
 ## Build and test
 
@@ -29,6 +53,8 @@ The Python runner is tested in Chromium with the app's own address, headers and 
 |---|---|
 | `app/src/main/assets/runner/` | Python side: page, worker, `mllab` helper module |
 | `app/src/main/assets/lessons/` | Lesson data and code |
+| `Lesson.kt` | Lessons, tracks and the catalog |
+| `Account.kt`, `HomeScreens.kt` | Google login, the home screen and the list of lessons |
 | `PythonRunner.kt` | Hidden WebView; serves only the runner and the downloaded files, never the internet |
 | `CodeLab.kt` | One-time download: resumes, checks SHA-256 |
 | `LessonScreen.kt`, `HouseChart.kt`, `CodeCell.kt` | Screens |

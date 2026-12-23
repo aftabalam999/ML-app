@@ -1,0 +1,35 @@
+{
+  "id": 106,
+  "title": "Gradient descent: model seekhta kaise hai",
+  "intro": [
+    "Model sabse achhi line ek jhatke mein nahi dhoondta. Woh ek andaze se shuru karta hai, dekhta hai ki error kis taraf ghatega, aur thoda us taraf badhta hai. Yeh baar-baar hota hai.",
+    "Har kadam kitna bada ho, yeh learning rate tay karta hai. Bahut chhota ho toh seekhna dheema, bahut bada ho toh model sahi jagah ke upar se kood jaata hai aur error badhne lagta hai.",
+    "Yahi tareeka bade neural networks mein bhi chalta hai. Bas wahan numbers lakhon hote hain."
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Apne haath se gradient descent",
+      "text": "w slope hai aur b intercept. Har step mein dono thoda sudharte hain.",
+      "code": "x = [1, 2, 3, 4, 5, 6]\ny = [32, 41, 48, 62, 69, 81]\n\ndef train(steps, rate):\n    w, b = 0.0, 0.0\n    for _ in range(steps):\n        miss = [w * xi + b - yi for xi, yi in zip(x, y)]\n        w = w - rate * 2 * sum(m * xi for m, xi in zip(miss, x)) / len(x)\n        b = b - rate * 2 * sum(miss) / len(x)\n    error = sum((w * xi + b - yi) ** 2 for xi, yi in zip(x, y)) / len(x)\n    return w, b, error\n\nfor steps in [1, 10, 100, 1000]:\n    w, b, error = train(steps, 0.02)\n    print(steps, \"steps -> error\", round(error, 2))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Learning rate ka asar",
+      "text": "Bahut bada rate error ko ghatane ki jagah badha deta hai.",
+      "code": "for rate in [0.001, 0.02, 0.1]:\n    w, b, error = train(50, rate)\n    print(\"rate\", rate, \"-> 50 steps ke baad error\", round(error, 2))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Learning rate 0.02 ke saath 2000 steps chalao. Model ne jo slope (w) seekha use answer mein rakho.",
+    "code": "x = [1, 2, 3, 4, 5, 6]\ny = [32, 41, 48, 62, 69, 81]\n\ndef train(steps, rate):\n    w, b = 0.0, 0.0\n    for _ in range(steps):\n        miss = [w * xi + b - yi for xi, yi in zip(x, y)]\n        w = w - rate * 2 * sum(m * xi for m, xi in zip(miss, x)) / len(x)\n        b = b - rate * 2 * sum(miss) / len(x)\n    return w, b\n\nw, b = train(1, 0.02)\nanswer = w\nprint(answer)",
+    "watch": "answer",
+    "solution": "x = [1, 2, 3, 4, 5, 6]\ny = [32, 41, 48, 62, 69, 81]\n\ndef train(steps, rate):\n    w, b = 0.0, 0.0\n    for _ in range(steps):\n        miss = [w * xi + b - yi for xi, yi in zip(x, y)]\n        w = w - rate * 2 * sum(m * xi for m, xi in zip(miss, x)) / len(x)\n        b = b - rate * 2 * sum(miss) / len(x)\n    return w, b\n\nw, b = train(2000, 0.02)\nanswer = w\nprint(answer)",
+    "hint": "Hint: train(1, 0.02) ko train(2000, 0.02) karo",
+    "success": "Yeh wahi slope hai jo scikit-learn ka LinearRegression nikalta hai.",
+    "tolerance": 0.05,
+    "answer": 9.800002
+  }
+}

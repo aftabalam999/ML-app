@@ -1,0 +1,35 @@
+{
+  "id": 108,
+  "title": "Ridge aur Lasso: model ko seedha rakhna",
+  "intro": [
+    "Jab features bahut hon aur data kam, toh model har chhoti cheez ko rat leta hai. Uske coefficients bahut bade ho jaate hain aur naye data par woh galat nikalta hai.",
+    "Regularization model ko bade coefficients rakhne par saza deta hai. Ridge sab coefficients ko chhota kar deta hai. Lasso bekaar features ke coefficients ko seedha 0 kar deta hai, yaani woh features ko chun bhi leta hai.",
+    "alpha batata hai ki saza kitni kadi ho. alpha 0 matlab aam linear regression."
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Bekaar features wala data",
+      "text": "Sirf pehla feature kaam ka hai. Baaki 5 sirf shor hain.",
+      "code": "import numpy as np\nfrom sklearn.linear_model import LinearRegression, Ridge, Lasso\n\nrng = np.random.default_rng(1)\nX = rng.normal(size=(12, 6))\ny = 5 * X[:, 0] + rng.normal(scale=1.0, size=12)\n\nplain = LinearRegression().fit(X, y)\nprint(\"Aam model:\", np.round(plain.coef_, 2))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Ridge aur Lasso",
+      "text": "Dekho kaun se coefficients chhote hue aur kaun 0.",
+      "code": "ridge = Ridge(alpha=5.0).fit(X, y)\nlasso = Lasso(alpha=0.5).fit(X, y)\nprint(\"Ridge:\", np.round(ridge.coef_, 2))\nprint(\"Lasso:\", np.round(lasso.coef_, 2))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Lasso(alpha=0.5) ne kitne features ka coefficient 0 kar diya? Ginti answer mein rakho.",
+    "code": "import numpy as np\nfrom sklearn.linear_model import Lasso\n\nrng = np.random.default_rng(1)\nX = rng.normal(size=(12, 6))\ny = 5 * X[:, 0] + rng.normal(scale=1.0, size=12)\nlasso = Lasso(alpha=0.5).fit(X, y)\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nfrom sklearn.linear_model import Lasso\n\nrng = np.random.default_rng(1)\nX = rng.normal(size=(12, 6))\ny = 5 * X[:, 0] + rng.normal(scale=1.0, size=12)\nlasso = Lasso(alpha=0.5).fit(X, y)\n\nanswer = sum(lasso.coef_ == 0)\nprint(answer)",
+    "hint": "Hint: sum(lasso.coef_ == 0)",
+    "success": "Lasso ne shor wale features ko hata diya aur kaam ka feature rakha.",
+    "tolerance": 0.5,
+    "answer": 5
+  }
+}

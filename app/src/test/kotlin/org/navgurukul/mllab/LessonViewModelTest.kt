@@ -16,7 +16,29 @@ import java.util.Locale
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class LessonViewModelTest {
-    private val vm = LessonViewModel(RuntimeEnvironment.getApplication())
+    private val vm = LessonViewModel(RuntimeEnvironment.getApplication()).also { it.open(it.houses()) }
+    private fun LessonViewModel.houses() = catalog.tracks.flatMap { it.lessons }.first { it.slug == "linear-regression" }
+
+    @Test fun backGoesOneScreenUp() {
+        assertEquals(Screen.LessonOpen, vm.screen)
+        assertTrue(vm.back())
+        assertEquals("ml", (vm.screen as Screen.Lessons).track.id)
+        assertTrue(vm.back())
+        assertEquals(Screen.Home, vm.screen)
+        assertTrue(!vm.back())
+    }
+
+    @Test fun solvingTheChallengeIsRememberedAndEachLessonKeepsItsOwnCode() {
+        val other = vm.catalog.tracks[0].lessons[0]
+        vm.saveCode(vm.lesson.cells[0], "mera code")
+        vm.open(other)
+        assertEquals(other.cells[0].code, vm.code(other.cells[0]))
+        assertTrue(vm.results.isEmpty() && vm.challengeCorrect == null)
+        vm.open(vm.houses())
+        assertEquals("mera code", vm.code(vm.lesson.cells[0]))
+        vm.resetCode(vm.lesson.cells[0])
+        assertEquals(vm.catalog.tracks[1].lessons[3], vm.next)
+    }
 
     @Test fun descentContinuesFromItsOwnLine() {
         vm.restartDescent()
@@ -45,7 +67,7 @@ class LessonViewModelTest {
         val dir = File(RuntimeEnvironment.getApplication().noBackupFilesDir, "codelab/${JSONObject(File("src/main/assets/codelab.json").readText()).getString("version")}")
         dir.mkdirs()
         vm.lab.files.forEach { RandomAccessFile(File(dir, it.name), "rw").use { f -> f.setLength(it.size) } }
-        val ready = LessonViewModel(RuntimeEnvironment.getApplication())
+        val ready = LessonViewModel(RuntimeEnvironment.getApplication()).also { it.open(it.houses()) }
         val cell = ready.lesson.cells.first()
         ready.run(cell)
         assertEquals(LabState.Starting, ready.labState)

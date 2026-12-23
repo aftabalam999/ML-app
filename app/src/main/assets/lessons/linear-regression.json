@@ -1,9 +1,31 @@
 {
-  "id": 4,
+  "id": 103,
   "title": "Linear regression",
   "data": {
-    "sizes": [500, 700, 850, 1000, 1150, 1300, 1500, 1700, 1900, 2100],
-    "prices": [22, 27, 36, 38, 47, 49, 60, 64, 75, 80]
+    "sizes": [
+      500,
+      700,
+      850,
+      1000,
+      1150,
+      1300,
+      1500,
+      1700,
+      1900,
+      2100
+    ],
+    "prices": [
+      22,
+      27,
+      36,
+      38,
+      47,
+      49,
+      60,
+      64,
+      75,
+      80
+    ]
   },
   "cells": [
     {
@@ -22,9 +44,15 @@
   "challenge": {
     "id": "challenge",
     "title": "Ab tumhari baari",
-    "text": "1600 sq ft ke ghar ki keemat kitni hogi? Model se poocho aur jawab ko answer mein rakho. Pehle cell 2 chalao.",
-    "code": "# Hint: model.predict([[1600]])\nanswer = 0\nprint(answer)",
+    "text": "1600 sq ft ke ghar ki keemat kitni hogi? Pehle model banao (cell 2 jaisa), phir us se poocho aur jawab ko answer mein rakho.",
+    "code": "from sklearn.linear_model import LinearRegression\nfrom mllab import sizes, prices\n\nmodel = LinearRegression()\nmodel.fit([[s] for s in sizes], prices)\n\n# Hint: model.predict([[1600]])\nanswer = 0\nprint(answer)",
     "watch": "answer",
-    "predictFor": 1600
-  }
+    "predictFor": 1600,
+    "solution": "from sklearn.linear_model import LinearRegression\nfrom mllab import sizes, prices\n\nmodel = LinearRegression()\nmodel.fit([[s] for s in sizes], prices)\n\n# Hint: model.predict([[1600]])\nanswer = model.predict([[1600]])\nprint(answer)",
+    "hint": "Hint: answer = model.predict([[1600]])",
+    "success": "1600 sq ft ka ghar kareeb 62.1 lakh ka hoga.",
+    "tolerance": 0.5,
+    "answer": 62.05846
+  },
+  "visual": "house"
 }

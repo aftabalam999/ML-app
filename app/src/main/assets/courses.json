@@ -1,0 +1,84 @@
+{
+  "tracks": [
+    {
+      "id": "python",
+      "title": "Python",
+      "text": "Python ka chhota revision: variables, list, loop, function aur NumPy. ML ke liye itna kaafi hai.",
+      "sections": [
+        {
+          "title": "Quick revision",
+          "lessons": [
+            "py-variables",
+            "py-lists-loops",
+            "py-if-else",
+            "py-functions",
+            "py-dictionaries",
+            "py-numpy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml",
+      "title": "Machine Learning",
+      "text": "Supervised learning, shuru se: regression, classification, trees aur do projects.",
+      "sections": [
+        {
+          "title": "Shuruaat",
+          "lessons": [
+            "ml-kya-hai",
+            "data-features-labels"
+          ]
+        },
+        {
+          "title": "Regression",
+          "lessons": [
+            "linear-regression",
+            "multiple-regression",
+            "polynomial-regression",
+            "gradient-descent",
+            "regression-metrics",
+            "ridge-lasso"
+          ]
+        },
+        {
+          "title": "Sahi model banana",
+          "lessons": [
+            "train-test-split",
+            "overfitting",
+            "feature-scaling",
+            "data-cleaning",
+            "cross-validation"
+          ]
+        },
+        {
+          "title": "Classification",
+          "lessons": [
+            "logistic-regression",
+            "knn",
+            "naive-bayes",
+            "svm",
+            "confusion-matrix"
+          ]
+        },
+        {
+          "title": "Trees aur aage",
+          "lessons": [
+            "decision-tree",
+            "random-forest",
+            "gradient-boosting",
+            "neural-network",
+            "hyperparameter-tuning"
+          ]
+        },
+        {
+          "title": "Projects",
+          "lessons": [
+            "project-house-price",
+            "project-pass-fail"
+          ]
+        }
+      ]
+    }
+  ]
+}

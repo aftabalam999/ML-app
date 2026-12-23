@@ -67,7 +67,7 @@ private val coloured = VisualTransformation { text ->
 /** One notebook cell: editable code, Run / Stop, and its output. */
 @Composable
 fun CodeCell(vm: LessonViewModel, cell: Cell) {
-    var value by remember(cell.id) { mutableStateOf(TextFieldValue(vm.code(cell))) }
+    var value by remember(vm.lesson.id, cell.id) { mutableStateOf(TextFieldValue(vm.code(cell))) }
     var focused by remember { mutableStateOf(false) }
     val change = { new: TextFieldValue ->
         val edit = if (new.text == value.text) null else tidyTyping(value.text, new.text, new.selection.end)

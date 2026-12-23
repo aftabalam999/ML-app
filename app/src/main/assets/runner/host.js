@@ -39,6 +39,10 @@ window.runner = {
     worker.onerror = (e) => { dispose(); tell({ type: "fatal", message: String(e.message || "worker error") }); };
     worker.postMessage({ type: "init", lesson });
   },
+  setLesson(lesson) {
+    this.lesson = lesson;
+    if (worker) worker.postMessage({ type: "lesson", lesson });
+  },
   run(runId, code, watch) {
     if (!worker || running !== null) return tell({ type: "error", runId, name: "Busy", message: "", line: 0 });
     running = runId;

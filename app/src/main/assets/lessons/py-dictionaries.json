@@ -1,0 +1,35 @@
+{
+  "id": 5,
+  "title": "Dictionary",
+  "intro": [
+    "Dictionary mein har value ka ek naam (key) hota hai: house = {'size': 1200, 'rooms': 3}. List mein number se dhoondhte hain, dictionary mein naam se.",
+    "Ek ghar, ek student ya ek row ko dictionary mein rakhna aasan hai, kyunki har cheez ka naam saath rehta hai.",
+    "house['size'] se value milti hai, aur house['price'] = 50 se nayi value judti hai."
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Ek ghar",
+      "text": "Keys aur values.",
+      "code": "house = {\"size\": 1200, \"rooms\": 3, \"city\": \"Pune\"}\nprint(house[\"size\"])\nhouse[\"price\"] = 50\nprint(house)"
+    },
+    {
+      "id": "c2",
+      "title": "2. Kai ghar",
+      "text": "Dictionaries ki list, jaise ek table.",
+      "code": "houses = [\n    {\"size\": 800, \"price\": 30},\n    {\"size\": 1200, \"price\": 50},\n    {\"size\": 1500, \"price\": 61},\n]\nfor h in houses:\n    print(h[\"size\"], \"->\", h[\"price\"])"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Teeno gharon ki keemat ka total answer mein rakho.",
+    "code": "houses = [\n    {\"size\": 800, \"price\": 30},\n    {\"size\": 1200, \"price\": 50},\n    {\"size\": 1500, \"price\": 61},\n]\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "houses = [\n    {\"size\": 800, \"price\": 30},\n    {\"size\": 1200, \"price\": 50},\n    {\"size\": 1500, \"price\": 61},\n]\nanswer = 0\nfor h in houses:\n    answer = answer + h[\"price\"]\nprint(answer)",
+    "hint": "Hint: loop mein answer = answer + h[\"price\"]",
+    "success": "Total keemat 141 lakh hai.",
+    "tolerance": 0.5,
+    "answer": 141
+  }
+}

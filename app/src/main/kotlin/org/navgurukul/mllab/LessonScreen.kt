@@ -14,7 +14,7 @@ import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -42,46 +42,62 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 
-private val STEPS = listOf("Dekho", "Samjho", "Chalao", "Karo")
+private enum class Step(val label: String) { SEE("Dekho"), UNDERSTAND("Samjho"), READ("Padho"), RUN("Chalao"), DO("Karo") }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun LessonScreen(vm: LessonViewModel) {
-    var step by rememberSaveable { mutableIntStateOf(0) }
+    val points = vm.lesson.points
+    val steps = if (points != null) listOf(Step.SEE, Step.UNDERSTAND, Step.RUN, Step.DO) else listOf(Step.READ, Step.RUN, Step.DO)
+    var step by rememberSaveable(vm.lesson.id) { mutableIntStateOf(0) }
     Column(Modifier.fillMaxSize().background(Ink.page).statusBarsPadding().navigationBarsPadding().imePadding()) {
         // The graph stays in view on every step, so the learner sees code move it. It makes room for the keyboard.
         if (!WindowInsets.isImeVisible) {
             Column(Modifier.background(Color.White).padding(horizontal = 16.dp)) {
-                Row(Modifier.fillMaxWidth().padding(top = 8.dp), Arrangement.SpaceBetween) {
-                    Text(vm.lesson.title, style = MaterialTheme.typography.titleLarge)
-                    Text("Error ${errorText(vm.error)}", style = MaterialTheme.typography.titleLarge, color = Ink.miss)
+                TextButton({ vm.back() }) { Text("‹ Lessons") }
+                Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), Arrangement.SpaceBetween) {
+                    Text(vm.lesson.title, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+                    if (points != null) Text("Error ${errorText(vm.error)}", style = MaterialTheme.typography.titleLarge, color = Ink.miss)
                 }
-                HouseChart(vm.lesson.points, vm.line, if (step == 0) { l -> vm.line = l } else null, Modifier.fillMaxWidth().height(230.dp))
+                if (points != null) HouseChart(points, vm.line, if (steps[step] == Step.SEE) { l -> vm.line = l } else null, Modifier.fillMaxWidth().height(230.dp))
             }
         }
         PrimaryTabRow(step, containerColor = Color.White) {
-            STEPS.forEachIndexed { i, name ->
+            steps.forEachIndexed { i, it ->
                 Tab(step == i, {
                     step = i
-                    if (i == 1) vm.openDescent()
-                }, text = { Text(name, maxLines = 1) }, unselectedContentColor = Ink.soft)
+                    if (it == Step.UNDERSTAND) vm.openDescent()
+                }, text = { Text(it.label, maxLines = 1) }, unselectedContentColor = Ink.soft)
             }
         }
-        Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(16.dp), Arrangement.spacedBy(14.dp)) {
-            when (step) {
-                0 -> See(vm)
-                1 -> Understand(vm)
-                2 -> {
+        // Each step starts at its top: a new step must not open half scrolled.
+        val scroll = remember(vm.lesson.id, step) { ScrollState(0) }
+        Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(scroll).padding(16.dp), Arrangement.spacedBy(14.dp)) {
+            when (steps[step]) {
+                Step.SEE -> See(vm)
+                Step.UNDERSTAND -> Understand(vm)
+                Step.READ -> {
+                    vm.lesson.intro.forEach { Body(it) }
+                    Button({ step = steps.indexOf(Step.RUN) }) { Text("Ab code chalao") }
+                }
+                Step.RUN -> {
                     Download(vm)
                     vm.lesson.cells.forEach { CodeCell(vm, it) }
+                    OutlinedButton({ step = steps.indexOf(Step.DO) }) { Text("Ab khud karo") }
                     Report(vm)
                 }
-                else -> {
+                Step.DO -> {
+                    val challenge = vm.lesson.challenge
                     Download(vm)
-                    CodeCell(vm, vm.lesson.challenge)
+                    CodeCell(vm, challenge.cell)
                     when (vm.challengeCorrect) {
-                        true -> Text("Sahi! 1600 sq ft ka ghar kareeb ${vm.lesson.challengeAnswer.oneDecimal()} lakh ka hoga.", color = Ink.good, style = MaterialTheme.typography.titleMedium)
-                        false -> Text("Abhi nahi. Hint: answer = model.predict([[1600]])", color = Ink.miss, style = MaterialTheme.typography.titleMedium)
+                        true -> {
+                            Text("Sahi! ${challenge.success}".trim(), color = Ink.good, style = MaterialTheme.typography.titleMedium)
+                            val next = vm.next
+                            if (next != null) Button({ vm.open(next) }) { Text("Agla lesson: ${next.title}") }
+                            else Button({ vm.back() }) { Text("Yeh track poora hua!") }
+                        }
+                        false -> Text("Abhi nahi. ${challenge.hint}".trim(), color = Ink.miss, style = MaterialTheme.typography.titleMedium)
                         null -> {}
                     }
                 }

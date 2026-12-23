@@ -1,0 +1,36 @@
+{
+  "id": 122,
+  "title": "Chhota neural network",
+  "intro": [
+    "Neural network chhote-chhote hisson se bana hota hai jinhe neuron kehte hain. Har neuron apne inputs ko weights se guna karke jodta hai aur aage bhejta hai.",
+    "Neurons ki ek qataar ko layer kehte hain. Beech wali layers (hidden layers) ki wajah se network tedhe-medhe pattern seekh pata hai, jo seedhi line wale model nahi seekh sakte.",
+    "Seekhne ka tareeka wahi gradient descent hai jo tumne pehle dekha. Bas ab weights bahut saare hain.",
+    "Yeh lesson phone par thoda zyada time le sakta hai."
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Jahan seedhi line haar jaati hai",
+      "text": "Group 1 tab hai jab dono numbers ka nishaan alag ho.",
+      "code": "import numpy as np\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.neural_network import MLPClassifier\n\nrng = np.random.default_rng(6)\nX = rng.uniform(-1, 1, size=(200, 2))\ny = ((X[:, 0] > 0) != (X[:, 1] > 0)).astype(int)\n\nline = LogisticRegression().fit(X, y)\nprint(\"Seedhi line:\", round(line.score(X, y), 2))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Ek hidden layer, 8 neurons",
+      "text": "Ab wahi data.",
+      "code": "net = MLPClassifier(hidden_layer_sizes=(8,), max_iter=3000, random_state=0).fit(X, y)\nprint(\"Neural network:\", round(net.score(X, y), 2))\nprint(\"Layers ke weights:\", [w.shape for w in net.coefs_])"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Agar hidden layer mein 12 neurons hon aur inputs 2 hon, toh pehli layer mein kitne weights honge? Model banao aur net.coefs_[0].size ko answer mein rakho.",
+    "code": "import numpy as np\nfrom sklearn.neural_network import MLPClassifier\n\nrng = np.random.default_rng(6)\nX = rng.uniform(-1, 1, size=(200, 2))\ny = ((X[:, 0] > 0) != (X[:, 1] > 0)).astype(int)\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nfrom sklearn.neural_network import MLPClassifier\n\nrng = np.random.default_rng(6)\nX = rng.uniform(-1, 1, size=(200, 2))\ny = ((X[:, 0] > 0) != (X[:, 1] > 0)).astype(int)\n\nnet = MLPClassifier(hidden_layer_sizes=(12,), max_iter=50, random_state=0).fit(X, y)\nanswer = net.coefs_[0].size\nprint(answer)",
+    "hint": "Hint: MLPClassifier(hidden_layer_sizes=(12,)).fit(X, y), phir net.coefs_[0].size",
+    "success": "2 inputs x 12 neurons = 24 weights.",
+    "tolerance": 0.5,
+    "answer": 24
+  }
+}

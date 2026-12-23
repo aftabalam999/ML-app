@@ -84,6 +84,44 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "Machine learning aam program se kaise alag hai?",
+      "options": [
+        "Rule computer data se khud dhoondta hai",
+        "Usme code nahi hota",
+        "Woh hamesha sahi hota hai"
+      ],
+      "why": "Hum examples dete hain, rule model nikalta hai."
+    },
+    {
+      "text": "Supervised learning mein har example ke saath kya hota hai?",
+      "options": [
+        "Sahi jawab",
+        "Ek teacher ka naam",
+        "Koi jawab nahi"
+      ],
+      "why": "Model sawaal aur jawab dono dekh kar seekhta hai."
+    },
+    {
+      "text": "Ghar ki keemat ka andaza lagana kis tarah ka sawaal hai?",
+      "options": [
+        "Regression",
+        "Classification",
+        "Dono nahi"
+      ],
+      "why": "Jawab ek number hai, isliye regression."
+    },
+    {
+      "text": "Email spam hai ya nahi, yeh kis tarah ka sawaal hai?",
+      "options": [
+        "Classification",
+        "Regression",
+        "Dono nahi"
+      ],
+      "why": "Jawab ek group hai, isliye classification."
+    }
+  ],
   "cells": [
     {
       "id": "c1",

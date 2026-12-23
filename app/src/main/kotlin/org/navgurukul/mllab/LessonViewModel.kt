@@ -124,7 +124,9 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         if (runningCell != null) stop()
         finish()
         waiting = null
+        ran.clear()
         this.lesson = lesson
+        quiz = QuizRun(lesson.quiz)
         last = lesson.id
         progress.edit().putInt("last", lesson.id).apply()
         results.clear()
@@ -165,12 +167,34 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         private set
 
     private var waiting: Cell? = null
+    /** Cells of this lesson that have run in the Python that is open now, so their variables exist. */
+    private val ran = mutableSetOf<String>()
+    private val queue = ArrayDeque<Cell>()
+    private var target: Cell? = null
     private var runId = 0
     private var download: Job? = null
     private val downloading = Mutex()
     private val measured = linkedMapOf<String, String>()
 
     private fun asset(path: String) = app.assets.open(path).bufferedReader().use { it.readText() }
+
+    // Quiz
+    var quiz by mutableStateOf(QuizRun(emptyList()))
+        private set
+    /** Best quiz score per lesson id. */
+    val quizBest = mutableStateMapOf<Int, Int>().apply {
+        catalog.tracks.flatMap { it.lessons }.forEach { l -> progress.getInt("quiz/${l.id}", -1).let { if (it >= 0) put(l.id, it) } }
+    }
+
+    fun nextQuestion() {
+        quiz.next()
+        if (quiz.finished && quiz.score > (quizBest[lesson.id] ?: -1)) {
+            quizBest[lesson.id] = quiz.score
+            progress.edit().putInt("quiz/${lesson.id}", quiz.score).apply()
+        }
+    }
+
+    fun restartQuiz() { quiz = QuizRun(lesson.quiz) }
 
     // Gradient descent
     fun restartDescent() { steps = 0; errorBefore = null; descentLine = START; line = START }
@@ -203,7 +227,17 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         }
     }
 
+    /** Runs [cell], and before it any earlier cells whose variables Python does not have (after a restart, or skipped). */
     private fun runNow(cell: Cell) {
+        target = cell
+        queue.clear()
+        queue += lesson.cells.takeWhile { it.id != cell.id }.filter { cell in lesson.cells && it.id !in ran }
+        queue += cell
+        runNext()
+    }
+
+    private fun runNext() {
+        val cell = queue.removeFirst()
         runningCell = cell.id
         loadingPackage = false
         results[cell.id] = CellResult()
@@ -295,6 +329,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         results[cell] = (results[cell] ?: CellResult()).copy(ms = ms)
         if (loadingPackage) measured["$cell (pehli baar)"] = "$ms ms" else measured[cell] = "$ms ms"
         measured["Python memory"] = "$heapMb MB"
+        ran += cell
         val challenge = lesson.challenge
         if (cell == challenge.cell.id) {
             val correct = values[challenge.cell.watch]?.let { abs(it - challenge.answer) < challenge.tolerance } ?: false
@@ -304,13 +339,17 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
                 progress.edit().putStringSet("done", done.map { it.toString() }.toSet()).apply()
             }
         }
-        finish()
+        if (queue.isNotEmpty()) runNext() else finish()
     }
 
     override fun onError(runId: Int, name: String, message: String, line: Int) {
         val cell = current(runId) ?: return
         val where = if (line > 0) "Line $line: " else ""
         results[cell] = (results[cell] ?: CellResult()).copy(error = "$where$name: $message", help = errorHelp(name, message))
+        target?.takeIf { it.id != cell }?.let {
+            val number = lesson.cells.indexOfFirst { c -> c.id == cell } + 1
+            results[it.id] = CellResult(error = "Cell $number mein error hai.", help = "Yeh cell uske variables use karta hai. Pehle cell $number theek karo.")
+        }
         finish()
     }
 
@@ -318,15 +357,17 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         runningCell?.let { cell ->
             results[cell] = (results[cell] ?: CellResult()).copy(
                 error = if (timedOut) "Bahut der chala, isliye rok diya." else "Rok diya.",
-                help = "Python naya shuru hua hai. Pehle wale cells dobara chalao.",
+                help = "Python naya shuru hua hai. Zaroorat padne par pehle wale cells apne aap chal jaayenge.",
             )
         }
+        ran.clear() // a new Python knows none of the old variables
         labState = LabState.Starting
         finish()
     }
 
     override fun onBroken(message: String, outOfMemory: Boolean) {
         labState = LabState.Off
+        ran.clear()
         waiting = null
         measured["Problem"] = if (outOfMemory) "out of memory" else message.take(300)
         // Android often closes an idle Python in the background. Nothing was running, so there is nothing to report.
@@ -338,7 +379,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         finish()
     }
 
-    private fun finish() { runningCell = null; loadingPackage = false }
+    private fun finish() { queue.clear(); target = null; runningCell = null; loadingPackage = false }
 
     /** For the prototype test on cheap phones. Shown on screen and copied by hand; never sent anywhere. */
     fun report(): String {

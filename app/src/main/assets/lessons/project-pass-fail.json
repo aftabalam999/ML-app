@@ -68,6 +68,45 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "Pass ya fail batana kis tarah ka project hai?",
+      "options": [
+        "Classification",
+        "Regression",
+        "Data cleaning"
+      ],
+      "why": "Jawab ek group hai."
+    },
+    {
+      "text": "Models mein se chunne ke liye kya dekha?",
+      "options": [
+        "Cross-validation score",
+        "Test score",
+        "Model ka naam"
+      ],
+      "why": "Test data aakhiri jaanch ke liye bachaya."
+    },
+    {
+      "text": "Confusion matrix [[4, 1], [1, 9]]. Kitne jawab sahi?",
+      "options": [
+        "13",
+        "2",
+        "15"
+      ],
+      "why": "Sahi jawab tedhi line par hain: 4 + 9 = 13.",
+      "check": "4 + 9"
+    },
+    {
+      "text": "Sirf accuracy dekhna kyun kaafi nahi?",
+      "options": [
+        "Woh nahi batati ki galti kis tarah ki hai",
+        "Woh hamesha galat hoti hai",
+        "Woh nikalna mushkil hai"
+      ],
+      "why": "Pass ko fail bolna aur fail ko pass bolna alag galtiyan hain."
+    }
+  ],
   "cells": [
     {
       "id": "c1",

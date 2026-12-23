@@ -70,6 +70,45 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "Inme se hyperparameter kaun sa hai?",
+      "options": [
+        "KNN ka K",
+        "Line ka slope",
+        "Neural network ke weights"
+      ],
+      "why": "K hum tay karte hain. Slope aur weights model seekhta hai."
+    },
+    {
+      "text": "GridSearchCV kya karta hai?",
+      "options": [
+        "Kai settings ko cross-validation se jaanchta hai",
+        "Data badhata hai",
+        "Model ko tez karta hai"
+      ],
+      "why": "Phir sabse achhi setting bata deta hai."
+    },
+    {
+      "text": "6 settings aur cv=5. Kitni baar model banega?",
+      "options": [
+        "30",
+        "11",
+        "6"
+      ],
+      "why": "Har setting 5 baar: 6 x 5 = 30. Aakhir mein sabse achha ek baar poore data par.",
+      "check": "6 * 5"
+    },
+    {
+      "text": "Settings chunte waqt kaun sa data nahi dekhna chahiye?",
+      "options": [
+        "Test",
+        "Train",
+        "Koi bhi"
+      ],
+      "why": "Test sirf aakhiri imtihaan ke liye hai."
+    }
+  ],
   "cells": [
     {
       "id": "c1",

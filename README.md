@@ -6,7 +6,8 @@ An Android app to learn machine learning by seeing it, running it and changing i
 - **Python:** 6 short revision lessons (variables, lists and loops, if/else, functions, dictionaries, NumPy).
 - **Machine Learning:** supervised learning from the start, 25 lessons: regression, building a good model,
   classification, trees and beyond, and two projects.
-- Every lesson has cards with pictures to read (**Padho**), editable Python cells with real scikit-learn
+- Every lesson has cards with pictures to read (**Padho**), a four-question
+  **Quiz** to tap through, editable Python cells with real scikit-learn
   (**Chalao**) and a challenge the app checks (**Karo**). The linear regression lesson also has a graph to drag
   (**Dekho**) and gradient descent step by step (**Samjho**).
 
@@ -28,6 +29,13 @@ login, so the app can still be tested. Login with a real Google account has not 
 `app/src/main/assets/courses.json` lists the tracks, sections and lessons in order. Each lesson is one file in
 `app/src/main/assets/lessons/`. A lesson's `id` never changes and is never reused: saved code and progress are kept
 under it. Lessons are long text with code, so they live in the repo and not in a Google Sheet.
+
+A lesson's `quiz` has four questions, each with `text`, `options` and `why`. The right option comes **first** in the
+file; the app shuffles them. A question whose answer Python can work out has a `check` expression, and
+`check_lessons.mjs` fails if Python does not print exactly the right option. The others need a person to read them.
+
+A cell may use variables from the cells above it: the app runs those first when Python does not have them yet. The
+challenge must stand on its own.
 
 A lesson's `cards` are what Padho shows. A card has a `title` and any of `text`, `figure`, `caption` and `points`
 (a list of short lines). A `figure` holds only data; `Figures.kt` draws it:
@@ -101,6 +109,7 @@ The Python runner is tested in Chromium with the app's own address, headers and 
 | `Figure.kt`, `Figures.kt` | The pictures in lesson cards: their data and how they are drawn |
 | `Theme.kt`, `Components.kt` | Colours, fonts and the shared cards, top bar and progress bar |
 | `Account.kt`, `HomeScreens.kt` | Google login, the home screen and the list of lessons |
+| `Quiz.kt` | One go at a quiz |
 | `PythonRunner.kt` | Hidden WebView; serves only the runner and the downloaded files, never the internet |
 | `CodeLab.kt` | One-time download: resumes, checks SHA-256 |
 | `LessonScreen.kt`, `HouseChart.kt`, `CodeCell.kt` | Screens |

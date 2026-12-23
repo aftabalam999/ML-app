@@ -95,6 +95,45 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "a = np.array([1, 2, 3]). a * 2 kya dega?",
+      "options": [
+        "[2 4 6]",
+        "[1 2 3 1 2 3]",
+        "12"
+      ],
+      "why": "NumPy har value par ek saath hisaab karta hai.",
+      "check": "__import__('numpy').array([1, 2, 3]) * 2"
+    },
+    {
+      "text": "X.shape (4, 2) hai. Iska matlab?",
+      "options": [
+        "4 rows aur 2 columns",
+        "2 rows aur 4 columns",
+        "4 aur 2 naam ki values"
+      ],
+      "why": "Pehle rows, phir columns."
+    },
+    {
+      "text": "X[:, 0] kya deta hai?",
+      "options": [
+        "Pehla column",
+        "Pehli row",
+        "Poora table"
+      ],
+      "why": ": ka matlab saari rows, aur 0 ka matlab pehla column."
+    },
+    {
+      "text": "ML ke table mein ek row kya hoti hai?",
+      "options": [
+        "Ek example, jaise ek ghar",
+        "Ek feature, jaise size",
+        "Ek model"
+      ],
+      "why": "Rows examples hain, columns features."
+    }
+  ],
   "cells": [
     {
       "id": "c1",

@@ -33,6 +33,8 @@ class LogicTest {
             // A picture the app cannot read would silently vanish from the lesson.
             val written = org.json.JSONObject(File("src/main/assets/lessons/${it.slug}.json").readText()).getJSONArray("cards")
             assertEquals(it.slug + " pictures", (0 until written.length()).count { i -> written.getJSONObject(i).has("figure") }, it.cards.count { c -> c.figure != null })
+            assertTrue(it.slug + " graphs need a caption, read aloud by screen readers", it.cards.none { c -> (c.figure is Figure.Scatter || c.figure is Figure.Bars || c.figure == Figure.Sigmoid) && c.caption.isEmpty() })
+            assertEquals(it.slug + " quiz", 4, it.quiz.size)
             assertTrue(it.slug + " has a picture", it.cards.any { c -> c.figure != null })
             assertTrue(it.slug, it.challenge.hint.isNotEmpty() && it.challenge.tolerance > 0)
         }

@@ -7,6 +7,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -32,6 +34,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -83,18 +86,25 @@ fun TopBar(title: String, onBack: () -> Unit, trailing: @Composable () -> Unit =
     }
 
 /** The steps of a lesson as pills in a raised white bar. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun PillTabs(names: List<String>, selected: Int, onSelect: (Int) -> Unit) =
-    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp).raised(24.dp, by = 4.dp).clip(RoundedCornerShape(24.dp)).background(Ink.card).padding(5.dp)) {
+fun PillTabs(names: List<String>, selected: Int, onSelect: (Int) -> Unit) {
+    // With many steps or large text the names do not fit side by side; wrap them instead of cutting them.
+    val wrap = LocalDensity.current.fontScale * names.size > 7f
+    FlowRow(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp).raised(24.dp, by = 4.dp).clip(RoundedCornerShape(24.dp)).background(Ink.card).padding(5.dp),
+        maxItemsInEachRow = if (wrap) 3 else names.size,
+    ) {
         names.forEachIndexed { i, name ->
             val on = i == selected
             Box(
                 Modifier.weight(1f).heightIn(min = 44.dp).clip(RoundedCornerShape(20.dp)).background(if (on) Ink.brand else Color.Transparent)
                     .selectable(on, role = Role.Tab) { onSelect(i) },
                 Alignment.Center,
-            ) { Text(name, color = if (on) Color.White else Ink.soft, style = MaterialTheme.typography.labelLarge.copy(fontSize = if (names.size > 4) 14.sp else 16.sp), maxLines = 1, softWrap = false) }
+            ) { Text(name, color = if (on) Color.White else Ink.soft, style = MaterialTheme.typography.labelLarge.copy(fontSize = if (wrap || names.size < 5) 16.sp else if (names.size == 5) 14.sp else 13.sp, letterSpacing = 0.sp), maxLines = 1, softWrap = false) }
         }
     }
+}
 
 /** How much of something is done, from 0 to 1. */
 @Composable

@@ -101,6 +101,45 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "Teen gharon ki asli keemat 50 hai. Andaze 45, 48 aur 53 hain. MAE kya hai?",
+      "options": [
+        "3.3",
+        "1.3",
+        "10.0"
+      ],
+      "why": "Galtiyan 5, 2 aur 3 hain. (5 + 2 + 3) / 3 = 3.3.",
+      "check": "round((abs(50-45)+abs(50-48)+abs(50-53))/3, 1)"
+    },
+    {
+      "text": "R2 = 1 ka matlab?",
+      "options": [
+        "Andaze ekdum sahi hain",
+        "Model bekaar hai",
+        "Ek hi galti hui"
+      ],
+      "why": "1 sabse achha hai. 0 matlab model average bolne jitna hi kaam ka."
+    },
+    {
+      "text": "Badi galti par sabse zyada saza kaun deta hai?",
+      "options": [
+        "MSE",
+        "MAE",
+        "Dono barabar"
+      ],
+      "why": "MSE galti ka square leta hai, isliye badi galti aur badi ho jaati hai."
+    },
+    {
+      "text": "Model A ka MAE 3.6, Model B ka 4.6. Behtar kaun?",
+      "options": [
+        "Model A",
+        "Model B",
+        "Dono barabar"
+      ],
+      "why": "MAE galti hai, isliye kam behtar hai."
+    }
+  ],
   "cells": [
     {
       "id": "c1",

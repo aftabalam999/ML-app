@@ -63,6 +63,45 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "Test data ka kaam kya hai?",
+      "options": [
+        "Model ko naye data par jaanchna",
+        "Model ko sikhana",
+        "Data badhana"
+      ],
+      "why": "Test hissa model ne seekhte waqt nahi dekha hota."
+    },
+    {
+      "text": "50 rows, test_size=0.2. Test mein kitni rows?",
+      "options": [
+        "10",
+        "20",
+        "40"
+      ],
+      "why": "50 ka 20% = 10.",
+      "check": "int(50 * 0.2)"
+    },
+    {
+      "text": "Train score bahut achha, test score kharab. Matlab?",
+      "options": [
+        "Model ne rat liya",
+        "Model perfect hai",
+        "Test data galat hai"
+      ],
+      "why": "Naye data par kaam na kare toh ratna hi hua hai."
+    },
+    {
+      "text": "random_state kyun dete hain?",
+      "options": [
+        "Taaki har baar wahi batwara ho",
+        "Taaki model tez chale",
+        "Taaki test bada ho"
+      ],
+      "why": "Tab nateeja dobara waisa hi mil sakta hai."
+    }
+  ],
   "cells": [
     {
       "id": "c1",

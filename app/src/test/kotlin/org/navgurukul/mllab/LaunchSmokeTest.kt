@@ -48,7 +48,12 @@ class LaunchSmokeTest {
         rule.onNodeWithText("Python").performClick()
         rule.onNodeWithText("Variables aur print").performClick()
         rule.onNodeWithText("Variable: value ka naam").assertIsDisplayed()
-        rule.onNodeWithText("Ab code chalao").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("Ab chhota quiz").performScrollTo().performClick()
+        rule.onNodeWithText("price naam mein 45 rakh do").performClick()
+        rule.onNodeWithText("Sahi!").assertIsDisplayed()
+        shot("0-quiz")
+        rule.onNodeWithText("Agla sawaal").performScrollTo().performClick()
+        rule.onNodeWithText("3 ** 2 ka jawab kya hai?").assertIsDisplayed()
         shot("0-padho")
         rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }

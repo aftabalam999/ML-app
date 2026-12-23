@@ -110,6 +110,45 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "KNN mein K kya hai?",
+      "options": [
+        "Kitne padosi dekhne hain",
+        "Kitne groups hain",
+        "Kitne features hain"
+      ],
+      "why": "K = 3 matlab sabse paas ke 3 examples."
+    },
+    {
+      "text": "K = 5. Padosi: seb, seb, santra, seb, santra. Jawab?",
+      "options": [
+        "seb",
+        "santra",
+        "Pata nahi"
+      ],
+      "why": "3 seb, 2 santre. Zyada wala jeetta hai.",
+      "check": "max(['seb', 'santra'], key=['seb', 'seb', 'santra', 'seb', 'santra'].count)"
+    },
+    {
+      "text": "K = 1 mein kya khatra hai?",
+      "options": [
+        "Ek ajeeb example se bhatak sakta hai",
+        "Bahut dheema ho jaata hai",
+        "Jawab nahi milta"
+      ],
+      "why": "Sirf ek padosi ki baat maan li jaati hai."
+    },
+    {
+      "text": "Do groups ho toh K aksar 3, 5, 7 kyun rakhte hain?",
+      "options": [
+        "Taaki vote barabar na ho",
+        "Taaki code chhota ho",
+        "Yeh shubh numbers hain"
+      ],
+      "why": "Odd number mein do groups ka barabar vote nahi ho sakta."
+    }
+  ],
   "cells": [
     {
       "id": "c1",

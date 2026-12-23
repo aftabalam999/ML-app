@@ -83,6 +83,44 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "marks 40 ke barabar hai ya nahi, yeh kaise check karenge?",
+      "options": [
+        "marks == 40",
+        "marks = 40",
+        "marks is = 40"
+      ],
+      "why": "== check karta hai. Ek = value rakh deta hai."
+    },
+    {
+      "text": "marks = 40 hai. if marks >= 40: wala kaam hoga?",
+      "options": [
+        "Haan, kyunki 40 bhi shamil hai",
+        "Nahi, 40 se bada chahiye",
+        "Error aayega"
+      ],
+      "why": ">= ka matlab bada ya barabar."
+    },
+    {
+      "text": "elif kab chalta hai?",
+      "options": [
+        "Jab upar wali shart galat ho aur elif ki sahi",
+        "Hamesha, if ke baad",
+        "Jab dono shartein sahi hon"
+      ],
+      "why": "Python upar se neeche check karta hai aur pehli sahi shart par ruk jaata hai."
+    },
+    {
+      "text": "if ki line ke aakhir mein kya lagta hai?",
+      "options": [
+        ":",
+        ";",
+        "."
+      ],
+      "why": "Colon batata hai ki ab andar ki lines aayengi."
+    }
+  ],
   "cells": [
     {
       "id": "c1",

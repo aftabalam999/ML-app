@@ -100,6 +100,45 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "Random forest jawab kaise deta hai?",
+      "options": [
+        "Saare pedon ke vote se",
+        "Sabse bade ped se",
+        "Pehle ped se"
+      ],
+      "why": "Jise zyada vote milein wahi jawab."
+    },
+    {
+      "text": "Sab ped ek jaise kyun nahi bante?",
+      "options": [
+        "Har ped thoda alag data aur features dekhta hai",
+        "Unka rang alag hota hai",
+        "Computer galti karta hai"
+      ],
+      "why": "Alag-alag rai milkar behtar faisla deti hai."
+    },
+    {
+      "text": "Feature importance: hours 0.59, attendance 0.22. Sleep kitna?",
+      "options": [
+        "0.19",
+        "0.81",
+        "0.59"
+      ],
+      "why": "Teeno ka jod 1 hota hai.",
+      "check": "round(1 - 0.59 - 0.22, 2)"
+    },
+    {
+      "text": "Ek ped ke muqable forest mein kya khoya?",
+      "options": [
+        "Faisla padhna mushkil ho jaata hai",
+        "Accuracy hamesha girti hai",
+        "Kuch bhi nahi"
+      ],
+      "why": "30 pedon ko ek saath padhna aasan nahi."
+    }
+  ],
   "cells": [
     {
       "id": "c1",

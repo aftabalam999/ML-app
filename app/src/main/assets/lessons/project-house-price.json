@@ -76,6 +76,45 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "ML project mein sabse pehla kadam?",
+      "options": [
+        "Data dekhna",
+        "Model banana",
+        "Test score nikalna"
+      ],
+      "why": "Data samjhe bina baaki sab andaza hai."
+    },
+    {
+      "text": "Pipeline ka fayda?",
+      "options": [
+        "Scaler sirf train data par fit hota hai",
+        "Data apne aap badhta hai",
+        "Test ki zaroorat nahi rehti"
+      ],
+      "why": "Scaling aur model ek saath bandhe rehte hain."
+    },
+    {
+      "text": "Linear ka MAE 3.03, Forest ka 3.83. Kise chunein?",
+      "options": [
+        "Linear",
+        "Forest",
+        "Dono bekaar"
+      ],
+      "why": "Kam galti behtar. Bada model hamesha nahi jeetta."
+    },
+    {
+      "text": "80 ghar, test_size=0.25. Train mein kitne?",
+      "options": [
+        "60",
+        "20",
+        "75"
+      ],
+      "why": "80 ka 25% = 20 test, baaki 60 train.",
+      "check": "80 - int(80 * 0.25)"
+    }
+  ],
   "cells": [
     {
       "id": "c1",

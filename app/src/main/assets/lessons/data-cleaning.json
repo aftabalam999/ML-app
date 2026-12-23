@@ -104,6 +104,45 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "40, 60, khaali, 80. Average se bharein toh khaali jagah par kya aayega?",
+      "options": [
+        "60.0",
+        "45.0",
+        "0.0"
+      ],
+      "why": "(40 + 60 + 80) / 3 = 60.",
+      "check": "(40 + 60 + 80) / 3"
+    },
+    {
+      "text": "Shehar ko 1, 2, 3 banane mein kya dikkat hai?",
+      "options": [
+        "Model samjhega ki 3 sabse bada hai",
+        "Numbers model ko pasand nahi",
+        "Koi dikkat nahi"
+      ],
+      "why": "Shehron mein bada-chhota nahi hota. Isliye one-hot encoding."
+    },
+    {
+      "text": "4 alag shehar hain. One-hot encoding kitne columns banayegi?",
+      "options": [
+        "4",
+        "1",
+        "2"
+      ],
+      "why": "Har shehar ka apna ek 0/1 wala column."
+    },
+    {
+      "text": "Ek-do values bahut badi hon toh khaali jagah kisse bharein?",
+      "options": [
+        "Median se",
+        "Average se",
+        "Sabse badi value se"
+      ],
+      "why": "Bahut badi value average ko kheench leti hai, median ko nahi."
+    }
+  ],
   "cells": [
     {
       "id": "c1",

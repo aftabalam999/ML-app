@@ -208,6 +208,45 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "cv=5 mein model kitni baar banta aur jaancha jaata hai?",
+      "options": [
+        "5",
+        "1",
+        "25"
+      ],
+      "why": "Har hissa ek baar test banta hai."
+    },
+    {
+      "text": "Cross-validation ek train/test se behtar kyun hai?",
+      "options": [
+        "Nateeja ek batware ki kismat par nahi tikta",
+        "Yeh hamesha tez hota hai",
+        "Isme test ki zaroorat nahi"
+      ],
+      "why": "Kai imtihaanon ka average zyada bharosemand hai."
+    },
+    {
+      "text": "Scores 0.8, 0.9 aur 0.7 hain. Average?",
+      "options": [
+        "0.8",
+        "0.9",
+        "2.4"
+      ],
+      "why": "(0.8 + 0.9 + 0.7) / 3 = 0.8.",
+      "check": "round((0.8 + 0.9 + 0.7) / 3, 1)"
+    },
+    {
+      "text": "cv=5 mein har baar kitna data train mein hota hai?",
+      "options": [
+        "80%",
+        "20%",
+        "50%"
+      ],
+      "why": "5 mein se 4 hisse train, 1 test."
+    }
+  ],
   "cells": [
     {
       "id": "c1",

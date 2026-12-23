@@ -56,6 +56,45 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "Function banane ke liye kaun sa shabd likhte hain?",
+      "options": [
+        "def",
+        "return",
+        "function"
+      ],
+      "why": "def se function banna shuru hota hai."
+    },
+    {
+      "text": "return kya karta hai?",
+      "options": [
+        "Jawab function se bahar deta hai",
+        "Function ko dobara chalata hai",
+        "Jawab screen par dikhata hai"
+      ],
+      "why": "Screen par dikhane ka kaam print ka hai. return value wapas deta hai."
+    },
+    {
+      "text": "Function def se bana diya. Ab woh kab chalega?",
+      "options": [
+        "Jab use naam se bulayenge",
+        "Turant, apne aap",
+        "Program ke aakhir mein"
+      ],
+      "why": "Banana aur chalana alag hai. Chalane ke liye predict(1000) jaisa likhna padta hai."
+    },
+    {
+      "text": "predict(size) mein 0.04 * size + 2 return hota hai. predict(1000) kya dega?",
+      "options": [
+        "42.0",
+        "40.0",
+        "1042.0"
+      ],
+      "why": "0.04 x 1000 = 40, plus 2 = 42.",
+      "check": "0.04 * 1000 + 2"
+    }
+  ],
   "cells": [
     {
       "id": "c1",

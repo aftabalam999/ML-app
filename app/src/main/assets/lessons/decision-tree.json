@@ -73,6 +73,44 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "Decision tree andar kya karta hai?",
+      "options": [
+        "Haan/na wale sawaal poochta hai",
+        "Doori naapta hai",
+        "Curve banata hai"
+      ],
+      "why": "Har sawaal data ko do hisson mein baant deta hai."
+    },
+    {
+      "text": "max_depth kis kaam aata hai?",
+      "options": [
+        "Ped ko bahut gehra hone se rokta hai",
+        "Data badhata hai",
+        "Ped ka rang badalta hai"
+      ],
+      "why": "Bina rok ke ped train data ratne lagta hai."
+    },
+    {
+      "text": "Ped: hours <= 3.74 ? Haan toh attendance poocho, Nahi toh Pass. 6 ghante padhne wala?",
+      "options": [
+        "Pass",
+        "Fail",
+        "Attendance poochni padegi"
+      ],
+      "why": "6, 3.74 se bada hai, isliye Nahi wala raasta: seedha Pass."
+    },
+    {
+      "text": "Decision tree ki sabse achhi baat?",
+      "options": [
+        "Uska faisla padh kar samajh sakte hain",
+        "Woh kabhi nahi ratta",
+        "Use data nahi chahiye"
+      ],
+      "why": "Tum dekh sakte ho ki faisla kis sawaal se aaya."
+    }
+  ],
   "cells": [
     {
       "id": "c1",

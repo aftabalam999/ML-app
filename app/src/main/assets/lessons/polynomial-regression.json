@@ -110,6 +110,45 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "Polynomial regression kab kaam aata hai?",
+      "options": [
+        "Jab data tedhi line jaisa ho",
+        "Jab data bahut kam ho",
+        "Jab label ek group ho"
+      ],
+      "why": "Seedhi line mude hue data ko nahi pakad pati."
+    },
+    {
+      "text": "speed = 20 ka degree 2 wala naya feature kya hai?",
+      "options": [
+        "400",
+        "40",
+        "22"
+      ],
+      "why": "Square: 20 x 20 = 400.",
+      "check": "20 ** 2"
+    },
+    {
+      "text": "Degree 2 wala model andar se kaun sa model hai?",
+      "options": [
+        "Linear regression, naye features ke saath",
+        "Decision tree",
+        "Bilkul alag model"
+      ],
+      "why": "Hum sirf square ko ek feature ki tarah jod dete hain."
+    },
+    {
+      "text": "Degree bahut zyada badha dein toh kya khatra hai?",
+      "options": [
+        "Model ratne lagta hai",
+        "Model band ho jaata hai",
+        "Data mit jaata hai"
+      ],
+      "why": "Bahut tedhi line shor ke peeche bhi bhaagti hai. Ise overfitting kehte hain."
+    }
+  ],
   "cells": [
     {
       "id": "c1",

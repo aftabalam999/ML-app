@@ -76,6 +76,46 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "100 mein 5 beemar. Model sabko theek bole. Accuracy?",
+      "options": [
+        "95%",
+        "5%",
+        "0%"
+      ],
+      "why": "95 theek log sahi bataye. Par ek bhi beemar nahi pakda, isliye accuracy dhokha hai."
+    },
+    {
+      "text": "4 beemar the, model ne 3 pakde. Recall?",
+      "options": [
+        "0.75",
+        "0.25",
+        "1.0"
+      ],
+      "why": "3 / 4 = 0.75.",
+      "check": "3 / 4"
+    },
+    {
+      "text": "Model ne 5 ko beemar bola, 4 sach mein the. Precision?",
+      "options": [
+        "0.8",
+        "0.5",
+        "0.2"
+      ],
+      "why": "4 / 5 = 0.8.",
+      "check": "4 / 5"
+    },
+    {
+      "text": "Khatarnaak beemari ki jaanch mein kya zyada zaroori hai?",
+      "options": [
+        "Recall",
+        "Accuracy",
+        "Speed"
+      ],
+      "why": "Beemar ka chhoot jaana sabse mehenga padta hai."
+    }
+  ],
   "cells": [
     {
       "id": "c1",

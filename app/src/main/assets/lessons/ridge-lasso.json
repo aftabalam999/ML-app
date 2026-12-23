@@ -72,6 +72,44 @@
       ]
     }
   ],
+  "quiz": [
+    {
+      "text": "Regularization kis par saza deta hai?",
+      "options": [
+        "Bade coefficients par",
+        "Zyada data par",
+        "Chhote errors par"
+      ],
+      "why": "Isse model seedha-saada rehta hai."
+    },
+    {
+      "text": "Kaun bekaar features ka coefficient 0 kar deta hai?",
+      "options": [
+        "Lasso",
+        "Ridge",
+        "Aam linear regression"
+      ],
+      "why": "Ridge chhota karta hai, par aam taur par 0 nahi karta."
+    },
+    {
+      "text": "alpha = 0 ho toh model kaisa hota hai?",
+      "options": [
+        "Aam linear regression jaisa",
+        "Sab coefficients 0",
+        "Model banta hi nahi"
+      ],
+      "why": "alpha saza ki sakhti hai. 0 matlab koi saza nahi."
+    },
+    {
+      "text": "Regularization sabse zyada kab kaam aata hai?",
+      "options": [
+        "Features zyada, data kam",
+        "Ek feature, bahut data",
+        "Jab data hi na ho"
+      ],
+      "why": "Tab model ke ratne ka khatra sabse zyada hota hai."
+    }
+  ],
   "cells": [
     {
       "id": "c1",

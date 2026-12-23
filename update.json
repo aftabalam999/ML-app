@@ -1,8 +1,8 @@
 {
-  "versionCode": 3,
-  "versionName": "0.3",
-  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v3/ML-Lab-0.3.apk",
-  "sha256": "b080ccb513516844eb9961b00dc5981cf6a89e223b58d7b3d7fb709d5132bb4b",
-  "size": 2229032,
-  "notes": "Ab app khud naya version dhoondh leta hai. Python ke 6 aur Machine Learning ke 25 lessons."
+  "versionCode": 4,
+  "versionName": "0.4",
+  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v4/ML-Lab-0.4.apk",
+  "sha256": "e74585eb73dc4b1d1f0a41d76818538aa120c0ec8158119079cc92ebdcdc7f7d",
+  "size": 2272728,
+  "notes": "Naya look, aur har lesson mein cards aur pictures: graphs, tables aur decision tree."
 }

@@ -25,6 +25,7 @@ class LogicTest {
         assertEquals(0.0371, best.slope, 0.00005)
         assertEquals(2.62, best.intercept, 0.005)
         assertEquals(62.058, lesson.challengeAnswer, 0.0005)
+        assertTrue("the Dekho step asks for an error under 5", lesson.points.mse(best) * 1.5 < 5)
     }
 
     @Test fun descentAlwaysImprovesAndReachesTheBest() {

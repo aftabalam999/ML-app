@@ -1,9 +1,11 @@
 package org.navgurukul.mllab
 
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.font.Font
@@ -43,4 +45,6 @@ private val type = Typography().run {
 }
 
 @Composable
-fun MlTheme(content: @Composable () -> Unit) = MaterialTheme(colors, typography = type, content = content)
+fun MlTheme(content: @Composable () -> Unit) = MaterialTheme(colors, typography = type) {
+    CompositionLocalProvider(LocalContentColor provides Ink.text, content = content)
+}

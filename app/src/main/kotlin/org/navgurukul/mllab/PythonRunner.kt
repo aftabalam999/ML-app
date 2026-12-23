@@ -36,9 +36,17 @@ class PythonRunner(private val context: Context, private val lab: CodeLab, priva
     private val mime = config.getJSONObject("mime")
     private var web: WebView? = null
 
-    @SuppressLint("SetJavaScriptEnabled")
+    /**
+     * The first WebView of an app blocks the main thread while it loads. Let the tap finish and "starting" appear
+     * first, or a slow phone reports "app isn't responding".
+     */
     fun start() {
         close()
+        main.postDelayed(::open, 100)
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private fun open() {
         val view = try {
             WebView(context)
         } catch (e: Exception) { // no WebView on the phone, or it is being updated right now
@@ -59,6 +67,7 @@ class PythonRunner(private val context: Context, private val lab: CodeLab, priva
     fun stop() = js("runner.stop()")
 
     fun close() {
+        main.removeCallbacksAndMessages(null)
         web?.destroy()
         web = null
     }

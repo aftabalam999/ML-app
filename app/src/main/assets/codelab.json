@@ -1,0 +1,56 @@
+{
+  "version": "314.0.8",
+  "baseUrl": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/",
+  "files": [
+    {
+      "name": "pyodide.mjs",
+      "size": 17758,
+      "sha256": "1bb8cc14f9405aaa7cd4e00c12edd0a8539de9cc026618d6ee5a9663f367dc70"
+    },
+    {
+      "name": "pyodide.asm.mjs",
+      "size": 1250259,
+      "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+    },
+    {
+      "name": "pyodide-lock.json",
+      "size": 119077,
+      "sha256": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010"
+    },
+    {
+      "name": "python_stdlib.zip",
+      "size": 2545550,
+      "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+    },
+    {
+      "name": "pyodide.asm.wasm",
+      "size": 9597892,
+      "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+    },
+    {
+      "name": "numpy-2.4.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+      "size": 2960568,
+      "sha256": "a292c1f5d7d8a2208cd5e94fc467604c131cabcd2fc14fed6eefde121e7fabdf"
+    },
+    {
+      "name": "scipy-1.18.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+      "size": 14029750,
+      "sha256": "17ee329a957863516d1bb6a6aaa0c60576fac027e9cd3d43de27f58b5b599b50"
+    },
+    {
+      "name": "joblib-1.5.3-py3-none-any.whl",
+      "size": 180317,
+      "sha256": "fb2860ff70d0b6b43a3df5e3ce52d3a938ad2fcacd80a3f2f3f37e930843e607"
+    },
+    {
+      "name": "threadpoolctl-3.6.0-py3-none-any.whl",
+      "size": 18638,
+      "sha256": "3521783ffb6bf212e03fb67ec1955af206d6ba7ea09ac21f200875077bbbe7c2"
+    },
+    {
+      "name": "scikit_learn-1.8.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+      "size": 4449204,
+      "sha256": "432f560f54c5283d13e9d7c11dddc8bdf2f15aec326cc1d7314f600786154181"
+    }
+  ]
+}

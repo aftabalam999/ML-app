@@ -1,0 +1,62 @@
+package org.navgurukul.mllab
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+
+/** Opens the real first screen and walks the four steps. Pictures go to app/build/screens. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "w360dp-h640dp-xhdpi")
+class LaunchSmokeTest {
+    @get:Rule val rule = createAndroidComposeRule<MainActivity>()
+
+    private fun shot(name: String) {
+        val file = File("build/screens/$name.png").also { it.parentFile!!.mkdirs() }
+        rule.waitForIdle()
+        // captureToImage() waits for a real frame, which Robolectric never sends; draw the window ourselves.
+        rule.runOnUiThread {
+            val view = rule.activity.window.decorView
+            val picture = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+            view.draw(Canvas(picture))
+            file.outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        }
+    }
+
+    @Test fun everyStepOpens() {
+        rule.onNodeWithText("Linear regression").assertIsDisplayed()
+        rule.onNodeWithText("Error 95.6").assertIsDisplayed()
+        shot("1-dekho")
+        rule.onNodeWithText("Samjho").performClick()
+        rule.onNodeWithText("Next").performClick()
+        rule.onNodeWithText("Step 1: ", substring = true).assertIsDisplayed()
+        rule.onNodeWithText("10 steps").performClick()
+        shot("2-samjho")
+        rule.onNodeWithText("Chalao").performClick()
+        shot("3-chalao")
+        rule.onNodeWithTag("code-train").performScrollTo().performClick()
+        rule.onNodeWithTag("code-train").performTextInput("# mera code\n")
+        shot("4-code")
+        rule.onAllNodesWithText("Run").onFirst().performScrollTo().performClick()
+        rule.onNodeWithText("Python download karein?").assertIsDisplayed()
+        rule.onNodeWithText("Baad mein").performClick()
+        rule.onNodeWithText("Karo").performClick()
+        rule.onNodeWithText("Ab tumhari baari").assertIsDisplayed()
+        shot("5-khud-karo")
+    }
+}

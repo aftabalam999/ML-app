@@ -1,0 +1,30 @@
+{
+  "id": 4,
+  "title": "Linear regression",
+  "data": {
+    "sizes": [500, 700, 850, 1000, 1150, 1300, 1500, 1700, 1900, 2100],
+    "prices": [22, 27, 36, 38, 47, 49, 60, 64, 75, 80]
+  },
+  "cells": [
+    {
+      "id": "line",
+      "title": "1. Apni line khud banao",
+      "text": "slope aur intercept badlo, phir Run dabao. Upar wala graph bhi badlega.",
+      "code": "from mllab import sizes, prices, show_line\n\nslope = 0.02\nintercept = 20\n\nerrors = []\nfor size, price in zip(sizes, prices):\n    guess = slope * size + intercept\n    errors.append((price - guess) ** 2)\n\nprint(\"Error (MSE):\", round(sum(errors) / len(errors), 1))\nshow_line(slope, intercept)"
+    },
+    {
+      "id": "train",
+      "title": "2. Ab model ko seekhne do",
+      "text": "scikit-learn ka model data dekhkar sabse achhi line khud dhoondta hai. Pehli baar thoda time lagega.",
+      "code": "from sklearn.linear_model import LinearRegression\nfrom mllab import sizes, prices, show_line\n\nX = [[s] for s in sizes]   # har ghar ek row\n\nmodel = LinearRegression()\nmodel.fit(X, prices)       # yahan model seekhta hai\n\nslope = model.coef_[0]\nintercept = model.intercept_\nprint(\"slope:\", round(slope, 4))\nprint(\"intercept:\", round(intercept, 2))\nshow_line(slope, intercept)"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "1600 sq ft ke ghar ki keemat kitni hogi? Model se poocho aur jawab ko answer mein rakho. Pehle cell 2 chalao.",
+    "code": "# Hint: model.predict([[1600]])\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "predictFor": 1600
+  }
+}

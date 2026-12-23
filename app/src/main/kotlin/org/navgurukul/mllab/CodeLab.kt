@@ -1,0 +1,111 @@
+package org.navgurukul.mllab
+
+import org.json.JSONObject
+import java.io.File
+import java.io.IOException
+import java.io.InputStream
+import java.net.HttpURLConnection
+import java.net.URL
+import java.security.MessageDigest
+
+data class LabFile(val name: String, val size: Long, val sha256: String)
+
+/**
+ * Python + scikit-learn, downloaded once and kept on the phone.
+ * The prototype fetches from Pyodide's public CDN; the Play version must use an on-demand asset pack (docs/PLAN.md).
+ */
+class CodeLab(manifestJson: String, root: File, private val open: (url: String, from: Long) -> Response = ::httpOpen) {
+    /** [resumed] is true when the server honoured the offset, false when it sends the file from the start. */
+    class Response(val body: InputStream, val resumed: Boolean)
+
+    private val manifest = JSONObject(manifestJson)
+    private val baseUrl = manifest.getString("baseUrl")
+    val files = manifest.getJSONArray("files").let { a ->
+        List(a.length()) { i -> a.getJSONObject(i).let { LabFile(it.getString("name"), it.getLong("size"), it.getString("sha256")) } }
+    }
+    private val dir = File(root, "codelab/${manifest.getString("version")}")
+
+    val totalBytes = files.sumOf { it.size }
+    val downloadedBytes get() = files.sumOf { f -> file(f).takeIf { it.exists() }?.length() ?: part(f).length() }
+    val isReady get() = files.all { file(it).length() == it.size }
+
+    /** The file for a name in the manifest, or null: nothing else in the folder is ever served. */
+    fun find(name: String): File? = files.find { it.name == name }?.let(::file)?.takeIf { it.exists() }
+
+    private fun file(f: LabFile) = File(dir, f.name)
+    private fun part(f: LabFile) = File(dir, f.name + ".part")
+
+    /** Blocking. Continues a broken download; a file counts as downloaded only after its SHA-256 matches. */
+    fun download(onProgress: (Long) -> Unit, keepGoing: () -> Boolean) {
+        dir.parentFile?.listFiles()?.filter { it != dir }?.forEach { it.deleteRecursively() }
+        dir.mkdirs()
+        val missing = totalBytes - downloadedBytes
+        if (dir.usableSpace < missing + SPARE_BYTES) throw NoSpace()
+        for (f in files) {
+            if (file(f).length() == f.size) continue
+            val part = part(f)
+            if (part.length() > f.size) part.delete()
+            if (part.length() < f.size) fetch(f, part, onProgress, keepGoing)
+            if (!keepGoing()) return
+            if (part.length() < f.size) throw IOException("${f.name}: connection closed early")
+            if (sha256(part) != f.sha256) {
+                part.delete()
+                throw IOException("${f.name}: wrong checksum")
+            }
+            if (!part.renameTo(file(f))) throw IOException("${f.name}: could not save")
+        }
+        onProgress(downloadedBytes)
+    }
+
+    private fun fetch(f: LabFile, part: File, onProgress: (Long) -> Unit, keepGoing: () -> Boolean) {
+        val response = open(baseUrl + f.name, part.length())
+        response.body.use { input ->
+            java.io.FileOutputStream(part, response.resumed).use { out ->
+                val before = downloadedBytes
+                var got = 0L
+                val buffer = ByteArray(64 * 1024)
+                while (keepGoing()) {
+                    val n = input.read(buffer)
+                    if (n < 0) break
+                    out.write(buffer, 0, n)
+                    got += n
+                    onProgress(before + got)
+                }
+            }
+        }
+    }
+
+    class NoSpace : IOException()
+
+    companion object {
+        private const val SPARE_BYTES = 20_000_000L
+
+        fun sha256(file: File): String {
+            val digest = MessageDigest.getInstance("SHA-256")
+            file.inputStream().use { input ->
+                val buffer = ByteArray(64 * 1024)
+                while (true) {
+                    val n = input.read(buffer)
+                    if (n < 0) break
+                    digest.update(buffer, 0, n)
+                }
+            }
+            return digest.digest().joinToString("") { "%02x".format(it) }
+        }
+
+        private fun httpOpen(url: String, from: Long): Response {
+            val c = URL(url).openConnection() as HttpURLConnection
+            c.connectTimeout = 15_000
+            c.readTimeout = 20_000
+            // Sizes and offsets are of the plain file, so no compression on the way.
+            c.setRequestProperty("Accept-Encoding", "identity")
+            if (from > 0) c.setRequestProperty("Range", "bytes=$from-")
+            if (c.responseCode !in listOf(200, 206)) {
+                val code = c.responseCode
+                c.disconnect()
+                throw IOException("HTTP $code")
+            }
+            return Response(c.inputStream, resumed = c.responseCode == 206)
+        }
+    }
+}

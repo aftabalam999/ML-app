@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ML Lab</string>
+    <color name="brand">#1F5FBF</color>
+    <style name="Theme.MlLab" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

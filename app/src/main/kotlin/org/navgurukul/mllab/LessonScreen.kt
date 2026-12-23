@@ -1,0 +1,158 @@
+package org.navgurukul.mllab
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.isImeVisible
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.PrimaryTabRow
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Tab
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.unit.dp
+
+private val STEPS = listOf("Dekho", "Samjho", "Chalao", "Karo")
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun LessonScreen(vm: LessonViewModel) {
+    var step by rememberSaveable { mutableIntStateOf(0) }
+    Column(Modifier.fillMaxSize().background(Ink.page).statusBarsPadding().navigationBarsPadding().imePadding()) {
+        // The graph stays in view on every step, so the learner sees code move it. It makes room for the keyboard.
+        if (!WindowInsets.isImeVisible) {
+            Column(Modifier.background(Color.White).padding(horizontal = 16.dp)) {
+                Row(Modifier.fillMaxWidth().padding(top = 8.dp), Arrangement.SpaceBetween) {
+                    Text(vm.lesson.title, style = MaterialTheme.typography.titleLarge)
+                    Text("Error %.1f".format(vm.error), style = MaterialTheme.typography.titleLarge, color = Ink.miss)
+                }
+                HouseChart(vm.lesson.points, vm.line, if (step == 0) { l -> vm.line = l } else null, Modifier.fillMaxWidth().height(230.dp))
+            }
+        }
+        PrimaryTabRow(step, containerColor = Color.White) {
+            STEPS.forEachIndexed { i, name ->
+                Tab(step == i, {
+                    step = i
+                    if (i == 1 && vm.steps == 0) vm.restartDescent()
+                }, text = { Text(name, maxLines = 1) }, unselectedContentColor = Ink.soft)
+            }
+        }
+        Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(16.dp), Arrangement.spacedBy(14.dp)) {
+            when (step) {
+                0 -> See(vm)
+                1 -> Understand(vm)
+                2 -> {
+                    Download(vm)
+                    vm.lesson.cells.forEach { CodeCell(vm, it) }
+                    Report(vm)
+                }
+                else -> {
+                    Download(vm)
+                    CodeCell(vm, vm.lesson.challenge)
+                    when (vm.challengeCorrect) {
+                        true -> Text("Sahi! 1600 sq ft ka ghar kareeb %.1f lakh ka hoga.".format(vm.lesson.challengeAnswer), color = Ink.good, style = MaterialTheme.typography.titleMedium)
+                        false -> Text("Abhi nahi. Hint: answer = model.predict([[1600]])", color = Ink.miss, style = MaterialTheme.typography.titleMedium)
+                        null -> {}
+                    }
+                }
+            }
+        }
+    }
+    if (vm.askDownload) AlertDialog(
+        onDismissRequest = vm::cancelAsk,
+        title = { Text("Python download karein?") },
+        text = { Text("${mb(vm.lab.totalBytes - vm.lab.downloadedBytes)} MB, sirf ek baar. Uske baad code bina internet ke bhi chalega.") },
+        confirmButton = { Button(vm::startDownload) { Text("Download") } },
+        dismissButton = { TextButton(vm::cancelAsk) { Text("Baad mein") } },
+    )
+}
+
+@Composable
+private fun See(vm: LessonViewModel) {
+    Body("Har dot ek ghar hai. Line ke dono sire kheencho aur use dots ke paas laao. Orange lines dikhati hain ki andaza kitna galat hai.")
+    val close = vm.error <= vm.bestError * 1.5
+    Text(
+        if (close) "Bahut badhiya! Isse behtar line mushkil hai." else "Error jitna chhota, line utni achhi. 5 se neeche la sakte ho?",
+        style = MaterialTheme.typography.titleMedium, color = if (close) Ink.good else Ink.text,
+    )
+    Text("Slope: har 100 sq ft par keemat %.1f lakh badhti hai".format(vm.line.slope * 100))
+    // Turn the line around the middle of the graph, so the slider only tilts it.
+    val pivot = 1300.0
+    Slider(vm.line.slope.toFloat(), { vm.line = Line(it.toDouble(), vm.line.at(pivot) - it * pivot) }, Modifier.semantics { contentDescription = "Slope" }, valueRange = -0.03f..0.08f)
+    Text("Intercept: line %.1f se shuru hoti hai".format(vm.line.intercept))
+    Slider(vm.line.intercept.toFloat(), { vm.line = vm.line.copy(intercept = it.toDouble()) }, Modifier.semantics { contentDescription = "Intercept" }, valueRange = -60f..100f)
+}
+
+@Composable
+private fun Understand(vm: LessonViewModel) {
+    Body("Computer line ko ek jhatke mein nahi dhoondta. Har step mein woh dekhta hai ki error kis taraf ghatega, aur line ko thoda us taraf le jaata hai. Ise gradient descent kehte hain.")
+    var before by remember { mutableStateOf<Double?>(null) }
+    val go = { n: Int -> before = vm.error; vm.descend(n) }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Button({ go(1) }) { Text("Next") }
+        OutlinedButton({ go(10) }) { Text("10 steps") }
+        TextButton({ before = null; vm.restartDescent() }) { Text("Shuru se") }
+    }
+    val b = before
+    Text(if (b == null || vm.steps == 0) "Step 0: line abhi andaze se rakhi hai." else "Step ${vm.steps}: error %.1f se %.1f hua.".format(b, vm.error), style = MaterialTheme.typography.titleMedium)
+    if (vm.steps > 0 && vm.error < vm.bestError * 1.01) Text("Ab error aur nahi ghat raha. Model seekh chuka hai!", color = Ink.good, style = MaterialTheme.typography.titleMedium)
+    Body("Dhyan do: shuru mein line tez badalti hai, phir dheere. Jaise-jaise error ghatta hai, steps chhote hote jaate hain.")
+}
+
+@Composable
+private fun Download(vm: LessonViewModel) {
+    val state = vm.labState
+    if (state is LabState.Downloading) {
+        Text("Python download ho raha hai: ${mb(state.bytes)} / ${mb(vm.lab.totalBytes)} MB", style = MaterialTheme.typography.titleMedium)
+        LinearProgressIndicator({ state.bytes.toFloat() / vm.lab.totalBytes }, Modifier.fillMaxWidth())
+        TextButton(vm::pauseDownload) { Text("Roko") }
+    }
+    vm.problem?.let {
+        Text(it, color = Ink.miss, style = MaterialTheme.typography.bodyLarge)
+        if (state == LabState.NotDownloaded) Button(vm::startDownload) { Text("Dobara try karo") }
+    }
+}
+
+@Composable
+private fun Report(vm: LessonViewModel) {
+    var open by remember { mutableStateOf(false) }
+    val clipboard = LocalClipboardManager.current
+    TextButton({ open = !open }) { Text(if (open) "Phone report chhupao" else "Phone report dikhao") }
+    if (open) {
+        SelectionContainer { Text(vm.report(), style = MaterialTheme.typography.bodyMedium) }
+        OutlinedButton({ clipboard.setText(AnnotatedString(vm.report())) }) { Text("Copy report") }
+    }
+}
+
+@Composable
+private fun Body(text: String) = Text(text, style = MaterialTheme.typography.bodyLarge)

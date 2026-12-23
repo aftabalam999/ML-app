@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "Content-Security-Policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'",
+    "X-Content-Type-Options": "nosniff",
+    "Cache-Control": "no-store"
+  },
+  "mime": {
+    ".html": "text/html",
+    ".js": "text/javascript",
+    ".mjs": "text/javascript",
+    ".py": "text/plain",
+    ".json": "application/json",
+    ".wasm": "application/wasm",
+    ".zip": "application/zip"
+  }
+}

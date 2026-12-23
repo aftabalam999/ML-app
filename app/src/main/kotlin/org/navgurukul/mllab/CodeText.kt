@@ -1,0 +1,49 @@
+package org.navgurukul.mllab
+
+/** Plain-language help for the Python errors beginners meet. */
+fun errorHelp(name: String, message: String): String = when (name) {
+    "NameError" -> "Yeh naam Python ko pata nahi. Spelling check karo, ya jis cell mein yeh bana tha use pehle chalao."
+    "SyntaxError" -> "Likhne mein kuch chhoot gaya. Bracket, quote ya line ke end ka : check karo."
+    "IndentationError", "TabError" -> "Line ke shuru ki khaali jagah theek nahi. for ya if ke andar ki lines ko 4 space aage rakho."
+    "TypeError" -> "Do alag tarah ki cheezein mil gayi hain, jaise text aur number."
+    "ValueError" -> "Value sahi tarah ki nahi hai. List ki lambai aur shape check karo."
+    "ZeroDivisionError" -> "Kisi number ko 0 se divide nahi kar sakte."
+    "IndexError" -> "List mein itne items nahi hain. Ginti 0 se shuru hoti hai."
+    "KeyError" -> "Yeh key dictionary mein nahi hai."
+    "AttributeError" -> "Is cheez ke paas yeh command nahi hai. Spelling check karo."
+    "ModuleNotFoundError", "ImportError" -> "Yeh library is app mein nahi hai. Abhi numpy, scipy, scikit-learn aur mllab chalte hain."
+    "NotFittedError" -> "Model ne abhi seekha nahi. Pehle model.fit(...) chalao."
+    "MemoryError" -> "Phone ki memory kam pad gayi. Chhota data lo."
+    "RuntimeError" -> message
+    else -> "Error ki line dekho aur wahan ka code check karo."
+}
+
+data class Edit(val text: String, val cursor: Int)
+
+/**
+ * After a keystroke: straightens the curly quotes phone keyboards add, and indents a new line like the one above
+ * (4 more spaces after a colon).
+ */
+fun tidyTyping(old: String, new: String, cursor: Int): Edit {
+    val text = new.map { when (it) { '“', '”' -> '"'; '‘', '’' -> '\''; else -> it } }.joinToString("")
+    val typedNewline = new.length == old.length + 1 && cursor > 0 && text[cursor - 1] == '\n'
+    if (!typedNewline) return Edit(text, cursor)
+    val above = text.substring(0, cursor - 1).substringAfterLast('\n')
+    val indent = above.takeWhile { it == ' ' } + if (above.trimEnd().endsWith(":")) "    " else ""
+    return Edit(text.substring(0, cursor) + indent + text.substring(cursor), cursor + indent.length)
+}
+
+enum class Token { KEYWORD, TEXT, COMMENT, NUMBER }
+
+private val tokens = Regex(
+    """(#[^\n]*)|("[^"\n]*"?|'[^'\n]*'?)|\b(and|as|break|class|continue|def|elif|else|except|False|for|from|if|import|in|is|lambda|None|not|or|pass|return|True|try|while|with)\b|\b(\d+\.?\d*)""",
+)
+
+fun highlight(code: String): List<Pair<IntRange, Token>> = tokens.findAll(code).map { m ->
+    m.range to when {
+        m.groups[1] != null -> Token.COMMENT
+        m.groups[2] != null -> Token.TEXT
+        m.groups[3] != null -> Token.KEYWORD
+        else -> Token.NUMBER
+    }
+}.toList()

@@ -1,10 +1,80 @@
 {
   "id": 124,
   "title": "Project 1: ghar ki keemat",
-  "intro": [
-    "Ab tak jo seekha use ek saath jodne ka waqt hai. Is project mein tum 80 gharon ke data se keemat batane wala model banaoge.",
-    "Kadam wahi hain jo har ML project mein hote hain: data dekho, train/test mein baanto, model banao, test par jaancho, aur models ko aapas mein milao.",
-    "Pipeline scaling aur model ko ek saath baandh deta hai, taaki scaler sirf train data par fit ho aur galti ki gunjaish na rahe."
+  "cards": [
+    {
+      "title": "Sab kuch ek saath",
+      "text": "Is project mein tum 80 gharon ke data se keemat batane wala model banaoge. Kadam wahi hain jo har ML project mein hote hain.",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Data dekho",
+          "Baanto",
+          "Models banao",
+          "Test par jaancho",
+          "Andaza"
+        ]
+      }
+    },
+    {
+      "title": "Data",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "size",
+          "kamre",
+          "umar",
+          "keemat"
+        ],
+        "rows": [
+          [
+            "757.1",
+            "2",
+            "8.7",
+            "29.1"
+          ],
+          [
+            "...",
+            "...",
+            "...",
+            "..."
+          ]
+        ],
+        "mark": 3
+      },
+      "caption": "80 ghar, 3 features. Upar pehla ghar hai."
+    },
+    {
+      "title": "Pipeline",
+      "text": "Pipeline scaling aur model ko ek saath baandh deta hai, taaki scaler sirf train data par fit ho.",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "StandardScaler",
+          "LinearRegression"
+        ]
+      }
+    },
+    {
+      "title": "Do models ka muqabla",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "Linear",
+          "Forest"
+        ],
+        "values": [
+          3.03,
+          3.83
+        ],
+        "highlight": 0
+      },
+      "caption": "Test MAE, lakh mein. Kam behtar hai. Yahan seedha model jeeta.",
+      "points": [
+        "Bada model hamesha behtar nahi hota.",
+        "Data seedha ho toh seedha model kaafi hai."
+      ]
+    }
   ],
   "cells": [
     {

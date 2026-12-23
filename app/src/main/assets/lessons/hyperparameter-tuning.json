@@ -1,10 +1,74 @@
 {
   "id": 123,
   "title": "Sahi settings dhoondhna",
-  "intro": [
-    "Model ki kuch settings hum khud tay karte hain, jaise KNN mein K ya ped ki gehrai. Inhe hyperparameters kehte hain. Model inhe data se nahi seekhta.",
-    "Sahi setting dhoondhne ka seedha tareeka: kai values aazmao aur har ek ko cross-validation se jaancho. GridSearchCV yeh sab khud kar deta hai.",
-    "Dhyan rahe: settings chunne ke liye test data mat dekho. Test data sirf aakhiri imtihaan ke liye hai."
+  "cards": [
+    {
+      "title": "Jo settings hum tay karte hain",
+      "text": "Kuch cheezein model data se seekhta hai. Kuch settings hum khud dete hain. Inhe hyperparameters kehte hain.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "hum tay karte hain",
+          "model seekhta hai"
+        ],
+        "rows": [
+          [
+            "KNN mein K",
+            "linear regression ke coefficients"
+          ],
+          [
+            "ped ki max_depth",
+            "ped ke sawaal"
+          ],
+          [
+            "Ridge ka alpha",
+            "neural network ke weights"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Kai values aazmao",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "K=1",
+          "3",
+          "5",
+          "9",
+          "15"
+        ],
+        "values": [
+          0.867,
+          0.767,
+          0.75,
+          0.65,
+          0.633
+        ],
+        "highlight": 0
+      },
+      "caption": "Har K ka cross-validation score, isi lesson ke data par."
+    },
+    {
+      "title": "GridSearchCV yeh khud karta hai",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Values ki list",
+          "Har ek ko cv se jaancho",
+          "Sabse achhi chuno",
+          "Test par aakhiri jaanch"
+        ]
+      }
+    },
+    {
+      "title": "Yaad rakho",
+      "points": [
+        "Settings chunne ke liye test data mat dekho.",
+        "Zyada values aazmaoge toh time bhi zyada lagega.",
+        "Kabhi-kabhi sabse seedhi setting hi jeet jaati hai."
+      ]
+    }
   ],
   "cells": [
     {

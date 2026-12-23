@@ -29,7 +29,11 @@ class LogicTest {
         assertEquals("every lesson file is in the catalog", File("src/main/assets/lessons").list()!!.size, all.size)
         all.forEach {
             assertTrue(it.slug, it.cells.isNotEmpty() && it.challenge.cell.watch == "answer" && it.challenge.answer.isFinite())
-            assertTrue(it.slug, it.points != null || it.intro.isNotEmpty())
+            assertTrue(it.slug, it.cards.size >= 3 && it.cards.all { c -> c.title.isNotEmpty() })
+            // A picture the app cannot read would silently vanish from the lesson.
+            val written = org.json.JSONObject(File("src/main/assets/lessons/${it.slug}.json").readText()).getJSONArray("cards")
+            assertEquals(it.slug + " pictures", (0 until written.length()).count { i -> written.getJSONObject(i).has("figure") }, it.cards.count { c -> c.figure != null })
+            assertTrue(it.slug + " has a picture", it.cards.any { c -> c.figure != null })
             assertTrue(it.slug, it.challenge.hint.isNotEmpty() && it.challenge.tolerance > 0)
         }
         val ml = catalog.tracks[1]
@@ -45,6 +49,19 @@ class LogicTest {
         assertEquals(2.62, best.intercept, 0.005)
         assertEquals("the app and Python agree", lesson.challenge.answer, best.at(1600.0), 0.0005)
         assertTrue("the Dekho step asks for an error under 5", points.mse(best) * 1.5 < 5)
+    }
+
+    @Test fun curveMatchesPolynomialRegressionInPython() {
+        val speed = Lesson.parse("polynomial-regression", File("src/main/assets/lessons/polynomial-regression.json").readText())
+        val picture = speed.cards.firstNotNullOf { (it.figure as? Figure.Scatter)?.takeIf { f -> f.fit == "curve" } }
+        // The lesson's challenge asks Python for the same curve at 100 km/h.
+        assertEquals(speed.challenge.answer, picture.points.bestCurve()(100.0), 0.001)
+        assertEquals(5.0, Points(listOf(1.0, 2.0, 3.0), listOf(1.0, 3.0, 5.0)).bestCurve()(3.0), 1e-9)
+    }
+
+    @Test fun numbersInPicturesAreShort() {
+        assertEquals(listOf("42", "0.5", "3.14", "917", "-0.9", "1333"), listOf(42.0, 0.5, 3.14159, 917.27, -0.896, 1333.3).map(::short))
+        assertEquals(null, Figure.parse(org.json.JSONObject("""{"type":"hologram"}""")))
     }
 
     @Test fun descentAlwaysImprovesAndReachesTheBest() {

@@ -1,10 +1,90 @@
 {
   "id": 114,
   "title": "Logistic regression: haan ya na",
-  "intro": [
-    "Ab jawab number nahi, ek group hai: pass ya fail. Ise classification kehte hain.",
-    "Logistic regression pehle ek seedhi line jaisa score banata hai, phir use 0 aur 1 ke beech ki probability mein badal deta hai. 0.5 se upar ho toh 'pass', neeche ho toh 'fail'.",
-    "Naam mein regression hai, par yeh classification ka model hai. predict() group batata hai aur predict_proba() batata hai ki model kitna pakka hai."
+  "cards": [
+    {
+      "title": "Ab jawab ek group hai",
+      "text": "Yahan har dot ek student hai. Neeche padhai ke ghante hain. Upar wale dots pass hue, neeche wale fail.",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "y": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "xLabel": "ghante",
+        "yLabel": "pass (1) ya fail (0)",
+        "group": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "caption": "Beech mein thodi gadbad hai: 5 ghante wala pass hua, 6 ghante wala fail."
+    },
+    {
+      "title": "Score se probability",
+      "text": "Model pehle ek seedhi line jaisa score banata hai. Phir yeh S jaisa curve us score ko 0 aur 1 ke beech ki probability mein badal deta hai.",
+      "figure": {
+        "type": "sigmoid"
+      },
+      "caption": "0.5 se upar ho toh model 'pass' bolta hai, neeche ho toh 'fail'."
+    },
+    {
+      "title": "Model kitna pakka hai",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "2 ghante",
+          "4",
+          "5",
+          "6",
+          "8"
+        ],
+        "values": [
+          4,
+          20,
+          39,
+          61,
+          91
+        ]
+      },
+      "caption": "Pass hone ka chance, % mein. Yeh numbers is lesson ke model se aaye hain."
+    },
+    {
+      "title": "Yaad rakho",
+      "points": [
+        "Naam mein regression hai, par yeh classification ka model hai.",
+        "predict() group batata hai, predict_proba() chance batata hai.",
+        "Chance 50% ke paas ho toh model khud pakka nahi hai."
+      ]
+    }
   ],
   "cells": [
     {

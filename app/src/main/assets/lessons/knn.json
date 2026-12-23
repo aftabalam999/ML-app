@@ -1,10 +1,114 @@
 {
   "id": 115,
   "title": "KNN: padosi dekh kar faisla",
-  "intro": [
-    "K-nearest neighbours sabse seedha model hai. Naya example aaye toh woh dekhta hai ki train data mein uske sabse paas ke K examples kaun se hain, aur unme jo group zyada hai wahi jawab deta hai.",
-    "K chhota ho (jaise 1) toh model ek akele ajeeb example se bhatak sakta hai. K bahut bada ho toh woh door ke examples bhi gin leta hai. Aksar 3, 5 ya 7 se shuru karte hain.",
-    "KNN doori naapta hai, isliye features ki scaling yahan bahut zaroori hai."
+  "cards": [
+    {
+      "title": "Padosi dekh kar faisla",
+      "text": "Naya phal aaye toh model dekhta hai ki uske sabse paas ke K phal kaun se hain. Jo group zyada hai, wahi jawab.",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          150,
+          170,
+          140,
+          160,
+          130,
+          120,
+          140,
+          110,
+          150,
+          130
+        ],
+        "y": [
+          2,
+          3,
+          1,
+          2,
+          3,
+          7,
+          8,
+          6,
+          9,
+          7
+        ],
+        "xLabel": "wazan (gram)",
+        "yLabel": "khurdurapan",
+        "group": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "mark": [
+          135,
+          5
+        ]
+      },
+      "caption": "Neele dots seb hain, narangi santre. ? wala naya phal hai."
+    },
+    {
+      "title": "K = 3 par kya hua",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "padosi",
+          "group"
+        ],
+        "rows": [
+          [
+            "1",
+            "seb"
+          ],
+          [
+            "2",
+            "santra"
+          ],
+          [
+            "3",
+            "santra"
+          ]
+        ]
+      },
+      "caption": "Teen mein se do santre hain, isliye model ne 'santra' bola."
+    },
+    {
+      "title": "K kitna ho?",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "K",
+          "kya hota hai"
+        ],
+        "rows": [
+          [
+            "1",
+            "ek ajeeb example se bhatak sakta hai"
+          ],
+          [
+            "3 se 7",
+            "aksar theek rehta hai"
+          ],
+          [
+            "bahut bada",
+            "door ke examples bhi gin leta hai"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Yaad rakho",
+      "points": [
+        "KNN kuch 'seekhta' nahi, bas saara data yaad rakhta hai.",
+        "Yeh doori naapta hai, isliye scaling bahut zaroori hai.",
+        "Data bahut bada ho toh yeh dheema ho jaata hai."
+      ]
+    }
   ],
   "cells": [
     {

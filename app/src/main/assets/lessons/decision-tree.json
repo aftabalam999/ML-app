@@ -1,10 +1,77 @@
 {
   "id": 119,
   "title": "Decision tree: sawaalon ka ped",
-  "intro": [
-    "Decision tree haan/na wale sawaal poochta hai: kya padhai 5 ghante se zyada hai? Kya attendance 70 se upar hai? Har sawaal data ko do hisson mein baant deta hai, aur aakhir mein jawab milta hai.",
-    "Sabse achhi baat: is model ko padh sakte hain. Tum dekh sakte ho ki usne faisla kyun liya.",
-    "Ped ko jitna gehra hone do, woh utna train data ratne lagta hai. max_depth se gehrai rokte hain."
+  "cards": [
+    {
+      "title": "Sawaalon ka ped",
+      "text": "Decision tree haan ya na wale sawaal poochta hai. Har sawaal data ko do hisson mein baant deta hai, aur aakhir mein jawab milta hai.",
+      "figure": {
+        "type": "tree",
+        "root": {
+          "text": "hours <= 3.74 ?",
+          "yes": {
+            "text": "attendance <= 96.85 ?",
+            "yes": {
+              "text": "Fail"
+            },
+            "no": {
+              "text": "Pass"
+            }
+          },
+          "no": {
+            "text": "Pass"
+          }
+        }
+      },
+      "caption": "Yeh wahi ped hai jo is lesson ka model banata hai (max_depth=2)."
+    },
+    {
+      "title": "Ise padh sakte hain",
+      "text": "Zyada tar models band dabbe jaise hote hain. Ped ko padh kar tum bata sakte ho ki usne faisla kyun liya. Yahan sabse pehla sawaal padhai ke ghanton par hai, yaani wahi sabse zaroori feature nikla."
+    },
+    {
+      "title": "Gehrai aur ratna",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "gehrai",
+          "train",
+          "test"
+        ],
+        "rows": [
+          [
+            "1",
+            "0.9",
+            "0.83"
+          ],
+          [
+            "2",
+            "0.9",
+            "0.83"
+          ],
+          [
+            "3",
+            "0.98",
+            "0.83"
+          ],
+          [
+            "koi rok nahi",
+            "1.0",
+            "0.78"
+          ]
+        ],
+        "mark": 2
+      },
+      "caption": "Rok hata di toh train 1.0 ho gaya, par test gir kar 0.78 reh gaya."
+    },
+    {
+      "title": "Yaad rakho",
+      "points": [
+        "max_depth se ped ki gehrai rokte hain.",
+        "Ped ko scaling nahi chahiye.",
+        "Akela ped aasani se rat leta hai. Agla lesson iska ilaaj hai."
+      ]
+    }
   ],
   "cells": [
     {

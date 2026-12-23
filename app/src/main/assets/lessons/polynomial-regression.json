@@ -1,10 +1,114 @@
 {
   "id": 105,
   "title": "Polynomial regression: tedhi line",
-  "intro": [
-    "Har data seedhi line par nahi hota. Gaadi ki speed badhne par rukne ki doori seedhi nahi, tezi se badhti hai.",
-    "Polynomial regression mein hum feature ka square (aur chaho toh cube) bhi ek naye feature ki tarah jod dete hain. Model wahi linear regression hai, par ab woh tedhi line bana sakta hai.",
-    "R2 score batata hai ki model data ko kitna achha samjhata hai. 1 ke paas matlab bahut achha, 0 ke paas matlab bekaar."
+  "cards": [
+    {
+      "title": "Har data seedha nahi hota",
+      "text": "Gaadi ki speed badhne par rukne ki doori seedhi nahi, tezi se badhti hai. Seedhi line aise data ko theek se nahi pakad pati.",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80
+        ],
+        "y": [
+          3,
+          8,
+          16,
+          26,
+          40,
+          56,
+          75,
+          97
+        ],
+        "xLabel": "speed (km/h)",
+        "yLabel": "doori (m)",
+        "fit": "line"
+      },
+      "caption": "Seedhi line beech mein theek hai, par kinaron par galat. 10 km/h par iska andaza -6.8 metre hai, jo ho hi nahi sakta."
+    },
+    {
+      "title": "Square jod do, line tedhi ho gayi",
+      "text": "Hum speed ka square ek naye feature ki tarah jod dete hain. Model wahi linear regression hai, par ab uske paas do features hain, aur woh tedhi line bana sakta hai.",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80
+        ],
+        "y": [
+          3,
+          8,
+          16,
+          26,
+          40,
+          56,
+          75,
+          97
+        ],
+        "xLabel": "speed (km/h)",
+        "yLabel": "doori (m)",
+        "fit": "curve"
+      },
+      "caption": "Ab line dots ke upar se guzar rahi hai."
+    },
+    {
+      "title": "Naya feature kaisa dikhta hai",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "speed",
+          "speed ka square"
+        ],
+        "rows": [
+          [
+            "10",
+            "100"
+          ],
+          [
+            "20",
+            "400"
+          ],
+          [
+            "30",
+            "900"
+          ]
+        ]
+      },
+      "caption": "PolynomialFeatures yeh column khud bana deta hai."
+    },
+    {
+      "title": "Kaun behtar?",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "seedhi line",
+          "tedhi line"
+        ],
+        "values": [
+          0.958,
+          1.0
+        ],
+        "highlight": 1
+      },
+      "caption": "R2 score: 1 ke jitna paas, utna achha.",
+      "points": [
+        "degree 2 matlab square tak, degree 3 matlab cube tak.",
+        "Degree bahut badhane par model ratne lagta hai. Yeh 'overfitting' wale lesson mein dekhenge."
+      ]
+    }
   ],
   "cells": [
     {

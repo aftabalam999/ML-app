@@ -1,10 +1,64 @@
 {
   "id": 120,
   "title": "Random forest: kai pedon ki rai",
-  "intro": [
-    "Ek akela ped aasani se bhatak jaata hai. Random forest bahut saare ped banata hai. Har ped data ka thoda alag hissa aur thode alag features dekhta hai.",
-    "Faisle ke waqt sab ped vote dete hain, aur jis jawab ko zyada vote milein wahi chuna jaata hai. Kai kamzor rai milkar ek mazboot rai banati hain.",
-    "Forest yeh bhi batata hai ki kaun sa feature kitna kaam aaya. Ise feature importance kehte hain."
+  "cards": [
+    {
+      "title": "Kai pedon ki rai",
+      "text": "Random forest bahut saare ped banata hai. Har ped data ka thoda alag hissa aur thode alag features dekhta hai. Faisle ke waqt sab vote dete hain.",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Ped 1",
+          "Ped 2",
+          "Ped 3",
+          "...",
+          "Vote",
+          "Jawab"
+        ]
+      }
+    },
+    {
+      "title": "Ek ped ya jungle?",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "1 ped",
+          "30 ped"
+        ],
+        "values": [
+          0.78,
+          0.83
+        ],
+        "highlight": 1
+      },
+      "caption": "Test accuracy, isi lesson ke data par."
+    },
+    {
+      "title": "Kaun sa feature kaam ka hai",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "hours",
+          "attendance",
+          "sleep"
+        ],
+        "values": [
+          0.59,
+          0.22,
+          0.19
+        ],
+        "highlight": 0
+      },
+      "caption": "Feature importance. Teeno ka jod 1 hota hai. Padhai ke ghante sabse zaroori nikle."
+    },
+    {
+      "title": "Yaad rakho",
+      "points": [
+        "n_estimators pedon ki ginti hai.",
+        "Zyada ped: nateeja zyada pakka, par time bhi zyada.",
+        "Forest ko padhna ek ped jitna aasan nahi hota."
+      ]
+    }
   ],
   "cells": [
     {

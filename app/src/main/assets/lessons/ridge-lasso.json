@@ -1,10 +1,76 @@
 {
   "id": 108,
   "title": "Ridge aur Lasso: model ko seedha rakhna",
-  "intro": [
-    "Jab features bahut hon aur data kam, toh model har chhoti cheez ko rat leta hai. Uske coefficients bahut bade ho jaate hain aur naye data par woh galat nikalta hai.",
-    "Regularization model ko bade coefficients rakhne par saza deta hai. Ridge sab coefficients ko chhota kar deta hai. Lasso bekaar features ke coefficients ko seedha 0 kar deta hai, yaani woh features ko chun bhi leta hai.",
-    "alpha batata hai ki saza kitni kadi ho. alpha 0 matlab aam linear regression."
+  "cards": [
+    {
+      "title": "Jab features zyada aur data kam ho",
+      "text": "Tab model har chhoti cheez ko rat leta hai. Uske coefficients bade ho jaate hain aur naye data par woh galat nikalta hai. Is lesson ke data mein sirf pehla feature kaam ka hai, baaki 5 sirf shor hain."
+    },
+    {
+      "title": "Regularization: bade coefficients par saza",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Error kam karo",
+          "+ bade coefficients par saza",
+          "Seedha-saada model"
+        ]
+      }
+    },
+    {
+      "title": "Teeno models ke coefficients",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "",
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f5",
+          "f6"
+        ],
+        "rows": [
+          [
+            "Aam",
+            "4.4",
+            "0.51",
+            "1.44",
+            "0.67",
+            "0.4",
+            "-0.66"
+          ],
+          [
+            "Ridge",
+            "3.3",
+            "0.63",
+            "0.6",
+            "0.65",
+            "-0.08",
+            "-0.09"
+          ],
+          [
+            "Lasso",
+            "4.34",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "mark": 1
+      },
+      "caption": "f1 hi kaam ka feature hai. Ridge ne sabko chhota kiya. Lasso ne shor wale paanchon ko 0 kar diya."
+    },
+    {
+      "title": "Yaad rakho",
+      "points": [
+        "Ridge: sab coefficients chhote ho jaate hain.",
+        "Lasso: bekaar features 0 ho jaate hain, yaani woh features chun bhi leta hai.",
+        "alpha saza ki sakhti hai. alpha 0 matlab aam linear regression."
+      ]
+    }
   ],
   "cells": [
     {

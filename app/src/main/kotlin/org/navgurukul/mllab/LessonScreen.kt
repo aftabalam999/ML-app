@@ -2,6 +2,7 @@ package org.navgurukul.mllab
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
@@ -35,6 +36,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.semantics.contentDescription
@@ -48,20 +51,20 @@ private enum class Step(val label: String) { SEE("Dekho"), UNDERSTAND("Samjho"),
 @Composable
 fun LessonScreen(vm: LessonViewModel) {
     val points = vm.lesson.points
-    val steps = if (points != null) listOf(Step.SEE, Step.UNDERSTAND, Step.RUN, Step.DO) else listOf(Step.READ, Step.RUN, Step.DO)
+    val steps = if (points != null) listOf(Step.READ, Step.SEE, Step.UNDERSTAND, Step.RUN, Step.DO) else listOf(Step.READ, Step.RUN, Step.DO)
     var step by rememberSaveable(vm.lesson.id) { mutableIntStateOf(0) }
-    Column(Modifier.fillMaxSize().background(Ink.page).statusBarsPadding().navigationBarsPadding().imePadding()) {
+    Column(Modifier.fillMaxSize().background(Ink.page).navigationBarsPadding().imePadding()) {
         // The graph stays in view on every step, so the learner sees code move it. It makes room for the keyboard.
         if (!WindowInsets.isImeVisible) {
-            Column(Modifier.background(Color.White).padding(horizontal = 16.dp)) {
-                TextButton({ vm.back() }) { Text("‹ Lessons") }
-                Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), Arrangement.SpaceBetween) {
-                    Text(vm.lesson.title, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
-                    if (points != null) Text("Error ${errorText(vm.error)}", style = MaterialTheme.typography.titleLarge, color = Ink.miss)
-                }
-                if (points != null) HouseChart(points, vm.line, if (steps[step] == Step.SEE) { l -> vm.line = l } else null, Modifier.fillMaxWidth().height(230.dp))
+            TopBar(vm.lesson.title, { vm.back() }) {
+                if (points != null && steps[step] != Step.READ) Chip("Error ${errorText(vm.error)}", Ink.miss, Ink.missSoft)
+            }
+            // The graph stays in view while the learner drags, steps and runs code.
+            if (points != null && steps[step] != Step.READ) Column(Modifier.background(Color.White).padding(horizontal = 16.dp)) {
+                HouseChart(points, vm.line, if (steps[step] == Step.SEE) { l -> vm.line = l } else null, Modifier.fillMaxWidth().height(230.dp))
             }
         }
+        else Box(Modifier.fillMaxWidth().background(Ink.card).statusBarsPadding())
         PrimaryTabRow(step, containerColor = Color.White) {
             steps.forEachIndexed { i, it ->
                 Tab(step == i, {
@@ -77,13 +80,13 @@ fun LessonScreen(vm: LessonViewModel) {
                 Step.SEE -> See(vm)
                 Step.UNDERSTAND -> Understand(vm)
                 Step.READ -> {
-                    vm.lesson.intro.forEach { Body(it) }
-                    Button({ step = steps.indexOf(Step.RUN) }) { Text("Ab code chalao") }
+                    vm.lesson.cards.forEach { CardView(it) }
+                    Button({ step = step + 1 }, Modifier.fillMaxWidth().height(50.dp)) { Text(if (points != null) "Ab graph ke saath khelo" else "Ab code chalao") }
                 }
                 Step.RUN -> {
                     Download(vm)
                     vm.lesson.cells.forEach { CodeCell(vm, it) }
-                    OutlinedButton({ step = steps.indexOf(Step.DO) }) { Text("Ab khud karo") }
+                    OutlinedButton({ step = steps.indexOf(Step.DO) }, Modifier.fillMaxWidth().height(50.dp)) { Text("Ab khud karo") }
                     Report(vm)
                 }
                 Step.DO -> {
@@ -92,12 +95,12 @@ fun LessonScreen(vm: LessonViewModel) {
                     CodeCell(vm, challenge.cell)
                     when (vm.challengeCorrect) {
                         true -> {
-                            Text("Sahi! ${challenge.success}".trim(), color = Ink.good, style = MaterialTheme.typography.titleMedium)
+                            Feedback("Sahi!", challenge.success, Ink.good, Ink.goodSoft)
                             val next = vm.next
-                            if (next != null) Button({ vm.open(next) }) { Text("Agla lesson: ${next.title}") }
-                            else Button({ vm.back() }) { Text("Yeh track poora hua!") }
+                            if (next != null) Button({ vm.open(next) }, Modifier.fillMaxWidth().height(50.dp)) { Text("Agla lesson: ${next.title}", maxLines = 1) }
+                            else Button({ vm.back() }, Modifier.fillMaxWidth().height(50.dp)) { Text("Yeh track poora hua!") }
                         }
-                        false -> Text("Abhi nahi. ${challenge.hint}".trim(), color = Ink.miss, style = MaterialTheme.typography.titleMedium)
+                        false -> Feedback("Abhi nahi.", challenge.hint, Ink.miss, Ink.missSoft)
                         null -> {}
                     }
                 }
@@ -170,6 +173,14 @@ private fun Report(vm: LessonViewModel) {
         OutlinedButton({ clipboard.setText(AnnotatedString(vm.report())) }) { Text("Copy report") }
     }
 }
+
+/** The result of a challenge, in its own coloured box. */
+@Composable
+private fun Feedback(title: String, text: String, color: Color, background: Color) =
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(background).padding(14.dp), Arrangement.spacedBy(4.dp)) {
+        Text(title, color = color, style = MaterialTheme.typography.titleMedium)
+        if (text.isNotEmpty()) Text(text, style = MaterialTheme.typography.bodyLarge)
+    }
 
 @Composable
 private fun Body(text: String) = Text(text, style = MaterialTheme.typography.bodyLarge)

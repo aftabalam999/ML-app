@@ -1,10 +1,80 @@
 {
   "id": 118,
   "title": "Confusion matrix, precision aur recall",
-  "intro": [
-    "Accuracy batati hai ki kitne jawab sahi the. Par woh dhokha de sakti hai. Agar 100 mein 5 log beemar hon aur model sabko 'theek' bol de, toh accuracy 95% hai, jabki model ne ek bhi beemar nahi pakda.",
-    "Confusion matrix chaar ginti dikhata hai: sahi pakde, sahi chhode, galat pakde (false alarm) aur chhoot gaye.",
-    "Precision: jinhe model ne beemar bola, unme se kitne sach mein beemar the. Recall: jo sach mein beemar the, unme se kitne model ne pakde. Beemari jaise maamlon mein recall zyada zaroori hota hai."
+  "cards": [
+    {
+      "title": "Accuracy dhokha de sakti hai",
+      "text": "Maano 100 logon mein 5 beemar hain. Model sabko 'theek' bol de toh accuracy 95% hai, jabki usne ek bhi beemar nahi pakda."
+    },
+    {
+      "title": "Chaar ginti",
+      "text": "Confusion matrix dikhata hai ki model ne kahan sahi bola aur kahan galat.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "",
+          "model: theek",
+          "model: beemar"
+        ],
+        "rows": [
+          [
+            "asli: theek",
+            "7",
+            "1"
+          ],
+          [
+            "asli: beemar",
+            "2",
+            "2"
+          ]
+        ]
+      },
+      "caption": "7 sahi chhode, 2 sahi pakde, 1 galat pakda (false alarm), aur 2 beemar chhoot gaye."
+    },
+    {
+      "title": "Precision aur recall",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "naap",
+          "sawaal",
+          "yahan"
+        ],
+        "rows": [
+          [
+            "precision",
+            "jinhe beemar bola, unme kitne sach mein the?",
+            "2 / 3 = 0.67"
+          ],
+          [
+            "recall",
+            "jo sach mein beemar the, unme kitne pakde?",
+            "2 / 4 = 0.5"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Ek nazar mein",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "accuracy",
+          "precision",
+          "recall"
+        ],
+        "values": [
+          0.75,
+          0.67,
+          0.5
+        ]
+      },
+      "caption": "Accuracy 0.75 theek dikhti hai, par recall 0.5 batata hai ki aadhe beemar chhoot gaye.",
+      "points": [
+        "Beemari jaise maamlon mein recall zyada zaroori hai.",
+        "Spam jaise maamlon mein precision: achha mail spam mein na jaaye."
+      ]
+    }
   ],
   "cells": [
     {

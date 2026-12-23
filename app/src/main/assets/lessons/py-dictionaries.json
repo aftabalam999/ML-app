@@ -1,10 +1,94 @@
 {
   "id": 5,
   "title": "Dictionary",
-  "intro": [
-    "Dictionary mein har value ka ek naam (key) hota hai: house = {'size': 1200, 'rooms': 3}. List mein number se dhoondhte hain, dictionary mein naam se.",
-    "Ek ghar, ek student ya ek row ko dictionary mein rakhna aasan hai, kyunki har cheez ka naam saath rehta hai.",
-    "house['size'] se value milti hai, aur house['price'] = 50 se nayi value judti hai."
+  "cards": [
+    {
+      "title": "Dictionary: naam se dhoondho",
+      "text": "List mein value number se milti hai. Dictionary mein har value ka ek naam hota hai, jise key kehte hain. Ek ghar ya ek student ki saari jaankari ek dictionary mein aa jaati hai.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "key",
+          "value"
+        ],
+        "rows": [
+          [
+            "size",
+            "1200"
+          ],
+          [
+            "rooms",
+            "3"
+          ],
+          [
+            "city",
+            "\"Pune\""
+          ]
+        ]
+      },
+      "caption": "house[\"size\"] likhne par 1200 milta hai."
+    },
+    {
+      "title": "List ya dictionary?",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "",
+          "List",
+          "Dictionary"
+        ],
+        "rows": [
+          [
+            "dhoondhna",
+            "number se",
+            "naam se"
+          ],
+          [
+            "likhna",
+            "[22, 27]",
+            "{\"size\": 1200}"
+          ],
+          [
+            "kab",
+            "ek jaisi kai cheezein",
+            "ek cheez ki kai baatein"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Dictionaries ki list = table",
+      "text": "Jab har ghar ek dictionary ho aur aise kai ghar ek list mein hon, toh woh ek table ban jaata hai. Har row ek ghar, har column ek key.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "size",
+          "price"
+        ],
+        "rows": [
+          [
+            "800",
+            "30"
+          ],
+          [
+            "1200",
+            "50"
+          ],
+          [
+            "1500",
+            "61"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Yaad rakho",
+      "points": [
+        "Key ko quotes mein likhte hain: house[\"size\"].",
+        "house[\"price\"] = 50 se nayi key jud jaati hai.",
+        "Jo key hai hi nahi, use maangne par KeyError aata hai."
+      ]
+    }
   ],
   "cells": [
     {

@@ -50,15 +50,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 private val mono = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 14.sp, lineHeight = 21.sp, color = Ink.text)
+private val editor = mono.copy(color = Ink.codeText)
 private val KEYS = listOf("    " to "Tab", "(" to "(", ")" to ")", "=" to "=", ":" to ":", "[" to "[", "]" to "]", "\"" to "\"", "." to ".", "," to ",", "_" to "_", "#" to "#")
 
 private val coloured = VisualTransformation { text ->
     TransformedText(AnnotatedString(text.text, highlight(text.text).map { (range, token) ->
         val color = when (token) {
-            Token.KEYWORD -> Color(0xFF8A2BA8)
-            Token.TEXT -> Ink.good
-            Token.COMMENT -> Ink.soft
-            Token.NUMBER -> Ink.miss
+            Token.KEYWORD -> Ink.codeKeyword
+            Token.TEXT -> Ink.codeString
+            Token.COMMENT -> Ink.codeComment
+            Token.NUMBER -> Ink.codeNumber
         }
         AnnotatedString.Range(SpanStyle(color = color), range.first, range.last + 1)
     }), OffsetMapping.Identity)
@@ -86,24 +87,24 @@ fun CodeCell(vm: LessonViewModel, cell: Cell) {
         confirmButton = { Button(reset) { Text("Hata do") } },
         dismissButton = { TextButton({ askReset = false }) { Text("Rehne do") } },
     )
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(cell.title, style = MaterialTheme.typography.titleMedium)
+    Panel {
+        Text(cell.title, style = MaterialTheme.typography.titleMedium, color = Ink.brandDeep)
         Text(cell.text, style = MaterialTheme.typography.bodyLarge)
         Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Ink.code).horizontalScroll(rememberScrollState()).padding(12.dp)) {
             BasicTextField(
                 value, change,
                 Modifier.widthIn(min = 320.dp).testTag("code-${cell.id}").onFocusChanged { focused = it.isFocused }
                     .semantics { contentDescription = "Code: ${cell.title}" },
-                textStyle = mono,
+                textStyle = editor,
                 keyboardOptions = KeyboardOptions(KeyboardCapitalization.None, autoCorrectEnabled = false, keyboardType = KeyboardType.Ascii),
-                cursorBrush = SolidColor(Ink.brand),
+                cursorBrush = SolidColor(Ink.codeNumber),
                 visualTransformation = coloured,
             )
         }
         if (focused) Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             KEYS.forEach { (insert, label) ->
                 Box(
-                    Modifier.clip(RoundedCornerShape(8.dp)).background(Color.White).clickable {
+                    Modifier.clip(RoundedCornerShape(8.dp)).background(Ink.brandSoft).clickable {
                         val at = value.selection.min
                         change(TextFieldValue(value.text.replaceRange(at, value.selection.max, insert), TextRange(at + insert.length)))
                     }.heightIn(min = 44.dp).widthIn(min = 44.dp).padding(horizontal = 10.dp),
@@ -128,7 +129,8 @@ fun CodeCell(vm: LessonViewModel, cell: Cell) {
             if (note != null) Text(note, color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
         }
         if (result != null && (result.output.isNotEmpty() || result.error != null)) {
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Color.White).padding(12.dp), Arrangement.spacedBy(6.dp)) {
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Ink.page).padding(12.dp), Arrangement.spacedBy(6.dp)) {
+                Text("Output", color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
                 if (result.output.isNotEmpty()) Text(result.output.trimEnd(), Modifier.horizontalScroll(rememberScrollState()), style = mono)
                 result.error?.let { Text(it, style = mono, color = Ink.miss) }
                 result.help?.let { Text(it, style = MaterialTheme.typography.bodyLarge) }

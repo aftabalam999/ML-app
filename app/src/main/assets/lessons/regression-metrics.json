@@ -1,11 +1,105 @@
 {
   "id": 107,
   "title": "Model kitna sahi hai? MAE, MSE, R2",
-  "intro": [
-    "Model banane ke baad sabse zaroori sawaal: iske andaze kitne galat hain? Iske liye kuch naap hain.",
-    "MAE (mean absolute error): andaza average kitna door hai. Samajhna sabse aasan. MAE 3 ka matlab andaza average 3 lakh idhar-udhar hai.",
-    "MSE (mean squared error): galti ka square lekar average. Badi galti par zyada saza milti hai. RMSE uska square root hai, jo wapas lakh mein aa jaata hai.",
-    "R2: 1 matlab ekdum sahi, 0 matlab model average bolne jitna hi kaam ka hai."
+  "cards": [
+    {
+      "title": "Andaza kitna galat hai?",
+      "text": "Model banane ke baad sabse zaroori sawaal yahi hai. Pehle har example ki galti nikaalte hain: asli value minus andaza.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "asli",
+          "andaza",
+          "galti"
+        ],
+        "rows": [
+          [
+            "30",
+            "33",
+            "-3"
+          ],
+          [
+            "45",
+            "44",
+            "1"
+          ],
+          [
+            "52",
+            "49",
+            "3"
+          ],
+          [
+            "61",
+            "66",
+            "-5"
+          ],
+          [
+            "80",
+            "74",
+            "6"
+          ]
+        ],
+        "mark": 2
+      }
+    },
+    {
+      "title": "Chaar naap",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "naap",
+          "kaise",
+          "is model mein"
+        ],
+        "rows": [
+          [
+            "MAE",
+            "galtiyon ka average (bina minus ke)",
+            "3.6"
+          ],
+          [
+            "MSE",
+            "galti ke square ka average",
+            "16"
+          ],
+          [
+            "RMSE",
+            "MSE ka square root",
+            "4"
+          ],
+          [
+            "R2",
+            "1 = ekdum sahi, 0 = bekaar",
+            "0.942"
+          ]
+        ]
+      },
+      "caption": "MAE samajhna sabse aasan hai: andaza average 3.6 lakh idhar-udhar hai."
+    },
+    {
+      "title": "Do models ko milao",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "Model A",
+          "Model B"
+        ],
+        "values": [
+          3.6,
+          4.6
+        ],
+        "highlight": 0
+      },
+      "caption": "MAE jiska kam, woh behtar. Yahan Model A behtar hai."
+    },
+    {
+      "title": "Yaad rakho",
+      "points": [
+        "MSE badi galti ko zyada saza deta hai, kyunki square hota hai.",
+        "RMSE usi naap mein hota hai jisme label hai (yahan lakh).",
+        "Ek hi naap par bharosa mat karo, do-teen dekho."
+      ]
+    }
   ],
   "cells": [
     {

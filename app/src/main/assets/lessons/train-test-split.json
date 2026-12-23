@@ -1,10 +1,67 @@
 {
   "id": 109,
   "title": "Train aur test: model ka imtihaan",
-  "intro": [
-    "Agar hum model ko usi data par jaanchein jis par usne seekha, toh woh hamesha achha dikhega. Yeh waise hi hai jaise exam mein wahi sawaal aayein jo class mein hal karaye the.",
-    "Isliye data ke do hisse karte hain. Train hisse par model seekhta hai. Test hissa chhupa kar rakhte hain aur aakhir mein us par jaanchte hain.",
-    "train_test_split yeh kaam data ko mila kar (shuffle) karta hai. random_state dene se har baar wahi batwara hota hai, taaki nateeja dobara mil sake."
+  "cards": [
+    {
+      "title": "Model ka imtihaan",
+      "text": "Agar model ko usi data par jaanchein jis par usne seekha, toh woh hamesha achha dikhega. Yeh waise hi hai jaise exam mein wahi sawaal aayein jo class mein hal karaye the."
+    },
+    {
+      "title": "Data ke do hisse",
+      "text": "Isliye data ko baant dete hain. Train hisse par model seekhta hai. Test hissa chhupa kar rakhte hain aur aakhir mein us par jaanchte hain.",
+      "figure": {
+        "type": "split",
+        "rows": [
+          {
+            "label": "",
+            "parts": [
+              {
+                "size": 15,
+                "kind": "train",
+                "text": "Train: 15 ghar"
+              },
+              {
+                "size": 5,
+                "kind": "test",
+                "text": "Test: 5"
+              }
+            ]
+          }
+        ]
+      },
+      "caption": "test_size=0.25 ka matlab: chauthai data test ke liye."
+    },
+    {
+      "title": "Asli score test wala hai",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "Train R2",
+          "Test R2"
+        ],
+        "values": [
+          0.98,
+          0.981
+        ]
+      },
+      "caption": "Is lesson ke model ka score. Dono paas-paas hain, yaani model rat nahi raha."
+    },
+    {
+      "title": "Yaad rakho",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Baanto",
+          "Train par seekho",
+          "Test par jaancho"
+        ]
+      },
+      "points": [
+        "Test data ko model banate waqt kabhi mat dekho.",
+        "random_state dene se har baar wahi batwara hota hai.",
+        "Aam taur par 20 se 30% data test mein rakhte hain."
+      ]
+    }
   ],
   "cells": [
     {

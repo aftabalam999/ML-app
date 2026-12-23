@@ -1,0 +1,257 @@
+package org.navgurukul.mllab
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextMeasurer
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import java.util.Locale
+import kotlin.math.exp
+
+private val small = TextStyle(fontSize = 11.sp, color = Ink.soft)
+
+/** A number for a picture: no decimals when it has none, at most two otherwise, always 0-9. */
+fun short(value: Double): String = when {
+    value == Math.rint(value) && kotlin.math.abs(value) < 1e9 -> value.toLong().toString()
+    kotlin.math.abs(value) >= 100 -> String.format(Locale.US, "%.0f", value)
+    else -> String.format(Locale.US, "%.2f", value).trimEnd('0').trimEnd('.')
+}
+
+@Composable
+fun FigureView(figure: Figure, description: String) {
+    val modifier = Modifier.fillMaxWidth().semantics { contentDescription = description.ifEmpty { "Picture" } }
+    when (figure) {
+        is Figure.Scatter -> ScatterView(figure, modifier)
+        is Figure.Bars -> BarsView(figure, modifier)
+        is Figure.Flow -> FlowView(figure)
+        is Figure.Split -> SplitView(figure)
+        is Figure.Table -> TableView(figure)
+        is Figure.Tree -> Box(Modifier.fillMaxWidth()) { NodeView(figure.root) }
+        Figure.Sigmoid -> SigmoidView(modifier)
+    }
+}
+
+private fun group(i: Int) = if (i == 1) Ink.accent else Ink.brand
+
+/** Draws the frame and labels of a graph and returns nothing; [body] draws inside the plot area. */
+private fun DrawScope.axes(measurer: TextMeasurer, xLabel: String, yLabel: String, x0: Double, x1: Double, y0: Double, y1: Double, body: DrawScope.(px: (Double) -> Float, py: (Double) -> Float) -> Unit) {
+    val left = 38.dp.toPx()
+    val top = 20.dp.toPx()
+    val right = size.width - 10.dp.toPx()
+    val bottom = size.height - 22.dp.toPx()
+    val px = { x: Double -> (left + (x - x0) / (x1 - x0) * (right - left)).toFloat() }
+    val py = { y: Double -> (bottom - (y - y0) / (y1 - y0) * (bottom - top)).toFloat() }
+    drawLine(Ink.line, Offset(left, bottom), Offset(right, bottom), 1.5.dp.toPx())
+    drawLine(Ink.line, Offset(left, top), Offset(left, bottom), 1.5.dp.toPx())
+    for (y in listOf(y0, y1)) {
+        val t = measurer.measure(short(y), small)
+        drawText(t, topLeft = Offset(left - t.size.width - 5.dp.toPx(), py(y) - t.size.height / 2))
+    }
+    for (x in listOf(x0, x1)) {
+        val t = measurer.measure(short(x), small)
+        drawText(t, topLeft = Offset((px(x) - t.size.width / 2).coerceIn(left, right - t.size.width), bottom + 4.dp.toPx()))
+    }
+    if (yLabel.isNotEmpty()) drawText(measurer, yLabel, Offset(left, 0f), small)
+    if (xLabel.isNotEmpty()) measurer.measure(xLabel, small).let { drawText(it, topLeft = Offset((left + right - it.size.width) / 2, bottom + 4.dp.toPx())) }
+    clipRect(left, top - 8.dp.toPx(), right + 8.dp.toPx(), bottom) { body(px, py) }
+}
+
+/** A tidy range a little wider than the values. */
+private fun range(values: List<Double>): Pair<Double, Double> {
+    val low = values.min()
+    val high = values.max()
+    val pad = ((high - low).takeIf { it > 0 } ?: 1.0) * 0.1
+    return Math.floor(low - pad) to Math.ceil(high + pad)
+}
+
+@Composable
+private fun ScatterView(f: Figure.Scatter, modifier: Modifier) {
+    val measurer = rememberTextMeasurer()
+    val p = f.points
+    val (x0, x1) = range(p.x + listOfNotNull(f.mark?.first))
+    val (y0, y1) = range(p.y + listOfNotNull(f.mark?.second))
+    val fit: ((Double) -> Double)? = when (f.fit) {
+        "line" -> p.bestLine().let { line -> { x: Double -> line.at(x) } }
+        "curve" -> p.bestCurve()
+        else -> null
+    }
+    Canvas(modifier.height(200.dp)) {
+        axes(measurer, f.xLabel, f.yLabel, x0, x1, y0, y1) { px, py ->
+            if (fit != null) {
+                val path = Path()
+                for (i in 0..48) {
+                    val x = x0 + (x1 - x0) * i / 48
+                    if (i == 0) path.moveTo(px(x), py(fit(x))) else path.lineTo(px(x), py(fit(x)))
+                }
+                drawPath(path, Ink.good, style = Stroke(3.dp.toPx(), cap = StrokeCap.Round))
+            }
+            p.x.forEachIndexed { i, x -> drawCircle(group(f.group.getOrElse(i) { 0 }), 5.5.dp.toPx(), Offset(px(x), py(p.y[i]))) }
+            f.mark?.let { (x, y) ->
+                drawCircle(Ink.miss, 9.dp.toPx(), Offset(px(x), py(y)), style = Stroke(2.5.dp.toPx()))
+                val t = measurer.measure("?", TextStyle(fontSize = 12.sp, color = Ink.miss, fontWeight = FontWeight.Bold))
+                drawText(t, topLeft = Offset(px(x) - t.size.width / 2, py(y) - t.size.height / 2))
+            }
+        }
+    }
+}
+
+@Composable
+private fun BarsView(f: Figure.Bars, modifier: Modifier) {
+    val measurer = rememberTextMeasurer()
+    val top = maxOf(f.values.max(), 0.0).takeIf { it > 0 } ?: 1.0
+    Canvas(modifier.height(170.dp)) {
+        val base = size.height - 24.dp.toPx()
+        val head = 20.dp.toPx()
+        val slot = size.width / f.values.size
+        val width = minOf(slot * 0.6f, 56.dp.toPx())
+        drawLine(Ink.line, Offset(0f, base), Offset(size.width, base), 1.5.dp.toPx())
+        f.values.forEachIndexed { i, value ->
+            val height = (maxOf(value, 0.0) / top * (base - head)).toFloat().coerceAtLeast(2.dp.toPx())
+            val x = slot * i + (slot - width) / 2
+            drawRoundRect(if (i == f.highlight) Ink.good else Ink.brand, Offset(x, base - height), androidx.compose.ui.geometry.Size(width, height), androidx.compose.ui.geometry.CornerRadius(6.dp.toPx()))
+            val number = measurer.measure(short(value), small.copy(color = Ink.text, fontWeight = FontWeight.Bold))
+            drawText(number, topLeft = Offset(x + (width - number.size.width) / 2, base - height - number.size.height - 2.dp.toPx()))
+            val label = measurer.measure(f.labels[i], small, maxLines = 1)
+            drawText(label, topLeft = Offset((slot * i + (slot - label.size.width) / 2).coerceAtLeast(0f), base + 5.dp.toPx()))
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun FlowView(f: Figure.Flow) =
+    FlowRow(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp), Arrangement.spacedBy(8.dp)) {
+        f.steps.forEachIndexed { i, step ->
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                val last = i == f.steps.lastIndex
+                Text(
+                    step, Modifier.clip(RoundedCornerShape(12.dp)).background(if (last) Ink.goodSoft else Ink.brandSoft).padding(horizontal = 12.dp, vertical = 8.dp),
+                    color = if (last) Ink.good else Ink.brandDeep, style = MaterialTheme.typography.labelLarge,
+                )
+                if (!last) Chevron(Ink.soft)
+            }
+        }
+    }
+
+@Composable
+private fun SplitView(f: Figure.Split) = Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp)) {
+    f.rows.forEach { row ->
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (row.label.isNotEmpty()) Text(row.label, Modifier.padding(end = 2.dp), color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
+            Row(Modifier.weight(1f).clip(RoundedCornerShape(10.dp)), Arrangement.spacedBy(2.dp)) {
+                row.parts.forEach { part ->
+                    val (back, front) = when (part.kind) {
+                        "train" -> Ink.brand to Color.White
+                        "test" -> Ink.accent to Color.White
+                        else -> Ink.line to Ink.soft
+                    }
+                    Text(part.text, Modifier.weight(part.size.toFloat().coerceAtLeast(0.1f)).background(back).heightIn(min = 34.dp).padding(vertical = 7.dp, horizontal = 2.dp), color = front, textAlign = TextAlign.Center, maxLines = 1, style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun TableView(f: Figure.Table) {
+    val shape = RoundedCornerShape(12.dp)
+    Column(Modifier.fillMaxWidth().clip(shape).border(1.dp, Ink.line, shape)) {
+        (listOf(f.headers) + f.rows).forEachIndexed { r, cells ->
+            Row(Modifier.fillMaxWidth().background(if (r == 0) Ink.brandSoft else Ink.card)) {
+                cells.forEachIndexed { c, cell ->
+                    Text(
+                        cell, Modifier.weight(1f).background(if (c == f.mark) Ink.accentSoft else Color.Transparent).padding(vertical = 8.dp, horizontal = 4.dp),
+                        textAlign = TextAlign.Center, color = if (r == 0) Ink.brandDeep else Ink.text,
+                        style = if (r == 0) MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp) else MaterialTheme.typography.bodyMedium,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun NodeView(node: Figure.Tree.Node) {
+    val leaf = node.yes == null && node.no == null
+    Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp), Alignment.CenterHorizontally) {
+        Text(
+            node.text, Modifier.clip(RoundedCornerShape(12.dp)).background(if (leaf) Ink.goodSoft else Ink.brandSoft).padding(horizontal = 12.dp, vertical = 8.dp),
+            color = if (leaf) Ink.good else Ink.brandDeep, textAlign = TextAlign.Center, style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp),
+        )
+        if (!leaf) Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp)) {
+            listOf("Haan" to node.yes, "Nahi" to node.no).forEach { (label, child) ->
+                Column(Modifier.weight(1f), Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally) {
+                    Text(label, color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
+                    if (child != null) NodeView(child)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SigmoidView(modifier: Modifier) {
+    val measurer = rememberTextMeasurer()
+    Canvas(modifier.height(180.dp)) {
+        axes(measurer, "score", "probability", -6.0, 6.0, 0.0, 1.0) { px, py ->
+            drawLine(Ink.accent, Offset(px(-6.0), py(0.5)), Offset(px(6.0), py(0.5)), 1.5.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx())))
+            drawText(measurer, "0.5", Offset(px(-5.8), py(0.5) - 16.dp.toPx()), small.copy(color = Ink.accent))
+            val path = Path()
+            for (i in 0..60) {
+                val x = -6.0 + 12.0 * i / 60
+                val y = 1 / (1 + exp(-x))
+                if (i == 0) path.moveTo(px(x), py(y)) else path.lineTo(px(x), py(y))
+            }
+            drawPath(path, Ink.brand, style = Stroke(3.dp.toPx(), cap = StrokeCap.Round))
+        }
+    }
+}
+
+/** A lesson card: a title, a few lines, a picture with its caption, and points to remember. */
+@Composable
+fun CardView(card: Card) = Panel {
+    if (card.title.isNotEmpty()) Text(card.title, style = MaterialTheme.typography.titleMedium, color = Ink.brandDeep)
+    if (card.text.isNotEmpty()) Text(card.text, style = MaterialTheme.typography.bodyLarge)
+    card.figure?.let { FigureView(it, card.caption) }
+    if (card.caption.isNotEmpty()) Text(card.caption, color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
+    card.points.forEach { point ->
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Box(Modifier.padding(top = 9.dp).size(7.dp).clip(RoundedCornerShape(50)).background(Ink.accent))
+            Text(point, style = MaterialTheme.typography.bodyLarge)
+        }
+    }
+}

@@ -13,7 +13,7 @@ data class Challenge(val cell: Cell, val answer: Double, val tolerance: Double, 
  * [points] is set only for lessons that use the house-price graph.
  */
 data class Lesson(
-    val id: Int, val slug: String, val title: String, val intro: List<String>, val points: Points?,
+    val id: Int, val slug: String, val title: String, val cards: List<Card>, val points: Points?,
     val cells: List<Cell>, val challenge: Challenge, val pythonJson: String,
 ) {
     companion object {
@@ -25,7 +25,7 @@ data class Lesson(
                 id = root.getInt("id"),
                 slug = slug,
                 title = root.getString("title"),
-                intro = root.optJSONArray("intro")?.let { a -> List(a.length()) { a.getString(it) } }.orEmpty(),
+                cards = root.optJSONArray("cards")?.let { a -> List(a.length()) { card(a.getJSONObject(it)) } }.orEmpty(),
                 points = if (root.optString("visual") == "house") Points(data.getJSONArray("sizes").doubles(), data.getJSONArray("prices").doubles()) else null,
                 cells = root.getJSONArray("cells").let { a -> List(a.length()) { cell(a.getJSONObject(it)) } },
                 challenge = Challenge(cell(challenge), challenge.getDouble("answer"), challenge.optDouble("tolerance", 0.5), challenge.optString("hint"), challenge.optString("success")),
@@ -35,6 +35,12 @@ data class Lesson(
         }
 
         private fun JSONArray.doubles() = List(length()) { getDouble(it) }
+        private fun card(o: JSONObject) = Card(
+            o.optString("title"), o.optString("text"),
+            o.optJSONArray("points")?.let { a -> List(a.length()) { a.getString(it) } }.orEmpty(),
+            o.optJSONObject("figure")?.let(Figure::parse), o.optString("caption"),
+        )
+
         private fun cell(o: JSONObject) =
             Cell(o.getString("id"), o.getString("title"), o.getString("text"), o.getString("code"), o.optString("watch").ifEmpty { null })
     }

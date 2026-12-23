@@ -1,8 +1,8 @@
 {
-  "versionCode": 6,
-  "versionName": "0.6",
-  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v6/ML-Lab-0.6.apk",
-  "sha256": "70e896c35e82bbbc494bce2c438287fc3f5cfefac67ece8978b9b4c5c6da0764",
-  "size": 2281360,
-  "notes": "Har lesson mein quiz, aur code cells ab apne aap sahi kram mein chalte hain."
+  "versionCode": 7,
+  "versionName": "0.7",
+  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v7/ML-Lab-0.7.apk",
+  "sha256": "c3a4839654569ad0d2b01db757f21ce57dc36698703cba47fc40647f30860f0d",
+  "size": 2281364,
+  "notes": "Roz ki streak, 14 badges aur Meri progress screen."
 }

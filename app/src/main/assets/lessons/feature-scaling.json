@@ -1,10 +1,93 @@
 {
   "id": 111,
   "title": "Feature scaling: sabko ek naap par laana",
-  "intro": [
-    "Size hazaaron mein hota hai aur kamre 2 ya 3. Kai models doori naapte hain, aur unke liye bada number hi sab kuch ban jaata hai. Kamron ka asar gum ho jaata hai.",
-    "Scaling har feature ko ek jaisi naap par le aati hai. StandardScaler har column ka average 0 aur failaav 1 kar deta hai.",
-    "Zaroori niyam: scaler ko sirf train data par fit karo, phir usi se test data badlo. Warna test ki jaankari model tak pahunch jaati hai."
+  "cards": [
+    {
+      "title": "Bade number ki dadagiri",
+      "text": "Size hazaaron mein hota hai aur kamre 2 ya 3. Jo models doori naapte hain, unke liye bada number hi sab kuch ban jaata hai, aur kamron ka asar gum ho jaata hai."
+    },
+    {
+      "title": "Scaling: sabko ek naap par lao",
+      "text": "StandardScaler har column ka average 0 aur failaav 1 kar deta hai.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "size",
+          "kamre",
+          "size (scaled)",
+          "kamre (scaled)"
+        ],
+        "rows": [
+          [
+            "800",
+            "2",
+            "-1.34",
+            "-1.37"
+          ],
+          [
+            "1200",
+            "3",
+            "-0.67",
+            "-0.39"
+          ],
+          [
+            "1500",
+            "3",
+            "-0.17",
+            "-0.39"
+          ],
+          [
+            "2000",
+            "4",
+            "0.67",
+            "0.59"
+          ],
+          [
+            "2500",
+            "5",
+            "1.51",
+            "1.57"
+          ]
+        ]
+      },
+      "caption": "Ab dono columns ek jaisi naap par hain."
+    },
+    {
+      "title": "KNN par asar",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "",
+          "model ka jawab"
+        ],
+        "rows": [
+          [
+            "bina scaling",
+            "0 (sasta ilaaka)"
+          ],
+          [
+            "scaling ke saath",
+            "1 (mehenga ilaaka)"
+          ]
+        ]
+      },
+      "caption": "Wahi ghar: 1250 sq ft, 5 kamre. Bina scaling ke model ne sirf size dekha."
+    },
+    {
+      "title": "Zaroori niyam",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Scaler ko train par fit karo",
+          "Train badlo",
+          "Usi se test badlo"
+        ]
+      },
+      "points": [
+        "Scaler ko test data par kabhi fit mat karo.",
+        "KNN, SVM aur neural network ko scaling chahiye. Trees ko nahi."
+      ]
+    }
   ],
   "cells": [
     {

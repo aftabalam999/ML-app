@@ -1,10 +1,82 @@
 {
   "id": 2,
   "title": "List aur loop",
-  "intro": [
-    "List mein kai values ek saath rakhi jaati hain: prices = [22, 27, 36]. ML ka data aksar aisi hi lists mein hota hai.",
-    "Ginti 0 se shuru hoti hai, isliye prices[0] pehli value hai. len(prices) batata hai ki kitni values hain.",
-    "for loop list ki har value par ek-ek karke kaam karta hai. Loop ke andar ki lines 4 space aage likhi jaati hain."
+  "cards": [
+    {
+      "title": "List: kai values ek saath",
+      "text": "List mein kai values ek qataar mein rakhi jaati hain. ML ka data aksar aisi hi lists mein hota hai: bahut saare gharon ki keemat, bahut saare students ke marks.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "22",
+            "27",
+            "36",
+            "38",
+            "47"
+          ]
+        ]
+      },
+      "caption": "Upar index hai, neeche value. Ginti 0 se shuru hoti hai, isliye prices[0] pehli value hai."
+    },
+    {
+      "title": "List ke saath kaam",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "likho",
+          "kya milta hai"
+        ],
+        "rows": [
+          [
+            "len(prices)",
+            "kitni values hain: 5"
+          ],
+          [
+            "sum(prices)",
+            "sabka jod: 170"
+          ],
+          [
+            "prices[-1]",
+            "aakhri value: 47"
+          ],
+          [
+            "prices.append(49)",
+            "ek nayi value jud gayi"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "for loop: har value par wahi kaam",
+      "text": "Loop list ki har value ko ek-ek karke uthata hai aur uske saath wahi kaam dohrata hai. Loop ke andar ki lines 4 space aage likhi jaati hain. Usi se Python ko pata chalta hai ki kaun si lines loop ka hissa hain.",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "22",
+          "27",
+          "36",
+          "38",
+          "47",
+          "har baar: print"
+        ]
+      }
+    },
+    {
+      "title": "Yaad rakho",
+      "points": [
+        "Index 0 se shuru hota hai.",
+        "zip(sizes, prices) do lists ko saath-saath chalata hai.",
+        "Loop ke andar ki lines ko 4 space aage rakho."
+      ]
+    }
   ],
   "cells": [
     {

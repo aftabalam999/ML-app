@@ -1,11 +1,100 @@
 {
   "id": 122,
   "title": "Chhota neural network",
-  "intro": [
-    "Neural network chhote-chhote hisson se bana hota hai jinhe neuron kehte hain. Har neuron apne inputs ko weights se guna karke jodta hai aur aage bhejta hai.",
-    "Neurons ki ek qataar ko layer kehte hain. Beech wali layers (hidden layers) ki wajah se network tedhe-medhe pattern seekh pata hai, jo seedhi line wale model nahi seekh sakte.",
-    "Seekhne ka tareeka wahi gradient descent hai jo tumne pehle dekha. Bas ab weights bahut saare hain.",
-    "Yeh lesson phone par thoda zyada time le sakta hai."
+  "cards": [
+    {
+      "title": "Neurons aur layers",
+      "text": "Har neuron apne inputs ko weights se guna karke jodta hai aur aage bhejta hai. Neurons ki qataar ko layer kehte hain.",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "2 inputs",
+          "8 neurons (hidden layer)",
+          "1 output"
+        ]
+      }
+    },
+    {
+      "title": "Jahan seedhi line haar jaati hai",
+      "text": "Is data mein ek group do kono mein hai aur doosra baaki do mein. Koi ek seedhi line inhe alag nahi kar sakti.",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          -0.8,
+          -0.5,
+          -0.3,
+          -0.7,
+          0.4,
+          0.7,
+          0.5,
+          0.8,
+          -0.6,
+          -0.4,
+          -0.8,
+          0.3,
+          0.6,
+          0.8
+        ],
+        "y": [
+          0.7,
+          0.4,
+          0.8,
+          0.2,
+          0.6,
+          0.3,
+          0.8,
+          0.5,
+          -0.5,
+          -0.7,
+          -0.3,
+          -0.4,
+          -0.7,
+          -0.5
+        ],
+        "xLabel": "",
+        "yLabel": "",
+        "group": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "title": "Hidden layer ka kamaal",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "seedhi line",
+          "neural network"
+        ],
+        "values": [
+          0.39,
+          0.96
+        ],
+        "highlight": 1
+      },
+      "caption": "Accuracy, isi lesson ke data par."
+    },
+    {
+      "title": "Yaad rakho",
+      "points": [
+        "Seekhne ka tareeka wahi gradient descent hai.",
+        "Zyada neurons: zyada tedhe pattern, par ratne ka khatra bhi.",
+        "Neural network ko scaling aur zyada data chahiye."
+      ]
+    }
   ],
   "cells": [
     {

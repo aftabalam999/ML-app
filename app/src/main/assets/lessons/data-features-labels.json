@@ -1,11 +1,85 @@
 {
   "id": 102,
   "title": "Data: features aur label",
-  "intro": [
-    "Supervised learning ka data ek table hota hai. Har row ek example hai, jaise ek ghar.",
-    "Jin columns se hum andaza lagate hain unhe features kehte hain (size, kamre, umar). Jis column ka andaza lagana hai use label ya target kehte hain (keemat).",
-    "Features ko X aur label ko y likhne ka rivaaj hai. X hamesha table hota hai (rows ki list), chahe feature ek hi ho. Isiliye [[1000]] mein do bracket lagte hain.",
-    "Model ko data dene se pehle hamesha dekho: kitni rows hain, kitne features hain, aur values theek dikh rahi hain ya nahi."
+  "cards": [
+    {
+      "title": "Data ek table hai",
+      "text": "Supervised learning ka data ek table hota hai. Har row ek example hai, yahan ek ghar. Jin columns se hum andaza lagate hain unhe features kehte hain. Jis column ka andaza lagana hai use label kehte hain.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "size",
+          "kamre",
+          "umar",
+          "keemat"
+        ],
+        "rows": [
+          [
+            "800",
+            "2",
+            "10",
+            "30"
+          ],
+          [
+            "1200",
+            "3",
+            "5",
+            "52"
+          ],
+          [
+            "1500",
+            "3",
+            "2",
+            "66"
+          ],
+          [
+            "2000",
+            "4",
+            "8",
+            "80"
+          ]
+        ],
+        "mark": 3
+      },
+      "caption": "Rang wala column label (y) hai. Baaki teen columns features (X) hain."
+    },
+    {
+      "title": "X aur y",
+      "text": "Features ko X aur label ko y likhne ka rivaaj hai. X hamesha table hota hai, chahe feature ek hi ho. Isiliye ek ghar ke liye bhi [[1000]] likhte hain, do bracket ke saath.",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "X (features)",
+          "Model",
+          "y (label)"
+        ]
+      }
+    },
+    {
+      "title": "Features alag-alag naap par hote hain",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "size",
+          "kamre",
+          "umar"
+        ],
+        "values": [
+          1375,
+          3,
+          6.25
+        ]
+      },
+      "caption": "Is data mein har feature ka average. Size hazaaron mein hai, kamre 2 se 4. Aage 'scaling' wale lesson mein yeh baat kaam aayegi."
+    },
+    {
+      "title": "Model ko data dene se pehle poocho",
+      "points": [
+        "Kitni rows hain? Kam data se model kam seekhta hai.",
+        "Kitne features hain, aur kaun sa label hai?",
+        "Kya koi value khaali ya ajeeb hai?"
+      ]
+    }
   ],
   "cells": [
     {

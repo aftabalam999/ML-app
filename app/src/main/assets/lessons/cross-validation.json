@@ -1,10 +1,212 @@
 {
   "id": 113,
   "title": "Cross-validation: ek se zyada imtihaan",
-  "intro": [
-    "Ek hi train/test batwara kismat par tika hota hai. Ho sakta hai test mein aasaan examples aa gaye hon.",
-    "Cross-validation mein data ke 5 barabar hisse karte hain. Har baar ek hissa test banta hai aur baaki 4 par model seekhta hai. Is tarah 5 score milte hain.",
-    "Un 5 scores ka average model ki zyada bharosemand tasveer deta hai. Do models mein se chunna ho toh inhi averages ko milao."
+  "cards": [
+    {
+      "title": "Ek imtihaan kismat par tika hota hai",
+      "text": "Ho sakta hai test mein aasaan examples aa gaye hon. Tab score asli se achha dikhega."
+    },
+    {
+      "title": "Paanch baar baanto",
+      "text": "Data ke 5 barabar hisse karo. Har baar ek hissa test banta hai aur baaki 4 par model seekhta hai.",
+      "figure": {
+        "type": "split",
+        "rows": [
+          {
+            "label": "1",
+            "parts": [
+              {
+                "size": 1,
+                "kind": "test",
+                "text": "Test"
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              }
+            ]
+          },
+          {
+            "label": "2",
+            "parts": [
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "test",
+                "text": "Test"
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              }
+            ]
+          },
+          {
+            "label": "3",
+            "parts": [
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "test",
+                "text": "Test"
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              }
+            ]
+          },
+          {
+            "label": "4",
+            "parts": [
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "test",
+                "text": "Test"
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              }
+            ]
+          },
+          {
+            "label": "5",
+            "parts": [
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "test",
+                "text": "Test"
+              }
+            ]
+          }
+        ]
+      },
+      "caption": "Har row ek imtihaan hai. Rang wala hissa us baar ka test hai."
+    },
+    {
+      "title": "Paanch score",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "values": [
+          0.975,
+          0.953,
+          0.895,
+          0.973,
+          0.894
+        ]
+      },
+      "caption": "Is lesson ke model ke 5 score. Average 0.938 hai. Dekho, ek hi model ka score 0.89 se 0.98 tak gaya."
+    },
+    {
+      "title": "Models chunne ke liye",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "Linear",
+          "KNN"
+        ],
+        "values": [
+          0.938,
+          0.917
+        ],
+        "highlight": 0
+      },
+      "caption": "Jiska average score zyada, woh behtar.",
+      "points": [
+        "cv=5 sabse aam hai.",
+        "Zyada hisse, zyada bharosa, par time bhi zyada."
+      ]
+    }
   ],
   "cells": [
     {

@@ -1,10 +1,109 @@
 {
   "id": 104,
   "title": "Kai features wala regression",
-  "intro": [
-    "Ghar ki keemat sirf size par nahi tikti. Kamre kitne hain aur ghar kitna purana hai, yeh bhi asar daalte hain.",
-    "Multiple regression mein model har feature ke liye ek alag number seekhta hai, jise coefficient kehte hain. Coefficient batata hai ki woh feature 1 badhne par keemat kitni badalti hai, jab baaki features wahi rahein.",
-    "Code lagbhag wahi rehta hai. Bas X mein ab ek ki jagah kai columns hain."
+  "cards": [
+    {
+      "title": "Ek se zyada features",
+      "text": "Ghar ki keemat sirf size par nahi tikti. Kamre kitne hain aur ghar kitna purana hai, yeh bhi asar daalte hain. Multiple regression in sabko ek saath dekhta hai.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "size",
+          "kamre",
+          "umar",
+          "keemat"
+        ],
+        "rows": [
+          [
+            "800",
+            "2",
+            "10",
+            "29"
+          ],
+          [
+            "1200",
+            "3",
+            "5",
+            "47"
+          ],
+          [
+            "1500",
+            "3",
+            "2",
+            "62"
+          ],
+          [
+            "2000",
+            "4",
+            "8",
+            "76"
+          ]
+        ],
+        "mark": 3
+      }
+    },
+    {
+      "title": "Har feature ka apna number",
+      "text": "Model har feature ke liye ek alag number seekhta hai, jise coefficient kehte hain. Woh batata hai ki feature 1 badhne par keemat kitni badalti hai, jab baaki features wahi rahein.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "feature",
+          "coefficient",
+          "matlab"
+        ],
+        "rows": [
+          [
+            "size",
+            "0.034",
+            "har sq ft par keemat badhti hai"
+          ],
+          [
+            "kamre",
+            "2.859",
+            "har kamre par kareeb 2.9 lakh"
+          ],
+          [
+            "umar",
+            "-0.896",
+            "har saal par keemat ghat-ti hai"
+          ]
+        ]
+      },
+      "caption": "Minus ka matlab: yeh feature badhne par keemat ghat-ti hai."
+    },
+    {
+      "title": "Andaza kaise banta hai",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "size x 0.034",
+          "+ kamre x 2.86",
+          "- umar x 0.90",
+          "+ intercept",
+          "keemat"
+        ]
+      }
+    },
+    {
+      "title": "Umar ka asar",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "naya ghar",
+          "15 saal purana"
+        ],
+        "values": [
+          55.4,
+          42.9
+        ]
+      },
+      "caption": "Wahi 1300 sq ft, 3 kamre ka ghar. Sirf umar badalne se andaza 55.4 se 42.9 lakh ho gaya.",
+      "points": [
+        "Code wahi hai. Bas X mein ab kai columns hain.",
+        "Coefficients ko aapas mein seedha mat milao: features alag naap par hain."
+      ]
+    }
   ],
   "cells": [
     {

@@ -1,10 +1,87 @@
 {
   "id": 3,
   "title": "if aur else",
-  "intro": [
-    "if se Python faisla leta hai: agar shart sahi hai toh ek kaam, warna else wala kaam.",
-    "Barabar check karne ke liye == likhte hain (ek = value rakhne ke liye hai). Bada-chhota ke liye >, <, >=, <= hain.",
-    "Classification mein model bhi aisa hi faisla karta hai, jaise pass ya fail. Fark yeh hai ki wahan shart model khud seekhta hai."
+  "cards": [
+    {
+      "title": "if: Python ka faisla",
+      "text": "if ke baad ek shart hoti hai. Shart sahi ho toh uske neeche ka kaam hota hai, warna else wala.",
+      "figure": {
+        "type": "tree",
+        "root": {
+          "text": "marks >= 40 ?",
+          "yes": {
+            "text": "Pass"
+          },
+          "no": {
+            "text": "Fail"
+          }
+        }
+      },
+      "caption": "Shart sahi hai toh 'Haan' wala raasta, galat hai toh 'Nahi' wala."
+    },
+    {
+      "title": "Milaane ke nishaan",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "likho",
+          "matlab"
+        ],
+        "rows": [
+          [
+            "==",
+            "barabar hai?"
+          ],
+          [
+            "!=",
+            "barabar nahi hai?"
+          ],
+          [
+            ">",
+            "bada hai?"
+          ],
+          [
+            ">=",
+            "bada ya barabar?"
+          ],
+          [
+            "<",
+            "chhota hai?"
+          ]
+        ]
+      },
+      "caption": "Dhyan do: barabar check karne ke liye do = lagte hain."
+    },
+    {
+      "title": "elif: teen ya zyada raaste",
+      "text": "Jab do se zyada nateeje hon toh beech mein elif lagate hain. Python upar se neeche check karta hai aur pehli sahi shart par ruk jaata hai.",
+      "figure": {
+        "type": "tree",
+        "root": {
+          "text": "marks >= 75 ?",
+          "yes": {
+            "text": "Bahut badhiya"
+          },
+          "no": {
+            "text": "marks >= 40 ?",
+            "yes": {
+              "text": "Pass"
+            },
+            "no": {
+              "text": "Fail"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "ML se rishta",
+      "text": "Classification ka model bhi yahi karta hai: pass ya fail, spam ya nahi. Fark bas itna hai ki wahan shart hum nahi likhte, model use data se khud seekhta hai.",
+      "points": [
+        "if ki line ke aakhir mein : lagta hai.",
+        "Andar ki lines 4 space aage hoti hain."
+      ]
+    }
   ],
   "cells": [
     {

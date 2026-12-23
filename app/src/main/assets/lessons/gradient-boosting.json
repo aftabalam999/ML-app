@@ -1,10 +1,82 @@
 {
   "id": 121,
   "title": "Boosting: galtiyon se seekhna",
-  "intro": [
-    "Random forest mein sab ped alag-alag bante hain. Boosting mein ped ek ke baad ek bante hain, aur har naya ped pichhle pedon ki galti theek karne ki koshish karta hai.",
-    "Pehla ped mota-mota andaza lagata hai. Doosra ped dekhta hai ki pehla kahan galat tha aur sirf utna sudharta hai. Is tarah error dheere-dheere ghatta hai.",
-    "learning_rate batata hai ki har ped kitna sudhaar kare. Chhota rate aur zyada ped aksar behtar nateeja dete hain, par time zyada lagta hai."
+  "cards": [
+    {
+      "title": "Galtiyon se seekhna",
+      "text": "Boosting mein ped ek ke baad ek bante hain. Har naya ped pichhle pedon ki galti theek karne ki koshish karta hai.",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Ped 1: mota andaza",
+          "Ped 2: galti sudharo",
+          "Ped 3: bachi galti",
+          "..."
+        ]
+      }
+    },
+    {
+      "title": "Ped badhe, error ghata",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "1 ped",
+          "5",
+          "20",
+          "60"
+        ],
+        "values": [
+          45.92,
+          22.02,
+          3.24,
+          2.69
+        ]
+      },
+      "caption": "Test error, isi lesson ke model ka."
+    },
+    {
+      "title": "Lehar jaisa data",
+      "text": "Boosting chhote-chhote pedon se tedhe pattern bhi seekh leta hai.",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "seedhi line",
+          "boosting"
+        ],
+        "values": [
+          13.97,
+          2.69
+        ],
+        "highlight": 1
+      },
+      "caption": "Test error. Is lesson ka data lehar jaisa hai, jise seedhi line nahi pakad sakti. Kam error behtar hai."
+    },
+    {
+      "title": "Forest aur boosting",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "",
+          "Random forest",
+          "Boosting"
+        ],
+        "rows": [
+          [
+            "ped kaise bante hain",
+            "alag-alag",
+            "ek ke baad ek"
+          ],
+          [
+            "har ped",
+            "poora andaza",
+            "pichhli galti ka sudhaar"
+          ]
+        ]
+      },
+      "points": [
+        "learning_rate chhota rakho toh ped zyada chahiye."
+      ]
+    }
   ],
   "cells": [
     {

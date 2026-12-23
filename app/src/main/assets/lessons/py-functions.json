@@ -1,10 +1,60 @@
 {
   "id": 4,
   "title": "Function",
-  "intro": [
-    "Function ek chhota program hai jise naam dekar baar-baar use kar sakte hain. def se banta hai aur return se jawab wapas deta hai.",
-    "scikit-learn ke model.fit() aur model.predict() bhi functions hi hain, jo kisi aur ne hamare liye likhe hain.",
-    "Function ke bracket mein jo values dete hain unhe arguments kehte hain."
+  "cards": [
+    {
+      "title": "Function: naam wala chhota program",
+      "text": "Function kuch lines ko ek naam de deta hai, taaki unhe baar-baar chala sakein. Tum use value dete ho, woh jawab wapas deta hai.",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "size = 1000",
+          "predict(size)",
+          "42"
+        ]
+      },
+      "caption": "predict() ke andar formula hai: 0.04 x size + 2."
+    },
+    {
+      "title": "Function ke hisse",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "hissa",
+          "kaam"
+        ],
+        "rows": [
+          [
+            "def",
+            "function banana shuru"
+          ],
+          [
+            "predict",
+            "function ka naam"
+          ],
+          [
+            "(size)",
+            "jo value andar jaati hai"
+          ],
+          [
+            "return",
+            "jo jawab bahar aata hai"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Tum pehle se functions use kar rahe ho",
+      "text": "print(), len() aur sum() bhi functions hain, jo Python ke saath aate hain. scikit-learn ke model.fit() aur model.predict() bhi functions hi hain, jo kisi aur ne hamare liye likhe hain."
+    },
+    {
+      "title": "Yaad rakho",
+      "points": [
+        "Function banane se woh chalta nahi. Chalane ke liye use naam se bulana padta hai.",
+        "return ke bina function koi jawab wapas nahi deta.",
+        "Ek hi kaam do baar likhna pade toh function bana lo."
+      ]
+    }
   ],
   "cells": [
     {

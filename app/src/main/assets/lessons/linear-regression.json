@@ -1,6 +1,91 @@
 {
   "id": 103,
   "title": "Linear regression",
+  "cards": [
+    {
+      "title": "Dots ke beech se ek line",
+      "text": "Linear regression dots ke beech se ek seedhi line kheenchta hai. Yahan har dot ek ghar hai: neeche size, upar keemat. Line mil jaaye toh kisi bhi size ke ghar ki keemat ka andaza lag sakta hai.",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          500,
+          700,
+          850,
+          1000,
+          1150,
+          1300,
+          1500,
+          1700,
+          1900,
+          2100
+        ],
+        "y": [
+          22,
+          27,
+          36,
+          38,
+          47,
+          49,
+          60,
+          64,
+          75,
+          80
+        ],
+        "xLabel": "size (sq ft)",
+        "yLabel": "keemat (lakh)",
+        "fit": "line"
+      },
+      "caption": "Hari line sabse achhi line hai: woh sab dots ke sabse paas se guzarti hai."
+    },
+    {
+      "title": "Line ke do number",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "number",
+          "matlab",
+          "is data mein"
+        ],
+        "rows": [
+          [
+            "slope",
+            "size 1 badhne par keemat kitni badhti hai",
+            "0.0371"
+          ],
+          [
+            "intercept",
+            "line kahan se shuru hoti hai",
+            "2.62"
+          ]
+        ]
+      },
+      "caption": "keemat = slope x size + intercept. Model ka kaam bas yahi do number dhoondhna hai."
+    },
+    {
+      "title": "Error: line kitni galat hai",
+      "text": "Har ghar ke liye dekho ki line ka andaza asli keemat se kitna door hai. Us doori ka square karke sabka average nikalo. Ise MSE kehte hain. Error jitna chhota, line utni achhi.",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "andaze wali line",
+          "sabse achhi line"
+        ],
+        "values": [
+          95.6,
+          2.6
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "title": "Ab tum karke dekho",
+      "points": [
+        "Dekho: line ko ungli se kheencho aur error ghatao.",
+        "Samjho: dekho ki computer yeh kaam step by step kaise karta hai.",
+        "Chalao: wahi kaam Python aur scikit-learn se karo."
+      ]
+    }
+  ],
   "data": {
     "sizes": [
       500,

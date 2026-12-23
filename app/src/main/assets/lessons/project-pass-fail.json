@@ -1,10 +1,72 @@
 {
   "id": 125,
   "title": "Project 2: pass hoga ya nahi?",
-  "intro": [
-    "Doosra project classification ka hai. 60 students ke data se batana hai ki naya student pass hoga ya nahi.",
-    "Is baar sirf accuracy mat dekho. Confusion matrix se dekho ki model kis tarah ki galti kar raha hai: pass ko fail bol raha hai ya fail ko pass.",
-    "Aakhir mein ek model chuno aur use naye student par aazmao. Yahi poora supervised learning hai: data, model, jaanch, aur phir naye sawaal ka jawab."
+  "cards": [
+    {
+      "title": "Doosra project: classification",
+      "text": "60 students ke data se batana hai ki naya student pass hoga ya nahi.",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Data",
+          "Baanto",
+          "3 models",
+          "Sabse achha chuno",
+          "Test"
+        ]
+      }
+    },
+    {
+      "title": "Teen models, cross-validation se",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "Logistic",
+          "KNN",
+          "Tree"
+        ],
+        "values": [
+          0.822,
+          0.889,
+          0.8
+        ],
+        "highlight": 1
+      },
+      "caption": "Train data par 5-fold average score."
+    },
+    {
+      "title": "Chune hue model ka aakhiri imtihaan",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "",
+          "model: fail",
+          "model: pass"
+        ],
+        "rows": [
+          [
+            "asli: fail",
+            "4",
+            "1"
+          ],
+          [
+            "asli: pass",
+            "1",
+            "9"
+          ]
+        ]
+      },
+      "caption": "Test ke 15 students. 13 sahi, 2 galat: accuracy 0.867."
+    },
+    {
+      "title": "Tumne kya seekha",
+      "points": [
+        "Data ko samajhna aur saaf karna.",
+        "Regression aur classification ke models.",
+        "Model ko sahi tarah jaanchna, taaki woh rate nahi.",
+        "Yahi poora supervised learning hai."
+      ]
+    }
   ],
   "cells": [
     {

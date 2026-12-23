@@ -1,11 +1,99 @@
 {
   "id": 6,
   "title": "NumPy: numbers ki table",
-  "intro": [
-    "NumPy Python ki library hai jo bahut saare numbers par ek saath kaam karti hai. scikit-learn andar se NumPy hi use karta hai.",
-    "NumPy array list jaisa dikhta hai, par usme poore array par ek saath hisaab hota hai: prices * 2 har value ko double kar deta hai, loop ki zaroorat nahi.",
-    "2D array ek table hai. Uska shape (rows, columns) batata hai. ML mein har row ek example hoti hai aur har column ek feature.",
-    "Pehli baar NumPy khulne mein thoda time lagta hai."
+  "cards": [
+    {
+      "title": "NumPy: poori list par ek saath hisaab",
+      "text": "NumPy ka array list jaisa dikhta hai, par usme poore array par ek saath hisaab hota hai. Loop likhne ki zaroorat nahi, aur yeh bahut tez hai. scikit-learn andar se NumPy hi use karta hai.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "prices",
+          "22",
+          "27",
+          "36"
+        ],
+        "rows": [
+          [
+            "prices * 2",
+            "44",
+            "54",
+            "72"
+          ]
+        ]
+      },
+      "caption": "Ek line mein har value double ho gayi."
+    },
+    {
+      "title": "2D array: table",
+      "text": "2D array rows aur columns wala table hai. ML mein har row ek example hoti hai aur har column ek feature.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "size",
+          "kamre"
+        ],
+        "rows": [
+          [
+            "800",
+            "2"
+          ],
+          [
+            "1200",
+            "3"
+          ],
+          [
+            "1500",
+            "3"
+          ],
+          [
+            "2000",
+            "4"
+          ]
+        ]
+      },
+      "caption": "Is array ka shape (4, 2) hai: 4 rows, 2 columns."
+    },
+    {
+      "title": "Kaam ki cheezein",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "likho",
+          "kya milta hai"
+        ],
+        "rows": [
+          [
+            "a.mean()",
+            "average"
+          ],
+          [
+            "a.max()",
+            "sabse badi value"
+          ],
+          [
+            "X.shape",
+            "(rows, columns)"
+          ],
+          [
+            "X[0]",
+            "pehli row"
+          ],
+          [
+            "X[:, 0]",
+            "pehla column"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Yaad rakho",
+      "points": [
+        "import numpy as np har baar sabse upar likhte hain.",
+        "X[:, 0] mein : ka matlab 'saari rows' hai.",
+        "Pehli baar NumPy khulne mein thoda time lagta hai."
+      ]
+    }
   ],
   "cells": [
     {

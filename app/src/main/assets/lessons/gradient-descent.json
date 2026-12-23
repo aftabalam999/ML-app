@@ -1,10 +1,76 @@
 {
   "id": 106,
   "title": "Gradient descent: model seekhta kaise hai",
-  "intro": [
-    "Model sabse achhi line ek jhatke mein nahi dhoondta. Woh ek andaze se shuru karta hai, dekhta hai ki error kis taraf ghatega, aur thoda us taraf badhta hai. Yeh baar-baar hota hai.",
-    "Har kadam kitna bada ho, yeh learning rate tay karta hai. Bahut chhota ho toh seekhna dheema, bahut bada ho toh model sahi jagah ke upar se kood jaata hai aur error badhne lagta hai.",
-    "Yahi tareeka bade neural networks mein bhi chalta hai. Bas wahan numbers lakhon hote hain."
+  "cards": [
+    {
+      "title": "Model ek jhatke mein nahi seekhta",
+      "text": "Model andaze se shuru karta hai, dekhta hai ki error kis taraf ghatega, aur thoda us taraf badhta hai. Phir dobara. Ise gradient descent kehte hain.",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Andaze se shuru",
+          "Error dekho",
+          "Thoda sudharo",
+          "Dobara"
+        ]
+      }
+    },
+    {
+      "title": "Har step ke saath error ghatta hai",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "1 step",
+          "10",
+          "100",
+          "1000"
+        ],
+        "values": [
+          492.1,
+          55.58,
+          16.43,
+          2.13
+        ]
+      },
+      "caption": "Shuru mein error tezi se girta hai, phir dheere-dheere. Yeh numbers is lesson ke code se aaye hain."
+    },
+    {
+      "title": "Learning rate: kadam kitna bada ho",
+      "text": "Learning rate tay karta hai ki har step mein model kitna badle.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "rate",
+          "50 steps ke baad error",
+          "kya hua"
+        ],
+        "rows": [
+          [
+            "0.001",
+            "189.81",
+            "bahut dheema"
+          ],
+          [
+            "0.02",
+            "31.88",
+            "theek"
+          ],
+          [
+            "0.1",
+            "bahut bada",
+            "sahi jagah ke upar se kood gaya"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Yaad rakho",
+      "points": [
+        "Chhota rate: seekhna dheema. Bada rate: error badhne lagta hai.",
+        "Yahi tareeka bade neural networks mein bhi chalta hai.",
+        "scikit-learn yeh sab andar khud kar leta hai."
+      ]
+    }
   ],
   "cells": [
     {

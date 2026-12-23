@@ -1,10 +1,117 @@
 {
   "id": 110,
   "title": "Overfitting aur underfitting",
-  "intro": [
-    "Underfitting: model itna seedha hai ki data ka pattern pakad hi nahi pata. Train aur test dono par kharab.",
-    "Overfitting: model itna tedha-medha hai ki usne train data ka shor bhi rat liya. Train par bahut achha, test par kharab.",
-    "Sahi model beech mein hota hai. Use pehchanne ka tareeka: train error aur test error dono dekho. Agar train error bahut kam aur test error bahut zyada hai, toh model rat raha hai."
+  "cards": [
+    {
+      "title": "Underfitting: model bahut seedha",
+      "text": "Model itna seedha hai ki data ka pattern pakad hi nahi pata. Train aur test, dono par kharab.",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          0.2,
+          0.6,
+          1.0,
+          1.4,
+          1.8,
+          2.2,
+          2.6,
+          3.0,
+          3.4,
+          3.8
+        ],
+        "y": [
+          0.5,
+          -0.3,
+          1.6,
+          1.5,
+          3.9,
+          4.4,
+          7.3,
+          8.6,
+          12.1,
+          14.0
+        ],
+        "xLabel": "",
+        "yLabel": "",
+        "fit": "line"
+      },
+      "caption": "Data mudta hai, par line seedhi hai."
+    },
+    {
+      "title": "Sahi model",
+      "text": "Model utna hi tedha hai jitna data ko chahiye.",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          0.2,
+          0.6,
+          1.0,
+          1.4,
+          1.8,
+          2.2,
+          2.6,
+          3.0,
+          3.4,
+          3.8
+        ],
+        "y": [
+          0.5,
+          -0.3,
+          1.6,
+          1.5,
+          3.9,
+          4.4,
+          7.3,
+          8.6,
+          12.1,
+          14.0
+        ],
+        "xLabel": "",
+        "yLabel": "",
+        "fit": "curve"
+      },
+      "caption": "Line dots ke saath mudti hai, par har dot ke peeche nahi bhaagti."
+    },
+    {
+      "title": "Overfitting: model ne rat liya",
+      "text": "Bahut tedha model train data ka shor bhi rat leta hai. Train par bahut achha, test par bahut kharab.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "degree",
+          "train error",
+          "test error"
+        ],
+        "rows": [
+          [
+            "1",
+            "4.54",
+            "2.26"
+          ],
+          [
+            "2",
+            "0.99",
+            "0.98"
+          ],
+          [
+            "9",
+            "0.3",
+            "917.27"
+          ]
+        ],
+        "mark": 2
+      },
+      "caption": "Degree 9 ka train error sabse kam hai, par test error 917 hai. Yeh numbers is lesson ke code se aaye hain."
+    },
+    {
+      "title": "Kaise pehchanein",
+      "points": [
+        "Train aur test, dono error dekho.",
+        "Train error bahut kam aur test error bahut zyada: model rat raha hai.",
+        "Dono zyada: model bahut seedha hai.",
+        "Sabse tedha model sabse achha nahi hota."
+      ]
+    }
   ],
   "cells": [
     {

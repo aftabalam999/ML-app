@@ -1,11 +1,88 @@
 {
   "id": 101,
   "title": "Machine learning kya hai?",
-  "intro": [
-    "Aam program mein hum rule khud likhte hain: agar size 1000 hai toh keemat itni. Machine learning mein hum rule nahi likhte. Hum computer ko examples dete hain aur woh rule khud dhoondta hai.",
-    "Supervised learning mein har example ke saath sahi jawab bhi hota hai. Jaise ghar ka size (sawaal) aur uski keemat (jawab). Model in examples se seekhta hai, phir naye ghar ki keemat ka andaza lagata hai.",
-    "Jab jawab ek number ho (keemat, marks) toh use regression kehte hain. Jab jawab ek group ho (pass ya fail, spam ya nahi) toh use classification kehte hain.",
-    "Is course mein tum dono seekhoge, aur har model ko khud chala kar dekhoge."
+  "cards": [
+    {
+      "title": "Rule likhna ya rule seekhna",
+      "text": "Aam program mein rule hum khud likhte hain. Machine learning mein hum rule nahi likhte. Hum computer ko examples dete hain, aur woh rule khud dhoondta hai.",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Examples",
+          "Model seekhta hai",
+          "Rule",
+          "Naye sawaal ka jawab"
+        ]
+      }
+    },
+    {
+      "title": "Supervised learning",
+      "text": "Supervised learning mein har example ke saath sahi jawab bhi hota hai. Yahan har dot ek student hai: usne kitne ghante padha aur kitne marks aaye. Model in dots se rule seekhta hai.",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y": [
+          32,
+          41,
+          48,
+          62,
+          69,
+          81
+        ],
+        "xLabel": "ghante",
+        "yLabel": "marks",
+        "fit": "line"
+      },
+      "caption": "Hari line woh rule hai jo model ne dots se seekha. Is line se naye student ke marks ka andaza lagta hai."
+    },
+    {
+      "title": "Do tarah ke sawaal",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "",
+          "Regression",
+          "Classification"
+        ],
+        "rows": [
+          [
+            "jawab",
+            "ek number",
+            "ek group"
+          ],
+          [
+            "jaise",
+            "keemat, marks",
+            "pass/fail, spam"
+          ]
+        ]
+      },
+      "caption": "Is course mein tum dono seekhoge."
+    },
+    {
+      "title": "Har ML project ke kadam",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Data",
+          "Train/test",
+          "Model",
+          "Jaanch",
+          "Andaza"
+        ]
+      },
+      "points": [
+        "Model utna hi achha hota hai jitna uska data.",
+        "Model ratta nahi, pattern seekhe, yahi asli kaam hai."
+      ]
+    }
   ],
   "cells": [
     {

@@ -6,9 +6,9 @@ An Android app to learn machine learning by seeing it, running it and changing i
 - **Python:** 6 short revision lessons (variables, lists and loops, if/else, functions, dictionaries, NumPy).
 - **Machine Learning:** supervised learning from the start, 25 lessons: regression, building a good model,
   classification, trees and beyond, and two projects.
-- Every lesson has text to read (**Padho**), editable Python cells with real scikit-learn (**Chalao**) and a
-  challenge the app checks (**Karo**). The linear regression lesson also has a graph to drag (**Dekho**) and gradient
-  descent step by step (**Samjho**); the other lessons do not have interactive pictures yet.
+- Every lesson has cards with pictures to read (**Padho**), editable Python cells with real scikit-learn
+  (**Chalao**) and a challenge the app checks (**Karo**). The linear regression lesson also has a graph to drag
+  (**Dekho**) and gradient descent step by step (**Samjho**).
 
 No server of ours. Python (Pyodide, about 35 MB) downloads once, the first time code is run, and then works offline.
 Code, answers and progress stay on the phone.
@@ -28,6 +28,21 @@ login, so the app can still be tested. Login with a real Google account has not 
 `app/src/main/assets/courses.json` lists the tracks, sections and lessons in order. Each lesson is one file in
 `app/src/main/assets/lessons/`. A lesson's `id` never changes and is never reused: saved code and progress are kept
 under it. Lessons are long text with code, so they live in the repo and not in a Google Sheet.
+
+A lesson's `cards` are what Padho shows. A card has a `title` and any of `text`, `figure`, `caption` and `points`
+(a list of short lines). A `figure` holds only data; `Figures.kt` draws it:
+
+| `type` | Fields | Draws |
+|---|---|---|
+| `scatter` | `x`, `y`, and optionally `group` (0 or 1 per dot), `fit` (`line` or `curve`), `mark` (`[x, y]`), `xLabel`, `yLabel` | Dots, with the fitted line worked out by the app |
+| `bars` | `labels`, `values`, optionally `highlight` | A bar chart (values of 0 or more) |
+| `table` | `headers`, `rows`, optionally `mark` (a column to colour) | A table |
+| `flow` | `steps` | Boxes joined by arrows |
+| `split` | `rows` of `parts` (`size`, `kind`: `train`, `test` or `rest`, `text`) | One bar cut into parts, as for train and test |
+| `tree` | `root`: a node has `text` and, for a question, `yes` and `no` nodes | A decision tree |
+| `sigmoid` | none | The S-shaped curve of logistic regression |
+
+Numbers in pictures and captions are copied from what the lesson's own code prints (`check_lessons.mjs --show`).
 
 Answers are worked out, never typed. This runs every cell and every challenge of every lesson in the same Python the
 app uses, and fails if a lesson breaks or an answer in a file is wrong (`--write` stores the answers):
@@ -74,6 +89,8 @@ The Python runner is tested in Chromium with the app's own address, headers and 
 | `app/src/main/assets/lessons/` | Lesson data and code |
 | `Lesson.kt` | Lessons, tracks and the catalog |
 | `Updater.kt` | Finds, downloads and installs a newer version |
+| `Figure.kt`, `Figures.kt` | The pictures in lesson cards: their data and how they are drawn |
+| `Theme.kt`, `Components.kt` | Colours, fonts and the shared cards, top bar and progress bar |
 | `Account.kt`, `HomeScreens.kt` | Google login, the home screen and the list of lessons |
 | `PythonRunner.kt` | Hidden WebView; serves only the runner and the downloaded files, never the internet |
 | `CodeLab.kt` | One-time download: resumes, checks SHA-256 |

@@ -1,10 +1,92 @@
 {
   "id": 1,
   "title": "Variables aur print",
-  "intro": [
-    "Python mein kisi value ko naam dene ko variable kehte hain. Jaise price = 45 likhne se 'price' naam ka dabba ban jaata hai jisme 45 rakha hai.",
-    "print() se hum kisi bhi value ko screen par dekh sakte hain. Machine learning mein hum baar-baar print karke dekhte hain ki data aur model mein kya chal raha hai.",
-    "Numbers par +, -, *, / chalta hai. ** ka matlab power hai, jaise 3 ** 2 = 9."
+  "cards": [
+    {
+      "title": "Variable: value ka naam",
+      "text": "Python mein kisi value ko naam dene ko variable kehte hain. price = 45 likhne se 'price' naam ka ek dabba ban jaata hai, jisme 45 rakha hai. Baad mein jahan bhi price likhoge, Python wahan 45 samjhega.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "naam",
+          "value"
+        ],
+        "rows": [
+          [
+            "name",
+            "\"Asha\""
+          ],
+          [
+            "age",
+            "19"
+          ],
+          [
+            "price",
+            "45"
+          ]
+        ]
+      },
+      "caption": "Har naam ek dabba hai, aur usme ek value rakhi hai."
+    },
+    {
+      "title": "print: andar kya hai, dekho",
+      "text": "print() kisi bhi value ko screen par dikha deta hai. Machine learning mein hum baar-baar print karte hain, taaki pata chale ki data aur model mein kya chal raha hai.",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "price = 45",
+          "print(price)",
+          "45"
+        ]
+      }
+    },
+    {
+      "title": "Python se hisaab",
+      "text": "Numbers par seedha hisaab chalta hai. Text ko quotes mein likhte hain, numbers ko bina quotes ke.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "likho",
+          "matlab",
+          "jaise"
+        ],
+        "rows": [
+          [
+            "+",
+            "jodna",
+            "2 + 3 = 5"
+          ],
+          [
+            "-",
+            "ghatana",
+            "5 - 2 = 3"
+          ],
+          [
+            "*",
+            "guna",
+            "4 * 3 = 12"
+          ],
+          [
+            "/",
+            "bhaag",
+            "9 / 2 = 4.5"
+          ],
+          [
+            "**",
+            "power",
+            "3 ** 2 = 9"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Yaad rakho",
+      "points": [
+        "= ka matlab 'barabar' nahi, 'isme rakh do' hai.",
+        "Naam mein space nahi hota. house_price likho, house price nahi.",
+        "# ke baad likhi baat Python nahi padhta. Woh tumhare liye note hai."
+      ]
+    }
   ],
   "cells": [
     {

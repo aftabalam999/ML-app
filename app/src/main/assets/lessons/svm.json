@@ -1,10 +1,108 @@
 {
   "id": 117,
   "title": "SVM: sabse chaudi sadak",
-  "intro": [
-    "Do groups ko alag karne wali kai lines ho sakti hain. Support vector machine woh line chunta hai jo dono groups se sabse door ho, yaani dono ke beech sabse chaudi sadak banaye.",
-    "Sadak ke kinare par jo examples hote hain unhe support vectors kehte hain. Line sirf inhi par tiki hoti hai. Baaki examples hata do toh bhi line wahi rahegi.",
-    "Jab groups seedhi line se alag na hon, toh kernel (jaise 'rbf') line ko tedha hone deta hai."
+  "cards": [
+    {
+      "title": "Sabse chaudi sadak",
+      "text": "Do groups ko alag karne wali kai lines ho sakti hain. SVM woh line chunta hai jo dono groups se sabse door ho, yaani dono ke beech sabse chaudi sadak banaye.",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          150,
+          170,
+          140,
+          160,
+          130,
+          120,
+          140,
+          110,
+          150,
+          130
+        ],
+        "y": [
+          2,
+          3,
+          1,
+          2,
+          3,
+          7,
+          8,
+          6,
+          9,
+          7
+        ],
+        "xLabel": "wazan (gram)",
+        "yLabel": "khurdurapan",
+        "group": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "caption": "Neele dots seb, narangi santre. Line in dono ke beech ki khaali jagah mein banti hai."
+    },
+    {
+      "title": "Support vectors",
+      "text": "Sadak ke kinare wale examples ko support vectors kehte hain. Line sirf inhi par tiki hoti hai.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "wazan",
+          "khurdurapan",
+          "phal"
+        ],
+        "rows": [
+          [
+            "130",
+            "3",
+            "seb"
+          ],
+          [
+            "110",
+            "6",
+            "santra"
+          ],
+          [
+            "130",
+            "7",
+            "santra"
+          ]
+        ]
+      },
+      "caption": "Is data mein sirf yeh 3 examples line tay karte hain. Baaki 7 hata do toh bhi line wahi rahegi."
+    },
+    {
+      "title": "Jab seedhi line kaam na kare",
+      "text": "Kabhi ek group beech mein hota hai aur doosra uske charon taraf. Seedhi line unhe alag nahi kar sakti.",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "linear",
+          "rbf"
+        ],
+        "values": [
+          0.675,
+          0.975
+        ],
+        "highlight": 1
+      },
+      "caption": "Gol ghere wale data par accuracy. 'rbf' kernel line ko tedha hone deta hai."
+    },
+    {
+      "title": "Yaad rakho",
+      "points": [
+        "kernel=\"linear\" seedhi line, kernel=\"rbf\" tedhi line.",
+        "SVM ko scaling chahiye.",
+        "Chhote aur beech ke size ke data par yeh achha chalta hai."
+      ]
+    }
   ],
   "cells": [
     {

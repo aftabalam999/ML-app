@@ -27,6 +27,29 @@ data class Points(val x: List<Double>, val y: List<Double>) {
     }
 
     /**
+     * The least-squares curve a + b x + c x², as polynomial regression of degree 2 finds it.
+     * Works on x scaled to mean 0 and spread 1, so big x values do not spoil the sums.
+     */
+    fun bestCurve(): (Double) -> Double {
+        val mx = x.average()
+        val spread = sqrt(x.sumOf { (it - mx) * (it - mx) } / x.size).takeIf { it > 0 } ?: 1.0
+        val z = x.map { (it - mx) / spread }
+        // Normal equations for [1, z, z²], solved by elimination.
+        val m = Array(3) { r -> DoubleArray(4) { c -> if (c < 3) z.sumOf { Math.pow(it, (r + c).toDouble()) } else z.indices.sumOf { Math.pow(z[it], r.toDouble()) * y[it] } } }
+        for (i in 0 until 3) {
+            val pivot = (i until 3).maxByOrNull { kotlin.math.abs(m[it][i]) }!!
+            m[i] = m[pivot].also { m[pivot] = m[i] }
+            if (kotlin.math.abs(m[i][i]) < 1e-12) return bestLine().let { line -> { v: Double -> line.at(v) } }
+            for (r in 0 until 3) if (r != i) {
+                val f = m[r][i] / m[i][i]
+                for (c in i until 4) m[r][c] -= f * m[i][c]
+            }
+        }
+        val (a, b, c) = List(3) { m[it][3] / m[it][it] }
+        return { v: Double -> ((v - mx) / spread).let { a + b * it + c * it * it } }
+    }
+
+    /**
      * One gradient descent step on the MSE. Works on x scaled to mean 0 and spread 1 (as real projects do),
      * because raw sizes in the thousands need an uselessly small learning rate.
      */

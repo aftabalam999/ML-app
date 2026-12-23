@@ -1,10 +1,110 @@
 {
   "id": 116,
   "title": "Naive Bayes: chance ka hisaab",
-  "intro": [
-    "Naive Bayes probability se kaam karta hai. Woh train data se seekhta hai ki har group mein har feature ki values kaisi hoti hain, phir naye example ke liye poochta hai: yeh values kis group mein zyada milti hain?",
-    "'Naive' isliye ki woh maan leta hai ki features ek doosre se alag hain. Yeh baat poori sach nahi hoti, phir bhi model aksar achha kaam karta hai.",
-    "Yeh bahut tez hai aur kam data mein bhi chal jaata hai. Spam pakadne mein yeh barson se use hota aaya hai."
+  "cards": [
+    {
+      "title": "Chance ka hisaab",
+      "text": "Naive Bayes train data se seekhta hai ki har group mein values kaisi hoti hain. Naye message ke liye woh poochta hai: aisi values kis group mein zyada milti hain?",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          3,
+          4,
+          2,
+          5,
+          3,
+          4
+        ],
+        "y": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          2,
+          3,
+          2,
+          1,
+          4,
+          2
+        ],
+        "xLabel": "'free' kitni baar",
+        "yLabel": "links",
+        "group": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "mark": [
+          2,
+          1
+        ]
+      },
+      "caption": "Neele dots aam messages hain, narangi spam. ? wala naya message hai."
+    },
+    {
+      "title": "Model ne kya seekha",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "group",
+          "'free' ka average",
+          "links ka average"
+        ],
+        "rows": [
+          [
+            "aam message",
+            "0.5",
+            "0.33"
+          ],
+          [
+            "spam",
+            "3.5",
+            "2.33"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Naye message ka faisla",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "aam",
+          "spam"
+        ],
+        "values": [
+          12.7,
+          87.3
+        ],
+        "highlight": 1
+      },
+      "caption": "2 'free' aur 1 link wale message ke liye chance, % mein."
+    },
+    {
+      "title": "Yaad rakho",
+      "points": [
+        "'Naive' isliye ki woh features ko ek doosre se alag maanta hai.",
+        "Yeh bahut tez hai aur kam data mein bhi chal jaata hai.",
+        "Spam pakadne mein yeh barson se use hota aaya hai."
+      ]
+    }
   ],
   "cells": [
     {

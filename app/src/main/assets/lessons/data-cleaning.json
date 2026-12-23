@@ -1,10 +1,108 @@
 {
   "id": 112,
   "title": "Data saaf karna",
-  "intro": [
-    "Asli data kabhi saaf nahi hota. Kahin value khaali hoti hai, kahin number ki jagah text likha hota hai. Model sirf numbers samajhta hai, aur khaali jagah par ruk jaata hai.",
-    "Khaali value (NaN) ko bharne ka aasan tareeka: us column ka average ya median daal do. Ise imputation kehte hain.",
-    "Text wale columns (jaise shehar ka naam) ko numbers mein badalna padta hai. One-hot encoding har shehar ke liye ek alag 0/1 wala column bana deti hai."
+  "cards": [
+    {
+      "title": "Asli data kabhi saaf nahi hota",
+      "text": "Kahin value khaali hoti hai, kahin number ki jagah text. Model sirf numbers samajhta hai, aur khaali jagah par ruk jaata hai.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "size",
+          "kamre"
+        ],
+        "rows": [
+          [
+            "800",
+            "2"
+          ],
+          [
+            "1200",
+            "?"
+          ],
+          [
+            "?",
+            "3"
+          ],
+          [
+            "2000",
+            "4"
+          ]
+        ]
+      },
+      "caption": "? matlab value nahi hai. Python mein ise NaN kehte hain."
+    },
+    {
+      "title": "Khaali jagah bharna",
+      "text": "Sabse aasan tareeka: us column ka average ya median daal do. Ise imputation kehte hain.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "size",
+          "kamre"
+        ],
+        "rows": [
+          [
+            "800",
+            "2"
+          ],
+          [
+            "1200",
+            "3"
+          ],
+          [
+            "1333.3",
+            "3"
+          ],
+          [
+            "2000",
+            "4"
+          ]
+        ]
+      },
+      "caption": "Khaali size ki jagah baaki teen ka average 1333.3 aaya, aur khaali kamre ki jagah 3."
+    },
+    {
+      "title": "Text ko number banana",
+      "text": "Model shehar ka naam nahi samajhta. One-hot encoding har shehar ke liye ek alag column bana deti hai, jisme 1 ya 0 hota hai.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "shehar",
+          "Delhi",
+          "Jaipur",
+          "Pune"
+        ],
+        "rows": [
+          [
+            "Pune",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "Delhi",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "Jaipur",
+            "0",
+            "1",
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Yaad rakho",
+      "points": [
+        "Bharne se pehle socho ki value khaali kyun hai.",
+        "Agar kuch values bahut badi hon toh average ki jagah median behtar hai.",
+        "Shehar ko 1, 2, 3 mat banao: model samjhega ki 3 sabse bada hai."
+      ]
+    }
   ],
   "cells": [
     {

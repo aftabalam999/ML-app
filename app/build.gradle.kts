@@ -11,13 +11,16 @@ android {
         applicationId = "org.navgurukul.mllab"
         minSdk = 24
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.2-prototype"
+        versionCode = providers.gradleProperty("appVersionCode").get().toInt()
+        versionName = providers.gradleProperty("appVersionName").get()
         // The "Web application" OAuth client id from Google Cloud. Empty: the login screen says so and offers a way in.
         buildConfigField("String", "GOOGLE_CLIENT_ID", "\"${providers.gradleProperty("googleClientId").orNull.orEmpty()}\"")
     }
     buildTypes {
+        // Only release builds look for updates: update.json in the repo names the newest version (tools/release.sh).
+        debug { buildConfigField("String", "UPDATE_URL", "\"\"") }
         release {
+            buildConfigField("String", "UPDATE_URL", "\"https://raw.githubusercontent.com/aftabalam999/ML-app/main/update.json\"")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
@@ -34,6 +37,7 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.activity:activity-compose:1.11.0")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.4")
+    implementation("androidx.core:core-ktx:1.16.0")
     implementation("androidx.credentials:credentials:1.5.0")
     implementation("androidx.credentials:credentials-play-services-auth:1.5.0")
     implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")

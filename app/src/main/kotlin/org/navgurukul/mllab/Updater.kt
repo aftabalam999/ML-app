@@ -1,0 +1,90 @@
+package org.navgurukul.mllab
+
+import android.content.Context
+import android.content.Intent
+import androidx.core.content.FileProvider
+import org.json.JSONObject
+import java.io.File
+import java.io.IOException
+import java.io.InputStream
+import java.net.HttpURLConnection
+import java.net.URL
+
+/** A newer version of the app, as described by update.json in the repo. */
+data class Update(val versionCode: Int, val versionName: String, val apk: String, val sha256: String, val size: Long, val notes: String)
+
+/**
+ * Updates for an app installed from an APK file, not from Play: when the phone is online the app reads update.json,
+ * and if that names a newer version the learner can download and install it. Android installs it only if it is signed
+ * with the same key as the app on the phone. Remove this (and the install permission) before a Play release: Play
+ * updates apps itself and does not allow this.
+ */
+class Updater(
+    private val context: Context,
+    private val url: String = BuildConfig.UPDATE_URL,
+    private val current: Int = BuildConfig.VERSION_CODE,
+    private val open: (String) -> InputStream = ::httpGet,
+) {
+    private val file = File(context.cacheDir, "updates/ML-Lab.apk")
+
+    /** Blocking. Null when there is nothing newer, no internet, or update.json cannot be read. */
+    fun check(): Update? {
+        if (url.isEmpty()) return null
+        val update = runCatching { parse(open(url).bufferedReader().use { it.readText() }) }.getOrNull()
+        if (update == null || update.versionCode <= current) file.delete() // an old download is of no use now
+        return update?.takeIf { it.versionCode > current }
+    }
+
+    /** Blocking. Downloads the APK and returns it only if its SHA-256 matches update.json. */
+    fun download(update: Update, onProgress: (Long) -> Unit, keepGoing: () -> Boolean): File {
+        if (file.length() == update.size && CodeLab.sha256(file) == update.sha256) return file
+        file.parentFile?.mkdirs()
+        open(update.apk).use { input ->
+            file.outputStream().use { out ->
+                val buffer = ByteArray(64 * 1024)
+                var got = 0L
+                while (keepGoing()) {
+                    val n = input.read(buffer)
+                    if (n < 0) break
+                    out.write(buffer, 0, n)
+                    got += n
+                    onProgress(got)
+                }
+            }
+        }
+        if (!keepGoing() || CodeLab.sha256(file) != update.sha256) {
+            file.delete()
+            throw IOException("update: download stopped or wrong checksum")
+        }
+        return file
+    }
+
+    /** Hands the APK to Android's installer, which asks the learner before it installs anything. */
+    fun install(apk: File) {
+        val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", apk)
+        context.startActivity(
+            Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/vnd.android.package-archive")
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK),
+        )
+    }
+
+    companion object {
+        /** Null unless every field is there and the APK comes over https. */
+        fun parse(json: String): Update? = runCatching {
+            val o = JSONObject(json)
+            Update(o.getInt("versionCode"), o.getString("versionName"), o.getString("apk"), o.getString("sha256"), o.getLong("size"), o.optString("notes"))
+        }.getOrNull()?.takeIf { it.apk.startsWith("https://") && it.sha256.length == 64 && it.size > 0 }
+
+        private fun httpGet(url: String): InputStream {
+            val c = URL(url).openConnection() as HttpURLConnection
+            c.connectTimeout = 15_000
+            c.readTimeout = 20_000
+            if (c.responseCode != 200) {
+                val code = c.responseCode
+                c.disconnect()
+                throw IOException("HTTP $code")
+            }
+            return c.inputStream
+        }
+    }
+}

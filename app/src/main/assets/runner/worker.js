@@ -16,9 +16,13 @@ function out(text) {
 async function init(lesson) {
   const t0 = performance.now();
   py = await loadPyodide({ indexURL: "/codelab/" });
-  const write = { write: (buf) => { out(new TextDecoder().decode(buf)); return buf.length; } };
-  py.setStdout(write);
-  py.setStderr(write);
+  // Each keeps its own decoder: a Hindi letter can be split between two writes.
+  const writer = () => {
+    const decoder = new TextDecoder();
+    return { write: (buf) => { out(decoder.decode(buf, { stream: true })); return buf.length; } };
+  };
+  py.setStdout(writer());
+  py.setStderr(writer());
   const src = await (await fetch("/runner/bootstrap.py")).text();
   self.mllabDraw = (json) => post({ type: "draw", runId, draw: JSON.parse(json) });
   bootstrap = py.globals.get("dict")();

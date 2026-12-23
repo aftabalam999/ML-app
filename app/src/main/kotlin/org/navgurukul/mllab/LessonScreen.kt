@@ -54,7 +54,7 @@ fun LessonScreen(vm: LessonViewModel) {
             Column(Modifier.background(Color.White).padding(horizontal = 16.dp)) {
                 Row(Modifier.fillMaxWidth().padding(top = 8.dp), Arrangement.SpaceBetween) {
                     Text(vm.lesson.title, style = MaterialTheme.typography.titleLarge)
-                    Text("Error %.1f".format(vm.error), style = MaterialTheme.typography.titleLarge, color = Ink.miss)
+                    Text("Error ${errorText(vm.error)}", style = MaterialTheme.typography.titleLarge, color = Ink.miss)
                 }
                 HouseChart(vm.lesson.points, vm.line, if (step == 0) { l -> vm.line = l } else null, Modifier.fillMaxWidth().height(230.dp))
             }
@@ -63,7 +63,7 @@ fun LessonScreen(vm: LessonViewModel) {
             STEPS.forEachIndexed { i, name ->
                 Tab(step == i, {
                     step = i
-                    if (i == 1 && vm.steps == 0) vm.restartDescent()
+                    if (i == 1) vm.openDescent()
                 }, text = { Text(name, maxLines = 1) }, unselectedContentColor = Ink.soft)
             }
         }
@@ -80,7 +80,7 @@ fun LessonScreen(vm: LessonViewModel) {
                     Download(vm)
                     CodeCell(vm, vm.lesson.challenge)
                     when (vm.challengeCorrect) {
-                        true -> Text("Sahi! 1600 sq ft ka ghar kareeb %.1f lakh ka hoga.".format(vm.lesson.challengeAnswer), color = Ink.good, style = MaterialTheme.typography.titleMedium)
+                        true -> Text("Sahi! 1600 sq ft ka ghar kareeb ${vm.lesson.challengeAnswer.oneDecimal()} lakh ka hoga.", color = Ink.good, style = MaterialTheme.typography.titleMedium)
                         false -> Text("Abhi nahi. Hint: answer = model.predict([[1600]])", color = Ink.miss, style = MaterialTheme.typography.titleMedium)
                         null -> {}
                     }
@@ -105,26 +105,24 @@ private fun See(vm: LessonViewModel) {
         if (close) "Bahut badhiya! Isse behtar line mushkil hai." else "Error jitna chhota, line utni achhi. 5 se neeche la sakte ho?",
         style = MaterialTheme.typography.titleMedium, color = if (close) Ink.good else Ink.text,
     )
-    Text("Slope: har 100 sq ft par keemat %.1f lakh badhti hai".format(vm.line.slope * 100))
+    Text("Slope: har 100 sq ft par keemat ${(vm.line.slope * 100).oneDecimal()} lakh badhti hai")
     // Turn the line around the middle of the graph, so the slider only tilts it.
     val pivot = 1300.0
     Slider(vm.line.slope.toFloat(), { vm.line = Line(it.toDouble(), vm.line.at(pivot) - it * pivot) }, Modifier.semantics { contentDescription = "Slope" }, valueRange = -0.03f..0.08f)
-    Text("Intercept: line %.1f se shuru hoti hai".format(vm.line.intercept))
+    Text("Intercept: line ${vm.line.intercept.oneDecimal()} se shuru hoti hai")
     Slider(vm.line.intercept.toFloat(), { vm.line = vm.line.copy(intercept = it.toDouble()) }, Modifier.semantics { contentDescription = "Intercept" }, valueRange = -60f..100f)
 }
 
 @Composable
 private fun Understand(vm: LessonViewModel) {
     Body("Computer line ko ek jhatke mein nahi dhoondta. Har step mein woh dekhta hai ki error kis taraf ghatega, aur line ko thoda us taraf le jaata hai. Ise gradient descent kehte hain.")
-    var before by remember { mutableStateOf<Double?>(null) }
-    val go = { n: Int -> before = vm.error; vm.descend(n) }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Button({ go(1) }) { Text("Next") }
-        OutlinedButton({ go(10) }) { Text("10 steps") }
-        TextButton({ before = null; vm.restartDescent() }) { Text("Shuru se") }
+        Button({ vm.descend(1) }) { Text("Next") }
+        OutlinedButton({ vm.descend(10) }) { Text("10 steps") }
+        TextButton(vm::restartDescent) { Text("Shuru se") }
     }
-    val b = before
-    Text(if (b == null || vm.steps == 0) "Step 0: line abhi andaze se rakhi hai." else "Step ${vm.steps}: error %.1f se %.1f hua.".format(b, vm.error), style = MaterialTheme.typography.titleMedium)
+    val before = vm.errorBefore
+    Text(if (before == null) "Step 0: line abhi andaze se rakhi hai." else "Step ${vm.steps}: error ${errorText(before)} se ${errorText(vm.error)} hua.", style = MaterialTheme.typography.titleMedium)
     if (vm.steps > 0 && vm.error < vm.bestError * 1.01) Text("Ab error aur nahi ghat raha. Model seekh chuka hai!", color = Ink.good, style = MaterialTheme.typography.titleMedium)
     Body("Dhyan do: shuru mein line tez badalti hai, phir dheere. Jaise-jaise error ghatta hai, steps chhote hote jaate hain.")
 }
@@ -139,8 +137,11 @@ private fun Download(vm: LessonViewModel) {
     }
     vm.problem?.let {
         Text(it, color = Ink.miss, style = MaterialTheme.typography.bodyLarge)
-        if (state == LabState.NotDownloaded) Button(vm::startDownload) { Text("Dobara try karo") }
     }
+    if (state is LabState.NotDownloaded && state.bytes > 0) {
+        Text("Python: ${mb(state.bytes)} / ${mb(vm.lab.totalBytes)} MB ho chuka hai.", style = MaterialTheme.typography.titleMedium)
+        Button(vm::startDownload) { Text("Aage download karo") }
+    } else if (state is LabState.NotDownloaded && vm.problem != null) Button(vm::startDownload) { Text("Dobara try karo") }
 }
 
 @Composable

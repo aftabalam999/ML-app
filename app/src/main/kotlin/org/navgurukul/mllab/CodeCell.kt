@@ -15,6 +15,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
@@ -73,9 +74,18 @@ fun CodeCell(vm: LessonViewModel, cell: Cell) {
         value = if (edit == null || edit == Edit(new.text, new.selection.end)) new else TextFieldValue(edit.text, TextRange(edit.cursor))
         if (edit != null) vm.saveCode(cell, value.text)
     }
+    var askReset by remember { mutableStateOf(false) }
+    val reset = { askReset = false; vm.resetCode(cell); value = TextFieldValue(cell.code) }
     val running = vm.runningCell == cell.id
     val result = vm.results[cell.id]
 
+    if (askReset) AlertDialog(
+        onDismissRequest = { askReset = false },
+        title = { Text("Apna code hata dein?") },
+        text = { Text("Tumhara likha code hat jaayega aur shuru wala code wapas aayega.") },
+        confirmButton = { Button(reset) { Text("Hata do") } },
+        dismissButton = { TextButton({ askReset = false }) { Text("Rehne do") } },
+    )
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(cell.title, style = MaterialTheme.typography.titleMedium)
         Text(cell.text, style = MaterialTheme.typography.bodyLarge)
@@ -102,17 +112,17 @@ fun CodeCell(vm: LessonViewModel, cell: Cell) {
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (running && vm.labState == LabState.Ready) {
+            if (running) {
                 Button(vm::stop, colors = ButtonDefaults.buttonColors(containerColor = Ink.miss)) { Text("Stop") }
             } else {
                 Button({ vm.run(cell) }, enabled = vm.runningCell == null && vm.labState !is LabState.Downloading) { Text("Run") }
             }
-            TextButton({ vm.resetCode(cell); value = TextFieldValue(cell.code) }, enabled = !running) { Text("Reset") }
+            TextButton({ if (value.text == cell.code) reset() else askReset = true }, enabled = !running) { Text("Reset") }
             val note = when {
                 running && vm.labState != LabState.Ready -> "Python shuru ho raha hai..."
                 running && vm.loadingPackage -> "Library khul rahi hai..."
                 running -> "Chal raha hai..."
-                result?.ms != null -> if (result.ms < 1000) "${result.ms} ms" else "%.1f s".format(result.ms / 1000.0)
+                result?.ms != null -> if (result.ms < 1000) "${result.ms} ms" else "${(result.ms / 1000.0).oneDecimal()} s"
                 else -> null
             }
             if (note != null) Text(note, color = Ink.soft, style = MaterialTheme.typography.bodyMedium)

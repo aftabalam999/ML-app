@@ -2,6 +2,9 @@
 // Only this page can reach the app bridge (window.Host); the worker cannot.
 "use strict";
 const RUN_LIMIT_MS = 60000;
+// The first import of scikit-learn can alone take over a minute on a cheap phone.
+const LOAD_LIMIT_MS = 300000;
+const FROM_WORKER = ["status", "loading_package", "stdout", "draw", "done", "error", "fatal"];
 let worker = null, timer = null, running = null;
 
 const tell = (m) => window.Host.onMessage(JSON.stringify(m));
@@ -21,7 +24,11 @@ window.runner = {
     worker.onmessage = (e) => {
       const m = e.data;
       // Learner code can post messages too, so only pass on known shapes for the current run.
-      if (!m || typeof m !== "object") return;
+      if (!m || !FROM_WORKER.includes(m.type)) return;
+      if (m.type === "loading_package" && m.runId === running) {
+        clearTimeout(timer);
+        timer = setTimeout(() => this.stop("timeout"), LOAD_LIMIT_MS);
+      }
       if (m.type === "done" || m.type === "error") {
         if (m.runId !== running) return;
         clearTimeout(timer);

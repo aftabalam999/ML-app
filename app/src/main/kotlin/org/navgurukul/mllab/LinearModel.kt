@@ -1,6 +1,13 @@
 package org.navgurukul.mllab
 
+import java.util.Locale
 import kotlin.math.sqrt
+
+/** One decimal in 0-9 digits, like the code on screen, even on a phone set to Marathi or Bangla. */
+fun Double.oneDecimal(): String = String.format(Locale.US, "%.1f", this)
+
+/** An error for the screen. Learner code can draw any line, so it can be too big to show as a number. */
+fun errorText(error: Double) = if (error < 100_000) error.oneDecimal() else "bahut bada"
 
 /** The line y = slope * x + intercept. */
 data class Line(val slope: Double, val intercept: Double) {

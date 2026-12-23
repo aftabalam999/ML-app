@@ -7,6 +7,7 @@ import android.os.Build
 import android.os.SystemClock
 import android.webkit.WebView
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -16,11 +17,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlin.math.abs
 
 sealed interface LabState {
-    data object NotDownloaded : LabState
+    /** [bytes] already on the phone from a download that stopped. */
+    data class NotDownloaded(val bytes: Long) : LabState
     data class Downloading(val bytes: Long) : LabState
     data object Off : LabState // downloaded, Python not started
     data object Starting : LabState
@@ -37,12 +41,16 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
 
     // One line for the whole lesson: fingers, gradient descent and Python all move the same one.
     var line by mutableStateOf(Line(0.02, 20.0))
-    var steps by mutableStateOf(0)
+    var steps by mutableIntStateOf(0)
         private set
+    /** Error before the last press of Next, or null at the start. */
+    var errorBefore by mutableStateOf<Double?>(null)
+        private set
+    private var descentLine = START
     val bestError = lesson.points.mse(lesson.points.bestLine())
     val error get() = lesson.points.mse(line)
 
-    var labState by mutableStateOf(if (lab.isReady) LabState.Off else LabState.NotDownloaded)
+    var labState by mutableStateOf(if (lab.isReady) LabState.Off else LabState.NotDownloaded(lab.downloadedBytes))
         private set
     var problem by mutableStateOf<String?>(null)
         private set
@@ -58,26 +66,36 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     private var waiting: Cell? = null
     private var runId = 0
     private var download: Job? = null
+    private val downloading = Mutex()
     private val measured = linkedMapOf<String, String>()
 
     private fun asset(path: String) = app.assets.open(path).bufferedReader().use { it.readText() }
     private val allCells = lesson.cells + lesson.challenge
 
     // Gradient descent
-    fun restartDescent() { steps = 0; line = Line(0.0, 10.0) }
-    fun descend(times: Int) { repeat(times) { line = lesson.points.descend(line) }; steps += times }
+    fun restartDescent() { steps = 0; errorBefore = null; descentLine = START; line = START }
+
+    /** Fingers or Python may have moved the line since; go back to where the steps left it. */
+    fun openDescent() { line = descentLine }
+
+    fun descend(times: Int) {
+        errorBefore = lesson.points.mse(descentLine)
+        repeat(times) { descentLine = lesson.points.descend(descentLine) }
+        line = descentLine
+        steps += times
+    }
 
     // Code
     fun code(cell: Cell) = saved.getString(cell.id, null) ?: cell.code
     fun saveCode(cell: Cell, code: String) = saved.edit().putString(cell.id, code).apply()
-    fun resetCode(cell: Cell) { saved.edit().remove(cell.id).apply(); results.remove(cell.id) }
+    fun resetCode(cell: Cell) { saved.edit().remove(cell.id).apply(); results.remove(cell.id); if (cell.watch != null) challengeCorrect = null }
 
     fun run(cell: Cell) {
         if (runningCell != null) return
         problem = null
         when (labState) {
             LabState.Ready -> runNow(cell)
-            LabState.NotDownloaded -> { waiting = cell; askDownload = true }
+            is LabState.NotDownloaded -> { waiting = cell; askDownload = true }
             is LabState.Downloading -> waiting = cell
             LabState.Starting -> { waiting = cell; runningCell = cell.id }
             LabState.Off -> { waiting = cell; runningCell = cell.id; startPython() }
@@ -93,7 +111,14 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     }
 
     fun stop() {
-        if (labState == LabState.Ready) runner.stop()
+        if (labState == LabState.Ready) return runner.stop()
+        // Still starting: Python may be slow or stuck, so shut it down. The next Run starts it again.
+        val cell = runningCell ?: return
+        runner.close()
+        labState = LabState.Off
+        waiting = null
+        results[cell] = CellResult(error = "Rok diya.")
+        finish()
     }
 
     private fun startPython() {
@@ -109,7 +134,8 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         problem = null
         if (download?.isActive == true) return
         labState = LabState.Downloading(lab.downloadedBytes)
-        download = viewModelScope.launch {
+        // A paused download may still be writing its last piece; never let two write the same file.
+        download = viewModelScope.launch { downloading.withLock {
             val began = SystemClock.elapsedRealtime()
             val had = lab.downloadedBytes
             val failure = withContext(Dispatchers.IO) {
@@ -129,18 +155,18 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
                 labState = LabState.Off
                 waiting?.let(::run)
             } else {
-                labState = LabState.NotDownloaded
+                labState = LabState.NotDownloaded(lab.downloadedBytes)
                 waiting = null
                 problem = if (failure is CodeLab.NoSpace) "Phone mein jagah kam hai. Kareeb ${mb(lab.totalBytes) + 20} MB khaali karo, phir dobara try karo."
                 else "Download ruk gaya. Internet check karke dobara try karo, jitna ho chuka hai wahin se aage badhega."
             }
-        }
+        } }
     }
 
     fun pauseDownload() {
         download?.cancel()
         waiting = null
-        labState = LabState.NotDownloaded
+        labState = LabState.NotDownloaded(lab.downloadedBytes)
     }
 
     // From Python
@@ -184,7 +210,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     override fun onStopped(runId: Int?, timedOut: Boolean) {
         runningCell?.let { cell ->
             results[cell] = (results[cell] ?: CellResult()).copy(
-                error = if (timedOut) "60 second se zyada chala, isliye rok diya." else "Rok diya.",
+                error = if (timedOut) "Bahut der chala, isliye rok diya." else "Rok diya.",
                 help = "Python naya shuru hua hai. Pehle wale cells dobara chalao.",
             )
         }
@@ -194,9 +220,10 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
 
     override fun onBroken(message: String, outOfMemory: Boolean) {
         labState = LabState.Off
-        val cell = runningCell ?: lesson.cells.first().id
         waiting = null
         measured["Problem"] = if (outOfMemory) "out of memory" else message.take(300)
+        // Android often closes an idle Python in the background. Nothing was running, so there is nothing to report.
+        val cell = runningCell ?: return finish()
         val help = if (outOfMemory) "Phone ki memory kam pad gayi, isliye Android ne Python band kar diya. Doosre apps band karke dobara Run karo."
         else "Dobara Run karo. Phir bhi na chale toh Play Store se Chrome aur Android System WebView update karo."
         // Shown at the cell the learner is looking at, not at the top of the page.
@@ -219,6 +246,10 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     }
 
     override fun onCleared() = runner.close()
+
+    private companion object {
+        val START = Line(0.0, 10.0)
+    }
 }
 
 fun mb(bytes: Long) = (bytes + 500_000) / 1_000_000

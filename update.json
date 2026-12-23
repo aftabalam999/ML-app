@@ -1,8 +1,8 @@
 {
-  "versionCode": 4,
-  "versionName": "0.4",
-  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v4/ML-Lab-0.4.apk",
-  "sha256": "e74585eb73dc4b1d1f0a41d76818538aa120c0ec8158119079cc92ebdcdc7f7d",
-  "size": 2272728,
-  "notes": "Naya look, aur har lesson mein cards aur pictures: graphs, tables aur decision tree."
+  "versionCode": 5,
+  "versionName": "0.5",
+  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v5/ML-Lab-0.5.apk",
+  "sha256": "2f655dd0607b488531a8d908d5d24f706b3d05ebf1f1fddf6aae413135b2c7d3",
+  "size": 2256472,
+  "notes": "Bilkul naya design, agla lesson khud batane wala home, aur lessons ka raasta."
 }

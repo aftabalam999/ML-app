@@ -83,14 +83,13 @@ fun LoginScreen(vm: LessonViewModel) {
 fun HomeScreen(vm: LessonViewModel) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val all = vm.catalog.tracks.flatMap { it.lessons }
     Column(Modifier.fillMaxSize().background(Ink.page).verticalScroll(rememberScrollState()).statusBarsPadding().navigationBarsPadding().padding(16.dp), Arrangement.spacedBy(14.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text("Namaste, ${vm.account.name.orEmpty()}!", style = MaterialTheme.typography.headlineSmall)
                 Text("Aaj kya seekhna hai?", color = Ink.soft, style = MaterialTheme.typography.bodyLarge)
             }
-            Chip("${all.count { it.id in vm.done }} / ${all.size} poore")
+            StreakChip(vm.streak, vm::showProgress)
         }
         vm.update?.let { update ->
             val bytes = vm.updateBytes
@@ -138,6 +137,16 @@ fun HomeScreen(vm: LessonViewModel) {
                         Chip("${track.lessons.count { it.id in vm.done }} / ${track.lessons.size} lessons")
                     }
                 }
+            }
+        }
+        Panel(onClick = vm::showProgress, padding = 14.dp) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                Medal(vm.badges.lastOrNull { it.id in vm.earned } ?: vm.badges.first(), vm.earned.isNotEmpty(), 48.dp)
+                Column(Modifier.weight(1f)) {
+                    Text("Meri progress", style = MaterialTheme.typography.titleMedium)
+                    Text("${vm.earned.size} / ${vm.badges.size} badges, ${vm.done.size} lessons poore", color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
+                }
+                Chevron()
             }
         }
         Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {

@@ -15,14 +15,20 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             MlTheme {
-                BackHandler(vm.screen is Screen.Lessons || vm.screen == Screen.LessonOpen) { vm.back() }
+                BackHandler(vm.screen != Screen.Login && vm.screen != Screen.Home) { vm.back() }
                 when (val screen = vm.screen) {
                     Screen.Login -> LoginScreen(vm)
                     Screen.Home -> HomeScreen(vm)
+                    Screen.Progress -> ProgressScreen(vm)
                     is Screen.Lessons -> LessonsScreen(vm, screen.track)
                     Screen.LessonOpen -> LessonScreen(vm)
                 }
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        vm.refreshDay()
     }
 }

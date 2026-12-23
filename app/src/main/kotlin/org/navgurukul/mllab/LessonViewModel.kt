@@ -36,6 +36,7 @@ data class CellResult(val output: String = "", val error: String? = null, val he
 sealed interface Screen {
     data object Login : Screen
     data object Home : Screen
+    data object Progress : Screen
     data class Lessons(val track: Track) : Screen
     data object LessonOpen : Screen
 }
@@ -108,13 +109,14 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
 
     fun enter() { if (account.signedIn) screen = Screen.Home }
     fun leave() { screen = Screen.Login }
+    fun showProgress() { screen = Screen.Progress }
     fun show(track: Track) { screen = Screen.Lessons(track) }
 
     /** One step back. False on the first screen, where the phone's back button should close the app. */
     fun back(): Boolean {
         screen = when (screen) {
             Screen.LessonOpen -> Screen.Lessons(catalog.trackOf(lesson))
-            is Screen.Lessons -> Screen.Home
+            is Screen.Lessons, Screen.Progress -> Screen.Home
             else -> return false
         }
         return true
@@ -130,6 +132,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         last = lesson.id
         progress.edit().putInt("last", lesson.id).apply()
         results.clear()
+        reward = null
         challengeCorrect = null
         problem = null
         line = FIRST
@@ -192,9 +195,49 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
             quizBest[lesson.id] = quiz.score
             progress.edit().putInt("quiz/${lesson.id}", quiz.score).apply()
         }
+        if (quiz.finished) countToday()
     }
 
-    fun restartQuiz() { quiz = QuizRun(lesson.quiz) }
+    fun restartQuiz() { quiz = QuizRun(lesson.quiz); reward = null }
+
+    // Streak and badges
+    /** Replaced in tests. */
+    internal var clock: () -> Long = System::currentTimeMillis
+    private var days by mutableStateOf(progress.getStringSet("days", emptySet())!!.mapNotNull { it.toIntOrNull() }.toSet())
+    private var today by mutableIntStateOf(dayOf(clock()))
+    val streak get() = Streak(days, today)
+    val work get() = Work(done, catalog.tracks.flatMap { it.lessons }.count { quizBest[it.id] == it.quiz.size }, streak.best)
+    val badges = badgesFor(catalog)
+    /** Ids of earned badges. Saved, so a badge stays even if its section gets more lessons later. */
+    var earned by mutableStateOf(progress.getStringSet("badges", emptySet())!!.toSet())
+        private set
+    var reward by mutableStateOf<Reward?>(null)
+        private set
+
+    init { award() } // work done before badges existed counts too
+
+    /** Called when the app comes back to the screen: it may be another day by now. */
+    fun refreshDay() { today = dayOf(clock()) }
+
+    private fun award(): List<Badge> {
+        val fresh = badges.filter { it.id !in earned && it.isEarned(work) }
+        if (fresh.isNotEmpty()) {
+            earned = earned + fresh.map { it.id }
+            progress.edit().putStringSet("badges", earned).apply()
+        }
+        return fresh
+    }
+
+    /** A quiz was finished or a challenge solved. */
+    private fun countToday() {
+        refreshDay()
+        val first = today !in days
+        if (first) {
+            days = days + today
+            progress.edit().putStringSet("days", days.map { it.toString() }.toSet()).apply()
+        }
+        reward = Reward(if (first) streak.current else null, award()).takeIf { it.streak != null || it.badges.isNotEmpty() }
+    }
 
     // Gradient descent
     fun restartDescent() { steps = 0; errorBefore = null; descentLine = START; line = START }
@@ -241,7 +284,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         runningCell = cell.id
         loadingPackage = false
         results[cell.id] = CellResult()
-        if (cell.watch != null) challengeCorrect = null
+        if (cell.watch != null) { challengeCorrect = null; reward = null }
         runner.run(++runId, code(cell), cell.watch)
     }
 
@@ -338,6 +381,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
                 done = done + lesson.id
                 progress.edit().putStringSet("done", done.map { it.toString() }.toSet()).apply()
             }
+            if (correct) countToday()
         }
         if (queue.isNotEmpty()) runNext() else finish()
     }

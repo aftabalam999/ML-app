@@ -40,7 +40,7 @@ fun HouseChart(points: Points, line: Line, onDrag: ((Line) -> Unit)?, modifier: 
         }
     }
     Canvas(modifier.then(drags).semantics {
-        contentDescription = "Ghar ka size aur keemat ka graph. Line ka error ${"%.1f".format(points.mse(line))}"
+        contentDescription = "Ghar ka size aur keemat ka graph. Line ka error ${errorText(points.mse(line))}"
     }) {
         val left = 34.dp.toPx()
         val top = 18.dp.toPx()

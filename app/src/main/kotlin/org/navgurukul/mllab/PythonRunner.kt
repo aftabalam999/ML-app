@@ -1,6 +1,7 @@
 package org.navgurukul.mllab
 
 import android.annotation.SuppressLint
+import android.annotation.TargetApi
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
@@ -79,7 +80,9 @@ class PythonRunner(private val context: Context, private val lab: CodeLab, priva
     private inner class Bridge(private val from: WebView) {
         @JavascriptInterface
         fun onMessage(json: String) {
-            main.post { if (from === web) handle(JSONObject(json)) }
+            // Learner code can send odd messages; they must never close the app.
+            val message = runCatching { JSONObject(json) }.getOrNull() ?: return
+            main.post { if (from === web) handle(message) }
         }
     }
 
@@ -96,7 +99,7 @@ class PythonRunner(private val context: Context, private val lab: CodeLab, priva
             }
             "done" -> {
                 val v = m.optJSONObject("values") ?: JSONObject()
-                events.onDone(runId, m.optLong("ms"), m.optInt("heapMb"), v.keys().asSequence().associateWith { v.getDouble(it) })
+                events.onDone(runId, m.optLong("ms"), m.optInt("heapMb"), v.keys().asSequence().associateWith { v.optDouble(it) })
             }
             "error" -> events.onError(runId, m.optString("name"), m.optString("message"), m.optInt("line"))
             "stopped" -> events.onStopped(runId.takeIf { it >= 0 }, m.optString("reason") == "timeout")
@@ -125,6 +128,7 @@ class PythonRunner(private val context: Context, private val lab: CodeLab, priva
 
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = true
 
+        @TargetApi(26) // Android calls this only from 8.0
         override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
             if (view === web) {
                 close()

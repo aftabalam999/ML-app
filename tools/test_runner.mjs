@@ -5,7 +5,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import assert from "assert";
-const { chromium } = createRequire("/")("playwright");
+const { chromium } = createRequire(process.cwd() + "/")("playwright");
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "../app/src/main/assets");
 const lab = process.argv[2];
 const lesson = JSON.parse(fs.readFileSync(root + "/lessons/linear-regression.json"));
@@ -41,7 +41,7 @@ const run = async (code, watch = []) => {
   const id = ++n;
   await page.evaluate(([i, c, w]) => window.runner.run(i, c, w), [id, code, watch]);
   const all = await until((m) => (m.type === "done" || m.type === "error") && m.runId === id);
-  return { end: all.at(-1), out: all.filter((m) => m.type === "stdout").map((m) => m.text).join(""), draw: all.find((m) => m.type === "draw")?.draw };
+  return { all, end: all.at(-1), out: all.filter((m) => m.type === "stdout").map((m) => m.text).join(""), draw: all.find((m) => m.type === "draw")?.draw };
 };
 const ok = (name) => console.log("ok -", name);
 await start();
@@ -60,6 +60,8 @@ r = await run("input('x')"); assert.equal(r.end.name, "RuntimeError"); ok("input
 r = await run("for i in range(200000): print('x' * 50)"); assert.ok(r.out.length < 21000); ok("huge output is cut");
 r = await run("import js\ntry:\n  js.Host\nexcept AttributeError:\n  print('no bridge')"); assert.equal(r.out.trim(), "no bridge"); ok("learner code cannot reach the app bridge");
 r = await run("from pyodide.http import pyfetch\nimport asyncio\nfrom js import XMLHttpRequest\nx = XMLHttpRequest.new()\nx.open('GET', 'https://example.com/', False)\nx.send()"); assert.equal(r.end.type, "error"); assert.ok(!refused.some((u) => u.includes("example.com")), "request left the page"); ok("internet is blocked by CSP");
+r = await run("print('नमस्ते' * 1500)"); assert.equal(r.out, "नमस्ते".repeat(1500) + "\n"); ok("long Hindi output is not broken");
+r = await run("import js\njs.postMessage(js.Array.new())\njs.postMessage(js.JSON.parse('{\"type\":\"stopped\"}'))\nprint('ok')"); assert.equal(r.out.trim(), "ok"); assert.ok(!msgs.concat(r.all).some((m) => Array.isArray(m) || m.type === "stopped")); ok("odd messages from learner code are dropped");
 await page.evaluate(() => window.runner.run(999, "while True: pass", []));
 await new Promise((r) => setTimeout(r, 700)); const t = Date.now();
 await page.evaluate(() => window.runner.stop()); await until((m) => m.type === "stopped" && m.runId === 999); const stopMs = Date.now() - t;

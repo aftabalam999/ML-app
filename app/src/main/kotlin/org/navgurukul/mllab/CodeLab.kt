@@ -12,7 +12,7 @@ data class LabFile(val name: String, val size: Long, val sha256: String)
 
 /**
  * Python + scikit-learn, downloaded once and kept on the phone.
- * The prototype fetches from Pyodide's public CDN; the Play version must use an on-demand asset pack (docs/PLAN.md).
+ * The prototype fetches from Pyodide's public CDN; the Play version must use an on-demand asset pack (see README).
  */
 class CodeLab(manifestJson: String, root: File, private val open: (url: String, from: Long) -> Response = ::httpOpen) {
     /** [resumed] is true when the server honoured the offset, false when it sends the file from the start. */

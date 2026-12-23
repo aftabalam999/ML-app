@@ -28,6 +28,16 @@ class LessonViewModelTest {
         assertTrue(!vm.back())
     }
 
+    @Test fun homeSuggestsWhereToGoOn() {
+        val fresh = LessonViewModel(RuntimeEnvironment.getApplication().also { it.getSharedPreferences("progress", 0).edit().clear().commit() })
+        assertTrue(!fresh.started)
+        assertEquals("ml-kya-hai", fresh.suggested!!.slug)
+        val python = fresh.catalog.tracks[0].lessons
+        fresh.open(python[1])
+        assertEquals(python[1], fresh.suggested)
+        assertEquals("kept after a restart", python[1], LessonViewModel(RuntimeEnvironment.getApplication()).suggested)
+    }
+
     @Test fun solvingTheChallengeIsRememberedAndEachLessonKeepsItsOwnCode() {
         val other = vm.catalog.tracks[0].lessons[0]
         vm.saveCode(vm.lesson.cells[0], "mera code")

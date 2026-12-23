@@ -6,16 +6,56 @@
       "title": "Kai pedon ki rai",
       "text": "Random forest bahut saare ped banata hai. Har ped data ka thoda alag hissa aur thode alag features dekhta hai. Faisle ke waqt sab vote dete hain.",
       "figure": {
-        "type": "flow",
-        "steps": [
-          "Ped 1",
-          "Ped 2",
-          "Ped 3",
-          "...",
-          "Vote",
-          "Jawab"
+        "type": "split",
+        "rows": [
+          {
+            "label": "Ped 1",
+            "parts": [
+              {
+                "size": 3,
+                "kind": "train",
+                "text": "apna data"
+              },
+              {
+                "size": 2,
+                "kind": "rest",
+                "text": "vote: Pass"
+              }
+            ]
+          },
+          {
+            "label": "Ped 2",
+            "parts": [
+              {
+                "size": 3,
+                "kind": "train",
+                "text": "apna data"
+              },
+              {
+                "size": 2,
+                "kind": "test",
+                "text": "vote: Fail"
+              }
+            ]
+          },
+          {
+            "label": "Ped 3",
+            "parts": [
+              {
+                "size": 3,
+                "kind": "train",
+                "text": "apna data"
+              },
+              {
+                "size": 2,
+                "kind": "rest",
+                "text": "vote: Pass"
+              }
+            ]
+          }
         ]
-      }
+      },
+      "caption": "Teeno ped alag-alag bante hain. Yahan 2 vote Pass ke hain, 1 Fail ka, isliye jawab Pass."
     },
     {
       "title": "Ek ped ya jungle?",

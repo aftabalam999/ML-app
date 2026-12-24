@@ -141,7 +141,10 @@
     "code": "students = [\n    [5, 80, 7, 1],\n    [2, 60, 5, 0],\n    [8, 95, 8, 1],\n]\nanswer = 0\nprint(answer)",
     "watch": "answer",
     "solution": "students = [\n    [5, 80, 7, 1],\n    [2, 60, 5, 0],\n    [8, 95, 8, 1],\n]\nanswer = len(students[0])\nprint(answer)",
-    "hint": "Hint: ek row mein kitni values hain? len(students[0])",
+    "hints": [
+      "Har row ek student hai, aur row ki har value ek feature. Toh ek hi row ki values ginni hain.",
+      "Pehli row `students[0]` hai. Kisi list ki lambai `len(___)` se milti hai."
+    ],
     "success": "Har row mein 4 features hain.",
     "tolerance": 0.5,
     "answer": 4

@@ -1,26 +1,29 @@
 package org.navgurukul.mllab
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -41,7 +44,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalConfiguration
@@ -49,6 +51,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 
 private enum class Step(val label: String) { SEE("Dekho"), UNDERSTAND("Samjho"), READ("Padho"), QUIZ("Quiz"), RUN("Chalao"), DO("Karo") }
@@ -111,9 +118,10 @@ fun LessonScreen(vm: LessonViewModel) {
                             if (next != null) MainButton("Agla lesson: ${next.title}") { vm.open(next) }
                             else MainButton("Yeh track poora hua!") { vm.back() }
                         }
-                        false -> Feedback("Abhi nahi.", challenge.hint, Ink.miss, Ink.missSoft)
+                        false -> Feedback("Abhi nahi.", if (vm.helpOpen > challenge.hints.size) "Apna code neeche wale jawab se milao." else "Code ek baar phir dekho. Atak gaye ho toh neeche se hint kholo.", Ink.miss, Ink.missSoft)
                         null -> {}
                     }
+                    if (vm.challengeCorrect != true) Help(vm)
                 }
             }
         }
@@ -157,6 +165,37 @@ private fun Understand(vm: LessonViewModel) {
     Text(if (before == null) "Step 0: line abhi andaze se rakhi hai." else "Step ${vm.steps}: error ${errorText(before)} se ${errorText(vm.error)} hua.", style = MaterialTheme.typography.titleMedium)
     if (vm.steps > 0 && vm.error < vm.bestError * 1.01) Text("Ab error aur nahi ghat raha. Model seekh chuka hai!", color = Ink.good, style = MaterialTheme.typography.titleMedium)
     Body("Dhyan do: shuru mein line tez badalti hai, phir dheere. Jaise-jaise error ghatta hai, steps chhote hote jaate hain.")
+}
+
+/** Help for the challenge, one tap at a time, so the learner takes only as much as they need. */
+@Composable
+private fun Help(vm: LessonViewModel) {
+    val challenge = vm.lesson.challenge
+    val hints = challenge.hints
+    Panel {
+        Text("Madad chahiye?", style = MaterialTheme.typography.titleLarge)
+        if (vm.helpOpen == 0) Body("Pehle khud koshish karo. Hints ek-ek karke khulenge.")
+        hints.take(vm.helpOpen).forEachIndexed { i, hint ->
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Ink.brandSoft).padding(14.dp), Arrangement.spacedBy(4.dp)) {
+                Label("Hint ${i + 1} / ${hints.size}", Ink.brandDeep)
+                Text(withCode(hint), style = MaterialTheme.typography.bodyLarge)
+            }
+        }
+        if (vm.helpOpen > hints.size) {
+            Label("Poora jawab")
+            Body("Shuru wale code mein yeh badalna tha. Khud type karo, phir Run karo:")
+            Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Ink.code).horizontalScroll(rememberScrollState()).padding(12.dp)) { CodeText(challenge.solution) }
+        } else OutlinedButton(vm::openHelp, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            Text(if (vm.helpOpen < hints.size) "Hint ${vm.helpOpen + 1} dekho" else "Poora jawab dekho", color = Ink.brand)
+        }
+    }
+}
+
+/** Shows what is between backticks as code. */
+private fun withCode(text: String) = buildAnnotatedString {
+    text.split('`').forEachIndexed { i, part ->
+        if (i % 2 == 0) append(part) else withStyle(SpanStyle(Ink.brandDeep, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold)) { append(part) }
+    }
 }
 
 @Composable

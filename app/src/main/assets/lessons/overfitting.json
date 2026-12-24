@@ -172,7 +172,10 @@
     "code": "import numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.preprocessing import PolynomialFeatures\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.metrics import mean_squared_error\n\nrng = np.random.default_rng(3)\nx = np.sort(rng.uniform(0, 4, size=24))\ny = x ** 2 + rng.normal(scale=1.0, size=24)\nX = x.reshape(-1, 1)\nX_train, y_train = X[::2], y[::2]\nX_test, y_test = X[1::2], y[1::2]\n\ndef test_error(degree):\n    model = make_pipeline(PolynomialFeatures(degree), LinearRegression()).fit(X_train, y_train)\n    return mean_squared_error(y_test, model.predict(X_test))\n\nanswer = 0\nprint(answer)",
     "watch": "answer",
     "solution": "import numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.preprocessing import PolynomialFeatures\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.metrics import mean_squared_error\n\nrng = np.random.default_rng(3)\nx = np.sort(rng.uniform(0, 4, size=24))\ny = x ** 2 + rng.normal(scale=1.0, size=24)\nX = x.reshape(-1, 1)\nX_train, y_train = X[::2], y[::2]\nX_test, y_test = X[1::2], y[1::2]\n\ndef test_error(degree):\n    model = make_pipeline(PolynomialFeatures(degree), LinearRegression()).fit(X_train, y_train)\n    return mean_squared_error(y_test, model.predict(X_test))\n\nanswer = min([1, 2, 3, 4, 5, 6], key=test_error)\nprint(answer)",
-    "hint": "Hint: loop mein har degree ka test_error print karo aur sabse chhota dhoondo",
+    "hints": [
+      "`test_error(degree)` bana hua hai. Use 1 se 6 tak har degree ke liye chalao aur sabse chhota error dhoondo.",
+      "Loop likho: `for d in range(1, 7):` aur andar `print(d, test_error(d))`. Jis degree ka error sabse chhota dikhe, use `answer` mein rakho."
+    ],
     "success": "Sabse kam test error wala model hi sabse achha hai, sabse tedha wala nahi.",
     "tolerance": 0.5,
     "answer": 3

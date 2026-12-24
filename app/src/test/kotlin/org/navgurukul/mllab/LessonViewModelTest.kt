@@ -50,6 +50,14 @@ class LessonViewModelTest {
         assertEquals(vm.catalog.tracks[1].lessons[3], vm.next)
     }
 
+    @Test fun helpOpensOneStepAtATimeAndClosesWithTheLesson() {
+        assertEquals(0, vm.helpOpen)
+        repeat(5) { vm.openHelp() }
+        assertEquals("two hints, then the solution", 3, vm.helpOpen)
+        vm.open(vm.catalog.tracks[0].lessons[0])
+        assertEquals(0, vm.helpOpen)
+    }
+
     @Test fun descentContinuesFromItsOwnLine() {
         vm.restartDescent()
         vm.descend(10)

@@ -132,7 +132,10 @@
     "code": "import numpy as np\nfrom sklearn.tree import DecisionTreeClassifier\n\nrng = np.random.default_rng(7)\nhours = rng.uniform(0, 10, size=60)\nattendance = rng.uniform(40, 100, size=60)\nsleep = rng.uniform(4, 9, size=60)\nscore = 6 * hours + 0.4 * attendance + 2 * sleep + rng.normal(scale=6, size=60)\nX = np.column_stack([hours, attendance, sleep])\ny = (score > 65).astype(int)            # 1 = pass\n\nanswer = 0\nprint(answer)",
     "watch": "answer",
     "solution": "import numpy as np\nfrom sklearn.tree import DecisionTreeClassifier\n\nrng = np.random.default_rng(7)\nhours = rng.uniform(0, 10, size=60)\nattendance = rng.uniform(40, 100, size=60)\nsleep = rng.uniform(4, 9, size=60)\nscore = 6 * hours + 0.4 * attendance + 2 * sleep + rng.normal(scale=6, size=60)\nX = np.column_stack([hours, attendance, sleep])\ny = (score > 65).astype(int)            # 1 = pass\n\ntree = DecisionTreeClassifier(random_state=0).fit(X, y)\nanswer = tree.get_depth()\nprint(answer)",
-    "hint": "Hint: DecisionTreeClassifier(random_state=0).fit(X, y).get_depth()",
+    "hints": [
+      "`DecisionTreeClassifier` banao par `max_depth` mat do. Phir poore `X` aur `y` par `fit` karo.",
+      "`tree = DecisionTreeClassifier(random_state=0).fit(___, ___)`. Phir `tree` se uski gehrai poocho."
+    ],
     "success": "Rok na ho toh ped tab tak badhta hai jab tak har example alag na ho jaaye.",
     "tolerance": 0.5,
     "answer": 6

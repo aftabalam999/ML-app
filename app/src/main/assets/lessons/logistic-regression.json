@@ -145,7 +145,10 @@
     "code": "from sklearn.linear_model import LogisticRegression\n\nhours = [[1], [2], [3], [4], [5], [6], [7], [8], [9], [10]]\npassed = [0, 0, 0, 0, 1, 0, 1, 1, 1, 1]\nmodel = LogisticRegression().fit(hours, passed)\n\nanswer = 0\nprint(answer)",
     "watch": "answer",
     "solution": "from sklearn.linear_model import LogisticRegression\n\nhours = [[1], [2], [3], [4], [5], [6], [7], [8], [9], [10]]\npassed = [0, 0, 0, 0, 1, 0, 1, 1, 1, 1]\nmodel = LogisticRegression().fit(hours, passed)\n\nanswer = model.predict_proba([[7]])[0][1]\nprint(answer)",
-    "hint": "Hint: model.predict_proba([[7]])[0][1]",
+    "hints": [
+      "`predict` sirf 0 ya 1 deta hai. Probability ke liye `predict_proba` chahiye.",
+      "`model.predict_proba([[7]])` ek row deta hai: pehle fail ki probability, phir pass ki. Pass wali `[0][___]` par hai."
+    ],
     "success": "Model sirf jawab nahi deta, yeh bhi batata hai ki woh kitna pakka hai.",
     "tolerance": 0.01,
     "answer": 0.795528

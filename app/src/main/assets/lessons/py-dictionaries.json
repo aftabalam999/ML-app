@@ -150,7 +150,10 @@
     "code": "houses = [\n    {\"size\": 800, \"price\": 30},\n    {\"size\": 1200, \"price\": 50},\n    {\"size\": 1500, \"price\": 61},\n]\nanswer = 0\nprint(answer)",
     "watch": "answer",
     "solution": "houses = [\n    {\"size\": 800, \"price\": 30},\n    {\"size\": 1200, \"price\": 50},\n    {\"size\": 1500, \"price\": 61},\n]\nanswer = 0\nfor h in houses:\n    answer = answer + h[\"price\"]\nprint(answer)",
-    "hint": "Hint: loop mein answer = answer + h[\"price\"]",
+    "hints": [
+      "`houses` ki list par loop chalao, aur har ghar ki keemat total mein jodte jao.",
+      "Loop `for h in houses:` se shuru hota hai. Us ghar ki keemat `h[\"price\"]` hai; use `answer` mein jodo."
+    ],
     "success": "Total keemat 141 lakh hai.",
     "tolerance": 0.5,
     "answer": 141

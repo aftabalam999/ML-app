@@ -157,7 +157,10 @@
     "code": "import numpy as np\nfrom sklearn.neural_network import MLPClassifier\n\nrng = np.random.default_rng(6)\nX = rng.uniform(-1, 1, size=(200, 2))\ny = ((X[:, 0] > 0) != (X[:, 1] > 0)).astype(int)\n\nanswer = 0\nprint(answer)",
     "watch": "answer",
     "solution": "import numpy as np\nfrom sklearn.neural_network import MLPClassifier\n\nrng = np.random.default_rng(6)\nX = rng.uniform(-1, 1, size=(200, 2))\ny = ((X[:, 0] > 0) != (X[:, 1] > 0)).astype(int)\n\nnet = MLPClassifier(hidden_layer_sizes=(12,), max_iter=50, random_state=0).fit(X, y)\nanswer = net.coefs_[0].size\nprint(answer)",
-    "hint": "Hint: MLPClassifier(hidden_layer_sizes=(12,)).fit(X, y), phir net.coefs_[0].size",
+    "hints": [
+      "Har input har neuron se juda hota hai. Pehle socho 2 inputs aur 12 neurons mein kitne jod banenge, phir model se check karo.",
+      "`MLPClassifier(hidden_layer_sizes=(12,), max_iter=50, random_state=0)` ko `X` aur `y` par `fit` karo. Pehli layer ke weights `net.coefs_[0]` mein hain; unki ginti `.size` hai."
+    ],
     "success": "2 inputs x 12 neurons = 24 weights.",
     "tolerance": 0.5,
     "answer": 24

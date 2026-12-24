@@ -123,7 +123,10 @@
     "code": "import numpy as np\nfrom sklearn.model_selection import train_test_split\n\nX = np.arange(40).reshape(-1, 1)\ny = np.arange(40)\nanswer = 0\nprint(answer)",
     "watch": "answer",
     "solution": "import numpy as np\nfrom sklearn.model_selection import train_test_split\n\nX = np.arange(40).reshape(-1, 1)\ny = np.arange(40)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nanswer = len(X_test)\nprint(answer)",
-    "hint": "Hint: train_test_split(X, y, test_size=0.3), phir len(X_test)",
+    "hints": [
+      "`train_test_split` data ko baant kar chaar hisse deta hai. Unme se test wale hisse ki rows ginni hain.",
+      "Chaar hisse is order mein aate hain: `X_train, X_test, y_train, y_test`. Function ko `X, y, test_size=0.3` do, phir `len(___)` lo."
+    ],
     "success": "40 ka 30% yaani 12 rows test mein gayi.",
     "tolerance": 0.5,
     "answer": 12

@@ -139,7 +139,10 @@
     "code": "prices = [22, 27, 36, 38, 47]\nanswer = 0\nprint(answer)",
     "watch": "answer",
     "solution": "prices = [22, 27, 36, 38, 47]\nanswer = sum(prices) / len(prices)\nprint(answer)",
-    "hint": "Hint: average = sum(prices) / len(prices)",
+    "hints": [
+      "Average ke do hisse hain: saari keematon ka total, aur kitne ghar hain.",
+      "Total `sum(prices)` se milta hai aur ginti `len(prices)` se. Ab ek ko doosre se bhaag do."
+    ],
     "success": "Average keemat 34 lakh hai.",
     "tolerance": 0.05,
     "answer": 34

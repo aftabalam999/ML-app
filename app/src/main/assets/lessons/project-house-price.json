@@ -136,7 +136,10 @@
     "code": "import numpy as np\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LinearRegression\n\nrng = np.random.default_rng(11)\nsize = rng.uniform(500, 2500, size=80)\nrooms = np.round(size / 500 + rng.uniform(0, 1.5, size=80))\nage = rng.uniform(0, 30, size=80)\nprice = 0.035 * size + 4 * rooms - 0.5 * age + rng.normal(scale=4, size=80)\nX = np.column_stack([size, rooms, age])\ny = price\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)\n\nanswer = 0\nprint(answer)",
     "watch": "answer",
     "solution": "import numpy as np\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LinearRegression\n\nrng = np.random.default_rng(11)\nsize = rng.uniform(500, 2500, size=80)\nrooms = np.round(size / 500 + rng.uniform(0, 1.5, size=80))\nage = rng.uniform(0, 30, size=80)\nprice = 0.035 * size + 4 * rooms - 0.5 * age + rng.normal(scale=4, size=80)\nX = np.column_stack([size, rooms, age])\ny = price\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)\n\nmodel = make_pipeline(StandardScaler(), LinearRegression()).fit(X_train, y_train)\nanswer = model.predict([[1800, 4, 10]])\nprint(answer)",
-    "hint": "Hint: make_pipeline(StandardScaler(), LinearRegression()).fit(X_train, y_train), phir predict([[1800, 4, 10]])",
+    "hints": [
+      "Do kaam hain: pipeline (scaling, phir linear model) ko train data par `fit` karo, phir naye ghar par `predict`.",
+      "Pipeline: `make_pipeline(StandardScaler(), LinearRegression())`. Use `X_train, y_train` par fit karo. Naya ghar: `[[1800, ___, ___]]`"
+    ],
     "success": "Tumne data se lekar andaze tak poora regression project khud banaya.",
     "tolerance": 1,
     "answer": 74.117288

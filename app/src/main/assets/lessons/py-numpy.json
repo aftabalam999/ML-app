@@ -155,7 +155,10 @@
     "code": "import numpy as np\n\nsizes = np.array([800, 1200, 1500, 2000])\nanswer = 0\nprint(answer)",
     "watch": "answer",
     "solution": "import numpy as np\n\nsizes = np.array([800, 1200, 1500, 2000])\nanswer = (sizes * 0.0929).mean()\nprint(answer)",
-    "hint": "Hint: (sizes * 0.0929).mean()",
+    "hints": [
+      "NumPy mein poore array ko ek hi baar mein guna kar sakte ho. Phir uska average lo.",
+      "Square metre mein sizes: `sizes * 0.0929`. Ise bracket mein rakho aur peeche `.mean()` lagao."
+    ],
     "success": "Average size kareeb 127.7 square metre hai.",
     "tolerance": 0.05,
     "answer": 127.7375

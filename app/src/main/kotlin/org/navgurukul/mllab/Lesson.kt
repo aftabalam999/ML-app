@@ -6,7 +6,16 @@ import org.json.JSONObject
 data class Cell(val id: String, val title: String, val text: String, val code: String, val watch: String? = null)
 
 /** [answer] is written into the lesson file by tools/check_lessons.mjs, which runs the solution in real Python. */
-data class Challenge(val cell: Cell, val answer: Double, val tolerance: Double, val hint: String, val success: String)
+data class Challenge(
+    val cell: Cell, val answer: Double, val tolerance: Double,
+    /** From a nudge to nearly the answer, opened one at a time. Code in them is between backticks. */
+    val hints: List<String>,
+    /** The last help: the lines of the solution that the starting code does not have. */
+    val solution: String, val success: String,
+)
+
+fun newLines(code: String, solution: String): String =
+    code.lines().toSet().let { old -> solution.lines().filter { it.isNotBlank() && it !in old } }.joinToString("\n")
 
 /**
  * One lesson. [id] is a number that never changes and is never reused: saved code and progress are kept under it.
@@ -34,7 +43,11 @@ data class Lesson(
                     }
                 }.orEmpty(),
                 cells = root.getJSONArray("cells").let { a -> List(a.length()) { cell(a.getJSONObject(it)) } },
-                challenge = Challenge(cell(challenge), challenge.getDouble("answer"), challenge.optDouble("tolerance", 0.5), challenge.optString("hint"), challenge.optString("success")),
+                challenge = Challenge(
+                    cell(challenge), challenge.getDouble("answer"), challenge.optDouble("tolerance", 0.5),
+                    challenge.getJSONArray("hints").let { a -> List(a.length()) { a.getString(it) } },
+                    newLines(challenge.getString("code"), challenge.getString("solution")), challenge.optString("success"),
+                ),
                 // Python gets only the data, not the solution.
                 pythonJson = JSONObject().put("data", data).toString(),
             )

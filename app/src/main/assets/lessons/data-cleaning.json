@@ -164,7 +164,10 @@
     "code": "import numpy as np\nfrom sklearn.impute import SimpleImputer\n\nmarks = np.array([[40], [55], [np.nan], [90], [65]])\nanswer = 0\nprint(answer)",
     "watch": "answer",
     "solution": "import numpy as np\nfrom sklearn.impute import SimpleImputer\n\nmarks = np.array([[40], [55], [np.nan], [90], [65]])\nfilled = SimpleImputer(strategy=\"median\").fit_transform(marks)\nanswer = filled[2, 0]\nprint(answer)",
-    "hint": "Hint: SimpleImputer(strategy=\"median\").fit_transform(marks), phir teesri row",
+    "hints": [
+      "`SimpleImputer` khaali jagah bharta hai. Use batana padta hai ki median se bharna hai.",
+      "`strategy=\"median\"` do, phir `.fit_transform(marks)` lagao. Khaali value teesri row mein thi, yaani `[2, 0]` par."
+    ],
     "success": "Khaali jagah par median 60 aaya.",
     "tolerance": 0.5,
     "answer": 60

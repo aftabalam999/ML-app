@@ -56,6 +56,12 @@ for (const slug of slugs) {
     checked++;
   }
   const c = lesson.challenge, tolerance = c.tolerance ?? 0.5;
+  // Hints lead up to the answer; only the last help, the app's "Poora jawab", gives it.
+  const old = new Set(c.code.split("\n"));
+  const fresh = c.solution.split("\n").filter((l) => l.trim() && !old.has(l)).map((l) => l.trim());
+  if (c.hints?.length !== 2) bad(`has ${c.hints?.length ?? 0} hints, not 2`);
+  for (const [i, h] of (c.hints ?? []).entries())
+    if (h.includes(fresh.at(-1)) || h.includes(fresh.at(-1).replace("answer = ", ""))) bad(`hint ${i + 1} gives the whole answer`);
   let r = await run(c.code, [c.watch]);
   if (!r.ok) bad(`the challenge's starting code fails: ${r.name}: ${r.message}`);
   const start = r.values?.[c.watch];

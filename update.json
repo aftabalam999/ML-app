@@ -1,8 +1,8 @@
 {
-  "versionCode": 13,
-  "versionName": "0.13",
-  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v13/ML-Lab-0.13.apk",
-  "sha256": "ec7398f8357fc04e58819a357270fb2301471ba88a0cd8ff5c413b7097363e7e",
-  "size": 2623305,
-  "notes": "Naya: Reinforcement Learning ke 29 lessons! Robot ko maze mein seekhte dekho, Q-learning, DQN, PPO, AlphaGo wali soch aur bahut kuch, pictures aur khelne wale graphs ke saath."
+  "versionCode": 14,
+  "versionName": "0.14",
+  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v14/ML-Lab-0.14.apk",
+  "sha256": "1edf479749cdd4c95324cb05c8269c410b500ae277beaa19294085cfa298eb66",
+  "size": 2640001,
+  "notes": "Kai sudhaar: lesson list ab apni jagah yaad rakhti hai, dark mode mein ghadi saaf dikhti hai, aur 10 lessons mein naye challenge. Python mein range aur ek line wala loop bhi seekho."
 }

@@ -12,6 +12,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -103,5 +104,10 @@ class LaunchSmokeTest {
         rule.onNodeWithText("Karo").performClick()
         rule.onNodeWithText("Ab tumhari baari").assertIsDisplayed()
         shot("5-khud-karo")
+    }
+
+    @Test @Config(qualifiers = "+night") fun theClockStaysReadableInDarkMode() = rule.runOnUiThread {
+        val window = rule.activity.window
+        assertTrue("dark icons on the light page", androidx.core.view.WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars)
     }
 }

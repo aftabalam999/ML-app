@@ -35,6 +35,7 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -65,7 +66,13 @@ private enum class Step(val label: String) { SEE("Dekho"), UNDERSTAND("Samjho"),
 fun LessonScreen(vm: LessonViewModel) {
     val points = vm.lesson.points
     val steps = if (points != null) listOf(Step.READ, Step.SEE, Step.UNDERSTAND, Step.QUIZ, Step.RUN, Step.DO) else listOf(Step.READ, Step.QUIZ, Step.RUN, Step.DO)
-    var step by rememberSaveable(vm.lesson.id) { mutableIntStateOf(0) }
+    var step by rememberSaveable(vm.lesson.id) { mutableIntStateOf(steps.indexOfFirst { it.name == vm.leftAt }.coerceAtLeast(0)) }
+    fun go(to: Int) {
+        step = to
+        vm.leaveAt(steps[to].name)
+        if (steps[to] == Step.UNDERSTAND) vm.openDescent()
+    }
+    LaunchedEffect(vm.lesson.id) { if (steps[step] == Step.UNDERSTAND) vm.openDescent() }
     val graph = points != null && steps[step] in listOf(Step.SEE, Step.UNDERSTAND, Step.RUN, Step.DO)
     val screen = LocalConfiguration.current
     // On a phone held sideways the graph goes beside the text; above it, it would leave no room.
@@ -85,10 +92,7 @@ fun LessonScreen(vm: LessonViewModel) {
             bar()
             if (graph) chart(Modifier.height(200.dp))
         }
-        PillTabs(steps.map { it.label }, step) { i ->
-            step = i
-            if (steps[i] == Step.UNDERSTAND) vm.openDescent()
-        }
+        PillTabs(steps.map { it.label }, step, ::go)
         // Each step starts at its top: a new step must not open half scrolled.
         val scroll = remember(vm.lesson.id, step) { ScrollState(0) }
         Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(scroll).padding(16.dp), Arrangement.spacedBy(14.dp)) {
@@ -97,13 +101,13 @@ fun LessonScreen(vm: LessonViewModel) {
                 Step.UNDERSTAND -> Panel { Understand(vm) }
                 Step.READ -> {
                     vm.lesson.cards.forEachIndexed { i, card -> CardView(card, Ink.tints[i % Ink.tints.size]) }
-                    MainButton(if (points != null) "Ab graph ke saath khelo" else "Ab chhota quiz") { step += 1 }
+                    MainButton(if (points != null) "Ab graph ke saath khelo" else "Ab chhota quiz") { go(step + 1) }
                 }
-                Step.QUIZ -> QuizStep(vm) { step += 1 }
+                Step.QUIZ -> QuizStep(vm) { go(step + 1) }
                 Step.RUN -> {
                     Download(vm)
                     vm.lesson.cells.forEach { CodeCell(vm, it) }
-                    MainButton("Ab khud karo", color = Ink.text) { step = steps.indexOf(Step.DO) }
+                    MainButton("Ab khud karo", color = Ink.text) { go(steps.indexOf(Step.DO)) }
                     Report(vm)
                 }
                 Step.DO -> {
@@ -237,10 +241,17 @@ private fun QuizStep(vm: LessonViewModel, onNext: () -> Unit) {
         TextButton(vm::restartQuiz, Modifier.fillMaxWidth()) { Text("Quiz dobara khelo") }
         return
     }
+    QuestionView(quiz, null, vm::pick, vm::nextQuestion)
+}
+
+/** The open question of [quiz], and after a tap the right answer and why. [from] names its lesson. */
+@Composable
+fun QuestionView(quiz: QuizRun, from: String?, onPick: (String) -> Unit, onNext: () -> Unit) {
     val picked = quiz.picked
     Progress((quiz.index + if (picked != null) 1 else 0).toFloat() / quiz.questions.size, Ink.brand)
     Panel {
         Label("Sawaal ${quiz.index + 1} / ${quiz.questions.size}")
+        if (from != null) Text(from, color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
         Text(quiz.question.text, style = MaterialTheme.typography.titleMedium)
         quiz.options.forEach { option ->
             val right = option == quiz.question.right
@@ -252,7 +263,7 @@ private fun QuizStep(vm: LessonViewModel, onNext: () -> Unit) {
             }
             // Colour is not the only sign: the result is also written on the option.
             Row(
-                Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(RoundedCornerShape(18.dp)).background(back).clickable(picked == null, role = Role.Button) { quiz.pick(option) }.padding(horizontal = 16.dp, vertical = 12.dp),
+                Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(RoundedCornerShape(18.dp)).background(back).clickable(picked == null, role = Role.Button) { onPick(option) }.padding(horizontal = 16.dp, vertical = 12.dp),
                 Arrangement.spacedBy(8.dp), Alignment.CenterVertically,
             ) {
                 Text(option, Modifier.weight(1f), color = front, style = MaterialTheme.typography.bodyLarge)
@@ -264,13 +275,13 @@ private fun QuizStep(vm: LessonViewModel, onNext: () -> Unit) {
     if (picked != null) {
         val right = picked == quiz.question.right
         Feedback(if (right) "Sahi!" else "Yeh nahi.", quiz.question.why, if (right) Ink.good else Ink.miss, if (right) Ink.goodSoft else Ink.missSoft)
-        MainButton(if (quiz.index == quiz.questions.lastIndex) "Nateeja dekho" else "Agla sawaal", onClick = vm::nextQuestion)
+        MainButton(if (quiz.index == quiz.questions.lastIndex) "Nateeja dekho" else "Agla sawaal", onClick = onNext)
     }
 }
 
 /** The result of a challenge, in its own coloured box. Dotty shows up for a right answer. */
 @Composable
-private fun Feedback(title: String, text: String, color: Color, background: Color, happy: Boolean = false) =
+fun Feedback(title: String, text: String, color: Color, background: Color, happy: Boolean = false) =
     Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(background)) {
         if (happy) Dotty(Modifier.align(Alignment.BottomEnd).width(120.dp).height(84.dp).offset(x = 10.dp), happy = true)
         Column(Modifier.padding(start = 18.dp, top = 18.dp, bottom = 18.dp, end = if (happy) 124.dp else 18.dp), Arrangement.spacedBy(4.dp)) {

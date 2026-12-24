@@ -20,6 +20,7 @@ class MainActivity : ComponentActivity() {
                     Screen.Login -> LoginScreen(vm)
                     Screen.Home -> HomeScreen(vm)
                     Screen.Badges -> BadgesScreen(vm)
+                    Screen.Revision -> RevisionScreen(vm)
                     is Screen.Lessons -> LessonsScreen(vm, screen.track)
                     Screen.LessonOpen -> LessonScreen(vm)
                 }

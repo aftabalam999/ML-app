@@ -104,6 +104,66 @@
       "caption": "Degree 9 ka train error sabse kam hai, par test error 917 hai. Yeh numbers is lesson ke code se aaye hain."
     },
     {
+      "title": "Khud khelo: degree badhao",
+      "text": "Yeh doosra data hai. Degree badhate jao aur dono error dekho. Kis jagah test error wapas badhne lagta hai?",
+      "figure": {
+        "type": "degree",
+        "x": [
+          0.53,
+          1.11,
+          1.26,
+          2.04,
+          2.65,
+          3.78,
+          4.03,
+          4.19,
+          4.69,
+          5.72,
+          5.88
+        ],
+        "y": [
+          14.4,
+          18.5,
+          19.4,
+          18.5,
+          18.3,
+          8.1,
+          9.1,
+          7.9,
+          5.3,
+          5.0,
+          4.8
+        ],
+        "testX": [
+          0.67,
+          1.18,
+          1.33,
+          2.54,
+          3.64,
+          3.94,
+          4.06,
+          4.26,
+          5.12,
+          5.75,
+          5.96
+        ],
+        "testY": [
+          16.5,
+          20.4,
+          22.0,
+          18.8,
+          9.5,
+          10.5,
+          7.8,
+          5.8,
+          3.1,
+          6.4,
+          7.0
+        ]
+      },
+      "caption": "Neele dots se model seekhta hai. Narangi ghere test ke dots hain, jo usne kabhi nahi dekhe."
+    },
+    {
       "title": "Kaise pehchanein",
       "points": [
         "Train aur test, dono error dekho.",

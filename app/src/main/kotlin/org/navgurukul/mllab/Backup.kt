@@ -1,0 +1,58 @@
+package org.navgurukul.mllab
+
+import org.json.JSONArray
+import org.json.JSONObject
+
+/** All of a learner's work in one file they keep themselves, so a new phone or a reinstall does not lose it. */
+data class Backup(
+    val done: Set<Int> = emptySet(), val days: Set<Int> = emptySet(), val badges: Set<String> = emptySet(),
+    val quiz: Map<Int, Int> = emptyMap(), val review: Map<String, Review> = emptyMap(), val code: Map<String, String> = emptyMap(), val last: Int = -1,
+) {
+    fun toJson(): String = JSONObject()
+        .put("app", APP).put("format", 1)
+        .put("done", JSONArray(done.sorted())).put("days", JSONArray(days.sorted())).put("badges", JSONArray(badges.sorted()))
+        .put("quiz", JSONObject(quiz.mapKeys { it.key.toString() })).put("review", JSONObject(review.mapValues { it.value.toString() }))
+        .put("code", JSONObject(code)).put("last", last).toString(1)
+
+    /** This phone's work together with [other]'s: nothing done on either is lost. Where both have code, this phone's stays. */
+    operator fun plus(other: Backup) = Backup(
+        done + other.done, days + other.days, badges + other.badges,
+        (quiz.keys + other.quiz.keys).associateWith { maxOf(quiz[it] ?: 0, other.quiz[it] ?: 0) },
+        (review.keys + other.review.keys).associateWith { key -> listOfNotNull(review[key], other.review[key]).maxBy { it.due } },
+        other.code + code, if (last >= 0) last else other.last,
+    )
+
+    companion object {
+        private const val APP = "ml-lab"
+        const val MAX_BYTES = 5_000_000
+
+        /**
+         * Null if [json] is not a backup of this app. The file may come from anywhere, so whatever does not fit this
+         * version's lessons is dropped: it must never leave the app with progress it cannot show.
+         */
+        fun parse(json: String, catalog: Catalog, today: Int): Backup? = runCatching {
+            val o = JSONObject(json)
+            if (o.getString("app") != APP) return null
+            val lessons = catalog.tracks.flatMap { it.lessons }.associateBy { it.id }
+            fun ints(name: String) = o.optJSONArray(name)?.let { a -> List(a.length()) { a.optInt(it, -1) } }.orEmpty().toSet()
+            fun texts(name: String) = o.optJSONObject(name)?.let { m -> m.keys().asSequence().associateWith { m.optString(it) } }.orEmpty()
+            val known = badgesFor(catalog).map { it.id }.toSet()
+            val reviewKeys = lessons.values.flatMap { l -> l.quiz.indices.map { "${l.id}/$it" } }.toSet()
+            val codeKeys = lessons.values.flatMap { l -> (l.cells + l.challenge.cell).map { "${l.id}/${it.id}" } }.toSet()
+            Backup(
+                ints("done").filter { it in lessons }.toSet(),
+                ints("days").filter { it in 0..today }.toSet(),
+                o.optJSONArray("badges")?.let { a -> List(a.length()) { a.optString(it) } }.orEmpty().filter { it in known }.toSet(),
+                texts("quiz").mapNotNull { (id, score) ->
+                    val lesson = lessons[id.toIntOrNull()] ?: return@mapNotNull null
+                    score.toIntOrNull()?.takeIf { it in 0..lesson.quiz.size }?.let { lesson.id to it }
+                }.toMap(),
+                texts("review").filterKeys { it in reviewKeys }.mapNotNull { (key, value) ->
+                    Review.parse(value)?.takeIf { it.due in 0..today + Review.WAIT.last() }?.let { key to it }
+                }.toMap(),
+                texts("code").filterKeys { it in codeKeys },
+                o.optInt("last", -1).takeIf { it in lessons } ?: -1,
+            )
+        }.getOrNull()
+    }
+}

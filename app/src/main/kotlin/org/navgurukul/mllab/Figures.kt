@@ -44,7 +44,7 @@ import androidx.compose.ui.unit.sp
 import java.util.Locale
 import kotlin.math.exp
 
-private val small = TextStyle(fontSize = 11.sp, color = Ink.soft)
+internal val small = TextStyle(fontSize = 11.sp, color = Ink.soft)
 
 /** A number for a picture: no decimals when it has none, at most two otherwise, always 0-9. */
 fun short(value: Double): String = when {
@@ -64,13 +64,16 @@ fun FigureView(figure: Figure, description: String) {
         is Figure.Table -> TableView(figure)
         is Figure.Tree -> Box(Modifier.fillMaxWidth()) { NodeView(figure.root) }
         Figure.Sigmoid -> SigmoidView(modifier)
+        is Figure.Knn -> KnnPlay(figure)
+        is Figure.Degree -> DegreePlay(figure)
+        is Figure.Threshold -> ThresholdPlay(figure)
     }
 }
 
-private fun group(i: Int) = if (i == 1) Ink.accent else Ink.brand
+internal fun group(i: Int) = if (i == 1) Ink.accent else Ink.brand
 
 /** Draws the frame and labels of a graph and returns nothing; [body] draws inside the plot area. */
-private fun DrawScope.axes(measurer: TextMeasurer, xLabel: String, yLabel: String, x0: Double, x1: Double, y0: Double, y1: Double, body: DrawScope.(px: (Double) -> Float, py: (Double) -> Float) -> Unit) {
+internal fun DrawScope.axes(measurer: TextMeasurer, xLabel: String, yLabel: String, x0: Double, x1: Double, y0: Double, y1: Double, body: DrawScope.(px: (Double) -> Float, py: (Double) -> Float) -> Unit) {
     val left = 38.dp.toPx()
     val top = 20.dp.toPx()
     val right = size.width - 10.dp.toPx()
@@ -93,7 +96,7 @@ private fun DrawScope.axes(measurer: TextMeasurer, xLabel: String, yLabel: Strin
 }
 
 /** A tidy range a little wider than the values. */
-private fun range(values: List<Double>): Pair<Double, Double> {
+internal fun range(values: List<Double>): Pair<Double, Double> {
     val low = values.min()
     val high = values.max()
     val pad = ((high - low).takeIf { it > 0 } ?: 1.0) * 0.1
@@ -109,7 +112,7 @@ private fun ScatterView(f: Figure.Scatter, modifier: Modifier) {
     val (y0, y1) = range(p.y + listOfNotNull(f.mark?.second))
     val fit: ((Double) -> Double)? = when (f.fit) {
         "line" -> p.bestLine().let { line -> { x: Double -> line.at(x) } }
-        "curve" -> p.bestCurve()
+        "curve" -> p.bestFit(2)
         else -> null
     }
     Canvas(modifier.height(200.dp)) {

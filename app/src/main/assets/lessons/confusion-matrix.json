@@ -55,6 +55,42 @@
       }
     },
     {
+      "title": "Khud khelo: had badlo",
+      "text": "Model har insaan ko 0 se 1 ka score deta hai. Had (threshold) se upar score ho toh woh 'beemar' bolta hai. Had 0.5 par wahi ginti hai jo upar table mein thi.",
+      "figure": {
+        "type": "threshold",
+        "scores": [
+          0.92,
+          0.71,
+          0.38,
+          0.22,
+          0.05,
+          0.12,
+          0.18,
+          0.32,
+          0.08,
+          0.42,
+          0.64,
+          0.15
+        ],
+        "actual": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "caption": "Had neeche laao toh recall badhta hai par jhoothe alarm bhi. Upar le jao toh precision badhti hai par beemar chhoot jaate hain."
+    },
+    {
       "title": "Ek nazar mein",
       "figure": {
         "type": "bars",

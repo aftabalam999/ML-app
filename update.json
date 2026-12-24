@@ -1,8 +1,8 @@
 {
-  "versionCode": 10,
-  "versionName": "0.10",
-  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v10/ML-Lab-0.10.apk",
-  "sha256": "fe1e105452b9da427a47fc1824c824499066513625c8767ef63b67844a1679f1",
-  "size": 2339976,
-  "notes": "Naya: revision (purane sawaal dobara), progress ka backup, challenge mein step-by-step hints, aur KNN, overfitting, confusion matrix ke graphs jinse khel sakte ho. App band hone wala ek bug bhi theek hua."
+  "versionCode": 11,
+  "versionName": "0.11",
+  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v11/ML-Lab-0.11.apk",
+  "sha256": "e707bb8170e52a82c5c92c74bbf6afccd1c3fc429e92a81f2200628b859491ab",
+  "size": 2418612,
+  "notes": "Padhai ab pictures ke saath: har lesson mein 10 se 17 cards, kahaniyan, code line by line, aur aakhir mein yaad rakhne ki trick."
 }

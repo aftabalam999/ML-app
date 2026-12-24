@@ -1,8 +1,8 @@
 {
-  "versionCode": 11,
-  "versionName": "0.11",
-  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v11/ML-Lab-0.11.apk",
-  "sha256": "e707bb8170e52a82c5c92c74bbf6afccd1c3fc429e92a81f2200628b859491ab",
-  "size": 2418612,
-  "notes": "Padhai ab pictures ke saath: har lesson mein 10 se 17 cards, kahaniyan, code line by line, aur aakhir mein yaad rakhne ki trick."
+  "versionCode": 12,
+  "versionName": "0.12",
+  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v12/ML-Lab-0.12.apk",
+  "sha256": "7bd0fb14cbe692f46080aec9a092604f1bc2b98cb922aaba1169b6d7e4ece6cb",
+  "size": 2546893,
+  "notes": "Naya: Unsupervised Learning! 33 lessons: K-Means, DBSCAN, PCA, t-SNE, Isolation Forest, Apriori aur bahut kuch, pictures aur khelne wale graphs ke saath."
 }

@@ -28,6 +28,7 @@ class MainActivity : ComponentActivity() {
                     Screen.Home -> HomeScreen(vm)
                     Screen.Badges -> BadgesScreen(vm)
                     Screen.Revision -> RevisionScreen(vm)
+                    Screen.Own -> OwnModelScreen(vm)
                     is Screen.Lessons -> places.SaveableStateProvider(screen.track.id) { LessonsScreen(vm, screen.track) }
                     Screen.LessonOpen -> LessonScreen(vm)
                 }

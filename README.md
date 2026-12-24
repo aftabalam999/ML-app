@@ -15,6 +15,9 @@ An Android app to learn machine learning by seeing it, running it and changing i
   **Quiz** to tap through, editable Python cells with real scikit-learn
   (**Chalao**) and a challenge the app checks (**Karo**). The linear regression lesson also has a graph to drag
   (**Dekho**) and gradient descent step by step (**Samjho**).
+- **Apna model:** the learner writes digits with a finger, teaches the phone their own handwriting, and tests it on new
+  drawings. It shows which of their drawings each guess came from. Plain KNN in Kotlin (`OwnModel.kt`): no Python, no
+  download, no permission, and the drawings stay on the phone (and in the backup file the learner saves).
 
 No server of ours. Python (Pyodide, about 35 MB) downloads once, the first time code is run, and then works offline.
 Code, answers and progress stay on the phone.
@@ -192,6 +195,7 @@ The Python runner is tested in Chromium with the app's own address, headers and 
 | `Theme.kt`, `Components.kt` | Colours, fonts and the shared cards, top bar and progress bar |
 | `Account.kt`, `HomeScreens.kt` | Google login, the home screen and the list of lessons |
 | `Quiz.kt` | One go at a quiz |
+| `OwnModel.kt`, `OwnModelScreen.kt` | "Apna model": learns the learner's own digits |
 | `Rewards.kt`, `StreakAndBadges.kt` | Streak and badges: the rules, and how they look |
 | `PythonRunner.kt` | Hidden WebView; serves only the runner and the downloaded files, never the internet |
 | `CodeLab.kt` | One-time download: goes on by itself when a weak network breaks, resumes, checks SHA-256 |

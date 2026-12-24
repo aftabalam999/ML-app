@@ -39,6 +39,7 @@ sealed interface Screen {
     data object Home : Screen
     data object Badges : Screen
     data object Revision : Screen
+    data object Own : Screen
     data class Lessons(val track: Track) : Screen
     data object LessonOpen : Screen
 }
@@ -49,6 +50,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     val lab = CodeLab(asset("codelab.json"), app.noBackupFilesDir)
     private val saved = app.getSharedPreferences("cells", Context.MODE_PRIVATE)
     private val progress = app.getSharedPreferences("progress", Context.MODE_PRIVATE)
+    val own = OwnModel(app.getSharedPreferences("own_model", Context.MODE_PRIVATE))
     private val runner = PythonRunner(app, lab, this)
 
     var screen by mutableStateOf<Screen>(if (account.signedIn) Screen.Home else Screen.Login)
@@ -124,13 +126,14 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     fun enter() { if (account.signedIn) screen = Screen.Home }
     fun leave() { screen = Screen.Login }
     fun showBadges() { screen = Screen.Badges }
+    fun showOwn() { screen = Screen.Own }
     fun show(track: Track) { screen = Screen.Lessons(track) }
 
     /** One step back. False on the first screen, where the phone's back button should close the app. */
     fun back(): Boolean {
         screen = when (screen) {
             Screen.LessonOpen -> Screen.Lessons(catalog.trackOf(lesson))
-            is Screen.Lessons, Screen.Badges, Screen.Revision -> Screen.Home
+            is Screen.Lessons, Screen.Badges, Screen.Revision, Screen.Own -> Screen.Home
             else -> return false
         }
         return true
@@ -279,7 +282,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     }
 
     // Backup
-    private fun work() = Backup(done, days, earned, quizBest.toMap(), reviews.toMap(), saved.all.mapNotNull { (k, v) -> (v as? String)?.let { k to it } }.toMap(), last)
+    private fun work() = Backup(done, days, earned, quizBest.toMap(), reviews.toMap(), saved.all.mapNotNull { (k, v) -> (v as? String)?.let { k to it } }.toMap(), last, own.examples, own.right)
     fun backup(): String = work().toJson()
 
     /** Adds the work in a backup file to what is on this phone. False if [json] is not a backup of this app. */
@@ -302,6 +305,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         quizBest.putAll(all.quiz)
         reviews.putAll(all.review)
         last = all.last
+        own.restore(all.drawings, all.guessed)
         startReviews()
         award() // badges this version gives for that work
         return true
@@ -321,7 +325,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     private var days by mutableStateOf(progress.getStringSet("days", emptySet())!!.mapNotNull { it.toIntOrNull() }.toSet())
     private var today by mutableIntStateOf(dayOf(clock()))
     val streak get() = Streak(days, today)
-    val work get() = Work(done, catalog.tracks.flatMap { it.lessons }.count { quizBest[it.id] == it.quiz.size }, streak.best)
+    val work get() = Work(done, catalog.tracks.flatMap { it.lessons }.count { quizBest[it.id] == it.quiz.size }, streak.best, own.right)
     val badges = badgesFor(catalog)
     /** Ids of earned badges. Saved, so a badge stays even if its section gets more lessons later. */
     var earned by mutableStateOf(progress.getStringSet("badges", emptySet())!!.toSet())
@@ -361,6 +365,12 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
             progress.edit().putStringSet("days", days.map { it.toString() }.toSet()).apply()
         }
         newStreak = if (first) streak.current else null
+        unlocked = unlocked + award()
+    }
+
+    /** The learner says whether their own model guessed a new drawing right. */
+    fun judgeGuess(wasRight: Boolean) {
+        own.judge(wasRight)
         unlocked = unlocked + award()
     }
 

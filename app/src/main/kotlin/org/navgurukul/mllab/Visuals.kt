@@ -6,11 +6,15 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -268,6 +272,70 @@ fun TrickView(f: Figure.Trick) = Column(Modifier.fillMaxWidth(), Arrangement.spa
                 Text(key, color = Color.White, textAlign = TextAlign.Center, style = MaterialTheme.typography.labelLarge.copy(fontSize = fitting(key, 16)))
             }
             Text(meaning, Modifier.weight(1f).padding(vertical = 10.dp).padding(end = 10.dp), style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 20.sp))
+        }
+    }
+}
+
+@Composable
+fun PixelsView(f: Figure.Pixels, modifier: Modifier) {
+    // Rows of at most five photos, all the same size.
+    val across = minOf(f.photos.size, 5)
+    Column(modifier, Arrangement.spacedBy(10.dp)) {
+        f.photos.chunked(across).forEach { row ->
+            Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
+                row.forEach { (name, rows) ->
+                    Column(Modifier.weight(1f), Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally) {
+                        Canvas(Modifier.fillMaxWidth().aspectRatio(1f)) {
+                            val cell = size.width / rows.first().size
+                            rows.forEachIndexed { r, line -> line.forEachIndexed { c, v ->
+                                // A hair wider than the cell, so no gaps show between them.
+                                drawRect(Color(0xFF16171F).copy(alpha = (v / f.top).toFloat().coerceIn(0f, 1f)), Offset(c * cell, r * cell), androidx.compose.ui.geometry.Size(cell + 0.6f, cell + 0.6f))
+                            } }
+                            drawRect(Ink.edge, style = Stroke(1.dp.toPx()))
+                        }
+                        if (name.isNotEmpty()) Text(name, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp, lineHeight = 17.sp))
+                    }
+                }
+                repeat(across - row.size) { Box(Modifier.weight(1f)) }
+            }
+        }
+    }
+}
+
+@Composable
+fun HeatView(f: Figure.Heat) {
+    val top = f.rows.maxOf { row -> row.second.maxOf { kotlin.math.abs(it) } }.takeIf { it > 0 } ?: 1.0
+    val many = f.headers.size > 5
+    val cellText = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp, lineHeight = 17.sp)
+    val head = cellText.copy(fontWeight = FontWeight.Bold, fontSize = if (many) 11.sp else 13.sp)
+    val scale = LocalDensity.current.fontScale
+    // Columns fill the card, but never get narrower than their longest word: then the table scrolls sideways instead.
+    fun room(texts: List<String>, letter: Float) = (texts.flatMap { it.split(' ') }.maxOf { it.length } * letter * scale + 6).dp
+    val first = (f.rows.maxOf { it.first.length } * 6f * scale + 4).dp // on one line
+    val least = room(f.headers + f.rows.flatMap { row -> row.second.map(::short) }, if (many) 5.3f else 7.4f)
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val gaps = 3.dp * f.headers.size
+        val column = maxOf(least, minOf((maxWidth - 2.dp - first - gaps) / f.headers.size, 90.dp))
+        Column(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(3.dp)) {
+            // The cells below name their column themselves.
+            Row(Modifier.height(IntrinsicSize.Min).clearAndSetSemantics {}, Arrangement.spacedBy(3.dp)) {
+                Box(Modifier.width(first))
+                f.headers.forEach { Text(it, Modifier.width(column), color = Ink.brandDeep, textAlign = TextAlign.Center, style = head) }
+            }
+            f.rows.forEach { (name, values) ->
+                Row(Modifier.height(IntrinsicSize.Min), Arrangement.spacedBy(3.dp), Alignment.CenterVertically) {
+                    Text(name, Modifier.width(first).clearAndSetSemantics {}, style = cellText.copy(fontWeight = FontWeight.Medium))
+                    values.forEachIndexed { c, v ->
+                        val part = (kotlin.math.abs(v) / top).toFloat()
+                        val back = if (v < 0) Ink.accent else Ink.brand
+                        Box(
+                            Modifier.width(column).fillMaxHeight().heightIn(min = 34.dp).clip(RoundedCornerShape(8.dp)).background(Ink.page).background(back.copy(alpha = 0.08f + 0.92f * part)).padding(2.dp)
+                                .clearAndSetSemantics { contentDescription = "$name, ${f.headers.getOrElse(c) { "" }}: ${short(v)}" },
+                            Alignment.Center,
+                        ) { Text(short(v), color = if (part > 0.6f) Color.White else Ink.text, textAlign = TextAlign.Center, style = cellText) }
+                    }
+                }
+            }
         }
     }
 }

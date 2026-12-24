@@ -1,0 +1,460 @@
+{
+  "id": 217,
+  "title": "SVD: pasand ke chhupe karan",
+  "cards": [
+    {
+      "title": "Dost ki pasand kaise pata?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person",
+              "vote"
+            ],
+            "join": "arrow",
+            "text": "Usne kuch films ko star diye"
+          },
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "Chhupa karan: action pasand hai"
+          },
+          {
+            "icons": [
+              "link"
+            ],
+            "join": "",
+            "text": "Aur action films dhoondo"
+          },
+          {
+            "icons": [
+              "gift"
+            ],
+            "join": "",
+            "text": "'Yeh bhi dekho!'"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Star wali table",
+      "figure": {
+        "type": "heat",
+        "headers": [
+          "Action 1",
+          "Action 2",
+          "Comedy 1",
+          "Comedy 2"
+        ],
+        "rows": [
+          {
+            "name": "Dost 1",
+            "values": [
+              5,
+              4,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "Dost 2",
+            "values": [
+              4,
+              5,
+              1,
+              2
+            ]
+          },
+          {
+            "name": "Dost 3",
+            "values": [
+              5,
+              5,
+              2,
+              1
+            ]
+          },
+          {
+            "name": "Dost 4",
+            "values": [
+              1,
+              1,
+              5,
+              4
+            ]
+          },
+          {
+            "name": "Dost 5",
+            "values": [
+              2,
+              1,
+              4,
+              5
+            ]
+          },
+          {
+            "name": "Dost 6",
+            "values": [
+              1,
+              2,
+              5,
+              5
+            ]
+          }
+        ]
+      },
+      "caption": "Gehra matlab zyada star. Upar ke teen dost action wale, neeche ke teen comedy wale."
+    },
+    {
+      "title": "Table ko do patli table mein todo",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "badi table",
+            "dost x film"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "dost ki pasand",
+            "6 x 2"
+          ],
+          [
+            "x",
+            ""
+          ],
+          [
+            "film ka swabhaav",
+            "2 x 4"
+          ]
+        ]
+      },
+      "caption": "24 number ki jagah 12 + 8 = 20. Badi table mein bachat bahut badi hoti hai."
+    },
+    {
+      "title": "Chhupa karan khud nikla",
+      "figure": {
+        "type": "heat",
+        "headers": [
+          "Action 1",
+          "Action 2",
+          "Comedy 1",
+          "Comedy 2"
+        ],
+        "rows": [
+          {
+            "name": "karan 1",
+            "values": [
+              0.5,
+              0.5,
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "name": "karan 2",
+            "values": [
+              0.51,
+              0.49,
+              -0.5,
+              -0.5
+            ]
+          }
+        ]
+      },
+      "caption": "Karan 2: action par plus (neela), comedy par minus (narangi). Kisi ne 'action' shabd nahi bataya tha!"
+    },
+    {
+      "title": "Wapas banayi table",
+      "figure": {
+        "type": "heat",
+        "headers": [
+          "Action 1",
+          "Action 2",
+          "Comedy 1",
+          "Comedy 2"
+        ],
+        "rows": [
+          {
+            "name": "Dost 1",
+            "values": [
+              4.5,
+              4.5,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "Dost 2",
+            "values": [
+              4.5,
+              4.5,
+              1.5,
+              1.5
+            ]
+          },
+          {
+            "name": "Dost 3",
+            "values": [
+              5,
+              5,
+              1.5,
+              1.5
+            ]
+          },
+          {
+            "name": "Dost 4",
+            "values": [
+              1,
+              1,
+              4.5,
+              4.5
+            ]
+          },
+          {
+            "name": "Dost 5",
+            "values": [
+              1.5,
+              1.5,
+              4.5,
+              4.5
+            ]
+          },
+          {
+            "name": "Dost 6",
+            "values": [
+              1.5,
+              1.5,
+              5,
+              5
+            ]
+          }
+        ]
+      },
+      "caption": "Sirf 2 karan se. Sabse badi galti aadhe star ki."
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "table"
+            ],
+            "join": "",
+            "text": "Badi table lo"
+          },
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "Sabse bada chhupa karan dhoondo"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Phir agla karan"
+          },
+          {
+            "icons": [
+              "scissors"
+            ],
+            "join": "",
+            "text": "Bas pehle kuch rakho"
+          },
+          {
+            "icons": [
+              "gift"
+            ],
+            "join": "",
+            "text": "Guna karke table wapas banao"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "PCA ka sagga bhai",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "PCA",
+            "icon": "target",
+            "good": 0,
+            "lines": [
+              "pehle average ghatao",
+              "phir todo"
+            ]
+          },
+          {
+            "title": "SVD",
+            "icon": "table",
+            "good": 0,
+            "lines": [
+              "seedha todo",
+              "khaali (0) bhari table par tez"
+            ]
+          }
+        ]
+      },
+      "caption": "Text ki tables mein zyada tar 0 hote hain, wahan TruncatedSVD kaam aata hai."
+    },
+    {
+      "title": "Kahan kaam aata hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "shop",
+              "gift"
+            ],
+            "join": "arrow",
+            "text": "Film aur saamaan sujhaana"
+          },
+          {
+            "icons": [
+              "text",
+              "search"
+            ],
+            "join": "arrow",
+            "text": "Text mein matlab dhoondna (LSA)"
+          },
+          {
+            "icons": [
+              "eye",
+              "box"
+            ],
+            "join": "arrow",
+            "text": "Photo chhoti karna"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "svd = TruncatedSVD(n_components=2)",
+            "2 karan"
+          ],
+          [
+            "chhota = svd.fit_transform(R)",
+            "har dost ke 2 number"
+          ],
+          [
+            "svd.inverse_transform(chhota)",
+            "table wapas banao"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Chhupe karan",
+      "figure": {
+        "type": "trick",
+        "icon": "search",
+        "say": "Badi table, do patli table: beech mein chhupe karan!",
+        "parts": [
+          [
+            "S V D",
+            "Singular Value Decomposition"
+          ],
+          [
+            "karan",
+            "action, comedy..."
+          ],
+          [
+            "Truncated",
+            "bas pehle kuch rakho"
+          ],
+          [
+            "gift",
+            "agli film sujhao"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "SVD table ke saath kya karta hai?",
+      "options": [
+        "Use chhoti tables ke guna mein todta hai",
+        "Use mita deta hai",
+        "Use seedha print karta hai"
+      ],
+      "why": "Beech mein chhupe karan milte hain."
+    },
+    {
+      "text": "Karan 2 mein action plus, comedy minus. Matlab?",
+      "options": [
+        "Yeh action aur comedy ka farq hai",
+        "Comedy kharab hai",
+        "Galti hui"
+      ],
+      "why": "Minus sirf ulti taraf dikhata hai."
+    },
+    {
+      "text": "Recommendation mein SVD kya batata hai?",
+      "options": [
+        "Jo film nahi dekhi, us par andaza",
+        "Film ki lambai",
+        "Ticket ka daam"
+      ],
+      "why": "Chhupi pasand se baaki stars ka andaza."
+    },
+    {
+      "text": "Truncated ka matlab?",
+      "options": [
+        "Sirf pehle kuch karan rakhe",
+        "Sab karan rakhe",
+        "Koi karan nahi"
+      ],
+      "why": "Baaki kaat diye."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Table ko tod kar dekho",
+      "text": "Har dost aur har film ko 2 chhupe number milte hain.",
+      "code": "import numpy as np\nfrom sklearn.decomposition import TruncatedSVD\n\nfilms = [\"Action 1\", \"Action 2\", \"Comedy 1\", \"Comedy 2\"]\n# har row ek dost: 4 films ko diye star (1 se 5)\nR = np.array([[5, 4, 1, 1], [4, 5, 1, 2], [5, 5, 2, 1], [1, 1, 5, 4], [2, 1, 4, 5], [1, 2, 5, 5]], dtype=float)\n\nsvd = TruncatedSVD(n_components=2, random_state=0).fit(R)\nprint(\"Bachi jaankari:\", round(svd.explained_variance_ratio_.sum() * 100), \"%\")\nfor film, number in zip(films, svd.components_[1]):\n    print(film, \"-> doosra chhupa number:\", round(number, 2))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Kaun si film dikhayein?",
+      "text": "Do number se poori table wapas banao: yahi recommendation ka idea hai.",
+      "code": "wapas = svd.inverse_transform(svd.transform(R))\nprint(\"Pehla dost asli:\", R[0].astype(int).tolist())\nprint(\"Pehla dost andaza:\", wapas[0].round(1).tolist())\nprint(\"Sabse bada farq poori table mein:\", round(abs(R - wapas).max(), 1), \"star\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Sirf 1 component rakho. Poori table mein asli aur wapas bani values ka average farq (abs) answer mein rakho.",
+    "code": "import numpy as np\nfrom sklearn.decomposition import TruncatedSVD\n\nfilms = [\"Action 1\", \"Action 2\", \"Comedy 1\", \"Comedy 2\"]\n# har row ek dost: 4 films ko diye star (1 se 5)\nR = np.array([[5, 4, 1, 1], [4, 5, 1, 2], [5, 5, 2, 1], [1, 1, 5, 4], [2, 1, 4, 5], [1, 2, 5, 5]], dtype=float)\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nfrom sklearn.decomposition import TruncatedSVD\n\nfilms = [\"Action 1\", \"Action 2\", \"Comedy 1\", \"Comedy 2\"]\n# har row ek dost: 4 films ko diye star (1 se 5)\nR = np.array([[5, 4, 1, 1], [4, 5, 1, 2], [5, 5, 2, 1], [1, 1, 5, 4], [2, 1, 4, 5], [1, 2, 5, 5]], dtype=float)\n\nsvd = TruncatedSVD(n_components=1, random_state=0).fit(R)\nwapas = svd.inverse_transform(svd.transform(R))\nanswer = abs(R - wapas).mean()\nprint(answer)",
+    "hints": [
+      "Cell 1 aur 2 wala kaam, bas `n_components=1`. Phir asli aur wapas ka farq.",
+      "`wapas = svd.inverse_transform(svd.transform(R))`. Phir `abs(R - ___).mean()`"
+    ],
+    "success": "Ek karan se action aur comedy ka farq nahi dikhta, isliye galti badi hai.",
+    "tolerance": 0.02,
+    "answer": 1.666667
+  }
+}

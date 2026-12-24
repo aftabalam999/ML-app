@@ -1,0 +1,652 @@
+{
+  "id": 227,
+  "title": "One-Class SVM: normal ka ghera",
+  "cards": [
+    {
+      "title": "Guard sirf apnon ko jaanta hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person",
+              "eye"
+            ],
+            "join": "arrow",
+            "text": "Guard ne roz aane wale dekhe"
+          },
+          {
+            "icons": [
+              "gate"
+            ],
+            "join": "",
+            "text": "Dimaag mein ghera bana"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Ghere ke andar: aane do"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Bahar ka: roko!"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Achhe din ka ghera",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          60.3,
+          59.7,
+          61.3,
+          60.2,
+          58.9,
+          60.7,
+          62.6,
+          61.9,
+          58.6,
+          57.5,
+          58.8,
+          60.1,
+          55.3,
+          59.6,
+          57.5,
+          58.5,
+          58.9,
+          59.4,
+          60.8,
+          62.1,
+          59.7,
+          62.7,
+          58.7,
+          60.7,
+          61.8,
+          60.2,
+          58.5,
+          58.2,
+          59.1,
+          60.4,
+          58,
+          59.6,
+          59.7,
+          61.1,
+          60.4,
+          60.7,
+          58.7,
+          59.7,
+          61.6,
+          63,
+          57.5,
+          63,
+          62.7,
+          61.6,
+          60.5,
+          59.4,
+          62.9,
+          63.9,
+          63.6,
+          62.6,
+          60.7,
+          57.6,
+          60,
+          61.3,
+          57.4,
+          60.8,
+          60.9,
+          61.4,
+          57.6,
+          58.7,
+          61,
+          75,
+          60
+        ],
+        "y": [
+          4.7,
+          4.7,
+          4.2,
+          5.4,
+          5.4,
+          4.8,
+          5.1,
+          4.4,
+          4.8,
+          5.7,
+          5.1,
+          6.2,
+          4.6,
+          5.3,
+          4.9,
+          5.3,
+          5,
+          4.7,
+          4.6,
+          6.5,
+          5,
+          4,
+          4.7,
+          5.3,
+          4.7,
+          5.7,
+          5.5,
+          4.9,
+          4.8,
+          4.5,
+          4.7,
+          4.3,
+          5.6,
+          5.8,
+          4.4,
+          4.4,
+          4.1,
+          4.5,
+          3.4,
+          4.4,
+          5.6,
+          4.8,
+          5.4,
+          4.8,
+          5.9,
+          5.1,
+          4.8,
+          6.3,
+          4.8,
+          4.4,
+          5.1,
+          5,
+          5.5,
+          4.5,
+          5.4,
+          5.4,
+          4.7,
+          5.1,
+          4.6,
+          6.2,
+          5.2,
+          5,
+          9
+        ],
+        "group": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "names": [
+          "achha din",
+          "gadbad"
+        ],
+        "xLabel": "taapmaan",
+        "yLabel": "kampan"
+      },
+      "caption": "Neele: machine ke achhe din. Narangi: ek bahut garam, ek bahut kaanpti hui."
+    },
+    {
+      "title": "Sirf achha data kyun?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Achhe din",
+            "icon": "well",
+            "good": 0,
+            "lines": [
+              "200 din ka data",
+              "aasaani se milta hai"
+            ]
+          },
+          {
+            "title": "Kharab din",
+            "icon": "warning",
+            "good": 0,
+            "lines": [
+              "saal mein ek-do",
+              "har baar nayi kharabi"
+            ]
+          }
+        ]
+      },
+      "caption": "Isliye normal seekho. Jo normal nahi, woh gadbad."
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "ruler"
+            ],
+            "join": "",
+            "text": "Scale karo"
+          },
+          {
+            "icons": [
+              "mountain"
+            ],
+            "join": "",
+            "text": "Kernel se data ko upar uthao"
+          },
+          {
+            "icons": [
+              "gate"
+            ],
+            "join": "",
+            "text": "Zyada tar points ke aas-paas kasa hua ghera"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Naya point andar ya bahar?"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "nu: kitne apne bahar reh jaayein?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "nu chhota (0.02)",
+            "icon": "door",
+            "good": 0,
+            "lines": [
+              "dheela ghera",
+              "kam alarm"
+            ]
+          },
+          {
+            "title": "nu bada (0.2)",
+            "icon": "lock",
+            "good": 0,
+            "lines": [
+              "kasa ghera",
+              "zyada alarm"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Elliptic Envelope: seedha anda",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          60.3,
+          59.7,
+          61.3,
+          60.2,
+          58.9,
+          60.7,
+          62.6,
+          61.9,
+          58.6,
+          57.5,
+          58.8,
+          60.1,
+          55.3,
+          59.6,
+          57.5,
+          58.5,
+          58.9,
+          59.4,
+          60.8,
+          62.1,
+          59.7,
+          62.7,
+          58.7,
+          60.7,
+          61.8,
+          60.2,
+          58.5,
+          58.2,
+          59.1,
+          60.4,
+          58,
+          59.6,
+          59.7,
+          61.1,
+          60.4,
+          60.7,
+          58.7,
+          59.7,
+          61.6,
+          63,
+          57.5,
+          63,
+          62.7,
+          61.6,
+          60.5,
+          59.4,
+          62.9,
+          63.9,
+          63.6,
+          62.6,
+          60.7,
+          57.6,
+          60,
+          61.3,
+          57.4,
+          60.8,
+          60.9,
+          61.4,
+          57.6,
+          58.7
+        ],
+        "y": [
+          4.7,
+          4.7,
+          4.2,
+          5.4,
+          5.4,
+          4.8,
+          5.1,
+          4.4,
+          4.8,
+          5.7,
+          5.1,
+          6.2,
+          4.6,
+          5.3,
+          4.9,
+          5.3,
+          5,
+          4.7,
+          4.6,
+          6.5,
+          5,
+          4,
+          4.7,
+          5.3,
+          4.7,
+          5.7,
+          5.5,
+          4.9,
+          4.8,
+          4.5,
+          4.7,
+          4.3,
+          5.6,
+          5.8,
+          4.4,
+          4.4,
+          4.1,
+          4.5,
+          3.4,
+          4.4,
+          5.6,
+          4.8,
+          5.4,
+          4.8,
+          5.9,
+          5.1,
+          4.8,
+          6.3,
+          4.8,
+          4.4,
+          5.1,
+          5,
+          5.5,
+          4.5,
+          5.4,
+          5.4,
+          4.7,
+          5.1,
+          4.6,
+          6.2
+        ],
+        "xLabel": "taapmaan",
+        "yLabel": "kampan",
+        "ovals": [
+          [
+            60.03,
+            4.96,
+            4.704,
+            0,
+            0,
+            1.2495
+          ]
+        ]
+      },
+      "caption": "Data ek hi jhund ho toh ande jaisa ghera kaafi hai. Yahan 5% bahar chhode."
+    },
+    {
+      "title": "Kaun kab?",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "tareeka",
+          "kab"
+        ],
+        "rows": [
+          [
+            "One-Class SVM",
+            "ghera tedha-medha ho"
+          ],
+          [
+            "Elliptic Envelope",
+            "ek gol jhund"
+          ],
+          [
+            "Isolation Forest",
+            "bahut data, bahut columns"
+          ],
+          [
+            "LOF",
+            "mohalle alag-alag"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Outlier ya novelty?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Outlier",
+            "icon": "search",
+            "good": 0,
+            "lines": [
+              "purane data mein hi gadbad mili hui"
+            ]
+          },
+          {
+            "title": "Novelty",
+            "icon": "eye",
+            "good": 0,
+            "lines": [
+              "purana data saaf",
+              "nayi cheez aayi toh pakdo"
+            ]
+          }
+        ]
+      },
+      "caption": "One-Class SVM novelty ke liye hi bana hai."
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "model = OneClassSVM(nu=0.02, gamma=0.1)",
+            "kareeb 2% bahar"
+          ],
+          [
+            "model.fit(achha)",
+            "sirf achha data"
+          ],
+          [
+            "model.predict(naya)",
+            "1 normal, -1 ajeeb"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Guard ka ghera",
+      "figure": {
+        "type": "trick",
+        "icon": "gate",
+        "say": "Apnon ko pehchano, baaki sab par shak!",
+        "parts": [
+          [
+            "one class",
+            "sirf normal"
+          ],
+          [
+            "nu",
+            "kitna kasa ghera"
+          ],
+          [
+            "andar",
+            "1: aane do"
+          ],
+          [
+            "bahar",
+            "-1: roko"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "One-Class SVM ko kya sikhate hain?",
+      "options": [
+        "Sirf normal data",
+        "Sirf kharab data",
+        "Dono barabar"
+      ],
+      "why": "Kharab data milta hi kam hai."
+    },
+    {
+      "text": "predict ne -1 diya. Matlab?",
+      "options": [
+        "Ghere ke bahar, ajeeb",
+        "Normal",
+        "Pehla group"
+      ],
+      "why": "1 normal hota hai."
+    },
+    {
+      "text": "nu badhaya toh ghera?",
+      "options": [
+        "Kas jaata hai, zyada alarm",
+        "Dheela ho jaata hai",
+        "Gayab ho jaata hai"
+      ],
+      "why": "Zyada apne bhi bahar reh jaate hain."
+    },
+    {
+      "text": "Ek hi gol jhund ho toh aasaan tareeka?",
+      "options": [
+        "Elliptic Envelope",
+        "Apriori",
+        "t-SNE"
+      ],
+      "why": "Ande jaisa ghera."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Sirf achhe din dikhao",
+      "text": "Kharab machine ka data kam milta hai. Isliye sirf normal sikhao. 1 = normal, -1 = ajeeb.",
+      "code": "import numpy as np\nfrom sklearn.svm import OneClassSVM\n\nrng = np.random.default_rng(0)\n# har row: machine ka taapmaan, kampan (vibration). Sirf achhe din ka data.\nachha = np.column_stack([rng.normal(60, 2, 200), rng.normal(5, 0.5, 200)])\nbeech, failaav = achha.mean(axis=0), achha.std(axis=0)\n\nmodel = OneClassSVM(nu=0.02, gamma=0.1).fit((achha - beech) / failaav)\nfor naam, x in [(\"aam din\", [61, 5.2]), (\"garam machine\", [75, 5]), (\"zyada kampan\", [60, 9])]:\n    print(naam, \"->\", model.predict([(np.array(x) - beech) / failaav])[0])"
+    },
+    {
+      "id": "c2",
+      "title": "2. Elliptic Envelope: seedha anda",
+      "text": "Data ek gol ya ande jaise jhund mein ho toh yeh aasaan tareeka hai.",
+      "code": "from sklearn.covariance import EllipticEnvelope\n\nanda = EllipticEnvelope(contamination=0.05, random_state=0).fit(achha)\nprint(\"garam machine ->\", anda.predict([[75, 5]])[0])\nprint(\"achhe din mein se bahar:\", (anda.predict(achha) == -1).sum(), \"of\", len(achha))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Aaj ke 5 reading mein se kitne ajeeb (-1) hain? answer mein rakho.",
+    "code": "import numpy as np\nfrom sklearn.svm import OneClassSVM\n\nrng = np.random.default_rng(0)\n# har row: machine ka taapmaan, kampan (vibration). Sirf achhe din ka data.\nachha = np.column_stack([rng.normal(60, 2, 200), rng.normal(5, 0.5, 200)])\nbeech, failaav = achha.mean(axis=0), achha.std(axis=0)\nmodel = OneClassSVM(nu=0.02, gamma=0.1).fit((achha - beech) / failaav)\naaj = np.array([[60, 5.0], [80, 5.1], [59, 4.8], [61, 12.0], [45, 5.0]])\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nfrom sklearn.svm import OneClassSVM\n\nrng = np.random.default_rng(0)\n# har row: machine ka taapmaan, kampan (vibration). Sirf achhe din ka data.\nachha = np.column_stack([rng.normal(60, 2, 200), rng.normal(5, 0.5, 200)])\nbeech, failaav = achha.mean(axis=0), achha.std(axis=0)\nmodel = OneClassSVM(nu=0.02, gamma=0.1).fit((achha - beech) / failaav)\naaj = np.array([[60, 5.0], [80, 5.1], [59, 4.8], [61, 12.0], [45, 5.0]])\n\nlabels = model.predict((aaj - beech) / failaav)\nanswer = (labels == -1).sum()\nprint(answer)",
+    "hints": [
+      "Aaj ke data ko bhi usi tarah scale karna hai jaise train ko kiya tha. Phir `predict`.",
+      "`model.predict((aaj - beech) / ___)`, phir gino kitne `-1` hain."
+    ],
+    "success": "Teen baar machine normal ghere se bahar gayi.",
+    "tolerance": 0.5,
+    "answer": 3
+  }
+}

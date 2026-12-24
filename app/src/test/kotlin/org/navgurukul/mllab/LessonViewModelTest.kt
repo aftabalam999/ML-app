@@ -35,6 +35,10 @@ class LessonViewModelTest {
         val python = fresh.catalog.tracks[0].lessons
         fresh.open(python[1])
         assertEquals(python[1], fresh.suggested)
+        val ml = fresh.catalog.tracks[1].lessons
+        RuntimeEnvironment.getApplication().getSharedPreferences("progress", 0).edit().putInt("last", ml.last().id).putStringSet("done", ml.map { it.id.toString() }.toSet()).commit()
+        assertEquals("after supervised comes unsupervised", "unsup-kya-hai", LessonViewModel(RuntimeEnvironment.getApplication()).suggested!!.slug)
+        RuntimeEnvironment.getApplication().getSharedPreferences("progress", 0).edit().clear().putInt("last", python[1].id).commit()
         assertEquals("kept after a restart", python[1], LessonViewModel(RuntimeEnvironment.getApplication()).suggested)
     }
 

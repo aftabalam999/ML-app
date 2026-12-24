@@ -1,0 +1,371 @@
+{
+  "id": 231,
+  "title": "FP-Growth: bills ka ped",
+  "cards": [
+    {
+      "title": "Bus ka route",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "city"
+            ],
+            "join": "",
+            "text": "Sab stop se chalte hain"
+          },
+          {
+            "icons": [
+              "road"
+            ],
+            "join": "",
+            "text": "Shuru ka raasta same"
+          },
+          {
+            "icons": [
+              "fork"
+            ],
+            "join": "",
+            "text": "Phir alag-alag mud gaye"
+          },
+          {
+            "icons": [
+              "number"
+            ],
+            "join": "",
+            "text": "Har mod par kitni bus gayi, gin lo"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Pehle zyada bikne wali",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "chai",
+          "biscuit",
+          "bread",
+          "makhan",
+          "doodh"
+        ],
+        "values": [
+          6,
+          4,
+          4,
+          4,
+          3
+        ],
+        "highlight": 0
+      },
+      "caption": "Har bill ko isi order mein likho. Toh raaste zyada saanjhe honge."
+    },
+    {
+      "title": "Bills ka ped",
+      "text": "8 bill, par sirf do raaste shuru hote hain: chai se ya bread se.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "raasta",
+          "kitne bill"
+        ],
+        "rows": [
+          [
+            "chai",
+            "6"
+          ],
+          [
+            "chai > biscuit",
+            "4"
+          ],
+          [
+            "chai > doodh",
+            "1"
+          ],
+          [
+            "chai > bread",
+            "1"
+          ],
+          [
+            "bread",
+            "2"
+          ],
+          [
+            "bread > makhan",
+            "2"
+          ]
+        ],
+        "mark": 1
+      },
+      "caption": "Chai se 6 bill guzre, unme se 4 aage biscuit par gaye."
+    },
+    {
+      "title": "Ek bill ped mein kaise jaata hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "note"
+            ],
+            "join": "",
+            "text": "Bill: biscuit, chai"
+          },
+          {
+            "icons": [
+              "list"
+            ],
+            "join": "",
+            "text": "Order karo: chai, biscuit"
+          },
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "chai par jao: ginti +1"
+          },
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "biscuit par jao: ginti +1"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Jodi kaise mile?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "biscuit wali tehni dhoondo"
+          },
+          {
+            "icons": [
+              "up"
+            ],
+            "join": "",
+            "text": "Upar chadho: raaste mein kaun?"
+          },
+          {
+            "icons": [
+              "number"
+            ],
+            "join": "",
+            "text": "chai: 4 baar"
+          },
+          {
+            "icons": [
+              "link"
+            ],
+            "join": "",
+            "text": "chai-biscuit saath: 4 bill"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Apriori aur FP-Growth",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "",
+          "Apriori",
+          "FP-Growth"
+        ],
+        "rows": [
+          [
+            "data kitni baar padhe",
+            "har kadam par",
+            "sirf 2 baar"
+          ],
+          [
+            "jodi banaye",
+            "haan, bahut",
+            "nahi"
+          ],
+          [
+            "yaad",
+            "list",
+            "ped"
+          ],
+          [
+            "speed",
+            "dheema",
+            "tez"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Eclat: teesra bhai",
+      "text": "Har cheez ke saath bill ke number likho. Saajhe number gino.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "cheez",
+          "kis-kis bill mein"
+        ],
+        "rows": [
+          [
+            "chai",
+            "1, 2, 4, 5, 6, 8"
+          ],
+          [
+            "biscuit",
+            "1, 2, 6, 8"
+          ],
+          [
+            "dono",
+            "1, 2, 6, 8"
+          ]
+        ]
+      },
+      "caption": "4 saajhe bill. Bas itna hi Eclat hai."
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Cheezein gino",
+          "Kam wali hatao",
+          "Bill ko order karo",
+          "Ped mein daalo",
+          "Ped se jodi padho"
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "jagah = ped",
+            "ped ki jad se shuru"
+          ],
+          [
+            "for c in sorted(bill, key=order.index):",
+            "zyada bikne wali pehle"
+          ],
+          [
+            "    node = jagah.setdefault(c, [0, {}])",
+            "raasta hai toh wahi, warna naya"
+          ],
+          [
+            "    node[0] += 1",
+            "ek aur bill guzra"
+          ],
+          [
+            "    jagah = node[1]",
+            "ek kadam neeche"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Saanjha raasta",
+      "figure": {
+        "type": "trick",
+        "icon": "tree",
+        "say": "Apriori list banata hai, FP-Growth ped: raasta ek, bill anek!",
+        "parts": [
+          [
+            "F P",
+            "frequent pattern"
+          ],
+          [
+            "order",
+            "zyada bikne wali pehle"
+          ],
+          [
+            "ginti",
+            "kitne bill guzre"
+          ],
+          [
+            "Eclat",
+            "bill number milao"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "FP-Growth bills ko kis cheez mein rakhta hai?",
+      "options": [
+        "Ped mein",
+        "Lambi list mein",
+        "Photo mein"
+      ],
+      "why": "Saanjhe raaste jagah bachate hain."
+    },
+    {
+      "text": "Bill ki cheezein kis order mein daalte hain?",
+      "options": [
+        "Zyada bikne wali pehle",
+        "ABC ke hisaab se",
+        "Daam ke hisaab se"
+      ],
+      "why": "Taaki zyada raaste saanjhe hon."
+    },
+    {
+      "text": "FP-Growth data kitni baar padhta hai?",
+      "options": [
+        "2 baar",
+        "Har jodi par",
+        "100 baar"
+      ],
+      "why": "Ek baar ginti, ek baar ped."
+    },
+    {
+      "text": "Eclat kya milata hai?",
+      "options": [
+        "Bill ke number",
+        "Cheezon ke rang",
+        "Daam"
+      ],
+      "why": "Saajhe bill number = saath kitni baar."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Saare bills ek ped mein",
+      "text": "Ek jaisi shuruaat wale bills ek hi raaste par chalte hain. Number batata hai kitne bills guzre.",
+      "code": "from collections import Counter\n\nbills = [[\"chai\", \"biscuit\", \"doodh\"], [\"chai\", \"biscuit\"], [\"bread\", \"makhan\"], [\"chai\", \"doodh\"],\n         [\"bread\", \"makhan\", \"chai\"], [\"chai\", \"biscuit\", \"bread\"], [\"bread\", \"makhan\", \"doodh\"], [\"chai\", \"biscuit\", \"makhan\"]]\nginti = Counter(c for bill in bills for c in bill)\norder = sorted(ginti, key=lambda c: (-ginti[c], c))       # zyada bikne wali pehle\n\nped = {}\ndef jodo(bill):\n    \"\"\"Bill ko ped mein daalo: shuru ke raaste saanjha hote hain.\"\"\"\n    jagah = ped\n    for c in sorted(bill, key=order.index):\n        node = jagah.setdefault(c, [0, {}])               # [ginti, bachche]\n        node[0] += 1\n        jagah = node[1]\n\nfor bill in bills:\n    jodo(bill)\n\ndef dikhao(jagah, andar=0):\n    for c, (n, bachche) in jagah.items():\n        print(\"   \" * andar + c, n)\n        dikhao(bachche, andar + 1)\n\ndikhao(ped)"
+    },
+    {
+      "id": "c2",
+      "title": "2. Ped se jodi padho",
+      "text": "biscuit tak jaane wale har raaste ko dekho: raste mein kaun-kaun mila?",
+      "code": "def raaste(jagah, cheez, ab_tak=()):\n    for c, (n, bachche) in jagah.items():\n        if c == cheez:\n            yield ab_tak, n\n        yield from raaste(bachche, cheez, ab_tak + (c,))\n\nsaath = Counter()\nfor raasta, n in raaste(ped, \"biscuit\"):\n    for c in raasta:\n        saath[c] += n\nprint(\"biscuit ke saath:\", dict(saath))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Saare bills ped mein daalo. Ped ki pehli manzil par 'chai' se kitne bills guzre? ped['chai'][0] ko answer mein rakho.",
+    "code": "from collections import Counter\n\nbills = [[\"chai\", \"biscuit\", \"doodh\"], [\"chai\", \"biscuit\"], [\"bread\", \"makhan\"], [\"chai\", \"doodh\"],\n         [\"bread\", \"makhan\", \"chai\"], [\"chai\", \"biscuit\", \"bread\"], [\"bread\", \"makhan\", \"doodh\"], [\"chai\", \"biscuit\", \"makhan\"], [\"chai\", \"bread\"]]\nginti = Counter(c for bill in bills for c in bill)\norder = sorted(ginti, key=lambda c: (-ginti[c], c))       # zyada bikne wali pehle\n\nped = {}\ndef jodo(bill):\n    \"\"\"Bill ko ped mein daalo: shuru ke raaste saanjha hote hain.\"\"\"\n    jagah = ped\n    for c in sorted(bill, key=order.index):\n        node = jagah.setdefault(c, [0, {}])               # [ginti, bachche]\n        node[0] += 1\n        jagah = node[1]\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "from collections import Counter\n\nbills = [[\"chai\", \"biscuit\", \"doodh\"], [\"chai\", \"biscuit\"], [\"bread\", \"makhan\"], [\"chai\", \"doodh\"],\n         [\"bread\", \"makhan\", \"chai\"], [\"chai\", \"biscuit\", \"bread\"], [\"bread\", \"makhan\", \"doodh\"], [\"chai\", \"biscuit\", \"makhan\"], [\"chai\", \"bread\"]]\nginti = Counter(c for bill in bills for c in bill)\norder = sorted(ginti, key=lambda c: (-ginti[c], c))       # zyada bikne wali pehle\n\nped = {}\ndef jodo(bill):\n    \"\"\"Bill ko ped mein daalo: shuru ke raaste saanjha hote hain.\"\"\"\n    jagah = ped\n    for c in sorted(bill, key=order.index):\n        node = jagah.setdefault(c, [0, {}])               # [ginti, bachche]\n        node[0] += 1\n        jagah = node[1]\n\nfor bill in bills:\n    jodo(bill)\nanswer = ped[\"chai\"][0]\nprint(answer)",
+    "hints": [
+      "Pehle har bill par `jodo` chalao, tab ped banega.",
+      "`for bill in bills:` ke andar `jodo(___)`. Phir ped ka `\"chai\"` wala node dekho; uski ginti `[0]` par hai."
+    ],
+    "success": "7 bills chai se shuru hue, ped ne unhe ek hi raaste par rakha.",
+    "tolerance": 0.5,
+    "answer": 7
+  }
+}

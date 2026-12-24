@@ -1,0 +1,400 @@
+{
+  "id": 213,
+  "title": "Kaun sa clustering kab?",
+  "cards": [
+    {
+      "title": "Sahi auzaar chuno",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "hammer"
+            ],
+            "join": "",
+            "text": "Keel ke liye hathoda"
+          },
+          {
+            "icons": [
+              "scissors"
+            ],
+            "join": "",
+            "text": "Kaagaz ke liye kainchi"
+          },
+          {
+            "icons": [
+              "group"
+            ],
+            "join": "",
+            "text": "Har data ke liye apna clustering"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Gol jhund: sab paas",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "K-Means",
+          "Hierar.",
+          "GMM",
+          "DBSCAN"
+        ],
+        "values": [
+          1,
+          1,
+          1,
+          0.98
+        ]
+      },
+      "caption": "Adjusted Rand score: 1 matlab ekdum sahi. Aasaan data par sab achhe."
+    },
+    {
+      "title": "Chaand jhund: sirf ek paas",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "K-Means",
+          "Hierar.",
+          "GMM",
+          "DBSCAN"
+        ],
+        "values": [
+          0.23,
+          0.29,
+          0.5,
+          1
+        ],
+        "highlight": 3
+      },
+      "caption": "Aakaar badla toh kahani palat gayi. DBSCAN 1.0."
+    },
+    {
+      "title": "Kaise chunein?",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "tumhara data",
+          "shuru karo"
+        ],
+        "rows": [
+          [
+            "gol jhund, K pata",
+            "K-Means"
+          ],
+          [
+            "tedhe jhund, K pata",
+            "Spectral"
+          ],
+          [
+            "ande jaise, chance chahiye",
+            "GMM"
+          ],
+          [
+            "K nahi pata",
+            "DBSCAN"
+          ],
+          [
+            "ghanata alag-alag",
+            "HDBSCAN"
+          ],
+          [
+            "rishton ka ped",
+            "Hierarchical"
+          ],
+          [
+            "bahut bada data",
+            "MiniBatch, BIRCH"
+          ]
+        ]
+      },
+      "caption": "Yeh shuruaat hai, pakka kanoon nahi. Do-teen aazmao."
+    },
+    {
+      "title": "Sab ek nazar mein",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "algorithm",
+          "soch",
+          "kya batao"
+        ],
+        "rows": [
+          [
+            "K-Means",
+            "paas ka centre",
+            "K"
+          ],
+          [
+            "Hierarchical",
+            "khandaan ka ped",
+            "kahan kaato"
+          ],
+          [
+            "DBSCAN",
+            "haath pakdo",
+            "eps"
+          ],
+          [
+            "HDBSCAN",
+            "jo bheed tike",
+            "chhota group"
+          ],
+          [
+            "Mean Shift",
+            "bheed ki taraf",
+            "khidki"
+          ],
+          [
+            "GMM",
+            "pahaadiyan",
+            "kitni pahaadi"
+          ],
+          [
+            "Spectral",
+            "dosti ka jaal",
+            "K"
+          ],
+          [
+            "Affinity",
+            "neta chuno",
+            "preference"
+          ],
+          [
+            "BIRCH",
+            "potli",
+            "K, threshold"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Jawab pata ho: Rand score",
+      "text": "Naam alag, baantna wahi. Adjusted Rand score 1.",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Asha",
+            "icon": "person",
+            "good": 0,
+            "lines": [
+              "A A B B"
+            ]
+          },
+          {
+            "title": "Ravi",
+            "icon": "person",
+            "good": 0,
+            "lines": [
+              "1 1 0 0"
+            ]
+          }
+        ]
+      },
+      "caption": "Yeh jodi-jodi dekhta hai: jo mere yahan saath, kya tumhare yahan bhi saath?"
+    },
+    {
+      "title": "Jawab pata na ho",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "naap",
+          "achha kab"
+        ],
+        "rows": [
+          [
+            "Silhouette",
+            "1 ke paas"
+          ],
+          [
+            "Davies-Bouldin",
+            "0 ke paas"
+          ],
+          [
+            "Calinski-Harabasz",
+            "jitna bada"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Dono naap ek saath",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "K=2",
+          "K=3",
+          "K=4"
+        ],
+        "values": [
+          0.55,
+          0.76,
+          0.62
+        ],
+        "highlight": 1
+      },
+      "caption": "Gol jhund ka silhouette. Davies-Bouldin bhi K = 3 par sabse kam (0.33). Dono sehmat!"
+    },
+    {
+      "title": "Kaise hal karte hain: poora raasta",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "eye"
+            ],
+            "join": "",
+            "text": "Data ko naksha par dekho"
+          },
+          {
+            "icons": [
+              "ruler"
+            ],
+            "join": "",
+            "text": "Scale karo"
+          },
+          {
+            "icons": [
+              "robot",
+              "robot"
+            ],
+            "join": "",
+            "text": "2-3 algorithm chalao"
+          },
+          {
+            "icons": [
+              "bars"
+            ],
+            "join": "",
+            "text": "Naap se milao"
+          },
+          {
+            "icons": [
+              "brain"
+            ],
+            "join": "",
+            "text": "Insaan ki tarah socho: group kaam ka hai?"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "adjusted_rand_score(asli, groups)",
+            "jawab pata ho tab"
+          ],
+          [
+            "silhouette_score(X, groups)",
+            "jawab pata na ho tab"
+          ],
+          [
+            "davies_bouldin_score(X, groups)",
+            "kam matlab achha"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Aakaar dekh kar auzaar",
+      "figure": {
+        "type": "trick",
+        "icon": "hammer",
+        "say": "Gol toh K-Means, tedha toh DBSCAN, shak toh GMM, rishta toh ped!",
+        "parts": [
+          [
+            "gol",
+            "K-Means"
+          ],
+          [
+            "tedha",
+            "DBSCAN, Spectral"
+          ],
+          [
+            "shak",
+            "GMM: chance deta hai"
+          ],
+          [
+            "rishta",
+            "Hierarchical"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Chaand jaise jhund par kaun jeeta?",
+      "options": [
+        "DBSCAN",
+        "K-Means",
+        "GMM"
+      ],
+      "why": "1.0 score mila."
+    },
+    {
+      "text": "Davies-Bouldin ke liye kya achha?",
+      "options": [
+        "Chhota number",
+        "Bada number",
+        "Minus number"
+      ],
+      "why": "Silhouette ka ulta: kam achha."
+    },
+    {
+      "text": "Do logon ne same baanta par number alag diye. Rand score?",
+      "options": [
+        "1.0",
+        "0.0",
+        "-1.0"
+      ],
+      "why": "Number ka naam nahi, saathi dekhe jaate hain.",
+      "check": "__import__('sklearn.metrics').metrics.adjusted_rand_score([0, 0, 1, 1], [1, 1, 0, 0])"
+    },
+    {
+      "text": "Rishton ka ped chahiye toh?",
+      "options": [
+        "Hierarchical",
+        "K-Means",
+        "BIRCH"
+      ],
+      "why": "Dendrogram milta hai."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Ek data, chaar algorithms",
+      "text": "Asli groups pata hain, isliye number de sakte hain. 1 matlab ekdum sahi.",
+      "code": "import numpy as np\nfrom sklearn.datasets import make_blobs, make_moons\nfrom sklearn.cluster import KMeans, AgglomerativeClustering, DBSCAN\nfrom sklearn.mixture import GaussianMixture\nfrom sklearn.metrics import adjusted_rand_score\n\ngol = make_blobs(n_samples=150, centers=[[0, 0], [6, 0], [3, 6]], cluster_std=0.8, random_state=0)\nchaand = make_moons(n_samples=150, noise=0.05, random_state=0)\nfor naam, (X, asli), k, eps in [(\"Gol jhund\", gol, 3, 1.0), (\"Chaand\", chaand, 2, 0.25)]:\n    print(naam)\n    models = {\"K-Means\": KMeans(k, n_init=10, random_state=0), \"Hierarchical\": AgglomerativeClustering(k),\n              \"GMM\": GaussianMixture(k, random_state=0), \"DBSCAN\": DBSCAN(eps=eps, min_samples=5)}\n    for m, model in models.items():\n        print(\"  \", m, round(adjusted_rand_score(asli, model.fit_predict(X)), 2))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Asli jawab na ho toh?",
+      "text": "Silhouette aur Davies-Bouldin sirf data dekh kar number dete hain.",
+      "code": "from sklearn.metrics import silhouette_score, davies_bouldin_score\n\nX, _ = gol\nfor k in [2, 3, 4]:\n    groups = KMeans(k, n_init=10, random_state=0).fit_predict(X)\n    print(\"K =\", k, \" silhouette (zyada achha):\", round(silhouette_score(X, groups), 2),\n          \" Davies-Bouldin (kam achha):\", round(davies_bouldin_score(X, groups), 2))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Do logon ne photos ko groups mein baanta. Dono kitna sehmat hain? adjusted_rand_score nikalo aur answer mein rakho. (Group ke number alag ho sakte hain, matlab wahi.)",
+    "code": "from sklearn.metrics import adjusted_rand_score\n\nasha = [0, 0, 0, 1, 1, 1, 2, 2, 2]\nravi = [2, 2, 2, 0, 0, 0, 1, 1, 0]\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "from sklearn.metrics import adjusted_rand_score\n\nasha = [0, 0, 0, 1, 1, 1, 2, 2, 2]\nravi = [2, 2, 2, 0, 0, 0, 1, 1, 0]\n\nanswer = adjusted_rand_score(asha, ravi)\nprint(answer)",
+    "hints": [
+      "Function upar import ho chuka hai. Use dono ki lists chahiye.",
+      "Bharo: `answer = adjusted_rand_score(asha, ___)`"
+    ],
+    "success": "Sirf ek photo par dono alag the.",
+    "tolerance": 0.005,
+    "answer": 0.642857
+  }
+}

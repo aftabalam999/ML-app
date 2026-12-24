@@ -1,0 +1,500 @@
+{
+  "id": 212,
+  "title": "Affinity Propagation aur BIRCH",
+  "cards": [
+    {
+      "title": "Class ka monitor kaun?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person",
+              "text"
+            ],
+            "join": "arrow",
+            "text": "Sab ek doosre ko chitthi bhejte hain"
+          },
+          {
+            "icons": [
+              "vote"
+            ],
+            "join": "",
+            "text": "'Tum mere monitor bano'"
+          },
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "Kuch naam baar-baar aate hain"
+          },
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "Wahi neta, baaki unke group"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Teen neta mile",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          2,
+          3,
+          2,
+          4,
+          3,
+          4,
+          14,
+          15,
+          16,
+          17,
+          15,
+          18,
+          3,
+          4,
+          2,
+          5,
+          4,
+          3
+        ],
+        "y": [
+          3,
+          4,
+          5,
+          3,
+          2,
+          5,
+          4,
+          6,
+          3,
+          5,
+          2,
+          4,
+          18,
+          20,
+          17,
+          19,
+          16,
+          21
+        ],
+        "group": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "centers": [
+          [
+            3,
+            4
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            3,
+            18
+          ]
+        ],
+        "xLabel": "mahine mein kitni baar aaye",
+        "yLabel": "kharcha (x100 rupaye)"
+      },
+      "caption": "X wale neta hain. K-Means ke centre se alag: yeh asli grahak hain, average nahi."
+    },
+    {
+      "title": "Affinity Propagation: kaise hal karta hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "list"
+            ],
+            "join": "",
+            "text": "Har jodi: kitne milte ho?"
+          },
+          {
+            "icons": [
+              "text"
+            ],
+            "join": "",
+            "text": "Responsibility: 'tum achhe neta lagte ho'"
+          },
+          {
+            "icons": [
+              "vote"
+            ],
+            "join": "",
+            "text": "Availability: 'mere paas aur bhi log hain'"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Chitthiyan dohrao"
+          },
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "Neta tay"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "preference: neta banna kitna sasta?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Zyada",
+            "icon": "people",
+            "good": 0,
+            "lines": [
+              "bahut neta",
+              "bahut group"
+            ]
+          },
+          {
+            "title": "Kam",
+            "icon": "person",
+            "good": 0,
+            "lines": [
+              "kam neta",
+              "kam group"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "BIRCH: potli bana kar rakho",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "bag"
+            ],
+            "join": "",
+            "text": "Naya point aaya"
+          },
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "Paas ki potli mein jagah hai?"
+          },
+          {
+            "icons": [
+              "box"
+            ],
+            "join": "",
+            "text": "Haan: daal do. Nahi: nayi potli"
+          },
+          {
+            "icons": [
+              "group"
+            ],
+            "join": "",
+            "text": "Aakhir mein sirf potliyon ke group"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "10,000 se 16",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "points",
+          "potliyan",
+          "group"
+        ],
+        "values": [
+          10000,
+          16,
+          3
+        ]
+      },
+      "caption": "BIRCH ne 10,000 points ko 16 potliyon mein sameta, phir 3 group. Data ek hi baar padha."
+    },
+    {
+      "title": "Kab kaun?",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "",
+          "Affinity",
+          "BIRCH"
+        ],
+        "rows": [
+          [
+            "K batana?",
+            "nahi",
+            "haan (ya potli tak ruko)"
+          ],
+          [
+            "data",
+            "chhota",
+            "bahut bada"
+          ],
+          [
+            "khaas baat",
+            "asli neta milta hai",
+            "memory kam lagti hai"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Kahan kaam aata hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "eye",
+              "person"
+            ],
+            "join": "arrow",
+            "text": "Bahut photos mein se ek chehra chunna"
+          },
+          {
+            "icons": [
+              "text",
+              "note"
+            ],
+            "join": "arrow",
+            "text": "Bahut khabron mein se ek namoona"
+          },
+          {
+            "icons": [
+              "phone",
+              "table"
+            ],
+            "join": "arrow",
+            "text": "Lagataar aata data"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "model = AffinityPropagation(random_state=0).fit(X)",
+            "neta khud chunenge"
+          ],
+          [
+            "model.cluster_centers_indices_",
+            "neta kaun se points hain"
+          ],
+          [
+            "Birch(n_clusters=3, threshold=0.8).fit(big)",
+            "0.8 ki potli, phir 3 group"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Neta aur potli",
+      "figure": {
+        "type": "trick",
+        "icon": "vote",
+        "say": "Affinity mein neta chuno, BIRCH mein potli baandho!",
+        "parts": [
+          [
+            "affinity",
+            "chitthi se neta"
+          ],
+          [
+            "exemplar",
+            "neta: asli point"
+          ],
+          [
+            "preference",
+            "neta banna kitna aasaan"
+          ],
+          [
+            "BIRCH",
+            "potli, phir group"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Affinity Propagation ka 'neta' kya hota hai?",
+      "options": [
+        "Ek asli data point",
+        "Group ka average",
+        "Naya banaya point"
+      ],
+      "why": "Ise exemplar kehte hain."
+    },
+    {
+      "text": "BIRCH kab kaam aata hai?",
+      "options": [
+        "Bahut bade data par",
+        "Sirf 5 points par",
+        "Jab label hon"
+      ],
+      "why": "Potliyon mein samet kar memory bachata hai."
+    },
+    {
+      "text": "Affinity mein K batana padta hai?",
+      "options": [
+        "Nahi",
+        "Haan",
+        "Sirf raat mein"
+      ],
+      "why": "preference se neta kam-zyada hote hain."
+    },
+    {
+      "text": "preference kam karo toh?",
+      "options": [
+        "Kam group",
+        "Zyada group",
+        "Koi group nahi badalta"
+      ],
+      "why": "Neta banna mushkil hua."
+    }
+  ],
+  "data": {
+    "customers": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        14,
+        4
+      ],
+      [
+        15,
+        6
+      ],
+      [
+        16,
+        3
+      ],
+      [
+        17,
+        5
+      ],
+      [
+        15,
+        2
+      ],
+      [
+        18,
+        4
+      ],
+      [
+        3,
+        18
+      ],
+      [
+        4,
+        20
+      ],
+      [
+        2,
+        17
+      ],
+      [
+        5,
+        19
+      ],
+      [
+        4,
+        16
+      ],
+      [
+        3,
+        21
+      ]
+    ]
+  },
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Affinity: apna neta khud chuno",
+      "text": "Har grahak ek doosre ko message bhejta hai. Kuch log neta (exemplar) ban jaate hain.",
+      "code": "from sklearn.cluster import AffinityPropagation\nimport numpy as np\nfrom mllab import customers\n\nX = np.array(customers)    # har row: mahine mein kitni baar aaye, kitna kharcha (x100 rupaye)\n\nmodel = AffinityPropagation(random_state=0).fit(X)\nprint(\"Groups:\", len(model.cluster_centers_indices_))\nprint(\"Neta grahak:\", X[model.cluster_centers_indices_].tolist())"
+    },
+    {
+      "id": "c2",
+      "title": "2. BIRCH: pehle chhoti potli, phir groups",
+      "text": "10,000 points ko pehle chhoti potliyon mein samet-ta hai, isliye tez aur kam memory.",
+      "code": "from sklearn.cluster import Birch\nfrom sklearn.datasets import make_blobs\n\nbig, _ = make_blobs(n_samples=10000, centers=[[0, 0], [8, 0], [0, 8]], cluster_std=0.8, random_state=0)\nbirch = Birch(n_clusters=3, threshold=0.8).fit(big)\nprint(\"Points:\", len(big), \"-> potliyan:\", len(birch.subcluster_centers_), \"-> groups:\", len(set(birch.labels_)))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Affinity mein preference jitna kam, neta utne kam. preference=-1000 (random_state=0) par kitne groups bante hain? answer mein rakho.",
+    "code": "from sklearn.cluster import AffinityPropagation\nimport numpy as np\nfrom mllab import customers\n\nX = np.array(customers)    # har row: mahine mein kitni baar aaye, kitna kharcha (x100 rupaye)\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "from sklearn.cluster import AffinityPropagation\nimport numpy as np\nfrom mllab import customers\n\nX = np.array(customers)    # har row: mahine mein kitni baar aaye, kitna kharcha (x100 rupaye)\n\nmodel = AffinityPropagation(preference=-1000, random_state=0).fit(X)\nanswer = len(model.cluster_centers_indices_)\nprint(answer)",
+    "hints": [
+      "Cell 1 wala model, bas ek setting aur: `preference`.",
+      "`AffinityPropagation(preference=___, random_state=0).fit(X)`. Neta `cluster_centers_indices_` mein hain, unhe gino."
+    ],
+    "success": "Neta banna mehenga hua toh kam log neta bane.",
+    "tolerance": 0.5,
+    "answer": 2
+  }
+}

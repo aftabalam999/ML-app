@@ -1,0 +1,356 @@
+{
+  "id": 230,
+  "title": "Apriori: chhote se bade ki taraf",
+  "cards": [
+    {
+      "title": "Kamzor ko pehle hatao",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "Team banani hai"
+          },
+          {
+            "icons": [
+              "no"
+            ],
+            "join": "",
+            "text": "Jo akela hi nahi aata..."
+          },
+          {
+            "icons": [
+              "scissors"
+            ],
+            "join": "",
+            "text": "...uski jodi socho hi mat"
+          },
+          {
+            "icons": [
+              "bolt"
+            ],
+            "join": "",
+            "text": "Kaam bahut kam ho gaya"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Kitni jodiyan ho sakti hain?",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "5 cheez",
+          "10 cheez",
+          "15 cheez"
+        ],
+        "values": [
+          31,
+          1023,
+          32767
+        ]
+      },
+      "caption": "Har mumkin set. Dukaan mein 1000 cheezein hoti hain! Sab dekhna namumkin."
+    },
+    {
+      "title": "Apriori ka jugaad",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Chhota set kam bikta",
+            "icon": "down",
+            "good": -1,
+            "lines": [
+              "{ghee} kam"
+            ]
+          },
+          {
+            "title": "Bada set bhi kam bikega",
+            "icon": "scissors",
+            "good": -1,
+            "lines": [
+              "{ghee, chai} aur kam",
+              "dekho hi mat"
+            ]
+          }
+        ]
+      },
+      "caption": "Bada set kabhi chhote se zyada nahi bik sakta."
+    },
+    {
+      "title": "Kadam dar kadam chhaanto",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "size",
+          "dekhe",
+          "pakke"
+        ],
+        "rows": [
+          [
+            "1 cheez",
+            "5",
+            "5"
+          ],
+          [
+            "2 cheez",
+            "10",
+            "2"
+          ],
+          [
+            "3 cheez",
+            "0",
+            "-"
+          ]
+        ],
+        "mark": 2
+      },
+      "caption": "10 jodiyon mein sirf 2 pakki: chai-biscuit, bread-makhan. Teen wala set banane layak kuch bacha hi nahi."
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "list"
+            ],
+            "join": "",
+            "text": "Har akeli cheez gino"
+          },
+          {
+            "icons": [
+              "scissors"
+            ],
+            "join": "",
+            "text": "min_support se kam: hatao"
+          },
+          {
+            "icons": [
+              "link"
+            ],
+            "join": "",
+            "text": "Bache huon ki jodi banao"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Gino, hatao, badhao"
+          },
+          {
+            "icons": [
+              "fork"
+            ],
+            "join": "",
+            "text": "Aakhir mein rules banao"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Jodi se rule: disha matter karti hai",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "rule",
+          "confidence",
+          ""
+        ],
+        "rows": [
+          [
+            "biscuit -> chai",
+            "1.0",
+            "rakho"
+          ],
+          [
+            "chai -> biscuit",
+            "0.67",
+            "chhodo"
+          ],
+          [
+            "makhan -> bread",
+            "0.75",
+            "rakho"
+          ]
+        ]
+      },
+      "caption": "Biscuit lene wale sab chai lete hain. Chai lene wale sab biscuit nahi."
+    },
+    {
+      "title": "min_support kitna?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Zyada",
+            "icon": "scissors",
+            "good": 0,
+            "lines": [
+              "kam jodi, tez",
+              "kaam ki cheez chhoot sakti"
+            ]
+          },
+          {
+            "title": "Kam",
+            "icon": "people",
+            "good": 0,
+            "lines": [
+              "bahut jodi",
+              "dheema, bekaar rules bhi"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kab achha, kab nahi?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Achha",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "samajhna aasaan",
+              "chhoti dukaan"
+            ]
+          },
+          {
+            "title": "Mushkil",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "data baar-baar padhta hai",
+              "lambe bill: dheema"
+            ]
+          }
+        ]
+      },
+      "caption": "Iska ilaaj agle lesson mein: FP-Growth."
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "pakke = [s for s in level if support(s) >= 0.3]",
+            "kamzor hatao"
+          ],
+          [
+            "combinations(cheezein, 2)",
+            "bache huon ki jodi"
+          ],
+          [
+            "support({a, b}) / support({a})",
+            "rule ka confidence"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Kamzor kadi",
+      "figure": {
+        "type": "trick",
+        "icon": "scissors",
+        "say": "Akela kamzor toh jodi bhi kamzor: wahin kaat do!",
+        "parts": [
+          [
+            "min_support",
+            "kam se kam kitna bike"
+          ],
+          [
+            "chhote se bade",
+            "1, 2, 3 cheez"
+          ],
+          [
+            "kaato",
+            "kamzor ki jodi nahi"
+          ],
+          [
+            "rule",
+            "aakhir mein"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "{ghee} kam bikta hai. {ghee, chai}?",
+      "options": [
+        "Usse zyada nahi bik sakta",
+        "Zaroor zyada bikega",
+        "Pata nahi"
+      ],
+      "why": "Jodi mein ghee toh hona hi hai."
+    },
+    {
+      "text": "Apriori kahan se shuru karta hai?",
+      "options": [
+        "Akeli cheezon se",
+        "Sabse bade set se",
+        "Beech se"
+      ],
+      "why": "Phir jodi, phir teen."
+    },
+    {
+      "text": "min_support badhaya toh pakki jodiyan?",
+      "options": [
+        "Kam hongi",
+        "Zyada hongi",
+        "Utni hi"
+      ],
+      "why": "Shart sakht ho gayi."
+    },
+    {
+      "text": "5 cheezon se kitni jodi (2 wali) banti hain?",
+      "options": [
+        "10",
+        "5",
+        "25"
+      ],
+      "why": "5 x 4 / 2 = 10.",
+      "check": "5 * 4 // 2"
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Kaam ki jodiyan dhoondo",
+      "text": "Jo cheez akeli hi kam bikti hai, uski jodi dekhne ka fayda nahi. Yahi Apriori ka jugaad hai.",
+      "code": "from itertools import combinations\n\nbills = [{\"chai\", \"biscuit\", \"doodh\"}, {\"chai\", \"biscuit\"}, {\"bread\", \"makhan\"}, {\"chai\", \"doodh\"},\n         {\"bread\", \"makhan\", \"chai\"}, {\"chai\", \"biscuit\", \"bread\"}, {\"bread\", \"makhan\", \"doodh\"}, {\"chai\", \"biscuit\", \"makhan\"}]\n\ndef support(cheezein):\n    \"\"\"Kitne hisse bills mein yeh sab cheezein saath hain?\"\"\"\n    return sum(cheezein <= bill for bill in bills) / len(bills)\n\nmin_support = 0.3\nlevel = [frozenset([c]) for c in sorted(set().union(*bills))]\nsize = 1\nwhile level:\n    pakke = [s for s in level if support(s) >= min_support]\n    print(size, \"cheez wale: dekhe\", len(level), \" pakke\", len(pakke), [sorted(s) for s in pakke])\n    size += 1\n    cheezein = sorted(set().union(*pakke)) if pakke else []\n    # nayi jodi tabhi, jab uske saare chhote hisse pakke hon\n    level = [frozenset(c) for c in combinations(cheezein, size)\n             if all(frozenset(h) in pakke for h in combinations(c, size - 1))]"
+    },
+    {
+      "id": "c2",
+      "title": "2. Jodi se rule banao",
+      "text": "Sirf woh rules rakho jin par bharosa ho.",
+      "code": "for a, b in [(\"biscuit\", \"chai\"), (\"chai\", \"biscuit\"), (\"makhan\", \"bread\"), (\"bread\", \"makhan\")]:\n    c = support({a, b}) / support({a})\n    print(a, \"->\", b, \" confidence\", round(c, 2), \"  rakho\" if c >= 0.75 else \"  chhodo\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "min_support = 0.5 kar do. Kitni akeli cheezein pakki (support >= 0.5) nikalti hain? answer mein rakho.",
+    "code": "bills = [{\"chai\", \"biscuit\", \"doodh\"}, {\"chai\", \"biscuit\"}, {\"bread\", \"makhan\"}, {\"chai\", \"doodh\"},\n         {\"bread\", \"makhan\", \"chai\"}, {\"chai\", \"biscuit\", \"bread\"}, {\"bread\", \"makhan\", \"doodh\"}, {\"chai\", \"biscuit\", \"makhan\"}]\n\ndef support(cheezein):\n    \"\"\"Kitne hisse bills mein yeh sab cheezein saath hain?\"\"\"\n    return sum(cheezein <= bill for bill in bills) / len(bills)\ncheezein = set().union(*bills)\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "bills = [{\"chai\", \"biscuit\", \"doodh\"}, {\"chai\", \"biscuit\"}, {\"bread\", \"makhan\"}, {\"chai\", \"doodh\"},\n         {\"bread\", \"makhan\", \"chai\"}, {\"chai\", \"biscuit\", \"bread\"}, {\"bread\", \"makhan\", \"doodh\"}, {\"chai\", \"biscuit\", \"makhan\"}]\n\ndef support(cheezein):\n    \"\"\"Kitne hisse bills mein yeh sab cheezein saath hain?\"\"\"\n    return sum(cheezein <= bill for bill in bills) / len(bills)\ncheezein = set().union(*bills)\n\nanswer = sum(support({c}) >= 0.5 for c in cheezein)\nprint(answer)",
+    "hints": [
+      "Har akeli cheez ka `support` nikalo aur gino kitni 0.5 ya usse upar hain.",
+      "`sum(support({c}) >= ___ for c in cheezein)`"
+    ],
+    "success": "Sirf yahi cheezein aage jodi banane layak hain.",
+    "tolerance": 0.5,
+    "answer": 4
+  }
+}

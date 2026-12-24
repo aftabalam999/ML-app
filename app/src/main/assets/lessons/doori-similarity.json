@@ -1,0 +1,326 @@
+{
+  "id": 202,
+  "title": "Doori: kaun kiske paas?",
+  "cards": [
+    {
+      "title": "Dost kaun?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person",
+              "question"
+            ],
+            "join": "arrow",
+            "text": "Tumhara sabse milta-julta dost kaun?"
+          },
+          {
+            "icons": [
+              "list"
+            ],
+            "join": "",
+            "text": "Pasand milao: gaane, khel, khaana"
+          },
+          {
+            "icons": [
+              "ruler"
+            ],
+            "join": "",
+            "text": "Farq kam: paas. Farq zyada: door"
+          },
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "Paas wale ek group"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Har cheez naksha par ek dot",
+      "text": "Do dost A (2, 3) aur B (5, 7). Beech ki hari line unki seedhi doori hai.",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          2,
+          5
+        ],
+        "y": [
+          3,
+          7
+        ],
+        "xLabel": "gaane",
+        "yLabel": "khel",
+        "line": [
+          1.3333333333333333,
+          0.3333333333333333
+        ]
+      },
+      "caption": "3 kadam daayein, 4 kadam upar. Seedhi doori 5."
+    },
+    {
+      "title": "Chidiya ya auto?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Euclidean",
+            "icon": "up",
+            "good": 0,
+            "lines": [
+              "chidiya ki udaan",
+              "seedhi line",
+              "5"
+            ]
+          },
+          {
+            "title": "Manhattan",
+            "icon": "car",
+            "good": 0,
+            "lines": [
+              "auto galiyon se",
+              "3 + 4",
+              "7"
+            ]
+          }
+        ]
+      },
+      "caption": "Dono sahi hain. Kaam ke hisaab se chuno."
+    },
+    {
+      "title": "Seedhi doori kaise nikalti hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "down"
+            ],
+            "join": "",
+            "text": "Farq nikaalo: 3 aur 4"
+          },
+          {
+            "icons": [
+              "box"
+            ],
+            "join": "",
+            "text": "Square karo: 9 aur 16"
+          },
+          {
+            "icons": [
+              "calculator"
+            ],
+            "join": "",
+            "text": "Jodo: 25"
+          },
+          {
+            "icons": [
+              "ruler"
+            ],
+            "join": "",
+            "text": "Square root: 5"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Cosine: disha dekho, lambai nahi",
+      "text": "Ravi ne zyada sune, par pasand ekdum wahi hai: aadha pop, aadha rock.",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Asha",
+            "icon": "person",
+            "good": 0,
+            "lines": [
+              "2 pop, 2 rock",
+              "thode gaane"
+            ]
+          },
+          {
+            "title": "Ravi",
+            "icon": "person",
+            "good": 0,
+            "lines": [
+              "10 pop, 10 rock",
+              "bahut gaane"
+            ]
+          }
+        ]
+      },
+      "caption": "Cosine similarity = 1. Doori badi hai, par pasand same."
+    },
+    {
+      "title": "Kab kaun si?",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "doori",
+          "kab"
+        ],
+        "rows": [
+          [
+            "Euclidean",
+            "naksha, naap, aam numbers"
+          ],
+          [
+            "Manhattan",
+            "jab ek-do ajeeb values hon"
+          ],
+          [
+            "Cosine",
+            "text, pasand, ratings"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Scaling mat bhoolna",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "umar ka farq",
+          "kamai ka farq"
+        ],
+        "values": [
+          5,
+          20000
+        ]
+      },
+      "caption": "Kamai rupaye mein hai isliye doori mein sirf wahi dikhegi. Pehle StandardScaler lagao."
+    },
+    {
+      "title": "Kaise hal karte hain",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Scale karo",
+          "Doori chuno",
+          "Har jodi ki doori",
+          "Kam doori = ek jaise"
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "np.sqrt(((a - b) ** 2).sum())",
+            "seedhi doori"
+          ],
+          [
+            "abs(a - b).sum()",
+            "galiyon wali doori"
+          ],
+          [
+            "cosine_similarity(asha, ravi)",
+            "pasand kitni milti hai"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Chidiya, auto, teer",
+      "figure": {
+        "type": "trick",
+        "icon": "ruler",
+        "say": "Chidiya seedhi ude, auto galiyon se jaaye, teer sirf disha dikhaaye!",
+        "parts": [
+          [
+            "Euclidean",
+            "chidiya: seedhi line"
+          ],
+          [
+            "Manhattan",
+            "auto: galiyan jodo"
+          ],
+          [
+            "Cosine",
+            "teer: sirf disha"
+          ],
+          [
+            "scaling",
+            "pehle ek naap par lao"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "(0, 0) se (3, 4) ki seedhi doori?",
+      "options": [
+        "5",
+        "7",
+        "12"
+      ],
+      "why": "9 + 16 = 25, uska square root 5.",
+      "check": "int((3 ** 2 + 4 ** 2) ** 0.5)"
+    },
+    {
+      "text": "(0, 0) se (3, 4) ki Manhattan doori?",
+      "options": [
+        "7",
+        "5",
+        "1"
+      ],
+      "why": "3 + 4 = 7.",
+      "check": "3 + 4"
+    },
+    {
+      "text": "Cosine similarity 1 ka matlab?",
+      "options": [
+        "Disha ekdum ek jaisi",
+        "Doori 1 metre",
+        "Koi rishta nahi"
+      ],
+      "why": "Pasand ka anupaat wahi hai, ginti chahe alag ho."
+    },
+    {
+      "text": "Doori naapne se pehle kya zaroori hai?",
+      "options": [
+        "Scaling",
+        "Print karna",
+        "Label lagana"
+      ],
+      "why": "Warna bada number baaki sab ko daba deta hai."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Do tarah ki doori",
+      "text": "Seedha ud kar jao, ya galiyon se ghoom kar.",
+      "code": "import numpy as np\n\na = np.array([2, 3])\nb = np.array([5, 7])\nprint(\"Seedhi doori (Euclidean):\", np.sqrt(((a - b) ** 2).sum()))\nprint(\"Galiyon se (Manhattan):\", abs(a - b).sum())"
+    },
+    {
+      "id": "c2",
+      "title": "2. Pasand kitni milti hai",
+      "text": "Cosine similarity disha dekhti hai, ginti nahi. 1 matlab ekdum ek jaisi pasand.",
+      "code": "from sklearn.metrics.pairwise import cosine_similarity\n\n# har row: kitne gaane sune (pop, rock, bhajan)\nasha = [[2, 2, 0]]\nravi = [[10, 10, 0]]\ndadi = [[0, 0, 5]]\nprint(\"Asha aur Ravi:\", round(cosine_similarity(asha, ravi)[0][0], 2))\nprint(\"Asha aur Dadi:\", round(cosine_similarity(asha, dadi)[0][0], 2))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Point [2, 1] aur [8, 9] ke beech seedhi (Euclidean) doori nikalo aur answer mein rakho.",
+    "code": "import numpy as np\n\na = np.array([2, 1])\nb = np.array([8, 9])\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\n\na = np.array([2, 1])\nb = np.array([8, 9])\n\nanswer = np.sqrt(((a - b) ** 2).sum())\nprint(answer)",
+    "hints": [
+      "Teen kadam: farq nikalo, square karke jodo, phir square root.",
+      "Farq ka square `(a - b) ** 2` hai. Use `.sum()` se jodo aur `np.sqrt(___)` lagao."
+    ],
+    "success": "6 daayein, 8 upar, par seedha sirf 10.",
+    "tolerance": 0.5,
+    "answer": 10
+  }
+}

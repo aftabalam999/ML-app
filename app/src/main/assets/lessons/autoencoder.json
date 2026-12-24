@@ -1,0 +1,376 @@
+{
+  "id": 223,
+  "title": "Autoencoder: chhota karo, wapas banao",
+  "cards": [
+    {
+      "title": "Chitthi chhoti likho",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "text"
+            ],
+            "join": "",
+            "text": "Lambi kahani"
+          },
+          {
+            "icons": [
+              "scissors"
+            ],
+            "join": "",
+            "text": "Ek line mein likho"
+          },
+          {
+            "icons": [
+              "text",
+              "text"
+            ],
+            "join": "arrow",
+            "text": "Dost us line se kahani wapas banaye"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Mil gayi? Line achhi thi!"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Beech mein patla darwaza",
+      "figure": {
+        "type": "network",
+        "layers": [
+          4,
+          1,
+          4
+        ],
+        "names": [
+          "4 andar",
+          "1 beech",
+          "4 bahar"
+        ]
+      },
+      "caption": "4 number ko 1 mein sametna, phir 4 wapas banana. Isi lesson ka network."
+    },
+    {
+      "title": "Sawaal bhi X, jawab bhi X",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Aam network",
+            "icon": "fork",
+            "good": 0,
+            "lines": [
+              "andar X",
+              "bahar y"
+            ]
+          },
+          {
+            "title": "Autoencoder",
+            "icon": "repeat",
+            "good": 0,
+            "lines": [
+              "andar X",
+              "bahar wahi X"
+            ]
+          }
+        ]
+      },
+      "caption": "Label chahiye hi nahi: jawab khud data hai."
+    },
+    {
+      "title": "Do hisse",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "encoder",
+            "chhota karo"
+          ],
+          [
+            "→",
+            ""
+          ],
+          [
+            "code",
+            "1 number"
+          ],
+          [
+            "→",
+            ""
+          ],
+          [
+            "decoder",
+            "wapas banao"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Kitna sahi wapas bana?",
+      "figure": {
+        "type": "heat",
+        "headers": [
+          "s1",
+          "s2",
+          "s3",
+          "s4"
+        ],
+        "rows": [
+          {
+            "name": "asli",
+            "values": [
+              0.63,
+              0.36,
+              0.32,
+              0.55
+            ]
+          },
+          {
+            "name": "wapas",
+            "values": [
+              0.63,
+              0.36,
+              0.32,
+              0.55
+            ]
+          }
+        ]
+      },
+      "caption": "4 sensor asal mein ek hi baat (mausam) bata rahe the. Isliye 1 number kaafi."
+    },
+    {
+      "title": "Kharab sensor pakda",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "theek",
+          "kharab"
+        ],
+        "values": [
+          0,
+          0.32
+        ]
+      },
+      "caption": "Jo pattern kabhi nahi dekha, use wapas nahi bana paya. Badi galti = gadbad."
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "Weights andaze se"
+          },
+          {
+            "icons": [
+              "scissors"
+            ],
+            "join": "",
+            "text": "X ko chhota karo"
+          },
+          {
+            "icons": [
+              "text"
+            ],
+            "join": "",
+            "text": "Wapas banao"
+          },
+          {
+            "icons": [
+              "ruler"
+            ],
+            "join": "",
+            "text": "Asli se galti naapo"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Weights sudharo, dohrao"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Autoencoder ke roop",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "kism",
+          "kaam"
+        ],
+        "rows": [
+          [
+            "Denoising",
+            "daag wali photo saaf"
+          ],
+          [
+            "Variational (VAE)",
+            "nayi photo banana"
+          ],
+          [
+            "Sparse",
+            "thode neuron jagao"
+          ],
+          [
+            "Convolutional",
+            "photos ke liye"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "PCA se rishta",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "PCA",
+            "icon": "ruler",
+            "good": 0,
+            "lines": [
+              "seedhi soch",
+              "tez"
+            ]
+          },
+          {
+            "title": "Autoencoder",
+            "icon": "brain",
+            "good": 0,
+            "lines": [
+              "mudi hui soch bhi",
+              "zyada data chahiye"
+            ]
+          }
+        ]
+      },
+      "caption": "Bina mod wala autoencoder lagbhag PCA hi seekhta hai."
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "auto = MLPRegressor(hidden_layer_sizes=(1,))",
+            "beech mein 1 neuron"
+          ],
+          [
+            "auto.fit(X, X)",
+            "jawab bhi X!"
+          ],
+          [
+            "abs(x - auto.predict(x)).mean()",
+            "galti badi toh gadbad"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Patla darwaza",
+      "figure": {
+        "type": "trick",
+        "icon": "door",
+        "say": "Patle darwaze se sirf zaroori saamaan nikalta hai!",
+        "parts": [
+          [
+            "encoder",
+            "samet do"
+          ],
+          [
+            "darwaza",
+            "chhota code"
+          ],
+          [
+            "decoder",
+            "khol do"
+          ],
+          [
+            "galti badi",
+            "ajeeb cheez"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Autoencoder ka sahi jawab (y) kya hota hai?",
+      "options": [
+        "Wahi X",
+        "Group number",
+        "Koi insaan batata hai"
+      ],
+      "why": "Andar jo gaya, wahi bahar aana chahiye."
+    },
+    {
+      "text": "Beech ki layer chhoti kyun?",
+      "options": [
+        "Taaki sirf zaroori baat bache",
+        "Taaki galti badhe",
+        "Jagah nahi thi"
+      ],
+      "why": "Warna network bas copy kar deta."
+    },
+    {
+      "text": "Wapas banane mein bahut badi galti. Matlab?",
+      "options": [
+        "Yeh cheez ajeeb ho sakti hai",
+        "Data perfect hai",
+        "K badhao"
+      ],
+      "why": "Aisa pattern usne nahi dekha."
+    },
+    {
+      "text": "Chhota karne wala hissa?",
+      "options": [
+        "Encoder",
+        "Decoder",
+        "Teacher"
+      ],
+      "why": "Decoder wapas kholta hai."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. 4 number, 1 darwaza",
+      "text": "Network ko sikhaya: jo andar aaye wahi bahar do. Par beech mein sirf 1 neuron hai.",
+      "code": "import numpy as np\nfrom sklearn.neural_network import MLPRegressor\n\nrng = np.random.default_rng(0)\nmausam = rng.uniform(0, 1, size=200)                 # ek chhupi hui baat\n# 4 sensor, sab usi mausam se chalte hain\nX = np.column_stack([mausam, 1 - mausam, 0.5 * mausam, 0.3 + 0.4 * mausam]) + rng.normal(scale=0.01, size=(200, 4))\n\nauto = MLPRegressor(hidden_layer_sizes=(1,), activation=\"identity\", solver=\"lbfgs\", max_iter=2000, random_state=0)\nauto.fit(X, X)                                       # sawaal bhi X, jawab bhi X\nprint(\"Asli:\", X[0].round(2).tolist())\nprint(\"Wapas:\", auto.predict(X[:1])[0].round(2).tolist())\nprint(\"Average galti:\", round(abs(X - auto.predict(X)).mean(), 3))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Kharab sensor pakdo",
+      "text": "Jo cheez usne kabhi nahi dekhi, use wapas nahi bana pata. Galti badi, toh gadbad!",
+      "code": "theek = np.array([[0.5, 0.5, 0.25, 0.5]])\nkharab = np.array([[0.9, 0.9, 0.1, 0.8]])\nfor naam, x in [(\"theek\", theek), (\"kharab\", kharab)]:\n    print(naam, \"-> galti\", round(abs(x - auto.predict(x)).mean(), 2))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Darwaza band kar do: agar model kuch na sikhe aur har baar X ka average bole, toh average galti (abs) kitni hogi? answer mein rakho.",
+    "code": "import numpy as np\nfrom sklearn.neural_network import MLPRegressor\n\nrng = np.random.default_rng(0)\nmausam = rng.uniform(0, 1, size=200)                 # ek chhupi hui baat\n# 4 sensor, sab usi mausam se chalte hain\nX = np.column_stack([mausam, 1 - mausam, 0.5 * mausam, 0.3 + 0.4 * mausam]) + rng.normal(scale=0.01, size=(200, 4))\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nfrom sklearn.neural_network import MLPRegressor\n\nrng = np.random.default_rng(0)\nmausam = rng.uniform(0, 1, size=200)                 # ek chhupi hui baat\n# 4 sensor, sab usi mausam se chalte hain\nX = np.column_stack([mausam, 1 - mausam, 0.5 * mausam, 0.3 + 0.4 * mausam]) + rng.normal(scale=0.01, size=(200, 4))\n\nanswer = abs(X - X.mean(axis=0)).mean()\nprint(answer)",
+    "hints": [
+      "Har column ka average `X.mean(axis=0)` hai. Asli X se uska farq nikalo.",
+      "Bharo: `abs(X - ___).mean()`"
+    ],
+    "success": "Isse muqabla karo: 1 neuron wala autoencoder kai guna behtar tha.",
+    "tolerance": 0.005,
+    "answer": 0.189335
+  }
+}

@@ -1,0 +1,398 @@
+{
+  "id": 214,
+  "title": "PCA: sahi kone se photo",
+  "cards": [
+    {
+      "title": "Sahi kone se photo",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "eye"
+            ],
+            "join": "",
+            "text": "Bade group ki photo leni hai"
+          },
+          {
+            "icons": [
+              "no"
+            ],
+            "join": "",
+            "text": "Side se: sab ek ke peeche ek"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Saamne se: sab dikhe"
+          },
+          {
+            "icons": [
+              "layers"
+            ],
+            "join": "",
+            "text": "3D cheez, 2D photo, kam nuksaan"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "PCA data ki photo sahi kone se leta hai."
+    },
+    {
+      "title": "Dekho: maths aur physics saath chalte hain",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          90,
+          80,
+          70,
+          60,
+          50,
+          40,
+          85,
+          55,
+          65,
+          45
+        ],
+        "y": [
+          88,
+          82,
+          68,
+          63,
+          48,
+          42,
+          80,
+          58,
+          62,
+          47
+        ],
+        "xLabel": "maths",
+        "yLabel": "physics",
+        "fit": "line"
+      },
+      "caption": "Maths achha toh physics bhi. Do number ki jagah ek hi 'padhai ka number' kaafi lagta hai."
+    },
+    {
+      "title": "Khud ghumao: sabse achha kona dhoondo",
+      "text": "Narangi dots parchhai hain. Parchhaiyan jitni phaili, jaankari utni bachi.",
+      "figure": {
+        "type": "pca",
+        "x": [
+          90,
+          80,
+          70,
+          60,
+          50,
+          40,
+          85,
+          55,
+          65,
+          45
+        ],
+        "y": [
+          88,
+          82,
+          68,
+          63,
+          48,
+          42,
+          80,
+          58,
+          62,
+          47
+        ],
+        "xLabel": "maths",
+        "yLabel": "physics"
+      },
+      "caption": "Galat kone par sab parchhaiyan ek dher ban jaati hain."
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "target"
+            ],
+            "join": "",
+            "text": "Data ka beech 0 par lao"
+          },
+          {
+            "icons": [
+              "ruler"
+            ],
+            "join": "",
+            "text": "Jahan phailaav sabse zyada, wahan line: PC1"
+          },
+          {
+            "icons": [
+              "fork"
+            ],
+            "join": "",
+            "text": "Uske seedhe kone par agli line: PC2"
+          },
+          {
+            "icons": [
+              "down"
+            ],
+            "join": "",
+            "text": "Har dot ko line par giraao"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Pehli kuch lines rakho"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "98.9% bach gaya!",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "bacha",
+          "gaya"
+        ],
+        "values": [
+          98.9,
+          1.1
+        ],
+        "highlight": 0
+      },
+      "caption": "Teen subject ke marks se ek number banaya. Jaankari 98.9% bachi."
+    },
+    {
+      "title": "Chhota karo, wapas kholo",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "",
+          "maths",
+          "physics",
+          "chem"
+        ],
+        "rows": [
+          [
+            "asli",
+            "90",
+            "88",
+            "85"
+          ],
+          [
+            "wapas",
+            "89",
+            "87",
+            "87"
+          ]
+        ]
+      },
+      "caption": "Ek hi number se teeno marks wapas bane. Average galti sirf 1.4."
+    },
+    {
+      "title": "Supervised nahi hai",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Linear regression",
+            "icon": "ruler",
+            "good": 0,
+            "lines": [
+              "y ka andaza",
+              "galti upar-neeche"
+            ]
+          },
+          {
+            "title": "PCA",
+            "icon": "layers",
+            "good": 0,
+            "lines": [
+              "koi y nahi",
+              "galti line se seedhi doori"
+            ]
+          }
+        ]
+      },
+      "caption": "Dono line banate hain, par kaam alag hai."
+    },
+    {
+      "title": "Kab achha, kab nahi?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Achha",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "columns saath chalte hon",
+              "tez aur aasaan",
+              "shor kam karta hai"
+            ]
+          },
+          {
+            "title": "Mushkil",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "mudi hui cheezein",
+              "naye number ka matlab samajhna"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kahan kaam aata hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "eye",
+              "person"
+            ],
+            "join": "arrow",
+            "text": "Chehra pehchaanna"
+          },
+          {
+            "icons": [
+              "table",
+              "note"
+            ],
+            "join": "arrow",
+            "text": "100 columns ko 5 mein"
+          },
+          {
+            "icons": [
+              "robot",
+              "bolt"
+            ],
+            "join": "arrow",
+            "text": "Model ko tez karna"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "pca = PCA(n_components=1).fit(marks)",
+            "sabse achha kona dhoondo"
+          ],
+          [
+            "pca.transform(marks)",
+            "teen number se ek"
+          ],
+          [
+            "pca.explained_variance_ratio_",
+            "kitni jaankari bachi"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Photographer",
+      "figure": {
+        "type": "trick",
+        "icon": "eye",
+        "say": "Achha photographer wahan khada hota hai jahan se sab dikhe!",
+        "parts": [
+          [
+            "PC1",
+            "sabse phaili disha"
+          ],
+          [
+            "PC2",
+            "uske seedhe kone par"
+          ],
+          [
+            "ratio",
+            "kitna dikha"
+          ],
+          [
+            "pehle",
+            "scale, phir PCA"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "PCA kaun si disha chunta hai?",
+      "options": [
+        "Jahan data sabse zyada phaila ho",
+        "Jahan data sabse kam phaila ho",
+        "Hamesha seedhi upar"
+      ],
+      "why": "Zyada phailaav, zyada jaankari."
+    },
+    {
+      "text": "explained variance 0.99 ka matlab?",
+      "options": [
+        "99% jaankari bachi",
+        "99% jaankari gayi",
+        "99 columns hain"
+      ],
+      "why": "1 ke paas matlab kam nuksaan."
+    },
+    {
+      "text": "PCA ko y (label) chahiye?",
+      "options": [
+        "Nahi",
+        "Haan",
+        "Sirf test mein"
+      ],
+      "why": "Woh sirf X dekhta hai."
+    },
+    {
+      "text": "PC1 aur PC2 ke beech kona?",
+      "options": [
+        "90 degree",
+        "45 degree",
+        "0 degree"
+      ],
+      "why": "Har naya component pehle walon se seedhe kone par."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Teen number se ek",
+      "text": "Teeno marks saath badhte hain. Kya ek hi number kaafi hai?",
+      "code": "import numpy as np\nfrom sklearn.decomposition import PCA\n\n# har row ek student: maths, physics, chemistry ke marks\nmarks = np.array([[90, 88, 85], [80, 82, 78], [70, 68, 72], [60, 63, 58], [50, 48, 52],\n                  [40, 42, 38], [85, 80, 84], [55, 58, 54], [65, 62, 66], [45, 47, 44]])\n\npca = PCA(n_components=1).fit(marks)\nprint(\"Bachi hui jaankari:\", round(pca.explained_variance_ratio_[0] * 100, 1), \"%\")\nprint(\"Naye number:\", pca.transform(marks).ravel().round(0))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Wapas teen number banao",
+      "text": "Ek number se teeno marks ka andaza. Kitna sahi hai?",
+      "code": "wapas = pca.inverse_transform(pca.transform(marks))\nfor asli, naya in zip(marks[:3], wapas[:3]):\n    print(\"asli\", asli.tolist(), \"-> wapas\", naya.round(0).tolist())\nprint(\"Average galti:\", round(abs(marks - wapas).mean(), 1), \"marks\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Is naye data mein PCA ka pehla component kitni jaankari (0 se 1) rakhta hai? answer mein rakho.",
+    "code": "import numpy as np\nfrom sklearn.decomposition import PCA\n\n# har row: oonchai (cm), wazan (kg)\nX = np.array([[150, 48], [155, 55], [160, 54], [165, 63], [170, 64], [175, 74], [180, 75]])\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nfrom sklearn.decomposition import PCA\n\n# har row: oonchai (cm), wazan (kg)\nX = np.array([[150, 48], [155, 55], [160, 54], [165, 63], [170, 64], [175, 74], [180, 75]])\n\npca = PCA(n_components=1).fit(X)\nanswer = pca.explained_variance_ratio_[0]\nprint(answer)",
+    "hints": [
+      "`PCA` banao, `fit` karo, phir poocho ki pehla component kitna samjhata hai.",
+      "`PCA(n_components=1).fit(X)` ke baad `explained_variance_ratio_[___]` dekho."
+    ],
+    "success": "Oonchai aur wazan saath badhte hain, isliye ek number kaafi hai.",
+    "tolerance": 0.001,
+    "answer": 0.986892
+  }
+}

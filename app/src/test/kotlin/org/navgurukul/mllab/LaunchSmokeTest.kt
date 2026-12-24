@@ -75,7 +75,7 @@ class LaunchSmokeTest {
         rule.onNodeWithText("Full marks").assertIsDisplayed()
         assertEquals("locked badges are not listed", 0, rule.onAllNodesWithText("ML Lab champion").fetchSemanticsNodes().size)
         rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
-        rule.onNodeWithText("Machine Learning").performScrollTo().performClick()
+        rule.onNodeWithText("Supervised Learning").performScrollTo().performClick()
         shot("0-lessons")
         rule.onNodeWithText("Linear regression").performScrollTo().performClick()
         rule.onNodeWithText("Linear regression").assertIsDisplayed()

@@ -1,0 +1,408 @@
+{
+  "id": 229,
+  "title": "Association rules: saath kya bikta hai?",
+  "cards": [
+    {
+      "title": "Chai li? Biscuit bhi lo!",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "shop"
+            ],
+            "join": "",
+            "text": "Dukaandaar roz bill dekhta hai"
+          },
+          {
+            "icons": [
+              "link"
+            ],
+            "join": "",
+            "text": "Chai ke saath aksar biscuit"
+          },
+          {
+            "icons": [
+              "box",
+              "box"
+            ],
+            "join": "",
+            "text": "Dono paas-paas rakhe"
+          },
+          {
+            "icons": [
+              "rupee",
+              "up"
+            ],
+            "join": "arrow",
+            "text": "Bikri badhi"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Aath bill",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "bill",
+          "kya liya"
+        ],
+        "rows": [
+          [
+            "1",
+            "chai, biscuit, doodh"
+          ],
+          [
+            "2",
+            "chai, biscuit"
+          ],
+          [
+            "3",
+            "bread, makhan"
+          ],
+          [
+            "4",
+            "chai, doodh"
+          ],
+          [
+            "5",
+            "bread, makhan, chai"
+          ],
+          [
+            "6",
+            "chai, biscuit, bread"
+          ],
+          [
+            "7",
+            "bread, makhan, doodh"
+          ],
+          [
+            "8",
+            "chai, biscuit, makhan"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Support: kitni baar saath?",
+      "figure": {
+        "type": "crowd",
+        "icon": "note",
+        "groups": [
+          [
+            "4",
+            "bill mein chai aur biscuit dono"
+          ],
+          [
+            "4",
+            "baaki bill"
+          ]
+        ]
+      },
+      "caption": "8 mein se 4: support 0.5."
+    },
+    {
+      "title": "Confidence: pehli li toh doosri?",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "4",
+            "chai + biscuit"
+          ],
+          [
+            "÷",
+            ""
+          ],
+          [
+            "6",
+            "chai wale bill"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "0.67",
+            "confidence"
+          ]
+        ]
+      },
+      "caption": "Chai lene wale 3 mein se 2 log biscuit bhi lete hain."
+    },
+    {
+      "title": "Lift: sach mein rishta?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "1 se zyada",
+            "icon": "link",
+            "good": 1,
+            "lines": [
+              "saath kheenchte hain",
+              "chai, biscuit: 1.33"
+            ]
+          },
+          {
+            "title": "1",
+            "icon": "flat",
+            "good": 0,
+            "lines": [
+              "koi rishta nahi"
+            ]
+          },
+          {
+            "title": "1 se kam",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "ek doosre ko hatate",
+              "chai, makhan: 0.67"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Confidence dhokha de sakta hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "bag"
+            ],
+            "join": "",
+            "text": "90% log thaila lete hain"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "'Chai, toh thaila': confidence 90%!"
+          },
+          {
+            "icons": [
+              "no"
+            ],
+            "join": "",
+            "text": "Par thaila toh sab lete hain: lift 1"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Teeno rules ki lift",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "chai-biscuit",
+          "bread-makhan",
+          "chai-makhan"
+        ],
+        "values": [
+          1.33,
+          1.5,
+          0.67
+        ],
+        "highlight": 1
+      },
+      "caption": "Bread aur makhan ka rishta sabse gehra."
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "list"
+            ],
+            "join": "",
+            "text": "Saare bill lo"
+          },
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "Jo saath aksar aaye, dhoondo (support)"
+          },
+          {
+            "icons": [
+              "fork"
+            ],
+            "join": "",
+            "text": "Rule banao: yeh toh woh"
+          },
+          {
+            "icons": [
+              "balance"
+            ],
+            "join": "",
+            "text": "Confidence aur lift se chhaanto"
+          },
+          {
+            "icons": [
+              "shop"
+            ],
+            "join": "",
+            "text": "Kaam mein lao"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Kahan kaam aata hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "shop",
+              "gift"
+            ],
+            "join": "arrow",
+            "text": "'Yeh bhi khareedo'"
+          },
+          {
+            "icons": [
+              "doctor",
+              "sick"
+            ],
+            "join": "arrow",
+            "text": "Kaun si beemari saath aati hai"
+          },
+          {
+            "icons": [
+              "phone",
+              "phone"
+            ],
+            "join": "arrow",
+            "text": "Kaun sa app ke baad kaun sa"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "support({\"chai\", \"biscuit\"})",
+            "dono saath kitni baar"
+          ],
+          [
+            "support(a | b) / support(a)",
+            "confidence"
+          ],
+          [
+            "support(a | b) / (support(a) * support(b))",
+            "lift"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Teen sawaal",
+      "figure": {
+        "type": "trick",
+        "icon": "bag",
+        "say": "Kitni baar? Kitna pakka? Sach mein rishta?",
+        "parts": [
+          [
+            "support",
+            "kitni baar saath"
+          ],
+          [
+            "confidence",
+            "pehli li toh doosri"
+          ],
+          [
+            "lift",
+            "1 se upar = rishta"
+          ],
+          [
+            "->",
+            "toh"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "8 bill mein 4 mein chai aur biscuit. Support?",
+      "options": [
+        "0.5",
+        "0.25",
+        "4.0"
+      ],
+      "why": "4 / 8.",
+      "check": "4 / 8"
+    },
+    {
+      "text": "Lift 1 ka matlab?",
+      "options": [
+        "Koi khaas rishta nahi",
+        "Bahut gehra rishta",
+        "Ek doosre ko hatate hain"
+      ],
+      "why": "Saath aana bas ittefaq."
+    },
+    {
+      "text": "chai -> biscuit ka confidence poochta hai...",
+      "options": [
+        "Chai lene walon mein kitne biscuit lete hain",
+        "Kul kitne bill hain",
+        "Biscuit ka daam"
+      ],
+      "why": "Pehli cheez wale bills mein doosri."
+    },
+    {
+      "text": "Kaun si lift sabse achhi?",
+      "options": [
+        "1.5",
+        "0.67",
+        "1.0"
+      ],
+      "why": "1 se jitna upar, utna rishta.",
+      "check": "max([0.67, 1.5, 1.0])"
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Support aur confidence",
+      "text": "support: kitni baar saath. confidence: chai li toh biscuit bhi liya?",
+      "code": "bills = [{\"chai\", \"biscuit\", \"doodh\"}, {\"chai\", \"biscuit\"}, {\"bread\", \"makhan\"}, {\"chai\", \"doodh\"},\n         {\"bread\", \"makhan\", \"chai\"}, {\"chai\", \"biscuit\", \"bread\"}, {\"bread\", \"makhan\", \"doodh\"}, {\"chai\", \"biscuit\", \"makhan\"}]\n\ndef support(cheezein):\n    \"\"\"Kitne hisse bills mein yeh sab cheezein saath hain?\"\"\"\n    return sum(cheezein <= bill for bill in bills) / len(bills)\n\nprint(\"chai ka support:\", support({\"chai\"}))\nprint(\"chai + biscuit ka support:\", support({\"chai\", \"biscuit\"}))\nprint(\"chai -> biscuit confidence:\", round(support({\"chai\", \"biscuit\"}) / support({\"chai\"}), 2))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Lift: sach mein rishta hai?",
+      "text": "1 se zyada: saath bikte hain. 1: koi rishta nahi. 1 se kam: ek doosre ko hatate hain.",
+      "code": "def lift(a, b):\n    return support(a | b) / (support(a) * support(b))\n\nprint(\"chai -> biscuit:\", round(lift({\"chai\"}, {\"biscuit\"}), 2))\nprint(\"bread -> makhan:\", round(lift({\"bread\"}, {\"makhan\"}), 2))\nprint(\"chai -> makhan:\", round(lift({\"chai\"}, {\"makhan\"}), 2))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "bread -> makhan ka confidence nikalo aur answer mein rakho.",
+    "code": "bills = [{\"chai\", \"biscuit\", \"doodh\"}, {\"chai\", \"biscuit\"}, {\"bread\", \"makhan\"}, {\"chai\", \"doodh\"},\n         {\"bread\", \"makhan\", \"chai\"}, {\"chai\", \"biscuit\", \"bread\"}, {\"bread\", \"makhan\", \"doodh\"}, {\"chai\", \"biscuit\", \"makhan\"}]\n\ndef support(cheezein):\n    \"\"\"Kitne hisse bills mein yeh sab cheezein saath hain?\"\"\"\n    return sum(cheezein <= bill for bill in bills) / len(bills)\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "bills = [{\"chai\", \"biscuit\", \"doodh\"}, {\"chai\", \"biscuit\"}, {\"bread\", \"makhan\"}, {\"chai\", \"doodh\"},\n         {\"bread\", \"makhan\", \"chai\"}, {\"chai\", \"biscuit\", \"bread\"}, {\"bread\", \"makhan\", \"doodh\"}, {\"chai\", \"biscuit\", \"makhan\"}]\n\ndef support(cheezein):\n    \"\"\"Kitne hisse bills mein yeh sab cheezein saath hain?\"\"\"\n    return sum(cheezein <= bill for bill in bills) / len(bills)\n\nanswer = support({\"bread\", \"makhan\"}) / support({\"bread\"})\nprint(answer)",
+    "hints": [
+      "Confidence = dono saath kitni baar, bhaag pehli cheez kitni baar.",
+      "Bharo: `support({\"bread\", \"makhan\"}) / support({___})`"
+    ],
+    "success": "Bread lene wale 4 mein se 3 log makhan bhi lete hain.",
+    "tolerance": 0.005,
+    "answer": 0.75
+  }
+}

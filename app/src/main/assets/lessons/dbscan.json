@@ -1,0 +1,886 @@
+{
+  "id": 207,
+  "title": "DBSCAN: bheed dekho",
+  "cards": [
+    {
+      "title": "Andhere mein haath pakdo",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "hidden"
+            ],
+            "join": "",
+            "text": "Maidan mein andhera hai"
+          },
+          {
+            "icons": [
+              "person",
+              "person"
+            ],
+            "join": "",
+            "text": "Jo haath bhar door ho, uska haath pakdo"
+          },
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "Haath pakad kar lambi zanjeer: ek group"
+          },
+          {
+            "icons": [
+              "person",
+              "warning"
+            ],
+            "join": "arrow",
+            "text": "Jise koi na mile, woh akela"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "K-Means yahan haar gaya",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          -0.9917,
+          0.1161,
+          1.9944,
+          -0.9534,
+          0.3188,
+          1.0413,
+          0.0122,
+          1.9997,
+          0.5373,
+          -0.8127,
+          1.0226,
+          0.5315,
+          0.0533,
+          0.6371,
+          0.0537,
+          0.8346,
+          1.4662,
+          0.7254,
+          0.1521,
+          0.0399,
+          1.5626,
+          -1.0112,
+          0.7825,
+          1.8243,
+          -0.4317,
+          1.8977,
+          -0.8898,
+          -0.0813,
+          0.8279,
+          0.0197,
+          -0.1457,
+          1.6668,
+          -0.5464,
+          1.8124,
+          0.6063,
+          0.1661,
+          -0.886,
+          0.2471,
+          -0.2921,
+          1.1444,
+          1.3291,
+          2.0028,
+          0.3888,
+          0.9401,
+          0.1506,
+          1.148,
+          -0.7956,
+          0.7324,
+          -0.773,
+          0.1508,
+          -0.706,
+          -0.4756,
+          0.5222,
+          0.3327,
+          1.8867,
+          1.0007,
+          1.0071,
+          1.8638,
+          1.2349,
+          0.9903,
+          -0.9,
+          2,
+          0.5
+        ],
+        "y": [
+          0.2972,
+          -0.0817,
+          0.5454,
+          0.1196,
+          0.9529,
+          0.1784,
+          0.1296,
+          0.3728,
+          -0.3662,
+          0.7706,
+          0.3963,
+          0.825,
+          0.465,
+          -0.409,
+          0.2335,
+          -0.5201,
+          -0.4017,
+          0.6898,
+          0.9886,
+          0.2132,
+          -0.2717,
+          -0.021,
+          -0.442,
+          -0.0905,
+          0.9387,
+          0.1623,
+          0.2447,
+          0.9125,
+          0.5869,
+          0.4314,
+          1.0218,
+          -0.2642,
+          0.8064,
+          -0.2311,
+          0.7072,
+          1.0096,
+          0.5235,
+          -0.2566,
+          1.0799,
+          -0.511,
+          -0.5036,
+          0.3023,
+          -0.3642,
+          0.0734,
+          1.0467,
+          -0.5242,
+          0.51,
+          0.6068,
+          0.6229,
+          -0.1182,
+          0.6693,
+          0.8593,
+          0.8884,
+          -0.3346,
+          0.0598,
+          0.3141,
+          0.0291,
+          -0.0821,
+          -0.4635,
+          -0.5563,
+          -0.8,
+          1.2,
+          1.6
+        ],
+        "group": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "caption": "Do chaand jaise jhund hain, par K-Means ne seedha kaat diya. Dono chaand ke tukde mil gaye."
+    },
+    {
+      "title": "DBSCAN ne sahi pakda",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          -0.9917,
+          0.1161,
+          1.9944,
+          -0.9534,
+          0.3188,
+          1.0413,
+          0.0122,
+          1.9997,
+          0.5373,
+          -0.8127,
+          1.0226,
+          0.5315,
+          0.0533,
+          0.6371,
+          0.0537,
+          0.8346,
+          1.4662,
+          0.7254,
+          0.1521,
+          0.0399,
+          1.5626,
+          -1.0112,
+          0.7825,
+          1.8243,
+          -0.4317,
+          1.8977,
+          -0.8898,
+          -0.0813,
+          0.8279,
+          0.0197,
+          -0.1457,
+          1.6668,
+          -0.5464,
+          1.8124,
+          0.6063,
+          0.1661,
+          -0.886,
+          0.2471,
+          -0.2921,
+          1.1444,
+          1.3291,
+          2.0028,
+          0.3888,
+          0.9401,
+          0.1506,
+          1.148,
+          -0.7956,
+          0.7324,
+          -0.773,
+          0.1508,
+          -0.706,
+          -0.4756,
+          0.5222,
+          0.3327,
+          1.8867,
+          1.0007,
+          1.0071,
+          1.8638,
+          1.2349,
+          0.9903,
+          -0.9,
+          2,
+          0.5
+        ],
+        "y": [
+          0.2972,
+          -0.0817,
+          0.5454,
+          0.1196,
+          0.9529,
+          0.1784,
+          0.1296,
+          0.3728,
+          -0.3662,
+          0.7706,
+          0.3963,
+          0.825,
+          0.465,
+          -0.409,
+          0.2335,
+          -0.5201,
+          -0.4017,
+          0.6898,
+          0.9886,
+          0.2132,
+          -0.2717,
+          -0.021,
+          -0.442,
+          -0.0905,
+          0.9387,
+          0.1623,
+          0.2447,
+          0.9125,
+          0.5869,
+          0.4314,
+          1.0218,
+          -0.2642,
+          0.8064,
+          -0.2311,
+          0.7072,
+          1.0096,
+          0.5235,
+          -0.2566,
+          1.0799,
+          -0.511,
+          -0.5036,
+          0.3023,
+          -0.3642,
+          0.0734,
+          1.0467,
+          -0.5242,
+          0.51,
+          0.6068,
+          0.6229,
+          -0.1182,
+          0.6693,
+          0.8593,
+          0.8884,
+          -0.3346,
+          0.0598,
+          0.3141,
+          0.0291,
+          -0.0821,
+          -0.4635,
+          -0.5563,
+          -0.8,
+          1.2,
+          1.6
+        ],
+        "group": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        "names": [
+          "chaand 1",
+          "chaand 2"
+        ]
+      },
+      "caption": "Dono chaand poore. Teen grey X akele hain: kisi group mein nahi."
+    },
+    {
+      "title": "Khud khelo: haath kitna lamba?",
+      "text": "eps hilao. Chhota: sab akele. Bada: sab ek hi group.",
+      "figure": {
+        "type": "dbscan",
+        "x": [
+          -0.9917,
+          0.1161,
+          1.9944,
+          -0.9534,
+          0.3188,
+          1.0413,
+          0.0122,
+          1.9997,
+          0.5373,
+          -0.8127,
+          1.0226,
+          0.5315,
+          0.0533,
+          0.6371,
+          0.0537,
+          0.8346,
+          1.4662,
+          0.7254,
+          0.1521,
+          0.0399,
+          1.5626,
+          -1.0112,
+          0.7825,
+          1.8243,
+          -0.4317,
+          1.8977,
+          -0.8898,
+          -0.0813,
+          0.8279,
+          0.0197,
+          -0.1457,
+          1.6668,
+          -0.5464,
+          1.8124,
+          0.6063,
+          0.1661,
+          -0.886,
+          0.2471,
+          -0.2921,
+          1.1444,
+          1.3291,
+          2.0028,
+          0.3888,
+          0.9401,
+          0.1506,
+          1.148,
+          -0.7956,
+          0.7324,
+          -0.773,
+          0.1508,
+          -0.706,
+          -0.4756,
+          0.5222,
+          0.3327,
+          1.8867,
+          1.0007,
+          1.0071,
+          1.8638,
+          1.2349,
+          0.9903,
+          -0.9,
+          2,
+          0.5
+        ],
+        "y": [
+          0.2972,
+          -0.0817,
+          0.5454,
+          0.1196,
+          0.9529,
+          0.1784,
+          0.1296,
+          0.3728,
+          -0.3662,
+          0.7706,
+          0.3963,
+          0.825,
+          0.465,
+          -0.409,
+          0.2335,
+          -0.5201,
+          -0.4017,
+          0.6898,
+          0.9886,
+          0.2132,
+          -0.2717,
+          -0.021,
+          -0.442,
+          -0.0905,
+          0.9387,
+          0.1623,
+          0.2447,
+          0.9125,
+          0.5869,
+          0.4314,
+          1.0218,
+          -0.2642,
+          0.8064,
+          -0.2311,
+          0.7072,
+          1.0096,
+          0.5235,
+          -0.2566,
+          1.0799,
+          -0.511,
+          -0.5036,
+          0.3023,
+          -0.3642,
+          0.0734,
+          1.0467,
+          -0.5242,
+          0.51,
+          0.6068,
+          0.6229,
+          -0.1182,
+          0.6693,
+          0.8593,
+          0.8884,
+          -0.3346,
+          0.0598,
+          0.3141,
+          0.0291,
+          -0.0821,
+          -0.4635,
+          -0.5563,
+          -0.8,
+          1.2,
+          1.6
+        ],
+        "reach": [
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.4,
+          0.5,
+          0.8
+        ],
+        "minSamples": 4
+      },
+      "caption": "0.3 ke aas-paas dono chaand sahi mil jaate hain."
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person"
+            ],
+            "join": "",
+            "text": "Ek point lo"
+          },
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "eps ke andar kitne padosi?"
+          },
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "min_samples ya zyada: bheed shuru"
+          },
+          {
+            "icons": [
+              "link"
+            ],
+            "join": "",
+            "text": "Padosiyon ke padosi bhi jodo"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Jab tak bheed badhti rahe"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Jo bacha: akela (-1)"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Teen tarah ke point",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Core",
+            "icon": "people",
+            "good": 0,
+            "lines": [
+              "bheed ke andar",
+              "kaafi padosi"
+            ]
+          },
+          {
+            "title": "Border",
+            "icon": "person",
+            "good": 0,
+            "lines": [
+              "bheed ke kinare",
+              "ek core uska padosi hai"
+            ]
+          },
+          {
+            "title": "Noise",
+            "icon": "warning",
+            "good": 0,
+            "lines": [
+              "akela",
+              "label -1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Do knob",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "setting",
+          "matlab",
+          "chhota",
+          "bada"
+        ],
+        "rows": [
+          [
+            "eps",
+            "haath ki lambai",
+            "sab akele",
+            "sab ek"
+          ],
+          [
+            "min_samples",
+            "bheed kitne ki",
+            "chhoti bheed bhi",
+            "sirf ghani bheed"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Kab achha, kab nahi?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Achha",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "kisi bhi aakaar ke jhund",
+              "K nahi chahiye",
+              "akele points khud pakde"
+            ]
+          },
+          {
+            "title": "Mushkil",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "kahin ghani, kahin halki bheed",
+              "bahut saare columns"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kahan kaam aata hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "car",
+              "city"
+            ],
+            "join": "arrow",
+            "text": "Traffic jam kahan hai"
+          },
+          {
+            "icons": [
+              "phone",
+              "people"
+            ],
+            "join": "arrow",
+            "text": "Naksha par bheed"
+          },
+          {
+            "icons": [
+              "rupee",
+              "warning"
+            ],
+            "join": "arrow",
+            "text": "Ajeeb lenden akela dikhe"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "model = DBSCAN(eps=0.3, min_samples=4)",
+            "haath ki lambai, bheed kitne ki"
+          ],
+          [
+            "labels = model.fit_predict(X)",
+            "har point ka group"
+          ],
+          [
+            "(labels == -1).sum()",
+            "kitne akele"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Haath pakad zanjeer",
+      "figure": {
+        "type": "trick",
+        "icon": "people",
+        "say": "Haath bhar mein jo mile, zanjeer mein jodo; jo chhoota, woh akela!",
+        "parts": [
+          [
+            "eps",
+            "haath ki lambai"
+          ],
+          [
+            "min_samples",
+            "bheed ki ginti"
+          ],
+          [
+            "core",
+            "bheed ke andar"
+          ],
+          [
+            "-1",
+            "akela, noise"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "DBSCAN mein label -1 ka matlab?",
+      "options": [
+        "Akela point, kisi group mein nahi",
+        "Pehla group",
+        "Galat data"
+      ],
+      "why": "Ise noise kehte hain."
+    },
+    {
+      "text": "eps bahut bada kar do toh?",
+      "options": [
+        "Sab ek hi group ban jaate hain",
+        "Sab akele ho jaate hain",
+        "Kuch nahi badalta"
+      ],
+      "why": "Haath itna lamba ki sab jud gaye."
+    },
+    {
+      "text": "DBSCAN ko pehle se kya NAHI batana padta?",
+      "options": [
+        "Kitne group hain",
+        "eps",
+        "min_samples"
+      ],
+      "why": "Woh khud ginta hai."
+    },
+    {
+      "text": "Chaand jaise do jhund. Kaun behtar?",
+      "options": [
+        "DBSCAN",
+        "K-Means",
+        "Dono barabar"
+      ],
+      "why": "K-Means gol jhund ke liye hai."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Chaand jaise groups",
+      "text": "-1 ka matlab: kisi bheed mein nahi, akela.",
+      "code": "import numpy as np\nfrom sklearn.datasets import make_moons\nfrom sklearn.cluster import DBSCAN, KMeans\n\nX, asli = make_moons(n_samples=60, noise=0.05, random_state=0)\nX = np.vstack([X, [[-0.9, -0.8], [2.0, 1.2], [0.5, 1.6]]])     # teen akele points\n\nlabels = DBSCAN(eps=0.3, min_samples=4).fit_predict(X)\nfor g in sorted(set(labels)):\n    print(\"Akele\" if g == -1 else \"Group \" + str(g), \"->\", (labels == g).sum(), \"points\")"
+    },
+    {
+      "id": "c2",
+      "title": "2. K-Means se muqabla",
+      "text": "Dono chaand sahi alag hue ya nahi? 1 matlab ekdum sahi.",
+      "code": "from sklearn.metrics import adjusted_rand_score\n\nkm = KMeans(n_clusters=2, n_init=10, random_state=0).fit_predict(X)\nprint(\"DBSCAN:\", round(adjusted_rand_score(asli, labels[:60]), 2))\nprint(\"K-Means:\", round(adjusted_rand_score(asli, km[:60]), 2))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "eps chhota (0.18) kar do, min_samples=4 hi rakho. Ab kitne points akele (-1) hain? answer mein rakho.",
+    "code": "import numpy as np\nfrom sklearn.datasets import make_moons\nfrom sklearn.cluster import DBSCAN, KMeans\n\nX, asli = make_moons(n_samples=60, noise=0.05, random_state=0)\nX = np.vstack([X, [[-0.9, -0.8], [2.0, 1.2], [0.5, 1.6]]])     # teen akele points\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nfrom sklearn.datasets import make_moons\nfrom sklearn.cluster import DBSCAN, KMeans\n\nX, asli = make_moons(n_samples=60, noise=0.05, random_state=0)\nX = np.vstack([X, [[-0.9, -0.8], [2.0, 1.2], [0.5, 1.6]]])     # teen akele points\n\nlabels = DBSCAN(eps=0.18, min_samples=4).fit_predict(X)\nanswer = (labels == -1).sum()\nprint(answer)",
+    "hints": [
+      "`eps` haath ki lambai hai. Chhota karoge toh kam padosi milenge aur zyada log akele rahenge.",
+      "`DBSCAN(eps=___, min_samples=4).fit_predict(X)` chalao, phir gino kitne labels `-1` hain."
+    ],
+    "success": "Haath chhota kiya toh kai log bheed se chhoot gaye.",
+    "tolerance": 0.5,
+    "answer": 28
+  }
+}

@@ -1,0 +1,1631 @@
+{
+  "id": 215,
+  "title": "PCA: kitne components rakhein?",
+  "cards": [
+    {
+      "title": "Suitcase chhota hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "bag"
+            ],
+            "join": "",
+            "text": "64 cheezein, chhota bag"
+          },
+          {
+            "icons": [
+              "list"
+            ],
+            "join": "",
+            "text": "Sabse zaroori pehle"
+          },
+          {
+            "icons": [
+              "box"
+            ],
+            "join": "",
+            "text": "Jab 90% kaam chal jaaye, ruk jao"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Bag halka, safar aaram se"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Haath se likhe ank",
+      "figure": {
+        "type": "pixels",
+        "photos": [
+          {
+            "name": "0",
+            "rows": [
+              [
+                0,
+                0,
+                5,
+                13,
+                9,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                13,
+                15,
+                10,
+                15,
+                5,
+                0
+              ],
+              [
+                0,
+                3,
+                15,
+                2,
+                0,
+                11,
+                8,
+                0
+              ],
+              [
+                0,
+                4,
+                12,
+                0,
+                0,
+                8,
+                8,
+                0
+              ],
+              [
+                0,
+                5,
+                8,
+                0,
+                0,
+                9,
+                8,
+                0
+              ],
+              [
+                0,
+                4,
+                11,
+                0,
+                1,
+                12,
+                7,
+                0
+              ],
+              [
+                0,
+                2,
+                14,
+                5,
+                10,
+                12,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                6,
+                13,
+                10,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "name": "1",
+            "rows": [
+              [
+                0,
+                0,
+                0,
+                12,
+                13,
+                5,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                11,
+                16,
+                9,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                3,
+                15,
+                16,
+                6,
+                0,
+                0
+              ],
+              [
+                0,
+                7,
+                15,
+                16,
+                16,
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                16,
+                16,
+                3,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                16,
+                16,
+                6,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                16,
+                16,
+                6,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                11,
+                16,
+                10,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "name": "2",
+            "rows": [
+              [
+                0,
+                0,
+                0,
+                4,
+                15,
+                12,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                3,
+                16,
+                15,
+                14,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                8,
+                13,
+                8,
+                16,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                6,
+                15,
+                11,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                8,
+                13,
+                15,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                9,
+                16,
+                16,
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                13,
+                16,
+                16,
+                11,
+                5,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                3,
+                11,
+                16,
+                9,
+                0
+              ]
+            ]
+          },
+          {
+            "name": "3",
+            "rows": [
+              [
+                0,
+                0,
+                7,
+                15,
+                13,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                8,
+                13,
+                6,
+                15,
+                4,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                1,
+                13,
+                13,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                2,
+                15,
+                11,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                12,
+                12,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                10,
+                8,
+                0
+              ],
+              [
+                0,
+                0,
+                8,
+                4,
+                5,
+                14,
+                9,
+                0
+              ],
+              [
+                0,
+                0,
+                7,
+                13,
+                13,
+                9,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "name": "4",
+            "rows": [
+              [
+                0,
+                0,
+                0,
+                1,
+                11,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                7,
+                8,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                13,
+                6,
+                2,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                7,
+                15,
+                0,
+                9,
+                8,
+                0
+              ],
+              [
+                0,
+                5,
+                16,
+                10,
+                0,
+                16,
+                6,
+                0
+              ],
+              [
+                0,
+                4,
+                15,
+                16,
+                13,
+                16,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                3,
+                15,
+                10,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                2,
+                16,
+                4,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "name": "5",
+            "rows": [
+              [
+                0,
+                0,
+                12,
+                10,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                14,
+                16,
+                16,
+                14,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                13,
+                16,
+                15,
+                10,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                11,
+                16,
+                16,
+                7,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                4,
+                7,
+                16,
+                7,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                4,
+                16,
+                9,
+                0
+              ],
+              [
+                0,
+                0,
+                5,
+                4,
+                12,
+                16,
+                4,
+                0
+              ],
+              [
+                0,
+                0,
+                9,
+                16,
+                16,
+                10,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "name": "6",
+            "rows": [
+              [
+                0,
+                0,
+                0,
+                12,
+                13,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                5,
+                16,
+                8,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                13,
+                16,
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                14,
+                13,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                15,
+                12,
+                7,
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                13,
+                16,
+                13,
+                16,
+                3,
+                0
+              ],
+              [
+                0,
+                0,
+                7,
+                16,
+                11,
+                15,
+                8,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                9,
+                15,
+                11,
+                3,
+                0
+              ]
+            ]
+          },
+          {
+            "name": "7",
+            "rows": [
+              [
+                0,
+                0,
+                7,
+                8,
+                13,
+                16,
+                15,
+                1
+              ],
+              [
+                0,
+                0,
+                7,
+                7,
+                4,
+                11,
+                12,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                8,
+                13,
+                1,
+                0
+              ],
+              [
+                0,
+                4,
+                8,
+                8,
+                15,
+                15,
+                6,
+                0
+              ],
+              [
+                0,
+                2,
+                11,
+                15,
+                15,
+                4,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                16,
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                9,
+                15,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                13,
+                5,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "name": "8",
+            "rows": [
+              [
+                0,
+                0,
+                9,
+                14,
+                8,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                12,
+                14,
+                14,
+                12,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                9,
+                10,
+                0,
+                15,
+                4,
+                0
+              ],
+              [
+                0,
+                0,
+                3,
+                16,
+                12,
+                14,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                4,
+                16,
+                16,
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                16,
+                8,
+                10,
+                13,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                15,
+                1,
+                3,
+                16,
+                8,
+                0
+              ],
+              [
+                0,
+                0,
+                11,
+                16,
+                15,
+                11,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "name": "9",
+            "rows": [
+              [
+                0,
+                0,
+                11,
+                12,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                16,
+                16,
+                16,
+                13,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                16,
+                12,
+                10,
+                14,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                16,
+                1,
+                12,
+                15,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                13,
+                16,
+                9,
+                15,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                3,
+                0,
+                9,
+                11,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                9,
+                15,
+                4,
+                0
+              ],
+              [
+                0,
+                0,
+                9,
+                12,
+                13,
+                3,
+                0,
+                0
+              ]
+            ]
+          }
+        ],
+        "top": 16
+      },
+      "caption": "Har photo 8 x 8 = 64 khaane. Yaani har photo 64 number."
+    },
+    {
+      "title": "Kitne components, kitni jaankari?",
+      "figure": {
+        "type": "lines",
+        "x": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41
+        ],
+        "curves": [
+          {
+            "name": "jaankari %",
+            "y": [
+              14.9,
+              40.3,
+              54.5,
+              63.7,
+              70.7,
+              76.2,
+              80.3,
+              83.5,
+              86.3,
+              88.5,
+              90.3,
+              91.9,
+              93.3,
+              94.5,
+              95.5,
+              96.3,
+              97,
+              97.6,
+              98.2,
+              98.6,
+              99
+            ]
+          }
+        ],
+        "xLabel": "components",
+        "yLabel": "%",
+        "low": 0,
+        "high": 100
+      },
+      "caption": "Pehle kuch components bahut kaam ke, baad wale thoda-thoda. 21 par 90% paar."
+    },
+    {
+      "title": "Ek zero, alag-alag number se",
+      "figure": {
+        "type": "pixels",
+        "photos": [
+          {
+            "name": "asli: 64",
+            "rows": [
+              [
+                0,
+                0,
+                5,
+                13,
+                9,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                13,
+                15,
+                10,
+                15,
+                5,
+                0
+              ],
+              [
+                0,
+                3,
+                15,
+                2,
+                0,
+                11,
+                8,
+                0
+              ],
+              [
+                0,
+                4,
+                12,
+                0,
+                0,
+                8,
+                8,
+                0
+              ],
+              [
+                0,
+                5,
+                8,
+                0,
+                0,
+                9,
+                8,
+                0
+              ],
+              [
+                0,
+                4,
+                11,
+                0,
+                1,
+                12,
+                7,
+                0
+              ],
+              [
+                0,
+                2,
+                14,
+                5,
+                10,
+                12,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                6,
+                13,
+                10,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "name": "2 number",
+            "rows": [
+              [
+                0,
+                0,
+                4,
+                12,
+                11,
+                3,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                12,
+                12,
+                8,
+                7,
+                1,
+                0
+              ],
+              [
+                0,
+                3,
+                14,
+                6,
+                3,
+                8,
+                2,
+                0
+              ],
+              [
+                0,
+                4,
+                13,
+                6,
+                5,
+                9,
+                4,
+                0
+              ],
+              [
+                0,
+                4,
+                9,
+                3,
+                4,
+                12,
+                6,
+                0
+              ],
+              [
+                0,
+                3,
+                9,
+                1,
+                1,
+                13,
+                8,
+                0
+              ],
+              [
+                0,
+                1,
+                11,
+                7,
+                7,
+                15,
+                7,
+                0
+              ],
+              [
+                0,
+                0,
+                4,
+                13,
+                16,
+                11,
+                3,
+                0
+              ]
+            ]
+          },
+          {
+            "name": "5 number",
+            "rows": [
+              [
+                0,
+                0,
+                5,
+                14,
+                13,
+                6,
+                1,
+                0
+              ],
+              [
+                0,
+                2,
+                15,
+                12,
+                7,
+                12,
+                2,
+                0
+              ],
+              [
+                0,
+                4,
+                15,
+                0,
+                0,
+                13,
+                4,
+                0
+              ],
+              [
+                0,
+                5,
+                13,
+                1,
+                2,
+                12,
+                6,
+                0
+              ],
+              [
+                0,
+                5,
+                11,
+                2,
+                2,
+                12,
+                7,
+                0
+              ],
+              [
+                0,
+                4,
+                12,
+                2,
+                1,
+                11,
+                7,
+                0
+              ],
+              [
+                0,
+                1,
+                12,
+                8,
+                6,
+                11,
+                3,
+                0
+              ],
+              [
+                0,
+                0,
+                5,
+                14,
+                11,
+                5,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "name": "10 number",
+            "rows": [
+              [
+                0,
+                0,
+                6,
+                13,
+                12,
+                5,
+                1,
+                0
+              ],
+              [
+                0,
+                2,
+                14,
+                12,
+                9,
+                12,
+                2,
+                0
+              ],
+              [
+                0,
+                4,
+                14,
+                3,
+                1,
+                12,
+                4,
+                0
+              ],
+              [
+                0,
+                5,
+                12,
+                0,
+                0,
+                11,
+                7,
+                0
+              ],
+              [
+                0,
+                6,
+                10,
+                0,
+                0,
+                10,
+                7,
+                0
+              ],
+              [
+                0,
+                5,
+                12,
+                1,
+                2,
+                12,
+                5,
+                0
+              ],
+              [
+                0,
+                2,
+                13,
+                8,
+                10,
+                12,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                6,
+                14,
+                12,
+                3,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "name": "20 number",
+            "rows": [
+              [
+                0,
+                0,
+                5,
+                13,
+                9,
+                2,
+                2,
+                1
+              ],
+              [
+                0,
+                0,
+                14,
+                13,
+                11,
+                12,
+                5,
+                1
+              ],
+              [
+                0,
+                2,
+                15,
+                3,
+                1,
+                13,
+                7,
+                0
+              ],
+              [
+                0,
+                4,
+                12,
+                0,
+                0,
+                9,
+                8,
+                0
+              ],
+              [
+                0,
+                5,
+                9,
+                0,
+                0,
+                9,
+                6,
+                0
+              ],
+              [
+                0,
+                4,
+                11,
+                0,
+                2,
+                12,
+                5,
+                0
+              ],
+              [
+                0,
+                2,
+                13,
+                6,
+                9,
+                11,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                5,
+                15,
+                12,
+                1,
+                0,
+                0
+              ]
+            ]
+          }
+        ],
+        "top": 16
+      },
+      "caption": "2 number se dhundhla, 10 se pehchaan mein, 20 se kareeb asli jaisa."
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "layers"
+            ],
+            "join": "",
+            "text": "Saare components banao"
+          },
+          {
+            "icons": [
+              "bars"
+            ],
+            "join": "",
+            "text": "Har ek ki jaankari dekho"
+          },
+          {
+            "icons": [
+              "up"
+            ],
+            "join": "",
+            "text": "Jodte jao: 15%, 29%..."
+          },
+          {
+            "icons": [
+              "target"
+            ],
+            "join": "",
+            "text": "90% par ruko"
+          },
+          {
+            "icons": [
+              "scissors"
+            ],
+            "join": "",
+            "text": "Baaki hata do"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Kahan rukein?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Had se",
+            "icon": "target",
+            "good": 0,
+            "lines": [
+              "90% ya 95%",
+              "sabse aam tareeka"
+            ]
+          },
+          {
+            "title": "Kohni se",
+            "icon": "chart",
+            "good": 0,
+            "lines": [
+              "jahan graph mude",
+              "ise scree plot kehte hain"
+            ]
+          },
+          {
+            "title": "Kaam se",
+            "icon": "robot",
+            "good": 0,
+            "lines": [
+              "model ka score dekho",
+              "kam number, same score?"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Shor bhi hat-ta hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "eye",
+              "warning"
+            ],
+            "join": "",
+            "text": "Daag wali photo"
+          },
+          {
+            "icons": [
+              "scissors"
+            ],
+            "join": "",
+            "text": "Chhote components mein aksar shor hota hai"
+          },
+          {
+            "icons": [
+              "eye",
+              "yes"
+            ],
+            "join": "arrow",
+            "text": "Unhe hatao, photo saaf"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "pca = PCA().fit(X)",
+            "saare components"
+          ],
+          [
+            "np.cumsum(pca.explained_variance_ratio_)",
+            "jod-jod kar total"
+          ],
+          [
+            "PCA(n_components=0.9).fit(X)",
+            "ya seedha bolo: 90% bacha do"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Yaad rakho",
+      "points": [
+        "90% ka niyam pakka kanoon nahi, shuruaat hai.",
+        "Zyada component: kam nuksaan, kam bachat."
+      ]
+    },
+    {
+      "title": "Suitcase ka niyam",
+      "figure": {
+        "type": "trick",
+        "icon": "bag",
+        "say": "Zaroori cheez pehle, 90% bhara toh zip band!",
+        "parts": [
+          [
+            "cumsum",
+            "jodte jao"
+          ],
+          [
+            "90%",
+            "aam had"
+          ],
+          [
+            "scree",
+            "kohni wala graph"
+          ],
+          [
+            "baaki",
+            "chhod do"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "8 x 8 photo mein kitne number?",
+      "options": [
+        "64",
+        "16",
+        "8"
+      ],
+      "why": "8 guna 8.",
+      "check": "8 * 8"
+    },
+    {
+      "text": "Components badhane par jaankari?",
+      "options": [
+        "Badhti hai",
+        "Ghatti hai",
+        "Badalti nahi"
+      ],
+      "why": "Par baad mein thoda-thoda hi."
+    },
+    {
+      "text": "PCA(n_components=0.9) ka matlab?",
+      "options": [
+        "Utne components jitne se 90% bache",
+        "0.9 component",
+        "9 components"
+      ],
+      "why": "0 aur 1 ke beech ka number hissa hota hai."
+    },
+    {
+      "text": "Sabse kam kaam ke component mein aksar kya hota hai?",
+      "options": [
+        "Shor",
+        "Sabse zaroori baat",
+        "Sahi jawab"
+      ],
+      "why": "Isliye hatane se kabhi photo saaf ho jaati hai."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. 64 number, kitne zaroori?",
+      "text": "Har photo 64 pixels hai. Dekho kitne components mein kitni jaankari aati hai.",
+      "code": "import numpy as np\nfrom sklearn.datasets import load_digits\nfrom sklearn.decomposition import PCA\n\ndigits = load_digits()       # haath se likhe ank: 8 x 8 ki chhoti photo\nX = digits.data\n\nprint(\"Photos:\", X.shape)\nkul = np.cumsum(PCA().fit(X).explained_variance_ratio_)\nfor n in [1, 2, 5, 10, 20, 40]:\n    print(n, \"components ->\", round(kul[n - 1] * 100), \"%\")"
+    },
+    {
+      "id": "c2",
+      "title": "2. Photo ko chhota karo, phir kholo",
+      "text": "# wala pixel gehra hai. Pehle asli, phir sirf 10 number se bani photo.",
+      "code": "pca = PCA(n_components=10, random_state=0).fit(X)\nwapas = pca.inverse_transform(pca.transform(X[:1]))\nfor photo in [X[0], wapas[0]]:\n    for row in photo.reshape(8, 8):\n        print(\"\".join(\"#\" if p > 8 else \".\" for p in row))\n    print()"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Kam se kam kitne components chahiye taaki 95% (0.95) jaankari bache? answer mein rakho.",
+    "code": "import numpy as np\nfrom sklearn.datasets import load_digits\nfrom sklearn.decomposition import PCA\n\ndigits = load_digits()       # haath se likhe ank: 8 x 8 ki chhoti photo\nX = digits.data\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nfrom sklearn.datasets import load_digits\nfrom sklearn.decomposition import PCA\n\ndigits = load_digits()       # haath se likhe ank: 8 x 8 ki chhoti photo\nX = digits.data\n\nkul = np.cumsum(PCA().fit(X).explained_variance_ratio_)\nanswer = (kul < 0.95).sum() + 1\nprint(answer)",
+    "hints": [
+      "Pehle saare components ka jod-jod kar total (`cumsum`) nikalo. Phir dekho 0.95 kahan paar hota hai.",
+      "`kul = np.cumsum(PCA().fit(X).explained_variance_ratio_)`. Jitne `kul < ___` hain, unse ek zyada component chahiye."
+    ],
+    "success": "64 mein se aadhe se bhi kam number kaafi hain.",
+    "tolerance": 0.5,
+    "answer": 29
+  }
+}

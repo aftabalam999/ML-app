@@ -1,0 +1,518 @@
+{
+  "id": 225,
+  "title": "Isolation Forest: akela jaldi milta hai",
+  "cards": [
+    {
+      "title": "Chhupan-chhupai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "Bheed mein chhupe ko dhoondna mushkil"
+          },
+          {
+            "icons": [
+              "person"
+            ],
+            "join": "",
+            "text": "Maidan mein akela turant dikha"
+          },
+          {
+            "icons": [
+              "scissors"
+            ],
+            "join": "",
+            "text": "Jo kam kaat mein alag ho jaaye"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Wahi ajeeb"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Card ka kharcha",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          18.1,
+          14.8,
+          13.1,
+          10,
+          12.3,
+          14.5,
+          13.4,
+          11.9,
+          15,
+          15.9,
+          14,
+          15.1,
+          13.6,
+          17.9,
+          13.5,
+          12.2,
+          15.8,
+          14.2,
+          8.3,
+          12.1,
+          14.6,
+          13.1,
+          14.1,
+          16.8,
+          14.4,
+          13.6,
+          15.2,
+          13.6,
+          14.5,
+          15.4,
+          10.7,
+          12.1,
+          9.9,
+          15.4,
+          9.7,
+          14.7,
+          17.2,
+          14.7,
+          16.8,
+          13.3,
+          17.4,
+          15.5,
+          14.7,
+          12.4,
+          16.7,
+          12.8,
+          14.4,
+          11.5,
+          14,
+          15.5,
+          20.6,
+          3,
+          2,
+          23,
+          14
+        ],
+        "y": [
+          9,
+          9.3,
+          7.6,
+          9.7,
+          10.7,
+          14.5,
+          3.9,
+          8.2,
+          3.2,
+          13.2,
+          7.1,
+          10.1,
+          16.1,
+          12.3,
+          15.3,
+          14.1,
+          9.4,
+          14.5,
+          9.1,
+          11.5,
+          7.2,
+          17.4,
+          8.3,
+          6,
+          12.6,
+          11,
+          10.4,
+          8.6,
+          7.7,
+          7.5,
+          12.6,
+          9.5,
+          11.9,
+          3.7,
+          8.6,
+          12.5,
+          13.1,
+          14.8,
+          9.6,
+          8.3,
+          13.1,
+          9.9,
+          10.5,
+          8.2,
+          9.9,
+          8,
+          8.1,
+          7.9,
+          10.4,
+          10.5,
+          17.7,
+          45,
+          9,
+          40,
+          50
+        ],
+        "group": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "xLabel": "kitne baje",
+        "yLabel": "paisa (x100 rupaye)",
+        "names": [
+          "aam",
+          "ajeeb"
+        ]
+      },
+      "caption": "Raat 3 baje 4500 rupaye? Model ne bina bataye pakda. Beech wali bheed ka ek aam kharcha bhi pakda gaya: jhootha alarm."
+    },
+    {
+      "title": "Kaatne ka khel",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Akela point",
+            "icon": "person",
+            "good": 0,
+            "lines": [
+              "1-2 kaat mein alag",
+              "raasta chhota"
+            ]
+          },
+          {
+            "title": "Bheed wala",
+            "icon": "people",
+            "good": 0,
+            "lines": [
+              "bahut kaat chahiye",
+              "raasta lamba"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "Koi bhi column, koi bhi jagah"
+          },
+          {
+            "icons": [
+              "scissors"
+            ],
+            "join": "",
+            "text": "Wahan kaato"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Jab tak har point akela na ho"
+          },
+          {
+            "icons": [
+              "forest"
+            ],
+            "join": "",
+            "text": "Aise 100 ped"
+          },
+          {
+            "icons": [
+              "ruler"
+            ],
+            "join": "",
+            "text": "Jiska average raasta chhota: ajeeb"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "contamination: kitne pakdein?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "0.04",
+            "icon": "person",
+            "good": 0,
+            "lines": [
+              "100 mein 4",
+              "kam alarm"
+            ]
+          },
+          {
+            "title": "0.1",
+            "icon": "people",
+            "good": 0,
+            "lines": [
+              "100 mein 10",
+              "zyada jhoothe alarm"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Score padho",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "kharcha",
+          "score",
+          "matlab"
+        ],
+        "rows": [
+          [
+            "dopahar, 1000",
+            "0.29",
+            "aam"
+          ],
+          [
+            "raat 3, 4500",
+            "-0.13",
+            "ajeeb"
+          ]
+        ]
+      },
+      "caption": "0 se neeche matlab ajeeb."
+    },
+    {
+      "title": "Random forest se farq",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Random forest",
+            "icon": "vote",
+            "good": 0,
+            "lines": [
+              "label chahiye",
+              "achhe sawaal"
+            ]
+          },
+          {
+            "title": "Isolation forest",
+            "icon": "scissors",
+            "good": 0,
+            "lines": [
+              "label nahi",
+              "tukke wale kaat"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kahan kaam aata hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "rupee",
+              "warning"
+            ],
+            "join": "arrow",
+            "text": "Card ki chori"
+          },
+          {
+            "icons": [
+              "phone",
+              "warning"
+            ],
+            "join": "arrow",
+            "text": "Ajeeb login"
+          },
+          {
+            "icons": [
+              "machine",
+              "warning"
+            ],
+            "join": "arrow",
+            "text": "Machine kharab hone wali"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "model = IsolationForest(contamination=0.04)",
+            "kareeb 4% ajeeb"
+          ],
+          [
+            "model.fit_predict(X)",
+            "1 aam, -1 ajeeb"
+          ],
+          [
+            "model.decision_function(X)",
+            "kitna ajeeb, number mein"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Akela jaldi milta hai",
+      "figure": {
+        "type": "trick",
+        "icon": "scissors",
+        "say": "Akela jaldi kat-ta hai, bheed wala der se!",
+        "parts": [
+          [
+            "kaat",
+            "tukke se"
+          ],
+          [
+            "chhota raasta",
+            "ajeeb"
+          ],
+          [
+            "lamba raasta",
+            "aam"
+          ],
+          [
+            "-1",
+            "ajeeb ka nishaan"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Isolation Forest mein ajeeb point?",
+      "options": [
+        "Kam kaat mein alag ho jaata hai",
+        "Zyada kaat mein alag hota hai",
+        "Kabhi alag nahi hota"
+      ],
+      "why": "Woh bheed se door akela hota hai."
+    },
+    {
+      "text": "Label -1 ka matlab?",
+      "options": [
+        "Ajeeb",
+        "Aam",
+        "Error"
+      ],
+      "why": "1 aam, -1 ajeeb."
+    },
+    {
+      "text": "contamination badhaya toh?",
+      "options": [
+        "Zyada points ajeeb kahe jaayenge",
+        "Kam points",
+        "Koi farq nahi"
+      ],
+      "why": "Jhoothe alarm bhi badhte hain."
+    },
+    {
+      "text": "Ise label chahiye?",
+      "options": [
+        "Nahi",
+        "Haan",
+        "Sirf raat ko"
+      ],
+      "why": "Isliye unsupervised."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Card ka ajeeb kharcha",
+      "text": "-1 ka matlab ajeeb. Sirf data diya, yeh nahi bataya ki chori kaun si hai.",
+      "code": "import numpy as np\n\nrng = np.random.default_rng(3)\n# har row: kitne baje (0-24), kitna paisa (x100 rupaye)\nroz = np.column_stack([rng.normal(14, 2, 100), rng.normal(10, 3, 100)])\najeeb = np.array([[3, 45], [2, 9], [23, 40], [14, 50]])\nX = np.vstack([roz, ajeeb])            # aakhri 4 ajeeb hain\nfrom sklearn.ensemble import IsolationForest\n\nmodel = IsolationForest(contamination=0.04, random_state=0).fit(X)\nlabels = model.predict(X)\nprint(\"Ajeeb mile:\", np.where(labels == -1)[0].tolist())\nprint(\"Asli ajeeb: [100, 101, 102, 103]\")"
+    },
+    {
+      "id": "c2",
+      "title": "2. Kitna ajeeb?",
+      "text": "Score jitna chhota (minus mein), utna ajeeb.",
+      "code": "for naam, x in [(\"Dopahar, 1000 rupaye\", [14, 10]), (\"Raat 3 baje, 4500 rupaye\", [3, 45])]:\n    print(naam, \"-> score\", round(model.decision_function([x])[0], 2))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "contamination=0.1 kar do (random_state=0). Ab kitne points ajeeb (-1) nikle? answer mein rakho.",
+    "code": "import numpy as np\nfrom sklearn.ensemble import IsolationForest\n\nrng = np.random.default_rng(3)\n# har row: kitne baje (0-24), kitna paisa (x100 rupaye)\nroz = np.column_stack([rng.normal(14, 2, 100), rng.normal(10, 3, 100)])\najeeb = np.array([[3, 45], [2, 9], [23, 40], [14, 50]])\nX = np.vstack([roz, ajeeb])            # aakhri 4 ajeeb hain\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nfrom sklearn.ensemble import IsolationForest\n\nrng = np.random.default_rng(3)\n# har row: kitne baje (0-24), kitna paisa (x100 rupaye)\nroz = np.column_stack([rng.normal(14, 2, 100), rng.normal(10, 3, 100)])\najeeb = np.array([[3, 45], [2, 9], [23, 40], [14, 50]])\nX = np.vstack([roz, ajeeb])            # aakhri 4 ajeeb hain\n\nlabels = IsolationForest(contamination=0.1, random_state=0).fit_predict(X)\nanswer = (labels == -1).sum()\nprint(answer)",
+    "hints": [
+      "`contamination` batata hai ki data ka kitna hissa ajeeb maana jaaye. Zyada karoge toh zyada pakde jaayenge.",
+      "`IsolationForest(contamination=___, random_state=0).fit_predict(X)`, phir gino kitne `-1` hain."
+    ],
+    "success": "Ab kuch seedhe-saade kharche bhi pakde gaye: yeh jhoothe alarm hain.",
+    "tolerance": 0.5,
+    "answer": 11
+  }
+}

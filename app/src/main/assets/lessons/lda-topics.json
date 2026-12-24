@@ -1,0 +1,388 @@
+{
+  "id": 220,
+  "title": "LDA: khabar kis baare mein hai?",
+  "cards": [
+    {
+      "title": "Bina padhe chhaanto",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "text",
+              "text"
+            ],
+            "join": "",
+            "text": "Dher saari khabrein"
+          },
+          {
+            "icons": [
+              "eye"
+            ],
+            "join": "",
+            "text": "Shabd dekho: run, wicket..."
+          },
+          {
+            "icons": [
+              "group"
+            ],
+            "join": "",
+            "text": "Jo shabd saath aate hain, ek topic"
+          },
+          {
+            "icons": [
+              "label"
+            ],
+            "join": "",
+            "text": "Naam do: khel"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Do topic mile",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Topic 0",
+            "icon": "vote",
+            "good": 0,
+            "lines": [
+              "vote",
+              "sarkar",
+              "neta",
+              "chunav"
+            ]
+          },
+          {
+            "title": "Topic 1",
+            "icon": "trophy",
+            "good": 0,
+            "lines": [
+              "match",
+              "cricket",
+              "run",
+              "team"
+            ]
+          }
+        ]
+      },
+      "caption": "Kisi ne 'khel' ya 'chunav' nahi bataya. Shabdon ka saath dekha bas."
+    },
+    {
+      "title": "Har khabar ka mishran",
+      "figure": {
+        "type": "heat",
+        "headers": [
+          "chunav",
+          "khel"
+        ],
+        "rows": [
+          {
+            "name": "khabar 1",
+            "values": [
+              9,
+              91
+            ]
+          },
+          {
+            "name": "khabar 4",
+            "values": [
+              90,
+              10
+            ]
+          },
+          {
+            "name": "khabar 7",
+            "values": [
+              51,
+              49
+            ]
+          }
+        ]
+      },
+      "caption": "% mein. Aakhri khabar mein cricket bhi, neta bhi: aadha-aadha."
+    },
+    {
+      "title": "Ek khabar = topics ka sharbat",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "51%",
+            "chunav"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "49%",
+            "khel"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "khabar 7",
+            "dono"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "Har shabd ko koi topic de do"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Is khabar mein kaun sa topic zyada?"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Yeh shabd kis topic mein zyada?"
+          },
+          {
+            "icons": [
+              "shuffle"
+            ],
+            "join": "",
+            "text": "Dono dekh kar topic badlo"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Baar-baar, jab tak tik na jaaye"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Pehle shabdon ki ginti",
+      "figure": {
+        "type": "heat",
+        "headers": [
+          "cricket",
+          "run",
+          "vote",
+          "neta"
+        ],
+        "rows": [
+          {
+            "name": "khabar 1",
+            "values": [
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "khabar 4",
+            "values": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "khabar 7",
+            "values": [
+              1,
+              0,
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "caption": "CountVectorizer yeh table banata hai. Shabdon ka order nahi dekhta, sirf ginti."
+    },
+    {
+      "title": "Naam se dhokha",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Is lesson ka LDA",
+            "icon": "text",
+            "good": 0,
+            "lines": [
+              "Latent Dirichlet Allocation",
+              "topics dhoondta hai"
+            ]
+          },
+          {
+            "title": "Doosra LDA",
+            "icon": "fork",
+            "good": 0,
+            "lines": [
+              "Linear Discriminant Analysis",
+              "supervised hai"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kab achha, kab nahi?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Achha",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "lambe, bahut saare text",
+              "kya chal raha hai, jaldi jaano"
+            ]
+          },
+          {
+            "title": "Mushkil",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "bahut chhote message",
+              "kitne topic, tum batao"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "X = CountVectorizer().fit_transform(khabar)",
+            "shabd gino"
+          ],
+          [
+            "lda = LatentDirichletAllocation(n_components=2).fit(X)",
+            "2 topic dhoondo"
+          ],
+          [
+            "lda.transform(X)",
+            "har khabar ka mishran"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Shabdon ki dosti",
+      "figure": {
+        "type": "trick",
+        "icon": "text",
+        "say": "Jo shabd saath ghoomein, wahi ek topic!",
+        "parts": [
+          [
+            "topic",
+            "saath aane wale shabd"
+          ],
+          [
+            "khabar",
+            "topics ka mishran"
+          ],
+          [
+            "ginti",
+            "order nahi, count"
+          ],
+          [
+            "naam",
+            "hum dete hain"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "LDA mein ek khabar mein kitne topic ho sakte hain?",
+      "options": [
+        "Ek se zyada, mishran",
+        "Sirf ek",
+        "Ek bhi nahi"
+      ],
+      "why": "Jaise 51% chunav, 49% khel."
+    },
+    {
+      "text": "LDA shabdon ka kya dekhta hai?",
+      "options": [
+        "Kaun se shabd saath aate hain",
+        "Shabd ki spelling",
+        "Shabd ka rang"
+      ],
+      "why": "Saath aane se topic banta hai."
+    },
+    {
+      "text": "CountVectorizer kya karta hai?",
+      "options": [
+        "Har shabd ki ginti ki table",
+        "Text ka anuvaad",
+        "Text mitata hai"
+      ],
+      "why": "Model ko number chahiye."
+    },
+    {
+      "text": "Topic ka naam kaun rakhta hai?",
+      "options": [
+        "Hum, shabd dekh kar",
+        "LDA",
+        "CountVectorizer"
+      ],
+      "why": "Model sirf shabd deta hai."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Topics khud dhoondo",
+      "text": "Kisi ne nahi bataya ki kaun si khabar khel ki hai. Shabdon se pata chala.",
+      "code": "import numpy as np\nfrom sklearn.decomposition import LatentDirichletAllocation\nfrom sklearn.feature_extraction.text import CountVectorizer\n\nkhabar = [\"cricket match jeeta run wicket\", \"wicket run cricket team match\", \"team match khel run cricket\",\n          \"chunav vote neta sarkar\", \"sarkar neta vote rally chunav\", \"rally vote sarkar chunav neta\",\n          \"cricket team neta match vote sarkar\"]\nvec = CountVectorizer()\nX = vec.fit_transform(khabar)\nshabd = vec.get_feature_names_out()\n\nlda = LatentDirichletAllocation(n_components=2, random_state=0, max_iter=50).fit(X)\nfor i, topic in enumerate(lda.components_):\n    print(\"Topic\", i, \"->\", [str(shabd[j]) for j in topic.argsort()[::-1][:4]])"
+    },
+    {
+      "id": "c2",
+      "title": "2. Ek khabar, do topic",
+      "text": "Aakhri khabar mein cricket bhi hai, neta bhi.",
+      "code": "for text, mix in zip(khabar, lda.transform(X)):\n    print((mix * 100).round().astype(int).tolist(), \"%\", text[:28])"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Nayi khabar 'cricket run match team' ka sabse bada topic kitne chance (0 se 1) ka hai? answer mein rakho.",
+    "code": "import numpy as np\nfrom sklearn.decomposition import LatentDirichletAllocation\nfrom sklearn.feature_extraction.text import CountVectorizer\n\nkhabar = [\"cricket match jeeta run wicket\", \"wicket run cricket team match\", \"team match khel run cricket\",\n          \"chunav vote neta sarkar\", \"sarkar neta vote rally chunav\", \"rally vote sarkar chunav neta\",\n          \"cricket team neta match vote sarkar\"]\nvec = CountVectorizer()\nX = vec.fit_transform(khabar)\nshabd = vec.get_feature_names_out()\n\nlda = LatentDirichletAllocation(n_components=2, random_state=0, max_iter=50).fit(X)\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nfrom sklearn.decomposition import LatentDirichletAllocation\nfrom sklearn.feature_extraction.text import CountVectorizer\n\nkhabar = [\"cricket match jeeta run wicket\", \"wicket run cricket team match\", \"team match khel run cricket\",\n          \"chunav vote neta sarkar\", \"sarkar neta vote rally chunav\", \"rally vote sarkar chunav neta\",\n          \"cricket team neta match vote sarkar\"]\nvec = CountVectorizer()\nX = vec.fit_transform(khabar)\nshabd = vec.get_feature_names_out()\n\nlda = LatentDirichletAllocation(n_components=2, random_state=0, max_iter=50).fit(X)\n\nanswer = lda.transform(vec.transform([\"cricket run match team\"])).max()\nprint(answer)",
+    "hints": [
+      "Nayi khabar ko pehle usi `vec` se ginti mein badlo, phir `lda.transform` se topics ka chance lo.",
+      "`lda.transform(vec.transform([___]))` do chance deta hai. Bada wala `.max()` hai."
+    ],
+    "success": "Model ko kaafi yakeen hai ki yeh khel ki khabar hai.",
+    "tolerance": 0.005,
+    "answer": 0.89848
+  }
+}

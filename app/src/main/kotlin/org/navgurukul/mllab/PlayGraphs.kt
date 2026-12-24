@@ -124,7 +124,7 @@ fun ThresholdPlay(f: Figure.Threshold) = Column(Modifier.fillMaxWidth(), Arrange
     var percent by rememberSaveable { mutableIntStateOf(50) }
     val threshold = percent / 100.0
     val c = Counts.of(f.scores, f.actual, threshold)
-    val words = "${c.caught} beemar pakde, ${c.missed} chhoot gaye, ${c.falseAlarm} jhoothe alarm"
+    val words = "${c.caught} beemar pakde, ${c.missed} chhoot gaye, ${c.falseAlarm} ${if (c.falseAlarm == 1) "jhootha" else "jhoothe"} alarm"
     Canvas(Modifier.fillMaxWidth().height(110.dp).semantics { contentDescription = "Har dot ek insaan. $words" }) {
         val side = 12.dp.toPx()
         fun px(score: Double) = (side + score * (size.width - side * 2)).toFloat()

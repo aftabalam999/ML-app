@@ -3,8 +3,47 @@
   "title": "Data: features aur label",
   "cards": [
     {
+      "title": "Dost se ghar ki keemat poochho",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "home",
+              "question"
+            ],
+            "join": "arrow",
+            "text": "Tum: yeh ghar kitne ka hoga?"
+          },
+          {
+            "icons": [
+              "ruler"
+            ],
+            "join": "",
+            "text": "Dost: size kitna hai?"
+          },
+          {
+            "icons": [
+              "bed"
+            ],
+            "join": "",
+            "text": "Dost: kamre kitne hain?"
+          },
+          {
+            "icons": [
+              "rupee"
+            ],
+            "join": "",
+            "text": "Tab woh keemat bolta hai"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Dost ne jo poocha woh features hain. Jo bataya woh label hai."
+    },
+    {
       "title": "Data ek table hai",
-      "text": "Supervised learning ka data ek table hota hai. Har row ek example hai, yahan ek ghar. Jin columns se hum andaza lagate hain unhe features kehte hain. Jis column ka andaza lagana hai use label kehte hain.",
+      "text": "Har row ek ghar. Jinse andaza lagta hai woh features, jiska andaza lagana hai woh label.",
       "figure": {
         "type": "table",
         "headers": [
@@ -44,8 +83,65 @@
       "caption": "Rang wala column label (y) hai. Baaki teen columns features (X) hain."
     },
     {
+      "title": "Row ek ghar, column ek baat",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Row",
+            "icon": "home",
+            "good": 0,
+            "lines": [
+              "ek example",
+              "ek poora ghar"
+            ]
+          },
+          {
+            "title": "Column",
+            "icon": "ruler",
+            "good": 0,
+            "lines": [
+              "ek feature",
+              "sab gharon ka size"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "X aur y ko alag karo",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "X (features)",
+            "cells": [
+              "800",
+              "2",
+              "10"
+            ],
+            "tops": [
+              "size",
+              "kamre",
+              "umar"
+            ]
+          },
+          {
+            "name": "y (label)",
+            "cells": [
+              "30"
+            ],
+            "tops": [
+              "keemat"
+            ]
+          }
+        ]
+      },
+      "caption": "Pehla ghar. X model ko diya jaata hai, y woh cheez hai jo model ko batani hai."
+    },
+    {
       "title": "X aur y",
-      "text": "Features ko X aur label ko y likhne ka rivaaj hai. X hamesha table hota hai, chahe feature ek hi ho. Isiliye ek ghar ke liye bhi [[1000]] likhte hain, do bracket ke saath.",
+      "text": "Features ko X, label ko y likhte hain.",
       "figure": {
         "type": "flow",
         "steps": [
@@ -54,6 +150,86 @@
           "y (label)"
         ]
       }
+    },
+    {
+      "title": "Do bracket kyun?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "[[1000]]",
+            "icon": "table",
+            "good": 1,
+            "lines": [
+              "ek row wala table",
+              "model ise samajhta hai"
+            ]
+          },
+          {
+            "title": "[1000]",
+            "icon": "list",
+            "good": -1,
+            "lines": [
+              "bas ek list",
+              "model error dega"
+            ]
+          }
+        ]
+      },
+      "caption": "X hamesha table hota hai, chahe ghar ek hi ho."
+    },
+    {
+      "title": "Kaun sa feature kaam ka?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Kaam ka",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "size",
+              "kamre",
+              "jagah"
+            ]
+          },
+          {
+            "title": "Bekaar",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "ghar ka number plate",
+              "malik ka naam"
+            ]
+          }
+        ]
+      },
+      "caption": "Socho: kya is cheez se jawab badalta hai?"
+    },
+    {
+      "title": "Label kabhi feature mein mat daalo",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "exam",
+              "hidden"
+            ],
+            "join": "arrow",
+            "text": "Imtihaan mein jawab pehle se dikh jaaye..."
+          },
+          {
+            "icons": [
+              "result",
+              "brain"
+            ],
+            "join": "not",
+            "text": "...toh seekha kuch nahi"
+          }
+        ]
+      },
+      "caption": "Agar keemat hi X mein daal di toh model bas use copy karega."
     },
     {
       "title": "Features alag-alag naap par hote hain",
@@ -79,6 +255,32 @@
         "Kitne features hain, aur kaun sa label hai?",
         "Kya koi value khaali ya ajeeb hai?"
       ]
+    },
+    {
+      "title": "X puchhta hai, y batata hai",
+      "figure": {
+        "type": "trick",
+        "icon": "label",
+        "say": "X hai eXam ka sawaal, y hai Yeh raha jawab!",
+        "parts": [
+          [
+            "X",
+            "features: jo pata hai"
+          ],
+          [
+            "y",
+            "label: jo batana hai"
+          ],
+          [
+            "row",
+            "ek example"
+          ],
+          [
+            "column",
+            "ek feature"
+          ]
+        ]
+      }
     }
   ],
   "quiz": [

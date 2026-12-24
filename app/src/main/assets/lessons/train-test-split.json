@@ -3,12 +3,91 @@
   "title": "Train aur test: model ka imtihaan",
   "cards": [
     {
+      "title": "Exam ka paper leak ho gaya!",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "exam",
+              "eye"
+            ],
+            "join": "arrow",
+            "text": "Student ne wahi sawaal pehle dekh liye"
+          },
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "100 mein 100 aaye"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Kya usne sach mein seekha?"
+          },
+          {
+            "icons": [
+              "exam",
+              "brain"
+            ],
+            "join": "arrow",
+            "text": "Naya paper do, tab pata chalega"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
       "title": "Model ka imtihaan",
-      "text": "Agar model ko usi data par jaanchein jis par usne seekha, toh woh hamesha achha dikhega. Yeh waise hi hai jaise exam mein wahi sawaal aayein jo class mein hal karaye the."
+      "text": "Jis data se seekha, usi par jaancha toh score jhootha achha dikhega.",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Wahi sawaal",
+            "icon": "parrot",
+            "good": -1,
+            "lines": [
+              "ratta bhi chal jaayega",
+              "score par bharosa nahi"
+            ]
+          },
+          {
+            "title": "Naye sawaal",
+            "icon": "brain",
+            "good": 1,
+            "lines": [
+              "samajh chahiye",
+              "asli score"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "20 ghar, do dher",
+      "figure": {
+        "type": "crowd",
+        "icon": "home",
+        "groups": [
+          [
+            "15",
+            "train: seekhne ke liye"
+          ],
+          [
+            "5",
+            "test: chhupa kar rakhe"
+          ]
+        ]
+      }
     },
     {
       "title": "Data ke do hisse",
-      "text": "Isliye data ko baant dete hain. Train hisse par model seekhta hai. Test hissa chhupa kar rakhte hain aur aakhir mein us par jaanchte hain.",
+      "text": "Train se seekho. Test chhupa kar rakho, aakhir mein jaancho.",
       "figure": {
         "type": "split",
         "rows": [
@@ -32,6 +111,66 @@
       "caption": "test_size=0.25 ka matlab: chauthai data test ke liye."
     },
     {
+      "title": "Baantne se pehle phento",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Phent kar",
+            "icon": "shuffle",
+            "good": 1,
+            "lines": [
+              "har tarah ke ghar",
+              "dono dher mein"
+            ]
+          },
+          {
+            "title": "Bina phente",
+            "icon": "list",
+            "good": -1,
+            "lines": [
+              "chhote ghar train mein",
+              "bade ghar test mein"
+            ]
+          }
+        ]
+      },
+      "caption": "Taash ki tarah. train_test_split yeh khud kar deta hai."
+    },
+    {
+      "title": "X aur y saath-saath bante hain",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "X_train",
+            "cells": [
+              "15 ghar"
+            ]
+          },
+          {
+            "name": "y_train",
+            "cells": [
+              "15 keematein"
+            ]
+          },
+          {
+            "name": "X_test",
+            "cells": [
+              "5 ghar"
+            ]
+          },
+          {
+            "name": "y_test",
+            "cells": [
+              "5 keematein"
+            ]
+          }
+        ]
+      },
+      "caption": "Sawaal X mein, jawab y mein. Isliye chaar dabbe milte hain."
+    },
+    {
       "title": "Asli score test wala hai",
       "figure": {
         "type": "bars",
@@ -45,6 +184,52 @@
         ]
       },
       "caption": "Is lesson ke model ka score. Dono paas-paas hain, yaani model rat nahi raha."
+    },
+    {
+      "title": "Score kaise padhein",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Dono achhe",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "train 0.98",
+              "test 0.98",
+              "model seekh gaya"
+            ]
+          },
+          {
+            "title": "Train achha, test kharab",
+            "icon": "parrot",
+            "good": -1,
+            "lines": [
+              "model ne rat liya"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25)",
+            "chaar dabbe, chauthai test"
+          ],
+          [
+            "model.fit(X_train, y_train)",
+            "sirf train se seekho"
+          ],
+          [
+            "model.score(X_test, y_test)",
+            "chhupe hue data par number"
+          ]
+        ]
+      }
     },
     {
       "title": "Yaad rakho",
@@ -61,6 +246,32 @@
         "random_state dene se har baar wahi batwara hota hai.",
         "Aam taur par 20 se 30% data test mein rakhte hain."
       ]
+    },
+    {
+      "title": "Paper leak mat karo",
+      "figure": {
+        "type": "trick",
+        "icon": "lock",
+        "say": "Train class hai, test exam: exam ka paper pehle mat dikhao!",
+        "parts": [
+          [
+            "train",
+            "class ki padhai"
+          ],
+          [
+            "test",
+            "chhupa hua exam"
+          ],
+          [
+            "test score",
+            "asli marks"
+          ],
+          [
+            "random_state",
+            "har baar wahi batwara"
+          ]
+        ]
+      }
     }
   ],
   "quiz": [

@@ -3,8 +3,46 @@
   "title": "Logistic regression: haan ya na",
   "cards": [
     {
+      "title": "Baarish hogi ya nahi?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "wave"
+            ],
+            "join": "",
+            "text": "Badal dekhe"
+          },
+          {
+            "icons": [
+              "calculator"
+            ],
+            "join": "",
+            "text": "Chance socha: 80%"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "50% se zyada?"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Haan: chhaata le lo"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Logistic regression yahi karta hai: pehle chance, phir haan ya na."
+    },
+    {
       "title": "Ab jawab ek group hai",
-      "text": "Yahan har dot ek student hai. Neeche padhai ke ghante hain. Upar wale dots pass hue, neeche wale fail.",
+      "text": "Har dot ek student. Upar wale pass, neeche wale fail.",
       "figure": {
         "type": "scatter",
         "x": [
@@ -49,8 +87,176 @@
       "caption": "Beech mein thodi gadbad hai: 5 ghante wala pass hua, 6 ghante wala fail."
     },
     {
+      "title": "Seedhi line kyun nahi?",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "y": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "xLabel": "ghante",
+        "yLabel": "pass (1) ya fail (0)",
+        "fit": "line",
+        "group": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "names": [
+          "fail",
+          "pass"
+        ]
+      },
+      "caption": "Seedhi line 0 se neeche aur 1 se upar bhi chali jaati hai. Chance -10% ya 120% nahi ho sakta."
+    },
+    {
+      "title": "S jaisa curve hamesha 0 aur 1 ke beech",
+      "figure": {
+        "type": "lines",
+        "x": [
+          0.0,
+          0.5,
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0,
+          4.5,
+          5.0,
+          5.5,
+          6.0,
+          6.5,
+          7.0,
+          7.5,
+          8.0,
+          8.5,
+          9.0,
+          9.5,
+          10.0,
+          10.5,
+          11.0
+        ],
+        "curves": [
+          {
+            "name": "pass hone ka chance",
+            "y": [
+              0.007,
+              0.011,
+              0.017,
+              0.026,
+              0.04,
+              0.062,
+              0.094,
+              0.14,
+              0.204,
+              0.288,
+              0.389,
+              0.5,
+              0.611,
+              0.712,
+              0.796,
+              0.86,
+              0.906,
+              0.938,
+              0.96,
+              0.974,
+              0.983,
+              0.989,
+              0.993
+            ]
+          }
+        ],
+        "xLabel": "ghante",
+        "yLabel": "chance",
+        "dotX": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "dotY": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "low": -0.1,
+        "high": 1.1
+      },
+      "caption": "Isi lesson ke model ka curve. Kam ghante: 0 ke paas. Zyada ghante: 1 ke paas. Beech mein tezi se chadhta hai."
+    },
+    {
+      "title": "Andar ke do kadam",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "ghante x w + b",
+            "score, koi bhi number"
+          ],
+          [
+            "→",
+            ""
+          ],
+          [
+            "S curve",
+            "daba do"
+          ],
+          [
+            "→",
+            ""
+          ],
+          [
+            "0 se 1",
+            "chance"
+          ]
+        ]
+      }
+    },
+    {
       "title": "Score se probability",
-      "text": "Model pehle ek seedhi line jaisa score banata hai. Phir yeh S jaisa curve us score ko 0 aur 1 ke beech ki probability mein badal deta hai.",
+      "text": "Yeh curve kisi bhi score ko 0 aur 1 ke beech daba deta hai.",
       "figure": {
         "type": "sigmoid"
       },
@@ -78,12 +284,157 @@
       "caption": "Pass hone ka chance, % mein. Yeh numbers is lesson ke model se aaye hain."
     },
     {
+      "title": "Faisle ki had",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "down",
+              "no"
+            ],
+            "join": "arrow",
+            "text": "Chance 0.5 se kam: fail"
+          },
+          {
+            "icons": [
+              "flat",
+              "question"
+            ],
+            "join": "arrow",
+            "text": "0.5 ke paas: model pakka nahi"
+          },
+          {
+            "icons": [
+              "up",
+              "yes"
+            ],
+            "join": "arrow",
+            "text": "0.5 se zyada: pass"
+          }
+        ]
+      },
+      "caption": "5.5 ghante ke aas-paas chance 50% hota hai. Wahi faisle ki line hai."
+    },
+    {
+      "title": "Naam se dhokha mat khao",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Linear regression",
+            "icon": "ruler",
+            "good": 0,
+            "lines": [
+              "jawab: number",
+              "82 marks"
+            ]
+          },
+          {
+            "title": "Logistic regression",
+            "icon": "fork",
+            "good": 0,
+            "lines": [
+              "jawab: group",
+              "pass ya fail"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kahan kaam aata hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "mail",
+              "spam"
+            ],
+            "join": "arrow",
+            "text": "Spam hai ya nahi"
+          },
+          {
+            "icons": [
+              "doctor",
+              "sick"
+            ],
+            "join": "arrow",
+            "text": "Bimari hai ya nahi"
+          },
+          {
+            "icons": [
+              "rupee",
+              "question"
+            ],
+            "join": "arrow",
+            "text": "Loan lautega ya nahi"
+          },
+          {
+            "icons": [
+              "bag",
+              "question"
+            ],
+            "join": "arrow",
+            "text": "Customer kharidega ya nahi"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "model = LogisticRegression().fit(X, y)",
+            "seekho"
+          ],
+          [
+            "model.predict([[7]])",
+            "sirf faisla: 0 ya 1"
+          ],
+          [
+            "model.predict_proba([[7]])",
+            "fail aur pass, dono ka chance"
+          ]
+        ]
+      }
+    },
+    {
       "title": "Yaad rakho",
       "points": [
         "Naam mein regression hai, par yeh classification ka model hai.",
         "predict() group batata hai, predict_proba() chance batata hai.",
         "Chance 50% ke paas ho toh model khud pakka nahi hai."
       ]
+    },
+    {
+      "title": "S se Switch",
+      "figure": {
+        "type": "trick",
+        "icon": "bolt",
+        "say": "Seedhi line ko S mein modo: neeche off, upar on!",
+        "parts": [
+          [
+            "S curve",
+            "switch: 0 se 1"
+          ],
+          [
+            "0.5",
+            "switch ka beech"
+          ],
+          [
+            "predict",
+            "on ya off"
+          ],
+          [
+            "predict_proba",
+            "kitna pakka on"
+          ]
+        ]
+      }
     }
   ],
   "quiz": [

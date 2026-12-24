@@ -3,8 +3,48 @@
   "title": "Naive Bayes: chance ka hisaab",
   "cards": [
     {
+      "title": "Jasoos ka hisaab",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "mail",
+              "search"
+            ],
+            "join": "arrow",
+            "text": "Naya message aaya"
+          },
+          {
+            "icons": [
+              "gift",
+              "warning"
+            ],
+            "join": "arrow",
+            "text": "'free' likha hai: shak badha"
+          },
+          {
+            "icons": [
+              "link",
+              "warning"
+            ],
+            "join": "arrow",
+            "text": "Link bhi hai: shak aur badha"
+          },
+          {
+            "icons": [
+              "spam"
+            ],
+            "join": "",
+            "text": "Sab suraag jod kar: spam!"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
       "title": "Chance ka hisaab",
-      "text": "Naive Bayes train data se seekhta hai ki har group mein values kaisi hoti hain. Naye message ke liye woh poochta hai: aisi values kis group mein zyada milti hain?",
+      "text": "Naye message jaisi values kis group mein zyada milti hain?",
       "figure": {
         "type": "scatter",
         "x": [
@@ -59,6 +99,35 @@
       "caption": "Neele dots aam messages hain, narangi spam. ? wala naya message hai."
     },
     {
+      "title": "Har suraag ka wazan",
+      "text": "Jasoos ne purane messages dekh kar seekha ki kaun sa suraag kahan milta hai.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "suraag",
+          "aam message",
+          "spam"
+        ],
+        "rows": [
+          [
+            "'free'",
+            "kam",
+            "bahut"
+          ],
+          [
+            "link",
+            "kam",
+            "zyada"
+          ],
+          [
+            "dost ka naam",
+            "aksar",
+            "kam"
+          ]
+        ]
+      }
+    },
+    {
       "title": "Model ne kya seekha",
       "figure": {
         "type": "table",
@@ -82,6 +151,159 @@
       }
     },
     {
+      "title": "Do pahaadi",
+      "text": "Har group ki apni pahaadi hai. Jahan pahaadi oonchi, wahan us group mein woh value aam hai.",
+      "figure": {
+        "type": "lines",
+        "x": [
+          -1.0,
+          -0.75,
+          -0.5,
+          -0.25,
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0,
+          1.25,
+          1.5,
+          1.75,
+          2.0,
+          2.25,
+          2.5,
+          2.75,
+          3.0,
+          3.25,
+          3.5,
+          3.75,
+          4.0,
+          4.25,
+          4.5,
+          4.75,
+          5.0,
+          5.25,
+          5.5,
+          5.75,
+          6.0,
+          6.25,
+          6.5,
+          6.75,
+          7.0
+        ],
+        "curves": [
+          {
+            "name": "aam message",
+            "y": [
+              0.009,
+              0.035,
+              0.108,
+              0.259,
+              0.484,
+              0.704,
+              0.798,
+              0.704,
+              0.484,
+              0.259,
+              0.108,
+              0.035,
+              0.009,
+              0.002,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "spam",
+            "y": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.001,
+              0.001,
+              0.003,
+              0.007,
+              0.014,
+              0.026,
+              0.047,
+              0.078,
+              0.122,
+              0.178,
+              0.241,
+              0.307,
+              0.364,
+              0.403,
+              0.417,
+              0.403,
+              0.364,
+              0.307,
+              0.241,
+              0.178,
+              0.122,
+              0.078,
+              0.047,
+              0.026,
+              0.014,
+              0.007,
+              0.003,
+              0.001,
+              0.001
+            ]
+          }
+        ],
+        "xLabel": "'free' kitni baar",
+        "yLabel": "kitna aam hai",
+        "low": 0
+      },
+      "caption": "2 par dekho: narangi (spam) pahaadi neeli se upar hai. Isliye suraag spam ki taraf jaata hai."
+    },
+    {
+      "title": "Suraag kaise judte hain",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "'free' ka chance",
+            "suraag 1"
+          ],
+          [
+            "x",
+            ""
+          ],
+          [
+            "link ka chance",
+            "suraag 2"
+          ],
+          [
+            "x",
+            ""
+          ],
+          [
+            "group ka chance",
+            "pehle se kitna aam"
+          ]
+        ]
+      },
+      "caption": "Dono groups ke liye yeh nikaalo. Jo bada, wahi jawab."
+    },
+    {
       "title": "Naye message ka faisla",
       "figure": {
         "type": "bars",
@@ -98,12 +320,116 @@
       "caption": "2 'free' aur 1 link wale message ke liye chance, % mein."
     },
     {
+      "title": "Naive matlab bhola",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Bhola jasoos",
+            "icon": "person",
+            "good": 0,
+            "lines": [
+              "har suraag alag maanta hai",
+              "hisaab aasaan aur tez"
+            ]
+          },
+          {
+            "title": "Sachchai",
+            "icon": "people",
+            "good": 0,
+            "lines": [
+              "'free' aur link aksar saath aate hain",
+              "par phir bhi kaam chal jaata hai"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kahan kaam aata hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "mail",
+              "spam"
+            ],
+            "join": "arrow",
+            "text": "Spam alag karna"
+          },
+          {
+            "icons": [
+              "book",
+              "group"
+            ],
+            "join": "arrow",
+            "text": "Khabar kis vishay ki hai"
+          },
+          {
+            "icons": [
+              "text",
+              "well"
+            ],
+            "join": "arrow",
+            "text": "Review achha hai ya bura"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "model = GaussianNB().fit(X, y)",
+            "har group ki pahaadi seekho"
+          ],
+          [
+            "model.theta_",
+            "har pahaadi ka beech (average)"
+          ],
+          [
+            "model.predict_proba([[2, 1]])",
+            "dono groups ka chance"
+          ]
+        ]
+      }
+    },
+    {
       "title": "Yaad rakho",
       "points": [
         "'Naive' isliye ki woh features ko ek doosre se alag maanta hai.",
         "Yeh bahut tez hai aur kam data mein bhi chal jaata hai.",
         "Spam pakadne mein yeh barson se use hota aaya hai."
       ]
+    },
+    {
+      "title": "Bhola jasoos",
+      "figure": {
+        "type": "trick",
+        "icon": "search",
+        "say": "Bhola jasoos suraag ginta hai, unka rishta nahi dekhta!",
+        "parts": [
+          [
+            "Naive",
+            "bhola: suraag alag-alag"
+          ],
+          [
+            "Bayes",
+            "chance ka hisaab"
+          ],
+          [
+            "suraag",
+            "features"
+          ],
+          [
+            "faisla",
+            "jiska chance zyada"
+          ]
+        ]
+      }
     }
   ],
   "quiz": [

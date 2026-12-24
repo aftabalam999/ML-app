@@ -6,7 +6,19 @@ import org.json.JSONObject
 /** A picture inside a lesson card. The lesson file holds only its data; Figures.kt draws it. */
 sealed interface Figure {
     /** Dots, coloured by [group] (0 or 1). [fit] is "line", "curve" (a square term too) or "": worked out from the dots. */
-    data class Scatter(val points: Points, val group: List<Int>, val fit: String, val mark: Pair<Double, Double>?, val xLabel: String, val yLabel: String) : Figure
+    data class Scatter(
+        val points: Points, val group: List<Int>, val fit: String, val mark: Pair<Double, Double>?, val xLabel: String, val yLabel: String,
+        /** A line given by the lesson instead of the best one. */
+        val line: Line? = null,
+        /** Also draw each dot's distance from the line: "" (no), "miss" or "square". */
+        val misses: String = "",
+        /** Half the height of a coloured road along the line, or 0. */
+        val band: Double = 0.0,
+        /** An upright line that cuts the picture in two, as a tree's question does. */
+        val cutX: Double? = null,
+        /** Names of group 0 and 1, shown under the picture. */
+        val names: List<String> = emptyList(),
+    ) : Figure
     data class Bars(val labels: List<String>, val values: List<Double>, val highlight: Int) : Figure
     data class Flow(val steps: List<String>) : Figure
     /** Rows of one bar cut into parts, such as train and test. A part's kind is "train", "test" or "rest". */
@@ -21,6 +33,33 @@ sealed interface Figure {
     }
     /** The S-shaped curve that turns a score into a probability. */
     data object Sigmoid : Figure
+
+    // Words shown as pictures (Visuals.kt). An icon is a name from Icons.kt.
+    /** A small comic: numbered panels, each with one to three icons and a few words. */
+    data class Story(val panels: List<Panel>, val numbered: Boolean) : Figure {
+        /** [join] goes between the icons: "arrow", "plus", "not" or "". */
+        data class Panel(val icons: List<String>, val join: String, val text: String)
+    }
+    /** Two things side by side. [good]: 1 for a tick, -1 for a cross, 0 for neither. */
+    data class Compare(val sides: List<Side>) : Figure {
+        data class Side(val title: String, val icon: String, val good: Int, val lines: List<String>)
+    }
+    /** A formula in coloured blocks, each with its meaning below. A part without a label is a sign such as + or =. */
+    data class Formula(val parts: List<Pair<String, String>>) : Figure
+    /** Values in boxes behind a name tag, as Python keeps them. */
+    data class Boxes(val rows: List<Row>) : Figure {
+        data class Row(val name: String, val cells: List<String>, val tops: List<String>, val mark: Int)
+    }
+    /** Code line by line, each with what it does. */
+    data class CodeNotes(val rows: List<Pair<String, String>>) : Figure
+    /** Curves over the same x, with optional dots and marked places on them. */
+    data class Lines(val x: List<Double>, val curves: List<Pair<String, List<Double>>>, val dots: Points?, val marks: List<Pair<Double, Double>>, val xLabel: String, val yLabel: String, val low: Double?, val high: Double?) : Figure
+    /** Layers of neurons, joined. */
+    data class Network(val layers: List<Int>, val names: List<String>) : Figure
+    /** A crowd: so many icons of each kind. */
+    data class Crowd(val icon: String, val groups: List<Pair<Int, String>>) : Figure
+    /** How to remember the lesson: one line to say aloud, and what each piece of it stands for. */
+    data class Trick(val icon: String, val say: String, val parts: List<Pair<String, String>>) : Figure
 
     // Pictures to play with (PlayGraphs.kt).
     /** Two groups of dots; the learner places a new one and picks K. [names] are the groups. */
@@ -37,6 +76,8 @@ sealed interface Figure {
                 Points(o.getJSONArray("x").doubles(), o.getJSONArray("y").doubles()),
                 o.optJSONArray("group")?.let { a -> List(a.length()) { a.getInt(it) } }.orEmpty(),
                 o.optString("fit"), o.optJSONArray("mark")?.let { it.getDouble(0) to it.getDouble(1) }, o.optString("xLabel"), o.optString("yLabel"),
+                o.optJSONArray("line")?.let { Line(it.getDouble(0), it.getDouble(1)) }, o.optString("misses"), o.optDouble("band", 0.0),
+                o.optDouble("cutX").takeIf { it.isFinite() }, o.optJSONArray("names")?.strings().orEmpty(),
             ).takeIf { it.points.x.size == it.points.y.size && it.points.x.size >= 2 }
             "bars" -> Bars(o.getJSONArray("labels").strings(), o.getJSONArray("values").doubles(), o.optInt("highlight", -1)).takeIf { it.labels.size == it.values.size }
             "flow" -> Flow(o.getJSONArray("steps").strings())
@@ -50,6 +91,20 @@ sealed interface Figure {
                 Points(o.getJSONArray("x").doubles(), o.getJSONArray("y").doubles()), o.getJSONArray("group").doubles().map { it.toInt() }, o.getJSONArray("names").strings(),
                 o.getJSONArray("mark").let { it.getDouble(0) to it.getDouble(1) }, o.optString("xLabel"), o.optString("yLabel"),
             )
+            "story" -> Story(o.getJSONArray("panels").objects().map { Story.Panel(it.getJSONArray("icons").strings(), it.optString("join"), it.getString("text")) }, o.optBoolean("numbered"))
+            "compare" -> Compare(o.getJSONArray("sides").objects().map { Compare.Side(it.getString("title"), it.getString("icon"), it.optInt("good"), it.getJSONArray("lines").strings()) })
+            "formula" -> Formula(o.getJSONArray("parts").pairs())
+            "boxes" -> Boxes(o.getJSONArray("rows").objects().map { Boxes.Row(it.optString("name"), it.getJSONArray("cells").strings(), it.optJSONArray("tops")?.strings().orEmpty(), it.optInt("mark", -1)) })
+            "code" -> CodeNotes(o.getJSONArray("rows").pairs())
+            "lines" -> Lines(
+                o.getJSONArray("x").doubles(), o.getJSONArray("curves").objects().map { it.optString("name") to it.getJSONArray("y").doubles() },
+                o.optJSONArray("dotX")?.let { Points(it.doubles(), o.getJSONArray("dotY").doubles()) },
+                o.optJSONArray("marks")?.let { a -> List(a.length()) { a.getJSONArray(it).let { m -> m.getDouble(0) to m.getDouble(1) } } }.orEmpty(),
+                o.optString("xLabel"), o.optString("yLabel"), o.optDouble("low").takeIf { it.isFinite() }, o.optDouble("high").takeIf { it.isFinite() },
+            )
+            "network" -> Network(o.getJSONArray("layers").doubles().map { it.toInt() }, o.getJSONArray("names").strings())
+            "crowd" -> Crowd(o.getString("icon"), o.getJSONArray("groups").pairs().map { (count, name) -> count.toInt() to name })
+            "trick" -> Trick(o.getString("icon"), o.getString("say"), o.getJSONArray("parts").pairs())
             "degree" -> Degree(Points(o.getJSONArray("x").doubles(), o.getJSONArray("y").doubles()), Points(o.getJSONArray("testX").doubles(), o.getJSONArray("testY").doubles()))
             "threshold" -> Threshold(o.getJSONArray("scores").doubles(), o.getJSONArray("actual").doubles().map { it.toInt() })
             else -> null
@@ -57,6 +112,7 @@ sealed interface Figure {
 
         private fun node(o: JSONObject): Tree.Node = Tree.Node(o.getString("text"), o.optJSONObject("yes")?.let(::node), o.optJSONObject("no")?.let(::node))
         private fun JSONArray.doubles() = List(length()) { getDouble(it) }
+        private fun JSONArray.pairs() = List(length()) { getJSONArray(it).let { p -> p.getString(0) to p.getString(1) } }
         private fun JSONArray.strings() = List(length()) { getString(it) }
         private fun JSONArray.objects() = List(length()) { getJSONObject(it) }
     }

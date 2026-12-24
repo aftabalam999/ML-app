@@ -3,8 +3,47 @@
   "title": "Overfitting aur underfitting",
   "cards": [
     {
+      "title": "Teen students",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Aalsi",
+            "icon": "sleep",
+            "good": -1,
+            "lines": [
+              "kuch nahi padha",
+              "class mein fail",
+              "exam mein fail"
+            ]
+          },
+          {
+            "title": "Rattu",
+            "icon": "parrot",
+            "good": -1,
+            "lines": [
+              "sab rat liya",
+              "class mein 100",
+              "exam mein fail"
+            ]
+          },
+          {
+            "title": "Samajhdar",
+            "icon": "brain",
+            "good": 1,
+            "lines": [
+              "pattern samjha",
+              "class mein achha",
+              "exam mein achha"
+            ]
+          }
+        ]
+      },
+      "caption": "Aalsi = underfitting, rattu = overfitting, samajhdar = sahi model."
+    },
+    {
       "title": "Underfitting: model bahut seedha",
-      "text": "Model itna seedha hai ki data ka pattern pakad hi nahi pata. Train aur test, dono par kharab.",
+      "text": "Pattern pakda hi nahi. Train aur test, dono par kharab.",
       "figure": {
         "type": "scatter",
         "x": [
@@ -74,7 +113,7 @@
     },
     {
       "title": "Overfitting: model ne rat liya",
-      "text": "Bahut tedha model train data ka shor bhi rat leta hai. Train par bahut achha, test par bahut kharab.",
+      "text": "Model ne shor bhi rat liya. Train par hero, test par zero.",
       "figure": {
         "type": "table",
         "headers": [
@@ -102,6 +141,38 @@
         "mark": 2
       },
       "caption": "Degree 9 ka train error sabse kam hai, par test error 917 hai. Yeh numbers is lesson ke code se aaye hain."
+    },
+    {
+      "title": "Kapde ka naap",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person",
+              "empty"
+            ],
+            "join": "",
+            "text": "Bahut dheela: underfit"
+          },
+          {
+            "icons": [
+              "person",
+              "yes"
+            ],
+            "join": "",
+            "text": "Sahi naap: good fit"
+          },
+          {
+            "icons": [
+              "person",
+              "lock"
+            ],
+            "join": "",
+            "text": "Itna tight ki sirf ek hi pose mein aaye: overfit"
+          }
+        ]
+      }
     },
     {
       "title": "Khud khelo: degree badhao",
@@ -164,6 +235,58 @@
       "caption": "Neele dots se model seekhta hai. Narangi ghere test ke dots hain, jo usne kabhi nahi dekhe."
     },
     {
+      "title": "Dono error ek saath",
+      "text": "Upar wale khel ke hi numbers. Train error girta rehta hai, par test error neeche ja kar phir chadh jaata hai.",
+      "figure": {
+        "type": "lines",
+        "x": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "curves": [
+          {
+            "name": "train error",
+            "y": [
+              6.96,
+              6.316,
+              0.642,
+              0.64,
+              0.582,
+              0.559,
+              0.483,
+              0.423,
+              0.086
+            ]
+          },
+          {
+            "name": "test error",
+            "y": [
+              8.893,
+              10.199,
+              2.129,
+              2.136,
+              2.555,
+              2.806,
+              2.759,
+              3.597,
+              9.68
+            ]
+          }
+        ],
+        "xLabel": "degree",
+        "yLabel": "",
+        "low": 0
+      },
+      "caption": "Jahan test error sabse neeche ho, wahi ruko."
+    },
+    {
       "title": "Kaise pehchanein",
       "points": [
         "Train aur test, dono error dekho.",
@@ -171,6 +294,71 @@
         "Dono zyada: model bahut seedha hai.",
         "Sabse tedha model sabse achha nahi hota."
       ]
+    },
+    {
+      "title": "Ilaaj",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "table",
+              "up"
+            ],
+            "join": "arrow",
+            "text": "Zyada data lao"
+          },
+          {
+            "icons": [
+              "scissors",
+              "robot"
+            ],
+            "join": "arrow",
+            "text": "Model seedha karo"
+          },
+          {
+            "icons": [
+              "balance"
+            ],
+            "join": "",
+            "text": "Ridge ya Lasso lagao"
+          },
+          {
+            "icons": [
+              "hidden",
+              "exam"
+            ],
+            "join": "arrow",
+            "text": "Hamesha test par jaancho"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Rattu tota",
+      "figure": {
+        "type": "trick",
+        "icon": "parrot",
+        "say": "Rattu tota class ka hero, exam mein zero!",
+        "parts": [
+          [
+            "underfit",
+            "aalsi: dono mein fail"
+          ],
+          [
+            "overfit",
+            "tota: train hero, test zero"
+          ],
+          [
+            "sahi model",
+            "samajhdar: dono mein pass"
+          ],
+          [
+            "kaise pakdein",
+            "train aur test ka farq dekho"
+          ]
+        ]
+      }
     }
   ],
   "quiz": [

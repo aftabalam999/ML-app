@@ -24,7 +24,7 @@ import java.io.File
 /** Draws the cards of every lesson at the width of a small phone. Pictures go to app/build/screens/cards, to look through. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w360dp-h2200dp-mdpi")
+@Config(sdk = [35], qualifiers = "w360dp-h9000dp-mdpi")
 class CardsTest {
     @get:Rule val rule = createAndroidComposeRule<ComponentActivity>()
 

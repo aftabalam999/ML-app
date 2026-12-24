@@ -3,8 +3,47 @@
   "title": "SVM: sabse chaudi sadak",
   "cards": [
     {
+      "title": "Do gaon ke beech sadak",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "home",
+              "home"
+            ],
+            "join": "",
+            "text": "Do gaon hain: seb aur santra"
+          },
+          {
+            "icons": [
+              "road"
+            ],
+            "join": "",
+            "text": "Beech mein sadak banani hai"
+          },
+          {
+            "icons": [
+              "ruler"
+            ],
+            "join": "",
+            "text": "Jitni chaudi ho sake"
+          },
+          {
+            "icons": [
+              "person",
+              "gate"
+            ],
+            "join": "arrow",
+            "text": "Kinare ke ghar sadak ko rokte hain"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
       "title": "Sabse chaudi sadak",
-      "text": "Do groups ko alag karne wali kai lines ho sakti hain. SVM woh line chunta hai jo dono groups se sabse door ho, yaani dono ke beech sabse chaudi sadak banaye.",
+      "text": "Line kahin bhi kheench sakte ho. Sabse achhi kaun si?",
       "figure": {
         "type": "scatter",
         "x": [
@@ -49,8 +88,116 @@
       "caption": "Neele dots seb, narangi santre. Line in dono ke beech ki khaali jagah mein banti hai."
     },
     {
+      "title": "Patli sadak: kaam chalega, par khatra",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          150,
+          170,
+          140,
+          160,
+          130,
+          120,
+          140,
+          110,
+          150,
+          130
+        ],
+        "y": [
+          2,
+          3,
+          1,
+          2,
+          3,
+          7,
+          8,
+          6,
+          9,
+          7
+        ],
+        "xLabel": "wazan (gram)",
+        "yLabel": "khurdurapan",
+        "line": [
+          0.05,
+          -0.2
+        ],
+        "band": 0.7,
+        "group": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "names": [
+          "seb",
+          "santra"
+        ]
+      },
+      "caption": "Line dono ko alag karti hai, par santron ke bahut paas hai. Naya santra thoda idhar-udhar hua toh galat gaon mein."
+    },
+    {
+      "title": "SVM ki sadak: sabse chaudi",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          150,
+          170,
+          140,
+          160,
+          130,
+          120,
+          140,
+          110,
+          150,
+          130
+        ],
+        "y": [
+          2,
+          3,
+          1,
+          2,
+          3,
+          7,
+          8,
+          6,
+          9,
+          7
+        ],
+        "xLabel": "wazan (gram)",
+        "yLabel": "khurdurapan",
+        "line": [
+          0.05,
+          -1.5
+        ],
+        "band": 2.0,
+        "group": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "names": [
+          "seb",
+          "santra"
+        ]
+      },
+      "caption": "Beech ki line faisla hai, hari patti sadak hai. Yeh isi lesson ke model se aayi hai. Kinare par teen phal hain."
+    },
+    {
       "title": "Support vectors",
-      "text": "Sadak ke kinare wale examples ko support vectors kehte hain. Line sirf inhi par tiki hoti hai.",
+      "text": "Sadak ke kinare khade examples. Line sirf inhi par tiki hai.",
       "figure": {
         "type": "table",
         "headers": [
@@ -79,8 +226,32 @@
       "caption": "Is data mein sirf yeh 3 examples line tay karte hain. Baaki 7 hata do toh bhi line wahi rahegi."
     },
     {
+      "title": "Baaki phal hata do, sadak wahi",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "gate",
+              "yes"
+            ],
+            "join": "arrow",
+            "text": "Kinare wale 3 hatao: sadak badal jaayegi"
+          },
+          {
+            "icons": [
+              "home",
+              "road"
+            ],
+            "join": "not",
+            "text": "Door wale 7 hatao: kuch nahi badlega"
+          }
+        ]
+      }
+    },
+    {
       "title": "Jab seedhi line kaam na kare",
-      "text": "Kabhi ek group beech mein hota hai aur doosra uske charon taraf. Seedhi line unhe alag nahi kar sakti.",
+      "text": "Ek group beech mein, doosra charon taraf: seedhi line fail.",
       "figure": {
         "type": "bars",
         "labels": [
@@ -96,12 +267,126 @@
       "caption": "Gol ghere wale data par accuracy. 'rbf' kernel line ko tedha hone deta hai."
     },
     {
+      "title": "Kernel ka jaadu",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "target"
+            ],
+            "join": "",
+            "text": "Ek group beech mein, doosra charon taraf"
+          },
+          {
+            "icons": [
+              "ruler",
+              "target"
+            ],
+            "join": "not",
+            "text": "Zameen par koi seedhi line nahi"
+          },
+          {
+            "icons": [
+              "mountain",
+              "up"
+            ],
+            "join": "arrow",
+            "text": "Beech walon ko upar utha do"
+          },
+          {
+            "icons": [
+              "layers",
+              "yes"
+            ],
+            "join": "arrow",
+            "text": "Ab seedha kaagaz beech se nikal jaata hai"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "'rbf' kernel kuch aisa hi karta hai: data ko naye dhang se dekhta hai jahan alag karna aasaan ho."
+    },
+    {
+      "title": "C: kitna sakht guard",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "C chhota",
+            "icon": "door",
+            "good": 0,
+            "lines": [
+              "sadak chaudi",
+              "kuch galti maaf"
+            ]
+          },
+          {
+            "title": "C bada",
+            "icon": "lock",
+            "good": 0,
+            "lines": [
+              "sadak patli",
+              "galti ki chhoot kam, ratne ka khatra"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "SVC(kernel=\"linear\")",
+            "seedhi sadak"
+          ],
+          [
+            "SVC(kernel=\"rbf\")",
+            "mudne wali sadak"
+          ],
+          [
+            "model.support_vectors_",
+            "sadak ke kinare kaun khada hai"
+          ]
+        ]
+      }
+    },
+    {
       "title": "Yaad rakho",
       "points": [
         "kernel=\"linear\" seedhi line, kernel=\"rbf\" tedhi line.",
         "SVM ko scaling chahiye.",
         "Chhote aur beech ke size ke data par yeh achha chalta hai."
       ]
+    },
+    {
+      "title": "Sabse chaudi sadak",
+      "figure": {
+        "type": "trick",
+        "icon": "road",
+        "say": "SVM = Sabse Vishaal Marg: do gaon ke beech sabse chaudi sadak!",
+        "parts": [
+          [
+            "S V M",
+            "Sabse Vishaal Marg"
+          ],
+          [
+            "support vector",
+            "kinare ke khambe"
+          ],
+          [
+            "margin",
+            "sadak ki chaudai"
+          ],
+          [
+            "kernel",
+            "seedhi na bane toh modo"
+          ]
+        ]
+      },
+      "text": "Line kahin bhi kheench sakte ho. Sabse achhi kaun si?"
     }
   ],
   "quiz": [

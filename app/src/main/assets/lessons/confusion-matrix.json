@@ -3,8 +3,94 @@
   "title": "Confusion matrix, precision aur recall",
   "cards": [
     {
+      "title": "100 log, 5 beemar",
+      "text": "Ek aalsi model sabko 'theek' bol deta hai.",
+      "figure": {
+        "type": "crowd",
+        "icon": "person",
+        "groups": [
+          [
+            "95",
+            "theek"
+          ],
+          [
+            "5",
+            "beemar"
+          ]
+        ]
+      },
+      "caption": "95 sahi, 5 galat: accuracy 95%. Par jinhe dhoondna tha, woh paanchon chhoot gaye!"
+    },
+    {
       "title": "Accuracy dhokha de sakti hai",
-      "text": "Maano 100 logon mein 5 beemar hain. Model sabko 'theek' bol de toh accuracy 95% hai, jabki usne ek bhi beemar nahi pakda."
+      "text": "95% sunne mein achha hai, par kaam ka nahi.",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Accuracy",
+            "icon": "trophy",
+            "good": 0,
+            "lines": [
+              "95%",
+              "wah!"
+            ]
+          },
+          {
+            "title": "Beemar pakde",
+            "icon": "sick",
+            "good": -1,
+            "lines": [
+              "5 mein se 0",
+              "kisi kaam ka nahi"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Chaar tarah ke nateeje",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Sahi pakda",
+            "icon": "sick",
+            "good": 1,
+            "lines": [
+              "beemar tha",
+              "beemar bola"
+            ]
+          },
+          {
+            "title": "Sahi chhoda",
+            "icon": "well",
+            "good": 1,
+            "lines": [
+              "theek tha",
+              "theek bola"
+            ]
+          },
+          {
+            "title": "Jhootha alarm",
+            "icon": "warning",
+            "good": -1,
+            "lines": [
+              "theek tha",
+              "beemar bola"
+            ]
+          },
+          {
+            "title": "Chhoot gaya",
+            "icon": "hidden",
+            "good": -1,
+            "lines": [
+              "beemar tha",
+              "theek bola"
+            ]
+          }
+        ]
+      }
     },
     {
       "title": "Chaar ginti",
@@ -32,6 +118,40 @@
       "caption": "7 sahi chhode, 2 sahi pakde, 1 galat pakda (false alarm), aur 2 beemar chhoot gaye."
     },
     {
+      "title": "Naam aasaan kar lo",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "asli",
+          "model",
+          "naam"
+        ],
+        "rows": [
+          [
+            "beemar",
+            "beemar",
+            "TP: sahi pakda"
+          ],
+          [
+            "theek",
+            "theek",
+            "TN: sahi chhoda"
+          ],
+          [
+            "theek",
+            "beemar",
+            "FP: jhootha alarm"
+          ],
+          [
+            "beemar",
+            "theek",
+            "FN: chhoot gaya"
+          ]
+        ]
+      },
+      "caption": "T = True (model sahi), F = False (model galat). P aur N: model ne kya bola."
+    },
+    {
       "title": "Precision aur recall",
       "figure": {
         "type": "table",
@@ -55,8 +175,63 @@
       }
     },
     {
+      "title": "Jaal se machhli",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Precision",
+            "icon": "target",
+            "good": 0,
+            "lines": [
+              "jaal mein jo aaya",
+              "usme kitni machhli, kitna kachra?"
+            ]
+          },
+          {
+            "title": "Recall",
+            "icon": "wave",
+            "good": 0,
+            "lines": [
+              "talaab ki saari machhliyon mein se",
+              "kitni jaal mein aayi?"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "F1: dono ka taal-mel",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "0.67",
+            "precision"
+          ],
+          [
+            "&",
+            ""
+          ],
+          [
+            "0.5",
+            "recall"
+          ],
+          [
+            "→",
+            ""
+          ],
+          [
+            "0.57",
+            "F1"
+          ]
+        ]
+      },
+      "caption": "F1 tabhi achha hota hai jab dono achhe hon. Ek bhi kharab ho toh F1 gir jaata hai."
+    },
+    {
       "title": "Khud khelo: had badlo",
-      "text": "Model har insaan ko 0 se 1 ka score deta hai. Had (threshold) se upar score ho toh woh 'beemar' bolta hai. Had 0.5 par wahi ginti hai jo upar table mein thi.",
+      "text": "Model har insaan ko 0 se 1 ka score deta hai. Had (threshold) se upar ho toh 'beemar'.",
       "figure": {
         "type": "threshold",
         "scores": [
@@ -110,6 +285,83 @@
         "Beemari jaise maamlon mein recall zyada zaroori hai.",
         "Spam jaise maamlon mein precision: achha mail spam mein na jaaye."
       ]
+    },
+    {
+      "title": "Kab kis par dhyan do",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "doctor",
+              "sick"
+            ],
+            "join": "arrow",
+            "text": "Bimari: koi chhoote nahi. Recall"
+          },
+          {
+            "icons": [
+              "mail",
+              "spam"
+            ],
+            "join": "arrow",
+            "text": "Spam: achha mail na jaaye. Precision"
+          },
+          {
+            "icons": [
+              "balance"
+            ],
+            "join": "",
+            "text": "Dono zaroori: F1"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "confusion_matrix(actual, guess)",
+            "chaaron ginti"
+          ],
+          [
+            "precision_score(actual, guess)",
+            "bola, toh kitna sahi"
+          ],
+          [
+            "recall_score(actual, guess)",
+            "tha, toh kitna pakda"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Jaal aur talaab",
+      "figure": {
+        "type": "trick",
+        "icon": "wave",
+        "say": "Precision jaal ko dekhe, Recall poore talaab ko!",
+        "parts": [
+          [
+            "Precision",
+            "P = Pakde hue mein kitne sahi"
+          ],
+          [
+            "Recall",
+            "R = Reh kitne gaye?"
+          ],
+          [
+            "jhootha alarm",
+            "precision girata hai"
+          ],
+          [
+            "chhoot gaya",
+            "recall girata hai"
+          ]
+        ]
+      }
     }
   ],
   "quiz": [

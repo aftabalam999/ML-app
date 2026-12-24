@@ -3,8 +3,83 @@
   "title": "Linear regression",
   "cards": [
     {
-      "title": "Dots ke beech se ek line",
-      "text": "Linear regression dots ke beech se ek seedhi line kheenchta hai. Yahan har dot ek ghar hai: neeche size, upar keemat. Line mil jaaye toh kisi bhi size ke ghar ki keemat ka andaza lag sakta hai.",
+      "title": "Kahani: Asha ko ghar bechna hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "home",
+              "question"
+            ],
+            "join": "arrow",
+            "text": "Asha ka ghar 1400 sq ft ka hai. Keemat kya rakhe?"
+          },
+          {
+            "icons": [
+              "city",
+              "search"
+            ],
+            "join": "arrow",
+            "text": "Usne 10 bike hue ghar dekhe"
+          },
+          {
+            "icons": [
+              "ruler",
+              "rupee"
+            ],
+            "join": "arrow",
+            "text": "Bada ghar, zyada keemat: pattern dikha"
+          },
+          {
+            "icons": [
+              "chart",
+              "rupee"
+            ],
+            "join": "arrow",
+            "text": "Pattern ki line se keemat nikal aayi"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Kadam 1: ghar ko dot banao",
+      "text": "Har ghar ek dot hai. Daayein jao toh ghar bada, upar jao toh mehenga.",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          500,
+          700,
+          850,
+          1000,
+          1150,
+          1300,
+          1500,
+          1700,
+          1900,
+          2100
+        ],
+        "y": [
+          22,
+          27,
+          36,
+          38,
+          47,
+          49,
+          60,
+          64,
+          75,
+          80
+        ],
+        "xLabel": "size (sq ft)",
+        "yLabel": "keemat (lakh)"
+      },
+      "caption": "Dots upar ki taraf ja rahe hain: size badha, keemat badhi."
+    },
+    {
+      "title": "Kadam 2: koi bhi line kheencho",
+      "text": "Yeh line andaze se kheenchi hai. Laal lines dikhati hain ki har ghar par kitni galti hui.",
       "figure": {
         "type": "scatter",
         "x": [
@@ -33,9 +108,121 @@
         ],
         "xLabel": "size (sq ft)",
         "yLabel": "keemat (lakh)",
-        "fit": "line"
+        "line": [
+          0.02,
+          20
+        ],
+        "misses": "miss"
       },
-      "caption": "Hari line sabse achhi line hai: woh sab dots ke sabse paas se guzarti hai."
+      "caption": "Lambi laal line matlab badi galti."
+    },
+    {
+      "title": "Dots ke beech se ek line",
+      "text": "Wahi dots, ab sabse achhi line. Naye ghar ki keemat isi line se niklegi.",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          500,
+          700,
+          850,
+          1000,
+          1150,
+          1300,
+          1500,
+          1700,
+          1900,
+          2100
+        ],
+        "y": [
+          22,
+          27,
+          36,
+          38,
+          47,
+          49,
+          60,
+          64,
+          75,
+          80
+        ],
+        "xLabel": "size (sq ft)",
+        "yLabel": "keemat (lakh)",
+        "fit": "line",
+        "misses": "miss"
+      },
+      "caption": "Hari line sabse achhi line hai: ab laal galtiyan sabse chhoti hain."
+    },
+    {
+      "title": "Line ka formula",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "keemat",
+            "jo chahiye"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "slope",
+            "har sq ft par kitna"
+          ],
+          [
+            "x",
+            ""
+          ],
+          [
+            "size",
+            "ghar kitna bada"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "intercept",
+            "shuruaat"
+          ]
+        ]
+      },
+      "caption": "Slope kitni chadhai hai, intercept kahan se chadhna shuru kiya."
+    },
+    {
+      "title": "Slope seedhi ki chadhai hai",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Slope bada",
+            "icon": "up",
+            "good": 0,
+            "lines": [
+              "tez chadhai",
+              "size badhte hi keemat udti hai"
+            ]
+          },
+          {
+            "title": "Slope 0",
+            "icon": "flat",
+            "good": 0,
+            "lines": [
+              "samtal rasta",
+              "size se farq nahi padta"
+            ]
+          },
+          {
+            "title": "Slope minus",
+            "icon": "down",
+            "good": 0,
+            "lines": [
+              "dhalaan",
+              "badhne par keemat girti hai"
+            ]
+          }
+        ]
+      }
     },
     {
       "title": "Line ke do number",
@@ -62,8 +249,76 @@
       "caption": "keemat = slope x size + intercept. Model ka kaam bas yahi do number dhoondhna hai."
     },
     {
+      "title": "Hisaab karke dekho",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "0.0371 x 1000",
+            "37.1"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "2.62",
+            "intercept"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "39.7",
+            "lakh, 1000 sq ft ka ghar"
+          ]
+        ]
+      },
+      "caption": "Asli keemat 38 lakh thi. Andaza 1.7 lakh door: kaafi paas."
+    },
+    {
+      "title": "Line se jawab padhna",
+      "text": "1400 se seedha upar jao, line se milo, phir baayein jaa kar keemat padho.",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          500,
+          700,
+          850,
+          1000,
+          1150,
+          1300,
+          1500,
+          1700,
+          1900,
+          2100
+        ],
+        "y": [
+          22,
+          27,
+          36,
+          38,
+          47,
+          49,
+          60,
+          64,
+          75,
+          80
+        ],
+        "xLabel": "size (sq ft)",
+        "yLabel": "keemat (lakh)",
+        "fit": "line",
+        "mark": [
+          1400,
+          54.63
+        ]
+      },
+      "caption": "Asha ka ghar: kareeb 54.6 lakh."
+    },
+    {
       "title": "Error: line kitni galat hai",
-      "text": "Har ghar ke liye dekho ki line ka andaza asli keemat se kitna door hai. Us doori ka square karke sabka average nikalo. Ise MSE kehte hain. Error jitna chhota, line utni achhi.",
+      "text": "Har doori ka square karo, phir sabka average lo. Ise MSE kehte hain. Jitna chhota, utna achha.",
       "figure": {
         "type": "bars",
         "labels": [
@@ -79,12 +334,203 @@
       "caption": "Andaze wali line ka error 95.6 hai, sabse achhi line ka sirf 2.6."
     },
     {
+      "title": "Square kyun?",
+      "text": "Har galti par ek square banao. Chhoti galti ka square nanha, badi galti ka bahut bada.",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          500,
+          700,
+          850,
+          1000,
+          1150,
+          1300,
+          1500,
+          1700,
+          1900,
+          2100
+        ],
+        "y": [
+          22,
+          27,
+          36,
+          38,
+          47,
+          49,
+          60,
+          64,
+          75,
+          80
+        ],
+        "xLabel": "size (sq ft)",
+        "yLabel": "keemat (lakh)",
+        "line": [
+          0.02,
+          20
+        ],
+        "misses": "square"
+      },
+      "caption": "MSE in sab squares ka average hai. Model woh line chunta hai jisme squares sabse chhote hon."
+    },
+    {
+      "title": "Kab line dhokha deti hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "wave",
+              "ruler"
+            ],
+            "join": "not",
+            "text": "Data tedha ho toh seedhi line fail"
+          },
+          {
+            "icons": [
+              "warning",
+              "down"
+            ],
+            "join": "arrow",
+            "text": "Ek galat entry line ko kheench leti hai"
+          },
+          {
+            "icons": [
+              "ruler",
+              "question"
+            ],
+            "join": "arrow",
+            "text": "Data se bahut door ka andaza mat lagao"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Ek galat entry ka asar",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          500,
+          700,
+          850,
+          1000,
+          1150,
+          1300,
+          1500,
+          1700,
+          1900,
+          2100
+        ],
+        "y": [
+          22,
+          27,
+          36,
+          38,
+          47,
+          49,
+          60,
+          64,
+          75,
+          8
+        ],
+        "xLabel": "size (sq ft)",
+        "yLabel": "keemat (lakh)",
+        "fit": "line"
+      },
+      "caption": "Aakhri ghar 80 ki jagah 8 lakh likh diya. Poori line neeche jhuk gayi. Isliye data pehle saaf karo."
+    },
+    {
+      "title": "Kahan kaam aata hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "home",
+              "rupee"
+            ],
+            "join": "arrow",
+            "text": "Size se keemat"
+          },
+          {
+            "icons": [
+              "clock",
+              "exam"
+            ],
+            "join": "arrow",
+            "text": "Padhai se marks"
+          },
+          {
+            "icons": [
+              "shop",
+              "chart"
+            ],
+            "join": "arrow",
+            "text": "Vigyapan se bikri"
+          },
+          {
+            "icons": [
+              "car",
+              "clock"
+            ],
+            "join": "arrow",
+            "text": "Doori se time"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "model = LinearRegression()",
+            "khaali model lo"
+          ],
+          [
+            "model.fit(X, y)",
+            "sabse achhi line dhoondho"
+          ],
+          [
+            "model.predict([[1400]])",
+            "naye ghar ki keemat poochho"
+          ]
+        ]
+      }
+    },
+    {
       "title": "Ab tum karke dekho",
       "points": [
         "Dekho: line ko ungli se kheencho aur error ghatao.",
         "Samjho: dekho ki computer yeh kaam step by step kaise karta hai.",
         "Chalao: wahi kaam Python aur scikit-learn se karo."
       ]
+    },
+    {
+      "title": "Dhaaga aur keelein",
+      "figure": {
+        "type": "trick",
+        "icon": "ruler",
+        "say": "Dots keelein hain, line ek tana hua dhaaga: sab keelon ke beech se seedha!",
+        "parts": [
+          [
+            "Line",
+            "sab dots ke beech se"
+          ],
+          [
+            "Slope",
+            "kitni chadhai"
+          ],
+          [
+            "Intercept",
+            "kahan se shuru"
+          ],
+          [
+            "Error",
+            "dots se doori, square karke"
+          ]
+        ]
+      }
     }
   ],
   "quiz": [

@@ -3,30 +3,94 @@
   "title": "Dictionary",
   "cards": [
     {
-      "title": "Dictionary: naam se dhoondho",
-      "text": "List mein value number se milti hai. Dictionary mein har value ka ek naam hota hai, jise key kehte hain. Ek ghar ya ek student ki saari jaankari ek dictionary mein aa jaati hai.",
+      "title": "Dictionary ek almaari hai",
       "figure": {
-        "type": "table",
-        "headers": [
-          "key",
-          "value"
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "box"
+            ],
+            "join": "",
+            "text": "Bahut saare drawer"
+          },
+          {
+            "icons": [
+              "label"
+            ],
+            "join": "",
+            "text": "Har drawer par naam: size, city"
+          },
+          {
+            "icons": [
+              "key",
+              "door"
+            ],
+            "join": "arrow",
+            "text": "Naam bolo, wahi drawer khulta hai"
+          },
+          {
+            "icons": [
+              "gift"
+            ],
+            "join": "",
+            "text": "Andar ki value mil jaati hai"
+          }
         ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Dictionary: naam se dhoondho",
+      "text": "Ek ghar ki saari jaankari, har cheez apne naam ke saath.",
+      "figure": {
+        "type": "boxes",
         "rows": [
-          [
-            "size",
-            "1200"
-          ],
-          [
-            "rooms",
-            "3"
-          ],
-          [
-            "city",
-            "\"Pune\""
-          ]
+          {
+            "name": "house[\"size\"]",
+            "cells": [
+              "1200"
+            ]
+          },
+          {
+            "name": "house[\"rooms\"]",
+            "cells": [
+              "3"
+            ]
+          },
+          {
+            "name": "house[\"city\"]",
+            "cells": [
+              "\"Pune\""
+            ]
+          }
         ]
       },
-      "caption": "house[\"size\"] likhne par 1200 milta hai."
+      "caption": "Key drawer ka naam hai, value andar ki cheez. house[\"size\"] likhne par 1200 milta hai."
+    },
+    {
+      "title": "Phone ki contact list jaisi",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person",
+              "phone"
+            ],
+            "join": "arrow",
+            "text": "Naam dhoondte ho, number milta hai"
+          },
+          {
+            "icons": [
+              "key",
+              "gift"
+            ],
+            "join": "arrow",
+            "text": "Key do, value milti hai"
+          }
+        ]
+      }
     },
     {
       "title": "List ya dictionary?",
@@ -57,8 +121,28 @@
       }
     },
     {
+      "title": "Teen kaam jo roz karoge",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "house[\"size\"]",
+            "value dekho: 1200"
+          ],
+          [
+            "house[\"price\"] = 50",
+            "naya drawer jodo"
+          ],
+          [
+            "house[\"rooms\"] = 4",
+            "purani value badlo"
+          ]
+        ]
+      }
+    },
+    {
       "title": "Dictionaries ki list = table",
-      "text": "Jab har ghar ek dictionary ho aur aise kai ghar ek list mein hon, toh woh ek table ban jaata hai. Har row ek ghar, har column ek key.",
+      "text": "Kai dictionaries ek list mein: ban gaya table.",
       "figure": {
         "type": "table",
         "headers": [
@@ -82,12 +166,89 @@
       }
     },
     {
+      "title": "Table mein row aur column",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "home",
+              "table"
+            ],
+            "join": "arrow",
+            "text": "Ek dictionary = ek row = ek ghar"
+          },
+          {
+            "icons": [
+              "label",
+              "table"
+            ],
+            "join": "arrow",
+            "text": "Ek key = ek column = ek feature"
+          }
+        ]
+      }
+    },
+    {
+      "title": "KeyError se mat daro",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Sahi key",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "house[\"size\"]",
+              "1200 milta hai"
+            ]
+          },
+          {
+            "title": "Galat key",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "house[\"Size\"]",
+              "KeyError: aisi key nahi hai"
+            ]
+          }
+        ]
+      },
+      "caption": "Bade aur chhote akshar alag maane jaate hain."
+    },
+    {
       "title": "Yaad rakho",
       "points": [
         "Key ko quotes mein likhte hain: house[\"size\"].",
         "house[\"price\"] = 50 se nayi key jud jaati hai.",
         "Jo key hai hi nahi, use maangne par KeyError aata hai."
       ]
+    },
+    {
+      "title": "Naam wali almaari",
+      "figure": {
+        "type": "trick",
+        "icon": "key",
+        "say": "List number se khulti hai, dictionary naam se!",
+        "parts": [
+          [
+            "[ ]",
+            "list: number wali train"
+          ],
+          [
+            "{ }",
+            "dictionary: naam wali almaari"
+          ],
+          [
+            "key",
+            "drawer ka naam, quotes mein"
+          ],
+          [
+            "value",
+            "drawer ke andar ki cheez"
+          ]
+        ]
+      }
     }
   ],
   "quiz": [

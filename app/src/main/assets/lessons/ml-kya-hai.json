@@ -3,8 +3,49 @@
   "title": "Machine learning kya hai?",
   "cards": [
     {
+      "title": "Bachche ko aam kaise sikhate ho?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "fruit",
+              "eye"
+            ],
+            "join": "arrow",
+            "text": "Aam dikhate ho: yeh aam hai"
+          },
+          {
+            "icons": [
+              "fruit",
+              "repeat"
+            ],
+            "join": "arrow",
+            "text": "Alag-alag aam dikhate ho"
+          },
+          {
+            "icons": [
+              "brain"
+            ],
+            "join": "",
+            "text": "Bachcha khud pattern pakadta hai"
+          },
+          {
+            "icons": [
+              "fruit",
+              "yes"
+            ],
+            "join": "arrow",
+            "text": "Naya aam dekhte hi pehchaan leta hai"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Machine learning bhi aise hi hai: examples do, pattern computer pakadta hai."
+    },
+    {
       "title": "Rule likhna ya rule seekhna",
-      "text": "Aam program mein rule hum khud likhte hain. Machine learning mein hum rule nahi likhte. Hum computer ko examples dete hain, aur woh rule khud dhoondta hai.",
+      "text": "Hum examples dete hain, rule computer khud dhoondta hai.",
       "figure": {
         "type": "flow",
         "steps": [
@@ -16,8 +57,67 @@
       }
     },
     {
+      "title": "Do tareeke",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Aam program",
+            "icon": "code",
+            "good": 0,
+            "lines": [
+              "Tum rule likhte ho",
+              "Computer rule chalata hai"
+            ]
+          },
+          {
+            "title": "Machine learning",
+            "icon": "robot",
+            "good": 0,
+            "lines": [
+              "Tum examples dete ho",
+              "Computer rule dhoondta hai"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Rule likhna kab mushkil hai?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "mail",
+              "spam"
+            ],
+            "join": "",
+            "text": "Spam ke hazaar roop hain"
+          },
+          {
+            "icons": [
+              "fruit",
+              "eye"
+            ],
+            "join": "",
+            "text": "Aam ka rule likh kar dikhao!"
+          },
+          {
+            "icons": [
+              "home",
+              "rupee"
+            ],
+            "join": "",
+            "text": "Keemat kai cheezon par tiki hai"
+          }
+        ]
+      },
+      "caption": "Jahan rule likhna mushkil ho par examples bahut hon, wahan ML kaam aata hai."
+    },
+    {
       "title": "Supervised learning",
-      "text": "Supervised learning mein har example ke saath sahi jawab bhi hota hai. Yahan har dot ek student hai: usne kitne ghante padha aur kitne marks aaye. Model in dots se rule seekhta hai.",
+      "text": "Har dot ek student: kitne ghante padha, kitne marks aaye.",
       "figure": {
         "type": "scatter",
         "x": [
@@ -41,6 +141,30 @@
         "fit": "line"
       },
       "caption": "Hari line woh rule hai jo model ne dots se seekha. Is line se naye student ke marks ka andaza lagta hai."
+    },
+    {
+      "title": "Supervised matlab teacher ke saath",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "teacher",
+              "student"
+            ],
+            "join": "arrow",
+            "text": "Sawaal aur sahi jawab dono milte hain"
+          },
+          {
+            "icons": [
+              "question",
+              "brain"
+            ],
+            "join": "arrow",
+            "text": "Baad mein naye sawaal ka jawab khud"
+          }
+        ]
+      }
     },
     {
       "title": "Do tarah ke sawaal",
@@ -67,6 +191,76 @@
       "caption": "Is course mein tum dono seekhoge."
     },
     {
+      "title": "Kaun sa sawaal kis tarah ka?",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "sawaal",
+          "tarah"
+        ],
+        "rows": [
+          [
+            "Kal kitni garmi hogi?",
+            "Regression"
+          ],
+          [
+            "Yeh mail spam hai?",
+            "Classification"
+          ],
+          [
+            "Ghar kitne ka bikega?",
+            "Regression"
+          ],
+          [
+            "Student pass hoga?",
+            "Classification"
+          ]
+        ],
+        "mark": 1
+      },
+      "caption": "Poocho: jawab number hai ya group?"
+    },
+    {
+      "title": "Tum roz ML use karte ho",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "mail",
+              "spam"
+            ],
+            "join": "arrow",
+            "text": "Spam alag karna"
+          },
+          {
+            "icons": [
+              "car",
+              "clock"
+            ],
+            "join": "arrow",
+            "text": "Map: kitni der lagegi"
+          },
+          {
+            "icons": [
+              "shop",
+              "bag"
+            ],
+            "join": "arrow",
+            "text": "Yeh bhi pasand aayega"
+          },
+          {
+            "icons": [
+              "phone",
+              "text"
+            ],
+            "join": "arrow",
+            "text": "Keyboard agla shabd batata hai"
+          }
+        ]
+      }
+    },
+    {
       "title": "Har ML project ke kadam",
       "figure": {
         "type": "flow",
@@ -82,6 +276,36 @@
         "Model utna hi achha hota hai jitna uska data.",
         "Model ratta nahi, pattern seekhe, yahi asli kaam hai."
       ]
+    },
+    {
+      "title": "Dekho, seekho, batao",
+      "figure": {
+        "type": "trick",
+        "icon": "brain",
+        "say": "Examples dekho, pattern seekho, naya batao: D-S-B!",
+        "parts": [
+          [
+            "Dekho",
+            "data: sawaal aur sahi jawab"
+          ],
+          [
+            "Seekho",
+            "fit: model pattern pakadta hai"
+          ],
+          [
+            "Batao",
+            "predict: naye sawaal ka jawab"
+          ],
+          [
+            "Number?",
+            "regression"
+          ],
+          [
+            "Group?",
+            "classification"
+          ]
+        ]
+      }
     }
   ],
   "quiz": [

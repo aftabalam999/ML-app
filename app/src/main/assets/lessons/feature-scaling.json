@@ -3,8 +3,134 @@
   "title": "Feature scaling: sabko ek naap par laana",
   "cards": [
     {
+      "title": "Kilo aur gram ka jhagda",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "scale"
+            ],
+            "join": "",
+            "text": "Ek ne kaha: mera 5"
+          },
+          {
+            "icons": [
+              "scale"
+            ],
+            "join": "",
+            "text": "Doosre ne kaha: mera 4000"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "4000 bada hai na?"
+          },
+          {
+            "icons": [
+              "ruler",
+              "yes"
+            ],
+            "join": "arrow",
+            "text": "Nahi! 5 kilo, 4000 gram se zyada hai"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Naap alag ho toh number seedhe mat milao. Model bhi yahi galti karta hai."
+    },
+    {
       "title": "Bade number ki dadagiri",
-      "text": "Size hazaaron mein hota hai aur kamre 2 ya 3. Jo models doori naapte hain, unke liye bada number hi sab kuch ban jaata hai, aur kamron ka asar gum ho jaata hai."
+      "text": "Jo model doori naapte hain, unke liye bada number hi sab kuch ban jaata hai.",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Size",
+            "icon": "city",
+            "good": 0,
+            "lines": [
+              "800 se 2500",
+              "zor se bolta hai"
+            ]
+          },
+          {
+            "title": "Kamre",
+            "icon": "bed",
+            "good": 0,
+            "lines": [
+              "2 se 5",
+              "awaaz dab jaati hai"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Do ghar kitne door hain?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Size ka farq",
+            "icon": "ruler",
+            "good": 0,
+            "lines": [
+              "1500 - 1200",
+              "= 300"
+            ]
+          },
+          {
+            "title": "Kamron ka farq",
+            "icon": "bed",
+            "good": 0,
+            "lines": [
+              "5 - 2",
+              "= 3"
+            ]
+          }
+        ]
+      },
+      "caption": "300 ke saamne 3 gum ho gaya, jabki 3 kamre bahut bada farq hai."
+    },
+    {
+      "title": "Dadagiri dekho",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "size",
+          "kamre"
+        ],
+        "values": [
+          300,
+          3
+        ],
+        "highlight": 0
+      },
+      "caption": "Doori mein size ka hissa itna bada ki kamre dikhte hi nahi."
+    },
+    {
+      "title": "Scaling ka formula",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "value - average",
+            "2500 - 1600"
+          ],
+          [
+            "÷",
+            ""
+          ],
+          [
+            "failaav",
+            "values kitni bikhri hain"
+          ]
+        ]
+      },
+      "caption": "Average ghatao, phir failaav se bhaag do. 2500 sq ft ab 1.51 ban jaata hai."
     },
     {
       "title": "Scaling: sabko ek naap par lao",
@@ -53,6 +179,35 @@
       "caption": "Ab dono columns ek jaisi naap par hain."
     },
     {
+      "title": "0, plus aur minus ka matlab",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "down"
+            ],
+            "join": "",
+            "text": "Minus: average se chhota"
+          },
+          {
+            "icons": [
+              "flat"
+            ],
+            "join": "",
+            "text": "0: ekdum average"
+          },
+          {
+            "icons": [
+              "up"
+            ],
+            "join": "",
+            "text": "Plus: average se bada"
+          }
+        ]
+      }
+    },
+    {
       "title": "KNN par asar",
       "figure": {
         "type": "table",
@@ -74,6 +229,35 @@
       "caption": "Wahi ghar: 1250 sq ft, 5 kamre. Bina scaling ke model ne sirf size dekha."
     },
     {
+      "title": "Kise scaling chahiye?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Chahiye",
+            "icon": "ruler",
+            "good": 1,
+            "lines": [
+              "KNN",
+              "SVM",
+              "Neural network"
+            ]
+          },
+          {
+            "title": "Zaroorat nahi",
+            "icon": "tree",
+            "good": 0,
+            "lines": [
+              "Decision tree",
+              "Random forest",
+              "Boosting"
+            ]
+          }
+        ]
+      },
+      "caption": "Jo doori ya wazan se chalte hain unhe chahiye. Ped sirf 'bada ya chhota' poochte hain."
+    },
+    {
       "title": "Zaroori niyam",
       "figure": {
         "type": "flow",
@@ -87,6 +271,52 @@
         "Scaler ko test data par kabhi fit mat karo.",
         "KNN, SVM aur neural network ko scaling chahiye. Trees ko nahi."
       ]
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "scaler = StandardScaler()",
+            "naapne wala lo"
+          ],
+          [
+            "X_train = scaler.fit_transform(X_train)",
+            "train se average seekho aur badlo"
+          ],
+          [
+            "X_test = scaler.transform(X_test)",
+            "sirf badlo, dobara mat seekho"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Sab ek hi scale par",
+      "figure": {
+        "type": "trick",
+        "icon": "balance",
+        "say": "Kilo ko gram se mat ladao: pehle sabko ek taraazu par laao!",
+        "parts": [
+          [
+            "average 0",
+            "sab beech se shuru"
+          ],
+          [
+            "failaav 1",
+            "sab barabar phaile"
+          ],
+          [
+            "fit",
+            "sirf train par"
+          ],
+          [
+            "transform",
+            "train aur test, dono par"
+          ]
+        ]
+      }
     }
   ],
   "quiz": [

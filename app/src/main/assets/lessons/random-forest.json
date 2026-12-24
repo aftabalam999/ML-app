@@ -3,8 +3,47 @@
   "title": "Random forest: kai pedon ki rai",
   "cards": [
     {
+      "title": "Ek doctor ya kai doctor?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "doctor"
+            ],
+            "join": "",
+            "text": "Ek doctor ki rai galat ho sakti hai"
+          },
+          {
+            "icons": [
+              "doctor",
+              "doctor",
+              "doctor"
+            ],
+            "join": "",
+            "text": "Kai doctoron se poocha"
+          },
+          {
+            "icons": [
+              "vote"
+            ],
+            "join": "",
+            "text": "Sabne vote diya"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Zyada votes wali baat maani"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
       "title": "Kai pedon ki rai",
-      "text": "Random forest bahut saare ped banata hai. Har ped data ka thoda alag hissa aur thode alag features dekhta hai. Faisle ke waqt sab vote dete hain.",
+      "text": "Har ped thoda alag data dekhta hai. Faisle ke waqt sab vote dete hain.",
       "figure": {
         "type": "split",
         "rows": [
@@ -58,6 +97,83 @@
       "caption": "Teeno ped alag-alag bante hain. Yahan 2 vote Pass ke hain, 1 Fail ka, isliye jawab Pass."
     },
     {
+      "title": "Har ped alag kaise banta hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "table",
+              "shuffle"
+            ],
+            "join": "arrow",
+            "text": "Har ped ko data ka alag dher"
+          },
+          {
+            "icons": [
+              "eye",
+              "dice"
+            ],
+            "join": "arrow",
+            "text": "Har sawaal par thode hi features dikhte hain"
+          },
+          {
+            "icons": [
+              "tree",
+              "tree",
+              "tree"
+            ],
+            "join": "",
+            "text": "Isliye sab ped alag sochte hain"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Alag sochna hi taaqat hai",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Sab ek jaise",
+            "icon": "repeat",
+            "good": -1,
+            "lines": [
+              "ek galat toh sab galat",
+              "vote ka fayda nahi"
+            ]
+          },
+          {
+            "title": "Sab alag",
+            "icon": "forest",
+            "good": 1,
+            "lines": [
+              "galtiyan alag-alag",
+              "vote mein kat jaati hain"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Vote ginna",
+      "figure": {
+        "type": "crowd",
+        "icon": "tree",
+        "groups": [
+          [
+            "21",
+            "ped bole: pass"
+          ],
+          [
+            "9",
+            "ped bole: fail"
+          ]
+        ]
+      },
+      "caption": "Misaal: 30 mein se 21 ped 'pass' bole. Jungle ka jawab: pass."
+    },
+    {
       "title": "Ek ped ya jungle?",
       "figure": {
         "type": "bars",
@@ -92,12 +208,84 @@
       "caption": "Feature importance. Teeno ka jod 1 hota hai. Padhai ke ghante sabse zaroori nikle."
     },
     {
+      "title": "Classification aur regression, dono",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Group chahiye",
+            "icon": "vote",
+            "good": 0,
+            "lines": [
+              "ped vote dete hain",
+              "zyada vote jeeta"
+            ]
+          },
+          {
+            "title": "Number chahiye",
+            "icon": "calculator",
+            "good": 0,
+            "lines": [
+              "ped number dete hain",
+              "sabka average"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "RandomForestClassifier(n_estimators=30)",
+            "30 ped lagao"
+          ],
+          [
+            "forest.fit(X_train, y_train)",
+            "har ped apne dher se seekhe"
+          ],
+          [
+            "forest.feature_importances_",
+            "kaun sa feature kaam ka"
+          ]
+        ]
+      }
+    },
+    {
       "title": "Yaad rakho",
       "points": [
         "n_estimators pedon ki ginti hai.",
         "Zyada ped: nateeja zyada pakka, par time bhi zyada.",
         "Forest ko padhna ek ped jitna aasan nahi hota."
       ]
+    },
+    {
+      "title": "Panchayat",
+      "figure": {
+        "type": "trick",
+        "icon": "people",
+        "say": "Ek ped ki zid, jungle ki panchayat: vote se faisla!",
+        "parts": [
+          [
+            "random",
+            "har ped ka alag data"
+          ],
+          [
+            "forest",
+            "bahut saare ped"
+          ],
+          [
+            "vote",
+            "panchayat ka faisla"
+          ],
+          [
+            "n_estimators",
+            "kitne panch"
+          ]
+        ]
+      }
     }
   ],
   "quiz": [

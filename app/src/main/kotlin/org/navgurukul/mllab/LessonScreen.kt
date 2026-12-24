@@ -35,6 +35,8 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -98,7 +100,11 @@ fun LessonScreen(vm: LessonViewModel) {
                 Step.SEE -> Panel { See(vm) }
                 Step.UNDERSTAND -> Panel { Understand(vm) }
                 Step.READ -> {
-                    vm.lesson.cards.forEachIndexed { i, card -> CardView(card, Ink.tints[i % Ink.tints.size]) }
+                    // A dozen pictures at once would hold up a slow phone: the first few come now, the rest one per frame.
+                    val cards = vm.lesson.cards
+                    var ready by remember(vm.lesson.id) { mutableIntStateOf(3) }
+                    LaunchedEffect(vm.lesson.id) { while (ready < cards.size) withFrameNanos { ready++ } }
+                    cards.take(ready).forEachIndexed { i, card -> CardView(card, Ink.tints[i % Ink.tints.size]) }
                     MainButton(if (points != null) "Ab graph ke saath khelo" else "Ab chhota quiz") { go(step + 1) }
                 }
                 Step.QUIZ -> QuizStep(vm) { go(step + 1) }

@@ -64,6 +64,15 @@ fun FigureView(figure: Figure, description: String) {
         is Figure.Table -> TableView(figure)
         is Figure.Tree -> Box(Modifier.fillMaxWidth()) { NodeView(figure.root) }
         Figure.Sigmoid -> SigmoidView(modifier)
+        is Figure.Story -> StoryView(figure)
+        is Figure.Compare -> CompareView(figure)
+        is Figure.Formula -> FormulaView(figure)
+        is Figure.Boxes -> BoxesView(figure)
+        is Figure.CodeNotes -> CodeNotesView(figure)
+        is Figure.Lines -> LinesView(figure, modifier)
+        is Figure.Network -> NetworkView(figure, modifier)
+        is Figure.Crowd -> CrowdView(figure)
+        is Figure.Trick -> TrickView(figure)
         is Figure.Knn -> KnnPlay(figure)
         is Figure.Degree -> DegreePlay(figure)
         is Figure.Threshold -> ThresholdPlay(figure)
@@ -105,18 +114,40 @@ internal fun range(values: List<Double>): Pair<Double, Double> {
 }
 
 @Composable
-private fun ScatterView(f: Figure.Scatter, modifier: Modifier) {
+private fun ScatterView(f: Figure.Scatter, modifier: Modifier) = Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp)) {
     val measurer = rememberTextMeasurer()
     val p = f.points
     val (x0, x1) = range(p.x + listOfNotNull(f.mark?.first))
     val (y0, y1) = range(p.y + listOfNotNull(f.mark?.second))
-    val fit: ((Double) -> Double)? = when (f.fit) {
+    val fit: ((Double) -> Double)? = if (f.line != null) { x -> f.line.at(x) } else when (f.fit) {
         "line" -> p.bestLine().let { line -> { x: Double -> line.at(x) } }
         "curve" -> p.bestFit(2)
         else -> null
     }
     Canvas(modifier.height(200.dp)) {
         axes(measurer, f.xLabel, f.yLabel, x0, x1, y0, y1) { px, py ->
+            if (fit != null && f.band > 0) drawPath(
+                Path().apply {
+                    moveTo(px(x0), py(fit(x0) + f.band)); lineTo(px(x1), py(fit(x1) + f.band))
+                    lineTo(px(x1), py(fit(x1) - f.band)); lineTo(px(x0), py(fit(x0) - f.band)); close()
+                }, Ink.goodSoft,
+            )
+            f.cutX?.let { cut ->
+                drawRect(Ink.brandSoft, Offset(px(x0), 0f), Size(px(cut) - px(x0), size.height))
+                drawRect(Ink.accentSoft, Offset(px(cut), 0f), Size(size.width - px(cut), size.height))
+                drawLine(Ink.good, Offset(px(cut), 0f), Offset(px(cut), size.height), 3.dp.toPx())
+            }
+            if (fit != null && f.misses.isNotEmpty()) p.x.forEachIndexed { i, x ->
+                val dot = Offset(px(x), py(p.y[i]))
+                val end = Offset(px(x), py(fit(x)))
+                val side = kotlin.math.abs(end.y - dot.y)
+                if (f.misses == "square") {
+                    // Drawn to the side with room, so none is cut off.
+                    val left = if (px(x) + side > size.width - 10.dp.toPx()) px(x) - side else px(x)
+                    drawRect(Ink.miss.copy(alpha = 0.18f), Offset(left, minOf(dot.y, end.y)), Size(side, side))
+                    drawRect(Ink.miss, Offset(left, minOf(dot.y, end.y)), Size(side, side), style = Stroke(1.dp.toPx()))
+                } else drawLine(Ink.miss, dot, end, 2.5.dp.toPx())
+            }
             if (fit != null) {
                 val path = Path()
                 for (i in 0..48) {
@@ -127,12 +158,19 @@ private fun ScatterView(f: Figure.Scatter, modifier: Modifier) {
             }
             p.x.forEachIndexed { i, x -> drawCircle(group(f.group.getOrElse(i) { 0 }), 5.5.dp.toPx(), Offset(px(x), py(p.y[i]))) }
             f.mark?.let { (x, y) ->
+                // How to read an answer off the line: up from x, then across to y.
+                if (fit != null) {
+                    val dashes = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx()))
+                    drawLine(Ink.miss, Offset(px(x), py(y0)), Offset(px(x), py(y)), 1.5.dp.toPx(), pathEffect = dashes)
+                    drawLine(Ink.miss, Offset(px(x0), py(y)), Offset(px(x), py(y)), 1.5.dp.toPx(), pathEffect = dashes)
+                }
                 drawCircle(Ink.miss, 9.dp.toPx(), Offset(px(x), py(y)), style = Stroke(2.5.dp.toPx()))
                 val t = measurer.measure("?", TextStyle(fontSize = 12.sp, color = Ink.miss, fontWeight = FontWeight.Bold))
                 drawText(t, topLeft = Offset(px(x) - t.size.width / 2, py(y) - t.size.height / 2))
             }
         }
     }
+    if (f.names.isNotEmpty()) Legend(f.names.mapIndexed { i, name -> group(i) to name })
 }
 
 @Composable
@@ -264,16 +302,17 @@ private fun SigmoidView(modifier: Modifier) {
 
 /** A lesson card: a title, a few lines, a picture with its caption, and points to remember. */
 @Composable
-fun CardView(card: Card, tint: Color) = Panel(color = tint, raised = false) {
+fun CardView(card: Card, tint: Color) = Panel(color = if (card.figure is Figure.Trick) Ink.violetSoft else tint, raised = false) {
+    if (card.figure is Figure.Trick) Label("Yaad rakhne ki trick", Ink.violet)
     if (card.title.isNotEmpty()) Text(card.title, style = MaterialTheme.typography.titleLarge)
     if (card.text.isNotEmpty()) Text(card.text, style = MaterialTheme.typography.bodyLarge)
     // Pictures sit on white, so their colours read the same on every card.
     card.figure?.let { Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Ink.card).padding(12.dp)) { FigureView(it, card.caption) } }
     if (card.caption.isNotEmpty()) Text(card.caption, color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
     card.points.forEach { point ->
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Box(Modifier.padding(top = 9.dp).size(7.dp).clip(RoundedCornerShape(50)).background(Ink.accent))
-            Text(point, style = MaterialTheme.typography.bodyLarge)
+        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Ink.card).padding(12.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
+            Tick(Ink.good, Modifier.size(20.dp))
+            Text(point, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
         }
     }
 }

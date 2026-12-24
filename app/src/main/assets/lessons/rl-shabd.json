@@ -1,0 +1,349 @@
+{
+  "id": 302,
+  "title": "State, action, reward: khel ke niyam",
+  "cards": [
+    {
+      "title": "Hamari chhoti duniya",
+      "text": "Robot ko khazane tak jaana hai. Laal gaddhe se bachna hai. Kaala khaana deewar hai.",
+      "figure": {
+        "type": "grid",
+        "map": [
+          "...G",
+          ".#.X",
+          "S..."
+        ],
+        "robot": [
+          2,
+          0
+        ]
+      },
+      "caption": "Khazana +10, gaddha -10, har kadam -1. Yahi duniya aage ke lessons mein bhi milegi."
+    },
+    {
+      "title": "Paanch shabd, bas",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "shabd",
+          "matlab"
+        ],
+        "rows": [
+          [
+            "State",
+            "robot abhi kahan hai"
+          ],
+          [
+            "Action",
+            "upar, neeche, baayein, daayein"
+          ],
+          [
+            "Reward",
+            "is kadam ka inaam"
+          ],
+          [
+            "Policy",
+            "har jagah kya karna hai"
+          ],
+          [
+            "Episode",
+            "shuru se khatam tak ek khel"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Ek khel, kadam dar kadam",
+      "figure": {
+        "type": "grid",
+        "map": [
+          "...G",
+          ".#.X",
+          "S..."
+        ],
+        "path": [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "caption": "Upar, upar, daayein, daayein, daayein. Narangi dot raasta hai."
+    },
+    {
+      "title": "Is khel ka hisaab",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "4 x (-1)",
+            "chaar kadam"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "10",
+            "khazana"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "6",
+            "kul inaam"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Har kadam -1 kyun?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Kadam muft ho",
+            "icon": "sleep",
+            "good": -1,
+            "lines": [
+              "robot ghoomta rahe",
+              "koi jaldi nahi"
+            ]
+          },
+          {
+            "title": "Kadam par -1",
+            "icon": "bolt",
+            "good": 1,
+            "lines": [
+              "chhota raasta achha",
+              "jaldi pahuncho"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Policy: teeron ka naksha",
+      "text": "Har khaane mein ek teer: yahan yeh karo.",
+      "figure": {
+        "type": "grid",
+        "map": [
+          "...G",
+          ".#.X",
+          "S..."
+        ],
+        "arrows": [
+          ">>> ",
+          "^ > ",
+          "^>>>"
+        ]
+      },
+      "caption": "(1, 2) ka teer seedha gaddhe mein! Policy buri bhi ho sakti hai. Usi ko sudharna RL hai."
+    },
+    {
+      "title": "Deewar se takraye toh?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "walk",
+              "gate"
+            ],
+            "join": "not",
+            "text": "Jagah wahi rehti hai"
+          },
+          {
+            "icons": [
+              "down"
+            ],
+            "join": "",
+            "text": "Par kadam ka -1 phir bhi lagta hai"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Khel kaise chalta hai",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "State dekho",
+          "Policy se action",
+          "Nayi state + reward",
+          "Khatam? Nahi toh dobara"
+        ]
+      }
+    },
+    {
+      "title": "Asli duniya mein",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "khel",
+          "state",
+          "action",
+          "reward"
+        ],
+        "rows": [
+          [
+            "Shatranj",
+            "board",
+            "chaal",
+            "jeet"
+          ],
+          [
+            "Gaadi",
+            "sadak",
+            "steering",
+            "surakshit"
+          ],
+          [
+            "Game",
+            "screen",
+            "button",
+            "score"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "jagah, inaam, khatam = chalo(jagah, kaam)",
+            "ek kadam: nayi state, reward, khatam?"
+          ],
+          [
+            "kul += inaam",
+            "inaam jodte jao"
+          ],
+          [
+            "policy[jagah]",
+            "is jagah ka teer"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "S-A-R",
+      "figure": {
+        "type": "trick",
+        "icon": "robot",
+        "say": "Sthiti dekho, Action lo, Reward pao: S-A-R, har kadam par!",
+        "parts": [
+          [
+            "State",
+            "sthiti: kahan ho"
+          ],
+          [
+            "Action",
+            "kya kiya"
+          ],
+          [
+            "Reward",
+            "kya mila"
+          ],
+          [
+            "Policy",
+            "teeron ka naksha"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Policy kya hai?",
+      "options": [
+        "Har jagah kya karna hai, iska plan",
+        "Kul inaam",
+        "Ek khel"
+      ],
+      "why": "Teeron wala naksha."
+    },
+    {
+      "text": "3 kadam par -1 aur phir khazana +10. Kul?",
+      "options": [
+        "7",
+        "10",
+        "13"
+      ],
+      "why": "-3 + 10.",
+      "check": "3 * -1 + 10"
+    },
+    {
+      "text": "State ka matlab?",
+      "options": [
+        "Abhi ki sthiti",
+        "Aakhri inaam",
+        "Robot ka naam"
+      ],
+      "why": "Jaise robot kis khaane mein hai."
+    },
+    {
+      "text": "Episode kya hai?",
+      "options": [
+        "Shuru se khatam tak ek khel",
+        "Ek kadam",
+        "Ek inaam"
+      ],
+      "why": "Khazana ya gaddha aaya, episode khatam."
+    }
+  ],
+  "data": {
+    "naksha": [
+      "...G",
+      ".#.X",
+      "S..."
+    ]
+  },
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Ek khel chalao",
+      "text": "jagah = state, kaam = action, inaam = reward. Khazana +10, gaddha -10, har kadam -1.",
+      "code": "from mllab import chalo, kaam_sab, jagahein, shuru, dikhao\n\njagah = shuru\nkul = 0\nfor kaam in [\"upar\", \"upar\", \"daayein\", \"daayein\", \"daayein\"]:\n    jagah, inaam, khatam = chalo(jagah, kaam)\n    kul += inaam\n    print(kaam, \"->\", jagah, \" inaam\", inaam, \" khatam?\", khatam)\nprint(\"Poore khel ka inaam:\", kul)"
+    },
+    {
+      "id": "c2",
+      "title": "2. Policy: har jagah ka plan",
+      "text": "Policy ek list hai: is jagah par yeh karo. ^ v < > teer hain.",
+      "code": "policy = {j: \"daayein\" for j in jagahein}\npolicy[(2, 0)] = \"upar\"\npolicy[(1, 0)] = \"upar\"\ndikhao(policy)\n\njagah, khatam, kadam = shuru, False, 0\nwhile not khatam and kadam < 20:\n    jagah, inaam, khatam = chalo(jagah, policy[jagah])\n    kadam += 1\nprint(\"Pahunche:\", jagah, \"in\", kadam, \"kadam, aakhri inaam\", inaam)"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Doosra raasta, beech mein deewar se takkar: daayein, upar, daayein, upar, upar, daayein. Is khel ka kul inaam kitna hai? answer mein rakho.",
+    "code": "from mllab import chalo, kaam_sab, jagahein, shuru, dikhao\n\nraasta = [\"daayein\", \"upar\", \"daayein\", \"upar\", \"upar\", \"daayein\"]\njagah = shuru\nkul = 0\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "from mllab import chalo, kaam_sab, jagahein, shuru, dikhao\n\nraasta = [\"daayein\", \"upar\", \"daayein\", \"upar\", \"upar\", \"daayein\"]\njagah = shuru\nkul = 0\n\nfor kaam in raasta:\n    jagah, inaam, khatam = chalo(jagah, kaam)\n    kul = kul + inaam\nanswer = kul\nprint(answer)",
+    "hints": [
+      "Har kaam ke liye `chalo` bulao. Woh nayi jagah aur inaam deta hai. Inaam jodte jao.",
+      "`for kaam in raasta:` ke andar `jagah, inaam, khatam = chalo(jagah, ___)` aur phir `kul` mein `inaam` jodo."
+    ],
+    "success": "Deewar se takraye tab bhi -1 laga: 5 kadam -1 aur khazana +10, kul 5.",
+    "tolerance": 0.5,
+    "answer": 5
+  }
+}

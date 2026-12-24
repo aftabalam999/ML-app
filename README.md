@@ -9,6 +9,8 @@ An Android app to learn machine learning by seeing it, running it and changing i
 - **Unsupervised Learning:** 33 lessons: clustering (K-Means to HDBSCAN, GMM, spectral), fewer dimensions (PCA to t-SNE,
   NMF, ICA, topics, autoencoder), odd-one-out detection, association rules, and two projects. Little maths, mostly
   pictures, and in each lesson how the algorithm solves the problem, step by step.
+- **Reinforcement Learning:** 29 lessons in the same style: bandits, planning in a small maze, learning by playing
+  (Monte Carlo to Q-learning and Dyna-Q), deep and policy methods (DQN, PPO, SAC), MCTS, RLHF, and two projects.
 - Every lesson has cards with pictures to read (**Padho**), a four-question
   **Quiz** to tap through, editable Python cells with real scikit-learn
   (**Chalao**) and a challenge the app checks (**Karo**). The linear regression lesson also has a graph to drag
@@ -37,6 +39,10 @@ A lesson's `quiz` has four questions, each with `text`, `options` and `why`. The
 file; the app shuffles them. A question whose answer Python can work out has a `check` expression, and
 `check_lessons.mjs` fails if Python does not print exactly the right option. The others need a person to read them.
 
+A lesson whose `data` has a `naksha` (such a `map`) also gets `chalo` (one step), `dikhao` (print the world), `kaam_sab`,
+`jagahein` and `shuru` from the `mllab` module. `bootstrap.py` and `Maze.kt` hold the same rules; a pit costs 10 unless
+`data` has a `gaddha`.
+
 A cell may use variables from the cells above it: the app runs those first when Python does not have them yet. The
 challenge must stand on its own.
 
@@ -63,6 +69,10 @@ A lesson's `cards` are what Padho shows. A card has a `title` and any of `text`,
 | `kmeans` | `x`, `y`, `xLabel`, `yLabel` | Playable: K-Means one step per press |
 | `dbscan` | `x`, `y`, `reach` (choices of eps), `minSamples` | Playable: slide eps, see the groups |
 | `dendrogram` | `leaves`, `joins`: `[part, part, height]` as SciPy's `linkage` | Playable: slide the cut, see the groups |
+| `grid` | `map` (rows of `S` start, `G` treasure, `X` pit, `#` wall, `.` floor), optionally `values`, `arrows` (`^v<>`), `path`, `robot` | A little world for reinforcement learning |
+| `gridplay` | `map`, `mode` (`value` or `q`) | Playable: spread values, or let a robot learn by Q-learning |
+| `bandit` | `chances` | Playable: which machine wins most? |
+| `discount` | `prize` | Playable: slide gamma |
 | `pca` | `x`, `y`, `xLabel`, `yLabel` | Playable: turn the line, see how much spread is kept |
 
 The playable ones are worked out in Kotlin (`PlayModels.kt`, `LinearModel.kt`); `LogicTest` compares them with numbers

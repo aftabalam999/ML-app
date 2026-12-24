@@ -1,0 +1,353 @@
+{
+  "id": 306,
+  "title": "MDP: duniya ka naksha",
+  "cards": [
+    {
+      "title": "Ludo ki baat",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "Agli jagah: abhi ki jagah + paasa"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Yahan kaise pahunche? Koi farq nahi"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Bas abhi ki jagah kaafi hai"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Isse Markov kehte hain: kal sirf aaj par tika hai."
+    },
+    {
+      "title": "Kal ka mausam",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "aaj",
+          "kal dhoop",
+          "kal baarish"
+        ],
+        "rows": [
+          [
+            "dhoop",
+            "80%",
+            "20%"
+          ],
+          [
+            "baarish",
+            "40%",
+            "60%"
+          ]
+        ]
+      },
+      "caption": "Parson kya tha, usse matlab nahi. Bas aaj dekho."
+    },
+    {
+      "title": "Pehle chhe din",
+      "text": "Isi table se paasa phenk kar banaye din.",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "dhoop",
+          "baarish",
+          "baarish",
+          "baarish",
+          "dhoop",
+          "dhoop"
+        ]
+      },
+      "caption": "Isse Markov chain kehte hain."
+    },
+    {
+      "title": "MDP: ab faisla bhi karo",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "mausam",
+            "state"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "patang ya chai",
+            "action"
+          ],
+          [
+            "→",
+            ""
+          ],
+          [
+            "inaam + kal",
+            "reward, agli state"
+          ]
+        ]
+      },
+      "caption": "Markov Decision Process: Markov chain + tumhare faisle + inaam."
+    },
+    {
+      "title": "Inaam ki table",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "",
+          "dhoop",
+          "baarish"
+        ],
+        "rows": [
+          [
+            "patang",
+            "+5",
+            "-2"
+          ],
+          [
+            "chai",
+            "+2",
+            "+3"
+          ]
+        ]
+      },
+      "caption": "Dhoop mein patang, baarish mein chai: samajhdaari yahi hai."
+    },
+    {
+      "title": "Do plan, do nateeje",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "hamesha patang",
+          "mausam dekh kar"
+        ],
+        "values": [
+          2.66,
+          4.3
+        ],
+        "highlight": 1
+      },
+      "caption": "2000 din ka average inaam."
+    },
+    {
+      "title": "MDP ke paanch hisse",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "hissa",
+          "maze mein"
+        ],
+        "rows": [
+          [
+            "States",
+            "saare khaane"
+          ],
+          [
+            "Actions",
+            "4 disha"
+          ],
+          [
+            "Transition",
+            "kaam se kahan pahunche"
+          ],
+          [
+            "Reward",
+            "-1, +10, -10"
+          ],
+          [
+            "gamma",
+            "0.9"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Duniya phisalti bhi hai",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Pakki duniya",
+            "icon": "lock",
+            "good": 0,
+            "lines": [
+              "daayein bola",
+              "daayein hi gaya"
+            ]
+          },
+          {
+            "title": "Phisalan wali",
+            "icon": "wave",
+            "good": 0,
+            "lines": [
+              "daayein bola",
+              "80% daayein, 20% kahin aur"
+            ]
+          }
+        ]
+      },
+      "caption": "Asli duniya mein robot phisalta hai. MDP chance ke saath yeh bhi sambhal leta hai."
+    },
+    {
+      "title": "Jab poora na dikhe: POMDP",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "hidden",
+              "eye"
+            ],
+            "join": "arrow",
+            "text": "Taash mein saamne wale ke patte nahi dikhte"
+          },
+          {
+            "icons": [
+              "brain"
+            ],
+            "join": "",
+            "text": "Purani baatein yaad rakho, andaza lagao"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Problem ko MDP kaise banayein",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "State kya hai?",
+          "Kaam kaun se?",
+          "Inaam kis baat ka?",
+          "Khatam kab?"
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "random.choices(kal, weights=chance)",
+            "chance ke hisaab se kal chuno"
+          ],
+          [
+            "duniya[(kaam, mausam)]",
+            "kaam + state se inaam"
+          ],
+          [
+            "policy[mausam]",
+            "tumhara faisla"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Kal sirf aaj se",
+      "figure": {
+        "type": "trick",
+        "icon": "dice",
+        "say": "Markov kahe: beeta bhool jao, aaj dekho, kal socho!",
+        "parts": [
+          [
+            "M",
+            "Markov: sirf aaj"
+          ],
+          [
+            "D",
+            "decision: tumhara faisla"
+          ],
+          [
+            "P",
+            "process: din par din"
+          ],
+          [
+            "chance",
+            "duniya phisal bhi sakti hai"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Markov ka matlab?",
+      "options": [
+        "Agla kadam sirf abhi ki state par tika hai",
+        "Sab kuch yaad rakhna",
+        "Sab pakka hota hai"
+      ],
+      "why": "Beeta hua maayne nahi rakhta."
+    },
+    {
+      "text": "MDP mein D kya jodta hai?",
+      "options": [
+        "Tumhare faisle",
+        "Data",
+        "Doori"
+      ],
+      "why": "Decision."
+    },
+    {
+      "text": "Dhoop ke baad dhoop 80%. Baarish ka chance?",
+      "options": [
+        "20%",
+        "80%",
+        "50%"
+      ],
+      "why": "Dono milkar 100%."
+    },
+    {
+      "text": "Taash mein saamne ke patte nahi dikhte. Yeh kya hai?",
+      "options": [
+        "POMDP: poora nahi dikhta",
+        "Aam MDP",
+        "Bandit"
+      ],
+      "why": "P matlab partially."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Kal ka mausam",
+      "text": "Kal kya hoga, yeh sirf aaj par tika hai. Yahi Markov hai.",
+      "code": "import random\n\nrandom.seed(0)\nagla = {\"dhoop\": {\"dhoop\": 0.8, \"baarish\": 0.2},\n        \"baarish\": {\"dhoop\": 0.4, \"baarish\": 0.6}}\naaj = \"dhoop\"\ndin = []\nfor _ in range(10):\n    din.append(aaj)\n    aaj = random.choices(list(agla[aaj]), weights=agla[aaj].values())[0]\nprint(\" \".join(din))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Ab faisla bhi karo: MDP",
+      "text": "Har mausam mein do kaam. Yahan kaam se sirf aaj ka inaam badalta hai. Maze mein kaam se agli jagah bhi badlegi.",
+      "code": "# (kaam, mausam): (aaj ka inaam, kal dhoop ka chance)\nduniya = {(\"patang\", \"dhoop\"): (5, 0.8), (\"patang\", \"baarish\"): (-2, 0.4),\n          (\"chai\", \"dhoop\"): (2, 0.8), (\"chai\", \"baarish\"): (3, 0.4)}\n\ndef khelo(policy, din=2000):\n    mausam, kul = \"dhoop\", 0\n    for _ in range(din):\n        inaam, dhoop = duniya[(policy[mausam], mausam)]\n        kul += inaam\n        mausam = \"dhoop\" if random.random() < dhoop else \"baarish\"\n    return round(kul / din, 2)\n\nprint(\"Hamesha patang:\", khelo({\"dhoop\": \"patang\", \"baarish\": \"patang\"}))\nprint(\"Mausam dekh kar:\", khelo({\"dhoop\": \"patang\", \"baarish\": \"chai\"}))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Aaj baarish hai aur tum chai peete ho (inaam 3). Kal dhoop (chance 0.4) mein 5 milega, baarish (0.6) mein 3. Aaj + kal ka average inaam kitna? answer mein rakho.",
+    "code": "aaj = 3\ndhoop_chance = 0.4\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "aaj = 3\ndhoop_chance = 0.4\n\nanswer = aaj + dhoop_chance * 5 + (1 - dhoop_chance) * 3\nprint(answer)",
+    "hints": [
+      "Kal ke dono mausam ka inaam unke chance se guna karo, jodo, phir aaj ka inaam jodo.",
+      "`aaj + dhoop_chance * 5 + (1 - ___) * 3`"
+    ],
+    "success": "Aaj ka 3 aur kal ka average 3.8.",
+    "tolerance": 0.02,
+    "answer": 6.8
+  }
+}

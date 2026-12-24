@@ -1,0 +1,424 @@
+{
+  "id": 321,
+  "title": "Actor-Critic: khiladi aur coach",
+  "cards": [
+    {
+      "title": "Khiladi aur coach",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "Khiladi shot khelta hai"
+          },
+          {
+            "icons": [
+              "eye"
+            ],
+            "join": "",
+            "text": "Coach dekhta hai"
+          },
+          {
+            "icons": [
+              "balance"
+            ],
+            "join": "",
+            "text": "'Umeed se behtar!' ya 'bura!'"
+          },
+          {
+            "icons": [
+              "up"
+            ],
+            "join": "",
+            "text": "Khiladi turant sudharta hai"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Do dimaag",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Actor: khiladi",
+            "icon": "walk",
+            "good": 0,
+            "lines": [
+              "kya karna hai",
+              "kaam ke chance"
+            ]
+          },
+          {
+            "title": "Critic: coach",
+            "icon": "eye",
+            "good": 0,
+            "lines": [
+              "yeh jagah kitni achhi",
+              "mol V"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Dono soch ka mel",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "balance"
+            ],
+            "join": "",
+            "text": "Policy gradient se: actor"
+          },
+          {
+            "icons": [
+              "calculator"
+            ],
+            "join": "",
+            "text": "TD learning se: critic"
+          },
+          {
+            "icons": [
+              "bolt"
+            ],
+            "join": "",
+            "text": "Har kadam par seekho, khel ke ant ka intezaar nahi"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Advantage: umeed se kitna behtar",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "jo mila",
+            "inaam + 0.9 x agla V"
+          ],
+          [
+            "-",
+            ""
+          ],
+          [
+            "jo umeed thi",
+            "V abhi"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "advantage",
+            "+ badhao, - ghatao"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Kitna jaldi seekha",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "khel",
+          "kitne kadam"
+        ],
+        "rows": [
+          [
+            "1",
+            "43"
+          ],
+          [
+            "10",
+            "17"
+          ],
+          [
+            "100",
+            "5"
+          ],
+          [
+            "1000",
+            "5"
+          ]
+        ],
+        "mark": 1
+      },
+      "caption": "5 kadam sabse chhota raasta hai."
+    },
+    {
+      "title": "Coach ka naksha",
+      "figure": {
+        "type": "grid",
+        "map": [
+          "...G",
+          ".#.X",
+          "S..."
+        ],
+        "values": [
+          [
+            6.2,
+            8,
+            10,
+            null
+          ],
+          [
+            4.6,
+            null,
+            4.8,
+            null
+          ],
+          [
+            3.1,
+            -3.3,
+            -0.6,
+            -4
+          ]
+        ],
+        "arrows": [
+          ">>> ",
+          "^ ^ ",
+          "^>^ "
+        ]
+      },
+      "caption": "Jis raaste se robot roz jaata hai wahan mol ekdum sahi. Neeche kam gaya, wahan coach ko kam pata hai."
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "Actor kaam chune"
+          },
+          {
+            "icons": [
+              "gift"
+            ],
+            "join": "",
+            "text": "Inaam mila"
+          },
+          {
+            "icons": [
+              "balance"
+            ],
+            "join": "",
+            "text": "Critic: advantage kitna?"
+          },
+          {
+            "icons": [
+              "hammer"
+            ],
+            "join": "",
+            "text": "Critic apna V sudhare"
+          },
+          {
+            "icons": [
+              "up"
+            ],
+            "join": "",
+            "text": "Actor chance badle"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Har kadam par"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "A2C aur A3C",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "robot",
+              "robot",
+              "robot"
+            ],
+            "join": "",
+            "text": "Kai robot ek saath khelein"
+          },
+          {
+            "icons": [
+              "people",
+              "brain"
+            ],
+            "join": "arrow",
+            "text": "Sabki seekh ek dimaag mein"
+          },
+          {
+            "icons": [
+              "bolt"
+            ],
+            "join": "",
+            "text": "Tez, aur yaadein alag-alag"
+          }
+        ]
+      },
+      "caption": "A3C mein sab apne time par bhejte hain, A2C mein ek saath."
+    },
+    {
+      "title": "REINFORCE se behtar kyun?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "REINFORCE",
+            "icon": "note",
+            "good": 0,
+            "lines": [
+              "khel ke ant mein",
+              "bahut hilta hai"
+            ]
+          },
+          {
+            "title": "Actor-Critic",
+            "icon": "bolt",
+            "good": 1,
+            "lines": [
+              "har kadam par",
+              "kam hilta hai"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "adv = r + gamma * V[s2] - V[s]",
+            "umeed se kitna behtar"
+          ],
+          [
+            "V[s] += 0.2 * adv",
+            "coach sudhra"
+          ],
+          [
+            "aadat[s][k] += 0.1 * adv * ((k == a) - p[k])",
+            "khiladi sudhra"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Khiladi khele, coach bole",
+      "figure": {
+        "type": "trick",
+        "icon": "eye",
+        "say": "Khiladi khele, coach tole, dono saath seekhein!",
+        "parts": [
+          [
+            "actor",
+            "khiladi: kya karun"
+          ],
+          [
+            "critic",
+            "coach: kaisa tha"
+          ],
+          [
+            "advantage",
+            "umeed se kitna behtar"
+          ],
+          [
+            "A2C",
+            "kai khiladi ek saath"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Critic ka kaam?",
+      "options": [
+        "Batana ki kitna achha tha",
+        "Kaam chunna",
+        "Naksha chhaapna"
+      ],
+      "why": "Woh mol V seekhta hai."
+    },
+    {
+      "text": "Mila 7, umeed 5 thi. Advantage?",
+      "options": [
+        "2",
+        "12",
+        "-2"
+      ],
+      "why": "7 - 5.",
+      "check": "7 - 5"
+    },
+    {
+      "text": "Advantage minus ho toh actor?",
+      "options": [
+        "Us kaam ka chance ghataye",
+        "Chance badhaye",
+        "Kuch na kare"
+      ],
+      "why": "Umeed se bura tha."
+    },
+    {
+      "text": "A2C mein kya khaas?",
+      "options": [
+        "Kai agent ek saath khelte hain",
+        "Do inaam",
+        "Do naksha"
+      ],
+      "why": "Seekhna tez aur sthir."
+    }
+  ],
+  "data": {
+    "naksha": [
+      "...G",
+      ".#.X",
+      "S..."
+    ]
+  },
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Khiladi khele, coach number de",
+      "text": "Coach (V) batata hai umeed kya thi. Khiladi (aadat) umeed se behtar kaam badhata hai.",
+      "code": "import math\nimport random\nfrom mllab import chalo, kaam_sab, jagahein, shuru, dikhao\n\nrandom.seed(0)\ngamma = 0.9\nV = {j: 0.0 for j in jagahein}                        # critic: coach\naadat = {j: [0.0] * 4 for j in jagahein}              # actor: khiladi\n\ndef p_of(j):\n    e = [math.exp(x) for x in aadat[j]]\n    return [x / sum(e) for x in e]\n\nfor khel in range(1, 1001):\n    s, khatam, kadam = shuru, False, 0\n    while not khatam and kadam < 100:\n        p = p_of(s)\n        a = random.choices(range(4), weights=p)[0]\n        s2, r, khatam = chalo(s, kaam_sab[a])\n        hairaani = r + (0 if khatam else gamma * V[s2]) - V[s]      # advantage: umeed se kitna behtar\n        V[s] += 0.2 * hairaani\n        for k in range(4):\n            aadat[s][k] += 0.1 * hairaani * ((k == a) - p[k])\n        s, kadam = s2, kadam + 1\n    if khel in (1, 10, 100, 1000):\n        print(\"Khel\", khel, \":\", kadam, \"kadam\")\ndikhao({j: kaam_sab[max(range(4), key=lambda k: aadat[j][k])] for j in jagahein})"
+    },
+    {
+      "id": "c2",
+      "title": "2. Coach ne kya seekha?",
+      "text": "Coach ka number: is jagah se kitna milne ki umeed.",
+      "code": "dikhao(V)"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Coach ne umeed 4 batayi thi. Mila inaam -1, agli jagah ki umeed 8, gamma 0.9. Advantage (hairaani) answer mein rakho.",
+    "code": "V_abhi = 4\ninaam = -1\nV_agli = 8\ngamma = 0.9\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "V_abhi = 4\ninaam = -1\nV_agli = 8\ngamma = 0.9\n\nanswer = inaam + gamma * V_agli - V_abhi\nprint(answer)",
+    "hints": [
+      "Advantage = jo mila (inaam + gamma x agli umeed) - jo umeed thi.",
+      "`inaam + gamma * V_agli - ___`"
+    ],
+    "success": "6.2 mila, 4 ki umeed thi: 2.2 behtar, isliye yeh kaam badhega.",
+    "tolerance": 0.02,
+    "answer": 2.2
+  }
+}

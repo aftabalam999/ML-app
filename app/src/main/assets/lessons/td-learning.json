@@ -1,0 +1,412 @@
+{
+  "id": 311,
+  "title": "TD learning: har kadam par seekho",
+  "cards": [
+    {
+      "title": "Ghar kitni der mein?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "car"
+            ],
+            "join": "",
+            "text": "Socha: 30 minute"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Signal par jam: ab 40 lagenge"
+          },
+          {
+            "icons": [
+              "bulb"
+            ],
+            "join": "",
+            "text": "Andaza abhi sudharo!"
+          },
+          {
+            "icons": [
+              "home"
+            ],
+            "join": "",
+            "text": "Ghar pahunchne ka intezaar kyun?"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "TD learning raaste mein hi seekhta hai."
+    },
+    {
+      "title": "Monte Carlo ya TD?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Monte Carlo",
+            "icon": "note",
+            "good": 0,
+            "lines": [
+              "din ke ant mein seekho",
+              "asli return"
+            ]
+          },
+          {
+            "title": "TD",
+            "icon": "bolt",
+            "good": 0,
+            "lines": [
+              "har kadam par seekho",
+              "agle andaze se"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "TD error = hairaani",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "inaam + 0.9 x agla andaza",
+            "nishana"
+          ],
+          [
+            "-",
+            ""
+          ],
+          [
+            "purana andaza",
+            "jo socha tha"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "hairaani",
+            "TD error"
+          ]
+        ]
+      },
+      "caption": "Hairaani plus: socha se achha. Minus: socha se bura. 0: sab waisa hi."
+    },
+    {
+      "title": "Thoda khisko",
+      "text": "Purana andaza 2, nishana 3.5, alpha = 0.5.",
+      "figure": {
+        "type": "lines",
+        "x": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "curves": [
+          {
+            "name": "andaza",
+            "y": [
+              2,
+              2.75,
+              3.12,
+              3.31,
+              3.41,
+              3.45,
+              3.48
+            ]
+          }
+        ],
+        "xLabel": "kitni baar seekha",
+        "yLabel": "andaza",
+        "low": 1.5,
+        "high": 4
+      },
+      "caption": "Har baar aadhi doori. Seedha kood kar nahi, kyunki nishana khud bhi andaza hai."
+    },
+    {
+      "title": "alpha: kitna seekho?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Chhota (0.05)",
+            "icon": "tortoise",
+            "good": 0,
+            "lines": [
+              "dheere, par pakka"
+            ]
+          },
+          {
+            "title": "Bada (0.9)",
+            "icon": "bolt",
+            "good": 0,
+            "lines": [
+              "tez, par hilta rahe"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "3000 khel ke baad",
+      "figure": {
+        "type": "grid",
+        "map": [
+          "...G",
+          ".#.X",
+          "S..."
+        ],
+        "values": [
+          [
+            -7.9,
+            -6.2,
+            -1.2,
+            null
+          ],
+          [
+            -8.9,
+            null,
+            -7.9,
+            null
+          ],
+          [
+            -9.3,
+            -9.3,
+            -9,
+            -9.7
+          ]
+        ]
+      },
+      "caption": "Wahi tukke wala robot. Monte Carlo ke mol jaisa hi, par bina khel khatam hone ka intezaar kiye."
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "Ek kadam chalo"
+          },
+          {
+            "icons": [
+              "target"
+            ],
+            "join": "",
+            "text": "Nishana = inaam + gamma x agla andaza"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Hairaani kitni?"
+          },
+          {
+            "icons": [
+              "up"
+            ],
+            "join": "",
+            "text": "Andaza thoda khiskao"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Agla kadam"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Bootstrap: andaze se andaza",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "people",
+              "person"
+            ],
+            "join": "arrow",
+            "text": "Padosi ka andaza lo"
+          },
+          {
+            "icons": [
+              "person",
+              "people"
+            ],
+            "join": "arrow",
+            "text": "Woh apne padosi se leta hai"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Dheere-dheere sab sahi"
+          }
+        ]
+      },
+      "caption": "Apne hi andaze se seekhna bootstrapping kehlata hai."
+    },
+    {
+      "title": "Dimaag mein bhi yahi?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "brain",
+              "gift"
+            ],
+            "join": "arrow",
+            "text": "Umeed se zyada mila: dopamine badha"
+          },
+          {
+            "icons": [
+              "brain",
+              "down"
+            ],
+            "join": "arrow",
+            "text": "Umeed se kam: dopamine ghata"
+          }
+        ]
+      },
+      "caption": "Vaigyanikon ne dimaag mein TD error jaisa signal dekha hai."
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "nishana = inaam + gamma * V[agli]",
+            "naya andaza"
+          ],
+          [
+            "hairaani = nishana - V[jagah]",
+            "TD error"
+          ],
+          [
+            "V[jagah] += alpha * hairaani",
+            "thoda khisko"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Raaste mein hi sudharo",
+      "figure": {
+        "type": "trick",
+        "icon": "car",
+        "say": "Ghar pahunchne ka intezaar mat karo, signal par hi andaza badlo!",
+        "parts": [
+          [
+            "TD",
+            "temporal difference: samay ka farq"
+          ],
+          [
+            "hairaani",
+            "socha aur mila ka farq"
+          ],
+          [
+            "alpha",
+            "kitna khisko"
+          ],
+          [
+            "bootstrap",
+            "padosi ke andaze se"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "TD kab seekhta hai?",
+      "options": [
+        "Har kadam par",
+        "Sirf khel ke ant mein",
+        "Kabhi nahi"
+      ],
+      "why": "Isliye lambe khel mein bhi chalta hai."
+    },
+    {
+      "text": "Nishana 8, purana andaza 5. TD error?",
+      "options": [
+        "3",
+        "13",
+        "-3"
+      ],
+      "why": "8 - 5.",
+      "check": "8 - 5"
+    },
+    {
+      "text": "alpha kya hai?",
+      "options": [
+        "Ek baar mein kitna seekhna",
+        "Kitne kadam",
+        "Khazane ka naam"
+      ],
+      "why": "Learning rate."
+    },
+    {
+      "text": "Bootstrapping ka matlab?",
+      "options": [
+        "Apne hi agle andaze se seekhna",
+        "Khel dobara shuru karna",
+        "Naksha chhaapna"
+      ],
+      "why": "Asli return ka intezaar nahi."
+    }
+  ],
+  "data": {
+    "naksha": [
+      "...G",
+      ".#.X",
+      "S..."
+    ]
+  },
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Khel khatam hone ka intezaar mat karo",
+      "text": "Agli jagah ke andaze se hi is jagah ka andaza sudhar lo.",
+      "code": "import random\nfrom mllab import chalo, kaam_sab, jagahein, shuru, dikhao\n\nrandom.seed(0)\ngamma, alpha = 0.9, 0.05\nV = {j: 0.0 for j in jagahein}\nfor khel in range(3000):\n    jagah, khatam = shuru, False\n    while not khatam:\n        agli, inaam, khatam = chalo(jagah, random.choice(kaam_sab))\n        nishana = inaam + (0 if khatam else gamma * V[agli])\n        V[jagah] += alpha * (nishana - V[jagah])    # thoda nishane ki taraf\n        jagah = agli\ndikhao(V)"
+    },
+    {
+      "id": "c2",
+      "title": "2. Ek kadam dheere se",
+      "text": "TD error = nishana - purana andaza. Yahi hairaani hai.",
+      "code": "purana, inaam, agli_V = 2.0, -1, 5.0\nnishana = inaam + 0.9 * agli_V\nhairaani = nishana - purana\nprint(\"Nishana:\", nishana, \" hairaani:\", hairaani)\nfor alpha in [0.1, 0.5, 1.0]:\n    print(\"alpha\", alpha, \"-> naya andaza\", round(purana + alpha * hairaani, 2))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Purana andaza 4, inaam -1, agli jagah ka andaza 10, gamma 0.9, alpha 0.5. Naya andaza answer mein rakho.",
+    "code": "V_purana = 4\ninaam = -1\nV_agli = 10\ngamma, alpha = 0.9, 0.5\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "V_purana = 4\ninaam = -1\nV_agli = 10\ngamma, alpha = 0.9, 0.5\n\nnishana = inaam + gamma * V_agli\nanswer = V_purana + alpha * (nishana - V_purana)\nprint(answer)",
+    "hints": [
+      "Pehle nishana: inaam + gamma x agla andaza. Phir purane ko uski taraf alpha jitna khiskao.",
+      "`nishana = inaam + gamma * V_agli`, phir `V_purana + alpha * (nishana - ___)`"
+    ],
+    "success": "Nishana 8 tha, aadhe raaste gaye: 6.",
+    "tolerance": 0.02,
+    "answer": 6
+  }
+}

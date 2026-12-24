@@ -1,0 +1,409 @@
+{
+  "id": 313,
+  "title": "Q-learning: sabse achhe kal se seekho",
+  "cards": [
+    {
+      "title": "Galti ki, par sahi baat seekhi",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "Tukke se galat gali mein gaya"
+          },
+          {
+            "icons": [
+              "bulb"
+            ],
+            "join": "",
+            "text": "Socha: agar yahan se sabse achha karta toh?"
+          },
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "Us sabse achhe se seekha"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Tukke ka bura asar nahi"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Khud dekho: robot ko khilao",
+      "text": "1 khel, phir 10, phir 100. Robot ko naksha nahi pata!",
+      "figure": {
+        "type": "gridplay",
+        "map": [
+          "...G",
+          ".#.X",
+          "S..."
+        ],
+        "mode": "q"
+      },
+      "caption": "Pehle khel mein bhatakta hai. Kuch khel baad seedha khazane tak."
+    },
+    {
+      "title": "SARSA se ek hi farq",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "SARSA",
+            "icon": "person",
+            "good": 0,
+            "lines": [
+              "agla kaam jo KARUNGA",
+              "apni chaal"
+            ]
+          },
+          {
+            "title": "Q-learning",
+            "icon": "trophy",
+            "good": 0,
+            "lines": [
+              "agla kaam jo SABSE ACHHA",
+              "max lo"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Formula",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "inaam",
+            "-1"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "0.9 x max Q agla",
+            "sabse achha kal"
+          ],
+          [
+            "-",
+            ""
+          ],
+          [
+            "Q purana",
+            "jo socha tha"
+          ]
+        ]
+      },
+      "caption": "Yeh hairaani hai. Q ko alpha x hairaani se sudharo."
+    },
+    {
+      "title": "Khel ke saath inaam",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "khel",
+          "kul inaam"
+        ],
+        "rows": [
+          [
+            "1",
+            "-47"
+          ],
+          [
+            "2",
+            "-6"
+          ],
+          [
+            "3",
+            "-21"
+          ],
+          [
+            "10",
+            "4"
+          ],
+          [
+            "100",
+            "6"
+          ],
+          [
+            "300",
+            "6"
+          ]
+        ],
+        "mark": 1
+      },
+      "caption": "6 se zyada mil hi nahi sakta. Robot ne sabse chhota raasta khud dhoond liya."
+    },
+    {
+      "title": "Seekha hua raasta",
+      "figure": {
+        "type": "grid",
+        "map": [
+          "...G",
+          ".#.X",
+          "S..."
+        ],
+        "arrows": [
+          ">>> ",
+          "  ^ ",
+          ">>^ "
+        ],
+        "path": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "caption": "Is baar robot ne neeche wala raasta chuna. Dono raaste 5 kadam ke hain, dono sahi."
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "empty"
+            ],
+            "join": "",
+            "text": "Q table 0 se bharo"
+          },
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "epsilon-greedy se kaam"
+          },
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "Karo, inaam dekho"
+          },
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "Agle ka max Q lo"
+          },
+          {
+            "icons": [
+              "calculator"
+            ],
+            "join": "",
+            "text": "Q sudharo"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Hazaaron baar"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Off-policy: karo kuch, seekho kuch",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "dice",
+              "walk"
+            ],
+            "join": "arrow",
+            "text": "Chaal: kabhi-kabhi tukka"
+          },
+          {
+            "icons": [
+              "trophy",
+              "brain"
+            ],
+            "join": "arrow",
+            "text": "Seekh: hamesha sabse achha"
+          }
+        ]
+      },
+      "caption": "Isliye doosron ke khel dekh kar bhi seekh sakta hai."
+    },
+    {
+      "title": "Kab achha, kab nahi?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Achha",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "aasaan aur mazboot",
+              "naksha nahi chahiye"
+            ]
+          },
+          {
+            "title": "Mushkil",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "crore state: table bahut badi",
+              "kaam number ho toh max mushkil"
+            ]
+          }
+        ]
+      },
+      "caption": "Badi duniya ke liye: DQN, aage aayega."
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "kal = max(Q[(s2, k)] for k in kaam_sab)",
+            "sabse achha kal"
+          ],
+          [
+            "Q[(s, a)] += alpha * (r + gamma * kal - Q[(s, a)])",
+            "bas yahi Q-learning hai"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Sabse achhe kal se",
+      "figure": {
+        "type": "trick",
+        "icon": "trophy",
+        "say": "Aaj jo bhi kiya, seekho kal ke sabse achhe se!",
+        "parts": [
+          [
+            "Q",
+            "quality: kaam kitna achha"
+          ],
+          [
+            "max",
+            "sabse achha kal"
+          ],
+          [
+            "off-policy",
+            "chaal alag, seekh alag"
+          ],
+          [
+            "table",
+            "har jagah x har kaam"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Q-learning agle kadam par kya leta hai?",
+      "options": [
+        "Sabse bada Q",
+        "Average Q",
+        "Jo kaam sach mein kiya uska Q"
+      ],
+      "why": "Yahi SARSA se farq hai."
+    },
+    {
+      "text": "Inaam -1, gamma 0.9, agle Q: 10 aur 2. Nishana?",
+      "options": [
+        "8.0",
+        "0.8",
+        "9.0"
+      ],
+      "why": "-1 + 0.9 x 10.",
+      "check": "-1 + 0.9 * max([10, 2])"
+    },
+    {
+      "text": "Off-policy ka matlab?",
+      "options": [
+        "Chaal kuch aur, seekh sabse achhe ki",
+        "Policy hoti hi nahi",
+        "Khel band hai"
+      ],
+      "why": "Tukka khel kar bhi best seekhta hai."
+    },
+    {
+      "text": "Q table kab mushkil ho jaati hai?",
+      "options": [
+        "Jab state bahut zyada hon",
+        "Jab inaam ho",
+        "Jab khel chhota ho"
+      ],
+      "why": "Shatranj ki table kahin nahi samayegi."
+    }
+  ],
+  "data": {
+    "naksha": [
+      "...G",
+      ".#.X",
+      "S..."
+    ]
+  },
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Q table bharo",
+      "text": "SARSA jaisa hi, bas agle kadam par sabse achha Q lo, chahe tum kuch aur karo.",
+      "code": "import random\nfrom mllab import chalo, kaam_sab, jagahein, shuru, dikhao\n\nrandom.seed(0)\ngamma, alpha, eps = 0.9, 0.5, 0.1\nQ = {(j, k): 0.0 for j in jagahein for k in kaam_sab}\n\ndef chuno(j):\n    if random.random() < eps:\n        return random.choice(kaam_sab)\n    return max(kaam_sab, key=lambda k: Q[(j, k)])\n\ndef khelo_khel():\n    s, khatam, kul = shuru, False, 0\n    while not khatam:\n        a = chuno(s)\n        s2, r, khatam = chalo(s, a)\n        sabse_achha = 0 if khatam else max(Q[(s2, k)] for k in kaam_sab)\n        Q[(s, a)] += alpha * (r + gamma * sabse_achha - Q[(s, a)])\n        s, kul = s2, kul + r\n    return kul\n\nfor khel in range(1, 301):\n    kul = khelo_khel()\n    if khel in (1, 2, 3, 10, 100, 300):\n        print(\"Khel\", khel, \" kul inaam\", kul)"
+    },
+    {
+      "id": "c2",
+      "title": "2. Seekha hua raasta",
+      "text": "Ab tukka band. Har jagah sabse achha kaam.",
+      "code": "dikhao({j: max(kaam_sab, key=lambda k: Q[(j, k)]) for j in jagahein})\ns, khatam, kadam = shuru, False, 0\nwhile not khatam and kadam < 20:\n    s, r, khatam = chalo(s, max(kaam_sab, key=lambda k: Q[(s, k)]))\n    kadam += 1\nprint(\"Khazana\", kadam, \"kadam mein, aakhri inaam\", r)"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Q(s,a) = 2, inaam -1, agli jagah ke Q: 5, 8, 1, 0. gamma 0.9, alpha 0.1. Q-learning ka naya Q answer mein rakho.",
+    "code": "Q_purana = 2\ninaam = -1\nQ_agle = [5, 8, 1, 0]\ngamma, alpha = 0.9, 0.1\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "Q_purana = 2\ninaam = -1\nQ_agle = [5, 8, 1, 0]\ngamma, alpha = 0.9, 0.1\n\nnishana = inaam + gamma * max(Q_agle)\nanswer = Q_purana + alpha * (nishana - Q_purana)\nprint(answer)",
+    "hints": [
+      "Q-learning agli jagah ka sabse bada Q leta hai. Nishana banao, phir alpha jitna khisko.",
+      "`nishana = inaam + gamma * max(___)`, phir `Q_purana + alpha * (nishana - Q_purana)`"
+    ],
+    "success": "Sabse achha kal 8 tha: nishana 6.2, naya Q 2.42.",
+    "tolerance": 0.01,
+    "answer": 2.42
+  }
+}

@@ -1,0 +1,422 @@
+{
+  "id": 314,
+  "title": "Khaai ka raasta: SARSA ya Q-learning?",
+  "cards": [
+    {
+      "title": "Khaai ke kinare",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "mountain",
+              "warning"
+            ],
+            "join": "arrow",
+            "text": "Neeche gehri khaai"
+          },
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "Kinare se: chhota raasta"
+          },
+          {
+            "icons": [
+              "road"
+            ],
+            "join": "",
+            "text": "Door se: lamba raasta"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Pair phisal gaya toh?"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Duniya",
+      "figure": {
+        "type": "grid",
+        "map": [
+          "......",
+          "......",
+          "SXXXXG"
+        ],
+        "robot": [
+          2,
+          0
+        ]
+      },
+      "caption": "Laal khaai mein gire toh -100. Khazana daayein neeche."
+    },
+    {
+      "title": "Q-learning ka raasta",
+      "figure": {
+        "type": "grid",
+        "map": [
+          "......",
+          "......",
+          "SXXXXG"
+        ],
+        "arrows": [
+          ">>>>>v",
+          ">>>>>v",
+          "^     "
+        ],
+        "path": [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ]
+      },
+      "caption": "Khaai ke bilkul kinare se. Sabse chhota, par ek tukka aur dhadaam!"
+    },
+    {
+      "title": "SARSA ka raasta",
+      "figure": {
+        "type": "grid",
+        "map": [
+          "......",
+          "......",
+          "SXXXXG"
+        ],
+        "arrows": [
+          ">>>>>v",
+          "^^^^>v",
+          "^     "
+        ],
+        "path": [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            5
+          ]
+        ]
+      },
+      "caption": "Upar se ghoom kar. SARSA jaanta hai ki woh kabhi-kabhi phisalta hai."
+    },
+    {
+      "title": "Kyun?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Q-learning",
+            "icon": "trophy",
+            "good": 0,
+            "lines": [
+              "maan leta hai: aage sab sahi karunga",
+              "kinara theek lagta hai"
+            ]
+          },
+          {
+            "title": "SARSA",
+            "icon": "person",
+            "good": 0,
+            "lines": [
+              "jaanta hai: 10% tukka lagega",
+              "kinara khatarnaak"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Seekhte waqt kaun behtar?",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "",
+          "seekhte waqt average inaam"
+        ],
+        "rows": [
+          [
+            "Q-learning",
+            "-12.0"
+          ],
+          [
+            "SARSA",
+            "-10.4"
+          ],
+          [
+            "Expected SARSA",
+            "-3.7"
+          ]
+        ],
+        "mark": 1
+      },
+      "caption": "0 ke jitna paas, utna achha. Q-learning khaai mein zyada girta hai."
+    },
+    {
+      "title": "Tukka band karo toh?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Q-learning",
+            "icon": "trophy",
+            "good": 1,
+            "lines": [
+              "7 kadam mein khazana",
+              "sabse chhota raasta"
+            ]
+          },
+          {
+            "title": "SARSA",
+            "icon": "road",
+            "good": 0,
+            "lines": [
+              "9 kadam",
+              "lamba par surakshit"
+            ]
+          }
+        ]
+      },
+      "caption": "Seekhna khatam, epsilon 0: tab Q-learning ka raasta jeet jaata hai."
+    },
+    {
+      "title": "Expected SARSA: beech ka raasta",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "90%: sabse achha",
+            "samajh"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "10%: sabka average",
+            "tukka"
+          ],
+          [
+            "→",
+            ""
+          ],
+          [
+            "kal ka mol",
+            "kam hilta hai"
+          ]
+        ]
+      },
+      "caption": "Tukke ka asar average se leta hai, isliye bahut kam hilta hai."
+    },
+    {
+      "title": "Kab kaun?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "robot",
+              "warning"
+            ],
+            "join": "arrow",
+            "text": "Asli robot, girna mehenga: SARSA"
+          },
+          {
+            "icons": [
+              "dice",
+              "robot"
+            ],
+            "join": "arrow",
+            "text": "Computer mein nakli duniya: Q-learning"
+          },
+          {
+            "icons": [
+              "balance"
+            ],
+            "join": "",
+            "text": "Dono ka fayda: Expected SARSA"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "kal = Q[(s2, a2)]",
+            "SARSA: jo karunga"
+          ],
+          [
+            "kal = max(Q[(s2, k)] for k in kaam_sab)",
+            "Q-learning: sabse achha"
+          ],
+          [
+            "kal = eps * average + (1 - eps) * best",
+            "Expected SARSA: dono ka mel"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Darpok aur bahadur",
+      "figure": {
+        "type": "trick",
+        "icon": "mountain",
+        "say": "SARSA sambhal kar chale, Q-learning kinare par daude!",
+        "parts": [
+          [
+            "SARSA",
+            "apni phisalan yaad"
+          ],
+          [
+            "Q",
+            "sab sahi hoga, maan liya"
+          ],
+          [
+            "Expected",
+            "average se socho"
+          ],
+          [
+            "seekhte waqt",
+            "SARSA kam girta hai"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Khaai se door kaun chalta hai?",
+      "options": [
+        "SARSA",
+        "Q-learning",
+        "Dono kinare se"
+      ],
+      "why": "Woh apne tukke ka khatra ginta hai."
+    },
+    {
+      "text": "Q-learning kinare se kyun jaata hai?",
+      "options": [
+        "Maan leta hai aage sab sahi karega",
+        "Use khaai dikhti nahi",
+        "Use girna pasand hai"
+      ],
+      "why": "max hamesha sabse achha kal leta hai."
+    },
+    {
+      "text": "Asli mehenge robot ke liye?",
+      "options": [
+        "SARSA behtar soch hai",
+        "Hamesha Q-learning",
+        "Tukka"
+      ],
+      "why": "Seekhte waqt kam girta hai."
+    },
+    {
+      "text": "Expected SARSA kya leta hai?",
+      "options": [
+        "Agle kaamon ka average, chance ke saath",
+        "Sirf sabse bura",
+        "Kuch nahi"
+      ],
+      "why": "Isliye kam hilta hai."
+    }
+  ],
+  "data": {
+    "naksha": [
+      "......",
+      "......",
+      "SXXXXG"
+    ],
+    "gaddha": -100
+  },
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Dono ka raasta",
+      "text": "Neeche X khaai hai. Q-learning kinare se jaata hai, SARSA door se.",
+      "code": "import random\nfrom mllab import chalo, kaam_sab, jagahein, shuru, dikhao\n\ndef seekho(tareeka, khel=500, eps=0.1, alpha=0.5, gamma=1.0, seed=0):\n    random.seed(seed)\n    Q = {(j, k): 0.0 for j in jagahein for k in kaam_sab}\n    def chuno(j):\n        if random.random() < eps:\n            return random.choice(kaam_sab)\n        return max(kaam_sab, key=lambda k: Q[(j, k)])\n    kul = 0\n    for _ in range(khel):\n        s, khatam, kadam = shuru, False, 0\n        a = chuno(s)\n        while not khatam and kadam < 200:\n            s2, r, khatam = chalo(s, a)\n            a2 = None if khatam else chuno(s2)\n            if khatam:\n                kal = 0\n            elif tareeka == \"sarsa\":\n                kal = Q[(s2, a2)]                                    # jo karunga\n            elif tareeka == \"expected\":\n                sab = [Q[(s2, k)] for k in kaam_sab]\n                kal = eps * sum(sab) / 4 + (1 - eps) * max(sab)      # average\n            else:\n                kal = max(Q[(s2, k)] for k in kaam_sab)              # sabse achha\n            Q[(s, a)] += alpha * (r + gamma * kal - Q[(s, a)])\n            s, a, kul, kadam = s2, a2, kul + r, kadam + 1\n    return Q, kul / khel\n\nfor tareeka in [\"q\", \"sarsa\"]:\n    Q, ausat = seekho(tareeka)\n    print(tareeka, \" seekhte waqt average inaam\", round(ausat, 1))\n    dikhao({j: max(kaam_sab, key=lambda k: Q[(j, k)]) for j in jagahein})"
+    },
+    {
+      "id": "c2",
+      "title": "2. Teesra bhai: Expected SARSA",
+      "text": "Agle saare kaamon ka average leta hai, isliye kam hilta hai.",
+      "code": "for tareeka in [\"q\", \"sarsa\", \"expected\"]:\n    print(tareeka, round(sum(seekho(tareeka, seed=s)[1] for s in range(5)) / 5, 1))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Agli jagah ke Q: 10, 2, 2, 2. eps = 0.2 hai. Expected SARSA ka 'kal' nikalo: eps x average + (1 - eps) x sabse bada. answer mein rakho.",
+    "code": "Q_agle = [10, 2, 2, 2]\neps = 0.2\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "Q_agle = [10, 2, 2, 2]\neps = 0.2\n\nanswer = eps * sum(Q_agle) / 4 + (1 - eps) * max(Q_agle)\nprint(answer)",
+    "hints": [
+      "Do hisse: tukke wala (sabka average) aur samajh wala (sabse bada), apne-apne chance ke saath.",
+      "`eps * sum(Q_agle) / 4 + (1 - eps) * ___`"
+    ],
+    "success": "0.8 + 8 = 8.8: SARSA aur Q-learning ke beech.",
+    "tolerance": 0.02,
+    "answer": 8.8
+  }
+}

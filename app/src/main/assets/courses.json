@@ -149,6 +149,77 @@
           ]
         }
       ]
+    },
+    {
+      "id": "reinforcement",
+      "title": "Reinforcement Learning",
+      "text": "Khel kar, inaam aur saza se seekhna: ek chhote maze se lekar AlphaGo aur chatbots tak.",
+      "sections": [
+        {
+          "title": "RL ki shuruaat",
+          "lessons": [
+            "rl-kya-hai",
+            "rl-shabd",
+            "rl-discount"
+          ]
+        },
+        {
+          "title": "Bandit: aazmao ya kamaao",
+          "lessons": [
+            "epsilon-greedy",
+            "ucb-thompson"
+          ]
+        },
+        {
+          "title": "Naksha pata hai: planning",
+          "lessons": [
+            "mdp",
+            "bellman",
+            "value-iteration",
+            "policy-iteration"
+          ]
+        },
+        {
+          "title": "Khel kar seekho",
+          "lessons": [
+            "monte-carlo",
+            "td-learning",
+            "sarsa",
+            "q-learning",
+            "sarsa-ya-q",
+            "double-q",
+            "td-lambda",
+            "dyna-q"
+          ]
+        },
+        {
+          "title": "Deep RL aur policy",
+          "lessons": [
+            "function-approx",
+            "dqn",
+            "policy-gradient",
+            "actor-critic",
+            "ppo",
+            "ddpg-sac"
+          ]
+        },
+        {
+          "title": "Aage ki soch",
+          "lessons": [
+            "mcts",
+            "rlhf",
+            "reward-design",
+            "kaunsa-rl"
+          ]
+        },
+        {
+          "title": "RL projects",
+          "lessons": [
+            "project-robot",
+            "project-tictactoe"
+          ]
+        }
+      ]
     }
   ]
 }

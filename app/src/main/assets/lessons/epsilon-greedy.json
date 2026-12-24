@@ -1,0 +1,377 @@
+{
+  "id": 304,
+  "title": "Explore ya exploit: epsilon-greedy",
+  "cards": [
+    {
+      "title": "Purana dhaba ya naya?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "food"
+            ],
+            "join": "",
+            "text": "Purana dhaba: achha hai, pata hai"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Naya dhaba: shayad behtar?"
+          },
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "Kabhi-kabhi naya aazmao"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Baaki din pasandida par jao"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Khud khelo: kaun si machine?",
+      "text": "Teeno machine ka jeetne ka chance alag hai. 10 khel ke baad raaz khulega.",
+      "figure": {
+        "type": "bandit",
+        "chances": [
+          0.3,
+          0.5,
+          0.8
+        ]
+      },
+      "caption": "Tumne kya kiya? Thoda sabko aazmaya, phir achhi wali par tik gaye? Yahi explore aur exploit hai."
+    },
+    {
+      "title": "Explore aur exploit",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Explore",
+            "icon": "search",
+            "good": 0,
+            "lines": [
+              "naya aazmao",
+              "seekhne ke liye"
+            ]
+          },
+          {
+            "title": "Exploit",
+            "icon": "trophy",
+            "good": 0,
+            "lines": [
+              "jo achha pata hai wahi",
+              "kamaane ke liye"
+            ]
+          }
+        ]
+      },
+      "caption": "Sirf ek karoge toh nuksaan. Dono ka balance chahiye."
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "Sikka uchhalo: epsilon = 10%"
+          },
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "10%: koi bhi machine"
+          },
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "90%: ab tak ki sabse achhi"
+          },
+          {
+            "icons": [
+              "calculator"
+            ],
+            "join": "",
+            "text": "Average sudharo"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Dobara"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "500 khel ke baad",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "A",
+          "B",
+          "C"
+        ],
+        "values": [
+          25,
+          15,
+          460
+        ],
+        "highlight": 2
+      },
+      "caption": "Kitni baar kheli. C sabse achhi thi, robot ne khud dhoondi. Asli chance 0.3, 0.5, 0.8 the."
+    },
+    {
+      "title": "epsilon kitna?",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "0",
+          "0.01",
+          "0.1",
+          "0.5",
+          "1"
+        ],
+        "values": [
+          148,
+          310,
+          364,
+          333,
+          268
+        ],
+        "highlight": 2
+      },
+      "caption": "500 khel mein average jeet. 0: hamesha pehli machine A, baaki kabhi aazmayi hi nahi. 1: bas tukka."
+    },
+    {
+      "title": "Average bina list ke",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "purana average",
+            "0.5"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "hairaani / ginti",
+            "(1 - 0.5) / 5"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "naya average",
+            "0.6"
+          ]
+        ]
+      },
+      "caption": "Har naya inaam average ko thoda khiskata hai. Yeh soch aage har lesson mein aayegi."
+    },
+    {
+      "title": "Dheere-dheere epsilon ghatao",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "Shuru: 100% explore"
+          },
+          {
+            "icons": [
+              "down"
+            ],
+            "join": "",
+            "text": "Beech: 30%"
+          },
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "Aakhir: 1-5%"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Jab kuch nahi pata tab zyada aazmao. Jab pata ho tab kam."
+    },
+    {
+      "title": "Kahan kaam aata hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "phone",
+              "eye"
+            ],
+            "join": "arrow",
+            "text": "Kaun sa ad dikhaayein"
+          },
+          {
+            "icons": [
+              "doctor",
+              "people"
+            ],
+            "join": "arrow",
+            "text": "Kaun si dawa zyada logon ko"
+          },
+          {
+            "icons": [
+              "shop",
+              "gift"
+            ],
+            "join": "arrow",
+            "text": "Kaun sa offer chale"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "if random.random() < eps:",
+            "sikka uchhala"
+          ],
+          [
+            "    m = random.choice(machines)",
+            "explore"
+          ],
+          [
+            "else:",
+            "warna"
+          ],
+          [
+            "    m = max(ausat, key=ausat.get)",
+            "exploit"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Das mein ek din naya dhaba",
+      "figure": {
+        "type": "trick",
+        "icon": "food",
+        "say": "Nau din pasandida, ek din naya: epsilon-greedy!",
+        "parts": [
+          [
+            "epsilon",
+            "naya aazmane ka chance"
+          ],
+          [
+            "greedy",
+            "sabse achha chuno"
+          ],
+          [
+            "explore",
+            "seekho"
+          ],
+          [
+            "exploit",
+            "kamaao"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Exploit ka matlab?",
+      "options": [
+        "Jo sabse achha pata hai wahi karo",
+        "Naya aazmao",
+        "Khel band karo"
+      ],
+      "why": "Explore uska ulta hai."
+    },
+    {
+      "text": "epsilon = 0.1 ka matlab?",
+      "options": [
+        "10% baar naya aazmao",
+        "10 baar khelo",
+        "10% jeetoge"
+      ],
+      "why": "Baaki 90% sabse achha chuno."
+    },
+    {
+      "text": "epsilon = 0 mein kya khatra hai?",
+      "options": [
+        "Ek galat pasand par atak jaana",
+        "Bahut zyada explore",
+        "Koi khatra nahi"
+      ],
+      "why": "Behtar machine kabhi aazmayi hi nahi."
+    },
+    {
+      "text": "Average 0.5 tha 4 khel par. 5va khel jeeta. Naya average?",
+      "options": [
+        "0.6",
+        "0.5",
+        "1.0"
+      ],
+      "why": "0.5 + (1 - 0.5) / 5.",
+      "check": "0.5 + (1 - 0.5) / 5"
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Teen machine, ek raaz",
+      "text": "10% baar naya aazmao, 90% baar sabse achhi chuno.",
+      "code": "import random\n\nrandom.seed(3)\nraaz = {\"A\": 0.3, \"B\": 0.5, \"C\": 0.8}              # har machine jeetne ka asli chance (khiladi ko nahi pata)\n\ndef khelo(machine):\n    return 1 if random.random() < raaz[machine] else 0\n\ndef epsilon_greedy(eps, baar=500):\n    ginti = {m: 0 for m in raaz}\n    ausat = {m: 0.0 for m in raaz}                  # ab tak ka average inaam\n    kul = 0\n    for _ in range(baar):\n        if random.random() < eps:\n            m = random.choice(list(raaz))           # explore: naya aazmao\n        else:\n            m = max(ausat, key=ausat.get)           # exploit: sabse achha chuno\n        r = khelo(m)\n        ginti[m] += 1\n        ausat[m] += (r - ausat[m]) / ginti[m]       # average thoda sudharo\n        kul += r\n    return kul, ginti, ausat\n\nkul, ginti, ausat = epsilon_greedy(0.1)\nprint(\"Kitni baar kheli:\", ginti)\nprint(\"Andaza:\", {m: round(a, 2) for m, a in ausat.items()})\nprint(\"Kul jeet:\", kul, \"of 500\")"
+    },
+    {
+      "id": "c2",
+      "title": "2. epsilon kitna?",
+      "text": "0: kabhi naya nahi. 1: hamesha tukka. Beech mein achha.",
+      "code": "for eps in [0, 0.01, 0.1, 0.5, 1]:\n    jeet = [epsilon_greedy(eps)[0] for _ in range(20)]\n    print(\"epsilon\", eps, \"-> average jeet\", round(sum(jeet) / 20))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Average ko bina list ke sudharo: ab tak 4 baar khela, average 0.25. Paanchvi baar inaam 1 mila. Naya average answer mein rakho.",
+    "code": "ausat = 0.25\nginti = 4\ninaam = 1\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "ausat = 0.25\nginti = 4\ninaam = 1\n\nginti = ginti + 1\nanswer = ausat + (inaam - ausat) / ginti\nprint(answer)",
+    "hints": [
+      "Pehle ginti ek badhao. Phir average ko naye inaam ki taraf thoda khiskao.",
+      "Naya average = `ausat + (inaam - ausat) / ___`"
+    ],
+    "success": "1 jeet thi, ab 2: 2 / 5 = 0.4.",
+    "tolerance": 0.005,
+    "answer": 0.4
+  }
+}

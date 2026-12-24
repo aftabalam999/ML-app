@@ -1,0 +1,408 @@
+{
+  "id": 319,
+  "title": "DQN: Q table ki jagah neural network",
+  "cards": [
+    {
+      "title": "2013: computer ne video game seekha",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "screen"
+            ],
+            "join": "",
+            "text": "Sirf screen dikhayi"
+          },
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "Sirf score bataya"
+          },
+          {
+            "icons": [
+              "brain"
+            ],
+            "join": "",
+            "text": "Neural network ne Q seekha"
+          },
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "Kai Atari games mein insaan se behtar"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Q table ki jagah network",
+      "figure": {
+        "type": "network",
+        "layers": [
+          4,
+          6,
+          4
+        ],
+        "names": [
+          "state",
+          "hidden",
+          "4 kaam ke Q"
+        ]
+      },
+      "caption": "Andar state, bahar har kaam ka Q. Asli lesson wale mein 12 andar aur 32 beech mein hain."
+    },
+    {
+      "title": "Seedha karo toh bigadta hai",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Dikkat 1",
+            "icon": "repeat",
+            "good": -1,
+            "lines": [
+              "ek jaise kadam lagataar",
+              "abhi ka yaad, purana bhoola"
+            ]
+          },
+          {
+            "title": "Dikkat 2",
+            "icon": "target",
+            "good": -1,
+            "lines": [
+              "nishana khud hilta hai",
+              "apni poonch ka peecha"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Jugaad 1: yaadon ka dabba",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "Har kadam dabbe mein daalo"
+          },
+          {
+            "icons": [
+              "box"
+            ],
+            "join": "",
+            "text": "Hazaaron yaadein"
+          },
+          {
+            "icons": [
+              "shuffle"
+            ],
+            "join": "",
+            "text": "32 mila-jula kar nikaalo"
+          },
+          {
+            "icons": [
+              "brain"
+            ],
+            "join": "",
+            "text": "Unse seekho"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Isse replay buffer kehte hain. Taash phentne jaisa."
+    },
+    {
+      "title": "Jugaad 2: jama hua nishana",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Seekhne wala network",
+            "icon": "hammer",
+            "good": 0,
+            "lines": [
+              "har baar sudharta hai"
+            ]
+          },
+          {
+            "title": "Target network",
+            "icon": "lock",
+            "good": 0,
+            "lines": [
+              "jama hua, nishana deta hai",
+              "kabhi-kabhi copy karo"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Nishana",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "inaam",
+            "-1"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "0.9 x max Q",
+            "jame hue network se"
+          ]
+        ]
+      },
+      "caption": "Bas Q-learning! Table ki jagah network."
+    },
+    {
+      "title": "Hamare robot ne kya seekha",
+      "figure": {
+        "type": "grid",
+        "map": [
+          "...G",
+          ".#.X",
+          "S..."
+        ],
+        "arrows": [
+          ">>> ",
+          "^ ^ ",
+          "^>^<"
+        ],
+        "path": [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "caption": "250 khel ke baad network ke teer. Paanch kadam mein khazana."
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "epsilon-greedy se khelo"
+          },
+          {
+            "icons": [
+              "box"
+            ],
+            "join": "",
+            "text": "Yaad dabbe mein"
+          },
+          {
+            "icons": [
+              "shuffle"
+            ],
+            "join": "",
+            "text": "32 yaadein nikaalo"
+          },
+          {
+            "icons": [
+              "lock"
+            ],
+            "join": "",
+            "text": "Jame network se nishana"
+          },
+          {
+            "icons": [
+              "brain"
+            ],
+            "join": "",
+            "text": "Network sudharo"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Kabhi-kabhi copy karo"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "DQN ke behtar roop",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "naam",
+          "kya naya"
+        ],
+        "rows": [
+          [
+            "Double DQN",
+            "khush-fehmi ka ilaaj"
+          ],
+          [
+            "Dueling DQN",
+            "jagah ka mol + kaam ka fayda"
+          ],
+          [
+            "Prioritized",
+            "hairaani wali yaad zyada baar"
+          ],
+          [
+            "Rainbow",
+            "sab ek saath"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "yaad.append((s, a, r, s2, khatam))",
+            "dabbe mein daalo"
+          ],
+          [
+            "namoona = random.sample(yaad, 32)",
+            "mila-jula kar nikaalo"
+          ],
+          [
+            "net.partial_fit(S, nishana)",
+            "network thoda sudharo"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Dabba aur jama nishana",
+      "figure": {
+        "type": "trick",
+        "icon": "box",
+        "say": "Yaadein phento, nishana jamao, tab network seekhe!",
+        "parts": [
+          [
+            "D Q N",
+            "Deep Q-Network"
+          ],
+          [
+            "replay",
+            "yaadon ka dabba"
+          ],
+          [
+            "target",
+            "jama hua network"
+          ],
+          [
+            "deep",
+            "table ki jagah network"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "DQN mein Q kahan rakha hai?",
+      "options": [
+        "Neural network mein",
+        "Table mein",
+        "Naksha mein"
+      ],
+      "why": "Bahut saari state ke liye."
+    },
+    {
+      "text": "Replay buffer kyun?",
+      "options": [
+        "Yaadein mila-jula kar seekhne ke liye",
+        "Game record karne ke liye",
+        "Inaam badhane ke liye"
+      ],
+      "why": "Lagataar ek jaise kadam se network bhatakta hai."
+    },
+    {
+      "text": "Target network kya karta hai?",
+      "options": [
+        "Nishana thodi der jama rakhta hai",
+        "Naksha banata hai",
+        "Gaddha dhoondta hai"
+      ],
+      "why": "Warna nishana har kadam hilta hai."
+    },
+    {
+      "text": "DQN sabse pehle kis par mashhoor hua?",
+      "options": [
+        "Atari video games",
+        "Mausam",
+        "Dukaan ke bill"
+      ],
+      "why": "Sirf screen aur score se seekha."
+    }
+  ],
+  "data": {
+    "naksha": [
+      "...G",
+      ".#.X",
+      "S..."
+    ]
+  },
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Network Q seekhta hai",
+      "text": "Teen jugaad: neural network, yaadon ka dabba (replay), aur ek jama hua target network. Thoda time lagega.",
+      "code": "import random\nimport warnings\nimport numpy as np\nfrom sklearn.neural_network import MLPRegressor\nfrom mllab import chalo, kaam_sab, jagahein, shuru, dikhao\n\nwarnings.filterwarnings(\"ignore\")\nrandom.seed(0)\ngamma = 0.9\n\ndef aankh(j):                                    # jagah ko network ke liye number banao\n    x = np.zeros(12)\n    x[j[0] * 4 + j[1]] = 1\n    return x\n\nnet = MLPRegressor(hidden_layer_sizes=(32,), learning_rate_init=0.01, random_state=0)\nnet.partial_fit([aankh(shuru)], [[0, 0, 0, 0]])\njama = [w.copy() for w in net.coefs_], [b.copy() for b in net.intercepts_]      # target network\n\ndef jama_q(X):\n    chhupa = np.maximum(0, X @ jama[0][0] + jama[1][0])\n    return chhupa @ jama[0][1] + jama[1][1]\n\nyaad = []\nfor khel in range(250):\n    s, khatam, kadam = shuru, False, 0\n    eps = max(0.1, 1 - khel / 80)\n    while not khatam and kadam < 40:\n        q = net.predict([aankh(s)])[0]\n        a = random.randrange(4) if random.random() < eps else int(q.argmax())\n        s2, r, khatam = chalo(s, kaam_sab[a])\n        yaad.append((aankh(s), a, r / 10, aankh(s2), khatam))\n        s, kadam = s2, kadam + 1\n        if len(yaad) >= 32 and kadam % 2 == 0:\n            S, A, Rw, S2, K = zip(*random.sample(yaad[-2000:], 32))              # purani yaadein, mila-jula kar\n            nishana = net.predict(np.array(S))\n            nishana[range(32), A] = np.array(Rw) + gamma * jama_q(np.array(S2)).max(axis=1) * (1 - np.array(K))\n            net.partial_fit(np.array(S), nishana)\n    if khel % 5 == 0:\n        jama = [w.copy() for w in net.coefs_], [b.copy() for b in net.intercepts_]\nprint(\"Yaadein:\", len(yaad))\ndikhao({j: kaam_sab[int(net.predict([aankh(j)])[0].argmax())] for j in jagahein})"
+    },
+    {
+      "id": "c2",
+      "title": "2. Khel kar dekho",
+      "text": "Ab network hi raasta batata hai.",
+      "code": "s, khatam, raasta = shuru, False, []\nwhile not khatam and len(raasta) < 15:\n    a = kaam_sab[int(net.predict([aankh(s)])[0].argmax())]\n    s, r, khatam = chalo(s, a)\n    raasta.append(a)\nprint(raasta, \"aakhri inaam\", r)"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "DQN ka nishana banao: inaam -1, khatam nahi hua, target network ke Q: 2, 7, 4, 1, gamma 0.9. answer mein rakho.",
+    "code": "inaam = -1\nkhatam = False\nQ_target = [2, 7, 4, 1]\ngamma = 0.9\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "inaam = -1\nkhatam = False\nQ_target = [2, 7, 4, 1]\ngamma = 0.9\n\nanswer = inaam + (0 if khatam else gamma * max(Q_target))\nprint(answer)",
+    "hints": [
+      "Q-learning wala hi nishana, bas Q jame hue target network se.",
+      "`inaam + (0 if khatam else gamma * max(___))`"
+    ],
+    "success": "-1 + 0.9 x 7 = 5.3.",
+    "tolerance": 0.02,
+    "answer": 5.3
+  }
+}

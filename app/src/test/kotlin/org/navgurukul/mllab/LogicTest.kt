@@ -25,9 +25,10 @@ class LogicTest {
 
     @Test fun everyLessonLoads() {
         val all = catalog.tracks.flatMap { it.lessons }
-        assertEquals(listOf("python", "ml", "unsupervised"), catalog.tracks.map { it.id })
+        assertEquals(listOf("python", "ml", "unsupervised", "reinforcement"), catalog.tracks.map { it.id })
         assertEquals("supervised learning lessons", 25, catalog.tracks[1].lessons.size)
         assertEquals("unsupervised learning lessons", 33, catalog.tracks[2].lessons.size)
+        assertEquals("reinforcement learning lessons", 29, catalog.tracks[3].lessons.size)
         assertEquals("ids are never reused", all.size, all.map { it.id }.toSet().size)
         assertEquals("every lesson file is in the catalog", File("src/main/assets/lessons").list()!!.size, all.size)
         all.forEach {
@@ -36,7 +37,7 @@ class LogicTest {
             // A picture the app cannot read would silently vanish from the lesson.
             val written = org.json.JSONObject(File("src/main/assets/lessons/${it.slug}.json").readText()).getJSONArray("cards")
             assertEquals(it.slug + " pictures", (0 until written.length()).count { i -> written.getJSONObject(i).has("figure") }, it.cards.count { c -> c.figure != null })
-            assertTrue(it.slug + " graphs need a caption, read aloud by screen readers", it.cards.none { c -> (c.figure is Figure.Scatter || c.figure is Figure.Bars || c.figure is Figure.Lines || c.figure is Figure.Pixels || c.figure is Figure.Network || c.figure == Figure.Sigmoid) && c.caption.isEmpty() })
+            assertTrue(it.slug + " graphs need a caption, read aloud by screen readers", it.cards.none { c -> (c.figure is Figure.Scatter || c.figure is Figure.Bars || c.figure is Figure.Lines || c.figure is Figure.Grid || c.figure is Figure.Pixels || c.figure is Figure.Network || c.figure == Figure.Sigmoid) && c.caption.isEmpty() })
             assertEquals(it.slug + " quiz", 4, it.quiz.size)
             assertTrue(it.slug + " has a picture", it.cards.any { c -> c.figure != null })
             val help = it.challenge
@@ -66,6 +67,9 @@ class LogicTest {
             }
             assertEquals(lesson.slug, emptyList<String>(), icons.filter { it !in PICTURES })
             figures.filterIsInstance<Figure.Lines>().forEach { f -> assertTrue(lesson.slug, f.curves.all { it.second.size == f.x.size }) }
+            figures.filterIsInstance<Figure.Grid>().forEach { f ->
+                assertTrue("${lesson.slug}: every row as long as the map's", f.map.all { it.length == f.map[0].length } && (f.values.isEmpty() || f.values.map { it.size } == f.map.map { it.length }) && (f.arrows.isEmpty() || f.arrows.map { it.length } == f.map.map { it.length }))
+            }
             figures.filterIsInstance<Figure.Network>().forEach { f -> assertEquals(lesson.slug, f.layers.size, f.names.size) }
         }
     }
@@ -134,6 +138,36 @@ class LogicTest {
         assertEquals("two lines at a right angle share the whole spread", 1.0, pca.kept(30.0) + pca.kept(120.0), 1e-9)
         assertEquals("the best angle is near 45 degrees", 45.0, (0..11).map { it * 15.0 }.maxByOrNull(pca::kept)!!, 1e-9)
         assertTrue(pca.kept(45.0) > 0.98 && pca.kept(135.0) < 0.02)
+    }
+
+    @Test fun theMazeMatchesTheOneInPython() {
+        val figures = catalog.tracks[3].lessons.flatMap { l -> l.cards.mapNotNull { it.figure } }
+        val maze = Maze(figures.filterIsInstance<Figure.GridPlay>().first().map)
+        fun rows(sweeps: Int) = maze.values(sweeps).let { v -> maze.map.indices.map { r -> maze.map[r].indices.map { c -> v[r to c]?.let { Math.round(it * 10) / 10.0 } } } }
+        // Printed by the value-iteration lesson's own code.
+        assertEquals(listOf(listOf(-1.9, 8.0, 10.0, null), listOf(-1.9, null, 8.0, null), listOf(-1.9, -1.9, -1.9, -1.9)), rows(2))
+        val end = listOf(listOf(6.2, 8.0, 10.0, null), listOf(4.6, null, 8.0, null), listOf(3.1, 4.6, 6.2, 4.6))
+        assertEquals(end, rows(6))
+        assertTrue("the still pictures show the same", figures.filterIsInstance<Figure.Grid>().any { it.values == end })
+
+        assertEquals("into the wall: stay and pay", Maze.Step(2 to 1, -1.0, false), maze.step(2 to 1, 0))
+        assertEquals(Maze.Step(0 to 3, 10.0, true), maze.step(0 to 2, 3))
+        assertEquals("nothing learned before the first game", 0.0, maze.learn(0).q.values.maxOf { it.max() }, 0.0)
+        assertTrue("the same games every time", maze.learn(5).last == maze.learn(5).last)
+        val learned = maze.learn(300)
+        var at = maze.start
+        val way = generateSequence { maze.step(at, Maze.best(learned.q.getValue(at))).also { at = it.to } }.take(5).toList()
+        assertTrue("five steps to the treasure", way.last().end && way.last().reward == 10.0)
+    }
+
+    @Test fun theBestMachineShowsItselfSoon() {
+        val f = catalog.tracks[3].lessons.flatMap { l -> l.cards.mapNotNull { it.figure } }.filterIsInstance<Figure.Bandit>().single()
+        val runs = f.chances.indices.map { banditWins(('A' + it).toString().repeat(30), f.chances) }
+        val near = runs.zip(f.chances).map { (run, chance) -> run.count { it } - 30 * chance }
+        assertTrue("wins near the true chance in 30 plays: $near", near.all { it in -4.0..4.0 })
+        assertTrue("no long streaks: $runs", runs.all { run -> run.windowed(12).none { w -> w.all { it } || w.none { it } } })
+        assertEquals("ten of each already rank them", listOf(0, 1, 2), runs.map { r -> r.take(10).count { it } }.withIndex().sortedBy { it.value }.map { it.index })
+        assertEquals("order of play does not change a machine's luck", banditWins("AAA", f.chances), banditWins("ABACA", f.chances).filterIndexed { i, _ -> i % 2 == 0 })
     }
 
     @Test fun numbersInPicturesAreShort() {

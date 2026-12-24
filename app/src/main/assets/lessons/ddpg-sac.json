@@ -1,0 +1,399 @@
+{
+  "id": 323,
+  "title": "DDPG, TD3, SAC: jab kaam ek number ho",
+  "cards": [
+    {
+      "title": "Kitna? Yeh bhi sawaal hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "target"
+            ],
+            "join": "",
+            "text": "Gend tokri mein daalni hai"
+          },
+          {
+            "icons": [
+              "no"
+            ],
+            "join": "",
+            "text": "'Upar' ya 'neeche' kaafi nahi"
+          },
+          {
+            "icons": [
+              "speed"
+            ],
+            "join": "",
+            "text": "Kitni taaqat? 6.3? 6.5?"
+          },
+          {
+            "icons": [
+              "settings"
+            ],
+            "join": "",
+            "text": "Jawab ek number hai"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Do tarah ke kaam",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Gine-chune",
+            "icon": "list",
+            "good": 0,
+            "lines": [
+              "4 disha",
+              "Q-learning, DQN"
+            ]
+          },
+          {
+            "title": "Number",
+            "icon": "settings",
+            "good": 0,
+            "lines": [
+              "steering kitna ghumaayein",
+              "DDPG, TD3, SAC"
+            ]
+          }
+        ]
+      },
+      "caption": "Number wale mein max lena mushkil: anginat kaam hain!"
+    },
+    {
+      "title": "Critic pahaadi banata hai",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          6.5,
+          7,
+          8,
+          9
+        ],
+        "y": [
+          -10.2,
+          -2.2,
+          3.8,
+          7.8,
+          9.8,
+          10,
+          9.8,
+          7.8,
+          3.8
+        ],
+        "xLabel": "taaqat",
+        "yLabel": "inaam",
+        "fit": "curve",
+        "mark": [
+          6.5,
+          10
+        ]
+      },
+      "caption": "Actor is pahaadi par chadhta hai. Choti 6.5 par."
+    },
+    {
+      "title": "Actor kaise chadha",
+      "figure": {
+        "type": "lines",
+        "x": [
+          5,
+          10,
+          20,
+          40
+        ],
+        "curves": [
+          {
+            "name": "taaqat",
+            "y": [
+              2.86,
+              5.29,
+              6.28,
+              6.45
+            ]
+          }
+        ],
+        "xLabel": "daur",
+        "yLabel": "taaqat",
+        "low": 2,
+        "high": 7
+      },
+      "caption": "2 se shuru, 40 daur mein 6.45. Asli jawab 6.5."
+    },
+    {
+      "title": "DDPG: kaise hal karta hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "settings"
+            ],
+            "join": "",
+            "text": "Actor ek number bole"
+          },
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "Thoda shor jodo: explore"
+          },
+          {
+            "icons": [
+              "mountain"
+            ],
+            "join": "",
+            "text": "Critic pahaadi seekhe"
+          },
+          {
+            "icons": [
+              "up"
+            ],
+            "join": "",
+            "text": "Actor dhalaan ke upar chadhe"
+          },
+          {
+            "icons": [
+              "box"
+            ],
+            "join": "",
+            "text": "DQN wala dabba aur jama network bhi"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "TD3: DDPG ke teen ilaaj",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "ilaaj",
+          "kyun"
+        ],
+        "rows": [
+          [
+            "do critic, chhota maano",
+            "khush-fehmi kam"
+          ],
+          [
+            "actor dheere badle",
+            "critic ko pehle seekhne do"
+          ],
+          [
+            "nishane mein thoda shor",
+            "nukeeli pahaadi par mat atko"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "SAC: achha karo, par khule raho",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "inaam",
+            "zyada"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "alpha x bikhraav",
+            "thoda alag bhi aazmao"
+          ]
+        ]
+      },
+      "caption": "Soft Actor-Critic. Ek hi kaam par jaldi mat atko. Robot mein bahut chalta hai."
+    },
+    {
+      "title": "Teeno bhai",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "",
+          "DDPG",
+          "TD3",
+          "SAC"
+        ],
+        "rows": [
+          [
+            "critic",
+            "1",
+            "2",
+            "2"
+          ],
+          [
+            "explore",
+            "shor",
+            "shor",
+            "khud"
+          ],
+          [
+            "sthir?",
+            "kam",
+            "haan",
+            "haan"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Kahan kaam aata hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "robot"
+            ],
+            "join": "",
+            "text": "Robot ka haath kitna mode"
+          },
+          {
+            "icons": [
+              "car",
+              "settings"
+            ],
+            "join": "arrow",
+            "text": "Gaadi ka steering"
+          },
+          {
+            "icons": [
+              "bolt",
+              "home"
+            ],
+            "join": "arrow",
+            "text": "AC kitna chalaayein"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "a = actor(s) + shor",
+            "number + thoda shor"
+          ],
+          [
+            "nishana = r + gamma * min(q1, q2)",
+            "TD3: kam wala maano"
+          ],
+          [
+            "taaqat += 0.1 * dhalaan",
+            "pahaadi par upar"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Pahaadi par chadho",
+      "figure": {
+        "type": "trick",
+        "icon": "mountain",
+        "say": "Critic pahaadi banaye, actor us par chadhe!",
+        "parts": [
+          [
+            "DDPG",
+            "ek critic, thoda shor"
+          ],
+          [
+            "TD3",
+            "do critic, chhota maano"
+          ],
+          [
+            "SAC",
+            "inaam + khula dimaag"
+          ],
+          [
+            "kaam",
+            "ek number"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "DDPG kis tarah ke kaam ke liye hai?",
+      "options": [
+        "Jab kaam ek number ho",
+        "Jab sirf 2 button hon",
+        "Jab koi kaam na ho"
+      ],
+      "why": "Jaise steering kitna ghumaayein."
+    },
+    {
+      "text": "TD3 do critic mein se kaun sa number leta hai?",
+      "options": [
+        "Chhota",
+        "Bada",
+        "Dono ka jod"
+      ],
+      "why": "Khush-fehmi se bachne ke liye."
+    },
+    {
+      "text": "SAC inaam ke saath kya chahta hai?",
+      "options": [
+        "Thoda alag-alag aazmaate rehna",
+        "Sabse chhota khel",
+        "Zyada gaddhe"
+      ],
+      "why": "Isse entropy kehte hain."
+    },
+    {
+      "text": "Actor kis taraf chalta hai?",
+      "options": [
+        "Critic ki pahaadi par upar",
+        "Pahaadi se neeche",
+        "Kahin bhi"
+      ],
+      "why": "Upar zyada inaam hai."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Kitni taaqat se phenkein?",
+      "text": "Kaam 'upar/neeche' nahi, 0 se 10 ka koi bhi number hai. Critic ek pahaadi seekhta hai, actor us par chadhta hai.",
+      "code": "import random\nimport numpy as np\n\nrandom.seed(0)\ndef phenko(taaqat):\n    \"\"\"Gend tokri mein: 6.5 taaqat par sabse achha inaam (raaz).\"\"\"\n    return 10 - (taaqat - 6.5) ** 2 + random.gauss(0, 0.5)\n\ntaaqat = 2.0                                           # actor: abhi ka jawab\nyaad = []\nfor daur in range(1, 41):\n    a = min(10, max(0, taaqat + random.gauss(0, 1)))   # thoda shor: explore\n    yaad.append((a, phenko(a)))\n    if len(yaad) < 5:\n        continue\n    x, y = zip(*yaad)\n    c2, c1, c0 = np.polyfit(x, y, 2)                   # critic: inaam ki pahaadi\n    dhalaan = 2 * c2 * taaqat + c1                     # pahaadi kis taraf upar hai?\n    taaqat = min(10, max(0, taaqat + 0.1 * dhalaan))   # actor thoda upar chadha\n    if daur in (5, 10, 20, 40):\n        print(\"Daur\", daur, \" taaqat\", round(taaqat, 2))"
+    },
+    {
+      "id": "c2",
+      "title": "2. TD3: do critic, kam wala maano",
+      "text": "Ek critic khush-fehmi mein aa sakta hai. Do rakho aur chhota number lo.",
+      "code": "def critic():\n    namoone = random.sample(yaad, 12)\n    return np.polyfit(*zip(*namoone), 2)\n\nek, do = critic(), critic()\nfor t in [2, 6.5, 9.5]:\n    q1, q2 = np.polyval(ek, t), np.polyval(do, t)\n    print(\"taaqat\", t, \"-> critic\", round(q1, 1), round(q2, 1), \" TD3 maanega\", round(min(q1, q2), 1), \" asli\", round(10 - (t - 6.5) ** 2, 1))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "TD3 ka nishana: inaam 1, do critic ke number 8 aur 6, gamma 0.9. Kam wala lekar nishana answer mein rakho.",
+    "code": "inaam = 1\ncritic1, critic2 = 8, 6\ngamma = 0.9\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "inaam = 1\ncritic1, critic2 = 8, 6\ngamma = 0.9\n\nanswer = inaam + gamma * min(critic1, critic2)\nprint(answer)",
+    "hints": [
+      "Dono critic mein se chhota number lo, phir aam nishana banao.",
+      "`inaam + gamma * min(critic1, ___)`"
+    ],
+    "success": "1 + 5.4 = 6.4: sambhal kar chalna.",
+    "tolerance": 0.02,
+    "answer": 6.4
+  }
+}

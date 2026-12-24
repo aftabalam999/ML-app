@@ -1,0 +1,360 @@
+{
+  "id": 301,
+  "title": "Reinforcement learning kya hai?",
+  "cards": [
+    {
+      "title": "Cycle chalana kaise seekha?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "Kisi ne formula nahi bataya"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Gire: saza"
+          },
+          {
+            "icons": [
+              "up"
+            ],
+            "join": "",
+            "text": "Thoda chale: maza aaya"
+          },
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "Baar-baar koshish, ab aata hai"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Reinforcement learning yahi hai: koshish karo, inaam ya saza se seekho."
+    },
+    {
+      "title": "Kutte ko sikhana",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "teacher"
+            ],
+            "join": "",
+            "text": "Bola: baitho!"
+          },
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "Usne kuch kiya"
+          },
+          {
+            "icons": [
+              "gift"
+            ],
+            "join": "",
+            "text": "Sahi kiya toh biscuit"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Ab woh baar-baar baithta hai"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Teen tarah ki machine learning",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Supervised",
+            "icon": "teacher",
+            "good": 0,
+            "lines": [
+              "sawaal + sahi jawab"
+            ]
+          },
+          {
+            "title": "Unsupervised",
+            "icon": "search",
+            "good": 0,
+            "lines": [
+              "sirf data, group dhoondo"
+            ]
+          },
+          {
+            "title": "Reinforcement",
+            "icon": "gift",
+            "good": 0,
+            "lines": [
+              "khelo, inaam se seekho",
+              "jawab koi nahi batata"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Do khiladi: agent aur duniya",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "robot"
+            ],
+            "join": "",
+            "text": "Agent: jo faisla karta hai"
+          },
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "Woh ek kaam karta hai"
+          },
+          {
+            "icons": [
+              "city"
+            ],
+            "join": "",
+            "text": "Duniya badalti hai"
+          },
+          {
+            "icons": [
+              "gift"
+            ],
+            "join": "",
+            "text": "Duniya inaam deti hai"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Yeh chakkar baar-baar ghoomta hai. Isi se seekhna hota hai."
+    },
+    {
+      "title": "Tukka ya seekh?",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "tukka",
+          "seekhne wala"
+        ],
+        "values": [
+          12,
+          26
+        ],
+        "highlight": 1
+      },
+      "caption": "Teen button, 30 khel. Jisne inaam yaad rakha, woh dugne se zyada jeeta."
+    },
+    {
+      "title": "Kaise seekhta hai: har baar yahi",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Dekho",
+          "Kaam karo",
+          "Inaam lo",
+          "Yaad rakho",
+          "Dobara"
+        ]
+      }
+    },
+    {
+      "title": "Kahan kaam aata hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "robot",
+              "walk"
+            ],
+            "join": "arrow",
+            "text": "Robot ko chalna sikhana"
+          },
+          {
+            "icons": [
+              "trophy",
+              "dice"
+            ],
+            "join": "arrow",
+            "text": "Shatranj aur Go ke champion"
+          },
+          {
+            "icons": [
+              "car",
+              "road"
+            ],
+            "join": "arrow",
+            "text": "Khud chalne wali gaadi"
+          },
+          {
+            "icons": [
+              "robot",
+              "text"
+            ],
+            "join": "arrow",
+            "text": "Chatbots ko tameez sikhana"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Yeh mushkil kyun hai?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Der se pata chalta hai",
+            "icon": "clock",
+            "good": 0,
+            "lines": [
+              "shatranj mein galti ab",
+              "haar 30 chaal baad"
+            ]
+          },
+          {
+            "title": "Khud data banana",
+            "icon": "walk",
+            "good": 0,
+            "lines": [
+              "jo nahi aazmaya",
+              "uska pata nahi"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "button = max(yaad, key=yaad.get)",
+            "jis button par sabse zyada inaam mila"
+          ],
+          [
+            "r = inaam(button)",
+            "dabao, inaam dekho"
+          ],
+          [
+            "yaad[button] += r",
+            "yaad rakho"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Gir kar seekho",
+      "figure": {
+        "type": "trick",
+        "icon": "gift",
+        "say": "Koshish karo, inaam lo, yaad rakho: gir kar hi cycle aati hai!",
+        "parts": [
+          [
+            "agent",
+            "jo seekh raha hai"
+          ],
+          [
+            "duniya",
+            "jahan woh khelta hai"
+          ],
+          [
+            "inaam",
+            "achha ya bura ka ishaara"
+          ],
+          [
+            "policy",
+            "seekhi hui aadat"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Reinforcement learning mein seekhna kisse hota hai?",
+      "options": [
+        "Inaam aur saza se",
+        "Sahi jawab ki list se",
+        "Data ke group banane se"
+      ],
+      "why": "Koi sahi jawab nahi batata, sirf inaam milta hai."
+    },
+    {
+      "text": "Agent kaun hai?",
+      "options": [
+        "Jo faisla leta hai",
+        "Jo inaam deta hai",
+        "Naksha"
+      ],
+      "why": "Jaise robot ya khiladi."
+    },
+    {
+      "text": "Kaun sa RL ka kaam hai?",
+      "options": [
+        "Robot ko chalna sikhana",
+        "Email spam hai ya nahi",
+        "Grahakon ke group banana"
+      ],
+      "why": "Koshish aur inaam se seekhna."
+    },
+    {
+      "text": "RL mushkil kyun hai?",
+      "options": [
+        "Galti ka pata der se chalta hai",
+        "Computer mein jagah nahi hoti",
+        "Inaam hamesha 0 hota hai"
+      ],
+      "why": "Aakhir mein haare toh kaun si chaal galat thi?"
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Garam ya thanda?",
+      "text": "Computer ko chhupa number nahi pata. Use sirf inaam milta hai: paas jao toh +1, door jao toh -1.",
+      "code": "chhupa = 7\njagah = 0\nfor kadam in range(1, 9):\n    agla = jagah + 1                                      # koshish karo\n    inaam = 1 if abs(chhupa - agla) < abs(chhupa - jagah) else -1\n    print(\"Kadam\", kadam, \": jagah\", agla, \" inaam\", inaam)\n    if inaam < 0:\n        break                                             # saza mili, ruk jao\n    jagah = agla\nprint(\"Mil gaya:\", jagah)"
+    },
+    {
+      "id": "c2",
+      "title": "2. Tukka ya seekh?",
+      "text": "Ek khiladi tukka lagata hai. Doosra yaad rakhta hai ki kis button par inaam mila.",
+      "code": "import random\n\nrandom.seed(1)\ndef inaam(button):\n    return 1 if button == \"laal\" else 0                   # yeh raaz khiladi ko nahi pata\n\ntukka = sum(inaam(random.choice([\"laal\", \"neela\", \"hara\"])) for _ in range(30))\nyaad = {\"laal\": 0, \"neela\": 0, \"hara\": 0}\nseekh = 0\nfor baar in range(30):\n    button = random.choice(list(yaad)) if baar < 6 else max(yaad, key=yaad.get)\n    r = inaam(button)\n    yaad[button] += r\n    seekh += r\nprint(\"Tukka:\", tukka, \" Seekhne wala:\", seekh)"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Chhupa number ab 12 hai, shuruaat 3 se. Har kadam par ek aage jao. Kitne +1 inaam milenge jab tak number mile? answer mein rakho.",
+    "code": "chhupa = 12\njagah = 3\nkul = 0\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "chhupa = 12\njagah = 3\nkul = 0\n\nwhile jagah != chhupa:\n    jagah = jagah + 1\n    kul = kul + 1\nanswer = kul\nprint(answer)",
+    "hints": [
+      "Jab tak `jagah` chhupe number tak na pahunche, ek kadam aage jao aur inaam jodo.",
+      "`while jagah != chhupa:` ke andar `jagah` aur `kul` dono ___ se badhao. Baahar `answer = kul`."
+    ],
+    "success": "9 kadam, har kadam sahi disha mein.",
+    "tolerance": 0.5,
+    "answer": 9
+  }
+}

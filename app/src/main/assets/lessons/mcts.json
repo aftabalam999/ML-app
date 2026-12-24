@@ -1,0 +1,380 @@
+{
+  "id": 324,
+  "title": "MCTS: aage soch kar chaal chalo",
+  "cards": [
+    {
+      "title": "Shatranj mein kaise sochte ho?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Agar main yeh chalun..."
+          },
+          {
+            "icons": [
+              "person"
+            ],
+            "join": "",
+            "text": "...toh woh yeh chalega"
+          },
+          {
+            "icons": [
+              "fork"
+            ],
+            "join": "",
+            "text": "...phir main yeh"
+          },
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "Jo raasta jeet tak jaaye, woh chalo"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Khel: maachis ki teeliyan",
+      "text": "Baari-baari 1, 2 ya 3 uthao. Jo aakhri uthaye woh jeeta. Pehle kitni uthaoge?",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "10 teeliyan",
+            "cells": [
+              "|",
+              "|",
+              "|",
+              "|",
+              "|",
+              "|",
+              "|",
+              "|",
+              "|",
+              "|"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Bas tukke se aazmao",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "1 uthao",
+          "2 uthao",
+          "3 uthao"
+        ],
+        "values": [
+          49,
+          55,
+          48
+        ],
+        "highlight": 1
+      },
+      "caption": "Jeet %, dono taraf tukka. 2 thoda behtar lagta hai, par pakka nahi."
+    },
+    {
+      "title": "MCTS ne soch kar dekha",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "1 uthao",
+          "2 uthao",
+          "3 uthao"
+        ],
+        "values": [
+          34,
+          4950,
+          16
+        ],
+        "highlight": 1
+      },
+      "caption": "5000 mein se kitni baar kaun si chaal sochi. 2 par tik gaya: 98% jeet!"
+    },
+    {
+      "title": "MCTS ke chaar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "up"
+            ],
+            "join": "",
+            "text": "Chuno: achhi ya kam dekhi tehni (UCB)"
+          },
+          {
+            "icons": [
+              "tree"
+            ],
+            "join": "",
+            "text": "Badhao: ek nayi tehni jodo"
+          },
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "Khelo: tukke se khel khatam karo"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Batao: nateeja upar tak"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Raaz: 4 ka pahada",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "bachi",
+          "jiski baari"
+        ],
+        "rows": [
+          [
+            "4",
+            "haarega"
+          ],
+          [
+            "8",
+            "haarega"
+          ],
+          [
+            "12",
+            "haarega"
+          ],
+          [
+            "baaki",
+            "jeet sakta hai"
+          ]
+        ],
+        "mark": 1
+      },
+      "caption": "10 mein se 2 uthao, 8 bachi. MCTS ne yeh bina bataye dhoond liya."
+    },
+    {
+      "title": "AlphaGo: MCTS + neural network",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "tree"
+            ],
+            "join": "",
+            "text": "Go mein raaste taaron se zyada"
+          },
+          {
+            "icons": [
+              "brain"
+            ],
+            "join": "",
+            "text": "Network: kaun si chaal dekhne layak"
+          },
+          {
+            "icons": [
+              "brain",
+              "balance"
+            ],
+            "join": "arrow",
+            "text": "Network: yahan kaun jeet raha hai"
+          },
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "2016: world champion ko haraya"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "AlphaZero: kisi insaan se nahi seekha",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "book",
+              "robot"
+            ],
+            "join": "not",
+            "text": "Insaan ke khel nahi dikhaye"
+          },
+          {
+            "icons": [
+              "robot",
+              "robot"
+            ],
+            "join": "",
+            "text": "Khud se khela, karodon baar"
+          },
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "Shatranj, Go, Shogi: teeno mein champion"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kab achha, kab nahi?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Achha",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "khel ke niyam pata hon",
+              "board games, planning"
+            ]
+          },
+          {
+            "title": "Mushkil",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "niyam pata na hon",
+              "turant jawab chahiye"
+            ]
+          }
+        ]
+      },
+      "caption": "MuZero niyam bhi khud seekh leta hai."
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "jeet / ginti + sqrt(2 * log(kul) / ginti)",
+            "kis tehni mein utrein: UCB"
+          ],
+          [
+            "natija = 1 - socho(n - k)",
+            "saamne wale ki jeet meri haar"
+          ],
+          [
+            "ginti[(n, k)] += 1",
+            "nateeja upar tak"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Chuno, badhao, khelo, batao",
+      "figure": {
+        "type": "trick",
+        "icon": "tree",
+        "say": "Chuno, badhao, khelo, batao: chaar kadam, ek samajhdar chaal!",
+        "parts": [
+          [
+            "chuno",
+            "UCB wali tehni"
+          ],
+          [
+            "badhao",
+            "nayi tehni"
+          ],
+          [
+            "khelo",
+            "tukke se ant tak"
+          ],
+          [
+            "batao",
+            "nateeja upar"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "MCTS ka poora naam?",
+      "options": [
+        "Monte Carlo Tree Search",
+        "Main Computer Test System",
+        "Multi Cluster Tree Sort"
+      ],
+      "why": "Tukke + ped + khoj."
+    },
+    {
+      "text": "MCTS kis tehni mein zyada utarta hai?",
+      "options": [
+        "Jo achhi ho ya kam dekhi ho",
+        "Hamesha pehli",
+        "Jo sabse buri ho"
+      ],
+      "why": "UCB yahan bhi kaam aaya."
+    },
+    {
+      "text": "9 teeliyan hain. Kitni uthaoge ki 8 bachein?",
+      "options": [
+        "1",
+        "3",
+        "2"
+      ],
+      "why": "9 % 4 = 1.",
+      "check": "9 % 4"
+    },
+    {
+      "text": "AlphaZero ne kisse seekha?",
+      "options": [
+        "Khud se khel kar",
+        "Insaan ke khel dekh kar",
+        "Kitaab se"
+      ],
+      "why": "Sirf niyam bataye gaye the."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Har chaal ko tukke se aazmao",
+      "text": "10 teeliyan. Har chaal ke baad 2000 khel khelo: kitne jeete?",
+      "code": "import math\nimport random\n\nrandom.seed(0)\n# Khel: maachis ki teeliyan. Baari-baari 1, 2 ya 3 uthao. Jo aakhri uthaye woh jeeta.\ndef chaalein(n):\n    return [k for k in (1, 2, 3) if k <= n]\n\ndef tukka_khel(n):\n    \"\"\"Dono tukka khelein. Jiski baari hai woh jeeta toh 1.\"\"\"\n    meri = True\n    while n:\n        n -= random.choice(chaalein(n))\n        if n == 0:\n            return 1 if meri else 0\n        meri = not meri\n    return 0                                           # teeliyan khatam: pehle wala jeet chuka\n\nfor k in chaalein(10):\n    jeet = sum(1 - tukka_khel(10 - k) for _ in range(2000)) / 2000\n    print(k, \"uthao -> jeet\", round(jeet * 100), \"%\")"
+    },
+    {
+      "id": "c2",
+      "title": "2. Ped banakar socho (MCTS)",
+      "text": "Achhi chaal ko zyada aazmao, aur saamne wale ko bhi samajhdar maano.",
+      "code": "ginti, jeeta = {}, {}\n\ndef socho(n):\n    \"\"\"Ek baar ped mein utro. Jiski baari hai uski jeet (1 ya 0) lautao.\"\"\"\n    if n == 0:\n        return 0\n    nayi = [k for k in chaalein(n) if (n, k) not in ginti]\n    if nayi:\n        k = random.choice(nayi)                        # nayi tehni\n        natija = 1 - tukka_khel(n - k)                 # tukke se aage khelo\n        ginti[(n, k)], jeeta[(n, k)] = 0, 0\n    else:\n        kul = sum(ginti[(n, k)] for k in chaalein(n))\n        k = max(chaalein(n), key=lambda k: jeeta[(n, k)] / ginti[(n, k)] + math.sqrt(2 * math.log(kul) / ginti[(n, k)]))\n        natija = 1 - socho(n - k)\n    ginti[(n, k)] += 1\n    jeeta[(n, k)] += natija\n    return natija\n\nfor _ in range(5000):\n    socho(10)\nfor k in chaalein(10):\n    print(k, \"uthao -> aazmaya\", ginti[(10, k)], \"baar, jeet\", round(100 * jeeta[(10, k)] / ginti[(10, k)]), \"%\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Raaz: saamne wale ke liye 4, 8, 12... teeliyan chhodo toh tum jeetoge. 15 teeliyan hain. Kitni uthaoge? answer mein rakho.",
+    "code": "n = 15\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "n = 15\n\nanswer = n % 4\nprint(answer)",
+    "hints": [
+      "Kitni uthane par 12 bachengi? 4 se bhaag dene par jo bache wahi uthao.",
+      "`n % ___`"
+    ],
+    "success": "3 uthao, 12 bachi: ab saamne wala phans gaya.",
+    "tolerance": 0.5,
+    "answer": 3
+  }
+}

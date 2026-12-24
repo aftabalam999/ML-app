@@ -1,0 +1,346 @@
+{
+  "id": 303,
+  "title": "Return aur gamma: aaj ka inaam, kal ka inaam",
+  "cards": [
+    {
+      "title": "Toffee abhi ya chocolate kal?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "gift"
+            ],
+            "join": "",
+            "text": "Abhi: 1 toffee"
+          },
+          {
+            "icons": [
+              "clock"
+            ],
+            "join": "",
+            "text": "Kal: 3 chocolate"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Kya chunoge?"
+          },
+          {
+            "icons": [
+              "balance"
+            ],
+            "join": "",
+            "text": "Jawab tumhare sabr par tika hai"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Is sabr ka naam gamma hai."
+    },
+    {
+      "title": "Khud khelo: gamma badlo",
+      "text": "Har patti: 10 ka inaam itne kadam door ho toh aaj kitne ka lagta hai?",
+      "figure": {
+        "type": "discount",
+        "prize": 10
+      },
+      "caption": "Chhota gamma: door ka inaam gayab. Bada gamma: door ka bhi dikhta hai."
+    },
+    {
+      "title": "Har kadam par 90%",
+      "text": "gamma = 0.9 matlab har kadam par inaam 0.9 guna.",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "10",
+          "9",
+          "8.1",
+          "7.3",
+          "6.6"
+        ]
+      }
+    },
+    {
+      "title": "Return: aaj se aakhir tak",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "abhi",
+            "r1"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "0.9 x agla",
+            "r2"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "0.81 x uske baad",
+            "r3"
+          ]
+        ]
+      },
+      "caption": "Saare aane wale inaam jodo, door wale thode chhote karke. Isse return kehte hain."
+    },
+    {
+      "title": "Besabra ya sabr wala?",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "gamma",
+          "abhi 3",
+          "5 kadam baad 10",
+          "chuna"
+        ],
+        "rows": [
+          [
+            "0.5",
+            "3",
+            "0.31",
+            "abhi"
+          ],
+          [
+            "0.7",
+            "3",
+            "1.68",
+            "abhi"
+          ],
+          [
+            "0.9",
+            "3",
+            "5.9",
+            "baad mein"
+          ],
+          [
+            "1.0",
+            "3",
+            "10",
+            "baad mein"
+          ]
+        ],
+        "mark": 3
+      }
+    },
+    {
+      "title": "gamma kyun chahiye?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "clock"
+            ],
+            "join": "",
+            "text": "Kal pakka nahi, aaj pakka"
+          },
+          {
+            "icons": [
+              "bolt"
+            ],
+            "join": "",
+            "text": "Jaldi khatam karne ki aadat"
+          },
+          {
+            "icons": [
+              "calculator"
+            ],
+            "join": "",
+            "text": "Bina khatam hone wale khel ka jod bhi chhota rahe"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kitna rakhein?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "0.5",
+            "icon": "sleep",
+            "good": 0,
+            "lines": [
+              "2-3 kadam dekho",
+              "chhote khel"
+            ]
+          },
+          {
+            "title": "0.9 se 0.99",
+            "icon": "eye",
+            "good": 1,
+            "lines": [
+              "door tak dekho",
+              "aam taur par yahi"
+            ]
+          },
+          {
+            "title": "1.0",
+            "icon": "warning",
+            "good": 0,
+            "lines": [
+              "sab barabar",
+              "khel khatam hona zaroori"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Peeche se jodo: aasaan tareeka",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "down"
+            ],
+            "join": "",
+            "text": "Aakhri inaam se shuru"
+          },
+          {
+            "icons": [
+              "calculator"
+            ],
+            "join": "",
+            "text": "G = inaam + gamma x G"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Ek-ek kadam peeche aao"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Shuruaat ka return mil gaya"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "gamma ** kadam",
+            "itne kadam baad kitna bacha"
+          ],
+          [
+            "sum(r * gamma ** k for k, r in enumerate(inaam_list))",
+            "poora return"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Sabr ka number",
+      "figure": {
+        "type": "trick",
+        "icon": "clock",
+        "say": "gamma sabr hai: 0 matlab abhi, 1 matlab kabhi bhi!",
+        "parts": [
+          [
+            "gamma 0",
+            "bas abhi ka inaam"
+          ],
+          [
+            "gamma 0.9",
+            "door tak dekho"
+          ],
+          [
+            "return",
+            "sab inaam, chhote karke jode"
+          ],
+          [
+            "G",
+            "return ka chhota naam"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "gamma = 0.9. 10 ka inaam ek kadam door ho toh aaj?",
+      "options": [
+        "9.0",
+        "10.0",
+        "0.9"
+      ],
+      "why": "10 x 0.9.",
+      "check": "10 * 0.9"
+    },
+    {
+      "text": "gamma 0 ka matlab?",
+      "options": [
+        "Sirf abhi ka inaam dikhta hai",
+        "Sab inaam barabar",
+        "Koi inaam nahi"
+      ],
+      "why": "Agla sab 0 se guna ho jaata hai."
+    },
+    {
+      "text": "Return kya hai?",
+      "options": [
+        "Aage ke saare inaam ka jod, gamma ke saath",
+        "Sirf aakhri inaam",
+        "Kadam ki ginti"
+      ],
+      "why": "Door wale thode chhote karke jodte hain."
+    },
+    {
+      "text": "Lambe khel mein kaun sa gamma behtar?",
+      "options": [
+        "0.99",
+        "0.1",
+        "0.0"
+      ],
+      "why": "Door ka inaam bhi dikhna chahiye."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Kal ka inaam thoda chhota",
+      "text": "gamma har kadam par inaam ko thoda ghata deta hai.",
+      "code": "gamma = 0.9\nfor kadam in range(0, 6):\n    print(kadam, \"kadam baad 10 ka mol:\", round(10 * gamma ** kadam, 2))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Do raaste, kaun achha?",
+      "text": "Chhota inaam jaldi, ya bada inaam der se? gamma faisla karta hai.",
+      "code": "def ret(inaam_list, gamma):\n    return sum(r * gamma ** k for k, r in enumerate(inaam_list))\n\njaldi = [3]                       # abhi 3\nder = [0, 0, 0, 0, 0, 10]         # 5 kadam baad 10\nfor gamma in [0.5, 0.7, 0.9, 1.0]:\n    a, b = ret(jaldi, gamma), ret(der, gamma)\n    print(\"gamma\", gamma, \"-> jaldi\", round(a, 2), \" der\", round(b, 2), \" chuno:\", \"jaldi\" if a > b else \"der\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Inaam aaye: 2, 0, 0, 8. gamma = 0.5 hai. Return (kul mol) nikalo aur answer mein rakho.",
+    "code": "inaam_list = [2, 0, 0, 8]\ngamma = 0.5\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "inaam_list = [2, 0, 0, 8]\ngamma = 0.5\n\nanswer = sum(r * gamma ** k for k, r in enumerate(inaam_list))\nprint(answer)",
+    "hints": [
+      "Har inaam ko gamma se utni baar guna karo jitne kadam baad woh mila, phir sab jodo.",
+      "`sum(r * gamma ** ___ for k, r in enumerate(inaam_list))`"
+    ],
+    "success": "2 abhi, aur 8 teen kadam baad sirf 1 ke barabar.",
+    "tolerance": 0.02,
+    "answer": 3
+  }
+}

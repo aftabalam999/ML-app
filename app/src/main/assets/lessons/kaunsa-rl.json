@@ -1,0 +1,390 @@
+{
+  "id": 327,
+  "title": "Kaun sa RL kab?",
+  "cards": [
+    {
+      "title": "Sahi auzaar chuno",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "tumhara sawaal",
+          "shuru karo"
+        ],
+        "rows": [
+          [
+            "ek hi faisla baar-baar",
+            "Bandit: UCB, Thompson"
+          ],
+          [
+            "poora naksha pata",
+            "Value iteration"
+          ],
+          [
+            "chhoti duniya, naksha nahi",
+            "Q-learning, SARSA"
+          ],
+          [
+            "asli kadam mehenge",
+            "Dyna-Q"
+          ],
+          [
+            "screen, bahut state",
+            "DQN"
+          ],
+          [
+            "kaam ek number",
+            "SAC, TD3"
+          ],
+          [
+            "samajh na aaye",
+            "PPO"
+          ],
+          [
+            "board game",
+            "MCTS"
+          ],
+          [
+            "insaan ki pasand",
+            "RLHF"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Ek duniya, chaar seekhne wale",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "",
+          "pehle 20 khel",
+          "aakhri 20"
+        ],
+        "rows": [
+          [
+            "Monte Carlo",
+            "-35.4",
+            "3.8"
+          ],
+          [
+            "SARSA",
+            "-2.4",
+            "4.2"
+          ],
+          [
+            "Q-learning",
+            "-1.9",
+            "5.1"
+          ],
+          [
+            "Dyna-Q",
+            "2.3",
+            "5.2"
+          ]
+        ],
+        "mark": 2
+      },
+      "caption": "100 khel, average inaam. 6 sabse zyada mil sakta hai; 10% tukka chalta rehta hai."
+    },
+    {
+      "title": "Shuru mein kaun tez?",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "SARSA",
+          "Q-learning",
+          "Dyna-Q"
+        ],
+        "values": [
+          8.4,
+          7.9,
+          3.7
+        ],
+        "highlight": 2
+      },
+      "caption": "Pehle 20 khel mein sabse achhe (6) se kitna kam mila. Chhoti patti behtar. Dyna-Q sochta bhi hai, isliye sabse tez."
+    },
+    {
+      "title": "Naksha pata ho toh khelna kyun?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Value iteration",
+            "icon": "calculator",
+            "good": 1,
+            "lines": [
+              "ek bhi khel nahi",
+              "turant sahi jawab"
+            ]
+          },
+          {
+            "title": "Q-learning",
+            "icon": "walk",
+            "good": 0,
+            "lines": [
+              "sau khel",
+              "par naksha nahi chahiye"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "RL ka parivaar",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "parivaar",
+          "kaun"
+        ],
+        "rows": [
+          [
+            "mol seekho",
+            "Q-learning, SARSA, DQN"
+          ],
+          [
+            "aadat seekho",
+            "REINFORCE"
+          ],
+          [
+            "dono",
+            "A2C, PPO, DDPG, TD3, SAC"
+          ],
+          [
+            "duniya ka model lekar socho",
+            "Dyna-Q, MCTS, MuZero"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "On ya off, model ya nahi",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "On-policy",
+            "icon": "person",
+            "good": 0,
+            "lines": [
+              "apni chaal se seekho",
+              "SARSA, PPO"
+            ]
+          },
+          {
+            "title": "Off-policy",
+            "icon": "people",
+            "good": 0,
+            "lines": [
+              "purani yaad se bhi",
+              "Q-learning, DQN, SAC"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "RL kab NAHI?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "teacher"
+            ],
+            "join": "",
+            "text": "Sahi jawab pata hai: supervised lo"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Galti jaanleva, nakli duniya nahi"
+          },
+          {
+            "icons": [
+              "clock"
+            ],
+            "join": "",
+            "text": "Laakhon koshish mumkin nahi"
+          }
+        ]
+      },
+      "caption": "RL taaqatwar hai, par mehenga. Pehle aasaan tareeka socho."
+    },
+    {
+      "title": "Aage kya hai?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "Multi-agent: kai robot saath"
+          },
+          {
+            "icons": [
+              "book"
+            ],
+            "join": "",
+            "text": "Offline RL: sirf purane data se"
+          },
+          {
+            "icons": [
+              "stairs"
+            ],
+            "join": "",
+            "text": "Hierarchical: bade kaam ko chhote mein"
+          },
+          {
+            "icons": [
+              "brain"
+            ],
+            "join": "",
+            "text": "Meta-RL: seekhna seekho"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kaise faisla karein",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Naksha pata?",
+          "Kaam kitne?",
+          "State kitni?",
+          "Kadam mehenge?",
+          "Chhote se shuru karo"
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "sum(sab[-20:]) / 20",
+            "aakhri khel ka average dekho"
+          ],
+          [
+            "n = [seekho(\"Dyna-Q\", seed=s)[1] for s in range(20)]",
+            "ek nahi, kai baar chalao"
+          ],
+          [
+            "sum(n) / 20",
+            "average dekh kar faisla karo"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Teen sawaal",
+      "figure": {
+        "type": "trick",
+        "icon": "fork",
+        "say": "Naksha hai? Kaam ginti mein? Duniya chhoti? Teen sawaal, ek auzaar!",
+        "parts": [
+          [
+            "naksha hai",
+            "value iteration"
+          ],
+          [
+            "chhoti duniya",
+            "Q-learning"
+          ],
+          [
+            "badi duniya",
+            "DQN"
+          ],
+          [
+            "kaam number",
+            "SAC"
+          ],
+          [
+            "pata nahi",
+            "PPO"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Poora naksha pata ho toh sabse seedha?",
+      "options": [
+        "Value iteration",
+        "DQN",
+        "RLHF"
+      ],
+      "why": "Ek bhi khel khele bina."
+    },
+    {
+      "text": "Kaam ek number ho (steering) toh?",
+      "options": [
+        "SAC ya TD3",
+        "Q table",
+        "UCB"
+      ],
+      "why": "Anginat kaam mein se max lena mushkil."
+    },
+    {
+      "text": "Asli kadam mehenge hon toh?",
+      "options": [
+        "Dyna-Q jaisa jo sochta bhi hai",
+        "Monte Carlo",
+        "Tukka"
+      ],
+      "why": "Kam asli kadam lagte hain."
+    },
+    {
+      "text": "Sahi jawab pehle se pata hon toh?",
+      "options": [
+        "Supervised learning lo",
+        "RL hi lo",
+        "Kuch nahi ho sakta"
+      ],
+      "why": "RL ki zaroorat nahi."
+    }
+  ],
+  "data": {
+    "naksha": [
+      "...G",
+      ".#.X",
+      "S..."
+    ]
+  },
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Ek duniya, chaar seekhne wale",
+      "text": "Sabko 100 khel mile. Aakhri 20 khel ka average inaam dekho.",
+      "code": "import random\nfrom mllab import chalo, kaam_sab, jagahein, shuru, dikhao\n\ndef seekho(tareeka, khel=100, seed=0):\n    random.seed(seed)\n    gamma, alpha, eps = 0.9, 0.5, 0.1\n    Q = {(j, k): 0.0 for j in jagahein for k in kaam_sab}\n    yaad, sab = {}, []\n    def chuno(s):\n        return random.choice(kaam_sab) if random.random() < eps else max(kaam_sab, key=lambda k: Q[(s, k)])\n    for _ in range(khel):\n        s, khatam, kul, kahani = shuru, False, 0, []\n        a = chuno(s)\n        while not khatam and len(kahani) < 100:\n            s2, r, khatam = chalo(s, a)\n            a2 = None if khatam else chuno(s2)\n            kahani.append((s, a, r))\n            if tareeka in (\"Q-learning\", \"Dyna-Q\"):\n                Q[(s, a)] += alpha * (r + (0 if khatam else gamma * max(Q[(s2, k)] for k in kaam_sab)) - Q[(s, a)])\n            if tareeka == \"SARSA\":\n                Q[(s, a)] += alpha * (r + (0 if khatam else gamma * Q[(s2, a2)]) - Q[(s, a)])\n            if tareeka == \"Dyna-Q\":\n                yaad[(s, a)] = (s2, r, khatam)\n                for (ps, pa) in random.choices(list(yaad), k=10):\n                    p2, pr, pk = yaad[(ps, pa)]\n                    Q[(ps, pa)] += alpha * (pr + (0 if pk else gamma * max(Q[(p2, k)] for k in kaam_sab)) - Q[(ps, pa)])\n            s, a, kul = s2, a2, kul + r\n        if tareeka == \"Monte Carlo\":\n            G = 0\n            for s, a, r in reversed(kahani):\n                G = r + gamma * G\n                Q[(s, a)] += 0.1 * (G - Q[(s, a)])\n        sab.append(kul)\n    return sum(sab[:20]) / 20, sum(sab[-20:]) / 20\n\nfor t in [\"Monte Carlo\", \"SARSA\", \"Q-learning\", \"Dyna-Q\"]:\n    n = [seekho(t, seed=s) for s in range(20)]\n    print(t, \" pehle 20 khel:\", round(sum(x for x, _ in n) / 20, 1), \" aakhri 20:\", round(sum(y for _, y in n) / 20, 1))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Naksha pata ho toh khelna hi kyun?",
+      "text": "Value iteration bina ek bhi khel khele jawab nikaal leta hai.",
+      "code": "V = {j: 0.0 for j in jagahein}\ndef mol(j, k):\n    agli, r, khatam = chalo(j, k)\n    return r + (0 if khatam else 0.9 * V[agli])\nfor _ in range(50):\n    V = {j: max(mol(j, k) for k in kaam_sab) for j in jagahein}\ndikhao({j: max(kaam_sab, key=lambda k: mol(j, k)) for j in jagahein})"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Do tareekon ke 5 khel ke inaam diye hain. Jiska average zyada hai, uska average answer mein rakho.",
+    "code": "q_learning = [6, 4, 6, 2, 6]\nsarsa = [4, 4, 5, 4, 4]\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "q_learning = [6, 4, 6, 2, 6]\nsarsa = [4, 4, 5, 4, 4]\n\nanswer = max(sum(q_learning) / 5, sum(sarsa) / 5)\nprint(answer)",
+    "hints": [
+      "Dono ka average nikalo, phir bada wala chuno.",
+      "`max(sum(q_learning) / 5, sum(___) / 5)`"
+    ],
+    "success": "Ek khel se faisla mat karo, average dekho.",
+    "tolerance": 0.02,
+    "answer": 4.8
+  }
+}

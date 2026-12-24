@@ -1,0 +1,413 @@
+{
+  "id": 320,
+  "title": "Policy gradient: seedha aadat badlo",
+  "cards": [
+    {
+      "title": "Mol mat gino, aadat badlo",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "Bachcha dhanush chalata hai"
+          },
+          {
+            "icons": [
+              "target"
+            ],
+            "join": "",
+            "text": "Teer paas laga: aisa phir karo"
+          },
+          {
+            "icons": [
+              "no"
+            ],
+            "join": "",
+            "text": "Door laga: aisa kam karo"
+          },
+          {
+            "icons": [
+              "up"
+            ],
+            "join": "",
+            "text": "Dheere-dheere haath seekh gaya"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Do raaste",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Q-learning",
+            "icon": "calculator",
+            "good": 0,
+            "lines": [
+              "har kaam ka mol gino",
+              "sabse bada chuno"
+            ]
+          },
+          {
+            "title": "Policy gradient",
+            "icon": "balance",
+            "good": 0,
+            "lines": [
+              "har kaam ka chance rakho",
+              "achhe ka chance badhao"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Chance kaise badle",
+      "figure": {
+        "type": "lines",
+        "x": [
+          1,
+          20,
+          100,
+          500
+        ],
+        "curves": [
+          {
+            "name": "A (2)",
+            "y": [
+              0.33,
+              0.11,
+              0.02,
+              0
+            ]
+          },
+          {
+            "name": "B (5)",
+            "y": [
+              0.33,
+              0.19,
+              0.02,
+              0
+            ]
+          },
+          {
+            "name": "C (9)",
+            "y": [
+              0.33,
+              0.7,
+              0.96,
+              1
+            ]
+          }
+        ],
+        "xLabel": "baar",
+        "yLabel": "chance",
+        "low": 0,
+        "high": 1
+      },
+      "caption": "Teen kaam, average inaam 2, 5, 9. Shuru mein barabar; 100 baar mein C 96%."
+    },
+    {
+      "title": "Softmax: pasand se chance",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "pasand 0, 1, 1",
+            "koi bhi number"
+          ],
+          [
+            "→",
+            ""
+          ],
+          [
+            "e^",
+            "sab plus"
+          ],
+          [
+            "→",
+            ""
+          ],
+          [
+            "16%, 42%, 42%",
+            "jod 100%"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "REINFORCE: kaise hal karta hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "Chance ke hisaab se kaam chuno"
+          },
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "Poora khel khelo, return dekho"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Aam se behtar ya bura?"
+          },
+          {
+            "icons": [
+              "up"
+            ],
+            "join": "",
+            "text": "Behtar: chance badhao"
+          },
+          {
+            "icons": [
+              "down"
+            ],
+            "join": "",
+            "text": "Bura: chance ghatao"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Hazaaron baar"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Baseline: aam se tulna",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Bina baseline",
+            "icon": "warning",
+            "good": -1,
+            "lines": [
+              "sab inaam plus",
+              "sab ke chance badhe"
+            ]
+          },
+          {
+            "title": "Baseline ke saath",
+            "icon": "balance",
+            "good": 1,
+            "lines": [
+              "aam se zyada: badhao",
+              "aam se kam: ghatao"
+            ]
+          }
+        ]
+      },
+      "caption": "Class ka average 60 ho toh 55 bura hai, chahe plus number ho."
+    },
+    {
+      "title": "Maze mein seekhi aadat",
+      "figure": {
+        "type": "grid",
+        "map": [
+          "...G",
+          ".#.X",
+          "S..."
+        ],
+        "arrows": [
+          ">>> ",
+          "^ ^ ",
+          "^>^ "
+        ]
+      },
+      "caption": "3000 khel. Shuruaat par 'upar' ya 'daayein' ka chance 99%."
+    },
+    {
+      "title": "Kab achha, kab nahi?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Achha",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "kaam number ho tab bhi",
+              "tukka andar hi hai"
+            ]
+          },
+          {
+            "title": "Mushkil",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "bahut hilta hai",
+              "bahut khel chahiye"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Patthar-kaagaz-kainchi",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "shuffle"
+            ],
+            "join": "",
+            "text": "Hamesha patthar? Saamne wala samajh jaayega"
+          },
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "33-33-33 hi sabse achha"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Policy gradient chance seekhta hai, isliye yeh kar sakta hai"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "a = random.choices(kaam, weights=p)[0]",
+            "chance se chuno"
+          ],
+          [
+            "fayda = G - aam",
+            "aam se kitna behtar"
+          ],
+          [
+            "aadat[k] += 0.05 * fayda * ((k == a) - p[k])",
+            "achha toh chance badhao"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Aadat ka taraazu",
+      "figure": {
+        "type": "trick",
+        "icon": "balance",
+        "say": "Achha hua toh chance badhao, bura hua toh ghatao!",
+        "parts": [
+          [
+            "policy",
+            "aadat: chance"
+          ],
+          [
+            "gradient",
+            "kis taraf badlein"
+          ],
+          [
+            "softmax",
+            "pasand se chance"
+          ],
+          [
+            "baseline",
+            "aam se tulna"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Policy gradient seedha kya badalta hai?",
+      "options": [
+        "Kaam ka chance",
+        "Naksha",
+        "Inaam"
+      ],
+      "why": "Q table ki zaroorat nahi."
+    },
+    {
+      "text": "Baseline kyun?",
+      "options": [
+        "Aam se behtar ya bura pata chale",
+        "Khel tez chale",
+        "Naksha bane"
+      ],
+      "why": "Isse seekhna kam hilta hai."
+    },
+    {
+      "text": "Softmax ke baad saare chance ka jod?",
+      "options": [
+        "100%",
+        "0%",
+        "Kuch bhi"
+      ],
+      "why": "Isiliye chance kehte hain."
+    },
+    {
+      "text": "REINFORCE kab seekhta hai?",
+      "options": [
+        "Poora khel khatam hone par",
+        "Har kadam par",
+        "Khel se pehle"
+      ],
+      "why": "Return ka intezaar karta hai."
+    }
+  ],
+  "data": {
+    "naksha": [
+      "...G",
+      ".#.X",
+      "S..."
+    ]
+  },
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. REINFORCE: achha hua toh chance badhao",
+      "text": "Koi Q table nahi. Jo kaam achha nikla uska chance thoda badhao.",
+      "code": "import math\nimport random\n\nrandom.seed(0)\nraaz = {\"A\": 2, \"B\": 5, \"C\": 9}                       # har kaam ka average inaam (chhupa hua)\npasand = {k: 0.0 for k in raaz}\n\ndef chance():\n    \"\"\"Pasand ko chance mein badlo (softmax).\"\"\"\n    e = {k: math.exp(p) for k, p in pasand.items()}\n    return {k: v / sum(e.values()) for k, v in e.items()}\n\nausat = 0.0\nfor baar in range(1, 501):\n    p = chance()\n    a = random.choices(list(p), weights=p.values())[0]\n    r = random.gauss(raaz[a], 1)\n    ausat += (r - ausat) / baar                       # baseline: aam taur par kitna milta hai\n    for k in pasand:\n        pasand[k] += 0.05 * (r - ausat) * ((k == a) - p[k])\n    if baar in (1, 20, 100, 500):\n        print(\"Baar\", baar, {k: round(v, 2) for k, v in chance().items()})"
+    },
+    {
+      "id": "c2",
+      "title": "2. Maze mein poori aadat",
+      "text": "Har jagah chaar kaam ke chance. Poora khel khelo, phir achhe khel ki aadat pakki karo.",
+      "code": "from mllab import chalo, kaam_sab, jagahein, shuru, dikhao\n\naadat = {j: [0.0] * 4 for j in jagahein}\ndef p_of(j):\n    e = [math.exp(x) for x in aadat[j]]\n    return [x / sum(e) for x in e]\n\naam = 0.0\nfor khel in range(3000):\n    s, khatam, kahani = shuru, False, []\n    while not khatam and len(kahani) < 50:\n        a = random.choices(range(4), weights=p_of(s))[0]\n        s2, r, khatam = chalo(s, kaam_sab[a])\n        kahani.append((s, a, r))\n        s = s2\n    G = 0\n    for s, a, r in reversed(kahani):\n        G = r + 0.9 * G\n        aam += 0.01 * (G - aam)\n        p = p_of(s)\n        for k in range(4):\n            aadat[s][k] += 0.02 * (G - aam) * ((k == a) - p[k])\ndikhao({j: kaam_sab[max(range(4), key=lambda k: aadat[j][k])] for j in jagahein})\nprint(\"Shuru mein 'upar' ya 'daayein' ka chance:\", round(p_of(shuru)[0] + p_of(shuru)[3], 2))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Pasand: A 0, B 1, C 2. Softmax se C ka chance nikalo: e^2 / (e^0 + e^1 + e^2). answer mein rakho.",
+    "code": "import math\n\npasand = [0, 1, 2]\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import math\n\npasand = [0, 1, 2]\n\ne = [math.exp(p) for p in pasand]\nanswer = e[2] / sum(e)\nprint(answer)",
+    "hints": [
+      "Har pasand ka `math.exp` lo, phir C wale ko sabke jod se bhaag do.",
+      "`e = [math.exp(p) for p in pasand]`, phir `e[2] / sum(___)`"
+    ],
+    "success": "C sabse pasand hai, par A aur B ko bhi thoda mauka milta hai.",
+    "tolerance": 0.005,
+    "answer": 0.665241
+  }
+}

@@ -31,6 +31,37 @@ def _no_input(*_args):
     raise RuntimeError("input() yahan nahi chalta. Value seedha code mein likho, jaise size = 1200")
 
 
+_MOVES = {"upar": (-1, 0), "neeche": (1, 0), "baayein": (0, -1), "daayein": (0, 1)}
+_ARROWS = {"upar": "^", "neeche": "v", "baayein": "<", "daayein": ">"}
+
+
+def _maze(module, naksha):
+    """The little world of the reinforcement learning lessons. S start, G treasure (+10), X pit (-10, or `gaddha`), # wall; a step costs 1."""
+    prize = {"G": 10, "X": getattr(module, "gaddha", -10)}
+    rows, columns = len(naksha), len(naksha[0])
+
+    def chalo(jagah, kaam):
+        """Ek kadam: (nayi jagah, inaam, khatam?)"""
+        r, c = jagah[0] + _MOVES[kaam][0], jagah[1] + _MOVES[kaam][1]
+        if not (0 <= r < rows and 0 <= c < columns) or naksha[r][c] == "#":
+            r, c = jagah
+        return (r, c), prize.get(naksha[r][c], -1), naksha[r][c] in "GX"
+
+    def dikhao(cheez):
+        """Naksha chhaapo: har jagah ka number ya kaam."""
+        for r in range(rows):
+            line = []
+            for c in range(columns):
+                x = cheez.get((r, c))
+                line.append(naksha[r][c] if naksha[r][c] in "GX#" else _ARROWS.get(x, "." if x is None else x if isinstance(x, str) else f"{x:.1f}"))
+            print("".join(x.rjust(6) for x in line))
+
+    cells = [(r, c) for r in range(rows) for c in range(columns)]
+    module.chalo, module.dikhao, module.kaam_sab = chalo, dikhao, list(_MOVES)
+    module.jagahein = [(r, c) for r, c in cells if naksha[r][c] not in "GX#"]
+    module.shuru = next((r, c) for r, c in cells if naksha[r][c] == "S")
+
+
 def setup(lesson_json):
     """Called when Python starts and each time a lesson opens: a clean notebook with that lesson's data."""
     lesson = json.loads(lesson_json)
@@ -41,6 +72,8 @@ def setup(lesson_json):
     for name, values in (lesson.get("data") or {}).items():
         setattr(module, name, values)
     module.show_line = _show_line
+    if hasattr(module, "naksha"):
+        _maze(module, module.naksha)
     sys.modules["mllab"] = module
     builtins.input = _no_input
 

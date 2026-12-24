@@ -1,0 +1,389 @@
+{
+  "id": 307,
+  "title": "Value aur Bellman: yeh jagah kitni achhi?",
+  "cards": [
+    {
+      "title": "Ghar ki keemat jagah se",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "home"
+            ],
+            "join": "",
+            "text": "Metro ke bagal ka ghar mehenga"
+          },
+          {
+            "icons": [
+              "home",
+              "walk"
+            ],
+            "join": "arrow",
+            "text": "Ek gali door: thoda sasta"
+          },
+          {
+            "icons": [
+              "home",
+              "road"
+            ],
+            "join": "arrow",
+            "text": "Door: aur sasta"
+          },
+          {
+            "icons": [
+              "bulb"
+            ],
+            "join": "",
+            "text": "Jagah ka mol = wahan se kya mil sakta hai"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Har khaane ka mol",
+      "text": "Isi plan (teer) par chalo toh yahan se aage kitna milega.",
+      "figure": {
+        "type": "grid",
+        "map": [
+          "...G",
+          ".#.X",
+          "S..."
+        ],
+        "values": [
+          [
+            6.2,
+            8,
+            10,
+            null
+          ],
+          [
+            4.6,
+            null,
+            8,
+            null
+          ],
+          [
+            3.1,
+            1.8,
+            6.2,
+            4.6
+          ]
+        ],
+        "arrows": [
+          ">>> ",
+          "^ ^ ",
+          "^<^<"
+        ]
+      },
+      "caption": "Khazane ke bagal 10. Door jaate jao, mol ghatta jaata hai."
+    },
+    {
+      "title": "Bellman: ek line ki baat",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "mol",
+            "yeh jagah"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "abhi ka inaam",
+            "-1"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "gamma x agla mol",
+            "0.9 x 10"
+          ]
+        ]
+      },
+      "caption": "(0, 1) ka mol: -1 + 9 = 8. Naksha mein dekho!"
+    },
+    {
+      "title": "Padosi se poochho",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "home"
+            ],
+            "join": "",
+            "text": "Mujhe poora raasta nahi pata"
+          },
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "Padosi ko apna mol pata hai"
+          },
+          {
+            "icons": [
+              "calculator"
+            ],
+            "join": "",
+            "text": "Uska mol x 0.9, minus 1"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Mera mol mil gaya"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "V aur Q",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "V: jagah ka mol",
+            "icon": "home",
+            "good": 0,
+            "lines": [
+              "yahan hona kitna achha",
+              "ek khaana, ek number"
+            ]
+          },
+          {
+            "title": "Q: kaam ka mol",
+            "icon": "walk",
+            "good": 0,
+            "lines": [
+              "yahan se yeh kaam kitna achha",
+              "ek khaana, chaar number"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Ek khaane ke chaar Q",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "(1, 2) se",
+          "Q"
+        ],
+        "rows": [
+          [
+            "upar",
+            "8.0"
+          ],
+          [
+            "neeche",
+            "4.6"
+          ],
+          [
+            "baayein (deewar)",
+            "6.2"
+          ],
+          [
+            "daayein (gaddha)",
+            "-10"
+          ]
+        ]
+      },
+      "caption": "Sabse bada Q = sabse achha kaam. V usi ka number hai: 8."
+    },
+    {
+      "title": "Plan bura toh mol bura",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Achha plan",
+            "icon": "trophy",
+            "good": 1,
+            "lines": [
+              "(2, 1) se daayein",
+              "mol 4.6"
+            ]
+          },
+          {
+            "title": "Yeh plan",
+            "icon": "tortoise",
+            "good": -1,
+            "lines": [
+              "(2, 1) se baayein",
+              "mol 1.8"
+            ]
+          }
+        ]
+      },
+      "caption": "Isi naksha mein (2, 1) ka teer ulta hai, isliye uska mol sirf 1.8."
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "empty"
+            ],
+            "join": "",
+            "text": "Sab mol 0 se shuru"
+          },
+          {
+            "icons": [
+              "calculator"
+            ],
+            "join": "",
+            "text": "Har khaane par Bellman lagao"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Baar-baar dohrao"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Number hilna band"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "agli, inaam, khatam = chalo(j, policy[j])",
+            "plan ka kaam karke dekho"
+          ],
+          [
+            "V[j] = inaam + gamma * V[agli]",
+            "Bellman"
+          ],
+          [
+            "V[shuru]",
+            "shuruaat kitni achhi"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Padosi se poochho",
+      "figure": {
+        "type": "trick",
+        "icon": "home",
+        "say": "Mera mol = aaj ka inaam + padosi ka mol, thoda kam karke!",
+        "parts": [
+          [
+            "V",
+            "jagah kitni achhi"
+          ],
+          [
+            "Q",
+            "kaam kitna achha"
+          ],
+          [
+            "Bellman",
+            "padosi se poochhna"
+          ],
+          [
+            "gamma",
+            "thoda kam karna"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Agli jagah ka mol 10, inaam -1, gamma 0.9. Mera mol?",
+      "options": [
+        "8.0",
+        "9.0",
+        "11.0"
+      ],
+      "why": "-1 + 0.9 x 10.",
+      "check": "-1 + 0.9 * 10"
+    },
+    {
+      "text": "V aur Q mein farq?",
+      "options": [
+        "V jagah ka, Q jagah + kaam ka",
+        "Dono ek hi",
+        "V inaam hai, Q saza"
+      ],
+      "why": "Ek khaane mein 4 kaam toh 4 Q."
+    },
+    {
+      "text": "Khazane ke paas wale khaane ka mol?",
+      "options": [
+        "Zyada",
+        "Kam",
+        "Hamesha 0"
+      ],
+      "why": "Wahan se inaam paas hai."
+    },
+    {
+      "text": "Bellman ka kaam?",
+      "options": [
+        "Agli jagah ke mol se is jagah ka mol nikaalna",
+        "Naksha banana",
+        "Tukka lagana"
+      ],
+      "why": "Padosi se poochho."
+    }
+  ],
+  "data": {
+    "naksha": [
+      "...G",
+      ".#.X",
+      "S..."
+    ]
+  },
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Policy ki har jagah ka mol",
+      "text": "Bellman: is jagah ka mol = abhi ka inaam + agli jagah ka mol.",
+      "code": "from mllab import chalo, kaam_sab, jagahein, shuru, dikhao\n\ngamma = 0.9\npolicy = {(2, 0): \"upar\", (1, 0): \"upar\", (0, 0): \"daayein\", (0, 1): \"daayein\", (0, 2): \"daayein\",\n          (1, 2): \"upar\", (2, 1): \"baayein\", (2, 2): \"upar\", (2, 3): \"baayein\"}\nV = {j: 0.0 for j in jagahein}\nfor baar in range(20):\n    for j in jagahein:\n        agli, inaam, khatam = chalo(j, policy[j])\n        V[j] = inaam + (0 if khatam else gamma * V[agli])\ndikhao(V)"
+    },
+    {
+      "id": "c2",
+      "title": "2. Ek jagah haath se jaancho",
+      "text": "(0, 2) ke bagal mein khazana hai, (0, 1) usse ek kadam peeche.",
+      "code": "print(\"(0, 2):\", V[(0, 2)])\nprint(\"(0, 1): -1 + 0.9 x\", V[(0, 2)], \"=\", -1 + 0.9 * V[(0, 2)])\nprint(\"Shuruaat ka mol:\", round(V[shuru], 2))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Agli jagah ka mol 6 hai, wahan jaane ka inaam -1, gamma 0.5. Is jagah ka mol answer mein rakho.",
+    "code": "inaam = -1\nagli_ka_mol = 6\ngamma = 0.5\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "inaam = -1\nagli_ka_mol = 6\ngamma = 0.5\n\nanswer = inaam + gamma * agli_ka_mol\nprint(answer)",
+    "hints": [
+      "Bellman: abhi ka inaam + gamma x agli jagah ka mol.",
+      "`inaam + gamma * ___`"
+    ],
+    "success": "-1 + 3 = 2.",
+    "tolerance": 0.01,
+    "answer": 2
+  }
+}

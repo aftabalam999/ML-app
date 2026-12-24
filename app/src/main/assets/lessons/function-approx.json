@@ -1,0 +1,395 @@
+{
+  "id": 318,
+  "title": "Badi duniya: table ki jagah formula",
+  "cards": [
+    {
+      "title": "Poori phonebook ya ek niyam?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "book"
+            ],
+            "join": "",
+            "text": "1000 ghar, 1000 number yaad?"
+          },
+          {
+            "icons": [
+              "no"
+            ],
+            "join": "",
+            "text": "Mushkil!"
+          },
+          {
+            "icons": [
+              "bulb"
+            ],
+            "join": "",
+            "text": "Niyam: number = 100 + ghar"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Ab kisi bhi ghar ka bata sakte ho"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Table kab haar jaati hai",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "khel",
+          "kitni state"
+        ],
+        "rows": [
+          [
+            "hamara maze",
+            "9"
+          ],
+          [
+            "tic-tac-toe",
+            "5,478"
+          ],
+          [
+            "shatranj",
+            "10 ke aage 40+ zero"
+          ],
+          [
+            "camera wala robot",
+            "anginat"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Table ya formula",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Table",
+            "icon": "table",
+            "good": 0,
+            "lines": [
+              "har jagah ka apna number",
+              "nayi jagah: pata nahi"
+            ]
+          },
+          {
+            "title": "Formula",
+            "icon": "function",
+            "good": 1,
+            "lines": [
+              "kuch hi number",
+              "nayi jagah ka bhi andaza"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "1000 jagah, 2 number",
+      "figure": {
+        "type": "lines",
+        "x": [
+          0,
+          250,
+          500,
+          750,
+          999
+        ],
+        "curves": [
+          {
+            "name": "asli",
+            "y": [
+              0,
+              2.5,
+              5,
+              7.5,
+              9.99
+            ]
+          },
+          {
+            "name": "seekhi line",
+            "y": [
+              0,
+              2.45,
+              4.9,
+              7.35,
+              9.8
+            ]
+          }
+        ],
+        "xLabel": "galli mein jagah",
+        "yLabel": "mol",
+        "low": 0
+      },
+      "caption": "mol = 9.8 x (jagah / 1000) + 0. Dono line lagbhag ek hi."
+    },
+    {
+      "title": "Feature: kaam ki baat nikaalo",
+      "text": "Har jagah ka naam nahi, uske gun dekho.",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "ruler"
+            ],
+            "join": "",
+            "text": "Khazana kitna door"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Gaddha kitna paas"
+          },
+          {
+            "icons": [
+              "fork"
+            ],
+            "join": "",
+            "text": "Kitne raaste khule"
+          }
+        ]
+      }
+    },
+    {
+      "title": "mol ka formula",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "3 x paas",
+            "achha"
+          ],
+          [
+            "-",
+            ""
+          ],
+          [
+            "2 x khatra",
+            "bura"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "mol",
+            "is jagah ka"
+          ]
+        ]
+      },
+      "caption": "Yahi linear regression hai, bas y khel se aata hai."
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "Weights 0 se"
+          },
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "Khelo, nishana banao"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Andaza kitna galat?"
+          },
+          {
+            "icons": [
+              "hammer"
+            ],
+            "join": "",
+            "text": "Weights thoda sudharo"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Har kadam"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Teen cheezein saath: khatra!",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "function"
+            ],
+            "join": "",
+            "text": "Formula se andaza"
+          },
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "Andaze se andaza (bootstrap)"
+          },
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "Kisi aur ki chaal se seekhna (off-policy)"
+          }
+        ]
+      },
+      "caption": "Teeno ek saath ho toh seekhna bigad sakta hai. Isse 'deadly triad' kehte hain. DQN ke jugaad isi ka ilaaj hain."
+    },
+    {
+      "title": "Formula ki jagah network",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Table",
+          "Line",
+          "Neural network"
+        ]
+      },
+      "caption": "Line seedhi baatein seekhti hai. Neural network tedhi bhi: agla lesson DQN."
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "galti = nishana - (w * x + b)",
+            "kitna galat"
+          ],
+          [
+            "w += 0.05 * galti * x",
+            "weight sudharo"
+          ],
+          [
+            "b += 0.05 * galti",
+            "shuruaat sudharo"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Phonebook nahi, niyam",
+      "figure": {
+        "type": "trick",
+        "icon": "book",
+        "say": "Sab yaad mat karo, niyam seekho: naya ghar bhi pata chal jaayega!",
+        "parts": [
+          [
+            "table",
+            "chhoti duniya"
+          ],
+          [
+            "formula",
+            "badi duniya"
+          ],
+          [
+            "feature",
+            "kaam ki baat"
+          ],
+          [
+            "network",
+            "tedha niyam"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Function approximation kyun chahiye?",
+      "options": [
+        "State bahut zyada hon toh table nahi banti",
+        "Table rangeen nahi hoti",
+        "Inaam badhane ke liye"
+      ],
+      "why": "Shatranj ki table kahin nahi samayegi."
+    },
+    {
+      "text": "Formula ka bada fayda?",
+      "options": [
+        "Nayi jagah ka bhi andaza",
+        "Kabhi galti nahi",
+        "Khel chhota ho jaata hai"
+      ],
+      "why": "Milti-julti jagah se seekh leta hai."
+    },
+    {
+      "text": "V = 2 x paas - 1 x khatra. paas 0.5, khatra 0.2. V?",
+      "options": [
+        "0.8",
+        "1.2",
+        "0.3"
+      ],
+      "why": "1.0 - 0.2.",
+      "check": "round(2 * 0.5 - 1 * 0.2, 1)"
+    },
+    {
+      "text": "Feature kya hai?",
+      "options": [
+        "State ki kaam ki baat number mein",
+        "Inaam",
+        "Ek khel"
+      ],
+      "why": "Jaise khazana kitna door."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. 1000 jagah, 2 number",
+      "text": "Har jagah ka mol yaad rakhne ki jagah ek line seekho: mol = w x (jagah / 1000) + b.",
+      "code": "import random\n\nrandom.seed(0)\nw, b = 0.0, 0.0\nfor khel in range(20000):\n    jagah = random.randint(0, 999)                # 0 se 999 tak ki lambi galli\n    mila = jagah / 100 + random.gauss(0, 1)       # khazana aakhir mein: jitna paas utna mila (thoda hilta hua)\n    x = jagah / 1000\n    galti = mila - (w * x + b)\n    w += 0.05 * galti * x                         # line ko thoda sudharo\n    b += 0.05 * galti\nprint(\"w:\", round(w, 1), \" b:\", round(b, 1))\nprint(\"Table: 1000 number. Line: 2 number.\")"
+    },
+    {
+      "id": "c2",
+      "title": "2. Kisi bhi jagah ka andaza",
+      "text": "Table ko 1000 number chahiye. Line sirf 2 number se har jagah ka andaza de deti hai.",
+      "code": "for jagah in [100, 505, 950]:\n    print(jagah, \"-> andaza\", round(w * jagah / 1000 + b, 1), \" asli\", jagah / 100)"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Do features wala mol: V = 3 x paas + (-2) x khatra. paas = 0.5, khatra = 0.25. V answer mein rakho.",
+    "code": "w = [3, -2]\nfeatures = [0.5, 0.25]\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "w = [3, -2]\nfeatures = [0.5, 0.25]\n\nanswer = sum(wi * f for wi, f in zip(w, features))\nprint(answer)",
+    "hints": [
+      "Har feature ko uske weight se guna karo aur jod do, bilkul linear regression jaisa.",
+      "`sum(wi * f for wi, f in zip(w, ___))`"
+    ],
+    "success": "1.5 - 0.5 = 1.",
+    "tolerance": 0.02,
+    "answer": 1
+  }
+}

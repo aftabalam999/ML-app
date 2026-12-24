@@ -1,0 +1,394 @@
+{
+  "id": 308,
+  "title": "Value iteration: mol phailao",
+  "cards": [
+    {
+      "title": "Khushboo phailti hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "food"
+            ],
+            "join": "",
+            "text": "Rasoi mein pakwaan"
+          },
+          {
+            "icons": [
+              "wave"
+            ],
+            "join": "",
+            "text": "Khushboo bagal ke kamre mein"
+          },
+          {
+            "icons": [
+              "wave",
+              "wave"
+            ],
+            "join": "",
+            "text": "Phir uske bagal mein"
+          },
+          {
+            "icons": [
+              "walk",
+              "food"
+            ],
+            "join": "arrow",
+            "text": "Ab jidhar khushboo tez, udhar chalo"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Khud phailao",
+      "text": "Dabao aur dekho khazane ki khabar kaise phailti hai.",
+      "figure": {
+        "type": "gridplay",
+        "map": [
+          "...G",
+          ".#.X",
+          "S..."
+        ],
+        "mode": "value"
+      },
+      "caption": "Har baar ek khaana aur door. 5 baar mein shuruaat tak pahunch jaati hai."
+    },
+    {
+      "title": "Baar 1",
+      "figure": {
+        "type": "grid",
+        "map": [
+          "...G",
+          ".#.X",
+          "S..."
+        ],
+        "values": [
+          [
+            -1,
+            -1,
+            10,
+            null
+          ],
+          [
+            -1,
+            null,
+            -1,
+            null
+          ],
+          [
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        ]
+      },
+      "caption": "Sirf khazane ke bagal wale ko pata hai."
+    },
+    {
+      "title": "Baar 2",
+      "figure": {
+        "type": "grid",
+        "map": [
+          "...G",
+          ".#.X",
+          "S..."
+        ],
+        "values": [
+          [
+            -1.9,
+            8,
+            10,
+            null
+          ],
+          [
+            -1.9,
+            null,
+            8,
+            null
+          ],
+          [
+            -1.9,
+            -1.9,
+            -1.9,
+            -1.9
+          ]
+        ]
+      },
+      "caption": "Khabar ek khaana aage badhi: do jagah 8 aa gaya."
+    },
+    {
+      "title": "Aakhir mein",
+      "figure": {
+        "type": "grid",
+        "map": [
+          "...G",
+          ".#.X",
+          "S..."
+        ],
+        "values": [
+          [
+            6.2,
+            8,
+            10,
+            null
+          ],
+          [
+            4.6,
+            null,
+            8,
+            null
+          ],
+          [
+            3.1,
+            4.6,
+            6.2,
+            4.6
+          ]
+        ],
+        "arrows": [
+          ">>> ",
+          "^ ^ ",
+          "^>^<"
+        ]
+      },
+      "caption": "Har khaane ka mol aur teer. Teer hamesha zyada mol ki taraf."
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "empty"
+            ],
+            "join": "",
+            "text": "Sab mol 0"
+          },
+          {
+            "icons": [
+              "list"
+            ],
+            "join": "",
+            "text": "Har khaane par chaaron kaam ka mol nikaalo"
+          },
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "Sabse bada rakho"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Jab tak mol hile"
+          },
+          {
+            "icons": [
+              "up"
+            ],
+            "join": "",
+            "text": "Ant mein: bade mol ki taraf teer"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Bellman se ek hi farq",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Pichhla lesson",
+            "icon": "label",
+            "good": 0,
+            "lines": [
+              "plan diya hua",
+              "uska mol nikaalo"
+            ]
+          },
+          {
+            "title": "Value iteration",
+            "icon": "trophy",
+            "good": 0,
+            "lines": [
+              "plan nahi",
+              "har baar sabse achha kaam lo"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "gamma ka asar",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "gamma",
+          "shuruaat ka mol"
+        ],
+        "rows": [
+          [
+            "0.9",
+            "3.1"
+          ],
+          [
+            "0.7",
+            "-0.13"
+          ]
+        ]
+      },
+      "caption": "Chhota gamma: khazana hai toh sahi, par itni door se dikhta hi nahi."
+    },
+    {
+      "title": "Kab chalega, kab nahi?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Chalega",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "poora naksha pata ho",
+              "khaane kam hon"
+            ]
+          },
+          {
+            "title": "Nahi chalega",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "naksha pata na ho",
+              "crore khaane hon"
+            ]
+          }
+        ]
+      },
+      "caption": "Naksha pata na ho toh khel kar seekhna padega: agle section mein."
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "V = {j: max(mol(j, k) for k in kaam_sab) for j in jagahein}",
+            "har khaane ka sabse achha mol"
+          ],
+          [
+            "policy = {j: max(kaam_sab, key=lambda k: mol(j, k)) for j in jagahein}",
+            "ant mein teer nikaalo"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Khushboo ka peecha",
+      "figure": {
+        "type": "trick",
+        "icon": "food",
+        "say": "Khazane se khushboo phailao, phir naak ke peeche chalo!",
+        "parts": [
+          [
+            "phailao",
+            "value iteration"
+          ],
+          [
+            "max",
+            "sabse achha kaam"
+          ],
+          [
+            "mol",
+            "khushboo kitni tez"
+          ],
+          [
+            "teer",
+            "tez khushboo ki taraf"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Value iteration har khaane par kya rakhta hai?",
+      "options": [
+        "Sabse achhe kaam ka mol",
+        "Sabse bure kaam ka mol",
+        "Tukka"
+      ],
+      "why": "Isliye max lagta hai."
+    },
+    {
+      "text": "Khabar har baar kitni door phailti hai?",
+      "options": [
+        "Ek khaana",
+        "Poora naksha",
+        "Kabhi nahi"
+      ],
+      "why": "Padosi se padosi."
+    },
+    {
+      "text": "Iske liye kya pata hona chahiye?",
+      "options": [
+        "Poora naksha aur inaam",
+        "Kuch nahi",
+        "Sirf khazane ka rang"
+      ],
+      "why": "Isliye ise planning kehte hain."
+    },
+    {
+      "text": "Mol mil gaye. Raasta kaise nikaalein?",
+      "options": [
+        "Bade mol wale khaane ki taraf jao",
+        "Hamesha upar jao",
+        "Dobara tukka"
+      ],
+      "why": "Khushboo jidhar tez."
+    }
+  ],
+  "data": {
+    "naksha": [
+      "...G",
+      ".#.X",
+      "S..."
+    ]
+  },
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Har baar sabse achha kaam chuno",
+      "text": "Khazane ke paas se mol dheere-dheere poore naksha mein phailta hai.",
+      "code": "from mllab import chalo, kaam_sab, jagahein, shuru, dikhao\n\ngamma = 0.9\nV = {j: 0.0 for j in jagahein}\n\ndef mol(j, kaam):\n    agli, inaam, khatam = chalo(j, kaam)\n    return inaam + (0 if khatam else gamma * V[agli])\n\nfor baar in range(1, 7):\n    V = {j: max(mol(j, k) for k in kaam_sab) for j in jagahein}\n    if baar in (1, 2, 6):\n        print(\"Baar\", baar)\n        dikhao(V)"
+    },
+    {
+      "id": "c2",
+      "title": "2. Mol se raasta nikaalo",
+      "text": "Har jagah woh kaam karo jiska mol sabse zyada.",
+      "code": "policy = {j: max(kaam_sab, key=lambda k: mol(j, k)) for j in jagahein}\ndikhao(policy)"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "gamma ko 0.5 kar do aur 50 baar value iteration chalao. Shuruaat (shuru) ka mol answer mein rakho.",
+    "code": "from mllab import chalo, kaam_sab, jagahein, shuru, dikhao\n\ngamma = 0.5\nV = {j: 0.0 for j in jagahein}\n\ndef mol(j, kaam):\n    agli, inaam, khatam = chalo(j, kaam)\n    return inaam + (0 if khatam else gamma * V[agli])\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "from mllab import chalo, kaam_sab, jagahein, shuru, dikhao\n\ngamma = 0.5\nV = {j: 0.0 for j in jagahein}\n\ndef mol(j, kaam):\n    agli, inaam, khatam = chalo(j, kaam)\n    return inaam + (0 if khatam else gamma * V[agli])\n\nfor baar in range(50):\n    V = {j: max(mol(j, k) for k in kaam_sab) for j in jagahein}\nanswer = V[shuru]\nprint(answer)",
+    "hints": [
+      "Cell 1 wala loop 50 baar chalao, phir `V` mein shuruaat ki jagah dekho.",
+      "`for baar in range(50):` ke andar `V = {j: max(mol(j, k) for k in ___) for j in jagahein}`. Phir `V[shuru]`."
+    ],
+    "success": "gamma chhota: door ka khazana lagbhag dikhta hi nahi.",
+    "tolerance": 0.02,
+    "answer": -1.25
+  }
+}

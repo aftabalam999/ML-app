@@ -72,7 +72,19 @@ sealed interface Figure {
     /** A table whose cells are darker for bigger numbers. */
     data class Heat(val headers: List<String>, val rows: List<Pair<String, List<Double>>>) : Figure
 
-    // Pictures to play with (PlayGraphs.kt).
+    /**
+     * The little world of reinforcement learning, drawn as tiles. [map] rows hold S start, G treasure, X pit, # wall and . floor.
+     * On a tile: a number from [values], an arrow (^ v < >) from [arrows], a dot if it is on the [path], the [robot].
+     */
+    data class Grid(val map: List<String>, val values: List<List<Double?>>, val arrows: List<String>, val path: List<Pair<Int, Int>>, val robot: Pair<Int, Int>?) : Figure
+
+    // Pictures to play with (PlayGraphs.kt, PlayWorlds.kt).
+    /** The same world learning in front of the learner: "value" spreads values, "q" plays games. */
+    data class GridPlay(val map: List<String>, val mode: String) : Figure
+    /** Slot machines with hidden [chances]; the learner decides which to play. */
+    data class Bandit(val chances: List<Double>) : Figure
+    /** What a prize of [prize] is worth now, by how many steps away it is; the learner changes gamma. */
+    data class Discount(val prize: Double) : Figure
     /** K-Means one step at a time. */
     data class KMeans(val points: Points, val xLabel: String, val yLabel: String) : Figure
     /** DBSCAN; the learner changes how far each dot reaches. [reach] lists the choices. */
@@ -126,6 +138,15 @@ sealed interface Figure {
             "crowd" -> Crowd(o.getString("icon"), o.getJSONArray("groups").pairs().map { (count, name) -> count.toInt() to name })
             "trick" -> Trick(o.getString("icon"), o.getString("say"), o.getJSONArray("parts").pairs())
             "degree" -> Degree(Points(o.getJSONArray("x").doubles(), o.getJSONArray("y").doubles()), Points(o.getJSONArray("testX").doubles(), o.getJSONArray("testY").doubles()))
+            "grid" -> Grid(
+                o.getJSONArray("map").strings(),
+                o.optJSONArray("values")?.let { a -> List(a.length()) { r -> a.getJSONArray(r).let { row -> List(row.length()) { c -> row.optDouble(c).takeIf { it.isFinite() } } } } }.orEmpty(),
+                o.optJSONArray("arrows")?.strings().orEmpty(), o.optJSONArray("path")?.rows().orEmpty().map { it[0].toInt() to it[1].toInt() },
+                o.optJSONArray("robot")?.let { it.getInt(0) to it.getInt(1) },
+            )
+            "gridplay" -> GridPlay(o.getJSONArray("map").strings(), o.getString("mode"))
+            "bandit" -> Bandit(o.getJSONArray("chances").doubles())
+            "discount" -> Discount(o.getDouble("prize"))
             "pixels" -> Pixels(o.getJSONArray("photos").objects().map { it.optString("name") to it.getJSONArray("rows").rows() }, o.getDouble("top"))
             "heat" -> Heat(o.getJSONArray("headers").strings(), o.getJSONArray("rows").objects().map { it.getString("name") to it.getJSONArray("values").doubles() })
             "kmeans" -> KMeans(Points(o.getJSONArray("x").doubles(), o.getJSONArray("y").doubles()), o.optString("xLabel"), o.optString("yLabel"))

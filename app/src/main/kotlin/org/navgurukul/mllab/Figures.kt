@@ -80,6 +80,10 @@ fun FigureView(figure: Figure, description: String) {
         is Figure.Dbscan -> DbscanPlay(figure)
         is Figure.Dendrogram -> DendrogramPlay(figure)
         is Figure.Pca -> PcaPlay(figure)
+        is Figure.Grid -> GridView(figure, Modifier.fillMaxWidth()) // describes itself, tile by tile
+        is Figure.GridPlay -> GridPlayView(figure)
+        is Figure.Bandit -> BanditPlay(figure)
+        is Figure.Discount -> DiscountPlay(figure)
         is Figure.Pixels -> PixelsView(figure, modifier)
         is Figure.Heat -> HeatView(figure)
     }
@@ -220,7 +224,7 @@ private fun ScatterView(f: Figure.Scatter, modifier: Modifier) = Column(Modifier
 }
 
 @Composable
-private fun BarsView(f: Figure.Bars, modifier: Modifier) {
+internal fun BarsView(f: Figure.Bars, modifier: Modifier) {
     val measurer = rememberTextMeasurer()
     val top = maxOf(f.values.max(), 0.0).takeIf { it > 0 } ?: 1.0
     Canvas(modifier.height(170.dp)) {

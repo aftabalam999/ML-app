@@ -1,0 +1,360 @@
+{
+  "id": 309,
+  "title": "Policy iteration: jaancho, sudharo",
+  "cards": [
+    {
+      "title": "Plan banao, jaancho, sudharo",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "note"
+            ],
+            "join": "",
+            "text": "Exam ka plan banaya"
+          },
+          {
+            "icons": [
+              "exam"
+            ],
+            "join": "",
+            "text": "Test diya: plan kaisa tha?"
+          },
+          {
+            "icons": [
+              "hammer"
+            ],
+            "join": "",
+            "text": "Jahan kamzor, wahan badla"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Jab tak badalne ko kuch na bache"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Bura plan: hamesha upar",
+      "figure": {
+        "type": "grid",
+        "map": [
+          "...G",
+          ".#.X",
+          "S..."
+        ],
+        "arrows": [
+          "^^^ ",
+          "^ ^ ",
+          "^^^^"
+        ]
+      },
+      "caption": "Robot kone mein atka rahega. (2, 3) se toh seedha gaddhe mein!"
+    },
+    {
+      "title": "Do kadam, baar-baar",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Jaancho",
+            "icon": "calculator",
+            "good": 0,
+            "lines": [
+              "is plan ka mol nikaalo",
+              "policy evaluation"
+            ]
+          },
+          {
+            "title": "Sudharo",
+            "icon": "hammer",
+            "good": 0,
+            "lines": [
+              "har khaane par behtar kaam?",
+              "policy improvement"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kitne khaane badle?",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "baar 1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "values": [
+          2,
+          2,
+          2,
+          1,
+          0
+        ]
+      },
+      "caption": "Paanchvi baar kuch nahi badla: plan ab sabse achha hai."
+    },
+    {
+      "title": "Aakhri plan",
+      "figure": {
+        "type": "grid",
+        "map": [
+          "...G",
+          ".#.X",
+          "S..."
+        ],
+        "values": [
+          [
+            6.2,
+            8,
+            10,
+            null
+          ],
+          [
+            4.6,
+            null,
+            8,
+            null
+          ],
+          [
+            3.1,
+            4.6,
+            6.2,
+            4.6
+          ]
+        ],
+        "arrows": [
+          ">>> ",
+          "^ ^ ",
+          "^>^<"
+        ]
+      },
+      "caption": "Value iteration wala hi jawab, alag raaste se."
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "Koi bhi plan lo"
+          },
+          {
+            "icons": [
+              "calculator"
+            ],
+            "join": "",
+            "text": "Jaancho: har khaane ka mol"
+          },
+          {
+            "icons": [
+              "up"
+            ],
+            "join": "",
+            "text": "Har khaane par sabse achha teer"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Kuch badla?"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Haan: dobara. Nahi: khatam"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Value ya policy iteration?",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "",
+          "Value",
+          "Policy"
+        ],
+        "rows": [
+          [
+            "har baar",
+            "chhota kaam",
+            "bada kaam"
+          ],
+          [
+            "kitni baar",
+            "zyada",
+            "bahut kam"
+          ],
+          [
+            "jawab",
+            "wahi",
+            "wahi"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "GPI: yeh soch har jagah hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "calculator",
+              "hammer"
+            ],
+            "join": "arrow",
+            "text": "Jaancho, phir sudharo"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Aage SARSA, Q-learning, Actor-Critic: sab yahi karte hain"
+          }
+        ]
+      },
+      "caption": "Isse Generalized Policy Iteration kehte hain."
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "V = {j: mol(V, j, policy[j]) for j in jagahein}",
+            "jaancho"
+          ],
+          [
+            "naya = {j: max(kaam_sab, key=lambda k: mol(V, j, k)) for j in jagahein}",
+            "sudharo"
+          ],
+          [
+            "naya == policy",
+            "kuch nahi badla? khatam"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Jaancho aur sudharo",
+      "figure": {
+        "type": "trick",
+        "icon": "hammer",
+        "say": "Jaancho, sudharo, dohrao: jab badalna band, plan pakka!",
+        "parts": [
+          [
+            "jaancho",
+            "evaluation"
+          ],
+          [
+            "sudharo",
+            "improvement"
+          ],
+          [
+            "dohrao",
+            "iteration"
+          ],
+          [
+            "ruko",
+            "jab koi teer na badle"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Policy iteration ke do kadam?",
+      "options": [
+        "Jaancho aur sudharo",
+        "Jodo aur ghatao",
+        "Train aur test"
+      ],
+      "why": "Evaluation aur improvement."
+    },
+    {
+      "text": "Kab rukte hain?",
+      "options": [
+        "Jab koi teer na badle",
+        "5 baar ke baad hamesha",
+        "Kabhi nahi"
+      ],
+      "why": "Tab plan sabse achha hai."
+    },
+    {
+      "text": "Value aur policy iteration ka jawab?",
+      "options": [
+        "Ek hi",
+        "Hamesha alag",
+        "Ulta"
+      ],
+      "why": "Dono sabse achha plan dhoondte hain."
+    },
+    {
+      "text": "'Hamesha upar' plan mein robot ka kya hota hai?",
+      "options": [
+        "Kone mein atak jaata hai",
+        "Khazana mil jaata hai",
+        "Turant jeet jaata hai"
+      ],
+      "why": "Isliye mol bahut bura hai."
+    }
+  ],
+  "data": {
+    "naksha": [
+      "...G",
+      ".#.X",
+      "S..."
+    ]
+  },
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Kharab plan se shuru",
+      "text": "Do kadam: plan ka mol nikaalo, phir plan sudharo. Dohrao.",
+      "code": "from mllab import chalo, kaam_sab, jagahein, shuru, dikhao\n\ngamma = 0.9\npolicy = {j: \"upar\" for j in jagahein}              # bura plan: hamesha upar\n\ndef mol(V, j, kaam):\n    agli, inaam, khatam = chalo(j, kaam)\n    return inaam + (0 if khatam else gamma * V[agli])\n\nfor baar in range(1, 10):\n    V = {j: 0.0 for j in jagahein}\n    for _ in range(100):                            # 1. jaancho\n        V = {j: mol(V, j, policy[j]) for j in jagahein}\n    naya = {j: max(kaam_sab, key=lambda k: round(mol(V, j, k), 6)) for j in jagahein}   # 2. sudharo\n    badle = sum(naya[j] != policy[j] for j in jagahein)\n    print(\"Baar\", baar, \":\", badle, \"jagah plan badla\")\n    policy = naya\n    if badle == 0:\n        break\ndikhao(policy)"
+    },
+    {
+      "id": "c2",
+      "title": "2. Dono tareeke, ek hi jawab",
+      "text": "Value iteration bhi yahi mol deta hai.",
+      "code": "W = {j: 0.0 for j in jagahein}\nfor _ in range(100):\n    W = {j: max(mol(W, j, k) for k in kaam_sab) for j in jagahein}\nprint(\"Sabse bada farq:\", round(max(abs(V[j] - W[j]) for j in jagahein), 6))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "'Hamesha upar' plan ka shuruaat par mol kitna hai? (100 baar jaancho, gamma 0.9) answer mein rakho.",
+    "code": "from mllab import chalo, kaam_sab, jagahein, shuru, dikhao\n\ngamma = 0.9\nV = {j: 0.0 for j in jagahein}\n\ndef mol(j, kaam):\n    agli, inaam, khatam = chalo(j, kaam)\n    return inaam + (0 if khatam else gamma * V[agli])\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "from mllab import chalo, kaam_sab, jagahein, shuru, dikhao\n\ngamma = 0.9\nV = {j: 0.0 for j in jagahein}\n\ndef mol(j, kaam):\n    agli, inaam, khatam = chalo(j, kaam)\n    return inaam + (0 if khatam else gamma * V[agli])\n\nfor _ in range(100):\n    V = {j: mol(j, \"upar\") for j in jagahein}\nanswer = V[shuru]\nprint(answer)",
+    "hints": [
+      "Sirf jaanchna hai, sudharna nahi: har jagah kaam hamesha `\"upar\"`.",
+      "`for _ in range(100):` ke andar `V = {j: mol(j, ___) for j in jagahein}`. Phir `V[shuru]`."
+    ],
+    "success": "Kone mein atak kar hamesha -1: -1 / (1 - 0.9) = -10.",
+    "tolerance": 0.02,
+    "answer": -9.999734
+  }
+}

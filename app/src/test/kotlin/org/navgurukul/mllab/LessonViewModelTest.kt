@@ -129,12 +129,12 @@ class LessonViewModelTest {
     }
 
     @Test fun anUnfinishedLessonOpensWhereItWasLeft() {
-        assertNull(vm.leftAt)
-        vm.leaveAt("RUN")
+        assertNull(vm.step)
+        vm.moveTo("DO")
         val again = LessonViewModel(RuntimeEnvironment.getApplication()).also { it.open(it.houses()) }
-        assertEquals("RUN", again.leftAt)
+        assertEquals("DO", again.step)
         again.open(again.catalog.tracks[0].lessons[0])
-        assertNull(again.leftAt)
+        assertNull("another lesson has its own step", again.step)
     }
 
     @Test fun quizKeepsTheBestScore() {

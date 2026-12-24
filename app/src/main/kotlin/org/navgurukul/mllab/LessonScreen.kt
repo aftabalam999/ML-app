@@ -37,10 +37,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -66,10 +64,10 @@ private enum class Step(val label: String) { SEE("Dekho"), UNDERSTAND("Samjho"),
 fun LessonScreen(vm: LessonViewModel) {
     val points = vm.lesson.points
     val steps = if (points != null) listOf(Step.READ, Step.SEE, Step.UNDERSTAND, Step.QUIZ, Step.RUN, Step.DO) else listOf(Step.READ, Step.QUIZ, Step.RUN, Step.DO)
-    var step by rememberSaveable(vm.lesson.id) { mutableIntStateOf(steps.indexOfFirst { it.name == vm.leftAt }.coerceAtLeast(0)) }
+    // Kept by the view model with its lesson: rememberSaveable would hand it to whatever lesson opens after Android closed the app.
+    val step = steps.indexOfFirst { it.name == vm.step }.coerceAtLeast(0)
     fun go(to: Int) {
-        step = to
-        vm.leaveAt(steps[to].name)
+        vm.moveTo(steps[to].name)
         if (steps[to] == Step.UNDERSTAND) vm.openDescent()
     }
     LaunchedEffect(vm.lesson.id) { if (steps[step] == Step.UNDERSTAND) vm.openDescent() }

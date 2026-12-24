@@ -31,6 +31,8 @@ class ReviewAndBackupTest {
         assertEquals(Review(1, 103), review)
         assertEquals("again before it is due changes nothing", review, Review.after(review, true, 101))
         assertEquals("a wrong answer always counts", Review(0, 102), Review.after(review, false, 101))
+        assertEquals("saved while the clock was a year ahead", Review(2, 107), Review.after(Review(1, 500), true, 100))
+        assertTrue(Review(1, 500).isDue(100) && !Review(4, 135).isDue(100))
         repeat(9) { review = Review.after(review, true, review.due) }
         assertEquals(Review.WAIT.lastIndex, review.box)
         assertEquals(review, Review.parse(review.toString()))
@@ -92,6 +94,13 @@ class ReviewAndBackupTest {
             assertEquals("print('naya')", vm.code(other.cells[0]))
         }
         assertTrue("restoring twice changes nothing", new.restore(file) && new.quizBest.size == 2)
+    }
+
+    @Test fun theLaterAnswerWinsWhenABackupComesBack() {
+        val old = Backup(review = mapOf("1/0" to Review(3, 110)))   // right on day 94
+        val now = Backup(review = mapOf("1/0" to Review(0, 101)))   // wrong on day 100
+        assertEquals(now.review, (now + old).review)
+        assertEquals(now.review, (old + now).review)
     }
 
     @Test fun aBadBackupIsRefusedOrCleaned() {

@@ -106,7 +106,7 @@ moment it is earned ("Naya badge unlock hua!"). Everything stays on the phone.
 
 ## Revision
 
-Questions of a finished quiz come back after some days: a wrong one the next day, a right one after 3, then 7, 16 and
+Every quiz question the learner has answered comes back after some days: a wrong one the next day, a right one after 3, then 7, 16 and
 35 days (`Review.kt`). While some are waiting, the home screen offers up to eight at a time. A question is remembered by
 its lesson's id and its place in the quiz, so replace a question in place and do not reorder them.
 

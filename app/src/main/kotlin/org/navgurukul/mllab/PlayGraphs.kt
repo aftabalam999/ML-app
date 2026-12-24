@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
@@ -156,5 +157,5 @@ private fun Tile(label: String, value: String, color: Color, background: Color, 
 @Composable
 private fun Knob(text: String, name: String, value: Int, all: IntRange, onChange: (Int) -> Unit) = Column {
     Text(text, style = MaterialTheme.typography.labelLarge)
-    Slider(value.toFloat(), { onChange(it.roundToInt()) }, Modifier.semantics { contentDescription = name }, valueRange = all.first.toFloat()..all.last.toFloat(), steps = all.last - all.first - 1)
+    Slider(value.toFloat(), { onChange(it.roundToInt()) }, Modifier.semantics { contentDescription = name; stateDescription = text }, valueRange = all.first.toFloat()..all.last.toFloat(), steps = all.last - all.first - 1)
 }

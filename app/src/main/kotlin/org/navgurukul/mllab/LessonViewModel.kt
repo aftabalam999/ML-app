@@ -138,6 +138,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         ran.clear()
         this.lesson = lesson
         quiz = QuizRun(lesson.quiz)
+        step = if (lesson.id in done) null else progress.getString("step/${lesson.id}", null)
         last = lesson.id
         progress.edit().putInt("last", lesson.id).apply()
         results.clear()
@@ -153,9 +154,13 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         screen = Screen.LessonOpen
     }
 
-    /** The step an unfinished lesson was left on, so a phone that closed the app does not send the learner back to the start. */
-    val leftAt: String? get() = if (lesson.id in done) null else progress.getString("step/${lesson.id}", null)
-    fun leaveAt(step: String) = progress.edit().putString("step/${lesson.id}", step).apply()
+    /** Name of the open lesson's step, or null for its first. Saved, so an unfinished lesson opens where it was left. */
+    var step by mutableStateOf<String?>(null)
+        private set
+    fun moveTo(step: String) {
+        this.step = step
+        progress.edit().putString("step/${lesson.id}", step).apply()
+    }
 
     // One line for the whole lesson: fingers, gradient descent and Python all move the same one.
     var line by mutableStateOf(FIRST)
@@ -225,7 +230,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
 
     fun restartQuiz() { quiz = QuizRun(lesson.quiz); newStreak = null }
 
-    // Revision: questions from finished quizzes come back after some days (Review.kt).
+    // Revision: quiz questions the learner answered come back after some days (Review.kt).
     private val reviews = mutableStateMapOf<String, Review>()
     var revision by mutableStateOf(QuizRun(emptyList()))
         private set
@@ -233,7 +238,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         private set
     val due: List<ReviewItem>
         get() = catalog.tracks.flatMap { it.lessons }.flatMap { l -> l.quiz.mapIndexed { i, q -> ReviewItem("${l.id}/$i", l, q) } }
-            .filter { item -> reviews[item.key]?.let { it.due <= today } == true }
+            .filter { item -> reviews[item.key]?.isDue(today) == true }
 
     private fun remember(key: String, right: Boolean) {
         refreshDay()

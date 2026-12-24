@@ -14,11 +14,11 @@ data class Backup(
         .put("quiz", JSONObject(quiz.mapKeys { it.key.toString() })).put("review", JSONObject(review.mapValues { it.value.toString() }))
         .put("code", JSONObject(code)).put("last", last).toString(1)
 
-    /** This phone's work together with [other]'s: nothing done on either is lost. Where both have code, this phone's stays. */
+    /** This phone's work together with [other]'s: nothing done on either is lost. Where both have code, this phone's stays; of two records of a question, the later answer counts. */
     operator fun plus(other: Backup) = Backup(
         done + other.done, days + other.days, badges + other.badges,
         (quiz.keys + other.quiz.keys).associateWith { maxOf(quiz[it] ?: 0, other.quiz[it] ?: 0) },
-        (review.keys + other.review.keys).associateWith { key -> listOfNotNull(review[key], other.review[key]).maxBy { it.due } },
+        (review.keys + other.review.keys).associateWith { key -> listOfNotNull(review[key], other.review[key]).maxBy { it.answered } },
         other.code + code, if (last >= 0) last else other.last,
     )
 

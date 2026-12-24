@@ -41,7 +41,7 @@ fun RevisionCard(vm: LessonViewModel) {
     if (waiting == 0) return
     Panel {
         Label("Revision", Ink.violet)
-        Text("${minOf(waiting, Review.SITTING)} purane sawaal taiyar hain", style = MaterialTheme.typography.titleLarge)
+        Text(if (waiting == 1) "1 purana sawaal taiyar hai" else "${minOf(waiting, Review.SITTING)} purane sawaal taiyar hain", style = MaterialTheme.typography.titleLarge)
         Text("Kuch din baad dobara jawab dene se cheezein lambe samay tak yaad rehti hain.", color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
         SideButton("Revision karo", onClick = vm::startRevision)
     }

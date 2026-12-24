@@ -7,6 +7,11 @@ package org.navgurukul.mllab
 data class Review(val box: Int, val due: Int) {
     override fun toString() = "$box:$due"
 
+    /** A wait longer than any we give was written while the phone's clock was wrong. */
+    fun isDue(today: Int) = due <= today || due > today + WAIT.last()
+    /** The day of the answer behind this. */
+    val answered get() = due - WAIT[box]
+
     companion object {
         /** Days to wait, by box: a wrong answer is asked again tomorrow, a first right one after three days. */
         val WAIT = listOf(1, 3, 7, 16, 35)
@@ -18,7 +23,7 @@ data class Review(val box: Int, val due: Int) {
 
         fun after(old: Review?, right: Boolean, today: Int): Review {
             // Playing a quiz again and again in one day must not count as remembering it for weeks.
-            if (right && old != null && old.due > today) return old
+            if (right && old != null && !old.isDue(today)) return old
             val box = if (right) ((old?.box ?: 0) + 1).coerceAtMost(WAIT.lastIndex) else 0
             return Review(box, today + WAIT[box])
         }

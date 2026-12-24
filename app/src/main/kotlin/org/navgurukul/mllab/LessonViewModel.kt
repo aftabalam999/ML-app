@@ -40,6 +40,8 @@ sealed interface Screen {
     data object Badges : Screen
     data object Revision : Screen
     data object Own : Screen
+    data class OwnOpen(val id: String) : Screen
+    data object OwnNew : Screen
     data class Lessons(val track: Track) : Screen
     data object LessonOpen : Screen
 }
@@ -50,7 +52,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     val lab = CodeLab(asset("codelab.json"), app.noBackupFilesDir)
     private val saved = app.getSharedPreferences("cells", Context.MODE_PRIVATE)
     private val progress = app.getSharedPreferences("progress", Context.MODE_PRIVATE)
-    val own = OwnModel(app.getSharedPreferences("own_model", Context.MODE_PRIVATE))
+    val own = OwnModels(app.getSharedPreferences("own_model", Context.MODE_PRIVATE))
     private val runner = PythonRunner(app, lab, this)
 
     var screen by mutableStateOf<Screen>(if (account.signedIn) Screen.Home else Screen.Login)
@@ -127,6 +129,9 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     fun leave() { screen = Screen.Login }
     fun showBadges() { screen = Screen.Badges }
     fun showOwn() { screen = Screen.Own }
+    fun openOwn(id: String) { newStreak = null; screen = Screen.OwnOpen(id) }
+    fun newOwn() { screen = Screen.OwnNew }
+    fun createOwn(name: String, things: List<String>) { own.create(name, things, clock())?.let { openOwn(it.id) } }
     fun show(track: Track) { screen = Screen.Lessons(track) }
 
     /** One step back. False on the first screen, where the phone's back button should close the app. */
@@ -134,6 +139,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         screen = when (screen) {
             Screen.LessonOpen -> Screen.Lessons(catalog.trackOf(lesson))
             is Screen.Lessons, Screen.Badges, Screen.Revision, Screen.Own -> Screen.Home
+            is Screen.OwnOpen, Screen.OwnNew -> Screen.Own
             else -> return false
         }
         return true
@@ -282,7 +288,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     }
 
     // Backup
-    private fun work() = Backup(done, days, earned, quizBest.toMap(), reviews.toMap(), saved.all.mapNotNull { (k, v) -> (v as? String)?.let { k to it } }.toMap(), last, own.examples, own.right)
+    private fun work() = Backup(done, days, earned, quizBest.toMap(), reviews.toMap(), saved.all.mapNotNull { (k, v) -> (v as? String)?.let { k to it } }.toMap(), last, own.all, own.right)
     fun backup(): String = work().toJson()
 
     /** Adds the work in a backup file to what is on this phone. False if [json] is not a backup of this app. */
@@ -305,7 +311,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         quizBest.putAll(all.quiz)
         reviews.putAll(all.review)
         last = all.last
-        own.restore(all.drawings, all.guessed)
+        own.restore(all.models, all.guessed)
         startReviews()
         award() // badges this version gives for that work
         return true
@@ -368,11 +374,19 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         unlocked = unlocked + award()
     }
 
-    /** The learner says whether their own model guessed a new drawing right. */
-    fun judgeGuess(wasRight: Boolean) {
-        own.judge(wasRight)
+    /** An answer of the learner's own model in its quiz. */
+    fun judgeGuess(id: String, wasRight: Boolean) {
+        own.judge(id, wasRight)
         unlocked = unlocked + award()
     }
+
+    /** The quiz of one of the learner's own models is over. It counts for the day like any quiz. */
+    var ownQuiz by mutableStateOf<OwnQuiz?>(null)
+        private set
+    /** The quiz of [project] that is under way, or a new one. */
+    fun quizOf(project: Project): OwnQuiz = ownQuiz?.takeIf { it.id == project.id } ?: startOwnQuiz(project)
+    fun startOwnQuiz(project: Project): OwnQuiz { newStreak = null; return OwnQuiz(project.id, project.questions()).also { ownQuiz = it } }
+    fun finishOwnQuiz() = countToday()
 
     // Gradient descent
     fun restartDescent() { steps = 0; errorBefore = null; descentLine = START; line = START }

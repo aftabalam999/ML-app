@@ -7,15 +7,17 @@ import org.json.JSONObject
 data class Backup(
     val done: Set<Int> = emptySet(), val days: Set<Int> = emptySet(), val badges: Set<String> = emptySet(),
     val quiz: Map<Int, Int> = emptyMap(), val review: Map<String, Review> = emptyMap(), val code: Map<String, String> = emptyMap(), val last: Int = -1,
-    /** The learner's own digit model (OwnModel.kt): its examples, the newest last, and its right guesses. */
-    val drawings: List<Example> = emptyList(), val guessed: Int = 0,
+    /** The learner's own models (OwnProjects.kt) by id, and their right answers. */
+    val models: Map<String, Project> = emptyMap(), val guessed: Int = 0,
 ) {
     fun toJson(): String = JSONObject()
         .put("app", APP).put("format", 1)
         .put("done", JSONArray(done.sorted())).put("days", JSONArray(days.sorted())).put("badges", JSONArray(badges.sorted()))
         .put("quiz", JSONObject(quiz.mapKeys { it.key.toString() })).put("review", JSONObject(review.mapValues { it.value.toString() }))
         .put("code", JSONObject(code)).put("last", last)
-        .put("drawings", JSONArray(drawings.map { it.toString() })).put("guessed", guessed).toString(1)
+        .put("models", JSONObject(models.mapValues { it.value.toJson() }))
+        // Version 0.16 reads only this: the digits of the numbers model.
+        .put("drawings", JSONArray(models[Project.NUMBERS]?.examples.orEmpty().map { "${it.label}:${it.drawing.hex}" })).put("guessed", guessed).toString(1)
 
     /** This phone's work together with [other]'s: nothing done on either is lost. Where both have code, this phone's stays; of two records of a question, the later answer counts. */
     operator fun plus(other: Backup) = Backup(
@@ -23,10 +25,21 @@ data class Backup(
         (quiz.keys + other.quiz.keys).associateWith { maxOf(quiz[it] ?: 0, other.quiz[it] ?: 0) },
         (review.keys + other.review.keys).associateWith { key -> listOfNotNull(review[key], other.review[key]).maxBy { it.answered } },
         other.code + code, if (last >= 0) last else other.last,
-        OwnModel.limit(other.drawings + drawings), maxOf(guessed, other.guessed),
+        OwnModels.join(models, other.models), maxOf(guessed, other.guessed),
     )
 
     companion object {
+        private fun models(o: JSONObject): Map<String, Project> {
+            val all = o.optJSONObject("models")
+            val now = all?.let { m -> m.keys().asSequence().mapNotNull { id -> m.optJSONObject(id)?.let { Project.parse(id, it) } }.associateBy { it.id } }.orEmpty()
+            if (all != null) return now
+            // A file saved by version 0.16, which knew only digits.
+            val digits = o.optJSONArray("drawings")?.let { a -> List(a.length()) { a.optString(it) } }.orEmpty().mapNotNull(OwnModels::oldExample)
+            if (digits.isEmpty()) return now
+            val most = digits.maxOf { if (it.label == "0") 50 else it.label.toInt() }
+            return mapOf(Project.NUMBERS to Project.READY.first().copy(upTo = Project.RANGES.last { it <= most.coerceAtLeast(3) }, examples = Project.limit(digits)))
+        }
+
         private const val APP = "ml-lab"
         const val MAX_BYTES = 5_000_000
 
@@ -56,7 +69,7 @@ data class Backup(
                 }.toMap(),
                 texts("code").filterKeys { it in codeKeys },
                 o.optInt("last", -1).takeIf { it in lessons } ?: -1,
-                o.optJSONArray("drawings")?.let { a -> List(a.length()) { a.optString(it) } }.orEmpty().mapNotNull(Example::parse),
+                models(o),
                 o.optInt("guessed").coerceAtLeast(0),
             )
         }.getOrNull()

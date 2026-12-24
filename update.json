@@ -1,8 +1,8 @@
 {
-  "versionCode": 16,
-  "versionName": "0.16",
-  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v16/ML-Lab-0.16.apk",
-  "sha256": "39d8c04124155070e18da7cb26cac292df388b47c094a779bea8aa886abe06a9",
-  "size": 2656577,
-  "notes": "Naya: Apna model banao! Ungli se ank likho, phone ko apni likhai sikhao, phir dekho woh pehchanta hai ya nahi."
+  "versionCode": 17,
+  "versionName": "0.17",
+  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v17/ML-Lab-0.17.apk",
+  "sha256": "c72a84c5a8df688fe3fc8992f25ea2d8b53e0f22f9b4c1b708df3de662f10342",
+  "size": 2693737,
+  "notes": "Apna model mein naya: 1 se 99 tak ke number, aakaar, akshar aur chitra ke model, har model ka quiz, aur apna khud ka model banao."
 }

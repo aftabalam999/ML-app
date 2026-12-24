@@ -22,8 +22,9 @@ class UpdaterTest {
     private fun json(code: Int, hash: String = sha, link: String = "https://x/app.apk") =
         """{"versionCode":$code,"versionName":"9.9","apk":"$link","sha256":"$hash","size":${apk.size},"notes":"Naye lessons"}"""
 
-    private fun updater(json: String, served: ByteArray = apk) =
-        Updater(RuntimeEnvironment.getApplication(), listOf("https://x/update.json"), current = 3) { url ->
+    private val mine = { _: File -> RuntimeEnvironment.getApplication().packageName }
+    private fun updater(json: String, served: ByteArray = apk, idOf: (File) -> String? = mine) =
+        Updater(RuntimeEnvironment.getApplication(), listOf("https://x/update.json"), current = 3, idOf = idOf) { url ->
             ByteArrayInputStream(if (url.endsWith("update.json")) json.toByteArray() else served)
         }
 
@@ -72,10 +73,31 @@ class UpdaterTest {
         assertTrue(file.readBytes().contentEquals(apk))
         assertEquals(apk.size.toLong(), seen)
         // A second call does not download again.
-        val again = Updater(RuntimeEnvironment.getApplication(), listOf("https://x/update.json"), 3) { url ->
+        val again = Updater(RuntimeEnvironment.getApplication(), listOf("https://x/update.json"), 3, idOf = mine) { url ->
             if (url.endsWith(".apk")) throw AssertionError("downloaded twice") else ByteArrayInputStream(json(4).toByteArray())
         }
         assertEquals(file, again.download(again.found()!!, {}, { true }))
+    }
+
+    @Test fun anotherAppIsNeverInstalled() {
+        for (id in listOf("com.fake.app", null)) {
+            val u = updater(json(4), idOf = { id })
+            assertThrows(IOException::class.java) { u.download(u.found()!!, {}, { true }) }
+            assertTrue(!File(RuntimeEnvironment.getApplication().cacheDir, "updates/ML-Lab.apk").exists())
+        }
+    }
+
+    @Test fun stopsReadingWhatIsTooLong() {
+        class Endless : java.io.InputStream() {
+            var given = 0L
+            override fun read() = 120.also { given++ }
+            override fun read(b: ByteArray, off: Int, len: Int) = len.also { given += len }
+        }
+        val file = Endless()
+        val u = Updater(RuntimeEnvironment.getApplication(), listOf("https://x/update.json"), 3, idOf = mine) { if (it.endsWith("update.json")) ByteArrayInputStream(json(4).toByteArray()) else file }
+        assertThrows(IOException::class.java) { u.download(u.found()!!, {}, { true }) }
+        assertTrue("read ${file.given}", file.given < apk.size + 100_000)
+        assertEquals(Updater.Result.Unreachable, Updater(RuntimeEnvironment.getApplication(), listOf("a"), 3) { Endless() }.check())
     }
 
     @Test fun aDamagedDownloadIsThrownAway() {

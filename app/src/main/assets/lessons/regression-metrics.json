@@ -394,10 +394,10 @@
   "challenge": {
     "id": "challenge",
     "title": "Ab tumhari baari",
-    "text": "Is doosre model ka MAE nikalo aur answer mein rakho.",
-    "code": "from sklearn.metrics import mean_absolute_error\n\nactual = [30, 45, 52, 61, 80]\nguess_b = [28, 50, 52, 55, 90]\nanswer = 0\nprint(answer)",
+    "text": "Ab ek teesre model ka MAE nikalo aur answer mein rakho.",
+    "code": "from sklearn.metrics import mean_absolute_error\n\nactual = [30, 45, 52, 61, 80]\nguess_c = [28, 50, 52, 55, 90]\nanswer = 0\nprint(answer)",
     "watch": "answer",
-    "solution": "from sklearn.metrics import mean_absolute_error\n\nactual = [30, 45, 52, 61, 80]\nguess_b = [28, 50, 52, 55, 90]\nanswer = mean_absolute_error(actual, guess_b)\nprint(answer)",
+    "solution": "from sklearn.metrics import mean_absolute_error\n\nactual = [30, 45, 52, 61, 80]\nguess_c = [28, 50, 52, 55, 90]\nanswer = mean_absolute_error(actual, guess_c)\nprint(answer)",
     "hints": [
       "MAE nikalne wala function upar import ho chuka hai. Use asli values aur model ke andaze chahiye.",
       "Bharo: `answer = mean_absolute_error(actual, ___)`"

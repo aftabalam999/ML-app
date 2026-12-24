@@ -5,6 +5,20 @@ const MAX_OUTPUT = 20000;
 let py, bootstrap, lesson, runId = null, sent = 0;
 
 const post = (m) => self.postMessage(m);
+// A loop can draw thousands of lines a second. The app gets one per screen frame or so, and always the last one:
+// more would keep its main thread busy, and Stop would not answer.
+const DRAW_GAP_MS = 40;
+let lastDraw = -Infinity, heldDraw = null;
+function draw(json) {
+  heldDraw = json;
+  if (performance.now() - lastDraw >= DRAW_GAP_MS) sendDraw();
+}
+function sendDraw() {
+  if (heldDraw === null) return;
+  post({ type: "draw", runId, draw: JSON.parse(heldDraw) });
+  heldDraw = null;
+  lastDraw = performance.now();
+}
 function out(text) {
   if (runId === null || sent >= MAX_OUTPUT) return;
   let t = text.slice(0, MAX_OUTPUT - sent);
@@ -24,7 +38,7 @@ async function init() {
   py.setStdout(writer());
   py.setStderr(writer());
   const src = await (await fetch("/runner/bootstrap.py")).text();
-  self.mllabDraw = (json) => post({ type: "draw", runId, draw: JSON.parse(json) });
+  self.mllabDraw = draw;
   bootstrap = py.globals.get("dict")();
   py.runPython(src, { globals: bootstrap });
   bootstrap.get("setup")(JSON.stringify(lesson));
@@ -46,6 +60,7 @@ async function run(m) {
   } catch (e) {
     result = { ok: false, name: e.name || "Error", message: String(e.message || e).slice(-500), line: 0 };
   }
+  sendDraw();
   const ms = Math.round(performance.now() - t0);
   const heapMb = Math.round(py._module.HEAP8.length / 1e6);
   const id = runId;

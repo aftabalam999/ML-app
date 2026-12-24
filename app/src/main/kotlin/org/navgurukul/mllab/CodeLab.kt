@@ -14,7 +14,12 @@ data class LabFile(val name: String, val size: Long, val sha256: String)
  * Python + scikit-learn, downloaded once and kept on the phone.
  * The prototype fetches from Pyodide's public CDN; the Play version must use an on-demand asset pack (see README).
  */
-class CodeLab(manifestJson: String, root: File, private val open: (url: String, from: Long) -> Response = ::httpOpen) {
+class CodeLab(
+    manifestJson: String, root: File,
+    /** Waits so many milliseconds. Replaced in tests. */
+    private val sleep: (Long) -> Unit = Thread::sleep,
+    private val open: (url: String, from: Long) -> Response = ::httpOpen,
+) {
     /** [resumed] is true when the server honoured the offset, false when it sends the file from the start. */
     class Response(val body: InputStream, val resumed: Boolean)
 
@@ -45,9 +50,8 @@ class CodeLab(manifestJson: String, root: File, private val open: (url: String, 
             if (file(f).length() == f.size) continue
             val part = part(f)
             if (part.length() > f.size) part.delete()
-            if (part.length() < f.size) fetch(f, part, onProgress, keepGoing)
+            if (part.length() < f.size) fetchPatiently(f, part, onProgress, keepGoing)
             if (!keepGoing()) return
-            if (part.length() < f.size) throw IOException("${f.name}: connection closed early")
             if (sha256(part) != f.sha256) {
                 part.delete()
                 throw IOException("${f.name}: wrong checksum")
@@ -57,6 +61,26 @@ class CodeLab(manifestJson: String, root: File, private val open: (url: String, 
         onProgress(downloadedBytes)
     }
 
+    /** On a weak network a connection breaks again and again. Goes on from where it broke, until [TRIES] in a row bring nothing. */
+    private fun fetchPatiently(f: LabFile, part: File, onProgress: (Long) -> Unit, keepGoing: () -> Boolean) {
+        var most = part.length()
+        var empty = 0
+        while (true) {
+            val failure = try {
+                fetch(f, part, onProgress, keepGoing)
+                null
+            } catch (e: IOException) {
+                e
+            }
+            if (!keepGoing() || part.length() >= f.size) return
+            if (part.length() > most) {
+                most = part.length()
+                empty = 0
+            } else if (++empty == TRIES) throw failure ?: IOException("${f.name}: connection closed early")
+            for (i in 0..empty) for (j in 1..5) if (keepGoing()) sleep(200)
+        }
+    }
+
     private fun fetch(f: LabFile, part: File, onProgress: (Long) -> Unit, keepGoing: () -> Boolean) {
         val response = open(baseUrl + f.name, part.length())
         response.body.use { input ->
@@ -64,7 +88,7 @@ class CodeLab(manifestJson: String, root: File, private val open: (url: String, 
                 val before = downloadedBytes
                 var got = 0L
                 val buffer = ByteArray(64 * 1024)
-                while (keepGoing()) {
+                while (keepGoing() && part.length() <= f.size) { // a wrong file must not fill the phone
                     val n = input.read(buffer)
                     if (n < 0) break
                     out.write(buffer, 0, n)
@@ -79,6 +103,7 @@ class CodeLab(manifestJson: String, root: File, private val open: (url: String, 
 
     companion object {
         private const val SPARE_BYTES = 20_000_000L
+        private const val TRIES = 3
 
         fun sha256(file: File): String {
             val digest = MessageDigest.getInstance("SHA-256")

@@ -194,7 +194,8 @@ class LogicTest {
     @Test fun downloadResumesAndNeverFetchesTwice() {
         val asked = mutableListOf<Pair<String, Long>>()
         var cut = true
-        val lab = CodeLab(manifest, tmp.root) { url, from ->
+        val lab = CodeLab(manifest, tmp.root, sleep = {}) { url, from ->
+            if (cut && from > 0) throw IOException("offline") // breaks after 70,000 bytes and stays away
             asked += url to from
             val all = content(url).drop(from.toInt()).toByteArray()
             CodeLab.Response(ByteArrayInputStream(if (cut) all.take(70_000).toByteArray() else all), from > 0)
@@ -212,6 +213,26 @@ class LogicTest {
         assertEquals(3, asked.size)
         assertTrue(lab.find("a")!!.readBytes().contentEquals(a))
         assertEquals(null, lab.find("../b"))
+    }
+
+    @Test fun aWeakNetworkNeedsNoSecondTap() {
+        var asked = 0
+        // Every connection breaks after 1,000 bytes, and every third one never opens.
+        val lab = CodeLab(manifest, tmp.root, sleep = {}) { url, from ->
+            if (++asked % 3 == 0) throw IOException("timeout")
+            CodeLab.Response(ByteArrayInputStream(content(url).drop(from.toInt()).take(1_000).toByteArray()), from > 0)
+        }
+        lab.download({}, { true })
+        assertTrue(lab.isReady)
+    }
+
+    @Test fun retryingStopsWhenOfflineOrPaused() {
+        var asked = 0
+        val lab = CodeLab(manifest, tmp.root, sleep = {}) { _, _ -> asked++; throw IOException("offline") }
+        assertThrows(IOException::class.java) { lab.download({}, { true }) }
+        assertEquals(3, asked)
+        lab.download({}, { asked < 4 }) // paused during the next try: no more tries, and no error
+        assertEquals(4, asked)
     }
 
     @Test fun serverThatIgnoresRangeStartsOver() {
@@ -242,6 +263,10 @@ class LogicTest {
 
     @Test fun commonErrorsHaveHelp() {
         val fallback = errorHelp("Whatever", "")
+        assertTrue("[[1600]]" in errorHelp("ValueError", "Expected 2D array, got 1D array instead:\narray=[1600.]."))
+        assertTrue("barabar" in errorHelp("ValueError", "Found input variables with inconsistent numbers of samples: [3, 2]"))
+        assertTrue("a typo in a name is not a missing library", "Spelling" in errorHelp("ImportError", "cannot import name 'LinearRegresion' from 'sklearn.linear_model'"))
+        assertEquals("input() yahan nahi chalta.", errorHelp("RuntimeError", "input() yahan nahi chalta."))
         listOf("UnboundLocalError", "RecursionError", "FileNotFoundError", "OverflowError", "LinAlgError", "NameError", "SyntaxError", "IndentationError", "TypeError", "ModuleNotFoundError", "NotFittedError").forEach { assertTrue(errorHelp(it, "") != fallback) }
     }
 }

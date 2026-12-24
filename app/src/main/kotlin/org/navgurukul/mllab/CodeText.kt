@@ -1,7 +1,15 @@
 package org.navgurukul.mllab
 
 /** Plain-language help for the Python errors beginners meet. */
-fun errorHelp(name: String, message: String): String = when (name) {
+fun errorHelp(name: String, message: String): String = when {
+    // The errors scikit-learn beginners meet most, told apart by their message.
+    "Expected 2D array" in message -> "X ek table hona chahiye, isliye do bracket lagao: [[1600]], ya har value apne bracket mein: [[1], [2]]."
+    "inconsistent numbers of samples" in message -> "X aur y mein barabar rows honi chahiye. Dono ki lambai len(...) se dekho."
+    message.startsWith("cannot import name") -> "Library sahi hai, par us mein yeh naam nahi hai. Spelling aur bade-chhote akshar check karo."
+    else -> errorHelp(name) ?: message
+}
+
+private fun errorHelp(name: String): String? = when (name) {
     "NameError", "UnboundLocalError" -> "Yeh naam Python ko pata nahi. Spelling check karo, ya jis cell mein yeh bana tha use pehle chalao."
     "SyntaxError" -> "Likhne mein kuch chhoot gaya. Bracket, quote ya line ke end ka : check karo."
     "IndentationError", "TabError" -> "Line ke shuru ki khaali jagah theek nahi. for ya if ke andar ki lines ko 4 space aage rakho."
@@ -21,7 +29,7 @@ fun errorHelp(name: String, message: String): String = when (name) {
     "OverflowError" -> "Number bahut bada ho gaya. Learning rate ya power chhoti karo."
     "LinAlgError" -> "Is data se hisaab nahi ban pa raha. Dekho koi column doosre ki copy toh nahi."
     "MemoryError" -> "Phone ki memory kam pad gayi. Chhota data lo."
-    "RuntimeError" -> message
+    "RuntimeError" -> null // its own message says it best
     else -> "Error ki line dekho aur wahan ka code check karo."
 }
 

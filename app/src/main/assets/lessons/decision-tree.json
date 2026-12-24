@@ -474,7 +474,7 @@
       "`DecisionTreeClassifier` banao par `max_depth` mat do. Phir poore `X` aur `y` par `fit` karo.",
       "`tree = DecisionTreeClassifier(random_state=0).fit(___, ___)`. Phir `tree` se uski gehrai poocho."
     ],
-    "success": "Rok na ho toh ped tab tak badhta hai jab tak har example alag na ho jaaye.",
+    "success": "Bina rok ped tab tak badhta hai jab tak har patta ek group ka na ho.",
     "tolerance": 0.5,
     "answer": 6
   }

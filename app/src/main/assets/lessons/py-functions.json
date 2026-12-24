@@ -116,7 +116,10 @@
     "code": "def area(length, width):\n    return 0   # ise theek karo\n\nanswer = area(12, 15)\nprint(answer)",
     "watch": "answer",
     "solution": "def area(length, width):\n    return length * width\n\nanswer = area(12, 15)\nprint(answer)",
-    "hint": "Hint: return length * width",
+    "hints": [
+      "Kamre ka area lambai aur chaudai ko guna karke milta hai.",
+      "Sirf `return 0` wali line badalni hai: `return length ___ width`"
+    ],
     "success": "Kamre ka area 180 hai.",
     "tolerance": 0.5,
     "answer": 180

@@ -170,7 +170,10 @@
     "code": "from sklearn.neighbors import KNeighborsClassifier\n\n# har row: wazan (gram), chhilke ka khurdurapan (1-10)\nX = [[150, 2], [170, 3], [140, 1], [160, 2], [130, 3],\n     [120, 7], [140, 8], [110, 6], [150, 9], [130, 7]]\ny = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1]     # 0 = seb, 1 = santra\n\nanswer = -1\nprint(answer)",
     "watch": "answer",
     "solution": "from sklearn.neighbors import KNeighborsClassifier\n\n# har row: wazan (gram), chhilke ka khurdurapan (1-10)\nX = [[150, 2], [170, 3], [140, 1], [160, 2], [130, 3],\n     [120, 7], [140, 8], [110, 6], [150, 9], [130, 7]]\ny = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1]     # 0 = seb, 1 = santra\n\nmodel = KNeighborsClassifier(n_neighbors=5).fit(X, y)\ndistance, index = model.kneighbors([[138, 4]])\nanswer = sum(y[i] for i in index[0])\nprint(answer)",
-    "hint": "Hint: model.kneighbors([[138, 4]]) se index lo, phir un y ko jodo",
+    "hints": [
+      "Pehle K = 5 wala model banakar `fit` karo. Phir model se sirf jawab nahi, padosi poocho: `kneighbors`.",
+      "`distance, index = model.kneighbors([[138, 4]])`. `index[0]` mein 5 padosiyon ke number hain. Un sabka `y[i]` jodo: santra 1 hai, isliye total hi ginti hai."
+    ],
     "success": "Jis group ke padosi zyada, model wahi jawab deta hai.",
     "tolerance": 0.5,
     "answer": 2

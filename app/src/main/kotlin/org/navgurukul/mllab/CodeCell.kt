@@ -65,6 +65,10 @@ private val coloured = VisualTransformation { text ->
     }), OffsetMapping.Identity)
 }
 
+/** Code to read, not to edit. */
+@Composable
+fun CodeText(code: String) = Text(coloured.filter(AnnotatedString(code)).text, style = editor)
+
 /** One notebook cell: editable code, Run / Stop, and its output. */
 @Composable
 fun CodeCell(vm: LessonViewModel, cell: Cell) {

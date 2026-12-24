@@ -149,7 +149,10 @@
     "code": "price = 45\nanswer = 0\nprint(answer)",
     "watch": "answer",
     "solution": "price = 45\nanswer = price - price * 10 / 100\nprint(answer)",
-    "hint": "Hint: discount = price * 10 / 100",
+    "hints": [
+      "Pehle discount nikalo: 45 ka 10% kitna hota hai? Phir use keemat mein se ghatao.",
+      "Discount hai `price * 10 / 100`. Ab bharo: `answer = price - ___`"
+    ],
     "success": "Discount ke baad ghar 40.5 lakh ka hai.",
     "tolerance": 0.05,
     "answer": 40.5

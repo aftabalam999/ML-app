@@ -131,7 +131,10 @@
     "code": "x = [1, 2, 3, 4, 5, 6]\ny = [32, 41, 48, 62, 69, 81]\n\ndef train(steps, rate):\n    w, b = 0.0, 0.0\n    for _ in range(steps):\n        miss = [w * xi + b - yi for xi, yi in zip(x, y)]\n        w = w - rate * 2 * sum(m * xi for m, xi in zip(miss, x)) / len(x)\n        b = b - rate * 2 * sum(miss) / len(x)\n    return w, b\n\nw, b = train(1, 0.02)\nanswer = w\nprint(answer)",
     "watch": "answer",
     "solution": "x = [1, 2, 3, 4, 5, 6]\ny = [32, 41, 48, 62, 69, 81]\n\ndef train(steps, rate):\n    w, b = 0.0, 0.0\n    for _ in range(steps):\n        miss = [w * xi + b - yi for xi, yi in zip(x, y)]\n        w = w - rate * 2 * sum(m * xi for m, xi in zip(miss, x)) / len(x)\n        b = b - rate * 2 * sum(miss) / len(x)\n    return w, b\n\nw, b = train(2000, 0.02)\nanswer = w\nprint(answer)",
-    "hint": "Hint: train(1, 0.02) ko train(2000, 0.02) karo",
+    "hints": [
+      "`train` function sahi hai, use mat badlo. Dekho ki use kitne steps diye ja rahe hain.",
+      "`train` ka pehla number steps hai aur doosra learning rate. Abhi steps sirf 1 hain; sawaal mein kitne maange hain?"
+    ],
     "success": "Yeh wahi slope hai jo scikit-learn ka LinearRegression nikalta hai.",
     "tolerance": 0.05,
     "answer": 9.800002

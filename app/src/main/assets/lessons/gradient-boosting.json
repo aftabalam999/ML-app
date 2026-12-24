@@ -137,7 +137,10 @@
     "code": "import numpy as np\nfrom sklearn.ensemble import GradientBoostingRegressor\nfrom sklearn.metrics import mean_squared_error\n\nrng = np.random.default_rng(4)\nX = rng.uniform(0, 6, size=(80, 1))\ny = np.sin(X[:, 0]) * 10 + rng.normal(scale=1.5, size=80)\nX_train, y_train, X_test, y_test = X[:60], y[:60], X[60:], y[60:]\n\nanswer = 0\nprint(answer)",
     "watch": "answer",
     "solution": "import numpy as np\nfrom sklearn.ensemble import GradientBoostingRegressor\nfrom sklearn.metrics import mean_squared_error\n\nrng = np.random.default_rng(4)\nX = rng.uniform(0, 6, size=(80, 1))\ny = np.sin(X[:, 0]) * 10 + rng.normal(scale=1.5, size=80)\nX_train, y_train, X_test, y_test = X[:60], y[:60], X[60:], y[60:]\n\nsmall = GradientBoostingRegressor(n_estimators=3, learning_rate=0.1, max_depth=2, random_state=0).fit(X_train, y_train)\nanswer = mean_squared_error(y_test, small.predict(X_test))\nprint(answer)",
-    "hint": "Hint: n_estimators=3 wala model banao, phir mean_squared_error(y_test, small.predict(X_test))",
+    "hints": [
+      "Cell 1 wala boosting model hi banao, bas pedon ki ginti 3 karo. Phir test data par uska error nikalo.",
+      "Settings: `n_estimators=3, learning_rate=0.1, max_depth=2, random_state=0`. Train data par `fit` karo, phir `mean_squared_error(y_test, ___)` mein test ke andaze do."
+    ],
     "success": "Sirf 3 ped abhi bahut kachche hain. Ped badhne par error ghatta hai.",
     "tolerance": 0.05,
     "answer": 31.468331

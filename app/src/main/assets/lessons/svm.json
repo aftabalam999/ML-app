@@ -163,7 +163,10 @@
     "code": "from sklearn.svm import SVC\n\n# har row: wazan (gram), chhilke ka khurdurapan (1-10)\nX = [[150, 2], [170, 3], [140, 1], [160, 2], [130, 3],\n     [120, 7], [140, 8], [110, 6], [150, 9], [130, 7]]\ny = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1]     # 0 = seb, 1 = santra\nmodel = SVC(kernel=\"linear\").fit(X, y)\n\nanswer = 0\nprint(answer)",
     "watch": "answer",
     "solution": "from sklearn.svm import SVC\n\n# har row: wazan (gram), chhilke ka khurdurapan (1-10)\nX = [[150, 2], [170, 3], [140, 1], [160, 2], [130, 3],\n     [120, 7], [140, 8], [110, 6], [150, 9], [130, 7]]\ny = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1]     # 0 = seb, 1 = santra\nmodel = SVC(kernel=\"linear\").fit(X, y)\n\nanswer = len(model.support_vectors_)\nprint(answer)",
-    "hint": "Hint: len(model.support_vectors_)",
+    "hints": [
+      "Model apne support vectors `model.support_vectors_` mein rakhta hai. Bas unhe ginna hai.",
+      "Ginti ke liye `len(___)` ka use karo. Naam ke aakhir ka `_` mat bhoolna."
+    ],
     "success": "Poori line sirf in thode se examples par tiki hai.",
     "tolerance": 0.5,
     "answer": 3

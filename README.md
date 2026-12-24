@@ -37,6 +37,10 @@ file; the app shuffles them. A question whose answer Python can work out has a `
 A cell may use variables from the cells above it: the app runs those first when Python does not have them yet. The
 challenge must stand on its own.
 
+A challenge has two `hints`, opened one tap at a time: the first says which idea to use, the second nearly shows the
+code, with a blank to fill. Code goes between backticks. The last tap shows the lines of `solution` that `code` does
+not have, so nobody writes that answer twice. `check_lessons.mjs` fails if a hint already gives the whole answer.
+
 A lesson's `cards` are what Padho shows. A card has a `title` and any of `text`, `figure`, `caption` and `points`
 (a list of short lines). A `figure` holds only data; `Figures.kt` draws it:
 

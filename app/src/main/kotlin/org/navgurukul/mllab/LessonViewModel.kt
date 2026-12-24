@@ -142,6 +142,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         results.clear()
         newStreak = null
         challengeCorrect = null
+        helpOpen = 0
         problem = null
         line = FIRST
         steps = 0
@@ -176,6 +177,10 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     val results = mutableStateMapOf<String, CellResult>()
     var challengeCorrect by mutableStateOf<Boolean?>(null)
         private set
+    /** How much help for the challenge is open: first the hints, then the solution. */
+    var helpOpen by mutableIntStateOf(0)
+        private set
+    fun openHelp() { helpOpen = (helpOpen + 1).coerceAtMost(lesson.challenge.hints.size + 1) }
 
     private var waiting: Cell? = null
     /** Cells of this lesson that have run in the Python that is open now, so their variables exist. */

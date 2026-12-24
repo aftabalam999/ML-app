@@ -36,12 +36,19 @@ class LogicTest {
             assertTrue(it.slug + " graphs need a caption, read aloud by screen readers", it.cards.none { c -> (c.figure is Figure.Scatter || c.figure is Figure.Bars || c.figure == Figure.Sigmoid) && c.caption.isEmpty() })
             assertEquals(it.slug + " quiz", 4, it.quiz.size)
             assertTrue(it.slug + " has a picture", it.cards.any { c -> c.figure != null })
-            assertTrue(it.slug, it.challenge.hint.isNotEmpty() && it.challenge.tolerance > 0)
+            val help = it.challenge
+            assertTrue(it.slug, help.hints.size == 2 && help.solution.isNotBlank() && help.tolerance > 0)
+            assertTrue(it.slug + " hints: an open backtick", help.hints.all { h -> h.count { c -> c == '`' } % 2 == 0 })
         }
         val ml = catalog.tracks[1]
         assertEquals(ml.lessons[1], catalog.after(ml.lessons[0]))
         assertEquals(null, catalog.after(ml.lessons.last()))
         assertEquals(ml, catalog.trackOf(lesson.let { l -> ml.lessons.first { it.id == l.id } }))
+    }
+
+    @Test fun solutionShowsOnlyWhatChanged() {
+        assertEquals("    if m >= 40:\n        answer = 1", newLines("answer = 0\nfor m in x:\n    pass\nprint(answer)", "answer = 0\nfor m in x:\n    if m >= 40:\n        answer = 1\nprint(answer)"))
+        assertEquals("answer = model.predict([[1600]])", lesson.challenge.solution)
     }
 
     @Test fun bestLineMatchesScikitLearn() {

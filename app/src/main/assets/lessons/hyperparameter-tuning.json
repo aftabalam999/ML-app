@@ -130,7 +130,10 @@
     "code": "import numpy as np\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.model_selection import GridSearchCV\n\nrng = np.random.default_rng(7)\nhours = rng.uniform(0, 10, size=60)\nattendance = rng.uniform(40, 100, size=60)\nsleep = rng.uniform(4, 9, size=60)\nscore = 6 * hours + 0.4 * attendance + 2 * sleep + rng.normal(scale=6, size=60)\nX = np.column_stack([hours, attendance, sleep])\ny = (score > 65).astype(int)            # 1 = pass\n\nanswer = 0\nprint(answer)",
     "watch": "answer",
     "solution": "import numpy as np\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.model_selection import GridSearchCV\n\nrng = np.random.default_rng(7)\nhours = rng.uniform(0, 10, size=60)\nattendance = rng.uniform(40, 100, size=60)\nsleep = rng.uniform(4, 9, size=60)\nscore = 6 * hours + 0.4 * attendance + 2 * sleep + rng.normal(scale=6, size=60)\nX = np.column_stack([hours, attendance, sleep])\ny = (score > 65).astype(int)            # 1 = pass\n\nsearch = GridSearchCV(DecisionTreeClassifier(random_state=0), {\"max_depth\": [1, 2, 3, 4, 5, 6]}, cv=5).fit(X, y)\nanswer = search.best_params_[\"max_depth\"]\nprint(answer)",
-    "hint": "Hint: GridSearchCV(DecisionTreeClassifier(random_state=0), {\"max_depth\": [1, 2, 3, 4, 5, 6]}, cv=5)",
+    "hints": [
+      "`GridSearchCV` har setting khud aazmata hai. Use ek model do, aur `max_depth` ki list.",
+      "List aise do: `{\"max_depth\": [1, 2, 3, 4, 5, 6]}`, saath mein `cv=5`. `fit` ke baad sabse achhi setting `search.best_params_` mein hoti hai."
+    ],
     "success": "Yahan sabse chhota ped hi sabse achha nikla. Zyada gehra hamesha behtar nahi hota.",
     "tolerance": 0.5,
     "answer": 1

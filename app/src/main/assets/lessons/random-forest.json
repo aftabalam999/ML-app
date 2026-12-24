@@ -160,7 +160,10 @@
     "code": "import numpy as np\nfrom sklearn.ensemble import RandomForestClassifier\n\nrng = np.random.default_rng(7)\nhours = rng.uniform(0, 10, size=60)\nattendance = rng.uniform(40, 100, size=60)\nsleep = rng.uniform(4, 9, size=60)\nscore = 6 * hours + 0.4 * attendance + 2 * sleep + rng.normal(scale=6, size=60)\nX = np.column_stack([hours, attendance, sleep])\ny = (score > 65).astype(int)            # 1 = pass\n\nanswer = -1\nprint(answer)",
     "watch": "answer",
     "solution": "import numpy as np\nfrom sklearn.ensemble import RandomForestClassifier\n\nrng = np.random.default_rng(7)\nhours = rng.uniform(0, 10, size=60)\nattendance = rng.uniform(40, 100, size=60)\nsleep = rng.uniform(4, 9, size=60)\nscore = 6 * hours + 0.4 * attendance + 2 * sleep + rng.normal(scale=6, size=60)\nX = np.column_stack([hours, attendance, sleep])\ny = (score > 65).astype(int)            # 1 = pass\n\nforest = RandomForestClassifier(n_estimators=30, random_state=0).fit(X, y)\nanswer = forest.feature_importances_.argmax()\nprint(answer)",
-    "hint": "Hint: forest.feature_importances_.argmax()",
+    "hints": [
+      "Forest banakar `fit` karo. Har feature kitna zaroori hai, yeh `feature_importances_` batata hai.",
+      "Forest mein `n_estimators=30, random_state=0` do. Sabse badi value ki jagah `.argmax()` batata hai."
+    ],
     "success": "Forest ne khud bataya ki result par sabse zyada asar kis cheez ka hai.",
     "tolerance": 0.5,
     "answer": 0

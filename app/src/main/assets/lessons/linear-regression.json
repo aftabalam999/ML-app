@@ -170,11 +170,14 @@
     "id": "challenge",
     "title": "Ab tumhari baari",
     "text": "1600 sq ft ke ghar ki keemat kitni hogi? Pehle model banao (cell 2 jaisa), phir us se poocho aur jawab ko answer mein rakho.",
-    "code": "from sklearn.linear_model import LinearRegression\nfrom mllab import sizes, prices\n\nmodel = LinearRegression()\nmodel.fit([[s] for s in sizes], prices)\n\n# Hint: model.predict([[1600]])\nanswer = 0\nprint(answer)",
+    "code": "from sklearn.linear_model import LinearRegression\nfrom mllab import sizes, prices\n\nmodel = LinearRegression()\nmodel.fit([[s] for s in sizes], prices)\n\nanswer = 0\nprint(answer)",
     "watch": "answer",
     "predictFor": 1600,
-    "solution": "from sklearn.linear_model import LinearRegression\nfrom mllab import sizes, prices\n\nmodel = LinearRegression()\nmodel.fit([[s] for s in sizes], prices)\n\n# Hint: model.predict([[1600]])\nanswer = model.predict([[1600]])\nprint(answer)",
-    "hint": "Hint: answer = model.predict([[1600]])",
+    "solution": "from sklearn.linear_model import LinearRegression\nfrom mllab import sizes, prices\n\nmodel = LinearRegression()\nmodel.fit([[s] for s in sizes], prices)\n\nanswer = model.predict([[1600]])\nprint(answer)",
+    "hints": [
+      "Model ban chuka hai aur `fit` bhi ho gaya. Ab us se naye ghar ki keemat poochni hai, `predict` se.",
+      "Size do bracket ke andar do: `model.predict([[___]])`. Jo mile use `answer` mein rakho."
+    ],
     "success": "1600 sq ft ka ghar kareeb 62.1 lakh ka hoga.",
     "tolerance": 0.5,
     "answer": 62.05846

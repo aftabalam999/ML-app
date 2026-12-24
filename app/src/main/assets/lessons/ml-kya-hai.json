@@ -143,7 +143,10 @@
     "code": "from sklearn.linear_model import LinearRegression\n\nhours = [[1], [2], [3], [4], [5], [6]]\nmarks = [32, 41, 48, 62, 69, 81]\nmodel = LinearRegression()\nmodel.fit(hours, marks)\n\nanswer = 0\nprint(answer)",
     "watch": "answer",
     "solution": "from sklearn.linear_model import LinearRegression\n\nhours = [[1], [2], [3], [4], [5], [6]]\nmarks = [32, 41, 48, 62, 69, 81]\nmodel = LinearRegression()\nmodel.fit(hours, marks)\n\nanswer = model.predict([[8]])\nprint(answer)",
-    "hint": "Hint: answer = model.predict([[8]])",
+    "hints": [
+      "Model seekh chuka hai. Ab `fit` nahi, andaza lagane wala kaam chahiye: `predict`.",
+      "Input do bracket ke andar jaata hai, jaise `hours` mein hai. Ab bharo: `model.predict([[___]])`"
+    ],
     "success": "Model ne data se rule seekha aur naye sawaal ka jawab diya.",
     "tolerance": 0.5,
     "answer": 99.6

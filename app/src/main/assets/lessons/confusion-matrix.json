@@ -137,7 +137,10 @@
     "code": "from sklearn.metrics import recall_score\n\nactual  = [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]\nguess_b = [1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0]\nanswer = 0\nprint(answer)",
     "watch": "answer",
     "solution": "from sklearn.metrics import recall_score\n\nactual  = [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]\nguess_b = [1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0]\nanswer = recall_score(actual, guess_b)\nprint(answer)",
-    "hint": "Hint: recall_score(actual, guess_b)",
+    "hints": [
+      "Recall ka function upar import ho chuka hai. Use pehle asli jawab chahiye, phir model ke andaze.",
+      "Bharo: `answer = recall_score(actual, ___)`"
+    ],
     "success": "Is model ne 4 mein se 3 beemar pakde: recall 0.75.",
     "tolerance": 0.005,
     "answer": 0.75

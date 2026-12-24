@@ -268,7 +268,10 @@
     "code": "import numpy as np\nfrom sklearn.neighbors import KNeighborsRegressor\nfrom sklearn.model_selection import cross_val_score\n\nrng = np.random.default_rng(5)\nX = rng.uniform(500, 2200, size=(30, 1))\ny = 0.04 * X[:, 0] + 2 + rng.normal(scale=5, size=30)\n\nanswer = 0\nprint(answer)",
     "watch": "answer",
     "solution": "import numpy as np\nfrom sklearn.neighbors import KNeighborsRegressor\nfrom sklearn.model_selection import cross_val_score\n\nrng = np.random.default_rng(5)\nX = rng.uniform(500, 2200, size=(30, 1))\ny = 0.04 * X[:, 0] + 2 + rng.normal(scale=5, size=30)\n\nanswer = cross_val_score(KNeighborsRegressor(n_neighbors=5), X, y, cv=5).mean()\nprint(answer)",
-    "hint": "Hint: cross_val_score(KNeighborsRegressor(n_neighbors=5), X, y, cv=5).mean()",
+    "hints": [
+      "`cross_val_score` har fold ka ek score deta hai. Tumhe un paanch scores ka average chahiye.",
+      "Isme model, `X`, `y` aur `cv=5` jaate hain. Model hai `KNeighborsRegressor(n_neighbors=5)`. Aakhir mein `.mean()` lagao."
+    ],
     "success": "Paanch imtihaanon ka average ek imtihaan se zyada bharosemand hai.",
     "tolerance": 0.005,
     "answer": 0.899421

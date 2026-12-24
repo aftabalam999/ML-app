@@ -164,7 +164,10 @@
     "code": "from sklearn.linear_model import LinearRegression\n\nX = [[800, 2, 10], [1000, 2, 4], [1200, 3, 5], [1400, 3, 12],\n     [1500, 3, 2], [1700, 4, 6], [2000, 4, 8], [2200, 5, 1]]\ny = [29, 39, 47, 48, 62, 68, 76, 92]\nmodel = LinearRegression().fit(X, y)\n\nanswer = 0\nprint(answer)",
     "watch": "answer",
     "solution": "from sklearn.linear_model import LinearRegression\n\nX = [[800, 2, 10], [1000, 2, 4], [1200, 3, 5], [1400, 3, 12],\n     [1500, 3, 2], [1700, 4, 6], [2000, 4, 8], [2200, 5, 1]]\ny = [29, 39, 47, 48, 62, 68, 76, 92]\nmodel = LinearRegression().fit(X, y)\n\nanswer = model.predict([[1600, 3, 5]])\nprint(answer)",
-    "hint": "Hint: answer = model.predict([[1600, 3, 5]])",
+    "hints": [
+      "Model ko naye ghar ke teeno features ek saath do, usi order mein jo `X` mein hai: size, kamre, umar.",
+      "Teeno numbers ek hi row mein: `model.predict([[1600, ___, ___]])`"
+    ],
     "success": "Model ne teeno features milakar andaza lagaya.",
     "tolerance": 0.5,
     "answer": 62.07302

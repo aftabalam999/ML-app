@@ -142,7 +142,10 @@
     "code": "all_marks = [35, 62, 48, 20, 91, 40, 39]\nanswer = 0\nfor m in all_marks:\n    pass   # yahan if likho\nprint(answer)",
     "watch": "answer",
     "solution": "all_marks = [35, 62, 48, 20, 91, 40, 39]\nanswer = 0\nfor m in all_marks:\n    if m >= 40:\n        answer = answer + 1\nprint(answer)",
-    "hint": "Hint: if m >= 40: answer = answer + 1",
+    "hints": [
+      "Loop har student ke marks ek-ek karke deta hai. Marks 40 ya zyada hon, tabhi ginti 1 badhao.",
+      "`pass` ki jagah `if m >= ___:` likho. Uske neeche, 4 space aur andar, `answer` mein 1 jodo."
+    ],
     "success": "4 students pass hue.",
     "tolerance": 0.5,
     "answer": 4

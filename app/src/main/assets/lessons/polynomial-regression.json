@@ -170,7 +170,10 @@
     "code": "from sklearn.linear_model import LinearRegression\nfrom sklearn.preprocessing import PolynomialFeatures\n\nspeed = [[10], [20], [30], [40], [50], [60], [70], [80]]\ndistance = [3, 8, 16, 26, 40, 56, 75, 97]\npoly = PolynomialFeatures(degree=2, include_bias=False)\ncurve = LinearRegression().fit(poly.fit_transform(speed), distance)\n\nanswer = 0\nprint(answer)",
     "watch": "answer",
     "solution": "from sklearn.linear_model import LinearRegression\nfrom sklearn.preprocessing import PolynomialFeatures\n\nspeed = [[10], [20], [30], [40], [50], [60], [70], [80]]\ndistance = [3, 8, 16, 26, 40, 56, 75, 97]\npoly = PolynomialFeatures(degree=2, include_bias=False)\ncurve = LinearRegression().fit(poly.fit_transform(speed), distance)\n\nanswer = curve.predict(poly.transform([[100]]))\nprint(answer)",
-    "hint": "Hint: curve.predict(poly.transform([[100]]))",
+    "hints": [
+      "Model ne speed ke saath uska square bhi dekha tha. Isliye 100 ko bhi pehle `poly` se badalna padega.",
+      "Pehle `poly.transform([[100]])`, phir uska nateeja `curve.predict(___)` ke andar do."
+    ],
     "success": "Speed thodi badhne par rukne ki doori bahut badh jaati hai.",
     "tolerance": 1,
     "answer": 149.184524

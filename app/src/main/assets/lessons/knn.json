@@ -3,10 +3,10 @@
   "title": "KNN: padosi dekh kar faisla",
   "cards": [
     {
-      "title": "Padosi dekh kar faisla",
-      "text": "Naya phal aaye toh model dekhta hai ki uske sabse paas ke K phal kaun se hain. Jo group zyada hai, wahi jawab.",
+      "title": "Padosi dekh kar faisla: khud khelo",
+      "text": "Naya phal aaye toh model dekhta hai ki uske sabse paas ke K phal kaun se hain. Jo group zyada hai, wahi jawab. Graph par kahin bhi tap karke naya phal rakho, aur K badal kar dekho.",
       "figure": {
-        "type": "scatter",
+        "type": "knn",
         "x": [
           150,
           170,
@@ -48,9 +48,13 @@
         "mark": [
           135,
           5
+        ],
+        "names": [
+          "seb",
+          "santra"
         ]
       },
-      "caption": "Neele dots seb hain, narangi santre. ? wala naya phal hai."
+      "caption": "Neele dots seb hain, narangi santre. Kaale ghere wale dots vote de rahe hain. Doori seedhe numbers se naapi hai, isliye wazan ka farq khurdurapan se zyada ginta hai. Scaling isi ko theek karti hai."
     },
     {
       "title": "K = 3 par kya hua",

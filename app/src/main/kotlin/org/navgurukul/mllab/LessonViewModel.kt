@@ -37,6 +37,7 @@ sealed interface Screen {
     data object Login : Screen
     data object Home : Screen
     data object Badges : Screen
+    data object Revision : Screen
     data class Lessons(val track: Track) : Screen
     data object LessonOpen : Screen
 }
@@ -124,7 +125,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     fun back(): Boolean {
         screen = when (screen) {
             Screen.LessonOpen -> Screen.Lessons(catalog.trackOf(lesson))
-            is Screen.Lessons, Screen.Badges -> Screen.Home
+            is Screen.Lessons, Screen.Badges, Screen.Revision -> Screen.Home
             else -> return false
         }
         return true
@@ -137,6 +138,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         ran.clear()
         this.lesson = lesson
         quiz = QuizRun(lesson.quiz)
+        step = if (lesson.id in done) null else progress.getString("step/${lesson.id}", null)
         last = lesson.id
         progress.edit().putInt("last", lesson.id).apply()
         results.clear()
@@ -150,6 +152,14 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         descentLine = START
         runner.setLesson(lesson.pythonJson)
         screen = Screen.LessonOpen
+    }
+
+    /** Name of the open lesson's step, or null for its first. Saved, so an unfinished lesson opens where it was left. */
+    var step by mutableStateOf<String?>(null)
+        private set
+    fun moveTo(step: String) {
+        this.step = step
+        progress.edit().putString("step/${lesson.id}", step).apply()
     }
 
     // One line for the whole lesson: fingers, gradient descent and Python all move the same one.
@@ -202,6 +212,13 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         catalog.tracks.flatMap { it.lessons }.forEach { l -> progress.getInt("quiz/${l.id}", -1).let { if (it >= 0) put(l.id, it) } }
     }
 
+    fun pick(option: String) {
+        val i = quiz.index
+        if (quiz.finished || quiz.picked != null) return
+        quiz.pick(option)
+        remember("${lesson.id}/$i", quiz.picked == quiz.question.right)
+    }
+
     fun nextQuestion() {
         quiz.next()
         if (quiz.finished && quiz.score > (quizBest[lesson.id] ?: -1)) {
@@ -212,6 +229,82 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     }
 
     fun restartQuiz() { quiz = QuizRun(lesson.quiz); newStreak = null }
+
+    // Revision: quiz questions the learner answered come back after some days (Review.kt).
+    private val reviews = mutableStateMapOf<String, Review>()
+    var revision by mutableStateOf(QuizRun(emptyList()))
+        private set
+    var revisionItems by mutableStateOf(emptyList<ReviewItem>())
+        private set
+    val due: List<ReviewItem>
+        get() = catalog.tracks.flatMap { it.lessons }.flatMap { l -> l.quiz.mapIndexed { i, q -> ReviewItem("${l.id}/$i", l, q) } }
+            .filter { item -> reviews[item.key]?.isDue(today) == true }
+
+    private fun remember(key: String, right: Boolean) {
+        refreshDay()
+        val next = Review.after(reviews[key], right, today)
+        reviews[key] = next
+        progress.edit().putString("review/$key", next.toString()).apply()
+    }
+
+    fun startRevision() {
+        // The longest waiting first; those due on the same day in a new order each time.
+        revisionItems = due.shuffled().sortedBy { reviews.getValue(it.key).due }.take(Review.SITTING)
+        if (revisionItems.isEmpty()) return
+        revision = QuizRun(revisionItems.map { it.question })
+        newStreak = null
+        screen = Screen.Revision
+    }
+
+    fun pickRevision(option: String) {
+        if (revision.finished || revision.picked != null) return
+        val item = revisionItems[revision.index]
+        revision.pick(option)
+        remember(item.key, option == item.question.right)
+    }
+
+    fun nextRevision() {
+        if (revision.finished) return
+        revision.next()
+        if (revision.finished) countToday()
+    }
+
+    // Backup
+    private fun work() = Backup(done, days, earned, quizBest.toMap(), reviews.toMap(), saved.all.mapNotNull { (k, v) -> (v as? String)?.let { k to it } }.toMap(), last)
+    fun backup(): String = work().toJson()
+
+    /** Adds the work in a backup file to what is on this phone. False if [json] is not a backup of this app. */
+    fun restore(json: String): Boolean {
+        refreshDay()
+        val other = Backup.parse(json, catalog, today) ?: return false
+        val all = work() + other
+        saved.edit().apply { all.code.forEach { (key, code) -> putString(key, code) } }.apply()
+        progress.edit().apply {
+            putStringSet("done", all.done.map { it.toString() }.toSet())
+            putStringSet("days", all.days.map { it.toString() }.toSet())
+            putStringSet("badges", all.badges)
+            all.quiz.forEach { (id, score) -> putInt("quiz/$id", score) }
+            all.review.forEach { (key, review) -> putString("review/$key", review.toString()) }
+            putInt("last", all.last)
+        }.apply()
+        done = all.done
+        days = all.days
+        earned = all.badges
+        quizBest.putAll(all.quiz)
+        reviews.putAll(all.review)
+        last = all.last
+        startReviews()
+        award() // badges this version gives for that work
+        return true
+    }
+
+    /** Questions of quizzes finished before revision existed, or whose record is missing, wait from today. */
+    private fun startReviews() {
+        val missing = catalog.tracks.flatMap { it.lessons }.filter { it.id in quizBest }.flatMap { l -> l.quiz.indices.map { "${l.id}/$it" } }.filter { it !in reviews }
+        if (missing.isEmpty()) return
+        progress.edit().apply { missing.forEach { putString("review/$it", Review(0, today).toString()) } }.apply()
+        missing.forEach { reviews[it] = Review(0, today) }
+    }
 
     // Streak and badges
     /** Replaced in tests. */
@@ -232,7 +325,11 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     var newStreak by mutableStateOf<Int?>(null)
         private set
 
-    init { award() } // work done before badges existed counts too
+    init {
+        award() // work done before badges existed counts too
+        progress.all.forEach { (key, value) -> if (key.startsWith("review/")) Review.parse(value.toString())?.let { reviews[key.removePrefix("review/")] = it } }
+        startReviews()
+    }
 
     /** Called when the app comes back to the screen: it may be another day by now. */
     fun refreshDay() { today = dayOf(clock()) }
@@ -391,9 +488,10 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         results[cell] = (results[cell] ?: CellResult()).copy(ms = ms)
         if (loadingPackage) measured["$cell (pehli baar)"] = "$ms ms" else measured[cell] = "$ms ms"
         measured["Python memory"] = "$heapMb MB"
-        ran += cell
         val challenge = lesson.challenge
-        if (cell == challenge.cell.id) {
+        if (cell != challenge.cell.id) ran += cell
+        else {
+            ran.clear() // the challenge gives names like model and y other values; the cells must not read those
             val correct = values[challenge.cell.watch]?.let { abs(it - challenge.answer) < challenge.tolerance } ?: false
             challengeCorrect = correct
             if (correct && lesson.id !in done) {
@@ -407,6 +505,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
 
     override fun onError(runId: Int, name: String, message: String, line: Int) {
         val cell = current(runId) ?: return
+        if (cell == lesson.challenge.cell.id) ran.clear() // it may have changed some before it failed
         val where = if (line > 0) "Line $line: " else ""
         results[cell] = (results[cell] ?: CellResult()).copy(error = "$where$name: $message", help = errorHelp(name, message))
         target?.takeIf { it.id != cell }?.let {

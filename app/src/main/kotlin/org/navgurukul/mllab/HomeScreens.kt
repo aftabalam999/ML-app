@@ -106,6 +106,7 @@ fun HomeScreen(vm: LessonViewModel) {
         } ?: Panel {
             Text("Badhai ho! Saare lessons poore ho gaye.", style = MaterialTheme.typography.titleLarge)
         }
+        RevisionCard(vm)
         Text("Kya padhna hai?", style = MaterialTheme.typography.titleMedium)
         Row(Modifier.height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp)) {
             vm.catalog.tracks.forEach { track ->
@@ -122,6 +123,7 @@ fun HomeScreen(vm: LessonViewModel) {
                 }
             }
         }
+        BackupPanel(vm)
         UpdatePanel(vm)
         TextButton({ scope.launch { vm.account.signOut(context); vm.leave() } }) { Text("Logout") }
     }

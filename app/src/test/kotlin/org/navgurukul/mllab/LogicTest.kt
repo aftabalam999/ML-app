@@ -64,8 +64,26 @@ class LogicTest {
         val speed = Lesson.parse("polynomial-regression", File("src/main/assets/lessons/polynomial-regression.json").readText())
         val picture = speed.cards.firstNotNullOf { (it.figure as? Figure.Scatter)?.takeIf { f -> f.fit == "curve" } }
         // The lesson's challenge asks Python for the same curve at 100 km/h.
-        assertEquals(speed.challenge.answer, picture.points.bestCurve()(100.0), 0.001)
-        assertEquals(5.0, Points(listOf(1.0, 2.0, 3.0), listOf(1.0, 3.0, 5.0)).bestCurve()(3.0), 1e-9)
+        assertEquals(speed.challenge.answer, picture.points.bestFit(2)(100.0), 0.001)
+        assertEquals(5.0, Points(listOf(1.0, 2.0, 3.0), listOf(1.0, 3.0, 5.0)).bestFit(2)(3.0), 1e-9)
+    }
+
+    @Test fun playableGraphsMatchScikitLearn() {
+        // The expected numbers were printed by scikit-learn in Pyodide on the same data.
+        fun <T : Figure> figure(slug: String, type: Class<T>) = catalog.tracks.flatMap { it.lessons }.first { it.slug == slug }.cards.firstNotNullOf { c -> c.figure.takeIf(type::isInstance)?.let(type::cast) }
+        val knn = figure("knn", Figure.Knn::class.java)
+        assertEquals(listOf(4, 9, 6, 2, 5, 0, 8), knn.points.nearest(7, knn.at))
+        val curve = figure("overfitting", Figure.Degree::class.java)
+        listOf(6.96 to 8.893, 6.316 to 10.199, 0.642 to 2.129, 0.64 to 2.136, 0.582 to 2.555, 0.559 to 2.806, 0.483 to 2.759, 0.423 to 3.597, 0.086 to 9.68).forEachIndexed { i, (train, test) ->
+            val fit = curve.train.bestFit(i + 1)
+            assertEquals("train, degree ${i + 1}", train, curve.train.mse(fit), 0.001)
+            assertEquals("test, degree ${i + 1}", test, curve.test.mse(fit), 0.001)
+        }
+        val scores = figure("confusion-matrix", Figure.Threshold::class.java)
+        assertEquals("the lesson's own table", Counts(2, 2, 1, 7), Counts.of(scores.scores, scores.actual, 0.5))
+        assertEquals(1.0, Counts.of(scores.scores, scores.actual, 0.2).recall!!, 1e-9)
+        assertEquals(4 / 7.0, Counts.of(scores.scores, scores.actual, 0.2).precision!!, 1e-9)
+        assertEquals("nobody called ill", null, Counts.of(scores.scores, scores.actual, 0.99).precision)
     }
 
     @Test fun numbersInPicturesAreShort() {

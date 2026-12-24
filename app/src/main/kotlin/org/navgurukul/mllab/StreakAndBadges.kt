@@ -138,7 +138,7 @@ fun StreakCard(streak: Streak) =
                 Text(
                     when {
                         streak.doneToday -> "Aaj ka kaam ho gaya. Kal phir milte hain!"
-                        streak.current > 0 -> "Aaj baaki hai: ek quiz ya challenge karo, warna streak toot jaayegi."
+                        streak.current > 0 -> "Aaj baaki hai: ek quiz, challenge ya revision karo, warna streak toot jaayegi."
                         else -> "Aaj baaki hai: ek quiz ya challenge se streak shuru karo."
                     },
                     color = Color.White, style = MaterialTheme.typography.bodyMedium,

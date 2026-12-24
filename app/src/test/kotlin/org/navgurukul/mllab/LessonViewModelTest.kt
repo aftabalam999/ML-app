@@ -118,6 +118,25 @@ class LessonViewModelTest {
         assertEquals("challenge", vm.runningCell)
     }
 
+    @Test fun cellsDoNotReadWhatTheChallengeLeftBehind() {
+        val vm = readyToRun()
+        val lesson = vm.catalog.tracks[1].lessons.first { it.slug == "knn" }.also(vm::open)
+        vm.run(lesson.cells[0]); vm.onReady(10); vm.onDone(1, 5, 30, emptyMap())
+        vm.run(lesson.challenge.cell)
+        vm.onDone(2, 5, 30, emptyMap())
+        vm.run(lesson.cells[1])
+        assertEquals("cell 1 makes its own model again first", lesson.cells[0].id, vm.runningCell)
+    }
+
+    @Test fun anUnfinishedLessonOpensWhereItWasLeft() {
+        assertNull(vm.step)
+        vm.moveTo("DO")
+        val again = LessonViewModel(RuntimeEnvironment.getApplication()).also { it.open(it.houses()) }
+        assertEquals("DO", again.step)
+        again.open(again.catalog.tracks[0].lessons[0])
+        assertNull("another lesson has its own step", again.step)
+    }
+
     @Test fun quizKeepsTheBestScore() {
         fun play(vm: LessonViewModel, right: Int) {
             vm.restartQuiz()

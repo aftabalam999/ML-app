@@ -53,6 +53,12 @@ A lesson's `cards` are what Padho shows. A card has a `title` and any of `text`,
 | `split` | `rows` of `parts` (`size`, `kind`: `train`, `test` or `rest`, `text`) | One bar cut into parts, as for train and test |
 | `tree` | `root`: a node has `text` and, for a question, `yes` and `no` nodes | A decision tree |
 | `sigmoid` | none | The S-shaped curve of logistic regression |
+| `knn` | `x`, `y`, `group`, `names` (of group 0 and 1), `mark` (where the new dot starts), `xLabel`, `yLabel` | Playable: tap to move the new dot, slide K |
+| `degree` | `x`, `y` (train), `testX`, `testY` | Playable: slide the degree of the curve, see both errors |
+| `threshold` | `scores` (0 to 1), `actual` (0 or 1) | Playable: slide the threshold, see precision and recall |
+
+The playable ones are worked out in Kotlin (`PlayModels.kt`, `LinearModel.kt`); `LogicTest` compares them with numbers
+from scikit-learn.
 
 Numbers in pictures and captions are copied from what the lesson's own code prints (`check_lessons.mjs --show`).
 
@@ -91,12 +97,25 @@ The script ends by making the mirror show the new version. If it says the mirror
 The streak comes first on the home screen, with the last seven days and whether today is done; a thin row under it
 shows the badges earned so far. Badges are a surprise: nothing tells the learner which others exist.
 
-A day counts when the learner finishes a quiz or solves a challenge; opening the app does not. A streak stands until
-the next day is over without either. Days follow the phone's own clock and time zone.
+A day counts when the learner finishes a quiz or a revision, or solves a challenge; opening the app does not. A streak stands until
+the next day is over without any of them. Days follow the phone's own clock and time zone.
 
 `badgesFor` in `Rewards.kt` lists the badges. Each section and track gets one by itself. A badge's `id` is saved on
 phones, so it never changes, and an earned badge is never taken back. A new one opens by itself the
-moment it is earned ("Naya badge unlock hua!"). Everything stays on the phone and is lost if the app is uninstalled.
+moment it is earned ("Naya badge unlock hua!"). Everything stays on the phone.
+
+## Revision
+
+Every quiz question the learner has answered comes back after some days: a wrong one the next day, a right one after 3, then 7, 16 and
+35 days (`Review.kt`). While some are waiting, the home screen offers up to eight at a time. A question is remembered by
+its lesson's id and its place in the quiz, so replace a question in place and do not reorder them.
+
+## Backup
+
+Uninstalling the app deletes its data, and Android's own backup is off. "Progress ka backup" on the home screen saves
+all progress and code to a JSON file of the learner's choice and reads it back (`Backup.kt`). Reading a file adds to
+what is on the phone: nothing done is lost, and where both have code for a cell, the phone's stays. The learner's name
+is not in the file.
 
 ## Look
 

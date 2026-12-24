@@ -26,27 +26,47 @@ data class Points(val x: List<Double>, val y: List<Double>) {
         return Line(slope, my - slope * mx)
     }
 
+    /** Mean squared error of any model on these points. */
+    fun mse(model: (Double) -> Double) = x.indices.sumOf { val d = y[it] - model(x[it]); d * d } / x.size
+
     /**
-     * The least-squares curve a + b x + c x², as polynomial regression of degree 2 finds it.
-     * Works on x scaled to mean 0 and spread 1, so big x values do not spoil the sums.
+     * The least-squares polynomial, as PolynomialFeatures(degree) with LinearRegression finds it. Built from polynomials
+     * that do not overlap on these points (Forsythe's method), so high degrees stay exact.
      */
-    fun bestCurve(): (Double) -> Double {
+    fun bestFit(degree: Int): (Double) -> Double {
         val mx = x.average()
         val spread = sqrt(x.sumOf { (it - mx) * (it - mx) } / x.size).takeIf { it > 0 } ?: 1.0
         val z = x.map { (it - mx) / spread }
-        // Normal equations for [1, z, z²], solved by elimination.
-        val m = Array(3) { r -> DoubleArray(4) { c -> if (c < 3) z.sumOf { Math.pow(it, (r + c).toDouble()) } else z.indices.sumOf { Math.pow(z[it], r.toDouble()) * y[it] } } }
-        for (i in 0 until 3) {
-            val pivot = (i until 3).maxByOrNull { kotlin.math.abs(m[it][i]) }!!
-            m[i] = m[pivot].also { m[pivot] = m[i] }
-            if (kotlin.math.abs(m[i][i]) < 1e-12) return bestLine().let { line -> { v: Double -> line.at(v) } }
-            for (r in 0 until 3) if (r != i) {
-                val f = m[r][i] / m[i][i]
-                for (c in i until 4) m[r][c] -= f * m[i][c]
-            }
+        val a = mutableListOf<Double>()
+        val b = mutableListOf<Double>()
+        val weight = mutableListOf<Double>()
+        var before = List(z.size) { 0.0 }
+        var now = List(z.size) { 1.0 }
+        var normBefore = 1.0
+        for (j in 0..degree) {
+            val norm = now.sumOf { it * it }
+            if (norm < 1e-9) break // fewer different x than the degree needs
+            weight += now.indices.sumOf { now[it] * y[it] } / norm
+            a += now.indices.sumOf { z[it] * now[it] * now[it] } / norm
+            b += if (j == 0) 0.0 else norm / normBefore
+            val next = z.indices.map { (z[it] - a[j]) * now[it] - b[j] * before[it] }
+            before = now
+            now = next
+            normBefore = norm
         }
-        val (a, b, c) = List(3) { m[it][3] / m[it][it] }
-        return { v: Double -> ((v - mx) / spread).let { a + b * it + c * it * it } }
+        return { v ->
+            val u = (v - mx) / spread
+            var p0 = 0.0
+            var p1 = 1.0
+            var sum = 0.0
+            weight.indices.forEach { j ->
+                sum += weight[j] * p1
+                val p2 = (u - a[j]) * p1 - b[j] * p0
+                p0 = p1
+                p1 = p2
+            }
+            sum
+        }
     }
 
     /**

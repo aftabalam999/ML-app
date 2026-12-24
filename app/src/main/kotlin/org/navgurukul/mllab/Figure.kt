@@ -22,6 +22,14 @@ sealed interface Figure {
     /** The S-shaped curve that turns a score into a probability. */
     data object Sigmoid : Figure
 
+    // Pictures to play with (PlayGraphs.kt).
+    /** Two groups of dots; the learner places a new one and picks K. [names] are the groups. */
+    data class Knn(val points: Points, val group: List<Int>, val names: List<String>, val at: Pair<Double, Double>, val xLabel: String, val yLabel: String) : Figure
+    /** Train and test dots; the learner picks the degree of the curve. */
+    data class Degree(val train: Points, val test: Points) : Figure
+    /** A model's scores and the truth (0 or 1); the learner moves the threshold. */
+    data class Threshold(val scores: List<Double>, val actual: List<Int>) : Figure
+
     companion object {
         /** Null for a type this version of the app does not know, so newer lesson files do not break it. */
         fun parse(o: JSONObject): Figure? = when (o.optString("type")) {
@@ -38,6 +46,12 @@ sealed interface Figure {
             "table" -> Table(o.getJSONArray("headers").strings(), o.getJSONArray("rows").let { a -> List(a.length()) { a.getJSONArray(it).strings() } }, o.optInt("mark", -1))
             "tree" -> Tree(node(o.getJSONObject("root")))
             "sigmoid" -> Sigmoid
+            "knn" -> Knn(
+                Points(o.getJSONArray("x").doubles(), o.getJSONArray("y").doubles()), o.getJSONArray("group").doubles().map { it.toInt() }, o.getJSONArray("names").strings(),
+                o.getJSONArray("mark").let { it.getDouble(0) to it.getDouble(1) }, o.optString("xLabel"), o.optString("yLabel"),
+            )
+            "degree" -> Degree(Points(o.getJSONArray("x").doubles(), o.getJSONArray("y").doubles()), Points(o.getJSONArray("testX").doubles(), o.getJSONArray("testY").doubles()))
+            "threshold" -> Threshold(o.getJSONArray("scores").doubles(), o.getJSONArray("actual").doubles().map { it.toInt() })
             else -> null
         }
 

@@ -52,6 +52,7 @@ r = await run("answer = model.predict([[1600]])", ["answer"]);
 const xs = lesson.data.sizes, ys = lesson.data.prices, mx = xs.reduce((a, c) => a + c) / xs.length, my = ys.reduce((a, c) => a + c) / ys.length;
 const s = xs.reduce((a, x, i) => a + (x - mx) * (ys[i] - my), 0) / xs.reduce((a, x) => a + (x - mx) ** 2, 0);
 assert.ok(Math.abs(r.end.values.answer - (s * 1600 + my - s * mx)) < 1e-6); ok("challenge answer read from an array: " + r.end.values.answer.toFixed(3));
+r = await run("import mllab\nfor i in range(20001): mllab.show_line(i / 1e6, 1)"); { const d = r.all.filter((m) => m.type === "draw"); assert.ok(d.length < 200, d.length + " draws"); assert.equal(d.at(-1).draw.slope, 0.02); ok(`a loop that draws 20001 lines sends ${d.length}, the last one included`); }
 r = await run("2 + 3"); assert.equal(r.out.trim(), "5"); ok("last value is shown, as in Jupyter");
 r = await run("a = 1\nprint(b)"); assert.deepEqual([r.end.name, r.end.line], ["NameError", 2]); ok("NameError with its line");
 r = await run("a = 1\nif a == 1\n  print(a)"); assert.deepEqual([r.end.name, r.end.line], ["SyntaxError", 2]); ok("SyntaxError with its line");

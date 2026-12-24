@@ -264,7 +264,7 @@ fun TrickView(f: Figure.Trick) = Column(Modifier.fillMaxWidth(), Arrangement.spa
     f.parts.forEachIndexed { i, (key, meaning) ->
         val (color, back) = pair(i)
         Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).clip(RoundedCornerShape(14.dp)).background(back), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
-            Box(Modifier.width(96.dp * LocalDensity.current.fontScale.coerceIn(1f, 1.5f)).fillMaxHeight().background(color).padding(8.dp), Alignment.Center) {
+            Box(Modifier.width(108.dp * LocalDensity.current.fontScale.coerceIn(1f, 1.5f)).fillMaxHeight().background(color).padding(8.dp), Alignment.Center) {
                 Text(key, color = Color.White, textAlign = TextAlign.Center, style = MaterialTheme.typography.labelLarge.copy(fontSize = fitting(key, 16)))
             }
             Text(meaning, Modifier.weight(1f).padding(vertical = 10.dp).padding(end = 10.dp), style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 20.sp))

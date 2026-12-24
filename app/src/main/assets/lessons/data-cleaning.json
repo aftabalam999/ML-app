@@ -174,17 +174,17 @@
           {
             "name": "line mein lagao",
             "cells": [
-              "40",
-              "55",
-              "60",
-              "65",
+              "20",
+              "30",
+              "45",
+              "70",
               "90"
             ],
             "mark": 2
           }
         ]
       },
-      "caption": "Chhote se bade tak lagao, beech wala utha lo. 60 median hai."
+      "caption": "Chhote se bade tak lagao, beech wala utha lo: 45. Beech mein do hon toh unka average lo."
     },
     {
       "title": "Text ko number banana",

@@ -339,16 +339,16 @@
         "type": "code",
         "rows": [
           [
-            "SVC(kernel=\"linear\")",
+            "model = SVC(kernel=\"linear\").fit(X, y)",
             "seedhi sadak"
-          ],
-          [
-            "SVC(kernel=\"rbf\")",
-            "mudne wali sadak"
           ],
           [
             "model.support_vectors_",
             "sadak ke kinare kaun khada hai"
+          ],
+          [
+            "model = SVC(kernel=\"rbf\").fit(X, y)",
+            "ya mudne wali sadak"
           ]
         ]
       }
@@ -362,7 +362,7 @@
       ]
     },
     {
-      "title": "Sabse chaudi sadak",
+      "title": "Sabse Vishaal Marg",
       "figure": {
         "type": "trick",
         "icon": "road",
@@ -370,7 +370,7 @@
         "parts": [
           [
             "S V M",
-            "Sabse Vishaal Marg"
+            "asli naam Support Vector Machine; yaad rakhne ko Sabse Vishaal Marg"
           ],
           [
             "support vector",
@@ -385,8 +385,7 @@
             "seedhi na bane toh modo"
           ]
         ]
-      },
-      "text": "Line kahin bhi kheench sakte ho. Sabse achhi kaun si?"
+      }
     }
   ],
   "quiz": [

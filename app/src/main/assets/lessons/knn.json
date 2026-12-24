@@ -305,7 +305,7 @@
         "type": "code",
         "rows": [
           [
-            "KNeighborsClassifier(n_neighbors=3)",
+            "model = KNeighborsClassifier(n_neighbors=3)",
             "3 padosi dekhne wala model"
           ],
           [

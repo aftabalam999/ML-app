@@ -361,7 +361,7 @@
               "sick"
             ],
             "join": "arrow",
-            "text": "Bimari hai ya nahi"
+            "text": "Beemari hai ya nahi"
           },
           {
             "icons": [
@@ -392,11 +392,11 @@
             "seekho"
           ],
           [
-            "model.predict([[7]])",
+            "model.predict([[8]])",
             "sirf faisla: 0 ya 1"
           ],
           [
-            "model.predict_proba([[7]])",
+            "model.predict_proba([[8]])",
             "fail aur pass, dono ka chance"
           ]
         ]

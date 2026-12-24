@@ -85,7 +85,7 @@
       "caption": "Seedhi line beech mein theek hai, par kinaron par galat. 10 km/h par iska andaza -6.8 metre hai, jo ho hi nahi sakta."
     },
     {
-      "title": "Ghalti dekho",
+      "title": "Galti dekho",
       "figure": {
         "type": "scatter",
         "x": [
@@ -269,7 +269,7 @@
         "type": "code",
         "rows": [
           [
-            "poly = PolynomialFeatures(degree=2)",
+            "poly = PolynomialFeatures(degree=2, include_bias=False)",
             "square banane wali machine"
           ],
           [

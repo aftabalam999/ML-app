@@ -134,7 +134,7 @@
       "caption": "Model ko dono kam karne hain: galti bhi, bag ka wazan bhi."
     },
     {
-      "title": "Ridge: sab halke",
+      "title": "Ridge: poora bag halka",
       "figure": {
         "type": "bars",
         "labels": [
@@ -225,7 +225,7 @@
         ],
         "mark": 1
       },
-      "caption": "f1 hi kaam ka feature hai. Ridge ne sabko chhota kiya. Lasso ne shor wale paanchon ko 0 kar diya."
+      "caption": "f1 hi kaam ka feature hai. Ridge ne kul wazan ghataya (koi ek thoda badh bhi sakta hai). Lasso ne shor wale paanchon ko 0 kar diya."
     },
     {
       "title": "Alpha kitna?",
@@ -265,7 +265,7 @@
     {
       "title": "Yaad rakho",
       "points": [
-        "Ridge: sab coefficients chhote ho jaate hain.",
+        "Ridge: coefficients kul milakar chhote ho jaate hain, par aam taur par 0 nahi.",
         "Lasso: bekaar features 0 ho jaate hain, yaani woh features chun bhi leta hai.",
         "alpha saza ki sakhti hai. alpha 0 matlab aam linear regression."
       ]
@@ -276,11 +276,11 @@
         "type": "code",
         "rows": [
           [
-            "Ridge(alpha=1.0).fit(X, y)",
-            "sab coefficients dabao"
+            "ridge = Ridge(alpha=1.0).fit(X, y)",
+            "coefficients dabao"
           ],
           [
-            "Lasso(alpha=0.5).fit(X, y)",
+            "lasso = Lasso(alpha=0.5).fit(X, y)",
             "bekaar ko 0 karo"
           ],
           [
@@ -299,7 +299,7 @@
         "parts": [
           [
             "Ridge",
-            "R = Reduce: sab chhote"
+            "R = Reduce: kul wazan kam"
           ],
           [
             "Lasso",

@@ -62,7 +62,7 @@
         "type": "compare",
         "sides": [
           {
-            "title": "Aam program",
+            "title": "Normal program",
             "icon": "code",
             "good": 0,
             "lines": [
@@ -310,7 +310,7 @@
   ],
   "quiz": [
     {
-      "text": "Machine learning aam program se kaise alag hai?",
+      "text": "Machine learning normal program se kaise alag hai?",
       "options": [
         "Rule computer data se khud dhoondta hai",
         "Usme code nahi hota",

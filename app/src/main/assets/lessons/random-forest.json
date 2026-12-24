@@ -239,7 +239,7 @@
         "type": "code",
         "rows": [
           [
-            "RandomForestClassifier(n_estimators=30)",
+            "forest = RandomForestClassifier(n_estimators=30)",
             "30 ped lagao"
           ],
           [

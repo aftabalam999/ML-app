@@ -391,7 +391,7 @@
             "har pahaadi ka beech (average)"
           ],
           [
-            "model.predict_proba([[2, 1]])",
+            "model.predict_proba([[4, 3]])",
             "dono groups ka chance"
           ]
         ]

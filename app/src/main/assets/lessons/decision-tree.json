@@ -185,7 +185,7 @@
             "good": 1,
             "lines": [
               "ghante 3.74 se kam?",
-              "dono taraf ek jaise log"
+              "ek taraf zyada fail, doosri taraf zyada pass"
             ]
           },
           {
@@ -240,7 +240,7 @@
     },
     {
       "title": "Ise padh sakte hain",
-      "text": "Zyada tar models band dabbe hote hain. Ped khula hai: faisla kyun hua, padh sakte ho.",
+      "text": "Kuch models band dabbe jaise hote hain. Ped khula hai: faisla kyun hua, padh sakte ho.",
       "figure": {
         "type": "compare",
         "sides": [
@@ -362,7 +362,7 @@
         "type": "code",
         "rows": [
           [
-            "DecisionTreeClassifier(max_depth=2)",
+            "tree = DecisionTreeClassifier(max_depth=2)",
             "zyada se zyada 2 sawaal"
           ],
           [

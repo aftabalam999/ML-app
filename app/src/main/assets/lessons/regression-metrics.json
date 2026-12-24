@@ -265,7 +265,7 @@
         ],
         "values": [
           3.6,
-          4.6
+          5.2
         ],
         "highlight": 0
       },
@@ -368,7 +368,7 @@
       "why": "MSE galti ka square leta hai, isliye badi galti aur badi ho jaati hai."
     },
     {
-      "text": "Model A ka MAE 3.6, Model B ka 4.6. Behtar kaun?",
+      "text": "Model A ka MAE 3.6, Model B ka 5.2. Behtar kaun?",
       "options": [
         "Model A",
         "Model B",

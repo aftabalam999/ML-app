@@ -67,7 +67,7 @@
           "output"
         ]
       },
-      "caption": "Isi lesson ka network. Har line ek weight hai: 2 x 8 + 8 x 1 = 24 lines. Har neuron ka apna ek bias bhi hota hai."
+      "caption": "Isi lesson ka network. Har line ek weight hai: pehle 2 x 8 = 16, phir 8 x 1 = 8. Har neuron ka apna ek bias bhi hota hai."
     },
     {
       "title": "Ek neuron andar se",
@@ -326,7 +326,7 @@
         "type": "code",
         "rows": [
           [
-            "MLPClassifier(hidden_layer_sizes=(8,))",
+            "net = MLPClassifier(hidden_layer_sizes=(8,))",
             "ek hidden layer, 8 neurons"
           ],
           [

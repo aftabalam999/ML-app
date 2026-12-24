@@ -1,8 +1,8 @@
 {
-  "versionCode": 15,
-  "versionName": "0.15",
-  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v15/ML-Lab-0.15.apk",
-  "sha256": "735726d33f7aced76ef6c9b77474b224819cecd0f91e1617fe304dbb7c8248cc",
-  "size": 2640197,
-  "notes": "Stop button ab hamesha kaam karta hai, kamzor internet par Python ka download khud aage badhta hai, aur updates pehle se zyada surakshit hain."
+  "versionCode": 16,
+  "versionName": "0.16",
+  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v16/ML-Lab-0.16.apk",
+  "sha256": "39d8c04124155070e18da7cb26cac292df388b47c094a779bea8aa886abe06a9",
+  "size": 2656577,
+  "notes": "Naya: Apna model banao! Ungli se ank likho, phone ko apni likhai sikhao, phir dekho woh pehchanta hai ya nahi."
 }

@@ -381,28 +381,28 @@
       "id": "c1",
       "title": "1. Support aur confidence",
       "text": "support: kitni baar saath. confidence: chai li toh biscuit bhi liya?",
-      "code": "bills = [{\"chai\", \"biscuit\", \"doodh\"}, {\"chai\", \"biscuit\"}, {\"bread\", \"makhan\"}, {\"chai\", \"doodh\"},\n         {\"bread\", \"makhan\", \"chai\"}, {\"chai\", \"biscuit\", \"bread\"}, {\"bread\", \"makhan\", \"doodh\"}, {\"chai\", \"biscuit\", \"makhan\"}]\n\ndef support(cheezein):\n    \"\"\"Kitne hisse bills mein yeh sab cheezein saath hain?\"\"\"\n    return sum(cheezein <= bill for bill in bills) / len(bills)\n\nprint(\"chai ka support:\", support({\"chai\"}))\nprint(\"chai + biscuit ka support:\", support({\"chai\", \"biscuit\"}))\nprint(\"chai -> biscuit confidence:\", round(support({\"chai\", \"biscuit\"}) / support({\"chai\"}), 2))"
+      "code": "bills = [{\"chai\", \"biscuit\", \"doodh\"}, {\"chai\", \"biscuit\"}, {\"bread\", \"makhan\"}, {\"chai\", \"doodh\"},\n         {\"bread\", \"makhan\", \"chai\"}, {\"chai\", \"biscuit\", \"bread\"}, {\"bread\", \"makhan\", \"doodh\"}, {\"chai\", \"biscuit\", \"makhan\"}]\n\ndef support(cheezein):\n    \"\"\"Kitne hisse bills mein yeh sab cheezein saath hain?\"\"\"\n    # <= : kya yeh sab cheezein bill mein hain?\n    return sum(cheezein <= bill for bill in bills) / len(bills)\n\nprint(\"chai ka support:\", support({\"chai\"}))\nprint(\"chai + biscuit ka support:\", support({\"chai\", \"biscuit\"}))\nprint(\"chai -> biscuit confidence:\", round(support({\"chai\", \"biscuit\"}) / support({\"chai\"}), 2))"
     },
     {
       "id": "c2",
       "title": "2. Lift: sach mein rishta hai?",
       "text": "1 se zyada: saath bikte hain. 1: koi rishta nahi. 1 se kam: ek doosre ko hatate hain.",
-      "code": "def lift(a, b):\n    return support(a | b) / (support(a) * support(b))\n\nprint(\"chai -> biscuit:\", round(lift({\"chai\"}, {\"biscuit\"}), 2))\nprint(\"bread -> makhan:\", round(lift({\"bread\"}, {\"makhan\"}), 2))\nprint(\"chai -> makhan:\", round(lift({\"chai\"}, {\"makhan\"}), 2))"
+      "code": "def lift(a, b):\n    # a | b: dono ki cheezein milakar\n    return support(a | b) / (support(a) * support(b))\n\nprint(\"chai -> biscuit:\", round(lift({\"chai\"}, {\"biscuit\"}), 2))\nprint(\"bread -> makhan:\", round(lift({\"bread\"}, {\"makhan\"}), 2))\nprint(\"chai -> makhan:\", round(lift({\"chai\"}, {\"makhan\"}), 2))"
     }
   ],
   "challenge": {
-    "id": "challenge",
+    "id": "challenge-2",
     "title": "Ab tumhari baari",
-    "text": "bread -> makhan ka confidence nikalo aur answer mein rakho.",
+    "text": "doodh -> biscuit ka confidence nikalo aur answer mein rakho.",
     "code": "bills = [{\"chai\", \"biscuit\", \"doodh\"}, {\"chai\", \"biscuit\"}, {\"bread\", \"makhan\"}, {\"chai\", \"doodh\"},\n         {\"bread\", \"makhan\", \"chai\"}, {\"chai\", \"biscuit\", \"bread\"}, {\"bread\", \"makhan\", \"doodh\"}, {\"chai\", \"biscuit\", \"makhan\"}]\n\ndef support(cheezein):\n    \"\"\"Kitne hisse bills mein yeh sab cheezein saath hain?\"\"\"\n    return sum(cheezein <= bill for bill in bills) / len(bills)\n\nanswer = 0\nprint(answer)",
     "watch": "answer",
-    "solution": "bills = [{\"chai\", \"biscuit\", \"doodh\"}, {\"chai\", \"biscuit\"}, {\"bread\", \"makhan\"}, {\"chai\", \"doodh\"},\n         {\"bread\", \"makhan\", \"chai\"}, {\"chai\", \"biscuit\", \"bread\"}, {\"bread\", \"makhan\", \"doodh\"}, {\"chai\", \"biscuit\", \"makhan\"}]\n\ndef support(cheezein):\n    \"\"\"Kitne hisse bills mein yeh sab cheezein saath hain?\"\"\"\n    return sum(cheezein <= bill for bill in bills) / len(bills)\n\nanswer = support({\"bread\", \"makhan\"}) / support({\"bread\"})\nprint(answer)",
+    "solution": "bills = [{\"chai\", \"biscuit\", \"doodh\"}, {\"chai\", \"biscuit\"}, {\"bread\", \"makhan\"}, {\"chai\", \"doodh\"},\n         {\"bread\", \"makhan\", \"chai\"}, {\"chai\", \"biscuit\", \"bread\"}, {\"bread\", \"makhan\", \"doodh\"}, {\"chai\", \"biscuit\", \"makhan\"}]\n\ndef support(cheezein):\n    \"\"\"Kitne hisse bills mein yeh sab cheezein saath hain?\"\"\"\n    return sum(cheezein <= bill for bill in bills) / len(bills)\n\nanswer = support({\"doodh\", \"biscuit\"}) / support({\"doodh\"})\nprint(answer)",
     "hints": [
       "Confidence = dono saath kitni baar, bhaag pehli cheez kitni baar.",
-      "Bharo: `support({\"bread\", \"makhan\"}) / support({___})`"
+      "Bharo: `support({\"doodh\", \"biscuit\"}) / support({___})`"
     ],
-    "success": "Bread lene wale 4 mein se 3 log makhan bhi lete hain.",
+    "success": "Doodh lene wale 3 mein se sirf 1 ne biscuit liya.",
     "tolerance": 0.005,
-    "answer": 0.75
+    "answer": 0.333333
   }
 }

@@ -6,6 +6,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 
 class MainActivity : ComponentActivity() {
     private val vm: LessonViewModel by viewModels()
@@ -16,12 +17,14 @@ class MainActivity : ComponentActivity() {
         setContent {
             MlTheme {
                 BackHandler(vm.screen != Screen.Login && vm.screen != Screen.Home) { vm.back() }
+                // A lesson list keeps its place while a lesson is open. Home does not: it opens at the streak.
+                val places = rememberSaveableStateHolder()
                 when (val screen = vm.screen) {
                     Screen.Login -> LoginScreen(vm)
                     Screen.Home -> HomeScreen(vm)
                     Screen.Badges -> BadgesScreen(vm)
                     Screen.Revision -> RevisionScreen(vm)
-                    is Screen.Lessons -> LessonsScreen(vm, screen.track)
+                    is Screen.Lessons -> places.SaveableStateProvider(screen.track.id) { LessonsScreen(vm, screen.track) }
                     Screen.LessonOpen -> LessonScreen(vm)
                 }
                 vm.unlocked.firstOrNull()?.let { BadgeUnlocked(it, vm::closeUnlocked) }

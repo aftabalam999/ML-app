@@ -342,18 +342,18 @@
     }
   ],
   "challenge": {
-    "id": "challenge",
+    "id": "challenge-2",
     "title": "Ab tumhari baari",
-    "text": "Poore data par 30 pedon ka forest banao (random_state=0). Sabse zaroori feature ka number answer mein rakho: 0 = hours, 1 = attendance, 2 = sleep.",
+    "text": "Poore data par 30 pedon ka forest banao (random_state=0). Ek student: 4 ghante, attendance 70, neend 6. Kitne pedon ne 'pass' vote diya? answer mein rakho.",
     "code": "import numpy as np\nfrom sklearn.ensemble import RandomForestClassifier\n\nrng = np.random.default_rng(7)\nhours = rng.uniform(0, 10, size=60)\nattendance = rng.uniform(40, 100, size=60)\nsleep = rng.uniform(4, 9, size=60)\nscore = 6 * hours + 0.4 * attendance + 2 * sleep + rng.normal(scale=6, size=60)\nX = np.column_stack([hours, attendance, sleep])\ny = (score > 65).astype(int)            # 1 = pass\n\nanswer = -1\nprint(answer)",
     "watch": "answer",
-    "solution": "import numpy as np\nfrom sklearn.ensemble import RandomForestClassifier\n\nrng = np.random.default_rng(7)\nhours = rng.uniform(0, 10, size=60)\nattendance = rng.uniform(40, 100, size=60)\nsleep = rng.uniform(4, 9, size=60)\nscore = 6 * hours + 0.4 * attendance + 2 * sleep + rng.normal(scale=6, size=60)\nX = np.column_stack([hours, attendance, sleep])\ny = (score > 65).astype(int)            # 1 = pass\n\nforest = RandomForestClassifier(n_estimators=30, random_state=0).fit(X, y)\nanswer = forest.feature_importances_.argmax()\nprint(answer)",
+    "solution": "import numpy as np\nfrom sklearn.ensemble import RandomForestClassifier\n\nrng = np.random.default_rng(7)\nhours = rng.uniform(0, 10, size=60)\nattendance = rng.uniform(40, 100, size=60)\nsleep = rng.uniform(4, 9, size=60)\nscore = 6 * hours + 0.4 * attendance + 2 * sleep + rng.normal(scale=6, size=60)\nX = np.column_stack([hours, attendance, sleep])\ny = (score > 65).astype(int)            # 1 = pass\n\nforest = RandomForestClassifier(n_estimators=30, random_state=0).fit(X, y)\nanswer = forest.predict_proba([[4, 70, 6]])[0][1] * 30\nprint(answer)",
     "hints": [
-      "Forest banakar `fit` karo. Har feature kitna zaroori hai, yeh `feature_importances_` batata hai.",
-      "Forest mein `n_estimators=30, random_state=0` do. Sabse badi value ki jagah `.argmax()` batata hai."
+      "Forest mein `n_estimators=30, random_state=0` do aur `fit` karo. Yahan `predict_proba` batata hai ki kitne hisse pedon ne pass bola.",
+      "`forest.predict_proba([[4, 70, 6]])[0][___]` pass ka hissa hai. Ise pedon ki ginti se guna karo."
     ],
-    "success": "Forest ne khud bataya ki result par sabse zyada asar kis cheez ka hai.",
+    "success": "30 mein se 18 ped pass bole, isliye jungle ka jawab: pass.",
     "tolerance": 0.5,
-    "answer": 0
+    "answer": 18
   }
 }

@@ -2,7 +2,7 @@ package org.navgurukul.mllab
 
 /** Plain-language help for the Python errors beginners meet. */
 fun errorHelp(name: String, message: String): String = when (name) {
-    "NameError" -> "Yeh naam Python ko pata nahi. Spelling check karo, ya jis cell mein yeh bana tha use pehle chalao."
+    "NameError", "UnboundLocalError" -> "Yeh naam Python ko pata nahi. Spelling check karo, ya jis cell mein yeh bana tha use pehle chalao."
     "SyntaxError" -> "Likhne mein kuch chhoot gaya. Bracket, quote ya line ke end ka : check karo."
     "IndentationError", "TabError" -> "Line ke shuru ki khaali jagah theek nahi. for ya if ke andar ki lines ko 4 space aage rakho."
     "TypeError" -> "Do alag tarah ki cheezein mil gayi hain, jaise text aur number."
@@ -13,6 +13,13 @@ fun errorHelp(name: String, message: String): String = when (name) {
     "AttributeError" -> "Is cheez ke paas yeh command nahi hai. Spelling check karo."
     "ModuleNotFoundError", "ImportError" -> "Yeh library is app mein nahi hai. Abhi numpy, scipy, scikit-learn aur mllab chalte hain."
     "NotFittedError" -> "Model ne abhi seekha nahi. Pehle model.fit(...) chalao."
+    "RecursionError" -> "Function khud ko bulata hi ja raha hai. Rukne ki shart (if ... return) jodo."
+    "FileNotFoundError" -> "Yahan files nahi hain. Data seedha code mein likho ya mllab se lo."
+    "UnicodeDecodeError", "UnicodeEncodeError" -> "Koi akshar samajh nahi aaya. Use hata kar dobara type karo."
+    "StopIteration" -> "List khatam ho gayi, aage kuch nahi bacha."
+    "AssertionError" -> "assert ki shart sahi nahi nikli."
+    "OverflowError" -> "Number bahut bada ho gaya. Learning rate ya power chhoti karo."
+    "LinAlgError" -> "Is data se hisaab nahi ban pa raha. Dekho koi column doosre ki copy toh nahi."
     "MemoryError" -> "Phone ki memory kam pad gayi. Chhota data lo."
     "RuntimeError" -> message
     else -> "Error ki line dekho aur wahan ka code check karo."
@@ -21,11 +28,11 @@ fun errorHelp(name: String, message: String): String = when (name) {
 data class Edit(val text: String, val cursor: Int)
 
 /**
- * After a keystroke: straightens the curly quotes phone keyboards add, and indents a new line like the one above
+ * After a keystroke: straightens the curly quotes phone keyboards add, turns the hard spaces of chat apps into plain ones, and indents a new line like the one above
  * (4 more spaces after a colon).
  */
 fun tidyTyping(old: String, new: String, cursor: Int): Edit {
-    val text = new.map { when (it) { '“', '”' -> '"'; '‘', '’' -> '\''; else -> it } }.joinToString("")
+    val text = new.map { when (it) { '“', '”' -> '"'; '‘', '’' -> '\''; '\u00A0' -> ' '; else -> it } }.joinToString("")
     val typedNewline = new.length == old.length + 1 && cursor > 0 && text[cursor - 1] == '\n'
     if (!typedNewline) return Edit(text, cursor)
     val above = text.substring(0, cursor - 1).substringAfterLast('\n')

@@ -43,7 +43,7 @@
     },
     {
       "title": "Bade number ki dadagiri",
-      "text": "Jo model doori naapte hain, unke liye bada number hi sab kuch ban jaata hai.",
+      "text": "Jo model doori naapte hain, unke liye bada number hi sab kuch ban jaata hai. Jaise KNN: woh naye ghar ka jawab sabse paas wale ghar se leta hai.",
       "figure": {
         "type": "compare",
         "sides": [
@@ -372,18 +372,18 @@
     }
   ],
   "challenge": {
-    "id": "challenge",
+    "id": "challenge-2",
     "title": "Ab tumhari baari",
-    "text": "StandardScaler ke baad 2500 sq ft wale ghar ke size ki value kya hai? answer mein rakho.",
-    "code": "import numpy as np\nfrom sklearn.preprocessing import StandardScaler\n\nX = np.array([[800, 2], [1200, 3], [1500, 3], [2000, 4], [2500, 5]], dtype=float)\nanswer = 0\nprint(answer)",
+    "text": "Scaler ko X par fit karo. Phir naye ghar (1800 sq ft, 3 kamre) ka scaled size answer mein rakho.",
+    "code": "import numpy as np\nfrom sklearn.preprocessing import StandardScaler\n\nX = np.array([[800, 2], [1200, 3], [1500, 3], [2000, 4], [2500, 5]], dtype=float)\nnaya = [[1800, 3]]\nanswer = 0\nprint(answer)",
     "watch": "answer",
-    "solution": "import numpy as np\nfrom sklearn.preprocessing import StandardScaler\n\nX = np.array([[800, 2], [1200, 3], [1500, 3], [2000, 4], [2500, 5]], dtype=float)\nscaled = StandardScaler().fit_transform(X)\nanswer = scaled[4, 0]\nprint(answer)",
+    "solution": "import numpy as np\nfrom sklearn.preprocessing import StandardScaler\n\nX = np.array([[800, 2], [1200, 3], [1500, 3], [2000, 4], [2500, 5]], dtype=float)\nnaya = [[1800, 3]]\nscaler = StandardScaler().fit(X)\nanswer = scaler.transform(naya)[0, 0]\nprint(answer)",
     "hints": [
-      "Pehle `StandardScaler` se poora `X` scale karo. Phir 2500 wali row ka size column dekho.",
-      "`scaled = StandardScaler().fit_transform(X)`. 2500 wali row ka number 4 hai (ginti 0 se) aur size ka column 0: `scaled[___, ___]`"
+      "Scaler `X` se seekhta hai. Naye ghar par sirf `transform`, dobara `fit` nahi.",
+      "`scaler = StandardScaler().fit(___)`, phir `scaler.transform(naya)[0, ___]`: size pehla column hai."
     ],
-    "success": "Yeh ghar average se kareeb 1.5 failaav bada hai.",
+    "success": "1800 sq ft average (1600) se thoda upar hai, isliye chhota plus number.",
     "tolerance": 0.01,
-    "answer": 1.508403
+    "answer": 0.335201
   }
 }

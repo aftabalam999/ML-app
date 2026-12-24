@@ -40,6 +40,15 @@ class UpdaterTest {
         assertEquals(Updater.Result.Unreachable, with { throw IOException("offline") }.check())
     }
 
+    @Test fun aSilentAddressDoesNotHoldUpTheCheck() {
+        fun with(open: (String) -> String) = Updater(RuntimeEnvironment.getApplication(), listOf("a", "b"), 3, patienceMs = 100, limitMs = 1_000) { ByteArrayInputStream(open(it).toByteArray()) }
+        fun timed(u: Updater) = System.nanoTime().let { t -> u.check() to (System.nanoTime() - t) / 1_000_000 }
+        val (found, soon) = timed(with { if (it == "a") Thread.sleep(8_000); json(4) })
+        assertTrue("the second address answers", found is Updater.Result.Newer && soon < 900)
+        val (none, late) = timed(with { Thread.sleep(8_000); json(4) })
+        assertTrue("gives up in time: $late ms", none == Updater.Result.Unreachable && late in 900..3_000)
+    }
+
     @Test fun offersOnlyANewerVersion() {
         assertEquals("9.9", updater(json(4)).found()!!.versionName)
         assertEquals("Naye lessons", updater(json(4)).found()!!.notes)

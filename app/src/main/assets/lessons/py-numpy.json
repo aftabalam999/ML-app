@@ -250,7 +250,8 @@
       "points": [
         "import numpy as np har baar sabse upar likhte hain.",
         "X[:, 0] mein : ka matlab 'saari rows' hai.",
-        "Pehli baar NumPy khulne mein thoda time lagta hai."
+        "Pehli baar NumPy khulne mein thoda time lagta hai.",
+        "from sklearn.linear_model import LinearRegression ka matlab: badi library mein se bas ek cheez lao."
       ]
     },
     {

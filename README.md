@@ -101,6 +101,9 @@ to a line or two:
 
 Numbers in pictures and captions are copied from what the lesson's own code prints (`check_lessons.mjs --show`).
 
+When a challenge asks something new, give its `id` a new name too (`challenge-2`): phones keep the learner's code under
+it, and old code must not turn up under a new question.
+
 Answers are worked out, never typed. This runs every cell and every challenge of every lesson in the same Python the
 app uses, and fails if a lesson breaks or an answer in a file is wrong (`--write` stores the answers):
 

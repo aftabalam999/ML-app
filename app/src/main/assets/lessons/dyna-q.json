@@ -1,0 +1,391 @@
+{
+  "id": 317,
+  "title": "Dyna-Q: khel kar bhi, soch kar bhi",
+  "cards": [
+    {
+      "title": "Raat ko match dobara socho",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "Din mein cricket khela"
+          },
+          {
+            "icons": [
+              "sleep"
+            ],
+            "join": "",
+            "text": "Raat ko dimaag mein dobara khela"
+          },
+          {
+            "icons": [
+              "bulb"
+            ],
+            "join": "",
+            "text": "'Yahan aisa karta toh...'"
+          },
+          {
+            "icons": [
+              "up"
+            ],
+            "join": "",
+            "text": "Agle din behtar khele"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Asli khel mehenga hai",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Asli kadam",
+            "icon": "robot",
+            "good": 0,
+            "lines": [
+              "robot toot sakta hai",
+              "time lagta hai"
+            ]
+          },
+          {
+            "title": "Socha hua kadam",
+            "icon": "brain",
+            "good": 1,
+            "lines": [
+              "muft",
+              "ek second mein sau"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Sochne ka fayda",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "0 baar",
+          "5 baar",
+          "30 baar"
+        ],
+        "values": [
+          170,
+          118,
+          113
+        ]
+      },
+      "caption": "15 khel poore karne mein kitne asli kadam lage. Kam behtar."
+    },
+    {
+      "title": "Shuru mein fark sabse saaf",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "khel",
+          "bina soche",
+          "soch kar"
+        ],
+        "rows": [
+          [
+            "2",
+            "50",
+            "40"
+          ],
+          [
+            "5",
+            "93",
+            "58"
+          ],
+          [
+            "30",
+            "253",
+            "196"
+          ]
+        ],
+        "mark": 2
+      }
+    },
+    {
+      "title": "Dimaag mein duniya ka model",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "(2, 0), upar",
+            "cells": [
+              "(1, 0)",
+              "-1"
+            ],
+            "tops": [
+              "pahunche",
+              "mila"
+            ]
+          },
+          {
+            "name": "(0, 2), daayein",
+            "cells": [
+              "khazana",
+              "+10"
+            ],
+            "tops": [
+              "pahunche",
+              "mila"
+            ]
+          }
+        ]
+      },
+      "caption": "Jo dekha woh yaad: yahan yeh kiya toh yeh hua. Yahi model hai."
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "Ek asli kadam"
+          },
+          {
+            "icons": [
+              "calculator"
+            ],
+            "join": "",
+            "text": "Q sudharo"
+          },
+          {
+            "icons": [
+              "note"
+            ],
+            "join": "",
+            "text": "Yaad mein likho"
+          },
+          {
+            "icons": [
+              "sleep"
+            ],
+            "join": "",
+            "text": "10 purani yaadein dobara socho, Q sudharo"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Agla asli kadam"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Do parivaar",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Model-free",
+            "icon": "walk",
+            "good": 0,
+            "lines": [
+              "Q-learning, SARSA",
+              "sirf khel kar"
+            ]
+          },
+          {
+            "title": "Model-based",
+            "icon": "brain",
+            "good": 0,
+            "lines": [
+              "Dyna-Q, MCTS",
+              "duniya samajh kar socho"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Khatra: galat yaad",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Duniya badal gayi, yaad purani"
+          },
+          {
+            "icons": [
+              "brain",
+              "no"
+            ],
+            "join": "arrow",
+            "text": "Galat model par socha: galat seekha"
+          },
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "Ilaaj: kabhi-kabhi purani jagah dobara jaancho"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kahan kaam aata hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "robot",
+              "walk"
+            ],
+            "join": "arrow",
+            "text": "Asli robot, kam koshish"
+          },
+          {
+            "icons": [
+              "dice",
+              "brain"
+            ],
+            "join": "arrow",
+            "text": "Game khelne wale: Dreamer, MuZero"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "yaad[(s, a)] = (s2, r, khatam)",
+            "jo dekha, yaad karo"
+          ],
+          [
+            "ps, pa = random.choice(list(yaad))",
+            "koi purani yaad"
+          ],
+          [
+            "sudharo(ps, pa, *yaad[(ps, pa)])",
+            "dimaag mein dobara khelo"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Ek khelo, das socho",
+      "figure": {
+        "type": "trick",
+        "icon": "sleep",
+        "say": "Din mein ek baar khelo, raat ko das baar socho!",
+        "parts": [
+          [
+            "model",
+            "duniya ki yaad"
+          ],
+          [
+            "planning",
+            "yaad par sochna"
+          ],
+          [
+            "Dyna",
+            "khelna + sochna"
+          ],
+          [
+            "fayda",
+            "kam asli kadam"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Dyna-Q aam Q-learning mein kya jodta hai?",
+      "options": [
+        "Yaad se dobara sochna",
+        "Neural network",
+        "Insaan ki raay"
+      ],
+      "why": "Isse planning kehte hain."
+    },
+    {
+      "text": "20 asli kadam, har baar 5 baar socha. Kul sudhaar?",
+      "options": [
+        "120",
+        "100",
+        "25"
+      ],
+      "why": "20 + 20 x 5.",
+      "check": "20 + 20 * 5"
+    },
+    {
+      "text": "Kab sabse kaam ka?",
+      "options": [
+        "Jab asli kadam mehenge hon",
+        "Jab khelna muft ho",
+        "Kabhi nahi"
+      ],
+      "why": "Jaise asli robot."
+    },
+    {
+      "text": "Model-based ka matlab?",
+      "options": [
+        "Duniya kaise chalti hai yeh bhi seekhna",
+        "Fashion model",
+        "Bina yaad ke khelna"
+      ],
+      "why": "Phir us par soch sakte ho."
+    }
+  ],
+  "data": {
+    "naksha": [
+      "...G",
+      ".#.X",
+      "S..."
+    ]
+  },
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Dimaag mein dobara khelo",
+      "text": "Har asli kadam ke baad, yaad se kuch purane kadam dobara socho.",
+      "code": "import random\nfrom mllab import chalo, kaam_sab, jagahein, shuru, dikhao\n\ndef seekho(soch, khel, seed=0):\n    random.seed(seed)\n    gamma, alpha, eps = 0.9, 0.5, 0.1\n    Q = {(j, k): 0.0 for j in jagahein for k in kaam_sab}\n    yaad = {}                                                     # duniya ka model\n    def sudharo(s, a, s2, r, khatam):\n        kal = 0 if khatam else max(Q[(s2, k)] for k in kaam_sab)\n        Q[(s, a)] += alpha * (r + gamma * kal - Q[(s, a)])\n    asli_kadam = 0\n    for _ in range(khel):\n        s, khatam = shuru, False\n        while not khatam:\n            a = random.choice(kaam_sab) if random.random() < eps else max(kaam_sab, key=lambda k: Q[(s, k)])\n            s2, r, khatam = chalo(s, a)\n            sudharo(s, a, s2, r, khatam)\n            yaad[(s, a)] = (s2, r, khatam)\n            for _ in range(soch):                                 # dimaag mein khelo\n                ps, pa = random.choice(list(yaad))\n                sudharo(ps, pa, *yaad[(ps, pa)])\n            s, asli_kadam = s2, asli_kadam + 1\n    return asli_kadam\n\nfor soch in [0, 5, 30]:\n    print(soch, \"baar socha -> 15 khel mein asli kadam:\", round(sum(seekho(soch, 15, s) for s in range(20)) / 20))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Kab kaam ka?",
+      "text": "Asli kadam mehenge hon (robot toot sakta hai) toh sochna sasta hai.",
+      "code": "for khel in [2, 5, 30]:\n    print(khel, \"khel: bina soche\", round(sum(seekho(0, khel, s) for s in range(20)) / 20), \" 30 baar soch kar\", round(sum(seekho(30, khel, s) for s in range(20)) / 20))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Robot ne 40 asli kadam liye. Har asli kadam ke baad 10 baar socha. Kul kitni baar Q sudhra? answer mein rakho.",
+    "code": "asli = 40\nsoch = 10\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "asli = 40\nsoch = 10\n\nanswer = asli + asli * soch\nprint(answer)",
+    "hints": [
+      "Har asli kadam par ek baar sudhaar, aur uske upar `soch` baar.",
+      "`asli + asli * ___`"
+    ],
+    "success": "40 asli se 440 sudhaar: isi liye Dyna-Q kam khel mein seekhta hai.",
+    "tolerance": 0.5,
+    "answer": 440
+  }
+}

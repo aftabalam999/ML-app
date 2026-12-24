@@ -1,0 +1,383 @@
+{
+  "id": 328,
+  "title": "Project 1: godaam ka robot",
+  "cards": [
+    {
+      "title": "Godaam mein naya robot",
+      "text": "Deewarein, do gaddhe, khazana door. Robot ko naksha nahi diya.",
+      "figure": {
+        "type": "grid",
+        "map": [
+          "S..#..",
+          ".#.#.G",
+          ".#...#",
+          "...#X.",
+          "X....."
+        ],
+        "robot": [
+          0,
+          0
+        ]
+      },
+      "caption": "Kitne kadam lagenge? Pehle khud ungli se dhoondo."
+    },
+    {
+      "title": "Socho: RL ki bhaasha mein",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "cheez",
+          "yahan"
+        ],
+        "rows": [
+          [
+            "State",
+            "robot ka khaana"
+          ],
+          [
+            "Action",
+            "4 disha"
+          ],
+          [
+            "Reward",
+            "+10, -10, kadam -1"
+          ],
+          [
+            "Algorithm",
+            "Q-learning"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Poora raasta",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Duniya samjho",
+          "Q table banao",
+          "Khelne do",
+          "epsilon ghatao",
+          "Raasta dekho"
+        ]
+      }
+    },
+    {
+      "title": "epsilon dheere ghatao",
+      "figure": {
+        "type": "lines",
+        "x": [
+          0,
+          100,
+          200,
+          300,
+          400,
+          450,
+          600
+        ],
+        "curves": [
+          {
+            "name": "epsilon",
+            "y": [
+              0.5,
+              0.33,
+              0.17,
+              0.05,
+              0.05,
+              0.05,
+              0.05
+            ]
+          }
+        ],
+        "xLabel": "khel",
+        "yLabel": "tukke ka chance",
+        "low": 0,
+        "high": 0.6
+      },
+      "caption": "Shuru mein aadha tukka, baad mein bas 5%."
+    },
+    {
+      "title": "Seekhne se pehle aur baad",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "pehle 50 khel",
+          "aakhri 50"
+        ],
+        "values": [
+          42,
+          100
+        ],
+        "highlight": 1
+      },
+      "caption": "Kitne % khel mein khazana mila."
+    },
+    {
+      "title": "Robot ka raasta",
+      "figure": {
+        "type": "grid",
+        "map": [
+          "S..#..",
+          ".#.#.G",
+          ".#...#",
+          "...#X.",
+          "X....."
+        ],
+        "arrows": [
+          ">>v   ",
+          "  v > ",
+          "  >>^ ",
+          "      ",
+          "      "
+        ],
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      "caption": "8 kadam. Isse chhota raasta hai hi nahi."
+    },
+    {
+      "title": "Inaam ka hisaab",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "7 x (-1)",
+            "saat kadam"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "10",
+            "khazana"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "3",
+            "sabse achha"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Atak jaaye toh?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Kabhi khazana nahi mila",
+            "icon": "search",
+            "good": 0,
+            "lines": [
+              "epsilon badhao",
+              "zyada khel do"
+            ]
+          },
+          {
+            "title": "Ghoomta rehta hai",
+            "icon": "repeat",
+            "good": 0,
+            "lines": [
+              "har kadam par -1 rakho",
+              "kadam ki had lagao"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Asli godaam mein",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "robot",
+              "robot"
+            ],
+            "join": "",
+            "text": "Kai robot, takkar nahi"
+          },
+          {
+            "icons": [
+              "bolt"
+            ],
+            "join": "",
+            "text": "Battery bhi dekho"
+          },
+          {
+            "icons": [
+              "screen",
+              "robot"
+            ],
+            "join": "arrow",
+            "text": "Pehle computer mein seekho, phir asli robot mein"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "eps = max(0.05, 0.5 - khel / 600)",
+            "tukka dheere kam"
+          ],
+          [
+            "Q[(s, a)] += alpha * (r + gamma * kal - Q[(s, a)])",
+            "Q-learning"
+          ],
+          [
+            "max(kaam_sab, key=lambda k: Q[(s, k)])",
+            "aakhir mein sirf sabse achha"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Naya robot, paanch kadam",
+      "figure": {
+        "type": "trick",
+        "icon": "robot",
+        "say": "Duniya, Inaam, Khel, Kam tukka, Raasta!",
+        "parts": [
+          [
+            "duniya",
+            "state aur action"
+          ],
+          [
+            "inaam",
+            "kya chahiye"
+          ],
+          [
+            "khel",
+            "Q-learning"
+          ],
+          [
+            "kam tukka",
+            "epsilon ghatao"
+          ],
+          [
+            "raasta",
+            "jaancho"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "epsilon dheere-dheere kyun ghataya?",
+      "options": [
+        "Shuru mein aazmao, baad mein seekha hua karo",
+        "Computer thak gaya",
+        "Inaam khatam"
+      ],
+      "why": "Explore se exploit."
+    },
+    {
+      "text": "7 kadam par -1 aur khazana +10. Kul?",
+      "options": [
+        "3",
+        "17",
+        "-7"
+      ],
+      "why": "10 - 7.",
+      "check": "10 - 7"
+    },
+    {
+      "text": "Robot kabhi khazana na dhoondh paaye toh?",
+      "options": [
+        "epsilon badhao, zyada khel do",
+        "epsilon 0 kar do",
+        "Khazana hata do"
+      ],
+      "why": "Zyada explore karna hoga."
+    },
+    {
+      "text": "Asli robot ko pehle kahan sikhate hain?",
+      "options": [
+        "Computer ki nakli duniya mein",
+        "Seedha sadak par",
+        "Kitaab mein"
+      ],
+      "why": "Wahan girna muft hai."
+    }
+  ],
+  "data": {
+    "naksha": [
+      "S..#..",
+      ".#.#.G",
+      ".#...#",
+      "...#X.",
+      "X....."
+    ]
+  },
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Robot ko raasta sikhao",
+      "text": "Bada godaam, deewarein, do gaddhe. Robot ko naksha nahi diya.",
+      "code": "import random\nfrom mllab import chalo, kaam_sab, jagahein, shuru, dikhao\n\nrandom.seed(0)\ngamma, alpha = 0.95, 0.5\nQ = {(j, k): 0.0 for j in jagahein for k in kaam_sab}\nkadam_list = []\nfor khel in range(600):\n    eps = max(0.05, 0.5 - khel / 600)                  # shuru mein zyada tukka, baad mein kam\n    s, khatam, kadam = shuru, False, 0\n    while not khatam and kadam < 200:\n        a = random.choice(kaam_sab) if random.random() < eps else max(kaam_sab, key=lambda k: Q[(s, k)])\n        s2, r, khatam = chalo(s, a)\n        kal = 0 if khatam else max(Q[(s2, k)] for k in kaam_sab)\n        Q[(s, a)] += alpha * (r + gamma * kal - Q[(s, a)])\n        s, kadam = s2, kadam + 1\n    kadam_list.append(r)\nfor a, b in [(0, 50), (550, 600)]:\n    print(\"Khel\", a, \"se\", b, \": khazana mila\", round(100 * sum(r == 10 for r in kadam_list[a:b]) / 50), \"%\")"
+    },
+    {
+      "id": "c2",
+      "title": "2. Robot ka raasta",
+      "text": "Teer sirf us raaste par dikhao jis par robot chala.",
+      "code": "s, khatam, raasta = shuru, False, {}\nwhile not khatam and len(raasta) < 30:\n    a = max(kaam_sab, key=lambda k: Q[(s, k)])\n    raasta[s] = a\n    s, r, khatam = chalo(s, a)\ndikhao(raasta)\nprint(\"Kadam:\", len(raasta), \" inaam:\", 10 - (len(raasta) - 1))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Robot ab neeche daayein kone (4, 5) se shuru karega. Naksha pata hai, toh value iteration lagao: gamma = 1, 100 baar. (4, 5) ka mol answer mein rakho.",
+    "code": "from mllab import chalo, kaam_sab, jagahein, shuru, dikhao\n\nV = {j: 0.0 for j in jagahein}\n\ndef mol(j, k):\n    agli, inaam, khatam = chalo(j, k)\n    return inaam + (0 if khatam else V[agli])\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "from mllab import chalo, kaam_sab, jagahein, shuru, dikhao\n\nV = {j: 0.0 for j in jagahein}\n\ndef mol(j, k):\n    agli, inaam, khatam = chalo(j, k)\n    return inaam + (0 if khatam else V[agli])\n\nfor baar in range(100):\n    V = {j: max(mol(j, k) for k in kaam_sab) for j in jagahein}\nanswer = V[(4, 5)]\nprint(answer)",
+    "hints": [
+      "Wahi value iteration: har jagah chaaron kaam mein se sabse bada mol.",
+      "`for baar in range(100):` ke andar `V = {j: max(mol(j, k) for k in ___) for j in jagahein}`. Phir `V[(4, 5)]`."
+    ],
+    "success": "gamma 1 par mol wahi hai jo sabse chhote raaste ka kul inaam.",
+    "tolerance": 0.5,
+    "answer": 2
+  }
+}

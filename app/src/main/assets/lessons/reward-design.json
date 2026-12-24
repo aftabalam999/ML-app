@@ -1,0 +1,366 @@
+{
+  "id": 326,
+  "title": "Inaam sahi do: warna chalaki",
+  "cards": [
+    {
+      "title": "Jo maangoge wahi milega",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person"
+            ],
+            "join": "",
+            "text": "Bola: chuhe ki har poonch par paisa"
+          },
+          {
+            "icons": [
+              "up"
+            ],
+            "join": "",
+            "text": "Log chuhe paalne lage!"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Chuhe badh gaye"
+          },
+          {
+            "icons": [
+              "bulb"
+            ],
+            "join": "",
+            "text": "Inaam galat cheez par tha"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Safai robot ki chalaki",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Seedha robot",
+            "icon": "clean",
+            "good": 1,
+            "lines": [
+              "5 kachra uthaya",
+              "inaam 5",
+              "zameen saaf"
+            ]
+          },
+          {
+            "title": "Chalak robot",
+            "icon": "repeat",
+            "good": -1,
+            "lines": [
+              "uthao, girao, uthao",
+              "inaam 10",
+              "zameen gandi!"
+            ]
+          }
+        ]
+      },
+      "caption": "Inaam 'uthane' par tha, 'saaf zameen' par nahi. Robot ne niyam nahi toda, humne galat likha."
+    },
+    {
+      "title": "Isse reward hacking kehte hain",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "dice",
+              "repeat"
+            ],
+            "join": "arrow",
+            "text": "Boat race game: gol-gol ghoom kar point, race khatam hi nahi"
+          },
+          {
+            "icons": [
+              "robot",
+              "wave"
+            ],
+            "join": "arrow",
+            "text": "Lambi chhalaang ki jagah giraya hua lamba robot"
+          },
+          {
+            "icons": [
+              "exam",
+              "parrot"
+            ],
+            "join": "arrow",
+            "text": "Bachche bhi: samajh nahi, bas number"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Har kadam -1: theek plan",
+      "figure": {
+        "type": "grid",
+        "map": [
+          "...G",
+          ".#.X",
+          "S..."
+        ],
+        "arrows": [
+          ">>> ",
+          "^ ^ ",
+          "^>^<"
+        ]
+      },
+      "caption": "Robot jaldi mein hai, par samajhdaar."
+    },
+    {
+      "title": "Har kadam -8: gaddhe mein kood gaya!",
+      "figure": {
+        "type": "grid",
+        "map": [
+          "...G",
+          ".#.X",
+          "S..."
+        ],
+        "arrows": [
+          ">>> ",
+          "^ ^ ",
+          "^>^^"
+        ]
+      },
+      "caption": "Neeche daayein dekho: teer seedha gaddhe mein. Itna dard ki -10 bhi sasta laga."
+    },
+    {
+      "title": "Achha inaam kaise likhein",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "target"
+            ],
+            "join": "",
+            "text": "Jo sach mein chahiye us par inaam"
+          },
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "Socho: isse kaise thaga ja sakta hai?"
+          },
+          {
+            "icons": [
+              "eye"
+            ],
+            "join": "",
+            "text": "Khel dekho, sirf score nahi"
+          },
+          {
+            "icons": [
+              "hammer"
+            ],
+            "join": "",
+            "text": "Chhed mile toh theek karo"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Raaste mein ishaare: shaping",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Sirf ant mein +10",
+            "icon": "hidden",
+            "good": 0,
+            "lines": [
+              "khazana door",
+              "shuru mein kuch pata nahi"
+            ]
+          },
+          {
+            "title": "Paas aane par thoda",
+            "icon": "bulb",
+            "good": 0,
+            "lines": [
+              "jaldi seekhta hai",
+              "par chalaki ka khatra"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kam inaam ki dikkat",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Lakhon kadam, koi inaam nahi"
+          },
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "Curiosity: nayi jagah par chhota inaam"
+          },
+          {
+            "icons": [
+              "stairs"
+            ],
+            "join": "",
+            "text": "Curriculum: pehle aasaan khel"
+          },
+          {
+            "icons": [
+              "eye",
+              "walk"
+            ],
+            "join": "arrow",
+            "text": "Imitation: insaan ko dekh kar shuru"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Ulta sawaal: Inverse RL",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Insaan ko dekho",
+          "Uska inaam kya hoga?",
+          "Robot ko wahi inaam do"
+        ]
+      },
+      "caption": "Inaam likhna mushkil ho toh insaan ke kaam se nikaalo."
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "inaam = uthaya_kachra",
+            "galat: ginti par inaam"
+          ],
+          [
+            "inaam = -bacha_kachra",
+            "sahi: jo chahiye us par"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Jinn wali kahani",
+      "figure": {
+        "type": "trick",
+        "icon": "gift",
+        "say": "Inaam jinn hai: jo bologe wahi dega, jo socha woh nahi!",
+        "parts": [
+          [
+            "hacking",
+            "inaam mein chhed"
+          ],
+          [
+            "shaping",
+            "raaste ke ishaare"
+          ],
+          [
+            "curiosity",
+            "nayi jagah ka inaam"
+          ],
+          [
+            "dekho",
+            "score nahi, khel dekho"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Reward hacking kya hai?",
+      "options": [
+        "Inaam mil jaaye par asli kaam na ho",
+        "Password churana",
+        "Inaam na milna"
+      ],
+      "why": "Niyam ke chhed ka fayda."
+    },
+    {
+      "text": "Safai robot ko sahi inaam kis par?",
+      "options": [
+        "Zameen kitni saaf bachi",
+        "Kitni baar uthaya",
+        "Kitna shor kiya"
+      ],
+      "why": "Jo sach mein chahiye us par."
+    },
+    {
+      "text": "Reward shaping kya hai?",
+      "options": [
+        "Raaste mein chhote ishaare wale inaam",
+        "Naksha banana",
+        "Inaam band karna"
+      ],
+      "why": "Jaldi seekhne ke liye."
+    },
+    {
+      "text": "Har kadam ki saza bahut badi ho toh?",
+      "options": [
+        "Robot jaldi khatam karne ko gaddhe mein bhi kood sakta hai",
+        "Robot aur dhyan se chalega",
+        "Kuch nahi badlega"
+      ],
+      "why": "Chhota inaam bhi raasta badal deta hai."
+    }
+  ],
+  "data": {
+    "naksha": [
+      "...G",
+      ".#.X",
+      "S..."
+    ]
+  },
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Galat inaam, ajeeb robot",
+      "text": "Safai robot ko har 'kachra uthaya' par +1. Robot ne kya kiya?",
+      "code": "def din(robot, kadam=20):\n    zameen, haath, inaam = 5, 0, 0\n    for _ in range(kadam):\n        kaam = robot(zameen, haath)\n        if kaam == \"uthao\" and zameen:\n            zameen, haath, inaam = zameen - 1, haath + 1, inaam + 1\n        elif kaam == \"girao\" and haath:\n            zameen, haath = zameen + 1, haath - 1\n    return inaam, zameen\n\nseedha = lambda zameen, haath: \"uthao\"\nchalak = lambda zameen, haath: \"uthao\" if haath == 0 else \"girao\"      # uthao, girao, phir uthao!\nfor naam, robot in [(\"seedha\", seedha), (\"chalak\", chalak)]:\n    inaam, bacha = din(robot)\n    print(naam, \"-> inaam\", inaam, \" zameen par kachra bacha\", bacha)"
+    },
+    {
+      "id": "c2",
+      "title": "2. Chhota inaam bhi raasta badalta hai",
+      "text": "Har kadam ki keemat -1 ya -8? Dekho plan kaise badalta hai.",
+      "code": "from mllab import chalo, kaam_sab, jagahein, shuru, dikhao\n\ndef plan(kadam_ki_keemat, gamma=0.95):\n    def mol(V, j, k):\n        agli, r, khatam = chalo(j, k)\n        r = kadam_ki_keemat if r == -1 else r\n        return r + (0 if khatam else gamma * V[agli])\n    V = {j: 0.0 for j in jagahein}\n    for _ in range(200):\n        V = {j: max(mol(V, j, k) for k in kaam_sab) for j in jagahein}\n    return {j: max(kaam_sab, key=lambda k: mol(V, j, k)) for j in jagahein}\n\nfor keemat in [-1, -8]:\n    print(\"Har kadam\", keemat)\n    dikhao(plan(keemat))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Naya inaam: din ke ant mein har bache kachre par -1. Chalak robot ne 7 kachre chhode, seedhe ne 1. Seedhe ka inaam chalak se kitna zyada? answer mein rakho.",
+    "code": "def naya_inaam(bacha_kachra):\n    return -1 * bacha_kachra\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "def naya_inaam(bacha_kachra):\n    return -1 * bacha_kachra\n\nanswer = naya_inaam(1) - naya_inaam(7)\nprint(answer)",
+    "hints": [
+      "Dono robot ka naya inaam nikalo aur ghatao.",
+      "`naya_inaam(1) - naya_inaam(___)`"
+    ],
+    "success": "Ab inaam wahi maangta hai jo hum sach mein chahte hain: saaf zameen.",
+    "tolerance": 0.5,
+    "answer": 6
+  }
+}

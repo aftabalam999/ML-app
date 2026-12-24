@@ -45,6 +45,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 
 @Composable
@@ -108,7 +109,7 @@ fun HomeScreen(vm: LessonViewModel) {
         }
         RevisionCard(vm)
         Text("Kya padhna hai?", style = MaterialTheme.typography.titleMedium)
-        vm.catalog.tracks.chunked(2).forEach { pair ->
+        vm.catalog.tracks.chunked(if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.3f) 1 else 2).forEach { pair ->
             Row(Modifier.height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp)) { pair.forEach { TrackTile(vm, it, Modifier.weight(1f)) } }
         }
         BackupPanel(vm)
@@ -124,12 +125,14 @@ private fun TrackTile(vm: LessonViewModel, track: Track, modifier: Modifier) {
     val look = when (track.id) {
         "python" -> Tile(Ink.accent, Color(0xFFB04C00), Color(0xFFFFC38F))
         "ml" -> Tile(Ink.good, Color(0xFF2C6106), Color(0xFFB5E08A))
-        else -> Tile(Ink.violet, Color(0xFF5B2A9C), Color(0xFFD9BEFA))
+        "unsupervised" -> Tile(Ink.violet, Color(0xFF5B2A9C), Color(0xFFD9BEFA))
+        else -> Tile(Color(0xFF0F7F86), Color(0xFF0A5A5F), Color(0xFF9ADFE3))
     }
     Box(modifier.fillMaxHeight().heightIn(min = 200.dp).raised(26.dp, look.edge).clip(RoundedCornerShape(26.dp)).background(look.color).clickable { vm.show(track) }) {
         Dotty(Modifier.align(Alignment.BottomEnd).width(128.dp).height(96.dp).offset(x = 14.dp), look.mascot, happy = track.id != "ml")
         Column(Modifier.padding(start = 16.dp, end = 12.dp, top = 16.dp, bottom = 100.dp), Arrangement.spacedBy(8.dp)) {
-            Text(track.title, color = Color.White, style = MaterialTheme.typography.titleLarge)
+            // "Reinforcement" has to fit half a small phone in one piece.
+            Text(track.title, color = Color.White, style = MaterialTheme.typography.titleLarge.copy(fontSize = if (track.title.split(' ').any { it.length > 11 }) 18.sp else 22.sp))
             Chip("${track.lessons.count { it.id in vm.done }} / ${track.lessons.size} lessons")
         }
     }

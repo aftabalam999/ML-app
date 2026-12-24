@@ -1,0 +1,411 @@
+{
+  "id": 329,
+  "title": "Project 2: khud se khel kar champion",
+  "cards": [
+    {
+      "title": "Khud se khelo, khud se seekho",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "robot",
+              "robot"
+            ],
+            "join": "",
+            "text": "Ek hi dimaag, dono taraf"
+          },
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "Shuru mein dono anaadi"
+          },
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "Jeet-haar se seekhte gaye"
+          },
+          {
+            "icons": [
+              "up"
+            ],
+            "join": "",
+            "text": "20,000 khel ke baad: ustaad"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Board ek state hai",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "line 1",
+            "cells": [
+              "X",
+              "X",
+              "."
+            ]
+          },
+          {
+            "name": "line 2",
+            "cells": [
+              "O",
+              "O",
+              "."
+            ]
+          },
+          {
+            "name": "line 3",
+            "cells": [
+              ".",
+              ".",
+              "."
+            ]
+          }
+        ]
+      },
+      "caption": "'XX.OO....' X ki baari. Kahan rakhoge?"
+    },
+    {
+      "title": "Har board ka mol",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "board",
+          "X ke liye mol"
+        ],
+        "rows": [
+          [
+            "X jeet gaya",
+            "1"
+          ],
+          [
+            "O jeet gaya",
+            "0"
+          ],
+          [
+            "barabar ya pata nahi",
+            "0.5"
+          ]
+        ]
+      },
+      "caption": "Robot ne 4,024 alag board seekhe."
+    },
+    {
+      "title": "Khabar peeche jaati hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "Aakhri board: jeet = 1"
+          },
+          {
+            "icons": [
+              "down"
+            ],
+            "join": "",
+            "text": "Usse pehla board thoda 1 ki taraf"
+          },
+          {
+            "icons": [
+              "down"
+            ],
+            "join": "",
+            "text": "Usse pehla bhi thoda"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "20,000 khel mein sab tak"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Yahi TD learning hai!"
+    },
+    {
+      "title": "Pehle aur baad",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "",
+          "jeet",
+          "haar",
+          "barabar"
+        ],
+        "rows": [
+          [
+            "bina seekhe",
+            "53%",
+            "32%",
+            "15%"
+          ],
+          [
+            "seekhne ke baad",
+            "99%",
+            "0%",
+            "1%"
+          ]
+        ],
+        "mark": 1
+      },
+      "caption": "Tukka khelne wale ke khilaaf 500 khel. Ek bhi haar nahi."
+    },
+    {
+      "title": "Sabse achhi pehli chaal",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "robot ki pasand",
+            "cells": [
+              ".",
+              ".",
+              ".",
+              ".",
+              "X",
+              ".",
+              ".",
+              ".",
+              "."
+            ],
+            "tops": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8"
+            ],
+            "mark": 4
+          }
+        ]
+      },
+      "caption": "Beech wali jagah (4). Kisi ne bataya nahi, khud dhoondi."
+    },
+    {
+      "title": "O bhi samajhdaar",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "X",
+            "icon": "up",
+            "good": 0,
+            "lines": [
+              "bada mol chuno"
+            ]
+          },
+          {
+            "title": "O",
+            "icon": "down",
+            "good": 0,
+            "lines": [
+              "chhota mol chuno",
+              "X ki haar meri jeet"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kaise hal kiya",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Board = state",
+          "Khud se khelo",
+          "20% tukka",
+          "Peeche se seekho",
+          "Muqabla"
+        ]
+      }
+    },
+    {
+      "title": "Yahi raasta, bada khel",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "brain"
+            ],
+            "join": "",
+            "text": "Table ki jagah network"
+          },
+          {
+            "icons": [
+              "tree"
+            ],
+            "join": "",
+            "text": "Tukke ki jagah MCTS"
+          },
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "Ban gaya AlphaZero!"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Poora RL ek nazar mein",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "soch",
+          "kahan mili"
+        ],
+        "rows": [
+          [
+            "explore + exploit",
+            "Bandit"
+          ],
+          [
+            "padosi se mol",
+            "Bellman, TD"
+          ],
+          [
+            "sabse achha kal",
+            "Q-learning, DQN"
+          ],
+          [
+            "aadat badlo",
+            "PPO, SAC"
+          ],
+          [
+            "aage socho",
+            "Dyna-Q, MCTS"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Poora RL ek saath",
+      "figure": {
+        "type": "trick",
+        "icon": "trophy",
+        "say": "Khelo, inaam lo, seekho, dobara: yahi poora RL hai!",
+        "parts": [
+          [
+            "Bandit",
+            "naya dhaba"
+          ],
+          [
+            "Bellman",
+            "padosi se poochho"
+          ],
+          [
+            "TD",
+            "raaste mein sudharo"
+          ],
+          [
+            "Q-learning",
+            "sabse achhe kal se"
+          ],
+          [
+            "PPO",
+            "chhote kadam"
+          ],
+          [
+            "Actor-Critic",
+            "khiladi aur coach"
+          ],
+          [
+            "MCTS",
+            "aage socho"
+          ],
+          [
+            "RLHF",
+            "yeh ya woh?"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Robot ne chaalein kisse seekhi?",
+      "options": [
+        "Khud ke khilaaf khel kar",
+        "Insaan se",
+        "Kitaab se"
+      ],
+      "why": "Isse self-play kehte hain."
+    },
+    {
+      "text": "Khatam na hue, naye board ka mol?",
+      "options": [
+        "0.5",
+        "1",
+        "0"
+      ],
+      "why": "Pata nahi, isliye beech ka."
+    },
+    {
+      "text": "O kaun sa board chunta hai?",
+      "options": [
+        "Jiska X ke liye mol sabse kam",
+        "Jiska mol sabse zyada",
+        "Koi bhi"
+      ],
+      "why": "X ki haar O ki jeet."
+    },
+    {
+      "text": "Yahi soch bade khel mein kya bani?",
+      "options": [
+        "AlphaZero",
+        "K-Means",
+        "Linear regression"
+      ],
+      "why": "Network + MCTS + self-play."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Khud ke khilaaf 20,000 khel",
+      "text": "Kisi ne chaal nahi sikhayi. Sirf aakhir mein pata chalta hai: X jeeta 1, haara 0, barabar 0.5. Thoda time lagega.",
+      "code": "import random\n\nLINES = [(0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 3, 6), (1, 4, 7), (2, 5, 8), (0, 4, 8), (2, 4, 6)]\ndef jeeta(b):\n    \"\"\"X, O ya None.\"\"\"\n    return next((b[x] for x, y, z in LINES if b[x] != \".\" and b[x] == b[y] == b[z]), None)\ndef khaali(b):\n    return [i for i in range(9) if b[i] == \".\"]\ndef rakho(b, i, kaun):\n    return b[:i] + kaun + b[i + 1:]\n\nrandom.seed(0)\nmol = {}                                               # board -> X ke liye kitna achha\ndef dekho(b):\n    j = jeeta(b)\n    return 1.0 if j == \"X\" else 0.0 if j == \"O\" else mol.get(b, 0.5)\ndef chaal(b, kaun, eps=0.0):\n    if random.random() < eps:\n        return random.choice(khaali(b))\n    best = max if kaun == \"X\" else min                 # O chahta hai X ka mol kam ho\n    return best(khaali(b), key=lambda i: dekho(rakho(b, i, kaun)))\n\nfor khel in range(20000):\n    b, kaun, raasta = \".\" * 9, \"X\", []\n    while khaali(b) and not jeeta(b):\n        b = rakho(b, chaal(b, kaun, 0.2), kaun)\n        raasta.append(b)\n        kaun = \"O\" if kaun == \"X\" else \"X\"\n    agla = dekho(b)\n    mol[b] = agla\n    for b in reversed(raasta[:-1]):                    # aakhir se peeche khabar pahunchao\n        mol[b] = mol.get(b, 0.5) + 0.2 * (agla - mol.get(b, 0.5))\n        agla = mol[b]\nprint(\"Boards seekhe:\", len(mol))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Tukka khelne wale se muqabla",
+      "text": "Pehle bina seekhe, phir seekhne ke baad.",
+      "code": "def muqabla(seekha, khel=500):\n    n = {\"X\": 0, \"O\": 0, None: 0}\n    for _ in range(khel):\n        b, kaun = \".\" * 9, \"X\"\n        while khaali(b) and not jeeta(b):\n            i = chaal(b, \"X\") if kaun == \"X\" and seekha else random.choice(khaali(b))\n            b = rakho(b, i, kaun)\n            kaun = \"O\" if kaun == \"X\" else \"X\"\n        n[jeeta(b)] += 1\n    return {\"jeet\": round(100 * n[\"X\"] / khel), \"haar\": round(100 * n[\"O\"] / khel), \"barabar\": round(100 * n[None] / khel)}\n\nprint(\"Bina seekhe:\", muqabla(False))\nprint(\"Seekhne ke baad:\", muqabla(True))\nprint(\"Pehli chaal kahan (0-8):\", chaal(\".\" * 9, \"X\"))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Board 'XX.OO....' mein X ki baari hai. Kaun si jagah (0-8) par rakhte hi X jeet jaayega? Code se dhoondo aur answer mein rakho.",
+    "code": "import random\n\nLINES = [(0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 3, 6), (1, 4, 7), (2, 5, 8), (0, 4, 8), (2, 4, 6)]\ndef jeeta(b):\n    \"\"\"X, O ya None.\"\"\"\n    return next((b[x] for x, y, z in LINES if b[x] != \".\" and b[x] == b[y] == b[z]), None)\ndef khaali(b):\n    return [i for i in range(9) if b[i] == \".\"]\ndef rakho(b, i, kaun):\n    return b[:i] + kaun + b[i + 1:]\n\nb = \"XX.OO....\"\n\nanswer = -1\nprint(answer)",
+    "watch": "answer",
+    "solution": "import random\n\nLINES = [(0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 3, 6), (1, 4, 7), (2, 5, 8), (0, 4, 8), (2, 4, 6)]\ndef jeeta(b):\n    \"\"\"X, O ya None.\"\"\"\n    return next((b[x] for x, y, z in LINES if b[x] != \".\" and b[x] == b[y] == b[z]), None)\ndef khaali(b):\n    return [i for i in range(9) if b[i] == \".\"]\ndef rakho(b, i, kaun):\n    return b[:i] + kaun + b[i + 1:]\n\nb = \"XX.OO....\"\n\nanswer = next(i for i in khaali(b) if jeeta(rakho(b, i, \"X\")) == \"X\")\nprint(answer)",
+    "hints": [
+      "Har khaali jagah par X rakh kar dekho ki `jeeta` kya bolta hai.",
+      "`next(i for i in khaali(b) if jeeta(rakho(b, i, ___)) == \"X\")`"
+    ],
+    "success": "Pehli line poori: jagah 2.",
+    "tolerance": 0.5,
+    "answer": 2
+  }
+}

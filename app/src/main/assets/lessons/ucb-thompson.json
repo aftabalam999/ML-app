@@ -1,0 +1,407 @@
+{
+  "id": 305,
+  "title": "UCB aur Thompson: samajhdari se explore",
+  "cards": [
+    {
+      "title": "Kam jaana, zyada mauka",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "student"
+            ],
+            "join": "",
+            "text": "Naya khiladi team mein"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "2 match khela: achha ya bura? Pata nahi"
+          },
+          {
+            "icons": [
+              "gift"
+            ],
+            "join": "",
+            "text": "Isliye use aur mauka do"
+          },
+          {
+            "icons": [
+              "scale"
+            ],
+            "join": "",
+            "text": "100 match wale ka pata hai"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "UCB: umeed + mauka",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "average",
+            "ab tak kaisa"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "bonus",
+            "kitna kam jaante hain"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "UCB number",
+            "sabse bada chuno"
+          ]
+        ]
+      },
+      "caption": "UCB = Upper Confidence Bound: kitna achha ho SAKTA hai."
+    },
+    {
+      "title": "Bonus kaise ghatta hai",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "1 baar",
+          "10",
+          "50",
+          "200"
+        ],
+        "values": [
+          3.03,
+          0.96,
+          0.43,
+          0.21
+        ]
+      },
+      "caption": "t = 100 par bonus. Zyada kheli machine ka bonus chhota: ab pata hai woh kaisi hai."
+    },
+    {
+      "title": "UCB: kaise hal karta hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "list"
+            ],
+            "join": "",
+            "text": "Har machine ek baar khelo"
+          },
+          {
+            "icons": [
+              "calculator"
+            ],
+            "join": "",
+            "text": "Average + bonus nikaalo"
+          },
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "Sabse bada chuno, khelo"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Bonus badalte jaate hain"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Thompson: sapna dekho",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "mountain"
+            ],
+            "join": "",
+            "text": "Har machine ki chance-pahaadi"
+          },
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "Har pahaadi se ek number uchhalo"
+          },
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "Jiska number bada, wahi khelo"
+          },
+          {
+            "icons": [
+              "mountain"
+            ],
+            "join": "",
+            "text": "Nateeje se pahaadi patli ho jaati hai"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Pahaadi patli hoti hai",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "2 khel ke baad",
+            "icon": "wave",
+            "good": 0,
+            "lines": [
+              "chaudi pahaadi",
+              "kuch bhi ho sakta hai"
+            ]
+          },
+          {
+            "title": "200 khel ke baad",
+            "icon": "mountain",
+            "good": 0,
+            "lines": [
+              "patli pahaadi",
+              "ab pakka pata hai"
+            ]
+          }
+        ]
+      },
+      "caption": "Chaudi pahaadi kabhi-kabhi bada number deti hai, isliye use mauka milta rehta hai."
+    },
+    {
+      "title": "Muqabla",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "tukka",
+          "eps 0.1",
+          "UCB",
+          "Thompson"
+        ],
+        "values": [
+          268,
+          364,
+          368,
+          393
+        ],
+        "highlight": 3
+      },
+      "caption": "500 khel mein average jeet. Sabse achhi machine hi khelte toh kareeb 400 milte."
+    },
+    {
+      "title": "Regret: kitna chhoota?",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "400",
+            "best machine se"
+          ],
+          [
+            "-",
+            ""
+          ],
+          [
+            "393",
+            "Thompson"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "7",
+            "regret"
+          ]
+        ]
+      },
+      "caption": "Regret matlab pachtaawa: sabse achhe se kitna kam mila. Kam regret achha."
+    },
+    {
+      "title": "Teesra: softmax",
+      "text": "epsilon-greedy bekaar aur theek machine ko barabar aazmata hai. Softmax nahi.",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "balance"
+            ],
+            "join": "",
+            "text": "Achhe ko zyada chance, bure ko kam"
+          },
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "Bilkul bekaar ko lagbhag kabhi nahi"
+          }
+        ]
+      },
+      "caption": "Yahi softmax aage policy gradient mein milega."
+    },
+    {
+      "title": "Kab kaun?",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "tareeka",
+          "khaas baat"
+        ],
+        "rows": [
+          [
+            "epsilon-greedy",
+            "sabse aasaan"
+          ],
+          [
+            "UCB",
+            "tukka nahi, hisaab"
+          ],
+          [
+            "Thompson",
+            "aksar sabse achha"
+          ],
+          [
+            "softmax",
+            "achhe ko zyada chance"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "bonus = math.sqrt(2 * math.log(t) / ginti[m])",
+            "kam kheli, bada bonus"
+          ],
+          [
+            "number = ausat[m] + bonus",
+            "UCB"
+          ],
+          [
+            "random.betavariate(jeet[m], haar[m])",
+            "Thompson ka sapna"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Umeed aur sapna",
+      "figure": {
+        "type": "trick",
+        "icon": "mountain",
+        "say": "UCB umeed jodta hai, Thompson sapna dekhta hai!",
+        "parts": [
+          [
+            "UCB",
+            "average + bonus"
+          ],
+          [
+            "bonus",
+            "kam jaana, zyada mauka"
+          ],
+          [
+            "Thompson",
+            "pahaadi se number uchhalo"
+          ],
+          [
+            "regret",
+            "kitna pachtaawa"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "UCB kis machine ko bada bonus deta hai?",
+      "options": [
+        "Jise kam khela ho",
+        "Jise sabse zyada khela ho",
+        "Jo laal ho"
+      ],
+      "why": "Uske baare mein kam pata hai."
+    },
+    {
+      "text": "Thompson sampling kaise chunta hai?",
+      "options": [
+        "Har machine ki pahaadi se number uchhal kar",
+        "Hamesha pehli machine",
+        "ABC ke order mein"
+      ],
+      "why": "Jiska uchhla number bada, wahi."
+    },
+    {
+      "text": "Best se 400 milte, tumhe 380 mile. Regret?",
+      "options": [
+        "20",
+        "380",
+        "780"
+      ],
+      "why": "400 - 380.",
+      "check": "400 - 380"
+    },
+    {
+      "text": "Zyada khelne par machine ki pahaadi?",
+      "options": [
+        "Patli hoti hai",
+        "Chaudi hoti hai",
+        "Gayab hoti hai"
+      ],
+      "why": "Ab uske baare mein pakka pata hai."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. UCB: jise kam aazmaya use mauka",
+      "text": "Andaza + bonus. Kam kheli machine ka bonus bada.",
+      "code": "import math\nimport random\n\nrandom.seed(5)\nraaz = {\"A\": 0.3, \"B\": 0.5, \"C\": 0.8}              # har machine jeetne ka asli chance (khiladi ko nahi pata)\n\ndef khelo(machine):\n    return 1 if random.random() < raaz[machine] else 0\n\ndef ucb(baar=500):\n    ginti = {m: 1 for m in raaz}\n    jeet = {m: khelo(m) for m in raaz}              # har machine ek baar\n    for t in range(4, baar + 1):\n        number = {m: jeet[m] / ginti[m] + math.sqrt(2 * math.log(t) / ginti[m]) for m in raaz}\n        m = max(number, key=number.get)\n        jeet[m] += khelo(m)\n        ginti[m] += 1\n    return sum(jeet.values()), ginti\n\nkul, ginti = ucb()\nprint(\"UCB jeet:\", kul, \" kitni baar:\", ginti)"
+    },
+    {
+      "id": "c2",
+      "title": "2. Thompson: har machine se ek sapna",
+      "text": "Har machine ke liye chance ka ek andaza uchhalo, sabse bada chuno.",
+      "code": "def thompson(baar=500):\n    jeet = {m: 1 for m in raaz}\n    haar = {m: 1 for m in raaz}\n    for _ in range(baar):\n        sapna = {m: random.betavariate(jeet[m], haar[m]) for m in raaz}\n        m = max(sapna, key=sapna.get)\n        if khelo(m):\n            jeet[m] += 1\n        else:\n            haar[m] += 1\n    return sum(jeet.values()) - 3, {m: jeet[m] + haar[m] - 2 for m in raaz}\n\nprint(\"Thompson jeet:\", *thompson())\nfor naam, f in [(\"UCB\", ucb), (\"Thompson\", thompson)]:\n    print(naam, \"average:\", round(sum(f()[0] for _ in range(20)) / 20))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "t = 100 par ek machine 10 baar kheli gayi, average 0.4. Uska UCB number nikalo: average + sqrt(2 * log(t) / ginti). answer mein rakho.",
+    "code": "import math\n\nt = 100\nginti = 10\nausat = 0.4\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import math\n\nt = 100\nginti = 10\nausat = 0.4\n\nanswer = ausat + math.sqrt(2 * math.log(t) / ginti)\nprint(answer)",
+    "hints": [
+      "Do hisse: ab tak ka average, aur kam khelne ka bonus.",
+      "`ausat + math.sqrt(2 * math.log(t) / ___)`"
+    ],
+    "success": "Average sirf 0.4 tha, par bonus ne ise upar kar diya.",
+    "tolerance": 0.01,
+    "answer": 1.359705
+  }
+}

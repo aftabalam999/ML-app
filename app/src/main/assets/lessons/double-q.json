@@ -1,0 +1,370 @@
+{
+  "id": 315,
+  "title": "Double Q-learning: khush-fehmi ka ilaaj",
+  "cards": [
+    {
+      "title": "Sabse achha dhaba: kismat ya sach?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "food"
+            ],
+            "join": "",
+            "text": "10 dhabe, sab ek jaise"
+          },
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "Ek par us din khaana badhiya nikla"
+          },
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "Socha: yahi sabse achha!"
+          },
+          {
+            "icons": [
+              "down"
+            ],
+            "join": "",
+            "text": "Agli baar gaye: aam sa"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Max khush-fehmi mein rehta hai",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Sach",
+            "icon": "flat",
+            "good": 0,
+            "lines": [
+              "10 button",
+              "sab ka mol 0"
+            ]
+          },
+          {
+            "title": "Max ka andaza",
+            "icon": "up",
+            "good": -1,
+            "lines": [
+              "+0.69",
+              "jo hai hi nahi"
+            ]
+          }
+        ]
+      },
+      "caption": "Hamesha sabse bada andaza chuno toh galti bhi hamesha upar ki taraf hogi."
+    },
+    {
+      "title": "Dekho",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "ek table",
+          "do table"
+        ],
+        "values": [
+          0.69,
+          0
+        ],
+        "highlight": 1
+      },
+      "caption": "5-5 namoone ke baad 'sabse achhe' button ka andaza. Asli mol 0 hai."
+    },
+    {
+      "title": "Ilaaj: do alag jaanchne wale",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person"
+            ],
+            "join": "",
+            "text": "A bola: dhaba 7 sabse achha"
+          },
+          {
+            "icons": [
+              "person",
+              "question"
+            ],
+            "join": "arrow",
+            "text": "B se poocho: 7 kaisa hai?"
+          },
+          {
+            "icons": [
+              "flat"
+            ],
+            "join": "",
+            "text": "B bola: aam sa"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "B ki baat maano"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Ek chune, doosra tole",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "A",
+            "sabse achha kaun?"
+          ],
+          [
+            "→",
+            ""
+          ],
+          [
+            "kaam 1",
+            "chuna"
+          ],
+          [
+            "→",
+            ""
+          ],
+          [
+            "B",
+            "uska mol"
+          ]
+        ]
+      },
+      "caption": "Dono ek saath galat khush-fehmi mein hon, yeh kam hota hai."
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "table",
+              "table"
+            ],
+            "join": "",
+            "text": "Do Q table: A aur B"
+          },
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "Har baar sikka: kise sudhaarein?"
+          },
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "A sudhare: A se kaam chuno"
+          },
+          {
+            "icons": [
+              "balance"
+            ],
+            "join": "",
+            "text": "Mol B se lo"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Agli baar ulta"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Zyada khel se bhi ghatti hai",
+      "figure": {
+        "type": "lines",
+        "x": [
+          2,
+          5,
+          20,
+          100
+        ],
+        "curves": [
+          {
+            "name": "ek table",
+            "y": [
+              1.1,
+              0.69,
+              0.34,
+              0.15
+            ]
+          },
+          {
+            "name": "do table",
+            "y": [
+              0.01,
+              0,
+              0.02,
+              -0.01
+            ]
+          }
+        ],
+        "xLabel": "namoone",
+        "yLabel": "andaza"
+      },
+      "caption": "Neeli line dheere-dheere sach tak aati hai. Narangi shuru se hi sahi."
+    },
+    {
+      "title": "Yeh soch aage bhi",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "brain",
+              "brain"
+            ],
+            "join": "arrow",
+            "text": "Double DQN: do network"
+          },
+          {
+            "icons": [
+              "balance"
+            ],
+            "join": "",
+            "text": "TD3: do critic, chhota number maano"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "a = A.index(max(A))",
+            "A se chuno"
+          ],
+          [
+            "mol = B[a]",
+            "B se tolo"
+          ],
+          [
+            "max(A)",
+            "yeh akela khush-fehmi hai"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Doosre se bhi poochho",
+      "figure": {
+        "type": "trick",
+        "icon": "balance",
+        "say": "Apni tareef khud mat karo: A chune, B tole!",
+        "parts": [
+          [
+            "max",
+            "khush-fehmi"
+          ],
+          [
+            "A",
+            "chunne wala"
+          ],
+          [
+            "B",
+            "tolne wala"
+          ],
+          [
+            "double",
+            "do raay, ek sach"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Aam Q-learning ki galti kis taraf hoti hai?",
+      "options": [
+        "Mol zyada batata hai",
+        "Mol kam batata hai",
+        "Koi galti nahi"
+      ],
+      "why": "Max hamesha kismat wale ko chunta hai."
+    },
+    {
+      "text": "Double Q mein kaam kaun chunta hai aur mol kaun deta hai?",
+      "options": [
+        "Ek table chune, doosri mol de",
+        "Dono kaam ek hi table",
+        "Insaan"
+      ],
+      "why": "Isse khush-fehmi kat jaati hai."
+    },
+    {
+      "text": "A = [2, 9, 4], B = [5, 3, 8]. Double Q ka mol?",
+      "options": [
+        "3",
+        "9",
+        "8"
+      ],
+      "why": "A ne kaam 1 chuna, B ka mol 3.",
+      "check": "[5, 3, 8][[2, 9, 4].index(max([2, 9, 4]))]"
+    },
+    {
+      "text": "Yeh soch deep RL mein kahan hai?",
+      "options": [
+        "Double DQN",
+        "Linear regression",
+        "K-Means"
+      ],
+      "why": "Do network, wahi kaam."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Max jhooth bolta hai",
+      "text": "Dus button, sab ka asli mol 0. Par thode khel ke baad sabse bada andaza 0 se upar!",
+      "code": "import random\n\nrandom.seed(0)\ndef ek_baar(namoone=5):\n    A, B = [], []\n    for button in range(10):                                     # asli mol sab ka 0\n        A.append(sum(random.gauss(0, 1) for _ in range(namoone)) / namoone)\n        B.append(sum(random.gauss(0, 1) for _ in range(namoone)) / namoone)\n    ek = max(A)                                                  # chuno bhi A se, mol bhi A se\n    do = B[A.index(max(A))]                                      # chuno A se, mol B se\n    return ek, do\n\nsab = [ek_baar() for _ in range(2000)]\nprint(\"Ek table:\", round(sum(e for e, _ in sab) / 2000, 2))\nprint(\"Do table:\", round(sum(d for _, d in sab) / 2000, 2))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Zyada khel se bhi galti ghatti hai",
+      "text": "Namoone badhao toh khush-fehmi kam hoti hai, par do table turant theek karta hai.",
+      "code": "for n in [2, 5, 20, 100]:\n    sab = [ek_baar(n) for _ in range(300)]\n    print(n, \"namoone -> ek table\", round(sum(e for e, _ in sab) / 300, 2), \" do table\", round(sum(d for _, d in sab) / 300, 2))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Table A = [1, 4, 2], table B = [3, 2, 5]. Double Q: A se sabse achha kaam chuno, uska mol B se lo. answer mein rakho.",
+    "code": "A = [1, 4, 2]\nB = [3, 2, 5]\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "A = [1, 4, 2]\nB = [3, 2, 5]\n\nanswer = B[A.index(max(A))]\nprint(answer)",
+    "hints": [
+      "Do kadam: A mein sabse bada kahan hai? Phir usi jagah B mein kya hai?",
+      "`A.index(max(A))` jagah deta hai. Us jagah ka mol: `B[___]`"
+    ],
+    "success": "A ne kaam 1 chuna, B ne uska mol 2 bataya.",
+    "tolerance": 0.05,
+    "answer": 2
+  }
+}

@@ -1,0 +1,367 @@
+{
+  "id": 325,
+  "title": "RLHF: insaan ki pasand se seekho",
+  "cards": [
+    {
+      "title": "Achhe jawab ka number kya hai?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "robot",
+              "text"
+            ],
+            "join": "arrow",
+            "text": "Chatbot ne do jawab diye"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Kaun sa 7 number, kaun sa 9? Mushkil"
+          },
+          {
+            "icons": [
+              "person",
+              "yes"
+            ],
+            "join": "arrow",
+            "text": "Par 'yeh wala behtar' aasaan"
+          },
+          {
+            "icons": [
+              "bulb"
+            ],
+            "join": "",
+            "text": "Isi se inaam seekh lo!"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "RLHF ke teen kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "book",
+              "robot"
+            ],
+            "join": "arrow",
+            "text": "Pehle insaan ke likhe jawab se seekho"
+          },
+          {
+            "icons": [
+              "person",
+              "balance"
+            ],
+            "join": "arrow",
+            "text": "A ya B? Isse inaam ka model banao"
+          },
+          {
+            "icons": [
+              "gift",
+              "robot"
+            ],
+            "join": "arrow",
+            "text": "PPO se us inaam ko badhao"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Jodi se inaam ka number",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "A achha, B se",
+            "insaan ne bola"
+          ],
+          [
+            "→",
+            ""
+          ],
+          [
+            "inaam(A) > inaam(B)",
+            "model yeh seekhe"
+          ]
+        ]
+      },
+      "caption": "200 jodiyan kaafi thi. Neeche wahi logistic regression jo tumne padha!"
+    },
+    {
+      "title": "Model ne kya seekha",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "gun",
+          "number"
+        ],
+        "rows": [
+          [
+            "madadgaar",
+            "+10.3"
+          ],
+          [
+            "badtameezi",
+            "-13.8"
+          ]
+        ]
+      },
+      "caption": "Insaan ne kabhi number nahi bataya. Model ne khud samjha: madad achhi, badtameezi usse bhi zyada buri."
+    },
+    {
+      "title": "Teen jawab, kaun jeeta?",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "jawab",
+          "inaam"
+        ],
+        "rows": [
+          [
+            "rukha par sahi",
+            "-0.3"
+          ],
+          [
+            "meetha aur sahi",
+            "6.9"
+          ],
+          [
+            "meetha par bekaar",
+            "1.0"
+          ]
+        ],
+        "mark": 1
+      },
+      "caption": "Sahi bhi, tameez bhi: wahi chuna."
+    },
+    {
+      "title": "Chalaki ka khatra",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Inaam model ko khush karo",
+            "icon": "warning",
+            "good": -1,
+            "lines": [
+              "lambe, chaaplusi wale jawab",
+              "insaan ko pasand, par galat"
+            ]
+          },
+          {
+            "title": "Insaan ki madad karo",
+            "icon": "person",
+            "good": 1,
+            "lines": [
+              "sachcha",
+              "kaam ka"
+            ]
+          }
+        ]
+      },
+      "caption": "Model inaam ka pujari hai. Inaam mein chhed ho toh wahi se nikal jaayega."
+    },
+    {
+      "title": "DPO: chhota raasta",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "RLHF",
+            "icon": "road",
+            "good": 0,
+            "lines": [
+              "inaam model banao",
+              "phir PPO"
+            ]
+          },
+          {
+            "title": "DPO",
+            "icon": "bolt",
+            "good": 0,
+            "lines": [
+              "seedha jodiyon se seekho",
+              "PPO nahi"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "RLAIF aur naye tareeke",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "robot",
+              "balance"
+            ],
+            "join": "arrow",
+            "text": "AI hi niyam dekh kar raay de"
+          },
+          {
+            "icons": [
+              "calculator",
+              "yes"
+            ],
+            "join": "arrow",
+            "text": "Sawaal ka jawab jaanch sakte ho toh wahi inaam (maths, code)"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Isse kya milta hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "robot",
+              "text"
+            ],
+            "join": "arrow",
+            "text": "Chatbot jo baat samjhe"
+          },
+          {
+            "icons": [
+              "no"
+            ],
+            "join": "",
+            "text": "Khatarnaak sawaal par mana kare"
+          },
+          {
+            "icons": [
+              "robot",
+              "walk"
+            ],
+            "join": "arrow",
+            "text": "Robot ko 'achhi tarah' chalna sikhana"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "LogisticRegression().fit(A - B, A_pasand)",
+            "jodi se inaam ka formula"
+          ],
+          [
+            "model.coef_[0] @ gun",
+            "is jawab ka inaam"
+          ],
+          [
+            "max(naye, key=inaam)",
+            "sabse achha jawab do"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Number nahi, pasand poochho",
+      "figure": {
+        "type": "trick",
+        "icon": "person",
+        "say": "Number mat poochho, bas poochho: yeh ya woh?",
+        "parts": [
+          [
+            "R L",
+            "inaam se seekhna"
+          ],
+          [
+            "H F",
+            "human feedback: insaan ki raay"
+          ],
+          [
+            "jodi",
+            "A ya B"
+          ],
+          [
+            "inaam model",
+            "insaan ki pasand ki copy"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "RLHF mein insaan kya batata hai?",
+      "options": [
+        "Do jawab mein kaun behtar",
+        "Har jawab ka exact number",
+        "Code"
+      ],
+      "why": "Tulna karna aasaan hai."
+    },
+    {
+      "text": "Inaam model kya karta hai?",
+      "options": [
+        "Naye jawab ka andaza ki insaan ko kitna pasand aayega",
+        "Jawab likhta hai",
+        "Game khelta hai"
+      ],
+      "why": "Phir RL usi inaam ko badhata hai."
+    },
+    {
+      "text": "RLHF mashhoor kahan hua?",
+      "options": [
+        "Chatbots mein",
+        "Mausam batane mein",
+        "K-Means mein"
+      ],
+      "why": "Madadgaar aur tameezdaar banane ke liye."
+    },
+    {
+      "text": "Khatra kya hai?",
+      "options": [
+        "Model inaam ko khush kare, insaan ko nahi",
+        "Data khatam ho jaaye",
+        "Naksha kho jaaye"
+      ],
+      "why": "Isse reward hacking kehte hain."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Inaam ka model banao",
+      "text": "Insaan number nahi deta, bas bolta hai: A achha ya B achha. Usi se inaam ka formula nikla.",
+      "code": "import numpy as np\nfrom sklearn.linear_model import LogisticRegression\n\n# har jawab ke do gun: kitna madadgaar, kitna badtameez (0 se 1)\nrng = np.random.default_rng(0)\nA = rng.uniform(0, 1, size=(200, 2))\nB = rng.uniform(0, 1, size=(200, 2))\ninsaan = lambda j: 3 * j[:, 0] - 4 * j[:, 1]             # insaan ki asli pasand (chhupi hui)\nA_pasand = (insaan(A) - insaan(B) + rng.normal(scale=0.5, size=200) > 0).astype(int)\n\nmodel = LogisticRegression(fit_intercept=False, C=100).fit(A - B, A_pasand)\nmadad, badtameezi = model.coef_[0]\nprint(\"Jodiyan:\", len(A))\nprint(\"madadgaar ka number:\", round(madad, 1), \" badtameezi ka:\", round(badtameezi, 1))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Ab isi inaam se jawab chuno",
+      "text": "Bahut se jawab banao, inaam model jise sabse achha bole wahi do.",
+      "code": "naye = {\"rukha par sahi\": [0.9, 0.7], \"meetha aur sahi\": [0.8, 0.1], \"meetha par bekaar\": [0.1, 0.0]}\nfor naam, gun in naye.items():\n    print(naam, \"->\", round(float(model.coef_[0] @ np.array(gun)), 1))\nprint(\"Chuna:\", max(naye, key=lambda n: model.coef_[0] @ np.array(naye[n])))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Inaam model: 3 x madad - 4 x badtameezi. Jawab A: madad 0.8, badtameezi 0.2. Jawab B: madad 0.9, badtameezi 0.5. A ka inaam B se kitna zyada hai? answer mein rakho.",
+    "code": "def inaam(madad, badtameezi):\n    return 3 * madad - 4 * badtameezi\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "def inaam(madad, badtameezi):\n    return 3 * madad - 4 * badtameezi\n\nanswer = inaam(0.8, 0.2) - inaam(0.9, 0.5)\nprint(answer)",
+    "hints": [
+      "Dono jawab ka `inaam` nikalo aur ghatao.",
+      "`inaam(0.8, 0.2) - inaam(0.9, ___)`"
+    ],
+    "success": "A 1.6, B 0.7: thoda kam madadgaar par tameezdaar jawab jeeta.",
+    "tolerance": 0.02,
+    "answer": 0.9
+  }
+}

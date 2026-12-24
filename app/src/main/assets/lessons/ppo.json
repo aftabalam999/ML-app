@@ -1,0 +1,398 @@
+{
+  "id": 322,
+  "title": "PPO aur TRPO: chhote, surakshit kadam",
+  "cards": [
+    {
+      "title": "Pahaad par chhota kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "mountain",
+              "up"
+            ],
+            "join": "arrow",
+            "text": "Upar chadhna hai"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Bada kadam: khaai mein"
+          },
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "Chhota kadam: surakshit"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Baar-baar, upar pahunch gaye"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Bada badlaav khatarnaak",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Bina rok",
+            "icon": "bolt",
+            "good": -1,
+            "lines": [
+              "ek kismat wala khel",
+              "poori aadat badal gayi"
+            ]
+          },
+          {
+            "title": "PPO",
+            "icon": "lock",
+            "good": 1,
+            "lines": [
+              "thoda badlo",
+              "phir naya data dekho"
+            ]
+          }
+        ]
+      },
+      "caption": "RL mein bigdi aadat naya data bhi kharab laati hai: wapas aana mushkil."
+    },
+    {
+      "title": "ratio: aadat kitni badli",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "naya chance",
+            "0.6"
+          ],
+          [
+            "÷",
+            ""
+          ],
+          [
+            "purana chance",
+            "0.4"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "ratio",
+            "1.5"
+          ]
+        ]
+      },
+      "caption": "1 matlab wahi. 1.5 matlab dedh guna."
+    },
+    {
+      "title": "Clip: had ke baad inaam nahi",
+      "figure": {
+        "type": "lines",
+        "x": [
+          0.5,
+          0.8,
+          1,
+          1.2,
+          1.5,
+          2,
+          3
+        ],
+        "curves": [
+          {
+            "name": "bina clip",
+            "y": [
+              0.5,
+              0.8,
+              1,
+              1.2,
+              1.5,
+              2,
+              3
+            ]
+          },
+          {
+            "name": "PPO",
+            "y": [
+              0.5,
+              0.8,
+              1,
+              1.2,
+              1.2,
+              1.2,
+              1.2
+            ]
+          }
+        ],
+        "xLabel": "ratio",
+        "yLabel": "inaam",
+        "low": 0
+      },
+      "caption": "1.2 ke baad narangi line seedhi: aur badalne ka koi fayda nahi. Isliye model ruk jaata hai."
+    },
+    {
+      "title": "60 baar aazmaya",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "bina rok",
+          "PPO clip"
+        ],
+        "values": [
+          72,
+          95
+        ],
+        "highlight": 1
+      },
+      "caption": "Kitne % baar sabse achhe kaam par pahuncha. Data kam aur hilta hua tha."
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "Purani aadat se kuch khel"
+          },
+          {
+            "icons": [
+              "calculator"
+            ],
+            "join": "",
+            "text": "Har kaam ka advantage"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Usi data par kai baar seekho"
+          },
+          {
+            "icons": [
+              "lock"
+            ],
+            "join": "",
+            "text": "ratio 0.8-1.2 se bahar: ruko"
+          },
+          {
+            "icons": [
+              "note"
+            ],
+            "join": "",
+            "text": "Naya data, dobara"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "TRPO: bada bhai",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "TRPO",
+            "icon": "calculator",
+            "good": 0,
+            "lines": [
+              "had ka sakht hisaab",
+              "mushkil maths"
+            ]
+          },
+          {
+            "title": "PPO",
+            "icon": "scissors",
+            "good": 1,
+            "lines": [
+              "bas kaat do",
+              "aasaan, lagbhag utna hi achha"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "PPO kyun mashhoor?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "robot",
+              "text"
+            ],
+            "join": "arrow",
+            "text": "ChatGPT jaise model ko sikhane mein"
+          },
+          {
+            "icons": [
+              "robot",
+              "walk"
+            ],
+            "join": "arrow",
+            "text": "Robot ko chalne mein"
+          },
+          {
+            "icons": [
+              "dice",
+              "trophy"
+            ],
+            "join": "arrow",
+            "text": "Dota 2 ke champions ko haraya"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Clip dono taraf",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "advantage",
+          "had"
+        ],
+        "rows": [
+          [
+            "achha kaam (+)",
+            "1.2 se upar mat le jao"
+          ],
+          [
+            "bura kaam (-)",
+            "0.8 se neeche mat le jao"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "ratio = naya / purana",
+            "kitna badla"
+          ],
+          [
+            "kata = max(0.8, min(1.2, ratio))",
+            "had mein rakho"
+          ],
+          [
+            "inaam = min(ratio * adv, kata * adv)",
+            "chhota wala lo"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Chhote kadam",
+      "figure": {
+        "type": "trick",
+        "icon": "walk",
+        "say": "Aadat ek din mein mat badlo: 20% se zyada nahi!",
+        "parts": [
+          [
+            "PPO",
+            "Proximal: paas-paas raho"
+          ],
+          [
+            "ratio",
+            "kitna badla"
+          ],
+          [
+            "clip",
+            "0.8 se 1.2"
+          ],
+          [
+            "TRPO",
+            "wahi soch, mushkil maths"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "PPO mein clip kya rokta hai?",
+      "options": [
+        "Ek baar mein bahut bada badlaav",
+        "Inaam",
+        "Khel ki lambai"
+      ],
+      "why": "0.8 se 1.2 ke beech."
+    },
+    {
+      "text": "Purana chance 0.5, naya 0.6. ratio?",
+      "options": [
+        "1.2",
+        "0.1",
+        "0.83"
+      ],
+      "why": "0.6 / 0.5.",
+      "check": "round(0.6 / 0.5, 2)"
+    },
+    {
+      "text": "ratio 2 aur advantage 1. PPO ka inaam?",
+      "options": [
+        "1.2",
+        "2",
+        "0.8"
+      ],
+      "why": "1.2 par kat gaya.",
+      "check": "min(2 * 1, max(0.8, min(1.2, 2)) * 1)"
+    },
+    {
+      "text": "PPO aur TRPO mein?",
+      "options": [
+        "PPO aasaan, soch wahi",
+        "TRPO aasaan",
+        "Dono clustering hain"
+      ],
+      "why": "Dono chhote kadam rakhte hain."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Clip: ek had se zyada mat badlo",
+      "text": "ratio = naya chance / purana chance. PPO ise 0.8 se 1.2 ke beech rokta hai.",
+      "code": "def clip(x, neeche, upar):\n    return max(neeche, min(upar, x))\n\nadvantage = 1\nfor ratio in [0.5, 0.8, 1.0, 1.2, 1.5, 3.0]:\n    inaam = min(ratio * advantage, clip(ratio, 0.8, 1.2) * advantage)\n    print(\"ratio\", ratio, \"-> PPO ka inaam\", inaam)\nprint(\"1.2 ke baad aur badhne ka koi fayda nahi\")"
+    },
+    {
+      "id": "c2",
+      "title": "2. Bina clip aur clip ke saath",
+      "text": "Ek hi data par baar-baar seekho. Bina rok ke model ek hi kaam par kood padta hai.",
+      "code": "import math\nimport random\n\nraaz = [2, 5, 9]                                       # teen kaam ka average inaam\n\ndef chance(pasand):\n    e = [math.exp(p) for p in pasand]\n    return [x / sum(e) for x in e]\n\ndef seekho(rok, seed):\n    random.seed(seed)\n    pasand = [0.0, 0.0, 0.0]\n    for daur in range(15):\n        purana = chance(pasand)\n        khel = []\n        for _ in range(8):                             # thoda sa data\n            a = random.choices(range(3), weights=purana)[0]\n            khel.append((a, random.gauss(raaz[a], 7)))\n        aam = sum(r for _, r in khel) / len(khel)\n        for _ in range(20):                            # usi data par 20 baar seekho\n            for a, r in khel:\n                p = chance(pasand)\n                ratio, adv = p[a] / purana[a], r - aam\n                if rok and ((adv > 0 and ratio > 1.2) or (adv < 0 and ratio < 0.8)):\n                    continue                           # had aa gayi: ruk jao\n                for k in range(3):\n                    pasand[k] += 0.05 * adv * ratio * ((k == a) - p[k])\n    return chance(pasand)[2]                           # sabse achhe kaam ka chance\n\nfor rok in [False, True]:\n    sahi = [seekho(rok, s) for s in range(60)]\n    print(\"PPO clip\" if rok else \"Bina rok\", \"-> kitni baar sahi kaam par pahuncha:\", round(100 * sum(x > 0.5 for x in sahi) / 60), \"%\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Purana chance 0.4, naya 0.6, advantage 2. ratio nikalo, 0.8 se 1.2 mein clip karo, phir min(ratio x adv, clip x adv) answer mein rakho.",
+    "code": "purana, naya = 0.4, 0.6\nadv = 2\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "purana, naya = 0.4, 0.6\nadv = 2\n\nratio = naya / purana\nkata = max(0.8, min(1.2, ratio))\nanswer = min(ratio * adv, kata * adv)\nprint(answer)",
+    "hints": [
+      "Pehle `ratio = naya / purana`. Phir use 0.8 aur 1.2 ke beech roko. Dono mein se chhota lo.",
+      "`kata = max(0.8, min(1.2, ratio))`, phir `min(ratio * adv, ___ * adv)`"
+    ],
+    "success": "ratio 1.5 tha, par PPO ne 1.2 par rok diya: 2.4.",
+    "tolerance": 0.02,
+    "answer": 2.4
+  }
+}

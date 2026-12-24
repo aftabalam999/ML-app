@@ -1,0 +1,364 @@
+{
+  "id": 310,
+  "title": "Monte Carlo: poora khel khel kar seekho",
+  "cards": [
+    {
+      "title": "Naya shehar, naksha nahi",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Naksha kisi ne nahi diya"
+          },
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "Ghoomo, jahan bhi jao"
+          },
+          {
+            "icons": [
+              "note"
+            ],
+            "join": "",
+            "text": "Ghar aakar likho: din kaisa raha"
+          },
+          {
+            "icons": [
+              "calculator"
+            ],
+            "join": "",
+            "text": "Bahut dinon ka average nikaalo"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Bada farq: ab naksha nahi pata",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Pehle",
+            "icon": "table",
+            "good": 0,
+            "lines": [
+              "naksha pata tha",
+              "baithe-baithe hisaab"
+            ]
+          },
+          {
+            "title": "Ab",
+            "icon": "walk",
+            "good": 0,
+            "lines": [
+              "naksha nahi pata",
+              "khel kar hi pata chalega"
+            ]
+          }
+        ]
+      },
+      "caption": "Ise model-free seekhna kehte hain."
+    },
+    {
+      "title": "Ek khel, peeche se jodo",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "kadam",
+          "inaam",
+          "return G"
+        ],
+        "rows": [
+          [
+            "aakhri",
+            "10",
+            "10"
+          ],
+          [
+            "usse pehle",
+            "-1",
+            "-1 + 9 = 8"
+          ],
+          [
+            "shuruaat",
+            "-1",
+            "-1 + 7.2 = 6.2"
+          ]
+        ],
+        "mark": 2
+      },
+      "caption": "Khel khatam hone ke baad peeche chalte hue jodo. gamma = 0.9."
+    },
+    {
+      "title": "3000 khel ke baad",
+      "text": "Robot tukke se ghooma, isliye sab mol kharab hain.",
+      "figure": {
+        "type": "grid",
+        "map": [
+          "...G",
+          ".#.X",
+          "S..."
+        ],
+        "values": [
+          [
+            -7.8,
+            -5.7,
+            -1.6,
+            null
+          ],
+          [
+            -8.7,
+            null,
+            -7.2,
+            null
+          ],
+          [
+            -9.2,
+            -9.2,
+            -8.8,
+            -9.5
+          ]
+        ]
+      },
+      "caption": "Phir bhi khazane ke paas wala sabse achha (-1.6). Yeh 'tukka' plan ka sachcha mol hai."
+    },
+    {
+      "title": "Zyada khel, pakka andaza",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "5",
+          "50",
+          "500",
+          "sab"
+        ],
+        "values": [
+          4.4,
+          3.6,
+          0.4,
+          0
+        ]
+      },
+      "caption": "Andaza aakhri average se kitna door tha. Kam khel mein andaza bahut hilta hai."
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "Poora khel khelo"
+          },
+          {
+            "icons": [
+              "down"
+            ],
+            "join": "",
+            "text": "Peeche se return jodo"
+          },
+          {
+            "icons": [
+              "list"
+            ],
+            "join": "",
+            "text": "Har jagah ke return likho"
+          },
+          {
+            "icons": [
+              "calculator"
+            ],
+            "join": "",
+            "text": "Average = mol"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Bahut saare khel"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Kab achha, kab nahi?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Achha",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "naksha nahi chahiye",
+              "seedhi soch"
+            ]
+          },
+          {
+            "title": "Mushkil",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "khel khatam hona zaroori",
+              "dheere seekhta hai"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Pehli baar ya har baar?",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "tareeka",
+          "ek khel mein jagah do baar aaye"
+        ],
+        "rows": [
+          [
+            "first-visit",
+            "sirf pehli baar gino"
+          ],
+          [
+            "every-visit",
+            "har baar gino"
+          ]
+        ]
+      },
+      "caption": "Is lesson ka code every-visit hai. Dono sahi jawab tak pahunchte hain."
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "for jagah, inaam in reversed(kahani):",
+            "aakhir se peeche"
+          ],
+          [
+            "    G = inaam + gamma * G",
+            "return jodo"
+          ],
+          [
+            "    mile[jagah].append(G)",
+            "is jagah ki list mein"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Din ke ant mein diary",
+      "figure": {
+        "type": "trick",
+        "icon": "note",
+        "say": "Poora din jiyo, raat ko diary likho, mahine ka average nikaalo!",
+        "parts": [
+          [
+            "Monte Carlo",
+            "khel kar average"
+          ],
+          [
+            "poora khel",
+            "khatam hone tak ruko"
+          ],
+          [
+            "peeche se",
+            "G jodte aao"
+          ],
+          [
+            "diary",
+            "har jagah ki list"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Monte Carlo kab seekhta hai?",
+      "options": [
+        "Poora khel khatam hone ke baad",
+        "Har kadam par",
+        "Khel shuru hone se pehle"
+      ],
+      "why": "Return tabhi pata chalta hai."
+    },
+    {
+      "text": "Inaam -1 phir 10, gamma 0.9. Shuruaat ka return?",
+      "options": [
+        "8.0",
+        "9.0",
+        "11.0"
+      ],
+      "why": "-1 + 0.9 x 10.",
+      "check": "-1 + 0.9 * 10"
+    },
+    {
+      "text": "Model-free ka matlab?",
+      "options": [
+        "Naksha pata nahi, khel kar seekho",
+        "Robot muft hai",
+        "Koi inaam nahi"
+      ],
+      "why": "Duniya ke niyam pehle se nahi diye."
+    },
+    {
+      "text": "Zyada khel khelne par andaza?",
+      "options": [
+        "Pakka hota hai",
+        "Bigadta hai",
+        "Wahi rehta hai"
+      ],
+      "why": "Average sthir ho jaata hai."
+    }
+  ],
+  "data": {
+    "naksha": [
+      "...G",
+      ".#.X",
+      "S..."
+    ]
+  },
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Naksha nahi pata, bas khelo",
+      "text": "Bina plan ghoomo. Har khel ke baad dekho: is jagah se aakhir tak kitna mila?",
+      "code": "import random\nfrom mllab import chalo, kaam_sab, jagahein, shuru, dikhao\n\nrandom.seed(0)\ngamma = 0.9\n\ndef ek_khel():\n    jagah, khatam, kahani = shuru, False, []\n    while not khatam:\n        agli, inaam, khatam = chalo(jagah, random.choice(kaam_sab))\n        kahani.append((jagah, inaam))\n        jagah = agli\n    return kahani\n\nmile = {j: [] for j in jagahein}\nfor khel in range(3000):\n    G = 0\n    for jagah, inaam in reversed(ek_khel()):        # peeche se jodo\n        G = inaam + gamma * G\n        mile[jagah].append(G)\nV = {j: sum(m) / len(m) for j, m in mile.items()}\ndikhao(V)"
+    },
+    {
+      "id": "c2",
+      "title": "2. Zyada khel, pakka andaza",
+      "text": "Khazane ke bagal wali jagah (0, 2) ka andaza dekho.",
+      "code": "for n in [5, 50, 500, len(mile[(0, 2)])]:\n    print(n, \"baar ka average:\", round(sum(mile[(0, 2)][:n]) / len(mile[(0, 2)][:n]), 2))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Ek khel ke inaam the: -1, -1, 20. gamma = 0.9. Peeche se jod kar shuruaat ka return G nikalo aur answer mein rakho.",
+    "code": "inaam_list = [-1, -1, 20]\ngamma = 0.9\nG = 0\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "inaam_list = [-1, -1, 20]\ngamma = 0.9\nG = 0\n\nfor inaam in reversed(inaam_list):\n    G = inaam + gamma * G\nanswer = G\nprint(answer)",
+    "hints": [
+      "Aakhri inaam se shuru karke peeche aao. Har kadam: inaam + gamma x ab tak ka G.",
+      "`for inaam in reversed(inaam_list):` ke andar `G = inaam + gamma * ___`"
+    ],
+    "success": "20, phir -1 + 18 = 17, phir -1 + 15.3 = 14.3.",
+    "tolerance": 0.02,
+    "answer": 14.3
+  }
+}

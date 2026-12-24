@@ -1,0 +1,360 @@
+{
+  "id": 312,
+  "title": "SARSA: jo karoge usi se seekho",
+  "cards": [
+    {
+      "title": "Jo karoge, usi se seekho",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "Main yahan hoon, yeh kiya"
+          },
+          {
+            "icons": [
+              "gift"
+            ],
+            "join": "",
+            "text": "Yeh inaam mila"
+          },
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "Ab wahan hoon, wahan yeh KARUNGA"
+          },
+          {
+            "icons": [
+              "bulb"
+            ],
+            "join": "",
+            "text": "Usi agle kaam se seekha"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Naam mein hi formula",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "S A R S A",
+            "cells": [
+              "S",
+              "A",
+              "R",
+              "S",
+              "A"
+            ],
+            "tops": [
+              "yahan",
+              "kaam",
+              "inaam",
+              "wahan",
+              "agla"
+            ]
+          }
+        ]
+      },
+      "caption": "State, Action, Reward, State, Action. Paanch cheezein, ek seekh."
+    },
+    {
+      "title": "V se Q kyun?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "V",
+            "icon": "home",
+            "good": 0,
+            "lines": [
+              "jagah achhi hai",
+              "par kaun sa kaam? pata nahi"
+            ]
+          },
+          {
+            "title": "Q",
+            "icon": "walk",
+            "good": 1,
+            "lines": [
+              "har kaam ka mol",
+              "sabse bada chuno, bas"
+            ]
+          }
+        ]
+      },
+      "caption": "Naksha pata nahi, isliye kaam ka mol seedha yaad rakhte hain."
+    },
+    {
+      "title": "Q table: har khaane ke chaar number",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "(1, 2) se",
+          "seekha hua Q"
+        ],
+        "rows": [
+          [
+            "upar",
+            "8.0"
+          ],
+          [
+            "neeche",
+            "1.9"
+          ],
+          [
+            "baayein",
+            "4.2"
+          ],
+          [
+            "daayein (gaddha!)",
+            "-7.5"
+          ]
+        ]
+      },
+      "caption": "500 khel ke baad. Gaddhe wala kaam sabse bura, upar sabse achha."
+    },
+    {
+      "title": "Formula",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "Q naya",
+            "thoda sudhra"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "Q purana",
+            "jo socha"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "alpha x hairaani",
+            "nishana - purana"
+          ]
+        ]
+      },
+      "caption": "Nishana = inaam + gamma x Q(agla state, agla kaam)."
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "epsilon-greedy se kaam chuno"
+          },
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "Karo, inaam dekho"
+          },
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "Agla kaam bhi abhi chun lo"
+          },
+          {
+            "icons": [
+              "calculator"
+            ],
+            "join": "",
+            "text": "Usi ke Q se seekho"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Aage badho"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Seekha hua plan",
+      "figure": {
+        "type": "grid",
+        "map": [
+          "...G",
+          ".#.X",
+          "S..."
+        ],
+        "arrows": [
+          ">>> ",
+          "^ ^ ",
+          "^>^ "
+        ]
+      },
+      "caption": "Zyada tar teer sahi. (2, 3) par robot kam gaya, isliye wahan pakka nahi pata."
+    },
+    {
+      "title": "On-policy: apni aadat se",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person",
+              "person"
+            ],
+            "join": "arrow",
+            "text": "Apni hi chaal se seekho"
+          },
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "Tukke bhi apni aadat ka hissa hain"
+          }
+        ]
+      },
+      "caption": "SARSA apni asli chaal ka mol seekhta hai, tukke samet. Isse on-policy kehte hain."
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "a2 = chuno(s2)",
+            "agla kaam abhi chuno"
+          ],
+          [
+            "nishana = r + gamma * Q[(s2, a2)]",
+            "wahi jo sach mein karunga"
+          ],
+          [
+            "Q[(s, a)] += alpha * (nishana - Q[(s, a)])",
+            "thoda sudharo"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Naam hi formula",
+      "figure": {
+        "type": "trick",
+        "icon": "walk",
+        "say": "S-A-R-S-A: yahan, yeh kiya, yeh mila, wahan, yeh karunga!",
+        "parts": [
+          [
+            "S A",
+            "abhi aur kaam"
+          ],
+          [
+            "R",
+            "inaam"
+          ],
+          [
+            "S A",
+            "agla aur agla kaam"
+          ],
+          [
+            "on-policy",
+            "apni aadat se seekho"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "SARSA mein aakhri A kya hai?",
+      "options": [
+        "Agla kaam jo sach mein chuna",
+        "Sabse achha kaam",
+        "Average"
+      ],
+      "why": "Isliye on-policy."
+    },
+    {
+      "text": "Q(s, a) kya batata hai?",
+      "options": [
+        "Is jagah se yeh kaam kitna achha",
+        "Sirf jagah kitni achhi",
+        "Kitne kadam chale"
+      ],
+      "why": "Jagah + kaam ka mol."
+    },
+    {
+      "text": "Q ke chaar number 8, 2, 4, -7. Kaun sa kaam chunein?",
+      "options": [
+        "8 wala",
+        "-7 wala",
+        "4 wala"
+      ],
+      "why": "Sabse bada Q.",
+      "check": "str(max([8, 2, 4, -7])) + ' wala'"
+    },
+    {
+      "text": "On-policy ka matlab?",
+      "options": [
+        "Jo chaal chalte ho usi se seekhna",
+        "Kisi aur ko dekh kar seekhna",
+        "Bina khele seekhna"
+      ],
+      "why": "Tukke bhi us chaal ka hissa hain."
+    }
+  ],
+  "data": {
+    "naksha": [
+      "...G",
+      ".#.X",
+      "S..."
+    ]
+  },
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Paanch cheezein: S A R S A",
+      "text": "State, Action, Reward, agla State, agla Action. Naam yahin se bana.",
+      "code": "import random\nfrom mllab import chalo, kaam_sab, jagahein, shuru, dikhao\n\nrandom.seed(0)\ngamma, alpha, eps = 0.9, 0.5, 0.1\nQ = {(j, k): 0.0 for j in jagahein for k in kaam_sab}\n\ndef chuno(j):\n    if random.random() < eps:\n        return random.choice(kaam_sab)\n    return max(kaam_sab, key=lambda k: Q[(j, k)])\n\nfor khel in range(500):\n    s, khatam = shuru, False\n    a = chuno(s)\n    while not khatam:\n        s2, r, khatam = chalo(s, a)\n        a2 = None if khatam else chuno(s2)\n        nishana = r + (0 if khatam else gamma * Q[(s2, a2)])\n        Q[(s, a)] += alpha * (nishana - Q[(s, a)])\n        s, a = s2, a2\ndikhao({j: max(kaam_sab, key=lambda k: Q[(j, k)]) for j in jagahein})"
+    },
+    {
+      "id": "c2",
+      "title": "2. Ek jagah ke chaar number",
+      "text": "Q har kaam ka mol batata hai. Gaddhe ke paas (1, 2) dekho: daayein gaddha hai.",
+      "code": "for k in kaam_sab:\n    print(k, \"->\", round(Q[((1, 2), k)], 1))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Q(s,a) = 2, inaam -1, agla kaam jo sach mein chuna uska Q = 5, gamma 0.9, alpha 0.1. SARSA ka naya Q answer mein rakho.",
+    "code": "Q_purana = 2\ninaam = -1\nQ_agla_chuna = 5\ngamma, alpha = 0.9, 0.1\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "Q_purana = 2\ninaam = -1\nQ_agla_chuna = 5\ngamma, alpha = 0.9, 0.1\n\nnishana = inaam + gamma * Q_agla_chuna\nanswer = Q_purana + alpha * (nishana - Q_purana)\nprint(answer)",
+    "hints": [
+      "SARSA wahi Q leta hai jo kaam sach mein chuna gaya. Nishana banao, phir alpha jitna khisko.",
+      "`nishana = inaam + gamma * ___`, phir `Q_purana + alpha * (nishana - Q_purana)`"
+    ],
+    "success": "Nishana 3.5 tha, 10% khiske: 2.15.",
+    "tolerance": 0.01,
+    "answer": 2.15
+  }
+}

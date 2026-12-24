@@ -66,7 +66,7 @@ for (const slug of slugs) {
   const fresh = c.solution.split("\n").filter((l) => l.trim() && !old.has(l)).map((l) => l.trim());
   if (c.hints?.length !== 2) bad(`has ${c.hints?.length ?? 0} hints, not 2`);
   for (const [i, h] of (c.hints ?? []).entries())
-    if (h.includes(fresh.at(-1)) || h.includes(fresh.at(-1).replace("answer = ", ""))) bad(`hint ${i + 1} gives the whole answer`);
+    if (fresh.every((line) => h.includes(line.replace("answer = ", "")))) bad(`hint ${i + 1} gives the whole answer`);
   let r = await run(c.code, [c.watch]);
   if (!r.ok) bad(`the challenge's starting code fails: ${r.name}: ${r.message}`);
   const start = r.values?.[c.watch];

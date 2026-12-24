@@ -303,7 +303,7 @@ fun PcaPlay(f: Figure.Pca) = Column(Modifier.fillMaxWidth(), Arrangement.spacedB
 }
 
 @Composable
-private fun Tile(label: String, value: String, color: Color, background: Color, modifier: Modifier) =
+internal fun Tile(label: String, value: String, color: Color, background: Color, modifier: Modifier) =
     Column(modifier.clip(RoundedCornerShape(14.dp)).background(background).padding(horizontal = 12.dp, vertical = 8.dp)) {
         Text(label, color = color, style = MaterialTheme.typography.bodyMedium)
         Text(value, color = color, style = MaterialTheme.typography.titleLarge)
@@ -311,7 +311,7 @@ private fun Tile(label: String, value: String, color: Color, background: Color, 
 
 /** A slider that stops at whole numbers. */
 @Composable
-private fun Knob(text: String, name: String, value: Int, all: IntRange, onChange: (Int) -> Unit) = Column {
+internal fun Knob(text: String, name: String, value: Int, all: IntRange, onChange: (Int) -> Unit) = Column {
     Text(text, style = MaterialTheme.typography.labelLarge)
     Slider(value.toFloat(), { onChange(it.roundToInt()) }, Modifier.semantics { contentDescription = name; stateDescription = text }, valueRange = all.first.toFloat()..all.last.toFloat(), steps = all.last - all.first - 1)
 }

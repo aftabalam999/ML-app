@@ -1,0 +1,427 @@
+{
+  "id": 316,
+  "title": "n-step aur TD(lambda): kitna aage dekhein?",
+  "cards": [
+    {
+      "title": "Khabar kitni jaldi pahunche?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "Galli ke ant mein khazana mila"
+          },
+          {
+            "icons": [
+              "person"
+            ],
+            "join": "",
+            "text": "1-step: bas bagal wale ko bataya"
+          },
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "3-step: teen logon ko"
+          },
+          {
+            "icons": [
+              "city"
+            ],
+            "join": "",
+            "text": "Poora khel: sabko"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "1-step: ek khel, ek khaana",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.12,
+          0.5,
+          0.88
+        ]
+      },
+      "caption": "3 khel ke baad. Khabar sirf aakhri 3 khaanon tak."
+    },
+    {
+      "title": "3-step: teen guna tez",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "values": [
+          0,
+          0.12,
+          0.12,
+          0.12,
+          0.5,
+          0.5,
+          0.5,
+          0.88,
+          0.88,
+          0.88
+        ]
+      },
+      "caption": "Wahi 3 khel, par khabar 9 khaanon tak."
+    },
+    {
+      "title": "Beech ka raasta",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "tareeka",
+          "kitna aage dekhe"
+        ],
+        "rows": [
+          [
+            "TD (1-step)",
+            "1 kadam"
+          ],
+          [
+            "n-step",
+            "n kadam"
+          ],
+          [
+            "Monte Carlo",
+            "aakhir tak"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "n-step nishana",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "n inaam",
+            "jo sach mein mile"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "agla andaza",
+            "n kadam baad ka"
+          ]
+        ]
+      },
+      "caption": "Thoda asli, thoda andaza."
+    },
+    {
+      "title": "TD(lambda): pairon ke nishaan",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "Jahan se guzre, nishaan chhoda"
+          },
+          {
+            "icons": [
+              "down"
+            ],
+            "join": "",
+            "text": "Purane nishaan halke padte gaye"
+          },
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "Khazana mila"
+          },
+          {
+            "icons": [
+              "wave"
+            ],
+            "join": "",
+            "text": "Khabar sab nishaanon tak, taaze ko zyada"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Ek hi khel ke baad",
+      "figure": {
+        "type": "lines",
+        "x": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "curves": [
+          {
+            "name": "lambda 0",
+            "y": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.5
+            ]
+          },
+          {
+            "name": "lambda 0.8",
+            "y": [
+              0.07,
+              0.08,
+              0.1,
+              0.13,
+              0.16,
+              0.2,
+              0.26,
+              0.32,
+              0.4,
+              0.5
+            ]
+          },
+          {
+            "name": "lambda 1",
+            "y": [
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5
+            ]
+          }
+        ],
+        "xLabel": "galli ka khaana",
+        "yLabel": "mol",
+        "low": 0
+      },
+      "caption": "0: sirf aakhri khaana. 1: sab barabar. 0.8: paas wale zyada, door wale kam."
+    },
+    {
+      "title": "lambda kitna?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "0",
+            "icon": "person",
+            "good": 0,
+            "lines": [
+              "bas ek kadam",
+              "TD(0)"
+            ]
+          },
+          {
+            "title": "0.8 - 0.95",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "aam taur par achha"
+            ]
+          },
+          {
+            "title": "1",
+            "icon": "city",
+            "good": 0,
+            "lines": [
+              "poora khel",
+              "Monte Carlo jaisa"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kahan kaam aata hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "dice",
+              "trophy"
+            ],
+            "join": "arrow",
+            "text": "TD-Gammon (1990s): backgammon mein duniya ke behtareen khiladiyon ke kareeb"
+          },
+          {
+            "icons": [
+              "robot",
+              "walk"
+            ],
+            "join": "arrow",
+            "text": "Aaj PPO mein bhi: GAE"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "nishaan = [lam * x for x in nishaan]",
+            "purane nishaan halke"
+          ],
+          [
+            "nishaan[s] += 1",
+            "yahan taaza nishaan"
+          ],
+          [
+            "V[j] += alpha * hairaani * nishaan[j]",
+            "khabar nishaan ke hisaab se"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Pairon ke nishaan",
+      "figure": {
+        "type": "trick",
+        "icon": "walk",
+        "say": "Jahan se guzre wahan nishaan, taaza nishaan zyada seekhe!",
+        "parts": [
+          [
+            "n-step",
+            "n kadam ruk kar seekho"
+          ],
+          [
+            "lambda",
+            "nishaan kitni der tike"
+          ],
+          [
+            "0",
+            "TD"
+          ],
+          [
+            "1",
+            "Monte Carlo"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "lambda = 0 kis jaisa hai?",
+      "options": [
+        "1-step TD",
+        "Monte Carlo",
+        "K-Means"
+      ],
+      "why": "Bas abhi ka kadam seekhta hai."
+    },
+    {
+      "text": "lambda = 1 kis jaisa hai?",
+      "options": [
+        "Monte Carlo",
+        "1-step TD",
+        "Tukka"
+      ],
+      "why": "Nishaan halke padte hi nahi."
+    },
+    {
+      "text": "n-step ka fayda?",
+      "options": [
+        "Khabar tez phailti hai",
+        "Inaam badh jaata hai",
+        "Naksha mil jaata hai"
+      ],
+      "why": "n khaane ek saath seekhte hain."
+    },
+    {
+      "text": "Eligibility trace kya hai?",
+      "options": [
+        "Kahan se guzre, uska halka padta nishaan",
+        "Naksha",
+        "Inaam ki list"
+      ],
+      "why": "Taaza nishaan zyada gehra."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Ek kadam, kai kadam",
+      "text": "Lambi galli, aakhir mein +1. Zyada kadam dekho toh khabar jaldi peeche pahunchti hai.",
+      "code": "def seekho(n, khel, lambai=10, alpha=0.5):\n    V = [0.0] * (lambai + 1)\n    for _ in range(khel):\n        for s in range(lambai):                               # seedha chalte jao\n            aage = min(s + n, lambai)\n            nishana = 1 if aage == lambai else V[aage]        # n kadam aage ka andaza\n            V[s] += alpha * (nishana - V[s])\n    return V[:lambai]\n\nfor n in [1, 3, 10]:\n    print(n, \"kadam:\", [round(v, 2) for v in seekho(n, khel=3)])"
+    },
+    {
+      "id": "c2",
+      "title": "2. TD(lambda): pairon ke nishaan",
+      "text": "Jahan se abhi guzre wahan nishaan gehra. Khabar sab nishaanon tak jaati hai.",
+      "code": "def lam_seekho(lam, khel, lambai=10, alpha=0.5):\n    V = [0.0] * (lambai + 1)\n    for _ in range(khel):\n        nishaan = [0.0] * lambai\n        for s in range(lambai):\n            inaam = 1 if s + 1 == lambai else 0\n            hairaani = inaam + (V[s + 1] if s + 1 < lambai else 0) - V[s]\n            nishaan = [lam * x for x in nishaan]              # purane nishaan halke\n            nishaan[s] += 1\n            for j in range(lambai):\n                V[j] += alpha * hairaani * nishaan[j]\n    return V[:lambai]\n\nfor lam in [0, 0.8, 1]:\n    print(\"lambda\", lam, [round(v, 2) for v in lam_seekho(lam, khel=1)])"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "3-step nishana: teen inaam 1, 0, 2 aur uske baad ki jagah ka andaza 10. gamma = 0.5. Nishana answer mein rakho.",
+    "code": "inaam = [1, 0, 2]\nV_aage = 10\ngamma = 0.5\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "inaam = [1, 0, 2]\nV_aage = 10\ngamma = 0.5\n\nanswer = sum(r * gamma ** k for k, r in enumerate(inaam)) + gamma ** 3 * V_aage\nprint(answer)",
+    "hints": [
+      "Teen inaam gamma ke saath jodo, phir teen kadam aage ka andaza bhi.",
+      "`sum(r * gamma ** k for k, r in enumerate(inaam)) + gamma ** ___ * V_aage`"
+    ],
+    "success": "1 + 0 + 0.5 + 1.25 = 2.75.",
+    "tolerance": 0.02,
+    "answer": 2.75
+  }
+}

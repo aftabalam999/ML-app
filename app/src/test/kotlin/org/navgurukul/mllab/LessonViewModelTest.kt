@@ -54,6 +54,21 @@ class LessonViewModelTest {
         assertEquals(vm.catalog.tracks[1].lessons[3], vm.next)
     }
 
+    @Test fun aTrackIsDoneOnlyWhenEveryLessonIs() {
+        val track = vm.catalog.tracks[0]
+        fun withDone(ids: List<Int>) = LessonViewModel(RuntimeEnvironment.getApplication().also { it.getSharedPreferences("progress", 0).edit().putStringSet("done", ids.map { id -> id.toString() }.toSet()).commit() }).also { it.open(track.lessons.last()) }
+        assertTrue("the last lesson alone is not the track", !withDone(listOf(track.lessons.last().id)).trackDone)
+        assertTrue(withDone(track.lessons.map { it.id }).trackDone)
+    }
+
+    @Test fun eachStepKeepsItsPlaceUntilAnotherLessonOpens() {
+        val padho = vm.place("READ")
+        assertTrue(padho !== vm.place("RUN"))
+        assertTrue(padho === vm.place("READ"))
+        vm.open(vm.catalog.tracks[0].lessons[0])
+        assertTrue(padho !== vm.place("READ"))
+    }
+
     @Test fun helpOpensOneStepAtATimeAndClosesWithTheLesson() {
         assertEquals(0, vm.helpOpen)
         repeat(5) { vm.openHelp() }

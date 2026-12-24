@@ -445,7 +445,7 @@
       "Isme model, `X`, `y` aur `cv=5` jaate hain. Model hai `KNeighborsRegressor(n_neighbors=5)`. Aakhir mein `.mean()` lagao."
     ],
     "success": "Paanch imtihaanon ka average ek imtihaan se zyada bharosemand hai.",
-    "tolerance": 0.005,
+    "tolerance": 0.002,
     "answer": 0.899421
   }
 }

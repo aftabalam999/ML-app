@@ -341,7 +341,7 @@
       "Pipeline: `make_pipeline(StandardScaler(), LinearRegression())`. Use `X_train, y_train` par fit karo. Naya ghar: `[[1800, ___, ___]]`"
     ],
     "success": "Tumne data se lekar andaze tak poora regression project khud banaya.",
-    "tolerance": 1,
+    "tolerance": 0.05,
     "answer": 74.117288
   }
 }

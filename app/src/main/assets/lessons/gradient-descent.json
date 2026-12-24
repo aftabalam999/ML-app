@@ -553,7 +553,7 @@
       "`train` ka pehla number steps hai aur doosra learning rate. Abhi steps sirf 1 hain; sawaal mein kitne maange hain?"
     ],
     "success": "Yeh wahi slope hai jo scikit-learn ka LinearRegression nikalta hai.",
-    "tolerance": 0.05,
+    "tolerance": 0.001,
     "answer": 9.800002
   }
 }

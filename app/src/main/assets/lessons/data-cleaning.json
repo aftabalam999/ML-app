@@ -380,18 +380,18 @@
     }
   ],
   "challenge": {
-    "id": "challenge",
+    "id": "challenge-2",
     "title": "Ab tumhari baari",
     "text": "Marks ke is column mein ek value khaali hai. Use median se bharo, aur bhari hui value answer mein rakho.",
-    "code": "import numpy as np\nfrom sklearn.impute import SimpleImputer\n\nmarks = np.array([[40], [55], [np.nan], [90], [65]])\nanswer = 0\nprint(answer)",
+    "code": "import numpy as np\nfrom sklearn.impute import SimpleImputer\n\nmarks = np.array([[40], [50], [np.nan], [90], [65]])\nanswer = 0\nprint(answer)",
     "watch": "answer",
-    "solution": "import numpy as np\nfrom sklearn.impute import SimpleImputer\n\nmarks = np.array([[40], [55], [np.nan], [90], [65]])\nfilled = SimpleImputer(strategy=\"median\").fit_transform(marks)\nanswer = filled[2, 0]\nprint(answer)",
+    "solution": "import numpy as np\nfrom sklearn.impute import SimpleImputer\n\nmarks = np.array([[40], [50], [np.nan], [90], [65]])\nfilled = SimpleImputer(strategy=\"median\").fit_transform(marks)\nanswer = filled[2, 0]\nprint(answer)",
     "hints": [
       "`SimpleImputer` khaali jagah bharta hai. Use batana padta hai ki median se bharna hai.",
       "`strategy=\"median\"` do, phir `.fit_transform(marks)` lagao. Khaali value teesri row mein thi, yaani `[2, 0]` par."
     ],
-    "success": "Khaali jagah par median 60 aaya.",
+    "success": "Khaali jagah par median 57.5 aaya.",
     "tolerance": 0.5,
-    "answer": 60
+    "answer": 57.5
   }
 }

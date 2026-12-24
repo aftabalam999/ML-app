@@ -9,6 +9,9 @@ import java.io.IOException
 import java.io.InputStream
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.concurrent.LinkedBlockingQueue
+import java.util.concurrent.TimeUnit
+import kotlin.concurrent.thread
 
 /** A newer version of the app, as described by update.json in the repo. */
 data class Update(val versionCode: Int, val versionName: String, val apk: String, val sha256: String, val size: Long, val notes: String)
@@ -24,6 +27,9 @@ class Updater(
     /** Addresses of update.json, best first. */
     private val urls: List<String> = BuildConfig.UPDATE_URLS.split(' ').filter { it.isNotEmpty() },
     private val current: Int = BuildConfig.VERSION_CODE,
+    /** How long to wait for one address before asking the next as well, and for all of them together. */
+    private val patienceMs: Long = 4_000,
+    private val limitMs: Long = 20_000,
     private val open: (String) -> InputStream = ::httpGet,
 ) {
     private val file = File(context.cacheDir, "updates/ML-Lab.apk")
@@ -36,10 +42,30 @@ class Updater(
         data object Unreachable : Result
     }
 
-    /** Blocking. Asks each address in turn until one answers. */
+    /** Blocking, but never longer than [limitMs]: one dead address can hold a connection for minutes. */
+    private fun ask(): Update? {
+        val found = LinkedBlockingQueue<List<Update>>() // one entry per answer, empty when it was of no use
+        val end = System.nanoTime() + limitMs * 1_000_000
+        var asked = 0
+        var waiting = 0
+        while (true) {
+            if (asked < urls.size) {
+                val url = urls[asked++]
+                waiting++
+                thread(isDaemon = true) { found.put(listOfNotNull(runCatching { parse(open(url).bufferedReader().use { it.readText() }) }.getOrNull())) }
+            } else if (waiting == 0) return null
+            val left = (end - System.nanoTime()) / 1_000_000
+            val answer = found.poll(if (asked < urls.size) minOf(patienceMs, left) else left, TimeUnit.MILLISECONDS)
+            if (answer != null) {
+                waiting--
+                answer.firstOrNull()?.let { return it }
+            } else if (System.nanoTime() >= end) return null
+        }
+    }
+
+    /** Blocking. Asks the first address, and the others if it fails or is slow. */
     fun check(): Result {
-        val update = urls.firstNotNullOfOrNull { url -> runCatching { parse(open(url).bufferedReader().use { it.readText() }) }.getOrNull() }
-            ?: return if (urls.isEmpty()) Result.UpToDate else Result.Unreachable
+        val update = ask() ?: return if (urls.isEmpty()) Result.UpToDate else Result.Unreachable
         if (update.versionCode > current) return Result.Newer(update)
         file.delete() // an old download is of no use now
         return Result.UpToDate

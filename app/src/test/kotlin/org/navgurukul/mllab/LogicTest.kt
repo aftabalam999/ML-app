@@ -233,6 +233,7 @@ class LogicTest {
         assertEquals(Edit("    a\n    ", 10), tidyTyping("    a", "    a\n", 6))
         assertEquals(Edit("\"a\"", 3), tidyTyping("“a", "“a”", 3))
         assertEquals(Edit("ab", 1), tidyTyping("a\nb", "ab", 1))
+        assertEquals("pasted from a chat app", Edit("a = 1", 5), tidyTyping("", "a\u00A0= 1", 5))
     }
 
     @Test fun highlightFindsWordsNotParts() {
@@ -241,6 +242,6 @@ class LogicTest {
 
     @Test fun commonErrorsHaveHelp() {
         val fallback = errorHelp("Whatever", "")
-        listOf("NameError", "SyntaxError", "IndentationError", "TypeError", "ModuleNotFoundError", "NotFittedError").forEach { assertTrue(errorHelp(it, "") != fallback) }
+        listOf("UnboundLocalError", "RecursionError", "FileNotFoundError", "OverflowError", "LinAlgError", "NameError", "SyntaxError", "IndentationError", "TypeError", "ModuleNotFoundError", "NotFittedError").forEach { assertTrue(errorHelp(it, "") != fallback) }
     }
 }

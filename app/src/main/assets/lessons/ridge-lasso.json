@@ -276,7 +276,7 @@
         "type": "code",
         "rows": [
           [
-            "ridge = Ridge(alpha=1.0).fit(X, y)",
+            "ridge = Ridge(alpha=5.0).fit(X, y)",
             "coefficients dabao"
           ],
           [
@@ -366,18 +366,18 @@
     }
   ],
   "challenge": {
-    "id": "challenge",
+    "id": "challenge-2",
     "title": "Ab tumhari baari",
-    "text": "Lasso(alpha=0.5) ne kitne features ka coefficient 0 kar diya? Ginti answer mein rakho.",
-    "code": "import numpy as np\nfrom sklearn.linear_model import Lasso\n\nrng = np.random.default_rng(1)\nX = rng.normal(size=(12, 6))\ny = 5 * X[:, 0] + rng.normal(scale=1.0, size=12)\nlasso = Lasso(alpha=0.5).fit(X, y)\n\nanswer = 0\nprint(answer)",
+    "text": "Saza halki karo: Lasso(alpha=0.1). Ab kitne features ka coefficient 0 hua? Ginti answer mein rakho.",
+    "code": "import numpy as np\nfrom sklearn.linear_model import Lasso\n\nrng = np.random.default_rng(1)\nX = rng.normal(size=(12, 6))\ny = 5 * X[:, 0] + rng.normal(scale=1.0, size=12)\n\nanswer = 0\nprint(answer)",
     "watch": "answer",
-    "solution": "import numpy as np\nfrom sklearn.linear_model import Lasso\n\nrng = np.random.default_rng(1)\nX = rng.normal(size=(12, 6))\ny = 5 * X[:, 0] + rng.normal(scale=1.0, size=12)\nlasso = Lasso(alpha=0.5).fit(X, y)\n\nanswer = sum(lasso.coef_ == 0)\nprint(answer)",
+    "solution": "import numpy as np\nfrom sklearn.linear_model import Lasso\n\nrng = np.random.default_rng(1)\nX = rng.normal(size=(12, 6))\ny = 5 * X[:, 0] + rng.normal(scale=1.0, size=12)\n\nlasso = Lasso(alpha=0.1).fit(X, y)\nanswer = sum(lasso.coef_ == 0)\nprint(answer)",
     "hints": [
-      "Lasso ke saare coefficients `lasso.coef_` mein hain. Unme se kitne 0 hain, yeh ginna hai.",
-      "`lasso.coef_ == 0` har coefficient ke liye True ya False deta hai. `sum(___)` True ko 1 ginta hai."
+      "Pehle `Lasso` ko naye alpha ke saath `fit` karo, phir gino kitne coefficients 0 hain.",
+      "`lasso = Lasso(alpha=___).fit(X, y)`. Phir `sum(lasso.coef_ == ___)`"
     ],
-    "success": "Lasso ne shor wale features ko hata diya aur kaam ka feature rakha.",
+    "success": "Saza halki thi, isliye sirf 2 features bahar hue. alpha 0.5 par 5 hue the.",
     "tolerance": 0.5,
-    "answer": 5
+    "answer": 2
   }
 }

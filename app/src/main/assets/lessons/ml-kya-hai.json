@@ -372,7 +372,7 @@
       "Input do bracket ke andar jaata hai, jaise `hours` mein hai. Ab bharo: `model.predict([[___]])`"
     ],
     "success": "Model ne data se rule seekha aur naye sawaal ka jawab diya.",
-    "tolerance": 0.5,
+    "tolerance": 0.1,
     "answer": 99.6
   }
 }

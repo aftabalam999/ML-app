@@ -1,6 +1,5 @@
 package org.navgurukul.mllab
 
-import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -93,8 +92,8 @@ fun LessonScreen(vm: LessonViewModel) {
             if (graph) chart(Modifier.height(200.dp))
         }
         PillTabs(steps.map { it.label }, step, ::go)
-        // Each step starts at its top: a new step must not open half scrolled.
-        val scroll = remember(vm.lesson.id, step) { ScrollState(0) }
+        // Each step has a place of its own: a new one opens at its top, one seen before where it was left.
+        val scroll = vm.place(steps[step].name)
         Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(scroll).padding(16.dp), Arrangement.spacedBy(14.dp)) {
             when (steps[step]) {
                 Step.SEE -> Panel { See(vm) }
@@ -102,7 +101,7 @@ fun LessonScreen(vm: LessonViewModel) {
                 Step.READ -> {
                     // A dozen pictures at once would hold up a slow phone: the first few come now, the rest one per frame.
                     val cards = vm.lesson.cards
-                    var ready by remember(vm.lesson.id) { mutableIntStateOf(3) }
+                    var ready by remember(vm.lesson.id) { mutableIntStateOf(if (scroll.value > 0) cards.size else 3) }
                     LaunchedEffect(vm.lesson.id) { while (ready < cards.size) withFrameNanos { ready++ } }
                     cards.take(ready).forEachIndexed { i, card -> CardView(card, Ink.tints[i % Ink.tints.size]) }
                     MainButton(if (points != null) "Ab graph ke saath khelo" else "Ab chhota quiz") { go(step + 1) }
@@ -124,7 +123,7 @@ fun LessonScreen(vm: LessonViewModel) {
                             vm.newStreak?.let { NewStreakCard(it) }
                             val next = vm.next
                             if (next != null) MainButton("Agla lesson: ${next.title}") { vm.open(next) }
-                            else MainButton("Yeh track poora hua!") { vm.back() }
+                            else MainButton(if (vm.trackDone) "Yeh track poora hua!" else "Baaki lessons dekho") { vm.back() }
                         }
                         false -> Feedback("Abhi nahi.", if (vm.helpOpen > challenge.hints.size) "Apna code neeche wale jawab se milao." else "Code ek baar phir dekho. Atak gaye ho toh neeche se hint kholo.", Ink.miss, Ink.missSoft)
                         null -> {}

@@ -276,6 +276,31 @@
       }
     },
     {
+      "title": "range aur ek line wala loop",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "likho",
+          "kya milta hai"
+        ],
+        "rows": [
+          [
+            "range(1, 4)",
+            "1, 2, 3 (4 nahi)"
+          ],
+          [
+            "[p * 2 for p in [22, 27]]",
+            "[44, 54]"
+          ],
+          [
+            "[[s] for s in [500, 700]]",
+            "[[500], [700]]"
+          ]
+        ]
+      },
+      "caption": "Aakhri do loop ek hi line mein nayi list banate hain."
+    },
+    {
       "title": "Yaad rakho",
       "points": [
         "Index 0 se shuru hota hai.",

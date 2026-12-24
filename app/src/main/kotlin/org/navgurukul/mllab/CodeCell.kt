@@ -123,7 +123,11 @@ fun CodeCell(vm: LessonViewModel, cell: Cell) {
                 Button({ vm.run(cell) }, enabled = vm.runningCell == null && vm.labState !is LabState.Downloading) { Text("Run") }
             }
             TextButton({ if (value.text == cell.code) reset() else askReset = true }, enabled = !running) { Text("Reset") }
+            val lab = vm.labState
             val note = when {
+                // Run is off meanwhile, and the progress bar may be scrolled away.
+                lab is LabState.Downloading -> "Python download ho raha hai: ${mb(lab.bytes)} / ${mb(vm.lab.totalBytes)} MB"
+                lab is LabState.NotDownloaded && vm.problem != null -> "Python download nahi hua. Run dabakar dobara try karo."
                 running && vm.labState != LabState.Ready -> "Python shuru ho raha hai..."
                 running && vm.loadingPackage -> "Library khul rahi hai..."
                 running -> "Chal raha hai..."

@@ -6,6 +6,7 @@ import android.content.Context
 import android.os.Build
 import android.os.SystemClock
 import android.webkit.WebView
+import androidx.compose.foundation.ScrollState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
@@ -58,6 +59,8 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     var done by mutableStateOf(progress.getStringSet("done", emptySet())!!.mapNotNull { it.toIntOrNull() }.toSet())
         private set
     val next get() = catalog.after(lesson)
+    /** Every lesson of the open lesson's track is solved, not just its last one. */
+    val trackDone get() = catalog.trackOf(lesson).lessons.all { it.id in done }
 
     /** Id of the lesson opened last, or -1. */
     private var last by mutableIntStateOf(progress.getInt("last", -1))
@@ -138,6 +141,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         finish()
         waiting = null
         ran.clear()
+        places.clear()
         this.lesson = lesson
         quiz = QuizRun(lesson.quiz)
         step = if (lesson.id in done) null else progress.getString("step/${lesson.id}", null)
@@ -159,6 +163,9 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     /** Name of the open lesson's step, or null for its first. Saved, so an unfinished lesson opens where it was left. */
     var step by mutableStateOf<String?>(null)
         private set
+    /** How far each step of the open lesson is scrolled, so a look at another step does not lose the place. */
+    private val places = mutableMapOf<String, ScrollState>()
+    fun place(step: String) = places.getOrPut(step) { ScrollState(0) }
     fun moveTo(step: String) {
         this.step = step
         progress.edit().putString("step/${lesson.id}", step).apply()

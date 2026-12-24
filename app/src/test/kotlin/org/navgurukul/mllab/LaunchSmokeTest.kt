@@ -12,6 +12,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -77,6 +78,10 @@ class LaunchSmokeTest {
         rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         rule.onNodeWithText("Supervised Learning").performScrollTo().performClick()
         shot("0-lessons")
+        // The list keeps its place while a lesson is open: the last lesson is still in view on the way back.
+        rule.onNodeWithText("Project 2: pass hoga ya nahi?").performScrollTo().performClick()
+        rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        rule.onNodeWithText("Project 2: pass hoga ya nahi?").assertIsDisplayed()
         rule.onNodeWithText("Linear regression").performScrollTo().performClick()
         rule.onNodeWithText("Linear regression").assertIsDisplayed()
         shot("0-cards")
@@ -99,5 +104,10 @@ class LaunchSmokeTest {
         rule.onNodeWithText("Karo").performClick()
         rule.onNodeWithText("Ab tumhari baari").assertIsDisplayed()
         shot("5-khud-karo")
+    }
+
+    @Test @Config(qualifiers = "+night") fun theClockStaysReadableInDarkMode() = rule.runOnUiThread {
+        val window = rule.activity.window
+        assertTrue("dark icons on the light page", androidx.core.view.WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars)
     }
 }

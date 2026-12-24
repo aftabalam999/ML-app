@@ -3,8 +3,59 @@
   "title": "Polynomial regression: tedhi line",
   "cards": [
     {
+      "title": "Brake lagao, gaadi kahan rukegi?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "car",
+              "road"
+            ],
+            "join": "arrow",
+            "text": "Dheere chalo: turant ruk gayi"
+          },
+          {
+            "icons": [
+              "speed",
+              "road"
+            ],
+            "join": "arrow",
+            "text": "Speed double ki"
+          },
+          {
+            "icons": [
+              "warning",
+              "road"
+            ],
+            "join": "arrow",
+            "text": "Doori double nahi, usse kahin zyada"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "20 se 40, 40 se 80",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "20 km/h",
+          "40 km/h",
+          "80 km/h"
+        ],
+        "values": [
+          8,
+          26,
+          97
+        ],
+        "highlight": 2
+      },
+      "caption": "Speed double hui toh rukne ki doori kareeb 3 se 4 guna ho gayi. Yeh seedhi line nahi hai."
+    },
+    {
       "title": "Har data seedha nahi hota",
-      "text": "Gaadi ki speed badhne par rukne ki doori seedhi nahi, tezi se badhti hai. Seedhi line aise data ko theek se nahi pakad pati.",
+      "text": "Rukne ki doori tezi se badhti hai. Seedhi line use nahi pakad pati.",
       "figure": {
         "type": "scatter",
         "x": [
@@ -34,8 +85,39 @@
       "caption": "Seedhi line beech mein theek hai, par kinaron par galat. 10 km/h par iska andaza -6.8 metre hai, jo ho hi nahi sakta."
     },
     {
+      "title": "Galti dekho",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80
+        ],
+        "y": [
+          3,
+          8,
+          16,
+          26,
+          40,
+          56,
+          75,
+          97
+        ],
+        "xLabel": "speed (km/h)",
+        "yLabel": "doori (m)",
+        "fit": "line",
+        "misses": "miss"
+      },
+      "caption": "Kinaron par line neeche, beech mein upar. Galtiyon mein pattern ho toh samjho line seedhi nahi honi chahiye."
+    },
+    {
       "title": "Square jod do, line tedhi ho gayi",
-      "text": "Hum speed ka square ek naye feature ki tarah jod dete hain. Model wahi linear regression hai, par ab uske paas do features hain, aur woh tedhi line bana sakta hai.",
+      "text": "Speed ka square naya feature bana. Model wahi, line tedhi.",
       "figure": {
         "type": "scatter",
         "x": [
@@ -65,6 +147,34 @@
       "caption": "Ab line dots ke upar se guzar rahi hai."
     },
     {
+      "title": "Formula mein sirf ek tukda naya",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "a",
+            "shuruaat"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "b x speed",
+            "seedha hissa"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "c x speed x speed",
+            "modne wala hissa"
+          ]
+        ]
+      }
+    },
+    {
       "title": "Naya feature kaisa dikhta hai",
       "figure": {
         "type": "table",
@@ -90,6 +200,50 @@
       "caption": "PolynomialFeatures yeh column khud bana deta hai."
     },
     {
+      "title": "Degree matlab kitne mod",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Degree 1",
+            "icon": "flat",
+            "good": 0,
+            "lines": [
+              "seedhi line",
+              "koi mod nahi"
+            ]
+          },
+          {
+            "title": "Degree 2",
+            "icon": "up",
+            "good": 0,
+            "lines": [
+              "ek mod",
+              "katori jaisi"
+            ]
+          },
+          {
+            "title": "Degree 3",
+            "icon": "wave",
+            "good": 0,
+            "lines": [
+              "do mod",
+              "S jaisi"
+            ]
+          },
+          {
+            "title": "Degree 9",
+            "icon": "warning",
+            "good": -1,
+            "lines": [
+              "bahut saare mod",
+              "ratne ka khatra"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "title": "Kaun behtar?",
       "figure": {
         "type": "bars",
@@ -108,6 +262,52 @@
         "degree 2 matlab square tak, degree 3 matlab cube tak.",
         "Degree bahut badhane par model ratne lagta hai. Yeh 'overfitting' wale lesson mein dekhenge."
       ]
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "poly = PolynomialFeatures(degree=2, include_bias=False)",
+            "square banane wali machine"
+          ],
+          [
+            "X2 = poly.fit_transform(X)",
+            "speed ke saath speed ka square"
+          ],
+          [
+            "model.fit(X2, y)",
+            "wahi purana linear regression"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Seedhi scale ya lacheela taar",
+      "figure": {
+        "type": "trick",
+        "icon": "ruler",
+        "say": "Degree 1 lohe ki scale, degree 2 lacheela taar: jitna data mude, utna hi modo!",
+        "parts": [
+          [
+            "degree 1",
+            "scale: seedhi"
+          ],
+          [
+            "degree 2",
+            "taar: ek mod"
+          ],
+          [
+            "square",
+            "naya column, wahi model"
+          ],
+          [
+            "zyada degree",
+            "taar uljh jaata hai: ratna"
+          ]
+        ]
+      }
     }
   ],
   "quiz": [

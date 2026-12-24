@@ -3,8 +3,47 @@
   "title": "Project 1: ghar ki keemat",
   "cards": [
     {
+      "title": "Tum ab data scientist ho",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "home",
+              "rupee"
+            ],
+            "join": "arrow",
+            "text": "Kaam: ghar ki keemat batao"
+          },
+          {
+            "icons": [
+              "table"
+            ],
+            "join": "",
+            "text": "80 gharon ka data mila"
+          },
+          {
+            "icons": [
+              "robot",
+              "robot"
+            ],
+            "join": "",
+            "text": "Do models banaye"
+          },
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "Jo test mein jeeta, wahi chuna"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
       "title": "Sab kuch ek saath",
-      "text": "Is project mein tum 80 gharon ke data se keemat batane wala model banaoge. Kadam wahi hain jo har ML project mein hote hain.",
+      "text": "80 gharon ka data. Kadam wahi jo har ML project mein hote hain.",
       "figure": {
         "type": "flow",
         "steps": [
@@ -45,13 +84,93 @@
       "caption": "80 ghar, 3 features. Upar pehla ghar hai."
     },
     {
+      "title": "80 ghar kaise bante",
+      "figure": {
+        "type": "crowd",
+        "icon": "home",
+        "groups": [
+          [
+            "60",
+            "train"
+          ],
+          [
+            "20",
+            "test"
+          ]
+        ]
+      }
+    },
+    {
       "title": "Pipeline",
-      "text": "Pipeline scaling aur model ko ek saath baandh deta hai, taaki scaler sirf train data par fit ho.",
+      "text": "Scaling aur model ek saath bandhe: scaler sirf train se seekhta hai.",
       "figure": {
         "type": "flow",
         "steps": [
           "StandardScaler",
           "LinearRegression"
+        ]
+      }
+    },
+    {
+      "title": "Pipeline ek assembly line hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "home"
+            ],
+            "join": "",
+            "text": "Ghar andar aaya"
+          },
+          {
+            "icons": [
+              "ruler"
+            ],
+            "join": "",
+            "text": "Scaler ne ek naap par kiya"
+          },
+          {
+            "icons": [
+              "robot"
+            ],
+            "join": "",
+            "text": "Model ne andaza lagaya"
+          },
+          {
+            "icons": [
+              "rupee"
+            ],
+            "join": "",
+            "text": "Keemat bahar"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Bina pipeline ki galti",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Pehle scale, phir baanto",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "scaler ne test dekh liya",
+              "paper leak!"
+            ]
+          },
+          {
+            "title": "Baanto, phir pipeline",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "scaler sirf train dekhe",
+              "exam eemaandaar"
+            ]
+          }
         ]
       }
     },
@@ -74,6 +193,87 @@
         "Bada model hamesha behtar nahi hota.",
         "Data seedha ho toh seedha model kaafi hai."
       ]
+    },
+    {
+      "title": "3.03 ka matlab",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "target"
+            ],
+            "join": "",
+            "text": "Andaza average 3 lakh idhar-udhar"
+          },
+          {
+            "icons": [
+              "home",
+              "question"
+            ],
+            "join": "arrow",
+            "text": "Kya 3 lakh ki galti chalegi?"
+          },
+          {
+            "icons": [
+              "person",
+              "yes"
+            ],
+            "join": "arrow",
+            "text": "Yeh kaam ka faisla hai, model ka nahi"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "model = make_pipeline(StandardScaler(), LinearRegression())",
+            "assembly line banao"
+          ],
+          [
+            "model.fit(X_train, y_train)",
+            "train par chalao"
+          ],
+          [
+            "mean_absolute_error(y_test, model.predict(X_test))",
+            "test par galti naapo"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Poora safar ek line mein",
+      "figure": {
+        "type": "trick",
+        "icon": "road",
+        "say": "Dekho, Baanto, Banao, Jaancho, Batao!",
+        "parts": [
+          [
+            "Dekho",
+            "data kaisa hai"
+          ],
+          [
+            "Baanto",
+            "train aur test"
+          ],
+          [
+            "Banao",
+            "pipeline + fit"
+          ],
+          [
+            "Jaancho",
+            "test par galti"
+          ],
+          [
+            "Batao",
+            "naye ghar ki keemat"
+          ]
+        ]
+      }
     }
   ],
   "quiz": [

@@ -3,8 +3,48 @@
   "title": "Project 2: pass hoga ya nahi?",
   "cards": [
     {
+      "title": "School ne madad maangi",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "student",
+              "warning"
+            ],
+            "join": "arrow",
+            "text": "Kaun fail ho sakta hai?"
+          },
+          {
+            "icons": [
+              "table"
+            ],
+            "join": "",
+            "text": "60 students ka data"
+          },
+          {
+            "icons": [
+              "robot",
+              "question"
+            ],
+            "join": "arrow",
+            "text": "Model pehle hi bata de"
+          },
+          {
+            "icons": [
+              "teacher",
+              "student"
+            ],
+            "join": "arrow",
+            "text": "Teacher time par madad kare"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
       "title": "Doosra project: classification",
-      "text": "60 students ke data se batana hai ki naya student pass hoga ya nahi.",
+      "text": "60 students ka data. Naya student pass hoga ya nahi?",
       "figure": {
         "type": "flow",
         "steps": [
@@ -13,6 +53,41 @@
           "3 models",
           "Sabse achha chuno",
           "Test"
+        ]
+      }
+    },
+    {
+      "title": "Teen model, teen soch",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Logistic",
+            "icon": "wave",
+            "good": 0,
+            "lines": [
+              "S curve",
+              "chance batata hai"
+            ]
+          },
+          {
+            "title": "KNN",
+            "icon": "people",
+            "good": 0,
+            "lines": [
+              "padosi dekho",
+              "jaisi sangat"
+            ]
+          },
+          {
+            "title": "Tree",
+            "icon": "question",
+            "good": 0,
+            "lines": [
+              "sawaal poochho",
+              "neeche jao"
+            ]
+          }
         ]
       }
     },
@@ -33,6 +108,19 @@
         "highlight": 1
       },
       "caption": "Train data par 5-fold average score."
+    },
+    {
+      "title": "Chunna kaise hai",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Train par 3 models",
+          "5-fold average",
+          "KNN jeeta: 0.889",
+          "Ab test, ek hi baar"
+        ]
+      },
+      "caption": "Test ko chunne mein kabhi use mat karo. Woh aakhri imtihaan hai."
     },
     {
       "title": "Chune hue model ka aakhiri imtihaan",
@@ -59,13 +147,130 @@
       "caption": "Test ke 15 students. 13 sahi, 2 galat: accuracy 0.867."
     },
     {
+      "title": "Do galtiyan, do kahaniyan",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "1 jhooti ummeed",
+            "icon": "warning",
+            "good": -1,
+            "lines": [
+              "asli: fail",
+              "model bola: pass",
+              "madad nahi mili!"
+            ]
+          },
+          {
+            "title": "1 jhooti chinta",
+            "icon": "teacher",
+            "good": 0,
+            "lines": [
+              "asli: pass",
+              "model bola: fail",
+              "thodi extra madad mili"
+            ]
+          }
+        ]
+      },
+      "caption": "Dono ek-ek baar hui, par pehli galti zyada mehengi hai."
+    },
+    {
+      "title": "Nateeja insaan ki tarah samjhao",
+      "figure": {
+        "type": "crowd",
+        "icon": "student",
+        "groups": [
+          [
+            "13",
+            "sahi bataye"
+          ],
+          [
+            "2",
+            "galat bataye"
+          ]
+        ]
+      },
+      "caption": "Test ke 15 students: accuracy 0.867."
+    },
+    {
+      "title": "Poora course ek nazar mein",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "sawaal",
+          "model"
+        ],
+        "rows": [
+          [
+            "Number chahiye",
+            "Linear, Polynomial, Ridge"
+          ],
+          [
+            "Group chahiye",
+            "Logistic, KNN, Bayes, SVM"
+          ],
+          [
+            "Tedha data",
+            "Tree, Forest, Boosting, Network"
+          ]
+        ]
+      }
+    },
+    {
       "title": "Tumne kya seekha",
       "points": [
         "Data ko samajhna aur saaf karna.",
         "Regression aur classification ke models.",
-        "Model ko sahi tarah jaanchna, taaki woh rate nahi.",
+        "Model ko sahi tarah jaanchna, taaki woh ratta na maare.",
         "Yahi poora supervised learning hai."
       ]
+    },
+    {
+      "title": "Sab algorithms ek saath",
+      "figure": {
+        "type": "trick",
+        "icon": "trophy",
+        "say": "Har model ka ek chehra yaad rakho, naam khud yaad aa jaayega!",
+        "parts": [
+          [
+            "Linear",
+            "tana hua dhaaga"
+          ],
+          [
+            "Logistic",
+            "S wala switch"
+          ],
+          [
+            "KNN",
+            "jaisi sangat"
+          ],
+          [
+            "Bayes",
+            "bhola jasoos"
+          ],
+          [
+            "SVM",
+            "sabse chaudi sadak"
+          ],
+          [
+            "Tree",
+            "sawaalon ka khel"
+          ],
+          [
+            "Forest",
+            "panchayat"
+          ],
+          [
+            "Boosting",
+            "relay race"
+          ],
+          [
+            "Network",
+            "knobs wali team"
+          ]
+        ]
+      }
     }
   ],
   "quiz": [

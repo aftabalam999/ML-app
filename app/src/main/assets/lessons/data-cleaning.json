@@ -3,8 +3,47 @@
   "title": "Data saaf karna",
   "cards": [
     {
+      "title": "Khaana banane se pehle sabzi dhona",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "table"
+            ],
+            "join": "",
+            "text": "Kaccha data aaya"
+          },
+          {
+            "icons": [
+              "search",
+              "warning"
+            ],
+            "join": "arrow",
+            "text": "Khaali aur ajeeb cheezein dhoondho"
+          },
+          {
+            "icons": [
+              "clean"
+            ],
+            "join": "",
+            "text": "Saaf karo, bharo"
+          },
+          {
+            "icons": [
+              "robot",
+              "yes"
+            ],
+            "join": "arrow",
+            "text": "Ab model ko do"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
       "title": "Asli data kabhi saaf nahi hota",
-      "text": "Kahin value khaali hoti hai, kahin number ki jagah text. Model sirf numbers samajhta hai, aur khaali jagah par ruk jaata hai.",
+      "text": "Model khaali jagah par ruk jaata hai.",
       "figure": {
         "type": "table",
         "headers": [
@@ -33,8 +72,44 @@
       "caption": "? matlab value nahi hai. Python mein ise NaN kehte hain."
     },
     {
+      "title": "Gandagi kis-kis roop mein",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "empty"
+            ],
+            "join": "",
+            "text": "Khaali jagah"
+          },
+          {
+            "icons": [
+              "text"
+            ],
+            "join": "",
+            "text": "Number ki jagah text"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Ajeeb value: umar 250 saal"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Ek hi row do baar"
+          }
+        ]
+      }
+    },
+    {
       "title": "Khaali jagah bharna",
-      "text": "Sabse aasan tareeka: us column ka average ya median daal do. Ise imputation kehte hain.",
+      "text": "Us column ka average ya median daal do. Ise imputation kehte hain.",
       "figure": {
         "type": "table",
         "headers": [
@@ -63,8 +138,57 @@
       "caption": "Khaali size ki jagah baaki teen ka average 1333.3 aaya, aur khaali kamre ki jagah 3."
     },
     {
+      "title": "Average ya median?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Average",
+            "icon": "balance",
+            "good": 0,
+            "lines": [
+              "40, 45, 50, 500",
+              "= 158.75",
+              "500 ne kheench liya"
+            ]
+          },
+          {
+            "title": "Median",
+            "icon": "list",
+            "good": 1,
+            "lines": [
+              "40, 45, 50, 500",
+              "= 47.5",
+              "beech wali value"
+            ]
+          }
+        ]
+      },
+      "caption": "Ek bahut badi value ho toh median zyada bharosemand hai."
+    },
+    {
+      "title": "Median kaise nikalte hain",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "line mein lagao",
+            "cells": [
+              "20",
+              "30",
+              "45",
+              "70",
+              "90"
+            ],
+            "mark": 2
+          }
+        ]
+      },
+      "caption": "Chhote se bade tak lagao, beech wala utha lo: 45. Beech mein do hon toh unka average lo."
+    },
+    {
       "title": "Text ko number banana",
-      "text": "Model shehar ka naam nahi samajhta. One-hot encoding har shehar ke liye ek alag column bana deti hai, jisme 1 ya 0 hota hai.",
+      "text": "Har shehar ka apna column, jisme 1 ya 0. Ise one-hot encoding kehte hain.",
       "figure": {
         "type": "table",
         "headers": [
@@ -96,12 +220,110 @@
       }
     },
     {
+      "title": "Shehar ko 1, 2, 3 kyun nahi?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Delhi 1, Jaipur 2, Pune 3",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "model sochega",
+              "Pune, Delhi se 3 guna bada"
+            ]
+          },
+          {
+            "title": "Har shehar ka column",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "bas haan ya na",
+              "koi bada chhota nahi"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Hatao ya bharo?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Row hatao",
+            "icon": "scissors",
+            "good": 0,
+            "lines": [
+              "bahut data ho",
+              "kuch hi rows kharab"
+            ]
+          },
+          {
+            "title": "Value bharo",
+            "icon": "hammer",
+            "good": 0,
+            "lines": [
+              "data kam ho",
+              "har row keemti"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "title": "Yaad rakho",
       "points": [
         "Bharne se pehle socho ki value khaali kyun hai.",
         "Agar kuch values bahut badi hon toh average ki jagah median behtar hai.",
         "Shehar ko 1, 2, 3 mat banao: model samjhega ki 3 sabse bada hai."
       ]
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "SimpleImputer(strategy=\"mean\")",
+            "khaali jagah average se bharo"
+          ],
+          [
+            "SimpleImputer(strategy=\"median\")",
+            "ya beech wali value se"
+          ],
+          [
+            "OneHotEncoder()",
+            "shehar ko 0 aur 1 ke columns banao"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Dhokar hi pakao",
+      "figure": {
+        "type": "trick",
+        "icon": "clean",
+        "say": "Ganda andar, ganda bahar: pehle dho, phir pakao!",
+        "parts": [
+          [
+            "khaali",
+            "average ya median se bharo"
+          ],
+          [
+            "bada jhatka",
+            "median lo"
+          ],
+          [
+            "shehar",
+            "one-hot: har ek ka apna switch"
+          ],
+          [
+            "model",
+            "saaf sabzi se hi achha khaana"
+          ]
+        ]
+      }
     }
   ],
   "quiz": [

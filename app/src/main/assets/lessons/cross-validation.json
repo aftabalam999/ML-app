@@ -3,12 +3,73 @@
   "title": "Cross-validation: ek se zyada imtihaan",
   "cards": [
     {
+      "title": "Ek over se batsman mat parkho",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "Ek over mein kismat se 20 run"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Achha khiladi hai?"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Paanch over khilao"
+          },
+          {
+            "icons": [
+              "balance",
+              "yes"
+            ],
+            "join": "arrow",
+            "text": "Average dekho, tab bharosa"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
       "title": "Ek imtihaan kismat par tika hota hai",
-      "text": "Ho sakta hai test mein aasaan examples aa gaye hon. Tab score asli se achha dikhega."
+      "text": "Test mein aasaan examples aa gaye toh score jhootha achha dikhega.",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Ek hi test",
+            "icon": "dice",
+            "good": -1,
+            "lines": [
+              "aasaan test mila: score upar",
+              "mushkil mila: score neeche"
+            ]
+          },
+          {
+            "title": "Paanch test",
+            "icon": "balance",
+            "good": 1,
+            "lines": [
+              "sabka average",
+              "kismat ka asar kam"
+            ]
+          }
+        ]
+      }
     },
     {
       "title": "Paanch baar baanto",
-      "text": "Data ke 5 barabar hisse karo. Har baar ek hissa test banta hai aur baaki 4 par model seekhta hai.",
+      "text": "Har baar ek hissa test, baaki 4 train.",
       "figure": {
         "type": "split",
         "rows": [
@@ -167,6 +228,30 @@
       "caption": "Har row ek imtihaan hai. Rang wala hissa us baar ka test hai."
     },
     {
+      "title": "Har ghar ko mauka milta hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "home",
+              "exam"
+            ],
+            "join": "arrow",
+            "text": "Har example ek baar test banta hai"
+          },
+          {
+            "icons": [
+              "home",
+              "book"
+            ],
+            "join": "arrow",
+            "text": "Baaki 4 baar train mein rehta hai"
+          }
+        ]
+      }
+    },
+    {
       "title": "Paanch score",
       "figure": {
         "type": "bars",
@@ -188,6 +273,33 @@
       "caption": "Is lesson ke model ke 5 score. Average 0.938 hai. Dekho, ek hi model ka score 0.89 se 0.98 tak gaya."
     },
     {
+      "title": "Sirf average nahi, bikhraav bhi",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Score paas-paas",
+            "icon": "flat",
+            "good": 1,
+            "lines": [
+              "0.93, 0.94, 0.95",
+              "model pakka hai"
+            ]
+          },
+          {
+            "title": "Score door-door",
+            "icon": "wave",
+            "good": -1,
+            "lines": [
+              "0.60, 0.95, 0.75",
+              "model ka bharosa kam"
+            ]
+          }
+        ]
+      },
+      "caption": "Yeh samjhane ke liye banaye hue numbers hain."
+    },
+    {
       "title": "Models chunne ke liye",
       "figure": {
         "type": "bars",
@@ -206,6 +318,66 @@
         "cv=5 sabse aam hai.",
         "Zyada hisse, zyada bharosa, par time bhi zyada."
       ]
+    },
+    {
+      "title": "Test data ka kya?",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Poora data",
+          "Test alag rakho",
+          "Train par cross-validation",
+          "Model chuno",
+          "Test par ek hi baar"
+        ]
+      },
+      "caption": "Cross-validation chunne ke liye hai, test aakhiri faisle ke liye."
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "scores = cross_val_score(model, X, y, cv=5)",
+            "paanch imtihaan, paanch score"
+          ],
+          [
+            "print(scores.mean())",
+            "average dekho"
+          ],
+          [
+            "print(scores.std())",
+            "kitna bikhra hai"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Paanch over ka khel",
+      "figure": {
+        "type": "trick",
+        "icon": "repeat",
+        "say": "Ek over kismat, paanch over kaabiliyat!",
+        "parts": [
+          [
+            "cv=5",
+            "paanch over"
+          ],
+          [
+            "fold",
+            "data ka ek hissa"
+          ],
+          [
+            "average",
+            "asli kaabiliyat"
+          ],
+          [
+            "bikhraav",
+            "khiladi kitna pakka hai"
+          ]
+        ]
+      }
     }
   ],
   "quiz": [

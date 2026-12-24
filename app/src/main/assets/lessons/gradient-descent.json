@@ -3,8 +3,49 @@
   "title": "Gradient descent: model seekhta kaise hai",
   "cards": [
     {
+      "title": "Andhere mein pahaad se utarna",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "mountain",
+              "hidden"
+            ],
+            "join": "arrow",
+            "text": "Kohra hai, neeche ghaati dikhti nahi"
+          },
+          {
+            "icons": [
+              "walk",
+              "eye"
+            ],
+            "join": "arrow",
+            "text": "Pair se dekho dhalaan kis taraf hai"
+          },
+          {
+            "icons": [
+              "walk",
+              "down"
+            ],
+            "join": "arrow",
+            "text": "Us taraf ek kadam"
+          },
+          {
+            "icons": [
+              "repeat",
+              "target"
+            ],
+            "join": "arrow",
+            "text": "Dobara, jab tak zameen samtal na ho"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
       "title": "Model ek jhatke mein nahi seekhta",
-      "text": "Model andaze se shuru karta hai, dekhta hai ki error kis taraf ghatega, aur thoda us taraf badhta hai. Phir dobara. Ise gradient descent kehte hain.",
+      "text": "Ek jhatke mein nahi, chhote-chhote kadam mein.",
       "figure": {
         "type": "flow",
         "steps": [
@@ -14,6 +55,98 @@
           "Dobara"
         ]
       }
+    },
+    {
+      "title": "Error ki ghaati",
+      "text": "Neeche slope hai, upar error. Har number ek step hai: model andaze se shuru karke neeche utar raha hai.",
+      "figure": {
+        "type": "lines",
+        "x": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "curves": [
+          {
+            "name": "",
+            "y": [
+              1458.7,
+              1176.6,
+              924.9,
+              703.4,
+              512.3,
+              351.6,
+              221.1,
+              121.0,
+              51.3,
+              11.8,
+              2.7,
+              24.0,
+              75.5,
+              157.4,
+              269.7,
+              412.2,
+              585.1,
+              788.4,
+              1021.9,
+              1285.8,
+              1580.1
+            ]
+          }
+        ],
+        "xLabel": "slope",
+        "yLabel": "error",
+        "marks": [
+          [
+            1.0,
+            1176.6
+          ],
+          [
+            3.67,
+            572.2
+          ],
+          [
+            5.53,
+            278.8
+          ],
+          [
+            6.82,
+            136.4
+          ],
+          [
+            7.73,
+            67.3
+          ],
+          [
+            8.36,
+            33.8
+          ],
+          [
+            8.79,
+            17.5
+          ]
+        ],
+        "low": 0
+      },
+      "caption": "Ghaati ka sabse neecha point sabse achha slope hai. Upar dhalaan tez hai isliye kadam bade; neeche aate-aate chhote."
     },
     {
       "title": "Har step ke saath error ghatta hai",
@@ -33,6 +166,206 @@
         ]
       },
       "caption": "Shuru mein error tezi se girta hai, phir dheere-dheere. Yeh numbers is lesson ke code se aaye hain."
+    },
+    {
+      "title": "Dhalaan batati hai kahan jaana hai",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Slope kam hai",
+            "icon": "up",
+            "good": 0,
+            "lines": [
+              "error daayein ghatega",
+              "slope badhao"
+            ]
+          },
+          {
+            "title": "Slope zyada hai",
+            "icon": "down",
+            "good": 0,
+            "lines": [
+              "error baayein ghatega",
+              "slope ghatao"
+            ]
+          }
+        ]
+      },
+      "caption": "Isi dhalaan ko gradient kehte hain. Descent matlab utarna."
+    },
+    {
+      "title": "Kadam bahut chhota",
+      "figure": {
+        "type": "lines",
+        "x": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "curves": [
+          {
+            "name": "",
+            "y": [
+              1458.7,
+              1176.6,
+              924.9,
+              703.4,
+              512.3,
+              351.6,
+              221.1,
+              121.0,
+              51.3,
+              11.8,
+              2.7,
+              24.0,
+              75.5,
+              157.4,
+              269.7,
+              412.2,
+              585.1,
+              788.4,
+              1021.9,
+              1285.8,
+              1580.1
+            ]
+          }
+        ],
+        "xLabel": "slope",
+        "yLabel": "error",
+        "marks": [
+          [
+            1.0,
+            1176.6
+          ],
+          [
+            1.27,
+            1106.5
+          ],
+          [
+            1.53,
+            1040.5
+          ],
+          [
+            1.78,
+            978.4
+          ],
+          [
+            2.02,
+            920.1
+          ],
+          [
+            2.26,
+            865.3
+          ]
+        ],
+        "low": 0
+      },
+      "caption": "5 step ke baad bhi wahin ke wahin. Pahunchega, par bahut der mein."
+    },
+    {
+      "title": "Kadam bahut bada",
+      "figure": {
+        "type": "lines",
+        "x": [
+          6.0,
+          6.4,
+          6.8,
+          7.2,
+          7.6,
+          8.0,
+          8.4,
+          8.8,
+          9.2,
+          9.6,
+          10.0,
+          10.4,
+          10.8,
+          11.2,
+          11.6,
+          12.0,
+          12.4,
+          12.8,
+          13.2,
+          13.6
+        ],
+        "curves": [
+          {
+            "name": "",
+            "y": [
+              221.1,
+              177.5,
+              138.6,
+              104.7,
+              75.5,
+              51.3,
+              31.9,
+              17.3,
+              7.6,
+              2.7,
+              2.7,
+              7.6,
+              17.3,
+              31.9,
+              51.3,
+              75.5,
+              104.7,
+              138.6,
+              177.5,
+              221.1
+            ]
+          }
+        ],
+        "xLabel": "slope",
+        "yLabel": "error",
+        "marks": [
+          [
+            8.0,
+            51.3
+          ],
+          [
+            11.71,
+            57.6
+          ],
+          [
+            7.77,
+            64.8
+          ],
+          [
+            11.96,
+            72.9
+          ],
+          [
+            7.5,
+            82.0
+          ],
+          [
+            12.24,
+            92.4
+          ]
+        ],
+        "low": 0,
+        "high": 160
+      },
+      "caption": "Ghaati ke is paar se us paar koodta hai. Har baar error thoda aur badh jaata hai: 1 se 6 tak dekho."
     },
     {
       "title": "Learning rate: kadam kitna bada ho",
@@ -64,12 +397,96 @@
       }
     },
     {
+      "title": "Ek step ka formula",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "naya slope",
+            "agla kadam"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "purana slope",
+            "abhi jahan ho"
+          ],
+          [
+            "-",
+            ""
+          ],
+          [
+            "rate",
+            "kadam ki lambai"
+          ],
+          [
+            "x",
+            ""
+          ],
+          [
+            "gradient",
+            "dhalaan"
+          ]
+        ]
+      },
+      "caption": "Minus isliye ki hume dhalaan ke ulte, neeche jaana hai."
+    },
+    {
       "title": "Yaad rakho",
       "points": [
         "Chhota rate: seekhna dheema. Bada rate: error badhne lagta hai.",
         "Yahi tareeka bade neural networks mein bhi chalta hai.",
         "scikit-learn yeh sab andar khud kar leta hai."
       ]
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "miss = w * x + b - y",
+            "abhi kitni galti hai?"
+          ],
+          [
+            "w = w - rate * 2 * mean(miss * x)",
+            "slope ko thoda sudharo"
+          ],
+          [
+            "b = b - rate * 2 * mean(miss)",
+            "intercept ko thoda sudharo"
+          ]
+        ]
+      },
+      "caption": "Yahan mean() ka matlab average hai. Lesson ke code mein yahi kaam sum() aur len() se hota hai."
+    },
+    {
+      "title": "Kohre mein pahaad",
+      "figure": {
+        "type": "trick",
+        "icon": "mountain",
+        "say": "Dhalaan dekho, chhota kadam lo, dobara: neeche ghaati mein jawab hai!",
+        "parts": [
+          [
+            "ghaati",
+            "sabse kam error"
+          ],
+          [
+            "gradient",
+            "dhalaan kis taraf"
+          ],
+          [
+            "rate",
+            "kadam kitna lamba"
+          ],
+          [
+            "bada kadam",
+            "ghaati ke paar kood gaye"
+          ]
+        ]
+      }
     }
   ],
   "quiz": [

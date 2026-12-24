@@ -3,8 +3,95 @@
   "title": "Ridge aur Lasso: model ko seedha rakhna",
   "cards": [
     {
+      "title": "Trek par bhaari bag",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "bag",
+              "mountain"
+            ],
+            "join": "arrow",
+            "text": "Sab saamaan bhar liya"
+          },
+          {
+            "icons": [
+              "scale",
+              "warning"
+            ],
+            "join": "arrow",
+            "text": "Bag bhaari, chalna mushkil"
+          },
+          {
+            "icons": [
+              "scissors",
+              "bag"
+            ],
+            "join": "arrow",
+            "text": "Bekaar cheezein kam karo"
+          },
+          {
+            "icons": [
+              "walk",
+              "trophy"
+            ],
+            "join": "arrow",
+            "text": "Halka bag, aaram se pahunche"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Features saamaan hain, coefficients unka wazan. Halka model naye data par behtar chalta hai."
+    },
+    {
       "title": "Jab features zyada aur data kam ho",
-      "text": "Tab model har chhoti cheez ko rat leta hai. Uske coefficients bade ho jaate hain aur naye data par woh galat nikalta hai. Is lesson ke data mein sirf pehla feature kaam ka hai, baaki 5 sirf shor hain."
+      "text": "Model shor ko bhi rat leta hai aur naye data par galat nikalta hai.",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "f1: asli kaam ka feature"
+          },
+          {
+            "icons": [
+              "dice",
+              "dice",
+              "dice"
+            ],
+            "join": "",
+            "text": "f2 se f6: sirf shor"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Aam model: sabko wazan de diya",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f5",
+          "f6"
+        ],
+        "values": [
+          4.4,
+          0.51,
+          1.44,
+          0.67,
+          0.4,
+          0.66
+        ],
+        "highlight": 0
+      },
+      "caption": "Coefficients ka size (minus hata kar). Shor wale features ko bhi number mil gaya."
     },
     {
       "title": "Regularization: bade coefficients par saza",
@@ -16,6 +103,83 @@
           "Seedha-saada model"
         ]
       }
+    },
+    {
+      "title": "Saza ka formula",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "andaze ki galti",
+            "kam karo"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "alpha",
+            "sakhti"
+          ],
+          [
+            "x",
+            ""
+          ],
+          [
+            "coefficients ka size",
+            "bag ka wazan"
+          ]
+        ]
+      },
+      "caption": "Model ko dono kam karne hain: galti bhi, bag ka wazan bhi."
+    },
+    {
+      "title": "Ridge: poora bag halka",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f5",
+          "f6"
+        ],
+        "values": [
+          3.3,
+          0.63,
+          0.6,
+          0.65,
+          0.08,
+          0.09
+        ],
+        "highlight": 0
+      },
+      "caption": "Koi 0 nahi hua, par sab milakar bag halka ho gaya."
+    },
+    {
+      "title": "Lasso: bekaar bahar",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f5",
+          "f6"
+        ],
+        "values": [
+          4.34,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "highlight": 0
+      },
+      "caption": "Sirf f1 bacha. Shor wale paanchon features seedhe bahar."
     },
     {
       "title": "Teeno models ke coefficients",
@@ -61,15 +225,92 @@
         ],
         "mark": 1
       },
-      "caption": "f1 hi kaam ka feature hai. Ridge ne sabko chhota kiya. Lasso ne shor wale paanchon ko 0 kar diya."
+      "caption": "f1 hi kaam ka feature hai. Ridge ne kul wazan ghataya (koi ek thoda badh bhi sakta hai). Lasso ne shor wale paanchon ko 0 kar diya."
+    },
+    {
+      "title": "Alpha kitna?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Alpha 0",
+            "icon": "empty",
+            "good": 0,
+            "lines": [
+              "koi saza nahi",
+              "aam model"
+            ]
+          },
+          {
+            "title": "Alpha theek",
+            "icon": "balance",
+            "good": 1,
+            "lines": [
+              "shor kam",
+              "kaam ki cheez bachi"
+            ]
+          },
+          {
+            "title": "Alpha bahut bada",
+            "icon": "lock",
+            "good": -1,
+            "lines": [
+              "sab dab gaya",
+              "kaam ka feature bhi gaya"
+            ]
+          }
+        ]
+      }
     },
     {
       "title": "Yaad rakho",
       "points": [
-        "Ridge: sab coefficients chhote ho jaate hain.",
+        "Ridge: coefficients kul milakar chhote ho jaate hain, par aam taur par 0 nahi.",
         "Lasso: bekaar features 0 ho jaate hain, yaani woh features chun bhi leta hai.",
         "alpha saza ki sakhti hai. alpha 0 matlab aam linear regression."
       ]
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "ridge = Ridge(alpha=1.0).fit(X, y)",
+            "coefficients dabao"
+          ],
+          [
+            "lasso = Lasso(alpha=0.5).fit(X, y)",
+            "bekaar ko 0 karo"
+          ],
+          [
+            "print(lasso.coef_)",
+            "kaun bacha, dekho"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Bag halka karo",
+      "figure": {
+        "type": "trick",
+        "icon": "bag",
+        "say": "Ridge sabko Reduce kare, Lasso bekaar ko Laat maare!",
+        "parts": [
+          [
+            "Ridge",
+            "R = Reduce: kul wazan kam"
+          ],
+          [
+            "Lasso",
+            "L = Laat: bekaar bahar, 0"
+          ],
+          [
+            "alpha",
+            "guard kitna sakht hai"
+          ]
+        ]
+      }
     }
   ],
   "quiz": [

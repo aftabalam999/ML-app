@@ -3,8 +3,47 @@
   "title": "if aur else",
   "cards": [
     {
+      "title": "Raste ka mod",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "Tum chal rahe ho"
+          },
+          {
+            "icons": [
+              "fork"
+            ],
+            "join": "",
+            "text": "Mod aaya: ek sawaal"
+          },
+          {
+            "icons": [
+              "yes",
+              "walk"
+            ],
+            "join": "arrow",
+            "text": "Jawab haan: if wala rasta"
+          },
+          {
+            "icons": [
+              "no",
+              "walk"
+            ],
+            "join": "arrow",
+            "text": "Jawab na: else wala rasta"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
       "title": "if: Python ka faisla",
-      "text": "if ke baad ek shart hoti hai. Shart sahi ho toh uske neeche ka kaam hota hai, warna else wala.",
+      "text": "Shart sahi ho toh ek rasta, warna doosra.",
       "figure": {
         "type": "tree",
         "root": {
@@ -18,6 +57,46 @@
         }
       },
       "caption": "Shart sahi hai toh 'Haan' wala raasta, galat hai toh 'Nahi' wala."
+    },
+    {
+      "title": "Roz ki zindagi mein if",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "clock",
+              "sleep"
+            ],
+            "join": "arrow",
+            "text": "Agar raat ke 10 baje: so jao"
+          },
+          {
+            "icons": [
+              "phone",
+              "bolt"
+            ],
+            "join": "arrow",
+            "text": "Agar battery kam: charge lagao"
+          },
+          {
+            "icons": [
+              "exam",
+              "result"
+            ],
+            "join": "arrow",
+            "text": "Agar marks 40 ya zyada: pass"
+          },
+          {
+            "icons": [
+              "mail",
+              "spam"
+            ],
+            "join": "arrow",
+            "text": "Agar 'free' bahut baar: spam"
+          }
+        ]
+      }
     },
     {
       "title": "Milaane ke nishaan",
@@ -53,8 +132,35 @@
       "caption": "Dhyan do: barabar check karne ke liye do = lagte hain."
     },
     {
+      "title": "= aur == mein farq",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "=",
+            "icon": "box",
+            "good": 0,
+            "lines": [
+              "age = 18",
+              "dabbe mein 18 rakho"
+            ]
+          },
+          {
+            "title": "==",
+            "icon": "question",
+            "good": 0,
+            "lines": [
+              "age == 18",
+              "kya age 18 hai? True ya False"
+            ]
+          }
+        ]
+      },
+      "caption": "Ek = kaam karta hai. Do == sawaal poochte hain."
+    },
+    {
       "title": "elif: teen ya zyada raaste",
-      "text": "Jab do se zyada nateeje hon toh beech mein elif lagate hain. Python upar se neeche check karta hai aur pehli sahi shart par ruk jaata hai.",
+      "text": "Python upar se neeche dekhta hai aur pehli sahi shart par ruk jaata hai.",
       "figure": {
         "type": "tree",
         "root": {
@@ -75,12 +181,152 @@
       }
     },
     {
+      "title": "62 marks ka safar",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "exam"
+            ],
+            "join": "",
+            "text": "marks = 62"
+          },
+          {
+            "icons": [
+              "no"
+            ],
+            "join": "",
+            "text": "62 >= 75? Nahi, aage badho"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "62 >= 40? Haan, yahin ruko"
+          },
+          {
+            "icons": [
+              "result"
+            ],
+            "join": "",
+            "text": "Jawab: Pass"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Pehli sahi shart par Python ruk jaata hai. Neeche wali sharten dekhta bhi nahi."
+    },
+    {
+      "title": "Shart ka order",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Badi shart pehle",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "marks >= 75",
+              "phir marks >= 40",
+              "80 par: bahut badhiya"
+            ]
+          },
+          {
+            "title": "Chhoti shart pehle",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "marks >= 40",
+              "phir marks >= 75",
+              "80 par bhi: sirf pass"
+            ]
+          }
+        ]
+      },
+      "caption": "80, 40 se bhi bada hai. Isliye chhoti shart pehle rakhoge toh wahin ruk jaayega."
+    },
+    {
+      "title": "Code line by line",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "if marks >= 40:",
+            "sawaal poocho. Aakhir mein : zaroori hai"
+          ],
+          [
+            "    print(\"Pass\")",
+            "4 space andar: jawab haan ho tab chalega"
+          ],
+          [
+            "else:",
+            "warna"
+          ],
+          [
+            "    print(\"Fail\")",
+            "jawab na ho tab chalega"
+          ]
+        ]
+      }
+    },
+    {
       "title": "ML se rishta",
-      "text": "Classification ka model bhi yahi karta hai: pass ya fail, spam ya nahi. Fark bas itna hai ki wahan shart hum nahi likhte, model use data se khud seekhta hai.",
+      "text": "Classification bhi yahi hai: pass ya fail.",
       "points": [
         "if ki line ke aakhir mein : lagta hai.",
         "Andar ki lines 4 space aage hoti hain."
-      ]
+      ],
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "if / else",
+            "icon": "person",
+            "good": 0,
+            "lines": [
+              "shart tum likhte ho",
+              "marks >= 40"
+            ]
+          },
+          {
+            "title": "ML model",
+            "icon": "robot",
+            "good": 0,
+            "lines": [
+              "shart data se seekhta hai",
+              "kahan kaatna hai, khud dhoondta hai"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Agar, warna-agar, warna",
+      "figure": {
+        "type": "trick",
+        "icon": "fork",
+        "say": "Agar yeh, toh yeh. Warna agar woh, toh woh. Warna jo bacha!",
+        "parts": [
+          [
+            "if",
+            "agar"
+          ],
+          [
+            "elif",
+            "warna agar"
+          ],
+          [
+            "else",
+            "warna, koi sawaal nahi"
+          ],
+          [
+            ":",
+            "mod ka board, bhoolna mat"
+          ]
+        ]
+      }
     }
   ],
   "quiz": [

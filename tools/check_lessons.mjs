@@ -45,6 +45,11 @@ for (const slug of slugs) {
     else if (!r.out.trim()) bad(`cell ${cell.id} prints nothing`);
     if (process.argv.includes("--show")) console.log(`--- ${slug} ${cell.id}\n${r.out.trimEnd()}`);
   }
+  // Code explained line by line on a card must at least be real Python.
+  for (const card of lesson.cards ?? []) if (card.figure?.type === "code") {
+    const r = await run(`compile(${JSON.stringify(card.figure.rows.map((x) => x[0]).join("\n"))}, "card", "exec")\nNone`);
+    if (!r.ok) bad(`card "${card.title}": ${r.name}: ${r.message}`);
+  }
   // Quiz: the right option comes first; where a question has `check`, Python must print exactly that option.
   if (lesson.quiz?.length !== 4) bad(`has ${lesson.quiz?.length ?? 0} quiz questions, not 4`);
   for (const [i, q] of (lesson.quiz ?? []).entries()) {

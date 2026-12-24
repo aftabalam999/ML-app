@@ -33,7 +33,7 @@ class LogicTest {
             // A picture the app cannot read would silently vanish from the lesson.
             val written = org.json.JSONObject(File("src/main/assets/lessons/${it.slug}.json").readText()).getJSONArray("cards")
             assertEquals(it.slug + " pictures", (0 until written.length()).count { i -> written.getJSONObject(i).has("figure") }, it.cards.count { c -> c.figure != null })
-            assertTrue(it.slug + " graphs need a caption, read aloud by screen readers", it.cards.none { c -> (c.figure is Figure.Scatter || c.figure is Figure.Bars || c.figure == Figure.Sigmoid) && c.caption.isEmpty() })
+            assertTrue(it.slug + " graphs need a caption, read aloud by screen readers", it.cards.none { c -> (c.figure is Figure.Scatter || c.figure is Figure.Bars || c.figure is Figure.Lines || c.figure is Figure.Network || c.figure == Figure.Sigmoid) && c.caption.isEmpty() })
             assertEquals(it.slug + " quiz", 4, it.quiz.size)
             assertTrue(it.slug + " has a picture", it.cards.any { c -> c.figure != null })
             val help = it.challenge
@@ -44,6 +44,27 @@ class LogicTest {
         assertEquals(ml.lessons[1], catalog.after(ml.lessons[0]))
         assertEquals(null, catalog.after(ml.lessons.last()))
         assertEquals(ml, catalog.trackOf(lesson.let { l -> ml.lessons.first { it.id == l.id } }))
+    }
+
+    @Test fun lessonsAreMostlyPictures() {
+        catalog.tracks.flatMap { it.lessons }.forEach { lesson ->
+            val figures = lesson.cards.mapNotNull { it.figure }
+            assertTrue("${lesson.slug} has ${figures.size} pictures", figures.size >= 8)
+            assertTrue("${lesson.slug} ends with a way to remember it", figures.last() is Figure.Trick && lesson.cards.last().figure is Figure.Trick)
+            // A name that is not in Icons.kt would leave an empty place.
+            val icons = figures.flatMap { f ->
+                when (f) {
+                    is Figure.Story -> f.panels.flatMap { it.icons }
+                    is Figure.Compare -> f.sides.map { it.icon }
+                    is Figure.Crowd -> listOf(f.icon)
+                    is Figure.Trick -> listOf(f.icon)
+                    else -> emptyList()
+                }
+            }
+            assertEquals(lesson.slug, emptyList<String>(), icons.filter { it !in PICTURES })
+            figures.filterIsInstance<Figure.Lines>().forEach { f -> assertTrue(lesson.slug, f.curves.all { it.second.size == f.x.size }) }
+            figures.filterIsInstance<Figure.Network>().forEach { f -> assertEquals(lesson.slug, f.layers.size, f.names.size) }
+        }
     }
 
     @Test fun solutionShowsOnlyWhatChanged() {

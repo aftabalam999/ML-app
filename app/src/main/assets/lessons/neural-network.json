@@ -3,8 +3,46 @@
   "title": "Chhota neural network",
   "cards": [
     {
+      "title": "Team mein kaam baantna",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "eye"
+            ],
+            "join": "",
+            "text": "Kuch log dekhte hain"
+          },
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "Kuch chhote pattern pakadte hain"
+          },
+          {
+            "icons": [
+              "people",
+              "brain"
+            ],
+            "join": "arrow",
+            "text": "Sab apni baat aage bhejte hain"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Aakhri banda faisla sunata hai"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
       "title": "Neurons aur layers",
-      "text": "Har neuron apne inputs ko weights se guna karke jodta hai aur aage bhejta hai. Neurons ki qataar ko layer kehte hain.",
+      "text": "Neuron: chhota calculator. Layer: neurons ki qataar.",
       "figure": {
         "type": "flow",
         "steps": [
@@ -15,8 +53,90 @@
       }
     },
     {
+      "title": "Network ki tasveer",
+      "figure": {
+        "type": "network",
+        "layers": [
+          2,
+          8,
+          1
+        ],
+        "names": [
+          "inputs",
+          "hidden layer",
+          "output"
+        ]
+      },
+      "caption": "Isi lesson ka network. Har line ek weight hai: pehle 2 x 8 = 16, phir 8 x 1 = 8. Har neuron ka apna ek bias bhi hota hai."
+    },
+    {
+      "title": "Ek neuron andar se",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "x1 x w1",
+            "input 1 kitna zaroori"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "x2 x w2",
+            "input 2 kitna zaroori"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "b",
+            "apni pasand"
+          ],
+          [
+            "→",
+            ""
+          ],
+          [
+            "on / off",
+            "aage kitna bhejna hai"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Weight matlab awaaz ka knob",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "up"
+            ],
+            "join": "",
+            "text": "Weight bada: is input ko dhyan se suno"
+          },
+          {
+            "icons": [
+              "flat"
+            ],
+            "join": "",
+            "text": "Weight 0: is input ko chhod do"
+          },
+          {
+            "icons": [
+              "down"
+            ],
+            "join": "",
+            "text": "Weight minus: ulta asar"
+          }
+        ]
+      }
+    },
+    {
       "title": "Jahan seedhi line haar jaati hai",
-      "text": "Is data mein ek group do kono mein hai aur doosra baaki do mein. Koi ek seedhi line inhe alag nahi kar sakti.",
+      "text": "Ek group do kono mein, doosra baaki do mein. Ek seedhi line inhe alag nahi kar sakti.",
       "figure": {
         "type": "scatter",
         "x": [
@@ -73,6 +193,38 @@
       "caption": "Narangi dots upar-baayein aur neeche-daayein hain, neele dots baaki do kono mein."
     },
     {
+      "title": "Kai line milkar kona banati hain",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "ruler"
+            ],
+            "join": "",
+            "text": "Ek neuron: ek line"
+          },
+          {
+            "icons": [
+              "ruler",
+              "ruler"
+            ],
+            "join": "",
+            "text": "Do neuron: do line"
+          },
+          {
+            "icons": [
+              "ruler",
+              "ruler",
+              "puzzle"
+            ],
+            "join": "",
+            "text": "Aath neuron: tedhe-medhe aakaar bhi"
+          }
+        ]
+      }
+    },
+    {
       "title": "Hidden layer ka kamaal",
       "figure": {
         "type": "bars",
@@ -89,12 +241,138 @@
       "caption": "Accuracy, isi lesson ke data par."
     },
     {
+      "title": "Seekhta kaise hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "Weights andaze se"
+          },
+          {
+            "icons": [
+              "bolt",
+              "target"
+            ],
+            "join": "arrow",
+            "text": "Jawab diya, galti naapi"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Galti peeche bheji, weights sudhare"
+          },
+          {
+            "icons": [
+              "mountain",
+              "down"
+            ],
+            "join": "arrow",
+            "text": "Wahi pahaad se utarna"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Galti ko peeche bhejne ko backpropagation kehte hain."
+    },
+    {
+      "title": "Kahan kaam aata hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "eye",
+              "phone"
+            ],
+            "join": "arrow",
+            "text": "Photo mein chehra"
+          },
+          {
+            "icons": [
+              "parrot",
+              "text"
+            ],
+            "join": "arrow",
+            "text": "Awaaz se likhna"
+          },
+          {
+            "icons": [
+              "robot",
+              "text"
+            ],
+            "join": "arrow",
+            "text": "Chatbots"
+          },
+          {
+            "icons": [
+              "doctor",
+              "eye"
+            ],
+            "join": "arrow",
+            "text": "X-ray dekhna"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "net = MLPClassifier(hidden_layer_sizes=(8,))",
+            "ek hidden layer, 8 neurons"
+          ],
+          [
+            "net.fit(X, y)",
+            "weights seekho"
+          ],
+          [
+            "net.coefs_",
+            "saare knobs"
+          ]
+        ]
+      }
+    },
+    {
       "title": "Yaad rakho",
       "points": [
         "Seekhne ka tareeka wahi gradient descent hai.",
         "Zyada neurons: zyada tedhe pattern, par ratne ka khatra bhi.",
         "Neural network ko scaling aur zyada data chahiye."
       ]
+    },
+    {
+      "title": "Knobs wali team",
+      "figure": {
+        "type": "trick",
+        "icon": "brain",
+        "say": "Suno, tolo, jodo, aage bhejo: har neuron ke chaar kaam!",
+        "parts": [
+          [
+            "suno",
+            "inputs"
+          ],
+          [
+            "tolo",
+            "weights se guna"
+          ],
+          [
+            "jodo",
+            "sab ka total"
+          ],
+          [
+            "aage bhejo",
+            "agli layer ko"
+          ]
+        ]
+      }
     }
   ],
   "quiz": [

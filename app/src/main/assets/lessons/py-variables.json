@@ -3,34 +3,97 @@
   "title": "Variables aur print",
   "cards": [
     {
-      "title": "Variable: value ka naam",
-      "text": "Python mein kisi value ko naam dene ko variable kehte hain. price = 45 likhne se 'price' naam ka ek dabba ban jaata hai, jisme 45 rakha hai. Baad mein jahan bhi price likhoge, Python wahan 45 samjhega.",
+      "title": "Variable ek dabba hai",
       "figure": {
-        "type": "table",
-        "headers": [
-          "naam",
-          "value"
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "box"
+            ],
+            "join": "",
+            "text": "Ek dabba lo"
+          },
+          {
+            "icons": [
+              "label",
+              "box"
+            ],
+            "join": "arrow",
+            "text": "Us par naam chipkao: price"
+          },
+          {
+            "icons": [
+              "number",
+              "box"
+            ],
+            "join": "arrow",
+            "text": "Andar value rakho: 45"
+          },
+          {
+            "icons": [
+              "label",
+              "eye"
+            ],
+            "join": "arrow",
+            "text": "Naam bulao, value mil jaati hai"
+          }
         ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Variable: value ka naam",
+      "text": "price = 45 likhte hi 'price' naam ka dabba ban gaya. Ab jahan price likhoge, Python wahan 45 samjhega.",
+      "figure": {
+        "type": "boxes",
         "rows": [
-          [
-            "name",
-            "\"Asha\""
-          ],
-          [
-            "age",
-            "19"
-          ],
-          [
-            "price",
-            "45"
-          ]
+          {
+            "name": "name",
+            "cells": [
+              "\"Asha\""
+            ]
+          },
+          {
+            "name": "age",
+            "cells": [
+              "19"
+            ]
+          },
+          {
+            "name": "price",
+            "cells": [
+              "45"
+            ]
+          }
         ]
       },
       "caption": "Har naam ek dabba hai, aur usme ek value rakhi hai."
     },
     {
+      "title": "Nayi value, purani gayi",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "price",
+            "cells": [
+              "45"
+            ]
+          },
+          {
+            "name": "price = 50 ke baad",
+            "cells": [
+              "50"
+            ]
+          }
+        ]
+      },
+      "caption": "Ek dabbe mein ek hi value rehti hai. Nayi rakhi toh purani hat gayi."
+    },
+    {
       "title": "print: andar kya hai, dekho",
-      "text": "print() kisi bhi value ko screen par dikha deta hai. Machine learning mein hum baar-baar print karte hain, taaki pata chale ki data aur model mein kya chal raha hai.",
+      "text": "print() value ko screen par dikhata hai. ML mein ise baar-baar use karte hain.",
       "figure": {
         "type": "flow",
         "steps": [
@@ -41,8 +104,37 @@
       }
     },
     {
+      "title": "Number aur text alag hote hain",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Number",
+            "icon": "number",
+            "good": 0,
+            "lines": [
+              "45 + 10",
+              "= 55",
+              "jud jaate hain"
+            ]
+          },
+          {
+            "title": "Text",
+            "icon": "text",
+            "good": 0,
+            "lines": [
+              "\"45\" + \"10\"",
+              "= \"4510\"",
+              "chipak jaate hain"
+            ]
+          }
+        ]
+      },
+      "caption": "Quotes lagte hi Python use text maanta hai, chahe andar number ho."
+    },
+    {
       "title": "Python se hisaab",
-      "text": "Numbers par seedha hisaab chalta hai. Text ko quotes mein likhte hain, numbers ko bina quotes ke.",
+      "text": "Number bina quotes ke, text quotes mein.",
       "figure": {
         "type": "table",
         "headers": [
@@ -80,12 +172,111 @@
       }
     },
     {
+      "title": "Hisaab ko tukdon mein dekho",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "price",
+            "45 lakh"
+          ],
+          [
+            "*",
+            ""
+          ],
+          [
+            "10 / 100",
+            "10 percent"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "4.5",
+            "discount, lakh mein"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Naam kaise rakhein",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Chalega",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "house_price",
+              "price2",
+              "total_marks"
+            ]
+          },
+          {
+            "title": "Nahi chalega",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "house price",
+              "2price",
+              "total-marks"
+            ]
+          }
+        ]
+      },
+      "caption": "Beech mein space ya minus nahi, aur naam number se shuru nahi hota."
+    },
+    {
+      "title": "Code ko line by line padho",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "name = \"Asha\"",
+            "name naam ka dabba, andar text Asha"
+          ],
+          [
+            "age = 19",
+            "age naam ka dabba, andar number 19"
+          ],
+          [
+            "print(age + 1)",
+            "dabba kholo, 1 jodo, screen par dikhao: 20"
+          ]
+        ]
+      }
+    },
+    {
       "title": "Yaad rakho",
       "points": [
         "= ka matlab 'barabar' nahi, 'isme rakh do' hai.",
         "Naam mein space nahi hota. house_price likho, house price nahi.",
         "# ke baad likhi baat Python nahi padhta. Woh tumhare liye note hai."
       ]
+    },
+    {
+      "title": "Dabba, label, value",
+      "figure": {
+        "type": "trick",
+        "icon": "box",
+        "say": "Dabbe par naam likho, andar value rakho, naam pukaro toh value pao!",
+        "parts": [
+          [
+            "naam",
+            "dabbe ka label, jaise price"
+          ],
+          [
+            "=",
+            "isme rakh do (barabar nahi)"
+          ],
+          [
+            "print",
+            "dabba khol kar dikhao"
+          ]
+        ]
+      }
     }
   ],
   "quiz": [

@@ -3,28 +3,97 @@
   "title": "List aur loop",
   "cards": [
     {
-      "title": "List: kai values ek saath",
-      "text": "List mein kai values ek qataar mein rakhi jaati hain. ML ka data aksar aisi hi lists mein hota hai: bahut saare gharon ki keemat, bahut saare students ke marks.",
+      "title": "List ek train hai",
       "figure": {
-        "type": "table",
-        "headers": [
-          "0",
-          "1",
-          "2",
-          "3",
-          "4"
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "list"
+            ],
+            "join": "",
+            "text": "Bahut saare dabbe, ek ke peeche ek"
+          },
+          {
+            "icons": [
+              "number"
+            ],
+            "join": "",
+            "text": "Har dabbe ka number hai: 0, 1, 2..."
+          },
+          {
+            "icons": [
+              "label"
+            ],
+            "join": "",
+            "text": "Poori train ka ek hi naam: prices"
+          },
+          {
+            "icons": [
+              "search",
+              "number"
+            ],
+            "join": "arrow",
+            "text": "Number bolo, us dabbe ki value lo"
+          }
         ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "List: kai values ek saath",
+      "text": "Bahut saare gharon ki keemat ek hi naam ke peeche.",
+      "figure": {
+        "type": "boxes",
         "rows": [
-          [
-            "22",
-            "27",
-            "36",
-            "38",
-            "47"
-          ]
+          {
+            "name": "prices",
+            "cells": [
+              "22",
+              "27",
+              "36",
+              "38",
+              "47"
+            ],
+            "tops": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "mark": 0
+          }
         ]
       },
-      "caption": "Upar index hai, neeche value. Ginti 0 se shuru hoti hai, isliye prices[0] pehli value hai."
+      "caption": "Upar index hai, dabbe mein value. Ginti 0 se shuru hoti hai, isliye prices[0] pehli value 22 hai."
+    },
+    {
+      "title": "Peeche se bhi gin sakte ho",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "prices",
+            "cells": [
+              "22",
+              "27",
+              "36",
+              "38",
+              "47"
+            ],
+            "tops": [
+              "-5",
+              "-4",
+              "-3",
+              "-2",
+              "-1"
+            ],
+            "mark": 4
+          }
+        ]
+      },
+      "caption": "prices[-1] hamesha aakhri value hai: 47. List kitni lambi hai, yeh jaanna zaroori nahi."
     },
     {
       "title": "List ke saath kaam",
@@ -55,8 +124,39 @@
       }
     },
     {
+      "title": "append: train mein naya dabba",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "pehle",
+            "cells": [
+              "22",
+              "27",
+              "36",
+              "38",
+              "47"
+            ]
+          },
+          {
+            "name": "append(49) ke baad",
+            "cells": [
+              "22",
+              "27",
+              "36",
+              "38",
+              "47",
+              "49"
+            ],
+            "mark": 5
+          }
+        ]
+      },
+      "caption": "Naya dabba hamesha aakhir mein judta hai."
+    },
+    {
       "title": "for loop: har value par wahi kaam",
-      "text": "Loop list ki har value ko ek-ek karke uthata hai aur uske saath wahi kaam dohrata hai. Loop ke andar ki lines 4 space aage likhi jaati hain. Usi se Python ko pata chalta hai ki kaun si lines loop ka hissa hain.",
+      "text": "Loop har value ko ek-ek karke uthata hai. Andar ki lines 4 space aage hoti hain.",
       "figure": {
         "type": "flow",
         "steps": [
@@ -70,12 +170,144 @@
       }
     },
     {
+      "title": "Loop kaise ghoomta hai",
+      "text": "for p in [22, 27, 36]: print(p). Har chakkar mein p ko agli value milti hai.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "chakkar",
+          "p mein kya hai",
+          "kya chhapa"
+        ],
+        "rows": [
+          [
+            "1",
+            "22",
+            "22"
+          ],
+          [
+            "2",
+            "27",
+            "27"
+          ],
+          [
+            "3",
+            "36",
+            "36"
+          ]
+        ]
+      },
+      "caption": "List khatam, loop khatam."
+    },
+    {
+      "title": "Loop se total banana",
+      "text": "total = 0 se shuru karo. Har chakkar mein total = total + p.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "chakkar",
+          "p",
+          "total"
+        ],
+        "rows": [
+          [
+            "shuru",
+            "",
+            "0"
+          ],
+          [
+            "1",
+            "22",
+            "22"
+          ],
+          [
+            "2",
+            "27",
+            "49"
+          ],
+          [
+            "3",
+            "36",
+            "85"
+          ]
+        ],
+        "mark": 2
+      },
+      "caption": "sum() yahi kaam ek line mein karta hai."
+    },
+    {
+      "title": "Loop kahan kaam aata hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "student",
+              "repeat"
+            ],
+            "join": "",
+            "text": "Har student ke marks check karna"
+          },
+          {
+            "icons": [
+              "home",
+              "repeat"
+            ],
+            "join": "",
+            "text": "Har ghar ki keemat jodna"
+          },
+          {
+            "icons": [
+              "mail",
+              "repeat"
+            ],
+            "join": "",
+            "text": "Har message ko spam ke liye dekhna"
+          },
+          {
+            "icons": [
+              "robot",
+              "repeat"
+            ],
+            "join": "",
+            "text": "Model ko baar-baar sikhana"
+          }
+        ]
+      }
+    },
+    {
       "title": "Yaad rakho",
       "points": [
         "Index 0 se shuru hota hai.",
         "zip(sizes, prices) do lists ko saath-saath chalata hai.",
         "Loop ke andar ki lines ko 4 space aage rakho."
       ]
+    },
+    {
+      "title": "List train, loop conductor",
+      "figure": {
+        "type": "trick",
+        "icon": "list",
+        "say": "List ek train hai, aur loop uska conductor: ek-ek dabbe par jaata hai!",
+        "parts": [
+          [
+            "[ ]",
+            "train, dabbe comma se alag"
+          ],
+          [
+            "0",
+            "pehla dabba, 1 nahi"
+          ],
+          [
+            "-1",
+            "sabse aakhri dabba"
+          ],
+          [
+            "for",
+            "conductor har dabbe par ek baar jaata hai"
+          ]
+        ]
+      }
     }
   ],
   "quiz": [

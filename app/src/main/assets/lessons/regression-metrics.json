@@ -3,8 +3,46 @@
   "title": "Model kitna sahi hai? MAE, MSE, R2",
   "cards": [
     {
+      "title": "Teer kitna door laga?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "target"
+            ],
+            "join": "",
+            "text": "Nishana: asli keemat"
+          },
+          {
+            "icons": [
+              "bolt",
+              "target"
+            ],
+            "join": "arrow",
+            "text": "Teer: model ka andaza"
+          },
+          {
+            "icons": [
+              "ruler"
+            ],
+            "join": "",
+            "text": "Doori: galti"
+          },
+          {
+            "icons": [
+              "calculator"
+            ],
+            "join": "",
+            "text": "Sab teeron ki average doori: MAE"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
       "title": "Andaza kitna galat hai?",
-      "text": "Model banane ke baad sabse zaroori sawaal yahi hai. Pehle har example ki galti nikaalte hain: asli value minus andaza.",
+      "text": "Galti = asli minus andaza.",
       "figure": {
         "type": "table",
         "headers": [
@@ -43,6 +81,76 @@
       }
     },
     {
+      "title": "Minus hatana kyun zaroori?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Minus ke saath jodo",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "-3 + 1 + 3 - 5 + 6",
+              "= 2, jaise galti hui hi nahi"
+            ]
+          },
+          {
+            "title": "Bina minus",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "3 + 1 + 3 + 5 + 6",
+              "= 18, asli tasveer"
+            ]
+          }
+        ]
+      },
+      "caption": "18 ko 5 gharon mein baanto: MAE = 3.6."
+    },
+    {
+      "title": "MAE: seedhi galti",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "ghar 1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "values": [
+          3,
+          1,
+          3,
+          5,
+          6
+        ]
+      },
+      "caption": "Har ghar par galti, lakh mein. Average 3.6."
+    },
+    {
+      "title": "MSE: badi galti par badi saza",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "ghar 1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "values": [
+          9,
+          1,
+          9,
+          25,
+          36
+        ],
+        "highlight": 4
+      },
+      "caption": "Wahi galtiyan, square karke. 6 lakh ki galti ab 36 ban gayi. Average 16."
+    },
+    {
       "title": "Chaar naap",
       "figure": {
         "type": "table",
@@ -77,6 +185,77 @@
       "caption": "MAE samajhna sabse aasan hai: andaza average 3.6 lakh idhar-udhar hai."
     },
     {
+      "title": "RMSE: wapas lakh mein",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "16",
+            "MSE, square wala"
+          ],
+          [
+            "→",
+            ""
+          ],
+          [
+            "square root",
+            "ulta kaam"
+          ],
+          [
+            "→",
+            ""
+          ],
+          [
+            "4",
+            "RMSE, lakh mein"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "R2: aalsi model se muqabla",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Aalsi model",
+            "icon": "sleep",
+            "good": 0,
+            "lines": [
+              "har ghar ke liye bas average bolta hai",
+              "R2 = 0"
+            ]
+          },
+          {
+            "title": "Tumhara model",
+            "icon": "robot",
+            "good": 0,
+            "lines": [
+              "R2 = 0.942",
+              "aalsi se bahut behtar"
+            ]
+          },
+          {
+            "title": "Perfect model",
+            "icon": "trophy",
+            "good": 0,
+            "lines": [
+              "har andaza sahi",
+              "R2 = 1"
+            ]
+          },
+          {
+            "title": "Aalsi se bhi bura",
+            "icon": "warning",
+            "good": 0,
+            "lines": [
+              "R2 minus mein bhi ja sakta hai"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "title": "Do models ko milao",
       "figure": {
         "type": "bars",
@@ -86,11 +265,43 @@
         ],
         "values": [
           3.6,
-          4.6
+          5.2
         ],
         "highlight": 0
       },
       "caption": "MAE jiska kam, woh behtar. Yahan Model A behtar hai."
+    },
+    {
+      "title": "Kab kaunsa?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person",
+              "text"
+            ],
+            "join": "arrow",
+            "text": "Kisi ko samjhana ho: MAE"
+          },
+          {
+            "icons": [
+              "warning",
+              "calculator"
+            ],
+            "join": "arrow",
+            "text": "Badi galti khatarnaak ho: RMSE"
+          },
+          {
+            "icons": [
+              "robot",
+              "robot"
+            ],
+            "join": "",
+            "text": "Models ka muqabla: R2 bhi dekho"
+          }
+        ]
+      }
     },
     {
       "title": "Yaad rakho",
@@ -99,6 +310,32 @@
         "RMSE usi naap mein hota hai jisme label hai (yahan lakh).",
         "Ek hi naap par bharosa mat karo, do-teen dekho."
       ]
+    },
+    {
+      "title": "Teer aur nishana",
+      "figure": {
+        "type": "trick",
+        "icon": "target",
+        "say": "MAE doori naape, MSE badi galti ko daante, R2 kahe kitne number mile!",
+        "parts": [
+          [
+            "MAE",
+            "A = absolute: minus hatao"
+          ],
+          [
+            "MSE",
+            "S = square: badi galti badi saza"
+          ],
+          [
+            "RMSE",
+            "R = root: wapas asli naap"
+          ],
+          [
+            "R2",
+            "1 poore number, 0 aalsi model"
+          ]
+        ]
+      }
     }
   ],
   "quiz": [
@@ -131,7 +368,7 @@
       "why": "MSE galti ka square leta hai, isliye badi galti aur badi ho jaati hai."
     },
     {
-      "text": "Model A ka MAE 3.6, Model B ka 4.6. Behtar kaun?",
+      "text": "Model A ka MAE 3.6, Model B ka 5.2. Behtar kaun?",
       "options": [
         "Model A",
         "Model B",

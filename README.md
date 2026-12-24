@@ -42,7 +42,8 @@ code, with a blank to fill. Code goes between backticks. The last tap shows the 
 not have, so nobody writes that answer twice. `check_lessons.mjs` fails if a hint already gives the whole answer.
 
 A lesson's `cards` are what Padho shows. A card has a `title` and any of `text`, `figure`, `caption` and `points`
-(a list of short lines). A `figure` holds only data; `Figures.kt` draws it:
+(a list of short lines). A `figure` holds only data; `Figures.kt` and
+`Visuals.kt` draw it:
 
 | `type` | Fields | Draws |
 |---|---|---|
@@ -59,6 +60,25 @@ A lesson's `cards` are what Padho shows. A card has a `title` and any of `text`,
 
 The playable ones are worked out in Kotlin (`PlayModels.kt`, `LinearModel.kt`); `LogicTest` compares them with numbers
 from scikit-learn.
+
+Learners asked for pictures instead of paragraphs, so most cards say their words in a picture, and text above it stays
+to a line or two:
+
+| `type` | Fields | Draws |
+|---|---|---|
+| `story` | `panels` of `icons` (1 to 3), `join` (`arrow`, `plus`, `not` or none), `text`; `numbered` | A small comic |
+| `compare` | `sides` of `title`, `icon`, `lines`, `good` (1 tick, -1 cross, 0 neither) | Things side by side |
+| `formula` | `parts`: `[text, meaning]`; a part with no meaning is a sign | A formula in coloured blocks |
+| `boxes` | `rows` of `name`, `cells`, `tops` (small text above), `mark` | Variables and lists as boxes |
+| `code` | `rows`: `[line, what it does]` | Code explained line by line |
+| `lines` | `x`, `curves` (`name`, `y`), and optionally `dotX`, `dotY`, `marks`, `low`, `high`, labels | Curves |
+| `network` | `layers`, `names` | A neural network |
+| `crowd` | `icon`, `groups`: `[count, name]` | A crowd of icons |
+| `trick` | `icon`, `say`, `parts`: `[key, meaning]` | How to remember it. **Every lesson's last card.** |
+
+`scatter` also takes `line` (`[slope, intercept]`, instead of `fit`), `misses` (`miss` or `square`), `band`, `cutX` and
+`names`. Icon names are in `Icons.kt`; a test fails on an unknown one. `CardsTest` draws every lesson into
+`app/build/screens/cards`: look through them after changing a card.
 
 Numbers in pictures and captions are copied from what the lesson's own code prints (`check_lessons.mjs --show`).
 

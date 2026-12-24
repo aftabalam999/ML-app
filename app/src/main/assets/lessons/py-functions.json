@@ -3,8 +3,45 @@
   "title": "Function",
   "cards": [
     {
+      "title": "Function ek juicer hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "fruit"
+            ],
+            "join": "",
+            "text": "Phal daalo: input"
+          },
+          {
+            "icons": [
+              "blender"
+            ],
+            "join": "",
+            "text": "Machine apna kaam karti hai"
+          },
+          {
+            "icons": [
+              "tea"
+            ],
+            "join": "",
+            "text": "Juice milta hai: return"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Phal badlo, machine wahi rehti hai"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
       "title": "Function: naam wala chhota program",
-      "text": "Function kuch lines ko ek naam de deta hai, taaki unhe baar-baar chala sakein. Tum use value dete ho, woh jawab wapas deta hai.",
+      "text": "Tum value do, function jawab wapas de.",
       "figure": {
         "type": "flow",
         "steps": [
@@ -14,6 +51,64 @@
         ]
       },
       "caption": "predict() ke andar formula hai: 0.04 x size + 2."
+    },
+    {
+      "title": "Formula andar kaise chalta hai",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "0.04 * 1000",
+            "40"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "2",
+            "jod do"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "42",
+            "return"
+          ]
+        ]
+      },
+      "caption": "predict(1000) bulane par yahi hota hai."
+    },
+    {
+      "title": "Ek baar likho, baar-baar chalao",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Bina function",
+            "icon": "repeat",
+            "good": -1,
+            "lines": [
+              "0.04 * 1000 + 2",
+              "0.04 * 1500 + 2",
+              "0.04 * 2000 + 2"
+            ]
+          },
+          {
+            "title": "Function ke saath",
+            "icon": "function",
+            "good": 1,
+            "lines": [
+              "predict(1000)",
+              "predict(1500)",
+              "predict(2000)"
+            ]
+          }
+        ]
+      },
+      "caption": "Formula badalna ho toh function mein sirf ek jagah badlo."
     },
     {
       "title": "Function ke hisse",
@@ -44,8 +139,108 @@
       }
     },
     {
+      "title": "Code line by line",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "def predict(size):",
+            "machine banao, naam predict, input size"
+          ],
+          [
+            "    return 0.04 * size + 2",
+            "andar ka kaam, aur jawab bahar bhejo"
+          ],
+          [
+            "print(predict(1000))",
+            "machine chalao: 42.0"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "print aur return alag hain",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "print",
+            "icon": "screen",
+            "good": 0,
+            "lines": [
+              "screen par dikhata hai",
+              "jawab aage nahi milta"
+            ]
+          },
+          {
+            "title": "return",
+            "icon": "bag",
+            "good": 0,
+            "lines": [
+              "jawab haath mein deta hai",
+              "use aage hisaab mein lagao"
+            ]
+          }
+        ]
+      },
+      "caption": "ML mein hume jawab aage chahiye hota hai, isliye return."
+    },
+    {
       "title": "Tum pehle se functions use kar rahe ho",
-      "text": "print(), len() aur sum() bhi functions hain, jo Python ke saath aate hain. scikit-learn ke model.fit() aur model.predict() bhi functions hi hain, jo kisi aur ne hamare liye likhe hain."
+      "text": "Yeh sab functions hain. Tumne likhe nahi, par chalaye hain.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "function",
+          "kaam"
+        ],
+        "rows": [
+          [
+            "print()",
+            "screen par dikhao"
+          ],
+          [
+            "len()",
+            "kitni values"
+          ],
+          [
+            "sum()",
+            "sabka jod"
+          ],
+          [
+            "model.fit()",
+            "model ko sikhao"
+          ],
+          [
+            "model.predict()",
+            "andaza lo"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "fit aur predict bhi machine hain",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "table",
+              "robot"
+            ],
+            "join": "arrow",
+            "text": "fit: data do, woh seekhta hai"
+          },
+          {
+            "icons": [
+              "question",
+              "robot"
+            ],
+            "join": "arrow",
+            "text": "predict: sawaal do, jawab lo"
+          }
+        ]
+      }
     },
     {
       "title": "Yaad rakho",
@@ -54,6 +249,32 @@
         "return ke bina function koi jawab wapas nahi deta.",
         "Ek hi kaam do baar likhna pade toh function bana lo."
       ]
+    },
+    {
+      "title": "Juicer yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "blender",
+        "say": "Daalo, ghumao, nikalo: input, kaam, return!",
+        "parts": [
+          [
+            "def",
+            "machine banao"
+          ],
+          [
+            "( )",
+            "phal daalne ki jagah"
+          ],
+          [
+            "return",
+            "juice bahar"
+          ],
+          [
+            "naam()",
+            "machine ka button dabao"
+          ]
+        ]
+      }
     }
   ],
   "quiz": [

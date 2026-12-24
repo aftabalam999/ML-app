@@ -3,8 +3,48 @@
   "title": "KNN: padosi dekh kar faisla",
   "cards": [
     {
+      "title": "Naye mohalle mein kaun?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person",
+              "question"
+            ],
+            "join": "arrow",
+            "text": "Naya padosi aaya, cricket khelega?"
+          },
+          {
+            "icons": [
+              "home",
+              "home",
+              "home"
+            ],
+            "join": "",
+            "text": "Paas ke 3 ghar dekho"
+          },
+          {
+            "icons": [
+              "vote"
+            ],
+            "join": "",
+            "text": "2 khelte hain, 1 nahi"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Shayad woh bhi khelega"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
       "title": "Padosi dekh kar faisla: khud khelo",
-      "text": "Naya phal aaye toh model dekhta hai ki uske sabse paas ke K phal kaun se hain. Jo group zyada hai, wahi jawab. Graph par kahin bhi tap karke naya phal rakho, aur K badal kar dekho.",
+      "text": "Graph par kahin bhi tap karke naya phal rakho. Phir K badlo aur dekho kaun vote deta hai.",
       "figure": {
         "type": "knn",
         "x": [
@@ -82,6 +122,41 @@
       "caption": "Teen mein se do santre hain, isliye model ne 'santra' bola."
     },
     {
+      "title": "K badlo, jawab badal sakta hai",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "K = 1",
+            "icon": "person",
+            "good": -1,
+            "lines": [
+              "sirf ek ki suno",
+              "woh ajeeb ho toh galti"
+            ]
+          },
+          {
+            "title": "K = 5",
+            "icon": "people",
+            "good": 1,
+            "lines": [
+              "paanch ki suno",
+              "ek ajeeb ka asar kam"
+            ]
+          },
+          {
+            "title": "K = sab",
+            "icon": "city",
+            "good": -1,
+            "lines": [
+              "poore shehar ki suno",
+              "hamesha bade group ka jawab"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "title": "K kitna ho?",
       "figure": {
         "type": "table",
@@ -106,12 +181,177 @@
       }
     },
     {
+      "title": "K odd kyun?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "K = 4",
+            "icon": "balance",
+            "good": -1,
+            "lines": [
+              "2 seb, 2 santre",
+              "barabari! ab kya?"
+            ]
+          },
+          {
+            "title": "K = 5",
+            "icon": "vote",
+            "good": 1,
+            "lines": [
+              "3 aur 2",
+              "faisla saaf"
+            ]
+          }
+        ]
+      },
+      "caption": "Do groups hon toh 3, 5, 7 jaise K se vote barabar nahi hota."
+    },
+    {
+      "title": "Paas ka matlab: doori",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "wazan ka farq",
+            "5"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "khurdurapan ka farq",
+            "2"
+          ],
+          [
+            "→",
+            ""
+          ],
+          [
+            "doori",
+            "jitni kam, utna paas"
+          ]
+        ]
+      },
+      "caption": "Asal mein farq ka square karke jodte hain, phir square root. Isi liye scaling zaroori hai."
+    },
+    {
+      "title": "KNN padhai nahi karta",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "sleep"
+            ],
+            "join": "",
+            "text": "fit: bas data yaad rakha"
+          },
+          {
+            "icons": [
+              "search",
+              "clock"
+            ],
+            "join": "arrow",
+            "text": "predict: ab sabse doori naapo"
+          },
+          {
+            "icons": [
+              "table",
+              "tortoise"
+            ],
+            "join": "arrow",
+            "text": "Data bada: jawab dheema"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kahan kaam aata hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "shop",
+              "bag"
+            ],
+            "join": "arrow",
+            "text": "Tumhare jaise logon ne kya kharida"
+          },
+          {
+            "icons": [
+              "home",
+              "rupee"
+            ],
+            "join": "arrow",
+            "text": "Aas-paas ke ghar ki keemat"
+          },
+          {
+            "icons": [
+              "fruit",
+              "eye"
+            ],
+            "join": "arrow",
+            "text": "Milti-julti cheez pehchaanna"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "model = KNeighborsClassifier(n_neighbors=3)",
+            "3 padosi dekhne wala model"
+          ],
+          [
+            "model.fit(X, y)",
+            "data yaad karo"
+          ],
+          [
+            "model.predict([[135, 5]])",
+            "padosiyon se vote lo"
+          ]
+        ]
+      }
+    },
+    {
       "title": "Yaad rakho",
       "points": [
         "KNN kuch 'seekhta' nahi, bas saara data yaad rakhta hai.",
         "Yeh doori naapta hai, isliye scaling bahut zaroori hai.",
         "Data bahut bada ho toh yeh dheema ho jaata hai."
       ]
+    },
+    {
+      "title": "Jaisi sangat, waisi rangat",
+      "figure": {
+        "type": "trick",
+        "icon": "people",
+        "say": "Jaisi sangat, waisi rangat: padosi jaise, tum waise!",
+        "parts": [
+          [
+            "K",
+            "kitne padosi"
+          ],
+          [
+            "doori",
+            "kaun paas hai"
+          ],
+          [
+            "vote",
+            "jo group zyada, wahi jawab"
+          ],
+          [
+            "scaling",
+            "doori sahi naapne ke liye"
+          ]
+        ]
+      }
     }
   ],
   "quiz": [

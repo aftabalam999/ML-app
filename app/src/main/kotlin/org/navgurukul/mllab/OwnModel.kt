@@ -1,15 +1,10 @@
 package org.navgurukul.mllab
 
-import android.content.SharedPreferences
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.roundToInt
 
-/** A point of a finger's path. The drawing board is 1 wide and 1 high. */
+/** A point of a finger's path. The drawing board is 1 high, and as wide as it looks: 1 or more. */
 data class Dab(val x: Float, val y: Float)
 
 /** What the model sees of a drawing: [SIDE] x [SIDE] squares, each with its ink from 0 to 15, written as one hex digit. */
@@ -61,110 +56,44 @@ value class Drawing(val hex: String) {
     }
 }
 
-/** A drawing and the digit the learner says it is. */
-data class Example(val digit: Int, val drawing: Drawing) {
-    override fun toString() = "$digit:${drawing.hex}"
+/** A drawing and what the learner says it is. */
+data class Example(val label: String, val drawing: Drawing)
 
-    companion object {
-        fun parse(text: String): Example? {
-            val digit = text.substringBefore(':', "").toIntOrNull()?.takeIf { it in 0..9 } ?: return null
-            return Drawing.parse(text.substringAfter(':'))?.let { Example(digit, it) }
-        }
-    }
-}
-
-/** [near] are the examples that voted, the closest first; [votes] of them say [digit]. */
-data class Guess(val digit: Int, val votes: Int, val near: List<Example>)
+/** [near] are the examples that voted, the closest first; [votes] of them say [label]. */
+data class Guess(val label: String, val votes: Int, val near: List<Example>)
 
 /** K nearest neighbours with K = 3, as in the KNN lesson. When all three differ, the closest one wins. */
 fun guess(examples: List<Example>, drawing: Drawing): Guess? {
     val near = examples.map { it to it.drawing.distance(drawing) }.sortedBy { it.second }.take(3).map { it.first }
-    val votes = near.groupingBy { it.digit }.eachCount()
-    val digit = near.map { it.digit }.maxByOrNull { votes.getValue(it) } ?: return null // the first, so the closest, of equals
-    return Guess(digit, votes.getValue(digit), near)
+    val votes = near.groupingBy { it.label }.eachCount()
+    val label = near.map { it.label }.maxByOrNull { votes.getValue(it) } ?: return null // the first, so the closest, of equals
+    return Guess(label, votes.getValue(label), near)
 }
 
-/** The learner's own digit model: their drawings, and how it does on new ones. All of it stays on the phone. */
-class OwnModel(private val prefs: SharedPreferences) {
-    var examples by mutableStateOf(prefs.getString("examples", "")!!.lines().mapNotNull(Example::parse))
-        private set
-    /** Digits being taught, in [ORDER]. A learner starts with a few and adds more when ready. */
-    var digits by mutableStateOf(ORDER.take(max(START, prefs.getInt("digits", START))))
-        private set
-    /** Results on new drawings, the latest last: '1' right, '0' wrong. */
-    var results by mutableStateOf(prefs.getString("results", "")!!)
-        private set
-    /** All right guesses ever, for the badge. */
-    var right by mutableIntStateOf(prefs.getInt("right", 0))
-        private set
-
-    fun count(digit: Int) = examples.count { it.digit == digit }
-    /** The digit with the fewest examples, so they come in turn and not five of the same in a row. */
-    val wanted get() = digits.minBy(::count)
-    val taught get() = digits.sumOf { count(it).coerceAtMost(GOAL) }
-    val complete get() = digits.all { count(it) >= GOAL }
-    /** It can only guess once it has something to choose between. */
-    val canGuess get() = digits.count { count(it) >= 3 } >= 2
-    /** The next digit to add, or null when all ten are being taught. */
-    val nextDigit get() = ORDER.getOrNull(digits.size)
-
-    fun teach(digit: Int, drawing: Drawing) = keep(examples + Example(digit, drawing))
-    fun remove(example: Example) = keep(examples - example)
-    fun addDigit() = widen(digits.size + 1)
-
-    /** Notes whether a guess for a drawing it had not seen was right. */
-    fun judge(wasRight: Boolean) {
-        results = (results + if (wasRight) '1' else '0').takeLast(LAST)
-        if (wasRight) right++
-        prefs.edit().putString("results", results).putInt("right", right).apply()
-    }
-
-    /** The last wrong guess does not count: the drawing was no digit the model was ever taught. */
-    fun excuse() {
-        results = results.removeSuffix("0")
-        prefs.edit().putString("results", results).apply()
-    }
-
-    /** Forgets the drawings and results. Right guesses still count for the badge. */
-    fun forget() {
-        examples = emptyList()
-        digits = ORDER.take(START)
-        results = ""
-        prefs.edit().remove("examples").remove("digits").remove("results").apply()
-    }
-
-    /** Takes over the work of a backup that was already joined with this phone's. */
-    fun restore(all: List<Example>, right: Int) {
-        this.right = right
-        prefs.edit().putInt("right", right).apply()
-        keep(all)
-        widen(ORDER.indexOfLast { count(it) > 0 } + 1)
-    }
-
-    private fun widen(to: Int) {
-        digits = ORDER.take(max(digits.size, to))
-        prefs.edit().putInt("digits", digits.size).apply()
-    }
-
-    private fun keep(all: List<Example>) {
-        examples = limit(all)
-        prefs.edit().putString("examples", examples.joinToString("\n")).apply()
-    }
-
-    companion object {
-        /** Easy ones first, 0 last. */
-        val ORDER = listOf(1, 2, 3, 4, 5, 6, 7, 8, 9, 0)
-        const val START = 3
-        /** Examples asked for of each digit. */
-        const val GOAL = 5
-        /** Results shown and counted in the score. */
-        const val LAST = 10
-        private const val MOST = 30
-
-        /** No drawing twice, and at most the newest [MOST] of each digit. */
-        fun limit(all: List<Example>): List<Example> {
-            val kept = all.distinct().groupBy { it.digit }.values.flatMap { it.takeLast(MOST) }.toSet()
-            return all.distinct().filter { it in kept }
+/**
+ * The digits of a written number, left to right, each with its own strokes. Strokes above one another belong together,
+ * like the two of a 4; strokes side by side do not.
+ */
+fun splitDigits(strokes: List<List<Dab>>): List<List<List<Dab>>> {
+    class Part(var from: Float, var to: Float, val strokes: MutableList<List<Dab>>)
+    fun big(s: List<Dab>) = max(s.maxOf { it.x } - s.minOf { it.x }, s.maxOf { it.y } - s.minOf { it.y }) >= 0.08f // what Drawing.of takes for a drawing
+    val drawn = strokes.filter { it.isNotEmpty() }
+    val parts = mutableListOf<Part>()
+    // A stray dot is no digit.
+    for (stroke in drawn.filter(::big).ifEmpty { drawn }.sortedBy { s -> s.minOf { it.x } }) {
+        val from = stroke.minOf { it.x }
+        val to = stroke.maxOf { it.x }
+        val last = parts.lastOrNull()
+        val together = if (last == null) false else {
+            val narrow = minOf(to - from, last.to - last.from)
+            val shared = minOf(to, last.to) - max(from, last.from)
+            // An upright line has next to no width: it belongs to what it stands in.
+            if (narrow < 0.04f) shared >= 0f else shared > narrow * 0.4f
         }
+        if (last != null && together) {
+            last.to = max(last.to, to)
+            last.strokes += stroke
+        } else parts += Part(from, to, mutableListOf(stroke))
     }
+    return parts.map { it.strokes }
 }

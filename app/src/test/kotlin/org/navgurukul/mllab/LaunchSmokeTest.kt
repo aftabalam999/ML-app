@@ -118,56 +118,86 @@ class LaunchSmokeTest {
         }
     }
 
+    /** A digit, a little different each time [n]: the same drawing twice would count once. */
+    private fun shape(digit: String, n: Int): String {
+        val d = n % 5 * 0.2
+        return mapOf("1" to "${4 + d},3 5.6,1 5.6,9", "2" to "3,3 4,1 6,1 7,${3 + d} 6,5 3,9 7,9", "3" to "3,2 5,1 7,${3 + d} 5,5 7,7 5,9 3,8").getValue(digit)
+    }
+    /** The number the screen asks for, as in "2 likho". */
+    private fun asked(): String {
+        rule.waitForIdle()
+        val all = rule.onAllNodes(androidx.compose.ui.test.hasText(" likho", substring = true)).fetchSemanticsNodes()
+        return all.flatMap { it.config[androidx.compose.ui.semantics.SemanticsProperties.Text] }.map { it.text }.first { it.matches(Regex("\\d+ likho")) }.substringBefore(' ')
+    }
+
     @Test fun thePhoneLearnsToReadDigits() {
         // Another test may already have been let in.
         rule.onAllNodesWithText("Bina login ke aage badho").let { if (it.fetchSemanticsNodes().isNotEmpty()) it.onFirst().performClick() }
         rule.onNodeWithText("Apna model banao").performScrollTo()
         shot("own-0-home")
         rule.onNodeWithText("Phone ko sikhao").performScrollTo().performClick()
-        rule.onNodeWithText("Parkho").performClick()
+        rule.onNodeWithText("Hindi akshar").assertIsDisplayed()
+        shot("own-1-list")
+        rule.onNodeWithText("Number").performClick()
+        rule.onNodeWithText("Quiz").performClick()
         rule.onNodeWithText("Pehle model ko sikhao").assertIsDisplayed()
         rule.onAllNodesWithText("Sikhao").onFirst().performClick()
-        rule.onNodeWithText("Ank 1 likho").assertIsDisplayed()
-        repeat(5) { i ->
-            val x = 4 + i * 0.4
-            draw("$x,3 5.6,1 5.6,9")
-            if (i == 0) shot("own-1-sikhao")
-            rule.onNodeWithText("Sikha do: yeh 1 hai").performScrollTo().performClick()
-            draw("3,3 4,1 6,1 7,${3 + i * 0.2} 6,5 3,9 7,9")
-            rule.onNodeWithText("Sikha do: yeh 2 hai").performScrollTo().performClick()
-            draw("3,2 5,1 7,${3 + i * 0.2} 5,5 7,7 5,9 3,8")
-            rule.onNodeWithText("Sikha do: yeh 3 hai").performScrollTo().performClick()
+        repeat(15) { i ->
+            val digit = asked()
+            draw(shape(digit, i / 3))
+            if (i == 0) shot("own-2-sikhao")
+            rule.onNodeWithText("Sikha do: yeh $digit hai").performScrollTo().performClick()
         }
         rule.onNodeWithText("Model taiyar hai!").performScrollTo().assertIsDisplayed()
-        shot("own-2-taiyar")
-        rule.onNodeWithText("Ab parkho").performClick()
+        rule.onNodeWithText("Ab quiz lo").performClick()
+        repeat(10) { i ->
+            val digit = asked()
+            draw(shape(digit, i + 7))
+            rule.onNodeWithText("Model se poochho").performScrollTo().performClick()
+            rule.onNodeWithText("Sahi! Model ne padha: $digit").performScrollTo().assertIsDisplayed()
+            if (i == 0) shot("own-3-quiz")
+            rule.onNodeWithText(if (i == 9) "Nateeja dekho" else "Agla sawaal").performScrollTo().performClick()
+        }
+        rule.onNodeWithText("Naya badge unlock hua!").assertIsDisplayed()
+        rule.onNodeWithText("Badhiya!").performClick()
+        rule.onNodeWithText("10 / 10 sahi").performScrollTo().assertIsDisplayed()
+        shot("own-4-result")
+        rule.onNodeWithText("Khelo").performClick()
         draw("3.2,2.8 4.4,1.2 6,1 7,3.3 6,5.2 3,8.7 7,9")
-        rule.onNodeWithText("Yeh toh 2 hai!").performScrollTo().assertIsDisplayed()
-        shot("own-3-parkho")
-        rule.onNodeWithText("Sahi pehchana").performScrollTo().performClick()
-        rule.onNodeWithText("Pichhle 1 mein 1 sahi").performScrollTo().assertIsDisplayed()
-        rule.onNodeWithText("Agli drawing").performScrollTo().performClick()
-        draw("3,3 5,1 5,9")
-        rule.onNodeWithText("Galat hai").performScrollTo().performClick()
-        rule.onNodeWithText("Asal mein kya likha tha?").assertIsDisplayed()
-        shot("own-4-galat")
-        rule.onAllNodesWithText("3").let { it[it.fetchSemanticsNodes().size - 1] }.performScrollTo().performClick()
-        rule.onNodeWithText("Galti se bhi seekha", substring = true).performScrollTo().assertIsDisplayed()
-        rule.onNodeWithText("Pichhle 2 mein 1 sahi").performScrollTo().assertIsDisplayed()
-        // A letter it was never taught is not its mistake.
-        rule.onNodeWithText("Agli drawing").performScrollTo().performClick()
-        draw("2,8 5,1 8,8", "3,5 7,5")
-        rule.onNodeWithText("Galat hai").performScrollTo().performClick()
-        rule.onNodeWithText("Pichhle 3 mein 1 sahi").performScrollTo().assertIsDisplayed()
-        rule.onNodeWithText("Kuch aur likha tha").performScrollTo().performClick()
-        rule.onNodeWithText("Pichhle 2 mein 1 sahi").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("Yeh jawab kahan se aaya?").performScrollTo().assertIsDisplayed()
+        shot("own-5-khelo")
         rule.onNodeWithText("Data").performClick()
         rule.onNodeWithText("Model ki nazar se").assertIsDisplayed()
-        shot("own-5-data")
-        rule.onNodeWithText("Ank 3").performScrollTo()
-        shot("own-6-data")
+        // Up to 50: numbers of two digits on a wide board, and far fewer of them than fifty.
+        rule.onAllNodesWithText("Sikhao").onFirst().performClick()
+        rule.onNodeWithText("50").performScrollTo().performClick()
+        rule.onNodeWithText("Tumhe 1 se 50 tak sab nahi likhna.", substring = true).performScrollTo().assertIsDisplayed()
+        val number = asked()
+        assertEquals("a number that teaches two digits at once", 2, number.length)
+        draw("1,3 2,1 2,9")
+        rule.onNodeWithText("Sikha do: yeh $number hai").performScrollTo().performClick()
+        rule.onNodeWithText("2 ank alag-alag nahi dikhe.", substring = true).performScrollTo().assertIsDisplayed()
+        draw("1,3 2,1 2,9", "6,3 7,1 8,3 7,5 6,9 8,9")
+        shot("own-6-fifty")
+        rule.onNodeWithText("Sikha do: yeh $number hai").performScrollTo().performClick()
         rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
-        rule.onNodeWithText("16 drawings sikhayi", substring = true).performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("1 se 50 tak").assertIsDisplayed()
+        // A model of the learner's own.
+        rule.onNodeWithText("Naya model banao").performScrollTo().performClick()
+        rule.onNodeWithTag("thing-0").performTextInput("billi")
+        rule.onNodeWithTag("thing-1").performTextInput("kutta")
+        rule.onNodeWithTag("name").performScrollTo().performTextInput("Mere jaanwar")
+        shot("own-7-new")
+        rule.onNodeWithText("Model banao").performScrollTo().performClick()
+        rule.onNodeWithText("Mere jaanwar").assertIsDisplayed()
+        val first = listOf("billi", "kutta").first { rule.onAllNodesWithText("Banao: $it").fetchSemanticsNodes().isNotEmpty() }
+        draw("2,8 5,2 8,8 2,8")
+        rule.onNodeWithText("Sikha do: yeh $first hai").performScrollTo().performClick()
+        shot("own-8-mine")
+        rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        rule.onNodeWithText("billi, kutta").performScrollTo().assertIsDisplayed()
+        rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        rule.onNodeWithText("2 model shuru kiye hain").performScrollTo().assertIsDisplayed()
     }
 
     @Test @Config(qualifiers = "+night") fun theClockStaysReadableInDarkMode() = rule.runOnUiThread {

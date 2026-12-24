@@ -1,0 +1,732 @@
+{
+  "id": 228,
+  "title": "KDE: bheed ka naksha",
+  "cards": [
+    {
+      "title": "Har aadmi ke neeche ret ka dher",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person"
+            ],
+            "join": "",
+            "text": "Har aadmi jahan khada, thodi ret daalo"
+          },
+          {
+            "icons": [
+              "mountain"
+            ],
+            "join": "",
+            "text": "Do paas khade: dher mil gaye"
+          },
+          {
+            "icons": [
+              "mountain",
+              "up"
+            ],
+            "join": "arrow",
+            "text": "Bheed: ooncha pahaad"
+          },
+          {
+            "icons": [
+              "eye"
+            ],
+            "join": "",
+            "text": "Pahaad dekho: bheed kahan"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Mele ki bheed",
+      "figure": {
+        "type": "lines",
+        "x": [
+          8,
+          8.25,
+          8.5,
+          8.75,
+          9,
+          9.25,
+          9.5,
+          9.75,
+          10,
+          10.25,
+          10.5,
+          10.75,
+          11,
+          11.25,
+          11.5,
+          11.75,
+          12,
+          12.25,
+          12.5,
+          12.75,
+          13,
+          13.25,
+          13.5,
+          13.75,
+          14,
+          14.25,
+          14.5,
+          14.75,
+          15,
+          15.25,
+          15.5,
+          15.75,
+          16,
+          16.25,
+          16.5,
+          16.75,
+          17,
+          17.25,
+          17.5,
+          17.75,
+          18,
+          18.25,
+          18.5,
+          18.75,
+          19,
+          19.25,
+          19.5,
+          19.75,
+          20,
+          20.25,
+          20.5,
+          20.75,
+          21,
+          21.25,
+          21.5,
+          21.75,
+          22
+        ],
+        "curves": [
+          {
+            "name": "bheed",
+            "y": [
+              0.002,
+              0.004,
+              0.008,
+              0.015,
+              0.026,
+              0.041,
+              0.06,
+              0.082,
+              0.105,
+              0.128,
+              0.146,
+              0.158,
+              0.162,
+              0.158,
+              0.146,
+              0.128,
+              0.105,
+              0.082,
+              0.06,
+              0.041,
+              0.026,
+              0.015,
+              0.008,
+              0.004,
+              0.002,
+              0.001,
+              0.001,
+              0.001,
+              0.002,
+              0.004,
+              0.009,
+              0.016,
+              0.027,
+              0.044,
+              0.066,
+              0.092,
+              0.122,
+              0.151,
+              0.177,
+              0.195,
+              0.204,
+              0.203,
+              0.192,
+              0.173,
+              0.151,
+              0.126,
+              0.101,
+              0.078,
+              0.057,
+              0.039,
+              0.025,
+              0.015,
+              0.008,
+              0.004,
+              0.002,
+              0.001,
+              0
+            ]
+          }
+        ],
+        "xLabel": "baje",
+        "yLabel": "bheed",
+        "dotX": [
+          10,
+          10.5,
+          11,
+          11,
+          11.5,
+          12,
+          17,
+          17.5,
+          18,
+          18,
+          18,
+          18.5,
+          19,
+          19.5
+        ],
+        "dotY": [
+          0.004,
+          0.004,
+          0.004,
+          0.004,
+          0.004,
+          0.004,
+          0.004,
+          0.004,
+          0.004,
+          0.004,
+          0.004,
+          0.004,
+          0.004,
+          0.004
+        ],
+        "low": 0
+      },
+      "caption": "Neeche ke dots aane wale log. Do pahaad: subah 11 aur shaam 6."
+    },
+    {
+      "title": "Chaadar patli ya moti?",
+      "figure": {
+        "type": "lines",
+        "x": [
+          8,
+          8.25,
+          8.5,
+          8.75,
+          9,
+          9.25,
+          9.5,
+          9.75,
+          10,
+          10.25,
+          10.5,
+          10.75,
+          11,
+          11.25,
+          11.5,
+          11.75,
+          12,
+          12.25,
+          12.5,
+          12.75,
+          13,
+          13.25,
+          13.5,
+          13.75,
+          14,
+          14.25,
+          14.5,
+          14.75,
+          15,
+          15.25,
+          15.5,
+          15.75,
+          16,
+          16.25,
+          16.5,
+          16.75,
+          17,
+          17.25,
+          17.5,
+          17.75,
+          18,
+          18.25,
+          18.5,
+          18.75,
+          19,
+          19.25,
+          19.5,
+          19.75,
+          20,
+          20.25,
+          20.5,
+          20.75,
+          21,
+          21.25,
+          21.5,
+          21.75,
+          22
+        ],
+        "curves": [
+          {
+            "name": "0.15",
+            "y": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.001,
+              0.047,
+              0.191,
+              0.095,
+              0.192,
+              0.142,
+              0.381,
+              0.142,
+              0.192,
+              0.095,
+              0.191,
+              0.047,
+              0.001,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.001,
+              0.047,
+              0.191,
+              0.095,
+              0.193,
+              0.189,
+              0.571,
+              0.189,
+              0.193,
+              0.095,
+              0.191,
+              0.095,
+              0.191,
+              0.047,
+              0.001,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "0.8",
+            "y": [
+              0.002,
+              0.004,
+              0.008,
+              0.015,
+              0.026,
+              0.041,
+              0.06,
+              0.082,
+              0.105,
+              0.128,
+              0.146,
+              0.158,
+              0.162,
+              0.158,
+              0.146,
+              0.128,
+              0.105,
+              0.082,
+              0.06,
+              0.041,
+              0.026,
+              0.015,
+              0.008,
+              0.004,
+              0.002,
+              0.001,
+              0.001,
+              0.001,
+              0.002,
+              0.004,
+              0.009,
+              0.016,
+              0.027,
+              0.044,
+              0.066,
+              0.092,
+              0.122,
+              0.151,
+              0.177,
+              0.195,
+              0.204,
+              0.203,
+              0.192,
+              0.173,
+              0.151,
+              0.126,
+              0.101,
+              0.078,
+              0.057,
+              0.039,
+              0.025,
+              0.015,
+              0.008,
+              0.004,
+              0.002,
+              0.001,
+              0
+            ]
+          },
+          {
+            "name": "5",
+            "y": [
+              0.034,
+              0.036,
+              0.037,
+              0.039,
+              0.04,
+              0.041,
+              0.043,
+              0.044,
+              0.045,
+              0.047,
+              0.048,
+              0.049,
+              0.05,
+              0.051,
+              0.053,
+              0.054,
+              0.055,
+              0.056,
+              0.056,
+              0.057,
+              0.058,
+              0.059,
+              0.059,
+              0.06,
+              0.06,
+              0.061,
+              0.061,
+              0.062,
+              0.062,
+              0.062,
+              0.062,
+              0.062,
+              0.062,
+              0.062,
+              0.061,
+              0.061,
+              0.061,
+              0.06,
+              0.059,
+              0.059,
+              0.058,
+              0.057,
+              0.056,
+              0.055,
+              0.054,
+              0.053,
+              0.052,
+              0.051,
+              0.049,
+              0.048,
+              0.046,
+              0.045,
+              0.043,
+              0.042,
+              0.04,
+              0.039,
+              0.037
+            ]
+          }
+        ],
+        "xLabel": "baje",
+        "yLabel": "",
+        "low": 0
+      },
+      "caption": "Neeli (0.15): har aadmi alag nok. Hari (5): sab ek dher. Narangi (0.8): sahi kahani."
+    },
+    {
+      "title": "Bar chart se behtar kyun?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Histogram",
+            "icon": "bars",
+            "good": 0,
+            "lines": [
+              "dabbe mein gino",
+              "dabba khiska, tasveer badli"
+            ]
+          },
+          {
+            "title": "KDE",
+            "icon": "mountain",
+            "good": 0,
+            "lines": [
+              "chikni pahaadi",
+              "dabbe ki jhanjhat nahi"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person"
+            ],
+            "join": "",
+            "text": "Har point par chhoti pahaadi (kernel)"
+          },
+          {
+            "icons": [
+              "up"
+            ],
+            "join": "",
+            "text": "Saari pahaadiyan jod do"
+          },
+          {
+            "icons": [
+              "balance"
+            ],
+            "join": "",
+            "text": "Poora kshetra 1 rakho"
+          },
+          {
+            "icons": [
+              "eye"
+            ],
+            "join": "",
+            "text": "Oonchai = bheed"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Teen kaam ek saath",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "mountain",
+              "group"
+            ],
+            "join": "arrow",
+            "text": "Chotiyan: groups"
+          },
+          {
+            "icons": [
+              "down",
+              "warning"
+            ],
+            "join": "arrow",
+            "text": "Sabse neeche: ajeeb points"
+          },
+          {
+            "icons": [
+              "dice",
+              "person"
+            ],
+            "join": "arrow",
+            "text": "Isi se naye nakli points banao"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kahan kaam aata hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "city",
+              "warning"
+            ],
+            "join": "arrow",
+            "text": "Kahan zyada accident"
+          },
+          {
+            "icons": [
+              "shop",
+              "clock"
+            ],
+            "join": "arrow",
+            "text": "Dukaan mein bheed kab"
+          },
+          {
+            "icons": [
+              "walk",
+              "city"
+            ],
+            "join": "arrow",
+            "text": "Jaanwar kahan milte hain"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kab achha, kab nahi?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Achha",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "1-2 columns",
+              "bheed ki shakal dekhni ho"
+            ]
+          },
+          {
+            "title": "Mushkil",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "bahut columns",
+              "bahut bada data: dheema"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "kde = KernelDensity(bandwidth=0.8).fit(samay)",
+            "0.8 ghante ki ret"
+          ],
+          [
+            "kde.score_samples([[18]])",
+            "18 baje bheed kitni (log mein)"
+          ],
+          [
+            "kde.sample(5)",
+            "5 nakli log banao"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Ret ka dher",
+      "figure": {
+        "type": "trick",
+        "icon": "mountain",
+        "say": "Har aadmi ek mutthi ret, jahan bheed wahan pahaad!",
+        "parts": [
+          [
+            "K",
+            "kernel: ek mutthi"
+          ],
+          [
+            "D E",
+            "density estimate: bheed ka andaza"
+          ],
+          [
+            "bandwidth",
+            "mutthi kitni phaili"
+          ],
+          [
+            "choti",
+            "sabse zyada bheed"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "KDE ka pahaad kahan ooncha?",
+      "options": [
+        "Jahan points zyada",
+        "Jahan points nahi",
+        "Hamesha beech mein"
+      ],
+      "why": "Oonchai matlab bheed."
+    },
+    {
+      "text": "bandwidth bahut chhota ho toh?",
+      "options": [
+        "Har point ki alag nok",
+        "Ek hi bada dher",
+        "Sab 0"
+      ],
+      "why": "Ret phaili hi nahi."
+    },
+    {
+      "text": "KDE mein bahut neeche wala point?",
+      "options": [
+        "Ajeeb ho sakta hai",
+        "Sabse aam hai",
+        "Centre hai"
+      ],
+      "why": "Wahan bheed hai hi nahi."
+    },
+    {
+      "text": "Histogram mein kya jhanjhat hai?",
+      "options": [
+        "Dabba khiska toh tasveer badal jaati hai",
+        "Rang nahi hota",
+        "Number nahi chalte"
+      ],
+      "why": "KDE mein dabbe nahi."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Bheed kab thi?",
+      "text": "Har # zyada bheed dikhata hai. Do pahaadiyan dekho.",
+      "code": "import numpy as np\nfrom sklearn.neighbors import KernelDensity\n\n# mele mein log kis samay aaye (baje)\nsamay = np.array([10, 10.5, 11, 11, 11.5, 12, 17, 17.5, 18, 18, 18, 18.5, 19, 19.5]).reshape(-1, 1)\n\nkde = KernelDensity(bandwidth=0.8).fit(samay)\nfor baje in range(9, 22):\n    bheed = np.exp(kde.score_samples([[baje]])[0])\n    print(str(baje).rjust(2), \"#\" * int(round(bheed * 150)))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Chaadar patli ya moti?",
+      "text": "bandwidth chhota: har aadmi alag dikhe. Bada: sab ek dher.",
+      "code": "def pahaadiyan(b):\n    y = KernelDensity(bandwidth=b).fit(samay).score_samples(np.linspace(8, 22, 300).reshape(-1, 1))\n    return int(((y[1:-1] > y[:-2]) & (y[1:-1] > y[2:])).sum())\n\nfor b in [0.15, 0.8, 5]:\n    print(\"bandwidth\", b, \"->\", pahaadiyan(b), \"pahaadi\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Do pahaadon ke beech (11 se 18 baje, samay_list) sabse KAM bheed kis samay thi? answer mein rakho.",
+    "code": "import numpy as np\nfrom sklearn.neighbors import KernelDensity\n\n# mele mein log kis samay aaye (baje)\nsamay = np.array([10, 10.5, 11, 11, 11.5, 12, 17, 17.5, 18, 18, 18, 18.5, 19, 19.5]).reshape(-1, 1)\n\nkde = KernelDensity(bandwidth=0.8).fit(samay)\nsamay_list = np.arange(11, 18.5, 0.5).reshape(-1, 1)\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nfrom sklearn.neighbors import KernelDensity\n\n# mele mein log kis samay aaye (baje)\nsamay = np.array([10, 10.5, 11, 11, 11.5, 12, 17, 17.5, 18, 18, 18, 18.5, 19, 19.5]).reshape(-1, 1)\n\nkde = KernelDensity(bandwidth=0.8).fit(samay)\nsamay_list = np.arange(11, 18.5, 0.5).reshape(-1, 1)\n\nanswer = samay_list[kde.score_samples(samay_list).argmin()][0]\nprint(answer)",
+    "hints": [
+      "Har samay ki bheed `score_samples` se nikalo, phir sabse chhoti ki jagah dhoondo.",
+      "`kde.score_samples(samay_list).argmin()` jagah deta hai. Us jagah ka samay: `samay_list[___][0]`"
+    ],
+    "success": "Dopahar dhai baje mela sabse khaali tha.",
+    "tolerance": 0.2,
+    "answer": 14.5
+  }
+}

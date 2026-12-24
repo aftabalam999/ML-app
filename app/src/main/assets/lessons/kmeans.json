@@ -1,0 +1,562 @@
+{
+  "id": 203,
+  "title": "K-Means: K doston ke adde",
+  "cards": [
+    {
+      "title": "Mele mein teen chai wale",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "shop",
+              "shop",
+              "shop"
+            ],
+            "join": "",
+            "text": "Teen chai wale kahin bhi khade ho gaye"
+          },
+          {
+            "icons": [
+              "person",
+              "shop"
+            ],
+            "join": "arrow",
+            "text": "Har aadmi sabse paas wale ke paas gaya"
+          },
+          {
+            "icons": [
+              "shop",
+              "people"
+            ],
+            "join": "arrow",
+            "text": "Chai wala apni bheed ke beech mein khisak gaya"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Dobara, jab tak koi na hile"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Khud chalao: Agla kadam dabao",
+      "text": "X centre hain. Jaan-boojh kar kharab jagah se shuru kiya hai. Dekho kaise sudharte hain.",
+      "figure": {
+        "type": "kmeans",
+        "x": [
+          2,
+          3,
+          2,
+          4,
+          3,
+          4,
+          14,
+          15,
+          16,
+          17,
+          15,
+          18,
+          3,
+          4,
+          2,
+          5,
+          4,
+          3
+        ],
+        "y": [
+          3,
+          4,
+          5,
+          3,
+          2,
+          5,
+          4,
+          6,
+          3,
+          5,
+          2,
+          4,
+          18,
+          20,
+          17,
+          19,
+          16,
+          21
+        ],
+        "xLabel": "mahine mein kitni baar aaye",
+        "yLabel": "kharcha (x100 rupaye)"
+      },
+      "caption": "Ek kadam: judo. Agla kadam: beech mein jao. Bas yahi do kaam."
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "number"
+            ],
+            "join": "",
+            "text": "K chuno, jaise 3"
+          },
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "K centre kahin rakho"
+          },
+          {
+            "icons": [
+              "person",
+              "target"
+            ],
+            "join": "arrow",
+            "text": "Har point sabse paas wale centre se jude"
+          },
+          {
+            "icons": [
+              "target",
+              "people"
+            ],
+            "join": "arrow",
+            "text": "Centre apne group ke average par jaaye"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Dono dohrao"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Koi na hile: kaam khatam"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Aakhri nateeja",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          2,
+          3,
+          2,
+          4,
+          3,
+          4,
+          14,
+          15,
+          16,
+          17,
+          15,
+          18,
+          3,
+          4,
+          2,
+          5,
+          4,
+          3
+        ],
+        "y": [
+          3,
+          4,
+          5,
+          3,
+          2,
+          5,
+          4,
+          6,
+          3,
+          5,
+          2,
+          4,
+          18,
+          20,
+          17,
+          19,
+          16,
+          21
+        ],
+        "group": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "centers": [
+          [
+            3,
+            3.7
+          ],
+          [
+            15.8,
+            4
+          ],
+          [
+            3.5,
+            18.5
+          ]
+        ],
+        "names": [
+          "kam aana, kam kharcha",
+          "roz aana",
+          "kam aana, bada kharcha"
+        ],
+        "xLabel": "mahine mein kitni baar aaye",
+        "yLabel": "kharcha (x100 rupaye)"
+      },
+      "caption": "Kaale X teeno centre hain: har group ka average grahak."
+    },
+    {
+      "title": "Centre matlab average",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "(2+3+2+4+3+4) / 6",
+            "sabka aana jodo, 6 se bhaag"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "3.0",
+            "centre ka aana"
+          ]
+        ]
+      },
+      "caption": "Means matlab average. Isliye naam K-Means: K average."
+    },
+    {
+      "title": "Naya grahak aaya",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person"
+            ],
+            "join": "",
+            "text": "15 baar aata hai, kharcha 5"
+          },
+          {
+            "icons": [
+              "ruler"
+            ],
+            "join": "",
+            "text": "Teeno centre se doori naapo"
+          },
+          {
+            "icons": [
+              "target"
+            ],
+            "join": "",
+            "text": "Sabse paas: roz aane wale"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Usi group mein daalo"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Kab achha, kab nahi?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Achha",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "gol jhund",
+              "bada data",
+              "tez chahiye"
+            ]
+          },
+          {
+            "title": "Mushkil",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "chaand ya ghere jaise jhund",
+              "akele ajeeb points",
+              "K pata na ho"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kahan kaam aata hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "people",
+              "bag"
+            ],
+            "join": "arrow",
+            "text": "Grahakon ke group"
+          },
+          {
+            "icons": [
+              "eye",
+              "group"
+            ],
+            "join": "arrow",
+            "text": "Photo mein rang kam karna"
+          },
+          {
+            "icons": [
+              "city",
+              "shop"
+            ],
+            "join": "arrow",
+            "text": "Nayi dukaan kahan khole"
+          },
+          {
+            "icons": [
+              "student",
+              "group"
+            ],
+            "join": "arrow",
+            "text": "Ek jaise students ki team"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "model = KMeans(n_clusters=3, n_init=10).fit(X)",
+            "3 centre, 10 alag shuruaat"
+          ],
+          [
+            "model.cluster_centers_",
+            "centre kahan ruke"
+          ],
+          [
+            "model.predict([[15, 5]])",
+            "naya grahak kis group ka"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Yaad rakho",
+      "points": [
+        "K tum batate ho, groups model banata hai.",
+        "Doori naapta hai, isliye scaling zaroori hai.",
+        "Group ka number (0, 1, 2) har baar badal sakta hai. Matlab wahi rehta hai."
+      ]
+    },
+    {
+      "title": "Judo aur khisko",
+      "figure": {
+        "type": "trick",
+        "icon": "target",
+        "say": "Paas wale se judo, beech mein khisko, jab tak sab ruk na jaaye!",
+        "parts": [
+          [
+            "K",
+            "kitne chai wale"
+          ],
+          [
+            "judo",
+            "sabse paas wala centre"
+          ],
+          [
+            "khisko",
+            "group ka average"
+          ],
+          [
+            "ruko",
+            "koi hile nahi"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "K-Means mein K kya hai?",
+      "options": [
+        "Kitne group banane hain",
+        "Kitne points hain",
+        "Kitne kadam chalenge"
+      ],
+      "why": "K tum pehle se batate ho."
+    },
+    {
+      "text": "Centre kahan jaata hai?",
+      "options": [
+        "Apne group ke average par",
+        "Sabse door wale point par",
+        "Hamesha beech naksha mein"
+      ],
+      "why": "Means matlab average."
+    },
+    {
+      "text": "Group ke points 2, 4 aur 9 hain. Naya centre?",
+      "options": [
+        "5.0",
+        "4.0",
+        "15.0"
+      ],
+      "why": "(2 + 4 + 9) / 3 = 5.",
+      "check": "(2 + 4 + 9) / 3"
+    },
+    {
+      "text": "K-Means kab rukta hai?",
+      "options": [
+        "Jab koi point group na badle",
+        "Hamesha 3 kadam baad",
+        "Kabhi nahi"
+      ],
+      "why": "Phir centre bhi nahi hilte."
+    }
+  ],
+  "data": {
+    "customers": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        14,
+        4
+      ],
+      [
+        15,
+        6
+      ],
+      [
+        16,
+        3
+      ],
+      [
+        17,
+        5
+      ],
+      [
+        15,
+        2
+      ],
+      [
+        18,
+        4
+      ],
+      [
+        3,
+        18
+      ],
+      [
+        4,
+        20
+      ],
+      [
+        2,
+        17
+      ],
+      [
+        5,
+        19
+      ],
+      [
+        4,
+        16
+      ],
+      [
+        3,
+        21
+      ]
+    ]
+  },
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Teen group, teen centre",
+      "text": "fit hone ke baad cluster_centers_ mein har group ka beech hota hai.",
+      "code": "from sklearn.cluster import KMeans\nimport numpy as np\nfrom mllab import customers\n\nX = np.array(customers)    # har row: mahine mein kitni baar aaye, kitna kharcha (x100 rupaye)\n\nmodel = KMeans(n_clusters=3, n_init=10, random_state=0).fit(X)\nprint(\"Centres:\")\nprint(model.cluster_centers_.round(1))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Khud banao: do kadam, baar-baar",
+      "text": "Paas wale centre se judo, phir centre ko beech mein le jao. Bas yahi K-Means hai.",
+      "code": "centres = X[[0, 1, 2]].astype(float)      # teen grahakon se shuru\nfor step in range(1, 5):\n    far = ((X[:, None] - centres) ** 2).sum(axis=2)   # har grahak se har centre ki doori\n    group = far.argmin(axis=1)                        # kadam 1: sabse paas wala centre\n    centres = np.array([X[group == g].mean(axis=0) for g in range(3)])   # kadam 2: beech mein jao\n    print(\"Step\", step, \"->\", centres.round(1).tolist())"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Ab sirf 2 groups hain. Naya grahak 15 baar aata hai aur kharcha 5 hai. Uske group ke centre ka kharcha (doosra number) answer mein rakho.",
+    "code": "from sklearn.cluster import KMeans\nimport numpy as np\nfrom mllab import customers\n\nX = np.array(customers)    # har row: mahine mein kitni baar aaye, kitna kharcha (x100 rupaye)\n\nmodel = KMeans(n_clusters=2, n_init=10, random_state=0).fit(X)\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "from sklearn.cluster import KMeans\nimport numpy as np\nfrom mllab import customers\n\nX = np.array(customers)    # har row: mahine mein kitni baar aaye, kitna kharcha (x100 rupaye)\n\nmodel = KMeans(n_clusters=2, n_init=10, random_state=0).fit(X)\n\ngroup = model.predict([[15, 5]])[0]\nanswer = model.cluster_centers_[group][1]\nprint(answer)",
+    "hints": [
+      "Pehle `predict` se pata karo ki naya grahak kis group mein gaya. Phir us group ka centre dekho.",
+      "`group = model.predict([[15, 5]])[0]`. Centre `model.cluster_centers_[group]` hai; kharcha uski doosri value hai, yaani `[___]`"
+    ],
+    "success": "Do chhote kharche wale jhund ek group ban gaye.",
+    "tolerance": 0.05,
+    "answer": 3.833333
+  }
+}

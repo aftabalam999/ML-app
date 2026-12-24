@@ -1,0 +1,376 @@
+{
+  "id": 232,
+  "title": "Project 1: grahakon ke group",
+  "cards": [
+    {
+      "title": "Dukaan ki madad karo",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "shop",
+              "question"
+            ],
+            "join": "arrow",
+            "text": "150 grahak, sabko ek hi offer?"
+          },
+          {
+            "icons": [
+              "group"
+            ],
+            "join": "",
+            "text": "Ek jaise logon ke group banao"
+          },
+          {
+            "icons": [
+              "label"
+            ],
+            "join": "",
+            "text": "Har group ko samjho"
+          },
+          {
+            "icons": [
+              "gift"
+            ],
+            "join": "",
+            "text": "Har group ko alag offer"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Data",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "umar",
+          "kitni baar",
+          "kharcha"
+        ],
+        "rows": [
+          [
+            "20",
+            "12",
+            "80"
+          ],
+          [
+            "41",
+            "5",
+            "900"
+          ],
+          [
+            "65",
+            "9",
+            "260"
+          ]
+        ]
+      },
+      "caption": "Aise 150 grahak. Kisi par label nahi."
+    },
+    {
+      "title": "Poora raasta",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Data dekho",
+          "Scale karo",
+          "K dhoondo",
+          "K-Means",
+          "Naam do",
+          "Kaam mein lao"
+        ]
+      }
+    },
+    {
+      "title": "Scaling kyun?",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "umar",
+          "kitni baar",
+          "kharcha"
+        ],
+        "values": [
+          45,
+          7,
+          818
+        ]
+      },
+      "caption": "Yeh sabse bade aur chhote group ke beech ka farq hai. Bina scaling sirf kharcha dikhta."
+    },
+    {
+      "title": "K kitna?",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "K=2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "values": [
+          0.55,
+          0.72,
+          0.64,
+          0.53,
+          0.39
+        ],
+        "highlight": 1
+      },
+      "caption": "Silhouette K = 3 par sabse ooncha."
+    },
+    {
+      "title": "Teen group, teen kahani",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Umar 20",
+            "icon": "student",
+            "good": 0,
+            "lines": [
+              "mahine mein 12 baar",
+              "78 rupaye"
+            ]
+          },
+          {
+            "title": "Umar 41",
+            "icon": "people",
+            "good": 0,
+            "lines": [
+              "mahine mein 5 baar",
+              "896 rupaye"
+            ]
+          },
+          {
+            "title": "Umar 65",
+            "icon": "person",
+            "good": 0,
+            "lines": [
+              "mahine mein 9 baar",
+              "257 rupaye"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Ab kaam: alag offer",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "student",
+              "tea"
+            ],
+            "join": "arrow",
+            "text": "Students: chai combo"
+          },
+          {
+            "icons": [
+              "people",
+              "bag"
+            ],
+            "join": "arrow",
+            "text": "Parivaar: mahine ka ration offer"
+          },
+          {
+            "icons": [
+              "person",
+              "clock"
+            ],
+            "join": "arrow",
+            "text": "Bujurg: subah ki khaas chhoot"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kaise hal kiya",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "ruler"
+            ],
+            "join": "",
+            "text": "StandardScaler"
+          },
+          {
+            "icons": [
+              "bars"
+            ],
+            "join": "",
+            "text": "Har K ka silhouette"
+          },
+          {
+            "icons": [
+              "target"
+            ],
+            "join": "",
+            "text": "KMeans(3)"
+          },
+          {
+            "icons": [
+              "table"
+            ],
+            "join": "",
+            "text": "Har group ka average"
+          },
+          {
+            "icons": [
+              "brain"
+            ],
+            "join": "",
+            "text": "Insaan ne naam diya"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Dhyan rakhna",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Achha kaam",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "behtar offer",
+              "behtar samay"
+            ]
+          },
+          {
+            "title": "Galat kaam",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "kisi group ko bura dikhana",
+              "bina pooche data lena"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "scaled = StandardScaler().fit_transform(X)",
+            "sab ek naap par"
+          ],
+          [
+            "groups = KMeans(3, n_init=10).fit_predict(scaled)",
+            "teen group"
+          ],
+          [
+            "X[groups == 0].mean(axis=0)",
+            "group ka chehra: asli number mein"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Scale, Score, Samjho",
+      "figure": {
+        "type": "trick",
+        "icon": "shop",
+        "say": "Scale karo, Score se K chuno, Samjho aur naam do: teen S!",
+        "parts": [
+          [
+            "Scale",
+            "sab ek naap par"
+          ],
+          [
+            "Score",
+            "silhouette se K"
+          ],
+          [
+            "Samjho",
+            "average dekho"
+          ],
+          [
+            "Offer",
+            "group ke hisaab se"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "K-Means se pehle scaling kyun ki?",
+      "options": [
+        "Kharcha ka number baaki ko daba deta",
+        "Data khoobsurat lage",
+        "Label banane ke liye"
+      ],
+      "why": "Kharcha saikdon mein, kitni baar 5-12 mein."
+    },
+    {
+      "text": "K = 3 kyun chuna?",
+      "options": [
+        "Silhouette sabse zyada tha",
+        "3 achha number hai",
+        "Dukaandaar ne bola"
+      ],
+      "why": "0.72 sabse ooncha."
+    },
+    {
+      "text": "Group ko naam kaise diya?",
+      "options": [
+        "Har group ka average dekh kar",
+        "Model ne bataya",
+        "Tukka"
+      ],
+      "why": "Average hi group ka chehra hai."
+    },
+    {
+      "text": "Group ka average kis data se dekhein?",
+      "options": [
+        "Asli number wale X se",
+        "Scaled number se",
+        "Random number se"
+      ],
+      "why": "Scaled number insaan ko samajh nahi aate."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Kitne group?",
+      "text": "Kisi grahak par naam nahi likha. Silhouette se sahi K dhoondo.",
+      "code": "import numpy as np\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\nrng = np.random.default_rng(8)\n# har row: umar, mahine mein kitni baar aaye, ek baar ka kharcha (rupaye)\nstudent = np.column_stack([rng.normal(20, 2, 50), rng.normal(12, 2, 50), rng.normal(80, 20, 50)])\nparivaar = np.column_stack([rng.normal(40, 5, 50), rng.normal(5, 1, 50), rng.normal(900, 120, 50)])\nbujurg = np.column_stack([rng.normal(66, 4, 50), rng.normal(9, 2, 50), rng.normal(250, 50, 50)])\nX = np.vstack([student, parivaar, bujurg])\nscaled = StandardScaler().fit_transform(X)\n\nprint(\"Grahak:\", X.shape)\nfor k in range(2, 7):\n    groups = KMeans(n_clusters=k, n_init=10, random_state=0).fit_predict(scaled)\n    print(\"K =\", k, \" silhouette\", round(silhouette_score(scaled, groups), 2))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Har group ko naam do",
+      "text": "Average dekho aur socho: yeh kaun log hain? Dukaan inke liye kya kare?",
+      "code": "groups = KMeans(n_clusters=3, n_init=10, random_state=0).fit_predict(scaled)\nfor g in np.argsort([X[groups == g][:, 0].mean() for g in range(3)]):\n    umar, aana, kharcha = X[groups == g].mean(axis=0)\n    print(\"umar\", round(umar), \" mahine mein\", round(aana), \"baar  kharcha\", round(kharcha), \"rupaye  ->\", (groups == g).sum(), \"log\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "K = 3 wale model se poocho: 22 saal, 11 baar, 100 rupaye wala naya grahak jis group mein jaata hai, us group ki average umar kitni hai? answer mein rakho.",
+    "code": "import numpy as np\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\nrng = np.random.default_rng(8)\n# har row: umar, mahine mein kitni baar aaye, ek baar ka kharcha (rupaye)\nstudent = np.column_stack([rng.normal(20, 2, 50), rng.normal(12, 2, 50), rng.normal(80, 20, 50)])\nparivaar = np.column_stack([rng.normal(40, 5, 50), rng.normal(5, 1, 50), rng.normal(900, 120, 50)])\nbujurg = np.column_stack([rng.normal(66, 4, 50), rng.normal(9, 2, 50), rng.normal(250, 50, 50)])\nX = np.vstack([student, parivaar, bujurg])\nscaler = StandardScaler().fit(X)\nscaled = scaler.transform(X)\nmodel = KMeans(n_clusters=3, n_init=10, random_state=0).fit(scaled)\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\nrng = np.random.default_rng(8)\n# har row: umar, mahine mein kitni baar aaye, ek baar ka kharcha (rupaye)\nstudent = np.column_stack([rng.normal(20, 2, 50), rng.normal(12, 2, 50), rng.normal(80, 20, 50)])\nparivaar = np.column_stack([rng.normal(40, 5, 50), rng.normal(5, 1, 50), rng.normal(900, 120, 50)])\nbujurg = np.column_stack([rng.normal(66, 4, 50), rng.normal(9, 2, 50), rng.normal(250, 50, 50)])\nX = np.vstack([student, parivaar, bujurg])\nscaler = StandardScaler().fit(X)\nscaled = scaler.transform(X)\nmodel = KMeans(n_clusters=3, n_init=10, random_state=0).fit(scaled)\n\ngroup = model.predict(scaler.transform([[22, 11, 100]]))[0]\nanswer = X[model.labels_ == group][:, 0].mean()\nprint(answer)",
+    "hints": [
+      "Naye grahak ko pehle usi `scaler` se badlo, phir `predict`. Uske baad us group ke logon ki umar ka average.",
+      "`group = model.predict(scaler.transform([[22, 11, ___]]))[0]`. Us group ke log `X[model.labels_ == group]` hain, aur umar unka pehla column `[:, ___]`; phir `.mean()`"
+    ],
+    "success": "Naya grahak students wale group mein gaya.",
+    "tolerance": 0.3,
+    "answer": 19.665685
+  }
+}

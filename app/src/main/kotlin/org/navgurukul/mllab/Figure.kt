@@ -5,7 +5,7 @@ import org.json.JSONObject
 
 /** A picture inside a lesson card. The lesson file holds only its data; Figures.kt draws it. */
 sealed interface Figure {
-    /** Dots, coloured by [group] (0 or 1). [fit] is "line", "curve" (a square term too) or "": worked out from the dots. */
+    /** Dots, coloured by [group] (0 to 4, or -1 for "in no group"). [fit] is "line", "curve" (a square term too) or "": worked out from the dots. */
     data class Scatter(
         val points: Points, val group: List<Int>, val fit: String, val mark: Pair<Double, Double>?, val xLabel: String, val yLabel: String,
         /** A line given by the lesson instead of the best one. */
@@ -18,6 +18,12 @@ sealed interface Figure {
         val cutX: Double? = null,
         /** Names of group 0 and 1, shown under the picture. */
         val names: List<String> = emptyList(),
+        /** Middles of groups, drawn as crosses. */
+        val centers: List<Pair<Double, Double>> = emptyList(),
+        /** Tilted ovals: middle x, y and the ends of two axes from the middle (dx, dy, dx, dy). */
+        val ovals: List<List<Double>> = emptyList(),
+        /** From x, y to x, y. */
+        val arrows: List<List<Double>> = emptyList(),
     ) : Figure
     data class Bars(val labels: List<String>, val values: List<Double>, val highlight: Int) : Figure
     data class Flow(val steps: List<String>) : Figure
@@ -61,7 +67,20 @@ sealed interface Figure {
     /** How to remember the lesson: one line to say aloud, and what each piece of it stands for. */
     data class Trick(val icon: String, val say: String, val parts: List<Pair<String, String>>) : Figure
 
+    /** Small grey photos side by side, such as handwritten digits. Values run from 0 to [top]. */
+    data class Pixels(val photos: List<Pair<String, List<List<Double>>>>, val top: Double) : Figure
+    /** A table whose cells are darker for bigger numbers. */
+    data class Heat(val headers: List<String>, val rows: List<Pair<String, List<Double>>>) : Figure
+
     // Pictures to play with (PlayGraphs.kt).
+    /** K-Means one step at a time. */
+    data class KMeans(val points: Points, val xLabel: String, val yLabel: String) : Figure
+    /** DBSCAN; the learner changes how far each dot reaches. [reach] lists the choices. */
+    data class Dbscan(val points: Points, val reach: List<Double>, val minSamples: Int) : Figure
+    /** A tree of joins; the learner cuts it at some height. [joins]: the two parts (leaves first, then earlier joins) and the height. */
+    data class Dendrogram(val leaves: List<String>, val joins: List<Triple<Int, Int, Double>>) : Figure
+    /** The learner turns the line onto which all dots fall, looking for the widest spread. */
+    data class Pca(val points: Points, val xLabel: String, val yLabel: String) : Figure
     /** Two groups of dots; the learner places a new one and picks K. [names] are the groups. */
     data class Knn(val points: Points, val group: List<Int>, val names: List<String>, val at: Pair<Double, Double>, val xLabel: String, val yLabel: String) : Figure
     /** Train and test dots; the learner picks the degree of the curve. */
@@ -78,6 +97,7 @@ sealed interface Figure {
                 o.optString("fit"), o.optJSONArray("mark")?.let { it.getDouble(0) to it.getDouble(1) }, o.optString("xLabel"), o.optString("yLabel"),
                 o.optJSONArray("line")?.let { Line(it.getDouble(0), it.getDouble(1)) }, o.optString("misses"), o.optDouble("band", 0.0),
                 o.optDouble("cutX").takeIf { it.isFinite() }, o.optJSONArray("names")?.strings().orEmpty(),
+                o.optJSONArray("centers")?.rows().orEmpty().map { it[0] to it[1] }, o.optJSONArray("ovals")?.rows().orEmpty(), o.optJSONArray("arrows")?.rows().orEmpty(),
             ).takeIf { it.points.x.size == it.points.y.size && it.points.x.size >= 2 }
             "bars" -> Bars(o.getJSONArray("labels").strings(), o.getJSONArray("values").doubles(), o.optInt("highlight", -1)).takeIf { it.labels.size == it.values.size }
             "flow" -> Flow(o.getJSONArray("steps").strings())
@@ -106,12 +126,19 @@ sealed interface Figure {
             "crowd" -> Crowd(o.getString("icon"), o.getJSONArray("groups").pairs().map { (count, name) -> count.toInt() to name })
             "trick" -> Trick(o.getString("icon"), o.getString("say"), o.getJSONArray("parts").pairs())
             "degree" -> Degree(Points(o.getJSONArray("x").doubles(), o.getJSONArray("y").doubles()), Points(o.getJSONArray("testX").doubles(), o.getJSONArray("testY").doubles()))
+            "pixels" -> Pixels(o.getJSONArray("photos").objects().map { it.optString("name") to it.getJSONArray("rows").rows() }, o.getDouble("top"))
+            "heat" -> Heat(o.getJSONArray("headers").strings(), o.getJSONArray("rows").objects().map { it.getString("name") to it.getJSONArray("values").doubles() })
+            "kmeans" -> KMeans(Points(o.getJSONArray("x").doubles(), o.getJSONArray("y").doubles()), o.optString("xLabel"), o.optString("yLabel"))
+            "dbscan" -> Dbscan(Points(o.getJSONArray("x").doubles(), o.getJSONArray("y").doubles()), o.getJSONArray("reach").doubles(), o.getInt("minSamples"))
+            "dendrogram" -> Dendrogram(o.getJSONArray("leaves").strings(), o.getJSONArray("joins").rows().map { Triple(it[0].toInt(), it[1].toInt(), it[2]) })
+            "pca" -> Pca(Points(o.getJSONArray("x").doubles(), o.getJSONArray("y").doubles()), o.optString("xLabel"), o.optString("yLabel"))
             "threshold" -> Threshold(o.getJSONArray("scores").doubles(), o.getJSONArray("actual").doubles().map { it.toInt() })
             else -> null
         }
 
         private fun node(o: JSONObject): Tree.Node = Tree.Node(o.getString("text"), o.optJSONObject("yes")?.let(::node), o.optJSONObject("no")?.let(::node))
         private fun JSONArray.doubles() = List(length()) { getDouble(it) }
+        private fun JSONArray.rows() = List(length()) { getJSONArray(it).doubles() }
         private fun JSONArray.pairs() = List(length()) { getJSONArray(it).let { p -> p.getString(0) to p.getString(1) } }
         private fun JSONArray.strings() = List(length()) { getString(it) }
         private fun JSONArray.objects() = List(length()) { getJSONObject(it) }

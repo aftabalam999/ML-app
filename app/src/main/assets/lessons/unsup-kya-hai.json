@@ -1,0 +1,556 @@
+{
+  "id": 201,
+  "title": "Unsupervised learning kya hai?",
+  "cards": [
+    {
+      "title": "Bina teacher ke seekhna",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "group"
+            ],
+            "join": "",
+            "text": "Bachche ko khilone ka dher do"
+          },
+          {
+            "icons": [
+              "hidden"
+            ],
+            "join": "",
+            "text": "Kuch bhi mat batao"
+          },
+          {
+            "icons": [
+              "puzzle"
+            ],
+            "join": "",
+            "text": "Woh khud alag karta hai: gaadi yahan, gudiya wahan"
+          },
+          {
+            "icons": [
+              "brain"
+            ],
+            "join": "",
+            "text": "Pattern usne khud pakda"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Unsupervised learning yahi hai: data hai, jawab nahi."
+    },
+    {
+      "title": "Supervised aur unsupervised",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Supervised",
+            "icon": "teacher",
+            "good": 0,
+            "lines": [
+              "sawaal + sahi jawab",
+              "'yeh aam hai'",
+              "kaam: jawab batana"
+            ]
+          },
+          {
+            "title": "Unsupervised",
+            "icon": "search",
+            "good": 0,
+            "lines": [
+              "sirf data, jawab nahi",
+              "'inme se kaun ek jaise?'",
+              "kaam: pattern dhoondna"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Yeh 18 grahak dekho",
+      "text": "Har nishaan ek grahak. Kisi par naam nahi likha.",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          2,
+          3,
+          2,
+          4,
+          3,
+          4,
+          14,
+          15,
+          16,
+          17,
+          15,
+          18,
+          3,
+          4,
+          2,
+          5,
+          4,
+          3
+        ],
+        "y": [
+          3,
+          4,
+          5,
+          3,
+          2,
+          5,
+          4,
+          6,
+          3,
+          5,
+          2,
+          4,
+          18,
+          20,
+          17,
+          19,
+          16,
+          21
+        ],
+        "group": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "xLabel": "mahine mein kitni baar aaye",
+        "yLabel": "kharcha (x100 rupaye)"
+      },
+      "caption": "Aankh se hi teen jhund dikh rahe hain na? Model bhi yahi karega."
+    },
+    {
+      "title": "Model ne teen group dhoonde",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          2,
+          3,
+          2,
+          4,
+          3,
+          4,
+          14,
+          15,
+          16,
+          17,
+          15,
+          18,
+          3,
+          4,
+          2,
+          5,
+          4,
+          3
+        ],
+        "y": [
+          3,
+          4,
+          5,
+          3,
+          2,
+          5,
+          4,
+          6,
+          3,
+          5,
+          2,
+          4,
+          18,
+          20,
+          17,
+          19,
+          16,
+          21
+        ],
+        "group": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "names": [
+          "kam aana, kam kharcha",
+          "roz aana",
+          "kam aana, bada kharcha"
+        ],
+        "xLabel": "mahine mein kitni baar aaye",
+        "yLabel": "kharcha (x100 rupaye)"
+      },
+      "caption": "Humne sirf 'teen group banao' kaha tha. Kaun kis group mein, yeh model ne khud tay kiya."
+    },
+    {
+      "title": "Group ko naam hum dete hain",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "group",
+          "aana",
+          "kharcha",
+          "hamara naam"
+        ],
+        "rows": [
+          [
+            "0",
+            "15.8",
+            "4.0",
+            "roz aane wale"
+          ],
+          [
+            "1",
+            "3.5",
+            "18.5",
+            "bade kharche wale"
+          ],
+          [
+            "2",
+            "3.0",
+            "3.7",
+            "kabhi-kabhi wale"
+          ]
+        ]
+      },
+      "caption": "Model sirf number deta hai. Matlab nikaalna insaan ka kaam hai."
+    },
+    {
+      "title": "Is course mein chaar kaam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "group"
+            ],
+            "join": "",
+            "text": "Clustering: ek jaise logon ke group"
+          },
+          {
+            "icons": [
+              "layers",
+              "table"
+            ],
+            "join": "arrow",
+            "text": "Dimension kam karna: 64 number ko 2 mein"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Ajeeb cheez pakadna: chori, kharab machine"
+          },
+          {
+            "icons": [
+              "bag",
+              "link"
+            ],
+            "join": "",
+            "text": "Rishte: chai ke saath biscuit"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kaise hal karte hain: har baar yahi raasta",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Data lo",
+          "Saaf aur scale karo",
+          "Algorithm chuno",
+          "Pattern dekho",
+          "Matlab nikaalo"
+        ]
+      }
+    },
+    {
+      "title": "Tum roz dekhte ho",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "phone",
+              "person"
+            ],
+            "join": "",
+            "text": "Photos mein ek jaise chehre ek saath"
+          },
+          {
+            "icons": [
+              "shop",
+              "bag"
+            ],
+            "join": "arrow",
+            "text": "Jinhone yeh liya, unhone woh bhi liya"
+          },
+          {
+            "icons": [
+              "rupee",
+              "warning"
+            ],
+            "join": "arrow",
+            "text": "Bank: yeh kharcha tumhara nahi lagta"
+          },
+          {
+            "icons": [
+              "text",
+              "group"
+            ],
+            "join": "arrow",
+            "text": "Khabrein vishay ke hisaab se"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Ek mushkil baat",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Supervised",
+            "icon": "exam",
+            "good": 0,
+            "lines": [
+              "sahi jawab hai",
+              "number mil jaata hai"
+            ]
+          },
+          {
+            "title": "Unsupervised",
+            "icon": "question",
+            "good": 0,
+            "lines": [
+              "sahi jawab hai hi nahi",
+              "dekho: kaam ka hai ya nahi"
+            ]
+          }
+        ]
+      },
+      "caption": "Isliye yahan soch-samajh kar nateeja parakhna padta hai."
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "model = KMeans(n_clusters=3, n_init=10)",
+            "teen group banane wala model"
+          ],
+          [
+            "groups = model.fit_predict(X)",
+            "sirf X diya, y nahi!"
+          ],
+          [
+            "print(groups)",
+            "har grahak ka group number"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Bina label ke",
+      "figure": {
+        "type": "trick",
+        "icon": "hidden",
+        "say": "Supervised mein y hota hai, unsupervised mein y gayab: khud dhoondo!",
+        "parts": [
+          [
+            "X hai",
+            "data"
+          ],
+          [
+            "y nahi",
+            "koi jawab nahi deta"
+          ],
+          [
+            "group",
+            "ek jaise saath"
+          ],
+          [
+            "naam",
+            "hum dete hain"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Unsupervised learning mein kya nahi hota?",
+      "options": [
+        "Sahi jawab (label)",
+        "Data",
+        "Computer"
+      ],
+      "why": "Sirf X hota hai, y nahi."
+    },
+    {
+      "text": "Kaun sa kaam unsupervised hai?",
+      "options": [
+        "Grahakon ko ek jaise groups mein baantna",
+        "Marks se pass ya fail batana",
+        "Size se ghar ki keemat batana"
+      ],
+      "why": "Baaki dono mein sahi jawab pehle se diya hota hai."
+    },
+    {
+      "text": "Model ne group 0, 1, 2 diye. Unka naam kaun rakhega?",
+      "options": [
+        "Hum, average dekh kar",
+        "Model khud",
+        "Python"
+      ],
+      "why": "Model sirf number deta hai."
+    },
+    {
+      "text": "Clustering ka matlab?",
+      "options": [
+        "Ek jaisi cheezon ke group banana",
+        "Number ka andaza lagana",
+        "Data mitana"
+      ],
+      "why": "Cluster matlab jhund."
+    }
+  ],
+  "data": {
+    "customers": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        14,
+        4
+      ],
+      [
+        15,
+        6
+      ],
+      [
+        16,
+        3
+      ],
+      [
+        17,
+        5
+      ],
+      [
+        15,
+        2
+      ],
+      [
+        18,
+        4
+      ],
+      [
+        3,
+        18
+      ],
+      [
+        4,
+        20
+      ],
+      [
+        2,
+        17
+      ],
+      [
+        5,
+        19
+      ],
+      [
+        4,
+        16
+      ],
+      [
+        3,
+        21
+      ]
+    ]
+  },
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Bina jawab ke groups",
+      "text": "Humne kahin nahi bataya ki kaun kis group ka hai. Dekho model kya dhoondta hai.",
+      "code": "from sklearn.cluster import KMeans\nimport numpy as np\nfrom mllab import customers\n\nX = np.array(customers)    # har row: mahine mein kitni baar aaye, kitna kharcha (x100 rupaye)\n\ngroups = KMeans(n_clusters=3, n_init=10, random_state=0).fit_predict(X)\nprint(\"Grahak:\", len(X))\nprint(\"Groups:\", groups)"
+    },
+    {
+      "id": "c2",
+      "title": "2. Group ko samjho",
+      "text": "Model sirf number deta hai. Group ka matlab hum nikaalte hain.",
+      "code": "for g in range(3):\n    visits, spend = X[groups == g].mean(axis=0)\n    print(\"Group\", g, \"-> aana:\", round(visits, 1), \" kharcha:\", round(spend, 1))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Ab model ko sirf 2 groups banane bolo. Bade group mein kitne grahak hain? answer mein rakho.",
+    "code": "from sklearn.cluster import KMeans\nimport numpy as np\nfrom mllab import customers\n\nX = np.array(customers)    # har row: mahine mein kitni baar aaye, kitna kharcha (x100 rupaye)\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "from sklearn.cluster import KMeans\nimport numpy as np\nfrom mllab import customers\n\nX = np.array(customers)    # har row: mahine mein kitni baar aaye, kitna kharcha (x100 rupaye)\n\ngroups = KMeans(n_clusters=2, n_init=10, random_state=0).fit_predict(X)\nanswer = np.bincount(groups).max()\nprint(answer)",
+    "hints": [
+      "Pehle `KMeans` se 2 groups banao, `fit_predict` har grahak ka group number deta hai.",
+      "`np.bincount(groups)` har group ki ginti deta hai. Unme se sabse badi `.max()` hai."
+    ],
+    "success": "Do chhote kharche wale groups ek mein mil gaye.",
+    "tolerance": 0.5,
+    "answer": 12
+  }
+}

@@ -1,0 +1,641 @@
+{
+  "id": 226,
+  "title": "LOF: apne mohalle mein ajeeb",
+  "cards": [
+    {
+      "title": "Kiske liye ajeeb?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "city"
+            ],
+            "join": "",
+            "text": "Shehar: 10 kadam par padosi"
+          },
+          {
+            "icons": [
+              "home"
+            ],
+            "join": "",
+            "text": "Gaon: 200 kadam par padosi"
+          },
+          {
+            "icons": [
+              "home",
+              "question"
+            ],
+            "join": "arrow",
+            "text": "Ghar 100 kadam door hai. Ajeeb?"
+          },
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "Mohalla dekh kar batao!"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Shehar, gaon aur ek akela ghar",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          0.1,
+          0.1,
+          0.3,
+          -0.2,
+          0.1,
+          0,
+          -0.2,
+          -0.1,
+          0,
+          -0.2,
+          0,
+          0.4,
+          -0.8,
+          -0.1,
+          0.1,
+          0.6,
+          -0.1,
+          0.2,
+          -0.2,
+          0.1,
+          -0.4,
+          0,
+          0,
+          0,
+          0.2,
+          0.1,
+          0.2,
+          0.3,
+          0.3,
+          -0.4,
+          0,
+          -0.3,
+          0.1,
+          0.1,
+          -0.5,
+          0.4,
+          -0.2,
+          0.1,
+          -0.1,
+          0,
+          0.2,
+          -0.5,
+          0.3,
+          -0.2,
+          0.1,
+          0.3,
+          0,
+          0.3,
+          0,
+          -0.4,
+          6.7,
+          7.7,
+          10.4,
+          6.2,
+          11.5,
+          6.6,
+          7.6,
+          8.1,
+          6.6,
+          5.9,
+          11,
+          3.1,
+          13.1,
+          5.5,
+          6.3,
+          7.3,
+          7.2,
+          7.6,
+          7.4,
+          8,
+          5.8,
+          7.9,
+          9,
+          7.5,
+          8.6,
+          9.7,
+          5.9,
+          7.2,
+          5.6,
+          3.7,
+          9.8,
+          6.7,
+          9.4,
+          11.9,
+          6.8,
+          7.9,
+          7.9,
+          4.7,
+          6.9,
+          9.3,
+          9,
+          6.1,
+          9.8,
+          6.4,
+          4.9,
+          7.1,
+          9.9,
+          8.1,
+          10.2,
+          9.1,
+          2
+        ],
+        "y": [
+          0.2,
+          -0.4,
+          0.1,
+          0.2,
+          0.1,
+          0.2,
+          0,
+          0.2,
+          -0.1,
+          -0.1,
+          -0.1,
+          0.3,
+          -0.6,
+          -0.1,
+          0.1,
+          -0.3,
+          0.6,
+          0.2,
+          -0.5,
+          0,
+          -0.2,
+          -0.3,
+          0,
+          -0.2,
+          0.3,
+          -0.2,
+          -0.2,
+          -0.3,
+          0,
+          -0.1,
+          0.1,
+          -0.3,
+          -0.1,
+          0.2,
+          0.1,
+          -0.1,
+          0.2,
+          0.3,
+          -0.4,
+          -0.1,
+          0.1,
+          -0.4,
+          0.2,
+          0,
+          0.1,
+          0.1,
+          -0.1,
+          -0.7,
+          0,
+          0.1,
+          9.7,
+          9.3,
+          8.8,
+          5,
+          7.8,
+          8.3,
+          9.7,
+          8,
+          8.9,
+          9.3,
+          5,
+          9.2,
+          6,
+          9.2,
+          7,
+          9.1,
+          8.6,
+          6.3,
+          6.1,
+          5.8,
+          10.9,
+          7.9,
+          7.2,
+          8.9,
+          5.7,
+          6.8,
+          6.2,
+          11.3,
+          8.3,
+          8,
+          7.5,
+          8.5,
+          9.3,
+          8.4,
+          7.7,
+          8.2,
+          8.3,
+          9.7,
+          5.7,
+          10.6,
+          8.3,
+          13.7,
+          5.7,
+          8.2,
+          8.3,
+          10.5,
+          2.6,
+          4.8,
+          8.3,
+          5.9,
+          2
+        ],
+        "group": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "names": [
+          "shehar",
+          "akela ghar",
+          "gaon"
+        ]
+      },
+      "caption": "Narangi akela ghar shehar se zyada door nahi. Par shehar walon ke hisaab se bahut door."
+    },
+    {
+      "title": "LOF number",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "shehar",
+          "gaon",
+          "akela ghar"
+        ],
+        "values": [
+          1.1,
+          1.1,
+          10
+        ]
+      },
+      "caption": "Shehar ho ya gaon, aam ghar ka 1 ke aas-paas. Akele ghar ka 10."
+    },
+    {
+      "title": "Sirf doori dekhte toh?",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "akela ghar",
+          "gaon ka ek ghar"
+        ],
+        "values": [
+          2.5,
+          4.3
+        ]
+      },
+      "caption": "5ve padosi ki doori. Doori se gaon wala zyada ajeeb lagta, jo galat hai."
+    },
+    {
+      "title": "Formula, bas soch",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "padosiyon ki bheed",
+            "mohalla kitna ghana"
+          ],
+          [
+            "÷",
+            ""
+          ],
+          [
+            "meri bheed",
+            "mere paas kitni"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "LOF",
+            "1 = aam, bada = ajeeb"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "Har point ke 15 padosi"
+          },
+          {
+            "icons": [
+              "ruler"
+            ],
+            "join": "",
+            "text": "Uske paas bheed kitni?"
+          },
+          {
+            "icons": [
+              "people",
+              "people"
+            ],
+            "join": "arrow",
+            "text": "Padosiyon ke paas kitni?"
+          },
+          {
+            "icons": [
+              "balance"
+            ],
+            "join": "",
+            "text": "Dono ka muqabla"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Mera bahut kam: ajeeb"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Isolation Forest ya LOF?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Isolation Forest",
+            "icon": "forest",
+            "good": 0,
+            "lines": [
+              "bada data, tez",
+              "poore data mein ajeeb"
+            ]
+          },
+          {
+            "title": "LOF",
+            "icon": "people",
+            "good": 0,
+            "lines": [
+              "alag-alag mohalle",
+              "apne mohalle mein ajeeb"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kahan kaam aata hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person",
+              "rupee"
+            ],
+            "join": "arrow",
+            "text": "Ameer ke liye aam, tumhare liye ajeeb kharcha"
+          },
+          {
+            "icons": [
+              "phone",
+              "city"
+            ],
+            "join": "arrow",
+            "text": "Network mein ajeeb hissa"
+          },
+          {
+            "icons": [
+              "exam",
+              "warning"
+            ],
+            "join": "arrow",
+            "text": "Section ke hisaab se ajeeb marks"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "lof = LocalOutlierFactor(n_neighbors=15)",
+            "15 padosi dekho"
+          ],
+          [
+            "lof.fit_predict(X)",
+            "1 aam, -1 ajeeb"
+          ],
+          [
+            "-lof.negative_outlier_factor_",
+            "LOF number"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Mohalla dekho",
+      "figure": {
+        "type": "trick",
+        "icon": "home",
+        "say": "Poore desh se nahi, apne mohalle se tulna karo!",
+        "parts": [
+          [
+            "L",
+            "local: mohalla"
+          ],
+          [
+            "O F",
+            "outlier factor: kitna ajeeb"
+          ],
+          [
+            "1",
+            "padosiyon jaisa"
+          ],
+          [
+            "bada",
+            "mohalle mein ajeeb"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "LOF 1 ke paas ka matlab?",
+      "options": [
+        "Apne padosiyon jaisa",
+        "Bahut ajeeb",
+        "Koi padosi nahi"
+      ],
+      "why": "1 se bahut bada ho toh ajeeb."
+    },
+    {
+      "text": "LOF mein L ka matlab?",
+      "options": [
+        "Local",
+        "Large",
+        "Label"
+      ],
+      "why": "Apne aas-paas se tulna."
+    },
+    {
+      "text": "Kab LOF, sirf doori se behtar?",
+      "options": [
+        "Jab bheed ki ghanata alag-alag ho",
+        "Jab ek hi point ho",
+        "Jab label hon"
+      ],
+      "why": "Shehar aur gaon ka naap alag hota hai."
+    },
+    {
+      "text": "LOF kaise nikalta hai?",
+      "options": [
+        "Padosiyon ki bheed bhaag meri bheed",
+        "Points ki ginti",
+        "Sabse bada number"
+      ],
+      "why": "Muqabla mohalle se."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Mohalle se tulna",
+      "text": "LOF 1 ke paas: padosiyon jaisa. 1 se bahut bada: apne mohalle mein ajeeb.",
+      "code": "import numpy as np\nfrom sklearn.neighbors import LocalOutlierFactor\n\nrng = np.random.default_rng(1)\nshehar = rng.normal([0, 0], 0.3, size=(50, 2))       # ghana shehar\ngaon = rng.normal([8, 8], 2.0, size=(50, 2))         # phaila hua gaon\nX = np.vstack([shehar, gaon, [[2.0, 2.0]]])          # aakhri: shehar ke bahar akela ghar\n\nlof = LocalOutlierFactor(n_neighbors=15).fit(X)\nnumber = -lof.negative_outlier_factor_\nprint(\"Shehar ka aam ghar:\", round(np.median(number[:50]), 1))\nprint(\"Gaon ka aam ghar:\", round(np.median(number[50:100]), 1))\nprint(\"Akela ghar:\", round(number[100], 1))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Sirf doori kyun nahi?",
+      "text": "Akela ghar shehar se kareeb 2.8 door hai. Gaon mein itni doori aam baat hai.",
+      "code": "from sklearn.neighbors import NearestNeighbors\n\nfar = NearestNeighbors(n_neighbors=6).fit(X).kneighbors(X)[0][:, 5]\nprint(\"5ve padosi ki doori -> akela ghar:\", round(far[100], 1), \" gaon mein sabse zyada:\", round(far[50:100].max(), 1))\nprint(\"Sabse bada LOF kiska:\", number.argmax())"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "LOF se sabse ajeeb point ka number (index) nikalo aur answer mein rakho. n_neighbors=15.",
+    "code": "import numpy as np\nfrom sklearn.neighbors import LocalOutlierFactor\n\nrng = np.random.default_rng(1)\nshehar = rng.normal([0, 0], 0.3, size=(50, 2))       # ghana shehar\ngaon = rng.normal([8, 8], 2.0, size=(50, 2))         # phaila hua gaon\nX = np.vstack([shehar, [[2.5, -2.0]], gaon])         # beech mein ek akela ghar\n\nanswer = -1\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nfrom sklearn.neighbors import LocalOutlierFactor\n\nrng = np.random.default_rng(1)\nshehar = rng.normal([0, 0], 0.3, size=(50, 2))       # ghana shehar\ngaon = rng.normal([8, 8], 2.0, size=(50, 2))         # phaila hua gaon\nX = np.vstack([shehar, [[2.5, -2.0]], gaon])         # beech mein ek akela ghar\n\nlof = LocalOutlierFactor(n_neighbors=15).fit(X)\nanswer = (-lof.negative_outlier_factor_).argmax()\nprint(answer)",
+    "hints": [
+      "Model `fit` karo, har point ka LOF number lo, phir sabse bade ki jagah dhoondo.",
+      "LOF number `-lof.negative_outlier_factor_` hai. Sabse bade ki jagah `.argmax()` deta hai."
+    ],
+    "success": "Point 50 apne mohalle se kat kar khada hai.",
+    "tolerance": 0.5,
+    "answer": 50
+  }
+}

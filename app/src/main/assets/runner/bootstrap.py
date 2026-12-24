@@ -2,11 +2,15 @@
 import builtins
 import json
 import math
+import warnings
 import sys
 import types
 
 from js import mllabDraw
 from pyodide.code import eval_code
+
+# A library warning about itself, printed the first time scikit-learn makes clusters. It says nothing to a learner.
+warnings.filterwarnings("ignore", category=RuntimeWarning, module="threadpoolctl")
 
 _globals = {"__name__": "__main__"}
 

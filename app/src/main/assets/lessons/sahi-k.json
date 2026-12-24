@@ -1,0 +1,534 @@
+{
+  "id": 204,
+  "title": "Sahi K: elbow aur silhouette",
+  "cards": [
+    {
+      "title": "Kitne dabbe chahiye?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "box"
+            ],
+            "join": "",
+            "text": "1 dabba: sab thoonsa hua"
+          },
+          {
+            "icons": [
+              "box",
+              "box",
+              "box"
+            ],
+            "join": "",
+            "text": "3 dabbe: har cheez apni jagah"
+          },
+          {
+            "icons": [
+              "box",
+              "box",
+              "box"
+            ],
+            "join": "",
+            "text": "18 dabbe: har cheez akeli, bekaar"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Sahi ginti kaise pata chale?"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "K kam ya zyada",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "K = 2",
+            "icon": "warning",
+            "good": -1,
+            "lines": [
+              "do alag group ek mein mil gaye"
+            ]
+          },
+          {
+            "title": "K = 3",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "har jhund apna"
+            ]
+          },
+          {
+            "title": "K = 5",
+            "icon": "scissors",
+            "good": -1,
+            "lines": [
+              "asli jhund toot gaye"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "K = 2: do jhund chipak gaye",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          2,
+          3,
+          2,
+          4,
+          3,
+          4,
+          14,
+          15,
+          16,
+          17,
+          15,
+          18,
+          3,
+          4,
+          2,
+          5,
+          4,
+          3
+        ],
+        "y": [
+          3,
+          4,
+          5,
+          3,
+          2,
+          5,
+          4,
+          6,
+          3,
+          5,
+          2,
+          4,
+          18,
+          20,
+          17,
+          19,
+          16,
+          21
+        ],
+        "group": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "xLabel": "mahine mein kitni baar aaye",
+        "yLabel": "kharcha (x100 rupaye)"
+      },
+      "caption": "Neeche ke dono jhund ek hi group ban gaye."
+    },
+    {
+      "title": "K = 5: jhund toot gaye",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          2,
+          3,
+          2,
+          4,
+          3,
+          4,
+          14,
+          15,
+          16,
+          17,
+          15,
+          18,
+          3,
+          4,
+          2,
+          5,
+          4,
+          3
+        ],
+        "y": [
+          3,
+          4,
+          5,
+          3,
+          2,
+          5,
+          4,
+          6,
+          3,
+          5,
+          2,
+          4,
+          18,
+          20,
+          17,
+          19,
+          16,
+          21
+        ],
+        "group": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          3,
+          4,
+          3,
+          4,
+          3,
+          4
+        ],
+        "xLabel": "mahine mein kitni baar aaye",
+        "yLabel": "kharcha (x100 rupaye)"
+      },
+      "caption": "Upar wala ek jhund do rang mein bant gaya, daayein wala bhi."
+    },
+    {
+      "title": "Elbow: kohni dhoondo",
+      "text": "Inertia: log apne centre se kitne door hain. Haath jaisa mudta hai na? Kohni K = 3 par hai.",
+      "figure": {
+        "type": "lines",
+        "x": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "curves": [
+          {
+            "name": "inertia",
+            "y": [
+              1550,
+              550,
+              55,
+              40,
+              30,
+              24
+            ]
+          }
+        ],
+        "xLabel": "K",
+        "yLabel": "inertia",
+        "low": 0
+      },
+      "caption": "1550, 550, 55, phir bas 40, 30, 24. 3 ke baad zyada fayda nahi."
+    },
+    {
+      "title": "Silhouette: apne kitne apne?",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "K=2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "values": [
+          0.62,
+          0.81,
+          0.68,
+          0.52,
+          0.54
+        ],
+        "highlight": 1
+      },
+      "caption": "Sabse oonchi patti K = 3 par. 1 ke jitna paas, groups utne saaf."
+    },
+    {
+      "title": "Silhouette andar se",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "apne group se doori",
+            "chhoti achhi"
+          ],
+          [
+            "&",
+            ""
+          ],
+          [
+            "doosre group se doori",
+            "badi achhi"
+          ],
+          [
+            "→",
+            ""
+          ],
+          [
+            "-1 se 1",
+            "score"
+          ]
+        ]
+      },
+      "caption": "Apno ke paas aur doosron se door: score 1 ke paas."
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "list"
+            ],
+            "join": "",
+            "text": "K = 2, 3, 4... sab aazmao"
+          },
+          {
+            "icons": [
+              "bars"
+            ],
+            "join": "",
+            "text": "Har K ka silhouette nikaalo"
+          },
+          {
+            "icons": [
+              "chart"
+            ],
+            "join": "",
+            "text": "Elbow bhi dekho"
+          },
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "Dono jahan sehmat, wahi K"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "for k in range(2, 7):",
+            "har K aazmao"
+          ],
+          [
+            "    groups = KMeans(n_clusters=k, n_init=10).fit_predict(X)",
+            "groups banao"
+          ],
+          [
+            "    print(k, silhouette_score(X, groups))",
+            "number dekho, sabse bada chuno"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Yaad rakho",
+      "points": [
+        "Inertia hamesha ghatta hai, isliye 'sabse kam' mat dhoondo, mod dhoondo.",
+        "Kaam bhi socho: dukaan 3 offer hi chala sakti hai toh K = 10 bekaar."
+      ]
+    },
+    {
+      "title": "Kohni aur parchhaai",
+      "figure": {
+        "type": "trick",
+        "icon": "target",
+        "say": "Elbow mein kohni dhoondo, silhouette mein sabse oonchi patti!",
+        "parts": [
+          [
+            "inertia",
+            "apne centre se doori"
+          ],
+          [
+            "elbow",
+            "jahan graph mude"
+          ],
+          [
+            "silhouette",
+            "1 best, 0 mila-jula"
+          ],
+          [
+            "K",
+            "dono dekh kar chuno"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "K badhane par inertia?",
+      "options": [
+        "Ghatta hi hai",
+        "Badhta hai",
+        "Wahi rehta hai"
+      ],
+      "why": "Zyada centre, sab apne centre ke aur paas."
+    },
+    {
+      "text": "Kaun sa silhouette sabse achha?",
+      "options": [
+        "0.81",
+        "0.52",
+        "0.1"
+      ],
+      "why": "1 ke jitna paas, utna achha.",
+      "check": "max([0.52, 0.81, 0.1])"
+    },
+    {
+      "text": "Elbow method mein kya dhoondte hain?",
+      "options": [
+        "Jahan graph mudta hai",
+        "Jahan graph khatam ho",
+        "Sabse chhota inertia"
+      ],
+      "why": "Mod ke baad fayda kam ho jaata hai."
+    },
+    {
+      "text": "Silhouette 0 ke paas ho toh?",
+      "options": [
+        "Groups ek doosre mein mile hue hain",
+        "Groups perfect hain",
+        "Data khaali hai"
+      ],
+      "why": "Points do groups ke beech mein hain."
+    }
+  ],
+  "data": {
+    "customers": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        14,
+        4
+      ],
+      [
+        15,
+        6
+      ],
+      [
+        16,
+        3
+      ],
+      [
+        17,
+        5
+      ],
+      [
+        15,
+        2
+      ],
+      [
+        18,
+        4
+      ],
+      [
+        3,
+        18
+      ],
+      [
+        4,
+        20
+      ],
+      [
+        2,
+        17
+      ],
+      [
+        5,
+        19
+      ],
+      [
+        4,
+        16
+      ],
+      [
+        3,
+        21
+      ]
+    ]
+  },
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Elbow: kahan muda?",
+      "text": "inertia batata hai ki log apne centre se kitne door hain. K badhne par ghatta hi hai; dekho kahan ghatna dheema pada.",
+      "code": "from sklearn.cluster import KMeans\nimport numpy as np\nfrom mllab import customers\n\nX = np.array(customers)    # har row: mahine mein kitni baar aaye, kitna kharcha (x100 rupaye)\n\nfor k in range(1, 7):\n    model = KMeans(n_clusters=k, n_init=10, random_state=0).fit(X)\n    print(\"K =\", k, \" inertia:\", round(model.inertia_))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Silhouette: apne kitne apne?",
+      "text": "1 ke paas: groups saaf alag. 0 ke paas: ek doosre mein mile hue.",
+      "code": "from sklearn.metrics import silhouette_score\n\nfor k in range(2, 7):\n    groups = KMeans(n_clusters=k, n_init=10, random_state=0).fit_predict(X)\n    print(\"K =\", k, \" silhouette:\", round(silhouette_score(X, groups), 2))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Is naye data ke liye K = 2 se 7 tak aazmao. Sabse zyada silhouette wala K answer mein rakho.",
+    "code": "import numpy as np\nfrom sklearn.datasets import make_blobs\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\nX, _ = make_blobs(n_samples=80, centers=[[0, 0], [8, 0], [0, 8], [8, 8], [4, 16]], cluster_std=0.9, random_state=3)\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nfrom sklearn.datasets import make_blobs\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\nX, _ = make_blobs(n_samples=80, centers=[[0, 0], [8, 0], [0, 8], [8, 8], [4, 16]], cluster_std=0.9, random_state=3)\n\ndef score(k):\n    return silhouette_score(X, KMeans(n_clusters=k, n_init=10, random_state=0).fit_predict(X))\n\nanswer = max(range(2, 8), key=score)\nprint(answer)",
+    "hints": [
+      "Har K ke liye groups banao, unka `silhouette_score` nikalo, aur sabse bada score dhoondo.",
+      "Loop likho: `for k in range(2, 8):` aur andar `print(k, silhouette_score(X, groups))`. Jiska score sabse bada, wahi K `answer` mein rakho."
+    ],
+    "success": "Data mein sach mein 5 jhund the.",
+    "tolerance": 0.5,
+    "answer": 5
+  }
+}

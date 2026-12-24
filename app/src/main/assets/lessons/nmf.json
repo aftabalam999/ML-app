@@ -1,0 +1,458 @@
+{
+  "id": 218,
+  "title": "NMF: tukdon se banao",
+  "cards": [
+    {
+      "title": "Thali kis-kis se bani?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "food"
+            ],
+            "join": "",
+            "text": "Thali saamne hai"
+          },
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "Kya-kya mila hai?"
+          },
+          {
+            "icons": [
+              "puzzle"
+            ],
+            "join": "",
+            "text": "Daal + chawal + sabzi"
+          },
+          {
+            "icons": [
+              "up"
+            ],
+            "join": "",
+            "text": "Sirf jodna, kabhi ghatana nahi"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Dukaan ke chhe bill",
+      "figure": {
+        "type": "heat",
+        "headers": [
+          "chai",
+          "bisc.",
+          "dudh",
+          "aata",
+          "daal",
+          "chaw."
+        ],
+        "rows": [
+          {
+            "name": "Bill 0",
+            "values": [
+              4,
+              4,
+              2,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Bill 1",
+            "values": [
+              2,
+              2,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Bill 2",
+            "values": [
+              0,
+              0,
+              0,
+              4,
+              2,
+              4
+            ]
+          },
+          {
+            "name": "Bill 3",
+            "values": [
+              0,
+              0,
+              0,
+              2,
+              1,
+              2
+            ]
+          },
+          {
+            "name": "Bill 4",
+            "values": [
+              2,
+              2,
+              1,
+              2,
+              1,
+              2
+            ]
+          },
+          {
+            "name": "Bill 5",
+            "values": [
+              4,
+              4,
+              2,
+              4,
+              2,
+              4
+            ]
+          }
+        ]
+      },
+      "caption": "Kuch bill chai-naashte ke, kuch ration ke, kuch dono."
+    },
+    {
+      "title": "NMF ne do thaile dhoonde",
+      "figure": {
+        "type": "heat",
+        "headers": [
+          "chai",
+          "bisc.",
+          "dudh",
+          "aata",
+          "daal",
+          "chaw."
+        ],
+        "rows": [
+          {
+            "name": "Thaila 0",
+            "values": [
+              4,
+              4,
+              2,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Thaila 1",
+            "values": [
+              0,
+              0,
+              0,
+              4,
+              2,
+              4
+            ]
+          }
+        ]
+      },
+      "caption": "Thaila 0: chai-naashta. Thaila 1: ration. Naam humne diye, thaile usne dhoonde."
+    },
+    {
+      "title": "Har bill mein kaun sa thaila?",
+      "figure": {
+        "type": "heat",
+        "headers": [
+          "thaila 0",
+          "thaila 1"
+        ],
+        "rows": [
+          {
+            "name": "Bill 0",
+            "values": [
+              1,
+              0
+            ]
+          },
+          {
+            "name": "Bill 1",
+            "values": [
+              0.5,
+              0
+            ]
+          },
+          {
+            "name": "Bill 2",
+            "values": [
+              0,
+              1
+            ]
+          },
+          {
+            "name": "Bill 3",
+            "values": [
+              0,
+              0.5
+            ]
+          },
+          {
+            "name": "Bill 4",
+            "values": [
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "name": "Bill 5",
+            "values": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "caption": "Bill 5 mein dono poore. Bill 4 mein dono aadhe."
+    },
+    {
+      "title": "Formula",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "bills",
+            "asli table"
+          ],
+          [
+            "≈",
+            ""
+          ],
+          [
+            "kitna",
+            "kis bill mein kitna"
+          ],
+          [
+            "x",
+            ""
+          ],
+          [
+            "thaile",
+            "thaile mein kya"
+          ]
+        ]
+      },
+      "caption": "Naam: Non-negative Matrix Factorization. Non-negative matlab minus nahi."
+    },
+    {
+      "title": "Minus kyun nahi?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "SVD / PCA",
+            "icon": "balance",
+            "good": 0,
+            "lines": [
+              "plus aur minus dono",
+              "samajhna mushkil"
+            ]
+          },
+          {
+            "title": "NMF",
+            "icon": "puzzle",
+            "good": 1,
+            "lines": [
+              "sirf plus",
+              "tukde samajh aate hain"
+            ]
+          }
+        ]
+      },
+      "caption": "'Minus 2 chai' ka koi matlab nahi hota."
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "Do table andaze se"
+          },
+          {
+            "icons": [
+              "calculator"
+            ],
+            "join": "",
+            "text": "Guna karo, asli se milao"
+          },
+          {
+            "icons": [
+              "hammer"
+            ],
+            "join": "",
+            "text": "Thoda sudharo, minus mat hone do"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Jab tak galti kam na ho"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Kahan kaam aata hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person",
+              "eye"
+            ],
+            "join": "arrow",
+            "text": "Chehra = aankh + naak + muh"
+          },
+          {
+            "icons": [
+              "text",
+              "group"
+            ],
+            "join": "arrow",
+            "text": "Khabron ke topics"
+          },
+          {
+            "icons": [
+              "parrot",
+              "layers"
+            ],
+            "join": "arrow",
+            "text": "Gaane mein se alag baaje"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "nmf = NMF(n_components=2, max_iter=1000)",
+            "do thaile"
+          ],
+          [
+            "kitna = nmf.fit_transform(bills)",
+            "har bill mein kitna"
+          ],
+          [
+            "nmf.components_",
+            "thaile mein kya hai"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Lego ke tukde",
+      "figure": {
+        "type": "trick",
+        "icon": "puzzle",
+        "say": "NMF Lego hai: sirf jodo, kabhi ghatao mat!",
+        "parts": [
+          [
+            "N",
+            "non-negative: minus nahi"
+          ],
+          [
+            "tukde",
+            "components_"
+          ],
+          [
+            "kitna",
+            "fit_transform"
+          ],
+          [
+            "jodo",
+            "asli cheez wapas"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "NMF mein kaun sa number kabhi nahi aata?",
+      "options": [
+        "Minus wala",
+        "0",
+        "1"
+      ],
+      "why": "Non-negative."
+    },
+    {
+      "text": "NMF kis data par chalega?",
+      "options": [
+        "Jisme sab 0 ya usse bade hon",
+        "Jisme minus ho",
+        "Sirf text file"
+      ],
+      "why": "Minus hone par error deta hai."
+    },
+    {
+      "text": "Thaila 1 mein aata, daal, chawal. Naam kaun dega?",
+      "options": [
+        "Hum",
+        "NMF",
+        "Dukaan ka bill"
+      ],
+      "why": "Model sirf tukde deta hai."
+    },
+    {
+      "text": "NMF ke tukde samajhna aasaan kyun?",
+      "options": [
+        "Sirf jodte hain, ghatate nahi",
+        "Woh rangeen hote hain",
+        "Woh chhote naam ke hote hain"
+      ],
+      "why": "Asli cheezein tukdon ko jod kar banti hain."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Bill mein chhupe thaile",
+      "text": "Har bill kuch thailon ka jod hai. NMF woh thaile dhoondta hai.",
+      "code": "import numpy as np\nfrom sklearn.decomposition import NMF\n\ncheez = [\"chai\", \"biscuit\", \"doodh\", \"aata\", \"daal\", \"chawal\"]\n# har row ek bill: har cheez kitni li\nbills = np.array([[4, 4, 2, 0, 0, 0], [2, 2, 1, 0, 0, 0], [0, 0, 0, 4, 2, 4],\n                  [0, 0, 0, 2, 1, 2], [2, 2, 1, 2, 1, 2], [4, 4, 2, 4, 2, 4]], dtype=float)\n\nnmf = NMF(n_components=2, init=\"nndsvda\", max_iter=1000, random_state=0)\nkitna = nmf.fit_transform(bills)\nfor i, thaila in enumerate(nmf.components_):\n    print(\"Thaila\", i, \"->\", [c for c, v in zip(cheez, thaila) if v > 0.1])"
+    },
+    {
+      "id": "c2",
+      "title": "2. Kis bill mein kaun sa thaila?",
+      "text": "Minus kabhi nahi aata. 0: thaila nahi hai, 0.5: aadha, 1: poora.",
+      "code": "for i, row in enumerate(kitna / kitna.max(axis=0)):\n    print(\"Bill\", i, \"-> thaila 0:\", abs(round(row[0], 1)), \" thaila 1:\", abs(round(row[1], 1)))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Naya bill aaya: 6 chai, 6 biscuit, 3 doodh. Isme chai wala thaila, pehle ke sabse bade bill se kitne guna hai? answer mein rakho.",
+    "code": "import numpy as np\nfrom sklearn.decomposition import NMF\n\ncheez = [\"chai\", \"biscuit\", \"doodh\", \"aata\", \"daal\", \"chawal\"]\n# har row ek bill: har cheez kitni li\nbills = np.array([[4, 4, 2, 0, 0, 0], [2, 2, 1, 0, 0, 0], [0, 0, 0, 4, 2, 4],\n                  [0, 0, 0, 2, 1, 2], [2, 2, 1, 2, 1, 2], [4, 4, 2, 4, 2, 4]], dtype=float)\n\nnmf = NMF(n_components=2, init=\"nndsvda\", max_iter=1000, random_state=0)\nkitna = nmf.fit_transform(bills)\nnaya = np.array([[6, 6, 3, 0, 0, 0]], dtype=float)\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nfrom sklearn.decomposition import NMF\n\ncheez = [\"chai\", \"biscuit\", \"doodh\", \"aata\", \"daal\", \"chawal\"]\n# har row ek bill: har cheez kitni li\nbills = np.array([[4, 4, 2, 0, 0, 0], [2, 2, 1, 0, 0, 0], [0, 0, 0, 4, 2, 4],\n                  [0, 0, 0, 2, 1, 2], [2, 2, 1, 2, 1, 2], [4, 4, 2, 4, 2, 4]], dtype=float)\n\nnmf = NMF(n_components=2, init=\"nndsvda\", max_iter=1000, random_state=0)\nkitna = nmf.fit_transform(bills)\nnaya = np.array([[6, 6, 3, 0, 0, 0]], dtype=float)\n\nanswer = (nmf.transform(naya)[0] / kitna.max(axis=0)).max()\nprint(answer)",
+    "hints": [
+      "`nmf.transform(naya)` batata hai naye bill mein kaun sa thaila kitna hai. Use pehle ke sabse bade se bhaag do.",
+      "`kitna.max(axis=0)` har thaile ka sabse bada hai. `(nmf.transform(___)[0] / kitna.max(axis=0)).max()`"
+    ],
+    "success": "4 ki jagah 6 chai: dedh guna.",
+    "tolerance": 0.05,
+    "answer": 1.5
+  }
+}

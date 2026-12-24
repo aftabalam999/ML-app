@@ -108,24 +108,30 @@ fun HomeScreen(vm: LessonViewModel) {
         }
         RevisionCard(vm)
         Text("Kya padhna hai?", style = MaterialTheme.typography.titleMedium)
-        Row(Modifier.height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp)) {
-            vm.catalog.tracks.forEach { track ->
-                val python = track.id == "python"
-                Box(
-                    Modifier.weight(1f).fillMaxHeight().heightIn(min = 216.dp).raised(26.dp, if (python) Color(0xFFB04C00) else Color(0xFF2C6106))
-                        .clip(RoundedCornerShape(26.dp)).background(if (python) Ink.accent else Ink.good).clickable { vm.show(track) },
-                ) {
-                    Dotty(Modifier.align(Alignment.BottomEnd).width(128.dp).height(96.dp).offset(x = 14.dp), if (python) Color(0xFFFFC38F) else Color(0xFFB5E08A), happy = python)
-                    Column(Modifier.padding(start = 16.dp, end = 12.dp, top = 16.dp, bottom = 100.dp), Arrangement.spacedBy(8.dp)) {
-                        Text(track.title, color = Color.White, style = MaterialTheme.typography.titleLarge)
-                        Chip("${track.lessons.count { it.id in vm.done }} / ${track.lessons.size} lessons")
-                    }
-                }
-            }
+        vm.catalog.tracks.chunked(2).forEach { pair ->
+            Row(Modifier.height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp)) { pair.forEach { TrackTile(vm, it, Modifier.weight(1f)) } }
         }
         BackupPanel(vm)
         UpdatePanel(vm)
         TextButton({ scope.launch { vm.account.signOut(context); vm.leave() } }) { Text("Logout") }
+    }
+}
+
+private class Tile(val color: Color, val edge: Color, val mascot: Color)
+
+@Composable
+private fun TrackTile(vm: LessonViewModel, track: Track, modifier: Modifier) {
+    val look = when (track.id) {
+        "python" -> Tile(Ink.accent, Color(0xFFB04C00), Color(0xFFFFC38F))
+        "ml" -> Tile(Ink.good, Color(0xFF2C6106), Color(0xFFB5E08A))
+        else -> Tile(Ink.violet, Color(0xFF5B2A9C), Color(0xFFD9BEFA))
+    }
+    Box(modifier.fillMaxHeight().heightIn(min = 200.dp).raised(26.dp, look.edge).clip(RoundedCornerShape(26.dp)).background(look.color).clickable { vm.show(track) }) {
+        Dotty(Modifier.align(Alignment.BottomEnd).width(128.dp).height(96.dp).offset(x = 14.dp), look.mascot, happy = track.id != "ml")
+        Column(Modifier.padding(start = 16.dp, end = 12.dp, top = 16.dp, bottom = 100.dp), Arrangement.spacedBy(8.dp)) {
+            Text(track.title, color = Color.White, style = MaterialTheme.typography.titleLarge)
+            Chip("${track.lessons.count { it.id in vm.done }} / ${track.lessons.size} lessons")
+        }
     }
 }
 

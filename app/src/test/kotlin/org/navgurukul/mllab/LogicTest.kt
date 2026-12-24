@@ -16,6 +16,8 @@ import java.security.MessageDigest
 
 @RunWith(RobolectricTestRunner::class) // for the real org.json
 class LogicTest {
+    private companion object { val DBSCAN = mapOf(0.1 to (0 to 63), 0.2 to (9 to 18), 0.3 to (2 to 3), 0.5 to (1 to 3), 0.8 to (1 to 0)) }
+
     @get:Rule val tmp = TemporaryFolder()
     private val lesson = Lesson.parse("linear-regression", File("src/main/assets/lessons/linear-regression.json").readText())
     private val points = lesson.points!!
@@ -23,8 +25,9 @@ class LogicTest {
 
     @Test fun everyLessonLoads() {
         val all = catalog.tracks.flatMap { it.lessons }
-        assertEquals("python and ml", listOf("python", "ml"), catalog.tracks.map { it.id })
+        assertEquals(listOf("python", "ml", "unsupervised"), catalog.tracks.map { it.id })
         assertEquals("supervised learning lessons", 25, catalog.tracks[1].lessons.size)
+        assertEquals("unsupervised learning lessons", 33, catalog.tracks[2].lessons.size)
         assertEquals("ids are never reused", all.size, all.map { it.id }.toSet().size)
         assertEquals("every lesson file is in the catalog", File("src/main/assets/lessons").list()!!.size, all.size)
         all.forEach {
@@ -33,7 +36,7 @@ class LogicTest {
             // A picture the app cannot read would silently vanish from the lesson.
             val written = org.json.JSONObject(File("src/main/assets/lessons/${it.slug}.json").readText()).getJSONArray("cards")
             assertEquals(it.slug + " pictures", (0 until written.length()).count { i -> written.getJSONObject(i).has("figure") }, it.cards.count { c -> c.figure != null })
-            assertTrue(it.slug + " graphs need a caption, read aloud by screen readers", it.cards.none { c -> (c.figure is Figure.Scatter || c.figure is Figure.Bars || c.figure is Figure.Lines || c.figure is Figure.Network || c.figure == Figure.Sigmoid) && c.caption.isEmpty() })
+            assertTrue(it.slug + " graphs need a caption, read aloud by screen readers", it.cards.none { c -> (c.figure is Figure.Scatter || c.figure is Figure.Bars || c.figure is Figure.Lines || c.figure is Figure.Pixels || c.figure is Figure.Network || c.figure == Figure.Sigmoid) && c.caption.isEmpty() })
             assertEquals(it.slug + " quiz", 4, it.quiz.size)
             assertTrue(it.slug + " has a picture", it.cards.any { c -> c.figure != null })
             val help = it.challenge
@@ -105,6 +108,32 @@ class LogicTest {
         assertEquals(1.0, Counts.of(scores.scores, scores.actual, 0.2).recall!!, 1e-9)
         assertEquals(4 / 7.0, Counts.of(scores.scores, scores.actual, 0.2).precision!!, 1e-9)
         assertEquals("nobody called ill", null, Counts.of(scores.scores, scores.actual, 0.99).precision)
+    }
+
+    @Test fun unsupervisedGraphsMatchScikitLearn() {
+        val all = catalog.tracks.flatMap { it.lessons }.associateBy { it.slug }
+        fun figures(slug: String) = all.getValue(slug).cards.mapNotNull { it.figure }
+        // K-Means from its first three dots ends where scikit-learn does, and stays there.
+        val km = figures("kmeans").filterIsInstance<Figure.KMeans>().single().points
+        var centers = List(3) { km.x[it] to km.y[it] }
+        repeat(10) { centers = km.move(centers, km.join(centers)) }
+        assertEquals(listOf(3.0 to 3.67, 3.5 to 18.5, 15.83 to 4.0), centers.map { (x, y) -> Math.round(x * 100) / 100.0 to Math.round(y * 100) / 100.0 }.sortedBy { it.first })
+        assertEquals("a centre with no dots stays", 99.0 to 99.0, km.move(listOf(99.0 to 99.0), List(km.x.size) { 1 })[0])
+
+        // Groups and lonely dots per reach, printed by scikit-learn's DBSCAN(min_samples=4) on the same rounded dots.
+        val db = figures("dbscan").filterIsInstance<Figure.Dbscan>().single()
+        fun seen(reach: Double) = db.points.dbscan(reach, db.minSamples).let { g -> g.filter { it >= 0 }.distinct().size to g.count { it < 0 } }
+        assertEquals(DBSCAN, DBSCAN.keys.associateWith(::seen))
+        assertEquals("the still picture beside it", figures("dbscan").filterIsInstance<Figure.Scatter>().last().group, db.points.dbscan(0.3, 4))
+
+        val tree = figures("hierarchical").filterIsInstance<Figure.Dendrogram>().single()
+        assertEquals(listOf(6, 4, 3, 2, 1), listOf(0.0, 1.0, 3.0, 7.0, 9.0).map { tree.cut(it).distinct().size })
+        assertEquals("A with B, C with D, E with F", listOf(0, 0, 1, 1, 2, 2), tree.cut(3.0))
+
+        val pca = figures("pca").filterIsInstance<Figure.Pca>().single().points
+        assertEquals("two lines at a right angle share the whole spread", 1.0, pca.kept(30.0) + pca.kept(120.0), 1e-9)
+        assertEquals("the best angle is near 45 degrees", 45.0, (0..11).map { it * 15.0 }.maxByOrNull(pca::kept)!!, 1e-9)
+        assertTrue(pca.kept(45.0) > 0.98 && pca.kept(135.0) < 0.02)
     }
 
     @Test fun numbersInPicturesAreShort() {

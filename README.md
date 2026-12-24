@@ -4,8 +4,11 @@ An Android app to learn machine learning by seeing it, running it and changing i
 
 - **Login** with a Google account, then a choice of two tracks.
 - **Python:** 6 short revision lessons (variables, lists and loops, if/else, functions, dictionaries, NumPy).
-- **Machine Learning:** supervised learning from the start, 25 lessons: regression, building a good model,
+- **Supervised Learning:** from the start, 25 lessons: regression, building a good model,
   classification, trees and beyond, and two projects.
+- **Unsupervised Learning:** 33 lessons: clustering (K-Means to HDBSCAN, GMM, spectral), fewer dimensions (PCA to t-SNE,
+  NMF, ICA, topics, autoencoder), odd-one-out detection, association rules, and two projects. Little maths, mostly
+  pictures, and in each lesson how the algorithm solves the problem, step by step.
 - Every lesson has cards with pictures to read (**Padho**), a four-question
   **Quiz** to tap through, editable Python cells with real scikit-learn
   (**Chalao**) and a challenge the app checks (**Karo**). The linear regression lesson also has a graph to drag
@@ -57,6 +60,10 @@ A lesson's `cards` are what Padho shows. A card has a `title` and any of `text`,
 | `knn` | `x`, `y`, `group`, `names` (of group 0 and 1), `mark` (where the new dot starts), `xLabel`, `yLabel` | Playable: tap to move the new dot, slide K |
 | `degree` | `x`, `y` (train), `testX`, `testY` | Playable: slide the degree of the curve, see both errors |
 | `threshold` | `scores` (0 to 1), `actual` (0 or 1) | Playable: slide the threshold, see precision and recall |
+| `kmeans` | `x`, `y`, `xLabel`, `yLabel` | Playable: K-Means one step per press |
+| `dbscan` | `x`, `y`, `reach` (choices of eps), `minSamples` | Playable: slide eps, see the groups |
+| `dendrogram` | `leaves`, `joins`: `[part, part, height]` as SciPy's `linkage` | Playable: slide the cut, see the groups |
+| `pca` | `x`, `y`, `xLabel`, `yLabel` | Playable: turn the line, see how much spread is kept |
 
 The playable ones are worked out in Kotlin (`PlayModels.kt`, `LinearModel.kt`); `LogicTest` compares them with numbers
 from scikit-learn.
@@ -74,10 +81,12 @@ to a line or two:
 | `lines` | `x`, `curves` (`name`, `y`), and optionally `dotX`, `dotY`, `marks`, `low`, `high`, labels | Curves |
 | `network` | `layers`, `names` | A neural network |
 | `crowd` | `icon`, `groups`: `[count, name]` | A crowd of icons |
+| `heat` | `headers`, `rows` of `name`, `values` | A table, darker for bigger numbers, orange for minus |
+| `pixels` | `photos` of `name`, `rows`; `top` (the blackest value) | Small grey photos |
 | `trick` | `icon`, `say`, `parts`: `[key, meaning]` | How to remember it. **Every lesson's last card.** |
 
-`scatter` also takes `line` (`[slope, intercept]`, instead of `fit`), `misses` (`miss` or `square`), `band`, `cutX` and
-`names`. Icon names are in `Icons.kt`; a test fails on an unknown one. `CardsTest` draws every lesson into
+`scatter` also takes `line` (`[slope, intercept]`, instead of `fit`), `misses` (`miss` or `square`), `band`, `cutX`,
+`names`, `centers`, `ovals` and `arrows`; `group` may go up to 4, and -1 means in no group. Icon names are in `Icons.kt`; a test fails on an unknown one. `CardsTest` draws every lesson into
 `app/build/screens/cards`: look through them after changing a card.
 
 Numbers in pictures and captions are copied from what the lesson's own code prints (`check_lessons.mjs --show`).

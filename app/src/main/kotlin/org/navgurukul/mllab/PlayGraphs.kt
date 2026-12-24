@@ -146,6 +146,162 @@ fun ThresholdPlay(f: Figure.Threshold) = Column(Modifier.fillMaxWidth(), Arrange
     Knob("Had (threshold) = ${short(threshold)}", "Threshold", percent / 10, 1..9) { percent = it * 10 }
 }
 
+/** One press moves K-Means one half-step: first everyone picks the nearest centre, then the centres move to the middle. */
+@Composable
+fun KMeansPlay(f: Figure.KMeans) = Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp)) {
+    val measurer = rememberTextMeasurer()
+    var k by rememberSaveable { mutableIntStateOf(3) }
+    var presses by rememberSaveable { mutableIntStateOf(0) }
+    val p = f.points
+    // Everything follows from k and the number of presses, so a turn of the phone keeps it.
+    val (centers, groups, done) = remember(f, k, presses) {
+        var c = List(k) { i -> p.x[i] to p.y[i] } // the first dots, close together: a poor start shows the most
+        var g: List<Int>? = null
+        var stopped = false
+        repeat(presses) { i ->
+            if (i % 2 == 0) { val new = p.join(c); if (new == g) stopped = true; g = new } else c = p.move(c, g!!)
+        }
+        Triple(c, g, stopped)
+    }
+    val words = when {
+        presses == 0 -> "Shuruaat: $k centre (X) kahin bhi rakhe hain."
+        done -> "Ab koi group nahi badalta. Kaam khatam!"
+        presses % 2 == 1 -> "Har dot apne sabse paas wale centre se juda."
+        else -> "Har centre apne group ke beech mein gaya."
+    }
+    val (x0, x1) = range(p.x)
+    val (y0, y1) = range(p.y)
+    Canvas(Modifier.fillMaxWidth().height(230.dp).semantics { contentDescription = "Graph. $words" }) {
+        axes(measurer, f.xLabel, f.yLabel, x0, x1, y0, y1) { px, py ->
+            p.x.forEachIndexed { i, x ->
+                val at = Offset(px(x), py(p.y[i]))
+                val g = groups?.get(i)
+                if (g != null) drawLine(group(g).copy(alpha = 0.35f), at, Offset(px(centers[g].first), py(centers[g].second)), 1.5.dp.toPx())
+                if (g == null) drawCircle(Ink.soft, 5.5.dp.toPx(), at) else dot(g, at, 5.5.dp.toPx())
+            }
+            centers.forEachIndexed { i, (x, y) ->
+                cross(Offset(px(x), py(y)), 8.dp.toPx(), Ink.text, 7.dp.toPx())
+                cross(Offset(px(x), py(y)), 8.dp.toPx(), group(i), 3.5.dp.toPx())
+            }
+        }
+    }
+    Text(words, style = MaterialTheme.typography.titleMedium)
+    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
+        androidx.compose.material3.Button({ presses++ }, enabled = !done) { Text("Agla kadam") }
+        androidx.compose.material3.TextButton({ presses = 0 }) { Text("Shuru se") }
+    }
+    Knob("K = $k", "K, kitne groups", k, 2..5) { if (it != k) { k = it; presses = 0 } }
+}
+
+/** Slide the reach and watch crowds appear, grow and run into each other. */
+@Composable
+fun DbscanPlay(f: Figure.Dbscan) = Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp)) {
+    val measurer = rememberTextMeasurer()
+    var choice by rememberSaveable { mutableIntStateOf(f.reach.size / 2) }
+    val reach = f.reach[choice.coerceIn(f.reach.indices)]
+    val groups = remember(f, reach) { f.points.dbscan(reach, f.minSamples) }
+    val count = groups.filter { it >= 0 }.distinct().size
+    val alone = groups.count { it < 0 }
+    val words = "$count group, $alone akele"
+    val (x0, x1) = range(f.points.x)
+    val (y0, y1) = range(f.points.y)
+    Canvas(Modifier.fillMaxWidth().height(230.dp).semantics { contentDescription = "Graph. $words" }) {
+        axes(measurer, "", "", x0, x1, y0, y1) { px, py ->
+            f.points.x.forEachIndexed { i, x ->
+                val at = Offset(px(x), py(f.points.y[i]))
+                val g = groups[i].let { if (it < 0) -1 else it % 5 }
+                val rx = (px(x + reach) - px(x))
+                val ry = (py(0.0) - py(reach))
+                drawOval(group(g).copy(alpha = 0.10f), Offset(at.x - rx, at.y - ry), androidx.compose.ui.geometry.Size(rx * 2, ry * 2))
+            }
+            f.points.x.forEachIndexed { i, x -> dot(groups[i].let { if (it < 0) -1 else it % 5 }, Offset(px(x), py(f.points.y[i])), 4.5.dp.toPx()) }
+        }
+    }
+    Text(words, style = MaterialTheme.typography.titleMedium)
+    Text("Halka gol ghera har dot ka haath hai. X wale kisi bheed mein nahi.", color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
+    Knob("eps (haath ki lambai) = ${short(reach)}", "eps", choice, f.reach.indices) { choice = it }
+}
+
+/** Slide the cut and see into how many groups the tree falls. */
+@Composable
+fun DendrogramPlay(f: Figure.Dendrogram) = Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp)) {
+    val measurer = rememberTextMeasurer()
+    var step by rememberSaveable { mutableIntStateOf(5) }
+    val top = f.joins.maxOf { it.third } * 1.1
+    val cut = top * step / 10
+    val groups = remember(f, cut) { f.cut(cut) }
+    // Leaves in the order that keeps branches from crossing.
+    val order = remember(f) {
+        val parts = f.leaves.indices.map { listOf(it) }.toMutableList<List<Int>>()
+        f.joins.forEach { (a, b, _) -> parts += parts[a] + parts[b] }
+        parts.last()
+    }
+    val words = groups.withIndex().groupBy({ it.value }, { f.leaves[it.index] }).values.joinToString("   ") { it.joinToString("") }
+    Canvas(Modifier.fillMaxWidth().height(230.dp).semantics { contentDescription = "Ped. ${groups.distinct().size} group: $words" }) {
+        val bottom = size.height - 24.dp.toPx()
+        val slot = size.width / f.leaves.size
+        fun py(h: Double) = (bottom - h / top * (bottom - 6.dp.toPx())).toFloat()
+        val xs = FloatArray(f.leaves.size + f.joins.size)
+        val hs = DoubleArray(xs.size)
+        order.forEachIndexed { place, leaf -> xs[leaf] = slot * (place + 0.5f) }
+        val first = IntArray(xs.size) { it }
+        f.joins.forEachIndexed { i, (a, b, h) ->
+            val me = f.leaves.size + i
+            xs[me] = (xs[a] + xs[b]) / 2
+            hs[me] = h
+            first[me] = first[a]
+            val color = if (h <= cut) group(groups[first[a]] % 5) else Ink.edge
+            val w = 3.dp.toPx()
+            for (part in listOf(a, b)) drawLine(color, Offset(xs[part], py(hs[part])), Offset(xs[part], py(h)), w, StrokeCap.Round)
+            drawLine(color, Offset(xs[a], py(h)), Offset(xs[b], py(h)), w, StrokeCap.Round)
+        }
+        f.leaves.forEachIndexed { i, name ->
+            val t = measurer.measure(name, small.copy(color = if (groups.count { it == groups[i] } == 1) Ink.soft else group(groups[i] % 5), fontWeight = FontWeight.Bold, fontSize = 14.sp))
+            drawText(t, topLeft = Offset(xs[i] - t.size.width / 2, bottom + 3.dp.toPx()))
+        }
+        drawLine(Ink.miss, Offset(0f, py(cut)), Offset(size.width, py(cut)), 2.dp.toPx(), pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(7.dp.toPx(), 5.dp.toPx())))
+    }
+    Text("${groups.distinct().size} group:  $words", style = MaterialTheme.typography.titleMedium)
+    Knob("Laal line (kaatne ki oonchai) = ${short(cut)}", "Kaatne ki oonchai", step, 0..10) { step = it }
+}
+
+/** Turn the line and look for the angle at which the shadows of the dots spread the most. */
+@Composable
+fun PcaPlay(f: Figure.Pca) = Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp)) {
+    val measurer = rememberTextMeasurer()
+    var turn by rememberSaveable { mutableIntStateOf(0) }
+    val degrees = turn * 15.0
+    val kept = f.points.kept(degrees)
+    val best = remember(f) { (0..12).maxOf { f.points.kept(it * 15.0) } }
+    val percent = (kept * 100).roundToInt()
+    val words = "Bachi jaankari: $percent%"
+    val p = f.points
+    val mx = p.x.average()
+    val my = p.y.average()
+    // One scale for both directions: a right angle must look like one.
+    val half = maxOf(p.x.max() - p.x.min(), p.y.max() - p.y.min()) * 0.62
+    Canvas(Modifier.fillMaxWidth().height(280.dp).semantics { contentDescription = "Graph. $words" }) {
+        val scale = (minOf(size.width, size.height) / 2 / half).toFloat()
+        fun at(x: Double, y: Double) = Offset(size.width / 2 + ((x - mx) * scale).toFloat(), size.height / 2 - ((y - my) * scale).toFloat())
+        val a = Math.toRadians(degrees)
+        val c = Math.cos(a)
+        val s = Math.sin(a)
+        drawLine(Ink.good, at(mx - c * half, my - s * half), at(mx + c * half, my + s * half), 3.dp.toPx(), StrokeCap.Round)
+        p.x.forEachIndexed { i, x ->
+            val along = (x - mx) * c + (p.y[i] - my) * s
+            val shadow = at(mx + along * c, my + along * s)
+            drawLine(Ink.miss.copy(alpha = 0.5f), at(x, p.y[i]), shadow, 1.5.dp.toPx())
+            drawCircle(Ink.brand, 5.5.dp.toPx(), at(x, p.y[i]))
+            drawCircle(Ink.accent, 4.dp.toPx(), shadow)
+        }
+        drawText(measurer, f.yLabel, Offset(0f, 0f), small)
+        measurer.measure(f.xLabel, small).let { drawText(it, topLeft = Offset(size.width - it.size.width, size.height - it.size.height)) }
+    }
+    Text(words, color = if (kept >= best - 1e-9) Ink.good else Ink.text, style = MaterialTheme.typography.titleMedium)
+    Text(if (kept >= best - 1e-9) "Yeh sabse achha kona hai: parchhaiyan sabse zyada phaili hain." else "Neele dots asli hain, narangi unki parchhai. Line ghumao jab tak parchhaiyan sabse zyada na phailein.", color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
+    Knob("Kona = ${turn * 15} degree", "Line ka kona", turn, 0..11) { turn = it }
+}
+
 @Composable
 private fun Tile(label: String, value: String, color: Color, background: Color, modifier: Modifier) =
     Column(modifier.clip(RoundedCornerShape(14.dp)).background(background).padding(horizontal = 12.dp, vertical = 8.dp)) {

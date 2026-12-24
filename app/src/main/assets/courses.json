@@ -20,8 +20,8 @@
     },
     {
       "id": "ml",
-      "title": "Machine Learning",
-      "text": "Supervised learning, shuru se: regression, classification, trees aur do projects.",
+      "title": "Supervised Learning",
+      "text": "Machine learning jisme sahi jawab diye hote hain, shuru se: regression, classification, trees aur do projects.",
       "sections": [
         {
           "title": "Shuruaat",
@@ -76,6 +76,76 @@
           "lessons": [
             "project-house-price",
             "project-pass-fail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsupervised",
+      "title": "Unsupervised Learning",
+      "text": "Machine learning jisme jawab nahi hote: khud group banao, data chhota karo, ajeeb cheez pakdo aur rishte dhoondo.",
+      "sections": [
+        {
+          "title": "Unsupervised ki shuruaat",
+          "lessons": [
+            "unsup-kya-hai",
+            "doori-similarity"
+          ]
+        },
+        {
+          "title": "Clustering: group banao",
+          "lessons": [
+            "kmeans",
+            "sahi-k",
+            "kmeans-behtar",
+            "hierarchical",
+            "dbscan",
+            "hdbscan-optics",
+            "mean-shift",
+            "gmm",
+            "spectral",
+            "affinity-birch",
+            "kaunsa-clustering"
+          ]
+        },
+        {
+          "title": "Chhota karo: dimension kam",
+          "lessons": [
+            "pca",
+            "pca-kitne",
+            "kernel-pca",
+            "svd",
+            "nmf",
+            "ica",
+            "lda-topics",
+            "tsne",
+            "isomap-lle",
+            "autoencoder"
+          ]
+        },
+        {
+          "title": "Ajeeb cheez pakdo",
+          "lessons": [
+            "outlier-basics",
+            "isolation-forest",
+            "lof",
+            "one-class-svm",
+            "kde"
+          ]
+        },
+        {
+          "title": "Rishte dhoondo",
+          "lessons": [
+            "association-rules",
+            "apriori",
+            "fp-growth"
+          ]
+        },
+        {
+          "title": "Unsupervised projects",
+          "lessons": [
+            "project-grahak",
+            "project-ank"
           ]
         }
       ]

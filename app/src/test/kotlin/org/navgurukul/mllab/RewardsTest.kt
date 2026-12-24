@@ -80,7 +80,7 @@ class RewardsTest {
         val vm = LessonViewModel(app)
         assertEquals(setOf("first-lesson", "track-python"), vm.earned)
         assertTrue("not announced: it was not earned just now", vm.unlocked.isEmpty())
-        val everything = Work(catalog.tracks.flatMap { it.lessons }.map { it.id }.toSet(), 31, 30)
+        val everything = Work(catalog.tracks.flatMap { it.lessons }.map { it.id }.toSet(), 64, 30)
         assertTrue(badges.all { it.isEarned(everything) })
     }
 }

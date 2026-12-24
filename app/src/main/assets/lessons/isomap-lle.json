@@ -1,0 +1,704 @@
+{
+  "id": 222,
+  "title": "Isomap aur LLE: jalebi kholo",
+  "cards": [
+    {
+      "title": "Jalebi par cheenti",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "Cheenti jalebi par chalti hai"
+          },
+          {
+            "icons": [
+              "bolt",
+              "no"
+            ],
+            "join": "",
+            "text": "Ud kar beech se nahi jaa sakti"
+          },
+          {
+            "icons": [
+              "road"
+            ],
+            "join": "",
+            "text": "Uske liye doori = raasta"
+          },
+          {
+            "icons": [
+              "ruler"
+            ],
+            "join": "",
+            "text": "Jalebi khol do: seedhi patti"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Jalebi",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          -0.8,
+          -1.2,
+          -1.6,
+          -1.9,
+          -2.3,
+          -2.6,
+          -2.9,
+          -3.1,
+          -3.2,
+          -3.3,
+          -3.2,
+          -3.1,
+          -2.8,
+          -2.5,
+          -2,
+          -1.4,
+          -0.8,
+          -0.1,
+          0.7,
+          1.5,
+          2.3,
+          3.1,
+          3.8,
+          4.5,
+          5.1,
+          5.7,
+          6,
+          6.3,
+          6.4,
+          6.3,
+          6,
+          5.6,
+          5,
+          4.2,
+          3.3,
+          2.3,
+          1.2,
+          -0.1,
+          -1.3,
+          -2.6,
+          -3.9,
+          -5.1,
+          -6.2,
+          -7.2,
+          -8.1,
+          -8.7,
+          -9.2,
+          -9.4,
+          -9.5,
+          -9.2,
+          -8.7,
+          -8,
+          -7,
+          -5.9,
+          -4.5,
+          -3,
+          -1.4,
+          0.4,
+          2.1,
+          3.9
+        ],
+        "y": [
+          1.8,
+          1.8,
+          1.7,
+          1.5,
+          1.3,
+          1,
+          0.6,
+          0.1,
+          -0.4,
+          -1,
+          -1.5,
+          -2.1,
+          -2.7,
+          -3.2,
+          -3.7,
+          -4.1,
+          -4.5,
+          -4.7,
+          -4.8,
+          -4.8,
+          -4.6,
+          -4.4,
+          -3.9,
+          -3.4,
+          -2.7,
+          -1.9,
+          -1,
+          0,
+          1,
+          2,
+          3.1,
+          4.1,
+          5,
+          5.9,
+          6.6,
+          7.2,
+          7.6,
+          7.9,
+          7.9,
+          7.8,
+          7.4,
+          6.8,
+          6,
+          5.1,
+          3.9,
+          2.7,
+          1.3,
+          -0.2,
+          -1.7,
+          -3.2,
+          -4.7,
+          -6.1,
+          -7.4,
+          -8.6,
+          -9.5,
+          -10.3,
+          -10.8,
+          -11,
+          -11,
+          -10.7
+        ],
+        "group": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "names": [
+          "shuru",
+          "chauthai",
+          "aadha",
+          "aakhir"
+        ]
+      },
+      "caption": "Rang batata hai raaste par kahan ho. Andar aur bahar wale rang paas dikhte hain, par raasta lamba hai."
+    },
+    {
+      "title": "Isomap ne khol di",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          -24.8,
+          -24.4,
+          -24,
+          -23.6,
+          -23.2,
+          -22.7,
+          -22.2,
+          -21.7,
+          -21.2,
+          -20.7,
+          -20.1,
+          -19.5,
+          -18.9,
+          -18.2,
+          -17.5,
+          -16.8,
+          -16.1,
+          -15.4,
+          -14.6,
+          -13.8,
+          -13,
+          -12.1,
+          -11.3,
+          -10.4,
+          -9.5,
+          -8.5,
+          -7.6,
+          -6.6,
+          -5.5,
+          -4.5,
+          -3.4,
+          -2.3,
+          -1.2,
+          -0.1,
+          1.1,
+          2.3,
+          3.5,
+          4.7,
+          6,
+          7.3,
+          8.6,
+          9.9,
+          11.3,
+          12.7,
+          14.1,
+          15.5,
+          17,
+          18.5,
+          20,
+          21.5,
+          23.1,
+          24.7,
+          26.3,
+          27.9,
+          29.6,
+          31.3,
+          33,
+          34.7,
+          36.5,
+          38.3
+        ],
+        "y": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "group": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "names": [
+          "shuru",
+          "chauthai",
+          "aadha",
+          "aakhir"
+        ]
+      },
+      "caption": "Ab sab rang line mein: shuru, chauthai, aadha, aakhir."
+    },
+    {
+      "title": "Kitni khuli?",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "PCA",
+          "Isomap",
+          "LLE"
+        ],
+        "values": [
+          0.25,
+          0.98,
+          1
+        ]
+      },
+      "caption": "1.0 matlab poori khuli. PCA ne sirf oopar se dabaya."
+    },
+    {
+      "title": "Hawa ki doori, raaste ki doori",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "ud kar",
+          "raaste se"
+        ],
+        "values": [
+          13.4,
+          63.9
+        ],
+        "highlight": 1
+      },
+      "caption": "Jalebi ke dono sire. Isomap raaste wali doori leta hai."
+    },
+    {
+      "title": "Isomap: kaise hal karta hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "link"
+            ],
+            "join": "",
+            "text": "Har point ko paas walon se jodo"
+          },
+          {
+            "icons": [
+              "road"
+            ],
+            "join": "",
+            "text": "Judte raaston se doori naapo"
+          },
+          {
+            "icons": [
+              "ruler"
+            ],
+            "join": "",
+            "text": "Aisa naksha banao jisme yahi doori ho"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "LLE: kaise hal karta hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "Har point apne padosiyon ka mishran"
+          },
+          {
+            "icons": [
+              "note"
+            ],
+            "join": "",
+            "text": "'Main aadha iska, aadha uska'"
+          },
+          {
+            "icons": [
+              "ruler"
+            ],
+            "join": "",
+            "text": "Naye naksha mein wahi mishran rakho"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "n_neighbors ka khatra",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Theek (5)",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "raaste par chalta hai",
+              "63.9"
+            ]
+          },
+          {
+            "title": "Zyada (60)",
+            "icon": "warning",
+            "good": -1,
+            "lines": [
+              "shortcut maar liya",
+              "13.4"
+            ]
+          }
+        ]
+      },
+      "caption": "Zyada padosi: jalebi ki ek dhaari se doosri par kood gaya."
+    },
+    {
+      "title": "MDS: teesra bhai",
+      "text": "Doori ki table do, naksha lo.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "",
+          "kaun si doori bachata hai"
+        ],
+        "rows": [
+          [
+            "MDS",
+            "seedhi doori"
+          ],
+          [
+            "Isomap",
+            "raaste ki doori"
+          ],
+          [
+            "LLE",
+            "padosiyon ka mishran"
+          ],
+          [
+            "t-SNE",
+            "kaun padosi hai"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "iso = Isomap(n_neighbors=5, n_components=1).fit(X)",
+            "raaste ki doori"
+          ],
+          [
+            "LocallyLinearEmbedding(n_neighbors=5, n_components=1)",
+            "padosiyon ka mishran"
+          ],
+          [
+            "iso.dist_matrix_",
+            "raaste ki doori ki table"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Cheenti ki tarah",
+      "figure": {
+        "type": "trick",
+        "icon": "road",
+        "say": "Isomap cheenti hai: jalebi par chalo, kood ke mat jao!",
+        "parts": [
+          [
+            "Isomap",
+            "raaste ki doori"
+          ],
+          [
+            "LLE",
+            "padosiyon ka mishran"
+          ],
+          [
+            "MDS",
+            "seedhi doori"
+          ],
+          [
+            "padosi",
+            "na kam, na zyada"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Isomap kaun si doori leta hai?",
+      "options": [
+        "Data ke raaste par chal kar",
+        "Seedhi ud kar",
+        "Koi doori nahi"
+      ],
+      "why": "Isliye jalebi khul jaati hai."
+    },
+    {
+      "text": "n_neighbors bahut bada ho toh?",
+      "options": [
+        "Shortcut ban jaate hain",
+        "Aur achha khulta hai",
+        "Kuch nahi"
+      ],
+      "why": "Jalebi ke beech se kood jaata hai."
+    },
+    {
+      "text": "Jalebi par PCA ka score 0.25. Kyun?",
+      "options": [
+        "PCA mod nahi khol sakta",
+        "Data galat tha",
+        "K galat tha"
+      ],
+      "why": "PCA sirf seedha dekhta hai."
+    },
+    {
+      "text": "LLE har point ko kaise yaad rakhta hai?",
+      "options": [
+        "Uske padosiyon ke mishran se",
+        "Uske naam se",
+        "Uske rang se"
+      ],
+      "why": "Wahi mishran naye naksha mein."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Jalebi ko seedha karo",
+      "text": "1.0 matlab jalebi poori khul gayi: naya number bata deta hai ki raaste par kahan ho.",
+      "code": "import numpy as np\nfrom sklearn.manifold import Isomap, LocallyLinearEmbedding\nfrom sklearn.decomposition import PCA\n\nraasta = np.linspace(0, 1, 120)              # jalebi par kitna chale\nghumaav = 3 * np.pi * raasta + 2\nX = np.column_stack([ghumaav * np.cos(ghumaav), ghumaav * np.sin(ghumaav)])\n\ndef khula(naya):\n    return round(abs(np.corrcoef(naya.ravel(), raasta)[0, 1]), 2)\n\nprint(\"PCA:\", khula(PCA(n_components=1).fit_transform(X)))\nprint(\"Isomap:\", khula(Isomap(n_neighbors=5, n_components=1).fit_transform(X)))\nprint(\"LLE:\", khula(LocallyLinearEmbedding(n_neighbors=5, n_components=1, random_state=0).fit_transform(X)))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Hawa ki doori, raaste ki doori",
+      "text": "Isomap raaste par chal kar doori naapta hai.",
+      "code": "iso = Isomap(n_neighbors=5, n_components=1).fit(X)\nprint(\"Seedhi doori:\", round(np.sqrt(((X[0] - X[-1]) ** 2).sum()), 1))\nprint(\"Raaste ki doori:\", round(iso.dist_matrix_[0, -1], 1))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Padosi bahut zyada (n_neighbors=15) kar do toh Isomap jalebi ke beech se kood jaata hai. Ab raaste ki doori (pehle se aakhri point) kitni nikalti hai? answer mein rakho.",
+    "code": "import numpy as np\nfrom sklearn.manifold import Isomap, LocallyLinearEmbedding\nfrom sklearn.decomposition import PCA\n\nraasta = np.linspace(0, 1, 120)              # jalebi par kitna chale\nghumaav = 3 * np.pi * raasta + 2\nX = np.column_stack([ghumaav * np.cos(ghumaav), ghumaav * np.sin(ghumaav)])\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nfrom sklearn.manifold import Isomap, LocallyLinearEmbedding\nfrom sklearn.decomposition import PCA\n\nraasta = np.linspace(0, 1, 120)              # jalebi par kitna chale\nghumaav = 3 * np.pi * raasta + 2\nX = np.column_stack([ghumaav * np.cos(ghumaav), ghumaav * np.sin(ghumaav)])\n\niso = Isomap(n_neighbors=15, n_components=1).fit(X)\nanswer = iso.dist_matrix_[0, -1]\nprint(answer)",
+    "hints": [
+      "Cell 2 wala kaam, bas `n_neighbors` badlo.",
+      "`Isomap(n_neighbors=___, n_components=1).fit(X)`. Doori `dist_matrix_[0, -1]` mein hai."
+    ],
+    "success": "Zyada padosi matlab shortcut: raasta chhota ho gaya.",
+    "tolerance": 0.3,
+    "answer": 16.916392
+  }
+}

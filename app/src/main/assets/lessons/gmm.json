@@ -1,0 +1,721 @@
+{
+  "id": 210,
+  "title": "Gaussian Mixture: thoda isme, thoda usme",
+  "cards": [
+    {
+      "title": "Yeh awaaz kiski?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person",
+              "person"
+            ],
+            "join": "",
+            "text": "Do dost phone par, awaaz milti-julti"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Kaun bol raha hai?"
+          },
+          {
+            "icons": [
+              "calculator"
+            ],
+            "join": "",
+            "text": "70% Asha, 30% Ravi"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Pakka nahi, par chance pata hai"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Kisi par naam nahi likha",
+      "text": "120 logon ki sirf oonchai di. Model ne do pahaadi dhoondi.",
+      "figure": {
+        "type": "lines",
+        "x": [
+          100,
+          102,
+          104,
+          106.1,
+          108.1,
+          110.1,
+          112.1,
+          114.1,
+          116.2,
+          118.2,
+          120.2,
+          122.2,
+          124.3,
+          126.3,
+          128.3,
+          130.3,
+          132.3,
+          134.4,
+          136.4,
+          138.4,
+          140.4,
+          142.4,
+          144.5,
+          146.5,
+          148.5,
+          150.5,
+          152.6,
+          154.6,
+          156.6,
+          158.6,
+          160.6,
+          162.7,
+          164.7,
+          166.7,
+          168.7,
+          170.7,
+          172.8,
+          174.8,
+          176.8,
+          178.8,
+          180.9,
+          182.9,
+          184.9,
+          186.9,
+          188.9,
+          191,
+          193,
+          195
+        ],
+        "curves": [
+          {
+            "name": "pahaadi 1",
+            "y": [
+              0,
+              0,
+              0.01,
+              0.03,
+              0.08,
+              0.18,
+              0.39,
+              0.73,
+              1.23,
+              1.86,
+              2.51,
+              3.04,
+              3.28,
+              3.18,
+              2.75,
+              2.13,
+              1.48,
+              0.92,
+              0.51,
+              0.25,
+              0.11,
+              0.04,
+              0.02,
+              0.01,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "pahaadi 2",
+            "y": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.01,
+              0.03,
+              0.07,
+              0.16,
+              0.32,
+              0.58,
+              0.96,
+              1.46,
+              2.01,
+              2.53,
+              2.89,
+              3.01,
+              2.86,
+              2.47,
+              1.95,
+              1.4,
+              0.91,
+              0.54,
+              0.29,
+              0.15,
+              0.07,
+              0.03,
+              0.01,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "xLabel": "oonchai (cm)",
+        "yLabel": "kitne log",
+        "low": 0
+      },
+      "caption": "Pehli ka beech 124.7 cm, doosri ka 164.6 cm. Bachche aur bade!"
+    },
+    {
+      "title": "Hard ya soft?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "K-Means",
+            "icon": "lock",
+            "good": 0,
+            "lines": [
+              "tum group 1 ke ho",
+              "bas"
+            ]
+          },
+          {
+            "title": "GMM",
+            "icon": "balance",
+            "good": 0,
+            "lines": [
+              "97% group 1",
+              "3% group 2"
+            ]
+          }
+        ]
+      },
+      "caption": "Beech wale logon ke liye soft jawab zyada sachcha hai."
+    },
+    {
+      "title": "Beech wale par shak",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "120 cm",
+          "140",
+          "146",
+          "150"
+        ],
+        "values": [
+          100,
+          97,
+          8,
+          0
+        ]
+      },
+      "caption": "Bachchon wali pahaadi ka chance, % mein. 140 se 146 ke beech faisla palat gaya."
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "K pahaadi kahin rakho"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "E: har point kis pahaadi ka, kitna chance?"
+          },
+          {
+            "icons": [
+              "mountain"
+            ],
+            "join": "",
+            "text": "M: chance ke hisaab se pahaadi khiskao"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "E aur M dohrao"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Pahaadi hilna band"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Ande jaise group bhi",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          3.9,
+          4.8,
+          5.2,
+          3.4,
+          5.1,
+          3,
+          4.2,
+          3.8,
+          6.4,
+          7.7,
+          7.2,
+          6,
+          3.8,
+          8.5,
+          4,
+          6.8,
+          6,
+          2.5,
+          3.7,
+          5,
+          3.8,
+          6,
+          2.3,
+          2.5,
+          4.3,
+          3.2,
+          3.7,
+          4.1,
+          3.9,
+          1.8,
+          3.8,
+          4.2,
+          5.1,
+          2,
+          6.5,
+          7.2,
+          9.4,
+          8.3,
+          9.1,
+          10.1,
+          9.2,
+          8.6,
+          8.5,
+          8.7,
+          8.3,
+          9.4,
+          9.9,
+          9.4,
+          10.4,
+          9.3,
+          8.7,
+          10.2,
+          9.4,
+          9.1,
+          9,
+          8.7,
+          9.9,
+          8.3,
+          8.2,
+          8.2,
+          8.6,
+          7.9,
+          10.3,
+          11.5,
+          11.1,
+          10.2,
+          8,
+          8.7,
+          8.9,
+          8.6
+        ],
+        "y": [
+          4.1,
+          4,
+          4.2,
+          4.5,
+          4.4,
+          3.5,
+          3.4,
+          4.4,
+          5.7,
+          6.1,
+          6.5,
+          5.9,
+          3.7,
+          7.3,
+          4.1,
+          5.9,
+          5,
+          2.1,
+          4.5,
+          4.8,
+          3.9,
+          5.8,
+          1.4,
+          2.8,
+          5.8,
+          2.4,
+          4.2,
+          4.6,
+          4.4,
+          1.7,
+          3.5,
+          3.3,
+          4.7,
+          3.3,
+          5.5,
+          3.1,
+          2.3,
+          5,
+          2.4,
+          3.3,
+          2.3,
+          3.4,
+          2.3,
+          2.8,
+          4.8,
+          3.2,
+          3,
+          3.2,
+          1.4,
+          -0.1,
+          2.2,
+          4.1,
+          1.6,
+          3.5,
+          2.7,
+          4.2,
+          1.6,
+          2.6,
+          3,
+          4.4,
+          2.9,
+          2,
+          1.6,
+          0.5,
+          0.9,
+          2.2,
+          2.6,
+          5.3,
+          2.8,
+          2.4
+        ],
+        "group": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ovals": [
+          [
+            9.1,
+            2.77,
+            -1.38,
+            2.35,
+            -1.25,
+            -0.73
+          ],
+          [
+            4.48,
+            4.3,
+            -3.11,
+            -2.54,
+            0.61,
+            -0.75
+          ]
+        ]
+      },
+      "caption": "Pahaadiyan tedhi aur lambi ho sakti hain. K-Means sirf gol sochta hai."
+    },
+    {
+      "title": "Kitni pahaadi? BIC se poocho",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "kitna fit hua",
+            "achha"
+          ],
+          [
+            "&",
+            ""
+          ],
+          [
+            "kitni pahaadi",
+            "zyada par saza"
+          ],
+          [
+            "→",
+            ""
+          ],
+          [
+            "BIC",
+            "sabse KAM chuno"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Kab achha, kab nahi?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Achha",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "ande jaise jhund",
+              "chance chahiye",
+              "groups thode mile hue"
+            ]
+          },
+          {
+            "title": "Mushkil",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "chaand jaise jhund",
+              "bahut kam data"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "model = GaussianMixture(n_components=2).fit(X)",
+            "do pahaadi dhoondo"
+          ],
+          [
+            "model.predict_proba([[146]])",
+            "har pahaadi ka chance"
+          ],
+          [
+            "model.bic(X)",
+            "kam matlab behtar"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Yaad rakho",
+      "points": [
+        "Gaussian matlab ghanti jaisi pahaadi.",
+        "E = Expectation (andaza), M = Maximization (sudhaar). Isliye EM algorithm.",
+        "K-Means iska seedha, sakht bhai hai."
+      ]
+    },
+    {
+      "title": "Thoda isme, thoda usme",
+      "figure": {
+        "type": "trick",
+        "icon": "mountain",
+        "say": "K-Means kahe tum iske ho, GMM kahe thode iske, thode uske!",
+        "parts": [
+          [
+            "G",
+            "Gaussian: pahaadi"
+          ],
+          [
+            "M M",
+            "mixture model: pahaadiyan mili hui"
+          ],
+          [
+            "E M",
+            "andaza, sudhaar, dohrao"
+          ],
+          [
+            "BIC",
+            "kam wala jeeta"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "GMM K-Means se alag kya deta hai?",
+      "options": [
+        "Har group ka chance",
+        "Sirf group number",
+        "Kuch nahi"
+      ],
+      "why": "Ise soft clustering kehte hain."
+    },
+    {
+      "text": "EM mein E kadam kya karta hai?",
+      "options": [
+        "Andaza: kaun kis pahaadi ka",
+        "Data mitata hai",
+        "Pahaadi ginta hai"
+      ],
+      "why": "Phir M kadam pahaadi sudharta hai."
+    },
+    {
+      "text": "BIC 900 aur 750. Kaun sa model?",
+      "options": [
+        "750",
+        "900",
+        "Dono barabar"
+      ],
+      "why": "BIC kam behtar.",
+      "check": "min(900, 750)"
+    },
+    {
+      "text": "GMM ke group kis aakaar ke ho sakte hain?",
+      "options": [
+        "Ande jaise, tedhe bhi",
+        "Sirf ekdum gol",
+        "Sirf chaukor"
+      ],
+      "why": "Har pahaadi ka apna phailaav hota hai."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Do pahaadi dhoondo",
+      "text": "Model ko sirf oonchai di. Usne dono groups ka average khud nikala.",
+      "code": "import numpy as np\nfrom sklearn.mixture import GaussianMixture\n\nrng = np.random.default_rng(1)\n# oonchai (cm): do tarah ke log mile hue, kisi par naam nahi likha\nbachche = rng.normal(125, 7, size=60)\nbade = rng.normal(165, 8, size=60)\nX = np.concatenate([bachche, bade]).reshape(-1, 1)\n\nmodel = GaussianMixture(n_components=2, random_state=0).fit(X)\nprint(\"Pahaadiyon ke beech:\", sorted(model.means_.ravel().round(1).tolist()))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Pakka ya shayad?",
+      "text": "K-Means ek hi group deta hai. GMM har group ka chance deta hai.",
+      "code": "chhota = model.means_.ravel().argmin()       # chhoti oonchai wali pahaadi\nfor cm in [120, 140, 146, 150, 170]:\n    chance = model.predict_proba([[cm]])[0][chhota]\n    print(cm, \"cm -> pehle group ka chance\", round(chance * 100), \"%\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Kitni pahaadi honi chahiye? 1 se 5 tak aazmao aur jiska BIC sabse KAM ho woh ginti answer mein rakho.",
+    "code": "import numpy as np\nfrom sklearn.mixture import GaussianMixture\n\nrng = np.random.default_rng(4)\nX = np.concatenate([rng.normal(20, 2, 70), rng.normal(40, 3, 70), rng.normal(65, 3, 70)]).reshape(-1, 1)\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nfrom sklearn.mixture import GaussianMixture\n\nrng = np.random.default_rng(4)\nX = np.concatenate([rng.normal(20, 2, 70), rng.normal(40, 3, 70), rng.normal(65, 3, 70)]).reshape(-1, 1)\n\ndef bic(n):\n    return GaussianMixture(n_components=n, random_state=0).fit(X).bic(X)\n\nanswer = min(range(1, 6), key=bic)\nprint(answer)",
+    "hints": [
+      "BIC achhe fit ko inaam deta hai aur zyada pahaadiyon par saza. Har ginti ka BIC nikalo.",
+      "Loop: `for n in range(1, 6):` aur andar `print(n, GaussianMixture(n_components=n, random_state=0).fit(X).bic(X))`. Sabse chhota dekho."
+    ],
+    "success": "Data mein teen hi pahaadiyan thi.",
+    "tolerance": 0.5,
+    "answer": 3
+  }
+}

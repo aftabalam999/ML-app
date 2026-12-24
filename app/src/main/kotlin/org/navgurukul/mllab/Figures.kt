@@ -76,10 +76,33 @@ fun FigureView(figure: Figure, description: String) {
         is Figure.Knn -> KnnPlay(figure)
         is Figure.Degree -> DegreePlay(figure)
         is Figure.Threshold -> ThresholdPlay(figure)
+        is Figure.KMeans -> KMeansPlay(figure)
+        is Figure.Dbscan -> DbscanPlay(figure)
+        is Figure.Dendrogram -> DendrogramPlay(figure)
+        is Figure.Pca -> PcaPlay(figure)
+        is Figure.Pixels -> PixelsView(figure, modifier)
+        is Figure.Heat -> HeatView(figure)
     }
 }
 
-internal fun group(i: Int) = if (i == 1) Ink.accent else Ink.brand
+internal fun group(i: Int) = when (i) { 0 -> Ink.brand; 1 -> Ink.accent; 2 -> Ink.good; 3 -> Ink.violet; 4 -> Ink.pink; else -> Ink.soft }
+
+/** A dot of a group. Later groups have their own shape too, so colour is not the only sign; one in no group is a cross. */
+internal fun DrawScope.dot(i: Int, at: Offset, r: Float) {
+    val color = group(i)
+    when (i) {
+        2 -> drawRect(color, Offset(at.x - r * 0.9f, at.y - r * 0.9f), Size(r * 1.8f, r * 1.8f))
+        3 -> drawPath(Path().apply { moveTo(at.x, at.y - r * 1.3f); lineTo(at.x + r * 1.3f, at.y); lineTo(at.x, at.y + r * 1.3f); lineTo(at.x - r * 1.3f, at.y); close() }, color)
+        4 -> drawCircle(color, r * 0.8f, at, style = Stroke(r * 0.6f))
+        -1 -> cross(at, r * 0.8f, color, r * 0.5f)
+        else -> drawCircle(color, r, at)
+    }
+}
+
+internal fun DrawScope.cross(at: Offset, r: Float, color: Color, width: Float) {
+    drawLine(color, Offset(at.x - r, at.y - r), Offset(at.x + r, at.y + r), width, StrokeCap.Round)
+    drawLine(color, Offset(at.x - r, at.y + r), Offset(at.x + r, at.y - r), width, StrokeCap.Round)
+}
 
 /** Draws the frame and labels of a graph and returns nothing; [body] draws inside the plot area. */
 internal fun DrawScope.axes(measurer: TextMeasurer, xLabel: String, yLabel: String, x0: Double, x1: Double, y0: Double, y1: Double, body: DrawScope.(px: (Double) -> Float, py: (Double) -> Float) -> Unit) {
@@ -103,6 +126,8 @@ internal fun DrawScope.axes(measurer: TextMeasurer, xLabel: String, yLabel: Stri
     if (xLabel.isNotEmpty()) measurer.measure(xLabel, small).let { drawText(it, topLeft = Offset((left + right - it.size.width) / 2, bottom + 4.dp.toPx())) }
     clipRect(left, top - 8.dp.toPx(), right + 8.dp.toPx(), bottom) { body(px, py) }
 }
+
+private operator fun <T> List<T>.component6() = this[5]
 
 /** A tidy range a little wider than the values. */
 internal fun range(values: List<Double>): Pair<Double, Double> {
@@ -156,7 +181,28 @@ private fun ScatterView(f: Figure.Scatter, modifier: Modifier) = Column(Modifier
                 }
                 drawPath(path, Ink.good, style = Stroke(3.dp.toPx(), cap = StrokeCap.Round))
             }
-            p.x.forEachIndexed { i, x -> drawCircle(group(f.group.getOrElse(i) { 0 }), 5.5.dp.toPx(), Offset(px(x), py(p.y[i]))) }
+            f.ovals.forEachIndexed { i, (cx, cy, ax, ay, bx, by) ->
+                val path = Path()
+                for (k in 0..48) {
+                    val a = 2 * Math.PI * k / 48
+                    val x = px(cx + ax * Math.cos(a) + bx * Math.sin(a))
+                    val y = py(cy + ay * Math.cos(a) + by * Math.sin(a))
+                    if (k == 0) path.moveTo(x, y) else path.lineTo(x, y)
+                }
+                drawPath(path, group(i).copy(alpha = 0.12f))
+                drawPath(path, group(i), style = Stroke(2.dp.toPx()))
+            }
+            p.x.forEachIndexed { i, x -> dot(f.group.getOrElse(i) { 0 }, Offset(px(x), py(p.y[i])), (if (p.x.size > 80) 4.dp else 5.5.dp).toPx()) }
+            f.arrows.forEach { (xa, ya, xb, yb) ->
+                val from = Offset(px(xa), py(ya))
+                val to = Offset(px(xb), py(yb))
+                val along = (to - from).let { it / it.getDistance().coerceAtLeast(1f) }
+                val side = Offset(-along.y, along.x)
+                val head = 9.dp.toPx()
+                drawLine(Ink.miss, from, to - along * (head * 0.7f), 3.dp.toPx())
+                drawPath(Path().apply { moveTo(to.x, to.y); (to - along * head + side * (head * 0.6f)).let { lineTo(it.x, it.y) }; (to - along * head - side * (head * 0.6f)).let { lineTo(it.x, it.y) }; close() }, Ink.miss)
+            }
+            f.centers.forEach { (x, y) -> cross(Offset(px(x), py(y)), 7.dp.toPx(), Ink.card, 7.dp.toPx()); cross(Offset(px(x), py(y)), 7.dp.toPx(), Ink.text, 3.5.dp.toPx()) }
             f.mark?.let { (x, y) ->
                 // How to read an answer off the line: up from x, then across to y.
                 if (fit != null) {

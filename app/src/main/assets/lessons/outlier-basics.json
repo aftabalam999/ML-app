@@ -1,0 +1,375 @@
+{
+  "id": 224,
+  "title": "Ajeeb value pakadna: Z-score aur IQR",
+  "cards": [
+    {
+      "title": "Bheed mein alag kaun?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "Sab bachche 4 foot ke"
+          },
+          {
+            "icons": [
+              "person",
+              "up"
+            ],
+            "join": "arrow",
+            "text": "Ek 7 foot ka!"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Galti? Ya sach mein alag?"
+          },
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "Dekho, phir faisla karo"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Dukaan ki bikri",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14"
+        ],
+        "values": [
+          20,
+          22,
+          19,
+          21,
+          23,
+          20,
+          18,
+          22,
+          60,
+          21,
+          19,
+          24,
+          20,
+          2
+        ]
+      },
+      "caption": "Din 9 ko 60 hazaar: mela tha? Din 14 ko sirf 2: dukaan band thi?"
+    },
+    {
+      "title": "Z-score: kitne kadam door?",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "60 - average",
+            "kitna door"
+          ],
+          [
+            "÷",
+            ""
+          ],
+          [
+            "failaav",
+            "ek kadam"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "3.2",
+            "kadam door"
+          ]
+        ]
+      },
+      "caption": "2 ya 3 se zyada kadam door ho toh shak karo."
+    },
+    {
+      "title": "Z-score ek ko chhod gaya",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "60",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "z = 3.2",
+              "pakda gaya"
+            ]
+          },
+          {
+            "title": "2",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "z = -1.7",
+              "chhoot gaya"
+            ]
+          }
+        ]
+      },
+      "caption": "60 itna bada tha ki usne average aur failaav dono bigaad diye. 2 uske peeche chhup gaya."
+    },
+    {
+      "title": "IQR: beech ka dabba",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "list"
+            ],
+            "join": "",
+            "text": "Chhote se bade lagao"
+          },
+          {
+            "icons": [
+              "box"
+            ],
+            "join": "",
+            "text": "Beech ke aadhe = dabba"
+          },
+          {
+            "icons": [
+              "ruler"
+            ],
+            "join": "",
+            "text": "Dono taraf 1.5 dabba"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Uske bahar = ajeeb"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Dabba dekho",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "",
+          "bikri"
+        ],
+        "rows": [
+          [
+            "neeche ki had",
+            "15.1"
+          ],
+          [
+            "dabba shuru (Q1)",
+            "19.25"
+          ],
+          [
+            "dabba khatam (Q3)",
+            "22"
+          ],
+          [
+            "upar ki had",
+            "26.1"
+          ]
+        ]
+      },
+      "caption": "60 aur 2 dono bahar. IQR ko bade number bigaad nahi pate."
+    },
+    {
+      "title": "Z-score ya IQR?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Z-score",
+            "icon": "mountain",
+            "good": 0,
+            "lines": [
+              "data ghanti jaisa ho",
+              "bade outlier se bigadta hai"
+            ]
+          },
+          {
+            "title": "IQR",
+            "icon": "box",
+            "good": 0,
+            "lines": [
+              "kisi bhi data par",
+              "mazboot"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Mil gaya, ab kya?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "hammer"
+            ],
+            "join": "",
+            "text": "Galat entry: theek karo"
+          },
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "Sach mein alag: wajah dhoondo"
+          },
+          {
+            "icons": [
+              "no",
+              "scissors"
+            ],
+            "join": "",
+            "text": "Bina soche mat hatao!"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "z = (x - x.mean()) / x.std()",
+            "kitne kadam door"
+          ],
+          [
+            "q1, q3 = np.percentile(x, [25, 75])",
+            "dabba"
+          ],
+          [
+            "x > q3 + 1.5 * (q3 - q1)",
+            "upar ke ajeeb"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Kadam aur dabba",
+      "figure": {
+        "type": "trick",
+        "icon": "box",
+        "say": "Z-score kadam ginta hai, IQR dabba banata hai!",
+        "parts": [
+          [
+            "Z",
+            "average se kadam"
+          ],
+          [
+            "IQR",
+            "beech ka dabba"
+          ],
+          [
+            "1.5",
+            "dabbe ke bahar itni chhoot"
+          ],
+          [
+            "mila?",
+            "pehle socho, phir hatao"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Outlier kya hai?",
+      "options": [
+        "Baaki sab se bahut alag value",
+        "Beech wali value",
+        "Sabse aam value"
+      ],
+      "why": "Jaise 4 foot walon mein 7 foot."
+    },
+    {
+      "text": "Q1 = 10, Q3 = 20. IQR?",
+      "options": [
+        "10",
+        "15",
+        "30"
+      ],
+      "why": "Q3 - Q1.",
+      "check": "20 - 10"
+    },
+    {
+      "text": "Ek bahut bada outlier kise bigaadta hai?",
+      "options": [
+        "Average aur Z-score",
+        "IQR",
+        "Kisi ko nahi"
+      ],
+      "why": "IQR sirf beech ke data se banta hai."
+    },
+    {
+      "text": "Outlier mile toh sabse pehle?",
+      "options": [
+        "Wajah socho",
+        "Turant mita do",
+        "Model badal do"
+      ],
+      "why": "Wahi sabse kaam ki khabar ho sakti hai."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Z-score: average se kitna door?",
+      "text": "2 se zyada door ho toh shak karo.",
+      "code": "import numpy as np\n\n# dukaan ki roz ki bikri (hazaar rupaye)\nbikri = np.array([20, 22, 19, 21, 23, 20, 18, 22, 60, 21, 19, 24, 20, 2])\n\nz = (bikri - bikri.mean()) / bikri.std()\nfor b, s in zip(bikri, z):\n    if abs(s) > 1:\n        print(\"bikri\", b, \"-> z-score\", round(s, 1))\nprint(\"Z-score > 2 wale:\", bikri[abs(z) > 2])"
+    },
+    {
+      "id": "c2",
+      "title": "2. IQR: dabbe ke bahar kaun?",
+      "text": "Beech ke aadhe data ka dabba banao. Bahut bahar wale ajeeb hain.",
+      "code": "q1, q3 = np.percentile(bikri, [25, 75])\ndabba = q3 - q1\nneeche, upar = q1 - 1.5 * dabba, q3 + 1.5 * dabba\nprint(\"Dabba:\", q1, \"se\", q3, \" had:\", neeche, \"se\", upar)\nprint(\"Ajeeb:\", bikri[(bikri < neeche) | (bikri > upar)])"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Is naye data mein IQR se kitni ajeeb values hain? Ginti answer mein rakho.",
+    "code": "import numpy as np\n\nmarks = np.array([55, 60, 58, 62, 57, 61, 59, 5, 63, 56, 60, 99, 58, 100])\nq1, q3 = np.percentile(marks, [25, 75])\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\n\nmarks = np.array([55, 60, 58, 62, 57, 61, 59, 5, 63, 56, 60, 99, 58, 100])\nq1, q3 = np.percentile(marks, [25, 75])\n\ndabba = q3 - q1\nanswer = ((marks < q1 - 1.5 * dabba) | (marks > q3 + 1.5 * dabba)).sum()\nprint(answer)",
+    "hints": [
+      "Dabba `q3 - q1` hai. Dono taraf 1.5 dabba jaao; jo uske bahar, woh ajeeb.",
+      "Neeche ki had `q1 - 1.5 * dabba`, upar ki `q3 + ___`. Bahar walon ko `|` (ya) se jodo aur `.sum()` se gino."
+    ],
+    "success": "5, 99 aur 100 baaki sab se bahut door hain.",
+    "tolerance": 0.5,
+    "answer": 3
+  }
+}

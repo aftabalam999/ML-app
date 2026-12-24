@@ -68,9 +68,11 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
             val all = catalog.tracks.flatMap { it.lessons }
             val recent = all.find { it.id == last }
             if (recent != null && recent.id !in done) return recent
-            // A newcomer starts with machine learning; the Python revision is one tap away.
-            val track = recent?.let(catalog::trackOf) ?: catalog.tracks.last()
-            return (track.lessons + all).firstOrNull { it.id !in done }
+            // A newcomer starts with supervised learning; the Python revision is one tap away.
+            val track = recent?.let(catalog::trackOf) ?: catalog.tracks.first { it.id == "ml" }
+            // After a track comes the one below it, not the one before.
+            val onwards = catalog.tracks.dropWhile { it != track }.flatMap { it.lessons }
+            return (onwards + all).firstOrNull { it.id !in done }
         }
 
     // Updates. The app looks for one only when the learner taps the button on the home screen.

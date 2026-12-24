@@ -1,0 +1,501 @@
+{
+  "id": 209,
+  "title": "Mean Shift: bheed ki taraf khisko",
+  "cards": [
+    {
+      "title": "Mele mein kho gaye? Bheed ki taraf chalo",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person",
+              "question"
+            ],
+            "join": "arrow",
+            "text": "Tum maidan mein kahin khade ho"
+          },
+          {
+            "icons": [
+              "eye",
+              "people"
+            ],
+            "join": "arrow",
+            "text": "Aas-paas dekho: zyada log kidhar?"
+          },
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "Us taraf chalo"
+          },
+          {
+            "icons": [
+              "target"
+            ],
+            "join": "",
+            "text": "Sabse ghani jagah par ruk jao"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Ek point ka safar",
+      "text": "(9, 9) se shuru. Har baar khidki ke logon ke average par jaata hai.",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          2,
+          3,
+          2,
+          4,
+          3,
+          4,
+          14,
+          15,
+          16,
+          17,
+          15,
+          18,
+          3,
+          4,
+          2,
+          5,
+          4,
+          3
+        ],
+        "y": [
+          3,
+          4,
+          5,
+          3,
+          2,
+          5,
+          4,
+          6,
+          3,
+          5,
+          2,
+          4,
+          18,
+          20,
+          17,
+          19,
+          16,
+          21
+        ],
+        "group": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "arrows": [
+          [
+            9,
+            9,
+            9.5,
+            5.5
+          ],
+          [
+            9.5,
+            5.5,
+            10.1,
+            3.9
+          ],
+          [
+            10.1,
+            3.9,
+            12.1,
+            4
+          ],
+          [
+            12.1,
+            4,
+            15.8,
+            4
+          ]
+        ],
+        "xLabel": "mahine mein kitni baar aaye",
+        "yLabel": "kharcha (x100 rupaye)"
+      },
+      "caption": "Laal teer dekho: khisakte-khisakte roz aane walon ke beech pahunch gaya."
+    },
+    {
+      "title": "Kaise hal karta hai: kadam dar kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "Har point par ek gol khidki"
+          },
+          {
+            "icons": [
+              "calculator"
+            ],
+            "join": "",
+            "text": "Khidki ke logon ka average"
+          },
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "Khidki wahan khiskao"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Jab tak ruk na jaaye"
+          },
+          {
+            "icons": [
+              "target"
+            ],
+            "join": "",
+            "text": "Jo ek jagah ruke: ek group"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Pahaad ki tarah socho",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "people",
+              "mountain"
+            ],
+            "join": "arrow",
+            "text": "Jahan zyada log, wahan pahaad ooncha"
+          },
+          {
+            "icons": [
+              "walk",
+              "up"
+            ],
+            "join": "arrow",
+            "text": "Har point upar chadhta hai"
+          },
+          {
+            "icons": [
+              "mountain",
+              "group"
+            ],
+            "join": "arrow",
+            "text": "Ek choti = ek group"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Khidki kitni badi?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Chhoti",
+            "icon": "search",
+            "good": 0,
+            "lines": [
+              "bahut saari chotiyan",
+              "bahut group"
+            ]
+          },
+          {
+            "title": "Theek (5)",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "3 group mile"
+            ]
+          },
+          {
+            "title": "Badi (12)",
+            "icon": "city",
+            "good": 0,
+            "lines": [
+              "pahaad mil gaye",
+              "kam group"
+            ]
+          }
+        ]
+      },
+      "caption": "Is khidki ko bandwidth kehte hain. Bas yahi ek setting hai."
+    },
+    {
+      "title": "K-Means se farq",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "",
+          "K-Means",
+          "Mean Shift"
+        ],
+        "rows": [
+          [
+            "K batana?",
+            "haan",
+            "nahi"
+          ],
+          [
+            "kya batana?",
+            "K",
+            "khidki"
+          ],
+          [
+            "speed",
+            "tez",
+            "dheema"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Kahan kaam aata hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "eye",
+              "group"
+            ],
+            "join": "arrow",
+            "text": "Photo ke hisse alag karna"
+          },
+          {
+            "icons": [
+              "eye",
+              "walk"
+            ],
+            "join": "arrow",
+            "text": "Video mein cheez ka peecha karna"
+          },
+          {
+            "icons": [
+              "city",
+              "people"
+            ],
+            "join": "arrow",
+            "text": "Shehar ki bheed wali jagah"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "model = MeanShift(bandwidth=5).fit(X)",
+            "khidki ka size 5"
+          ],
+          [
+            "len(model.cluster_centers_)",
+            "kitni chotiyan mili"
+          ],
+          [
+            "estimate_bandwidth(X)",
+            "khidki ka size khud sujhao"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Bheed ki taraf",
+      "figure": {
+        "type": "trick",
+        "icon": "walk",
+        "say": "Jahan bheed zyada, wahin khisak jao: choti mili toh ruk jao!",
+        "parts": [
+          [
+            "khidki",
+            "bandwidth"
+          ],
+          [
+            "mean",
+            "khidki ka average"
+          ],
+          [
+            "shift",
+            "wahan khisko"
+          ],
+          [
+            "choti",
+            "ek group"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Mean Shift mein kya batana padta hai?",
+      "options": [
+        "Khidki ka size (bandwidth)",
+        "Kitne group",
+        "Sahi jawab"
+      ],
+      "why": "Groups woh khud ginta hai."
+    },
+    {
+      "text": "Har kadam par point kahan jaata hai?",
+      "options": [
+        "Khidki ke logon ke average par",
+        "Sabse door wale point par",
+        "Wapas shuruaat par"
+      ],
+      "why": "Isi se bheed ki taraf badhta hai."
+    },
+    {
+      "text": "Khidki bahut badi ho toh?",
+      "options": [
+        "Kam group",
+        "Zyada group",
+        "Error"
+      ],
+      "why": "Door ki bheed bhi ek hi dikhti hai."
+    },
+    {
+      "text": "Kis cheez mein Mean Shift K-Means se peeche hai?",
+      "options": [
+        "Speed",
+        "K khud dhoondna",
+        "Bheed dhoondna"
+      ],
+      "why": "Har point ko khiskana padta hai, isliye dheema."
+    }
+  ],
+  "data": {
+    "customers": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        14,
+        4
+      ],
+      [
+        15,
+        6
+      ],
+      [
+        16,
+        3
+      ],
+      [
+        17,
+        5
+      ],
+      [
+        15,
+        2
+      ],
+      [
+        18,
+        4
+      ],
+      [
+        3,
+        18
+      ],
+      [
+        4,
+        20
+      ],
+      [
+        2,
+        17
+      ],
+      [
+        5,
+        19
+      ],
+      [
+        4,
+        16
+      ],
+      [
+        3,
+        21
+      ]
+    ]
+  },
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. K batane ki zaroorat nahi",
+      "text": "Har point sabse ghani jagah ki taraf khisakta hai. Jahan ruke, wahi centre.",
+      "code": "from sklearn.cluster import MeanShift\nimport numpy as np\nfrom mllab import customers\n\nX = np.array(customers)    # har row: mahine mein kitni baar aaye, kitna kharcha (x100 rupaye)\n\nmodel = MeanShift(bandwidth=5).fit(X)\nprint(\"Groups mile:\", len(model.cluster_centers_))\nprint(model.cluster_centers_.round(1))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Ek point ka safar",
+      "text": "Khidki ke andar walon ka average nikalo, wahan jao, dobara.",
+      "code": "jagah = np.array([9.0, 9.0])\nfor step in range(1, 6):\n    paas = X[np.sqrt(((X - jagah) ** 2).sum(axis=1)) <= 7]\n    jagah = paas.mean(axis=0)\n    print(\"Step\", step, \"->\", jagah.round(1), \" khidki mein\", len(paas), \"log\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Khidki bahut badi (bandwidth=12) kar do. Ab kitne groups milte hain? answer mein rakho.",
+    "code": "from sklearn.cluster import MeanShift\nimport numpy as np\nfrom mllab import customers\n\nX = np.array(customers)    # har row: mahine mein kitni baar aaye, kitna kharcha (x100 rupaye)\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "from sklearn.cluster import MeanShift\nimport numpy as np\nfrom mllab import customers\n\nX = np.array(customers)    # har row: mahine mein kitni baar aaye, kitna kharcha (x100 rupaye)\n\nmodel = MeanShift(bandwidth=12).fit(X)\nanswer = len(model.cluster_centers_)\nprint(answer)",
+    "hints": [
+      "Badi khidki matlab door ke log bhi dikhte hain, isliye groups mil jaate hain.",
+      "`MeanShift(bandwidth=___).fit(X)` chalao. Har group ka ek centre hota hai, toh `cluster_centers_` ki lambai lo."
+    ],
+    "success": "Badi khidki, kam groups.",
+    "tolerance": 0.5,
+    "answer": 2
+  }
+}

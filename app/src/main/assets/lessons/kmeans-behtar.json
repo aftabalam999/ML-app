@@ -1,0 +1,834 @@
+{
+  "id": 205,
+  "title": "K-Means ko behtar banana",
+  "cards": [
+    {
+      "title": "Kharab jagah se shuruaat",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "shop",
+              "shop"
+            ],
+            "join": "",
+            "text": "Do chai wale ek hi kone mein"
+          },
+          {
+            "icons": [
+              "people",
+              "shop"
+            ],
+            "join": "arrow",
+            "text": "Ek ke paas do bheed aa gayi"
+          },
+          {
+            "icons": [
+              "lock"
+            ],
+            "join": "",
+            "text": "Dono wahin atak gaye"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Dobara alag jagah se shuru karo"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Atka hua K-Means",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          5.3,
+          12,
+          6.9,
+          -0.1,
+          6.7,
+          0,
+          6.2,
+          6.5,
+          5.3,
+          -0.2,
+          0.1,
+          6.5,
+          0.1,
+          -0.7,
+          6.7,
+          0.5,
+          0.1,
+          0,
+          12.1,
+          5.9,
+          5.8,
+          0,
+          5.7,
+          -0.1,
+          6.2,
+          6.1,
+          12.5,
+          5.6,
+          0,
+          12.3,
+          -0.7,
+          6.4,
+          1,
+          0.5,
+          12.3,
+          5.1,
+          11.7,
+          6.4,
+          12.2,
+          12.1,
+          11.3,
+          12.5,
+          -0.1,
+          5.8,
+          12.4,
+          6.2,
+          5.8,
+          -0.1,
+          5.2,
+          5,
+          6.1,
+          0.2,
+          6.3,
+          5.2,
+          0.3,
+          11.8,
+          0.1,
+          -0.4,
+          6.3,
+          -0.2,
+          0.5,
+          5.7,
+          6.1,
+          5.8,
+          0.8,
+          12,
+          0.2,
+          11.1,
+          12.1,
+          6,
+          6.7,
+          0.3,
+          0.7,
+          11.9,
+          -0.7
+        ],
+        "y": [
+          6.5,
+          3.1,
+          6.1,
+          5.9,
+          0.2,
+          5.9,
+          -1.2,
+          -0.5,
+          7.5,
+          -0.2,
+          1.3,
+          6.6,
+          5.8,
+          6.3,
+          5.6,
+          6,
+          0.4,
+          0.3,
+          2.1,
+          5.6,
+          6.5,
+          5.5,
+          5.9,
+          -0.5,
+          6,
+          6.1,
+          3.5,
+          5.9,
+          6.4,
+          3.5,
+          0.7,
+          5,
+          -0.5,
+          -1.4,
+          2.6,
+          -0.3,
+          2.8,
+          -0.6,
+          3.2,
+          3.7,
+          3,
+          2.8,
+          -0.5,
+          -0.4,
+          2.7,
+          -0.8,
+          0.5,
+          -0.6,
+          6.2,
+          6.5,
+          0.2,
+          -0.2,
+          0,
+          0.2,
+          5.9,
+          2.9,
+          6.4,
+          6.5,
+          6.8,
+          4.5,
+          -0.4,
+          0.7,
+          0.5,
+          0,
+          7.2,
+          3.1,
+          -0.1,
+          3.7,
+          3.6,
+          -1,
+          0.9,
+          6.1,
+          -0.7,
+          3,
+          6.5
+        ],
+        "group": [
+          2,
+          4,
+          2,
+          3,
+          0,
+          3,
+          0,
+          0,
+          2,
+          3,
+          3,
+          2,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          1,
+          2,
+          2,
+          3,
+          2,
+          3,
+          2,
+          2,
+          4,
+          2,
+          3,
+          4,
+          3,
+          2,
+          3,
+          3,
+          1,
+          0,
+          4,
+          0,
+          4,
+          4,
+          4,
+          1,
+          3,
+          0,
+          1,
+          0,
+          0,
+          3,
+          2,
+          2,
+          0,
+          3,
+          0,
+          0,
+          3,
+          4,
+          3,
+          3,
+          2,
+          3,
+          3,
+          0,
+          0,
+          0,
+          3,
+          4,
+          3,
+          4,
+          4,
+          0,
+          0,
+          3,
+          3,
+          4,
+          3
+        ],
+        "centers": [
+          [
+            6.1,
+            0
+          ],
+          [
+            12.3,
+            2.6
+          ],
+          [
+            6,
+            6.1
+          ],
+          [
+            0.1,
+            3
+          ],
+          [
+            11.8,
+            3.4
+          ]
+        ]
+      },
+      "caption": "Daayein ek jhund par do X, baayein do jhund ke beech ek X. Inertia 639: bahut kharab."
+    },
+    {
+      "title": "Achhi shuruaat",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          5.3,
+          12,
+          6.9,
+          -0.1,
+          6.7,
+          0,
+          6.2,
+          6.5,
+          5.3,
+          -0.2,
+          0.1,
+          6.5,
+          0.1,
+          -0.7,
+          6.7,
+          0.5,
+          0.1,
+          0,
+          12.1,
+          5.9,
+          5.8,
+          0,
+          5.7,
+          -0.1,
+          6.2,
+          6.1,
+          12.5,
+          5.6,
+          0,
+          12.3,
+          -0.7,
+          6.4,
+          1,
+          0.5,
+          12.3,
+          5.1,
+          11.7,
+          6.4,
+          12.2,
+          12.1,
+          11.3,
+          12.5,
+          -0.1,
+          5.8,
+          12.4,
+          6.2,
+          5.8,
+          -0.1,
+          5.2,
+          5,
+          6.1,
+          0.2,
+          6.3,
+          5.2,
+          0.3,
+          11.8,
+          0.1,
+          -0.4,
+          6.3,
+          -0.2,
+          0.5,
+          5.7,
+          6.1,
+          5.8,
+          0.8,
+          12,
+          0.2,
+          11.1,
+          12.1,
+          6,
+          6.7,
+          0.3,
+          0.7,
+          11.9,
+          -0.7
+        ],
+        "y": [
+          6.5,
+          3.1,
+          6.1,
+          5.9,
+          0.2,
+          5.9,
+          -1.2,
+          -0.5,
+          7.5,
+          -0.2,
+          1.3,
+          6.6,
+          5.8,
+          6.3,
+          5.6,
+          6,
+          0.4,
+          0.3,
+          2.1,
+          5.6,
+          6.5,
+          5.5,
+          5.9,
+          -0.5,
+          6,
+          6.1,
+          3.5,
+          5.9,
+          6.4,
+          3.5,
+          0.7,
+          5,
+          -0.5,
+          -1.4,
+          2.6,
+          -0.3,
+          2.8,
+          -0.6,
+          3.2,
+          3.7,
+          3,
+          2.8,
+          -0.5,
+          -0.4,
+          2.7,
+          -0.8,
+          0.5,
+          -0.6,
+          6.2,
+          6.5,
+          0.2,
+          -0.2,
+          0,
+          0.2,
+          5.9,
+          2.9,
+          6.4,
+          6.5,
+          6.8,
+          4.5,
+          -0.4,
+          0.7,
+          0.5,
+          0,
+          7.2,
+          3.1,
+          -0.1,
+          3.7,
+          3.6,
+          -1,
+          0.9,
+          6.1,
+          -0.7,
+          3,
+          6.5
+        ],
+        "group": [
+          1,
+          3,
+          1,
+          0,
+          4,
+          0,
+          4,
+          4,
+          1,
+          2,
+          2,
+          1,
+          0,
+          0,
+          1,
+          0,
+          2,
+          2,
+          3,
+          1,
+          1,
+          0,
+          1,
+          2,
+          1,
+          1,
+          3,
+          1,
+          0,
+          3,
+          2,
+          1,
+          2,
+          2,
+          3,
+          4,
+          3,
+          4,
+          3,
+          3,
+          3,
+          3,
+          2,
+          4,
+          3,
+          4,
+          4,
+          2,
+          1,
+          1,
+          4,
+          2,
+          4,
+          4,
+          0,
+          3,
+          0,
+          0,
+          1,
+          0,
+          2,
+          4,
+          4,
+          4,
+          0,
+          3,
+          2,
+          3,
+          3,
+          4,
+          4,
+          0,
+          2,
+          3,
+          0
+        ],
+        "centers": [
+          [
+            0.2,
+            6
+          ],
+          [
+            6,
+            6.1
+          ],
+          [
+            0.1,
+            -0.1
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            6.1,
+            0
+          ]
+        ]
+      },
+      "caption": "Har jhund ka apna X. Inertia 94. Data wahi, sirf shuruaat alag."
+    },
+    {
+      "title": "K-Means++: door-door khade ho",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "shop"
+            ],
+            "join": "",
+            "text": "Pehla centre kahin bhi"
+          },
+          {
+            "icons": [
+              "ruler"
+            ],
+            "join": "",
+            "text": "Agla: pehle se door wali jagah ka chance zyada"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Aise hi baaki centre"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Ab har kone mein ek"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "n_init: kai baar koshish",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "values": [
+          94,
+          94,
+          94,
+          94,
+          94,
+          639
+        ]
+      },
+      "caption": "Chhe shuruaat ke inertia. Ek kharab nikli! n_init=10 matlab 10 baar karo, sabse achha rakho."
+    },
+    {
+      "title": "MiniBatch: thoda-thoda chakho",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Poora K-Means",
+            "icon": "tortoise",
+            "good": 0,
+            "lines": [
+              "har kadam par 5000 points",
+              "inertia 6239"
+            ]
+          },
+          {
+            "title": "MiniBatch",
+            "icon": "bolt",
+            "good": 1,
+            "lines": [
+              "har kadam par 200 points",
+              "inertia 6240"
+            ]
+          }
+        ]
+      },
+      "caption": "Khichdi ka namak chakhne ke liye poori haandi nahi khaate."
+    },
+    {
+      "title": "Scaling ka farq",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Bina scaling",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "size 1000 se 1400",
+              "kamre 1 se 6",
+              "kamre gum"
+            ]
+          },
+          {
+            "title": "Scaling ke saath",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "dono barabar",
+              "1 kamre aur 6 kamre alag"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kaise hal karte hain: poora nuskha",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Scale karo",
+          "k-means++ se shuru",
+          "n_init = 10",
+          "Bada data? MiniBatch"
+        ]
+      }
+    },
+    {
+      "title": "K-Means ke bhai",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "naam",
+          "kya alag"
+        ],
+        "rows": [
+          [
+            "K-Medians",
+            "average ki jagah beech wali value"
+          ],
+          [
+            "K-Medoids",
+            "centre ek asli point hota hai"
+          ],
+          [
+            "K-Modes",
+            "text wale columns ke liye"
+          ],
+          [
+            "Bisecting K-Means",
+            "bade group ko do-do mein kaato"
+          ]
+        ]
+      },
+      "caption": "Ajeeb points se K-Medians aur K-Medoids kam bigadte hain."
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "model = KMeans(n_clusters=5, init=\"k-means++\", n_init=10).fit(X)",
+            "achhi shuruaat, 10 koshish"
+          ],
+          [
+            "MiniBatchKMeans(n_clusters=5, batch_size=200)",
+            "bade data ke liye"
+          ],
+          [
+            "model.inertia_",
+            "kam matlab behtar"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Door-door khade ho",
+      "figure": {
+        "type": "trick",
+        "icon": "shop",
+        "say": "Door-door khade ho, das baar khelo, sabse achha rakho!",
+        "parts": [
+          [
+            "++",
+            "centre door-door"
+          ],
+          [
+            "n_init",
+            "kitni baar khelo"
+          ],
+          [
+            "MiniBatch",
+            "thoda chakho"
+          ],
+          [
+            "scaling",
+            "sab ek naap par"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "k-means++ kya karta hai?",
+      "options": [
+        "Shuru ke centre door-door rakhta hai",
+        "K khud chunta hai",
+        "Data chhota karta hai"
+      ],
+      "why": "Isse atakne ka khatra kam hota hai."
+    },
+    {
+      "text": "Do model ka inertia 94 aur 639. Kaun behtar?",
+      "options": [
+        "94",
+        "639",
+        "Dono barabar"
+      ],
+      "why": "Same data, same K: kam inertia behtar.",
+      "check": "min(94, 639)"
+    },
+    {
+      "text": "MiniBatch K-Means kab?",
+      "options": [
+        "Jab data bahut bada ho",
+        "Jab sirf 10 points hon",
+        "Jab K = 1 ho"
+      ],
+      "why": "Har kadam mein thode points, isliye tez."
+    },
+    {
+      "text": "n_init=10 ka matlab?",
+      "options": [
+        "10 alag shuruaat, sabse achha rakho",
+        "10 group banao",
+        "10 points lo"
+      ],
+      "why": "Kharab shuruaat se bachne ke liye."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Kharab shuruaat, kharab groups",
+      "text": "Har baar alag jagah se shuru karo. Inertia kam matlab behtar groups.",
+      "code": "import numpy as np\nfrom sklearn.datasets import make_blobs\nfrom sklearn.cluster import KMeans\n\nX, _ = make_blobs(n_samples=150, centers=[[0, 0], [6, 0], [0, 6], [6, 6], [12, 3]], cluster_std=0.6, random_state=1)\nfor seed in range(6):\n    model = KMeans(n_clusters=5, init=\"random\", n_init=1, random_state=seed).fit(X)\n    print(\"Shuruaat\", seed, \"-> inertia\", round(model.inertia_))\nbest = KMeans(n_clusters=5, init=\"k-means++\", n_init=10, random_state=0).fit(X)\nprint(\"k-means++ aur 10 koshish -> inertia\", round(best.inertia_))"
+    },
+    {
+      "id": "c2",
+      "title": "2. MiniBatch: bade data ke liye",
+      "text": "Har step mein sirf thode points dekhta hai, isliye tez. Nateeja lagbhag wahi.",
+      "code": "from sklearn.cluster import MiniBatchKMeans\n\nbig, _ = make_blobs(n_samples=5000, centers=[[0, 0], [6, 0], [0, 6]], cluster_std=0.8, random_state=0)\nfull = KMeans(n_clusters=3, n_init=3, random_state=0).fit(big)\nmini = MiniBatchKMeans(n_clusters=3, n_init=3, batch_size=200, random_state=0).fit(big)\nprint(\"Poora K-Means:\", round(full.inertia_))\nprint(\"MiniBatch:\", round(mini.inertia_))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Size sq ft mein hai aur kamre ginti mein. Pehle StandardScaler lagao, phir 2 groups banao. Pehle ghar ke group mein kitne ghar hain? answer mein rakho.",
+    "code": "import numpy as np\nfrom sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler\n\n# har row: size (sq ft), kamre\nX = np.array([[1000, 1], [1300, 1], [1100, 1], [1400, 1], [1200, 1], [1350, 1],\n              [1050, 6], [1250, 6], [1400, 6], [1150, 6]])\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nfrom sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler\n\n# har row: size (sq ft), kamre\nX = np.array([[1000, 1], [1300, 1], [1100, 1], [1400, 1], [1200, 1], [1350, 1],\n              [1050, 6], [1250, 6], [1400, 6], [1150, 6]])\n\nscaled = StandardScaler().fit_transform(X)\ngroups = KMeans(n_clusters=2, n_init=10, random_state=0).fit_predict(scaled)\nanswer = (groups == groups[0]).sum()\nprint(answer)",
+    "hints": [
+      "Bina scaling ke size sab par haavi rahega. Pehle scale karo, phir usi scaled data par `KMeans`.",
+      "`scaled = StandardScaler().fit_transform(X)`. Us par `fit_predict` karo, phir gino kitne `groups == groups[___]` hain."
+    ],
+    "success": "Scaling ke baad kamron ka farq dikha: 6 ghar 1 kamre wale.",
+    "tolerance": 0.5,
+    "answer": 6
+  }
+}

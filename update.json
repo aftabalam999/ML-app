@@ -1,8 +1,8 @@
 {
-  "versionCode": 12,
-  "versionName": "0.12",
-  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v12/ML-Lab-0.12.apk",
-  "sha256": "7bd0fb14cbe692f46080aec9a092604f1bc2b98cb922aaba1169b6d7e4ece6cb",
-  "size": 2546893,
-  "notes": "Naya: Unsupervised Learning! 33 lessons: K-Means, DBSCAN, PCA, t-SNE, Isolation Forest, Apriori aur bahut kuch, pictures aur khelne wale graphs ke saath."
+  "versionCode": 13,
+  "versionName": "0.13",
+  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v13/ML-Lab-0.13.apk",
+  "sha256": "ec7398f8357fc04e58819a357270fb2301471ba88a0cd8ff5c413b7097363e7e",
+  "size": 2623305,
+  "notes": "Naya: Reinforcement Learning ke 29 lessons! Robot ko maze mein seekhte dekho, Q-learning, DQN, PPO, AlphaGo wali soch aur bahut kuch, pictures aur khelne wale graphs ke saath."
 }

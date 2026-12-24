@@ -11,6 +11,8 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.geometry.Offset
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -104,6 +106,68 @@ class LaunchSmokeTest {
         rule.onNodeWithText("Karo").performClick()
         rule.onNodeWithText("Ab tumhari baari").assertIsDisplayed()
         shot("5-khud-karo")
+    }
+
+    /** Draws lines through points on a board from 0 to 10. */
+    private fun draw(vararg lines: String) = lines.forEach { line ->
+        rule.onNodeWithTag("pad").performScrollTo().performTouchInput {
+            val p = line.split(' ').map { it.split(',').let { (x, y) -> Offset(width * x.toFloat() / 10, height * y.toFloat() / 10) } }
+            down(p[0])
+            p.drop(1).forEach { moveTo(it) }
+            up()
+        }
+    }
+
+    @Test fun thePhoneLearnsToReadDigits() {
+        // Another test may already have been let in.
+        rule.onAllNodesWithText("Bina login ke aage badho").let { if (it.fetchSemanticsNodes().isNotEmpty()) it.onFirst().performClick() }
+        rule.onNodeWithText("Apna model banao").performScrollTo()
+        shot("own-0-home")
+        rule.onNodeWithText("Phone ko sikhao").performScrollTo().performClick()
+        rule.onNodeWithText("Parkho").performClick()
+        rule.onNodeWithText("Pehle model ko sikhao").assertIsDisplayed()
+        rule.onAllNodesWithText("Sikhao").onFirst().performClick()
+        rule.onNodeWithText("Ank 1 likho").assertIsDisplayed()
+        repeat(5) { i ->
+            val x = 4 + i * 0.4
+            draw("$x,3 5.6,1 5.6,9")
+            if (i == 0) shot("own-1-sikhao")
+            rule.onNodeWithText("Sikha do: yeh 1 hai").performScrollTo().performClick()
+            draw("3,3 4,1 6,1 7,${3 + i * 0.2} 6,5 3,9 7,9")
+            rule.onNodeWithText("Sikha do: yeh 2 hai").performScrollTo().performClick()
+            draw("3,2 5,1 7,${3 + i * 0.2} 5,5 7,7 5,9 3,8")
+            rule.onNodeWithText("Sikha do: yeh 3 hai").performScrollTo().performClick()
+        }
+        rule.onNodeWithText("Model taiyar hai!").performScrollTo().assertIsDisplayed()
+        shot("own-2-taiyar")
+        rule.onNodeWithText("Ab parkho").performClick()
+        draw("3.2,2.8 4.4,1.2 6,1 7,3.3 6,5.2 3,8.7 7,9")
+        rule.onNodeWithText("Yeh toh 2 hai!").performScrollTo().assertIsDisplayed()
+        shot("own-3-parkho")
+        rule.onNodeWithText("Sahi pehchana").performScrollTo().performClick()
+        rule.onNodeWithText("Pichhle 1 mein 1 sahi").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("Agli drawing").performScrollTo().performClick()
+        draw("3,3 5,1 5,9")
+        rule.onNodeWithText("Galat hai").performScrollTo().performClick()
+        rule.onNodeWithText("Asal mein kya likha tha?").assertIsDisplayed()
+        shot("own-4-galat")
+        rule.onAllNodesWithText("3").let { it[it.fetchSemanticsNodes().size - 1] }.performScrollTo().performClick()
+        rule.onNodeWithText("Galti se bhi seekha", substring = true).performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("Pichhle 2 mein 1 sahi").performScrollTo().assertIsDisplayed()
+        // A letter it was never taught is not its mistake.
+        rule.onNodeWithText("Agli drawing").performScrollTo().performClick()
+        draw("2,8 5,1 8,8", "3,5 7,5")
+        rule.onNodeWithText("Galat hai").performScrollTo().performClick()
+        rule.onNodeWithText("Pichhle 3 mein 1 sahi").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("Kuch aur likha tha").performScrollTo().performClick()
+        rule.onNodeWithText("Pichhle 2 mein 1 sahi").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("Data").performClick()
+        rule.onNodeWithText("Model ki nazar se").assertIsDisplayed()
+        shot("own-5-data")
+        rule.onNodeWithText("Ank 3").performScrollTo()
+        shot("own-6-data")
+        rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        rule.onNodeWithText("16 drawings sikhayi", substring = true).performScrollTo().assertIsDisplayed()
     }
 
     @Test @Config(qualifiers = "+night") fun theClockStaysReadableInDarkMode() = rule.runOnUiThread {

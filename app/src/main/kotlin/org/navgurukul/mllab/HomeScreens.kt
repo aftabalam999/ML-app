@@ -108,6 +108,7 @@ fun HomeScreen(vm: LessonViewModel) {
             Text("Badhai ho! Saare lessons poore ho gaye.", style = MaterialTheme.typography.titleLarge)
         }
         RevisionCard(vm)
+        OwnModelCard(vm)
         Text("Kya padhna hai?", style = MaterialTheme.typography.titleMedium)
         vm.catalog.tracks.chunked(if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.3f) 1 else 2).forEach { pair ->
             Row(Modifier.height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp)) { pair.forEach { TrackTile(vm, it, Modifier.weight(1f)) } }

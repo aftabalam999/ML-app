@@ -25,7 +25,7 @@ data class Streak(val days: Set<Int>, val today: Int) {
 }
 
 /** What badges are given for. */
-data class Work(val done: Set<Int>, val fullQuizzes: Int, val bestStreak: Int)
+data class Work(val done: Set<Int>, val fullQuizzes: Int, val bestStreak: Int, val guessed: Int = 0)
 
 /** [id] is saved on phones, so it never changes. [symbol] is drawn on the medal. */
 data class Badge(val id: String, val title: String, val text: String, val symbol: String, val color: Int, val goal: Int, val count: (Work) -> Int) {
@@ -44,6 +44,7 @@ fun badgesFor(catalog: Catalog): List<Badge> {
         add(Badge("streak-30", "Poora mahina", "30 din roz padhai ki", "30", 3, 30) { it.bestStreak })
         add(Badge("quiz-1", "Full marks", "Ek quiz mein sab jawab sahi", "4/4", 4, 1) { it.fullQuizzes })
         add(Badge("quiz-10", "Quiz ustaad", "10 quiz mein sab jawab sahi", "10", 4, 10) { it.fullQuizzes })
+        add(Badge("own-model", "Apna model", "Tumhare model ne 10 ank sahi pehchane", "AI", 2, 10) { it.guessed })
         catalog.tracks.forEach { track ->
             if (track.sections.size == 1) add(part("track-${track.id}", "${track.title} pakka", "${track.title} ke saare lessons poore", track.title.take(2), 1, track.lessons))
             // Named after its first lesson's id: section titles may change, lesson ids may not.

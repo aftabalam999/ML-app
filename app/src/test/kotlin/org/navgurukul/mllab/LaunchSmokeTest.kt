@@ -200,6 +200,29 @@ class LaunchSmokeTest {
         rule.onNodeWithText("2 model shuru kiye hain").performScrollTo().assertIsDisplayed()
     }
 
+    @Test fun repairingABugStartsFromItsBrokenCode() {
+        rule.onAllNodesWithText("Bina login ke aage badho").let { if (it.fetchSemanticsNodes().isNotEmpty()) it.onFirst().performClick() }
+        rule.onNodeWithText("Pehla bug dhoondho").performScrollTo()
+        shot("bug-0-home")
+        rule.onNodeWithText("Pehla bug dhoondho").performClick()
+        rule.onNodeWithText("ML KI GALTIYAN").performScrollTo().assertIsDisplayed()
+        shot("bug-1-list")
+        rule.onNodeWithText("Bill ka total").performScrollTo().performClick()
+        rule.onNodeWithText("Chalta hai, jawab galat").assertIsDisplayed()
+        rule.onNodeWithText("Pehle Run dabakar dekho", substring = true).performScrollTo().assertIsDisplayed()
+        shot("bug-2-open")
+        rule.onNodeWithText("Hint 1 dekho").performScrollTo().performClick()
+        rule.onNodeWithText("Hint 2 dekho").performScrollTo().performClick()
+        rule.onNodeWithText("Poora jawab dekho").performScrollTo().performClick()
+        rule.onNodeWithText("POORA JAWAB").performScrollTo().assertIsDisplayed()
+        shot("bug-3-help")
+        rule.onAllNodesWithText("Run").onFirst().performScrollTo().performClick()
+        rule.onNodeWithText("Python download karein?").assertIsDisplayed()
+        rule.onNodeWithText("Baad mein").performClick()
+        rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        rule.onNodeWithText("0 / 15").assertIsDisplayed()
+    }
+
     @Test @Config(qualifiers = "+night") fun theClockStaysReadableInDarkMode() = rule.runOnUiThread {
         val window = rule.activity.window
         assertTrue("dark icons on the light page", androidx.core.view.WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars)

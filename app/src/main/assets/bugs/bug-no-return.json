@@ -1,0 +1,16 @@
+{
+  "id": 407,
+  "title": "Double karne wala function",
+  "kind": "wrong",
+  "text": "Function ko number ka double dena hai. Jawab 42 aana chahiye, par None aa raha hai.",
+  "code": "def double(x):\n    x * 2\n\nanswer = double(21)\nprint(answer)",
+  "watch": "answer",
+  "solution": "def double(x):\n    return x * 2\n\nanswer = double(21)\nprint(answer)",
+  "hints": [
+    "Function hisaab toh kar raha hai, par nateeja bahar nahi bhej raha. Kaun sa shabd nateeja wapas bhejta hai?",
+    "`x * 2` se pehle `return` likho: `return x * 2`."
+  ],
+  "why": "return ke bina function kuch wapas nahi deta, aur Python None de deta hai. Hisaab karna aur use wapas bhejna do alag kaam hain.",
+  "tolerance": 0.01,
+  "answer": 42
+}

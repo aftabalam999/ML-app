@@ -1,0 +1,17 @@
+{
+  "id": 403,
+  "title": "Bill ka total",
+  "kind": "wrong",
+  "text": "Yeh code dukaan ke bill ka total nikalta hai. Jawab 280 aana chahiye.",
+  "code": "prices = [120, 60, 100]\nfor p in prices:\n    total = 0\n    total = total + p\nanswer = total\nprint(answer)",
+  "watch": "answer",
+  "solution": "prices = [120, 60, 100]\ntotal = 0\nfor p in prices:\n    total = total + p\nanswer = total\nprint(answer)",
+  "hints": [
+    "Jo jawab aa raha hai woh list ka kaun sa number hai? Socho total baar-baar kahan se shuru ho raha hai.",
+    "`total = 0` loop ke andar hai, isliye har chakkar mein total phir 0 ho jaata hai. Use loop se pehle le jao."
+  ],
+  "why": "Jo line loop ke andar hoti hai woh har chakkar mein chalti hai. total = 0 ek hi baar chahiye, isliye woh loop se pehle aati hai.",
+  "tolerance": 0.01,
+  "answer": 280,
+  "fix": "total = 0\nfor p in prices:\n    total = total + p"
+}

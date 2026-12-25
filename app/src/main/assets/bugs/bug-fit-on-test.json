@@ -1,0 +1,19 @@
+{
+  "id": 415,
+  "title": "Scaler ne test se seekh liya",
+  "kind": "wrong",
+  "text": "Training ki umar se scaler banana hai, phir usi scaler se naye insaan (umar 50) ko scale karna hai. Jawab 0 aa raha hai, jo galat hai.",
+  "code": "from sklearn.preprocessing import StandardScaler\n\nX_train = [[20], [30], [40]]\nX_test = [[50]]\nscaler = StandardScaler()\nscaler.fit(X_train)\nX_test_scaled = scaler.fit_transform(X_test)\nanswer = X_test_scaled[0][0]\nprint(answer)",
+  "watch": "answer",
+  "solution": "from sklearn.preprocessing import StandardScaler\n\nX_train = [[20], [30], [40]]\nX_test = [[50]]\nscaler = StandardScaler()\nscaler.fit(X_train)\nX_test_scaled = scaler.transform(X_test)\nanswer = X_test_scaled[0][0]\nprint(answer)",
+  "hints": [
+    "fit ka matlab hai seekhna, transform ka matlab hai badalna. Test data par scaler ko kya nahi karna chahiye?",
+    "`fit_transform` test data se dobara seekh leta hai aur training wala hisaab bhool jaata hai. Test par sirf `scaler.transform(X_test)` chalao."
+  ],
+  "why": "Scaler sirf training data se seekhta hai (fit). Test data ko bas badla jaata hai (transform). Test par fit karna data leakage hai: model ko woh dikh jaata hai jo use nahi dikhna chahiye.",
+  "tolerance": 0.01,
+  "answer": 2.44949,
+  "traps": [
+    "from sklearn.preprocessing import StandardScaler\n\nX_train = [[20], [30], [40]]\nX_test = [[50]]\nscaler = StandardScaler()\nX_test_scaled = scaler.fit_transform(X_test)\nanswer = X_test_scaled[0][0]\nprint(answer)"
+  ]
+}

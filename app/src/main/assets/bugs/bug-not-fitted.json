@@ -1,0 +1,16 @@
+{
+  "id": 412,
+  "title": "Model ne seekha hi nahi",
+  "kind": "error",
+  "text": "Padhai ke ghanton se marks ka andaza lagana hai. Code predict par atak jaata hai.",
+  "code": "from sklearn.linear_model import LinearRegression\n\nhours = [[1], [2], [3], [4], [5]]\nmarks = [35, 45, 55, 65, 75]\nmodel = LinearRegression()\nanswer = model.predict([[6]])\nprint(answer)",
+  "watch": "answer",
+  "solution": "from sklearn.linear_model import LinearRegression\n\nhours = [[1], [2], [3], [4], [5]]\nmarks = [35, 45, 55, 65, 75]\nmodel = LinearRegression()\nmodel.fit(hours, marks)\nanswer = model.predict([[6]])\nprint(answer)",
+  "hints": [
+    "Model bana toh hai, par kya use data dikhaya gaya? Ek zaroori line chhoot gayi hai.",
+    "predict se pehle model ko seekhna hota hai: `model.fit(hours, marks)`."
+  ],
+  "why": "Naya model khaali hota hai. fit() mein woh data se seekhta hai, uske baad hi predict() chal sakta hai.",
+  "tolerance": 0.05,
+  "answer": 85
+}

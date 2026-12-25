@@ -134,13 +134,7 @@ fun LessonScreen(vm: LessonViewModel) {
         }
       }
     }
-    if (vm.askDownload) AlertDialog(
-        onDismissRequest = vm::cancelAsk,
-        title = { Text("Python download karein?") },
-        text = { Text("${mb(vm.lab.totalBytes - vm.lab.downloadedBytes)} MB, sirf ek baar. Uske baad code bina internet ke bhi chalega.") },
-        confirmButton = { Button(vm::startDownload) { Text("Download") } },
-        dismissButton = { TextButton(vm::cancelAsk) { Text("Baad mein") } },
-    )
+    DownloadAsk(vm)
 }
 
 @Composable
@@ -176,7 +170,7 @@ private fun Understand(vm: LessonViewModel) {
 
 /** Help for the challenge, one tap at a time, so the learner takes only as much as they need. */
 @Composable
-private fun Help(vm: LessonViewModel) {
+fun Help(vm: LessonViewModel) {
     val challenge = vm.lesson.challenge
     val hints = challenge.hints
     Panel {
@@ -205,8 +199,20 @@ private fun withCode(text: String) = buildAnnotatedString {
     }
 }
 
+/** Asks before the one-time Python download, wherever code can be run. */
 @Composable
-private fun Download(vm: LessonViewModel) {
+fun DownloadAsk(vm: LessonViewModel) {
+    if (vm.askDownload) AlertDialog(
+        onDismissRequest = vm::cancelAsk,
+        title = { Text("Python download karein?") },
+        text = { Text("${mb(vm.lab.totalBytes - vm.lab.downloadedBytes)} MB, sirf ek baar. Uske baad code bina internet ke bhi chalega.") },
+        confirmButton = { Button(vm::startDownload) { Text("Download") } },
+        dismissButton = { TextButton(vm::cancelAsk) { Text("Baad mein") } },
+    )
+}
+
+@Composable
+fun Download(vm: LessonViewModel) {
     val state = vm.labState
     if (state is LabState.Downloading) {
         Text("Python download ho raha hai: ${mb(state.bytes)} / ${mb(vm.lab.totalBytes)} MB", style = MaterialTheme.typography.titleMedium)

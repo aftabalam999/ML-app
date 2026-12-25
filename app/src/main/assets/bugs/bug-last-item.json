@@ -1,0 +1,16 @@
+{
+  "id": 405,
+  "title": "Aakhri test ke marks",
+  "kind": "error",
+  "text": "List mein 4 test ke marks hain. Code ko aakhri test ke marks nikalne hain.",
+  "code": "marks = [52, 61, 58, 74]\nanswer = marks[len(marks)]\nprint(answer)",
+  "watch": "answer",
+  "solution": "marks = [52, 61, 58, 74]\nanswer = marks[len(marks) - 1]\nprint(answer)",
+  "hints": [
+    "List mein 4 cheezein hain. Ginti 0 se shuru hoti hai, toh aakhri cheez ka number kya hoga?",
+    "`len(marks)` 4 hai, par jagahein 0, 1, 2, 3 hain. Aakhri ke liye `marks[len(marks) - 1]` ya `marks[-1]` likho."
+  ],
+  "why": "List ki ginti 0 se shuru hoti hai, isliye aakhri jagah len - 1 hoti hai. marks[-1] bhi aakhri cheez deta hai.",
+  "tolerance": 0.01,
+  "answer": 74
+}

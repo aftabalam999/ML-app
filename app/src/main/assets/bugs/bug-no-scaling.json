@@ -1,0 +1,20 @@
+{
+  "id": 417,
+  "title": "KNN aur bade number",
+  "kind": "wrong",
+  "text": "KNN ko batana hai ki 30 saal ka, 52 hazaar kamane wala insaan phone khareedega (1) ya nahi (0). Salary ke number itne bade hain ki umar ka koi asar hi nahi ho raha.",
+  "code": "from sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.preprocessing import StandardScaler\n\n# har row: [umar, salary]\nX = [[22, 50000], [25, 53000], [28, 51000], [45, 52000], [50, 54000], [55, 50500]]\ny = [1, 1, 1, 0, 0, 0]\nnaya = [[30, 52000]]\nscaler = StandardScaler()\nmodel = KNeighborsClassifier(n_neighbors=1)\nmodel.fit(X, y)\nanswer = model.predict(naya)\nprint(answer)",
+  "watch": "answer",
+  "solution": "from sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.preprocessing import StandardScaler\n\n# har row: [umar, salary]\nX = [[22, 50000], [25, 53000], [28, 51000], [45, 52000], [50, 54000], [55, 50500]]\ny = [1, 1, 1, 0, 0, 0]\nnaya = [[30, 52000]]\nscaler = StandardScaler()\nmodel = KNeighborsClassifier(n_neighbors=1)\nmodel.fit(scaler.fit_transform(X), y)\nanswer = model.predict(scaler.transform(naya))\nprint(answer)",
+  "hints": [
+    "KNN doori naapta hai. Salary mein 1000 ka fark umar ke 20 saal ke fark se bada dikhta hai. scaler bana hai, par use hua hi nahi.",
+    "Training data ko `scaler.fit_transform(X)` se aur naye insaan ko `scaler.transform(naya)` se guzaro, phir model ko do."
+  ],
+  "why": "KNN jaise doori wale model ko bade number wala feature daba deta hai. Scaling se sab features barabar ho jaate hain. Bina scaling ke koi error nahi aata, bas jawab chupchaap galat ho jaata hai.",
+  "tolerance": 0.01,
+  "answer": 1,
+  "traps": [
+    "from sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.preprocessing import StandardScaler\n\n# har row: [umar, salary]\nX = [[22, 50000], [25, 53000], [28, 51000], [45, 52000], [50, 54000], [55, 50500]]\ny = [1, 1, 1, 0, 0, 0]\nnaya = [[30, 52000]]\nscaler = StandardScaler()\nmodel = KNeighborsClassifier(n_neighbors=1)\nmodel.fit(scaler.fit_transform(X), y)\nanswer = model.predict(naya)\nprint(answer)",
+    "from sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.preprocessing import StandardScaler\n\n# har row: [umar, salary]\nX = [[22, 50000], [25, 53000], [28, 51000], [45, 52000], [50, 54000], [55, 50500]]\ny = [1, 1, 1, 0, 0, 0]\nnaya = [[30, 52000]]\nscaler = StandardScaler()\nmodel = KNeighborsClassifier(n_neighbors=1)\nmodel.fit(scaler.fit_transform(X), y)\nanswer = model.predict(scaler.fit_transform(naya))\nprint(answer)"
+  ]
+}

@@ -29,6 +29,8 @@ class MainActivity : ComponentActivity() {
                     Screen.Badges -> BadgesScreen(vm)
                     Screen.Revision -> RevisionScreen(vm)
                     Screen.Own -> OwnModelsScreen(vm)
+                    Screen.Bugs -> BugsScreen(vm)
+                    Screen.BugOpen -> BugScreen(vm)
                     Screen.OwnNew -> NewModelScreen(vm)
                     is Screen.OwnOpen -> androidx.compose.runtime.key(screen.id) { OwnModelScreen(vm, screen.id) }
                     is Screen.Lessons -> places.SaveableStateProvider(screen.track.id) { LessonsScreen(vm, screen.track) }

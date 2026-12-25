@@ -1,0 +1,20 @@
+{
+  "id": 416,
+  "title": "Data baantne ka order",
+  "kind": "error",
+  "text": "Data ko train aur test mein baantna hai, phir model sikhana hai. fit par error aa raha hai.",
+  "code": "from sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import train_test_split\n\nX = [[1], [2], [3], [4], [5], [6], [7], [8]]\ny = [12, 15, 15, 19, 20, 23, 23, 27]\nX_train, y_train, X_test, y_test = train_test_split(X, y, random_state=0)\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\nanswer = model.score(X_test, y_test)\nprint(answer)",
+  "watch": "answer",
+  "solution": "from sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import train_test_split\n\nX = [[1], [2], [3], [4], [5], [6], [7], [8]]\ny = [12, 15, 15, 19, 20, 23, 23, 27]\nX_train, X_test, y_train, y_test = train_test_split(X, y, random_state=0)\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\nanswer = model.score(X_test, y_test)\nprint(answer)",
+  "hints": [
+    "train_test_split chaar cheezein ek tay order mein deta hai. Baayin taraf ke naam us order se mila kar dekho.",
+    "Order hamesha yeh hota hai: pehle dono X, phir dono y. `X_train, X_test, y_train, y_test = ...`"
+  ],
+  "why": "train_test_split pehle X ke dono hisse deta hai, phir y ke: X_train, X_test, y_train, y_test. Naam galat order mein hon toh X aur y mil jaate hain.",
+  "tolerance": 0.01,
+  "answer": 0.8135,
+  "traps": [
+    "from sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import train_test_split\n\nX = [[1], [2], [3], [4], [5], [6], [7], [8]]\ny = [12, 15, 15, 19, 20, 23, 23, 27]\nmodel = LinearRegression()\nmodel.fit(X, y)\nanswer = model.score(X, y)\nprint(answer)",
+    "from sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import train_test_split\n\nX = [[1], [2], [3], [4], [5], [6], [7], [8]]\ny = [12, 15, 15, 19, 20, 23, 23, 27]\nX_train, X_test, y_train, y_test = train_test_split(X, y, random_state=0)\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\nanswer = model.score(X_train, y_train)\nprint(answer)"
+  ]
+}

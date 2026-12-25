@@ -20,6 +20,10 @@ An Android app to learn machine learning by seeing it, running it and changing i
   ten-question quiz the app marks, free play, and the data to look at. From 20 up a number is split into its digits, so
   about 17 written numbers teach all of 1 to 50. Plain KNN in Kotlin (`OwnModel.kt`, `OwnProjects.kt`): no Python, no
   download, no permission, and the drawings stay on the phone (and in the backup file the learner saves).
+- **Bug pakdo:** 15 pieces of broken code to repair, Python slips and real ML mistakes (testing on training data, a
+  scaler fitted on test data, features in the wrong order). Some stop with an error, some run and give a wrong answer.
+  Listed in `assets/bugs.json`, one file each in `assets/bugs/`; `tools/check_bugs.mjs` proves in real Python that the
+  broken code fails the way its `kind` says and that the solution passes, and writes the answer.
 
 No server of ours. Python (Pyodide, about 35 MB) downloads once, the first time code is run, and then works offline.
 Code, answers and progress stay on the phone.
@@ -183,6 +187,8 @@ The Python runner is tested in Chromium with the app's own address, headers and 
 
     node tools/test_runner.mjs <folder with the files listed in app/src/main/assets/codelab.json>
 
+`tools/check_lessons.mjs` and `tools/check_bugs.mjs` run every lesson and bug in the same Python (see their first lines).
+
 `tools/make_manifest.py` rewrites that list for a new Pyodide version.
 
 ## Layout
@@ -197,6 +203,7 @@ The Python runner is tested in Chromium with the app's own address, headers and 
 | `Theme.kt`, `Components.kt` | Colours, fonts and the shared cards, top bar and progress bar |
 | `Account.kt`, `HomeScreens.kt` | Google login, the home screen and the list of lessons |
 | `Quiz.kt` | One go at a quiz |
+| `BugScreens.kt` | "Bug pakdo": the list of bugs and the screen to repair one |
 | `OwnModel.kt`, `OwnProjects.kt`, `OwnModelScreen.kt` | "Apna model": drawings, the models that learn them, and their screens |
 | `Rewards.kt`, `StreakAndBadges.kt` | Streak and badges: the rules, and how they look |
 | `PythonRunner.kt` | Hidden WebView; serves only the runner and the downloaded files, never the internet |

@@ -1,0 +1,16 @@
+{
+  "id": 404,
+  "title": "Do saal baad ki umar",
+  "kind": "error",
+  "text": "Form se umar text ban kar aayi hai. Code ko batana hai ki 2 saal baad umar kya hogi.",
+  "code": "age = \"16\"\nanswer = age + 2\nprint(answer)",
+  "watch": "answer",
+  "solution": "age = \"16\"\nanswer = int(age) + 2\nprint(answer)",
+  "hints": [
+    "Error padho: Python do alag tarah ki cheezein jodne se mana kar raha hai. age ke aas-paas ke quote dekho.",
+    "\"16\" text hai, number nahi. Use number banane ke liye `int(age)` likho, phir 2 jodo."
+  ],
+  "why": "Quote ke andar ki har cheez text hoti hai, chahe woh number jaisi dikhe. int() text ko number banata hai.",
+  "tolerance": 0.01,
+  "answer": 18
+}

@@ -1,0 +1,19 @@
+{
+  "id": 414,
+  "title": "Asli score kya hai?",
+  "kind": "wrong",
+  "text": "Model ka score 1.0 aa raha hai, yaani sab sahi! Par yeh score galat data par nikala gaya hai. Naye data par asli score nikalo.",
+  "code": "from sklearn.datasets import make_classification\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\n\nX, y = make_classification(n_samples=200, n_features=5, flip_y=0.2, random_state=1)\nX_train, X_test, y_train, y_test = train_test_split(X, y, random_state=1)\nmodel = DecisionTreeClassifier(random_state=1)\nmodel.fit(X_train, y_train)\nanswer = model.score(X_train, y_train)\nprint(answer)",
+  "watch": "answer",
+  "solution": "from sklearn.datasets import make_classification\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\n\nX, y = make_classification(n_samples=200, n_features=5, flip_y=0.2, random_state=1)\nX_train, X_test, y_train, y_test = train_test_split(X, y, random_state=1)\nmodel = DecisionTreeClassifier(random_state=1)\nmodel.fit(X_train, y_train)\nanswer = model.score(X_test, y_test)\nprint(answer)",
+  "hints": [
+    "Model ka imtihaan usi data par ho raha hai jisse usne seekha. Yeh waisa hai jaise exam mein wahi sawaal aayein jo rate hue the.",
+    "Score un rows par nikalo jo model ne nahi dekhi: `model.score(X_test, y_test)`."
+  ],
+  "why": "Training data par score aksar asli se zyada achha dikhta hai, kyunki model use yaad kar chuka hota hai. Asli score test data par hi milta hai. Yahan 1.0 aur asli score ka fark hi overfitting hai.",
+  "tolerance": 0.01,
+  "answer": 0.68,
+  "traps": [
+    "from sklearn.datasets import make_classification\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\n\nX, y = make_classification(n_samples=200, n_features=5, flip_y=0.2, random_state=1)\nX_train, X_test, y_train, y_test = train_test_split(X, y, random_state=1)\nmodel = DecisionTreeClassifier(random_state=1)\nmodel.fit(X_train, y_train)\nanswer = model.score(X, y)\nprint(answer)"
+  ]
+}

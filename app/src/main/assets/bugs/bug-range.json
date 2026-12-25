@@ -1,0 +1,16 @@
+{
+  "id": 401,
+  "title": "1 se 10 ka jod",
+  "kind": "wrong",
+  "text": "Yeh code 1 se 10 tak ke number jodta hai. Jawab 55 aana chahiye, par kuch aur aa raha hai.",
+  "code": "total = 0\nfor n in range(1, 10):\n    total = total + n\nanswer = total\nprint(answer)",
+  "watch": "answer",
+  "solution": "total = 0\nfor n in range(1, 11):\n    total = total + n\nanswer = total\nprint(answer)",
+  "hints": [
+    "Code chalao aur dekho kitna aata hai. 55 se kitna kam hai? Wahi number loop mein chhoot raha hai.",
+    "`range(1, 10)` 9 par ruk jaata hai: aakhri number kabhi nahi aata. 10 tak jaane ke liye `range(1, ___)` likho."
+  ],
+  "why": "range ka aakhri number kabhi nahi aata. Isliye 10 tak jaane ke liye range(1, 11) likhte hain. Ise off-by-one bug kehte hain.",
+  "tolerance": 0.01,
+  "answer": 55
+}

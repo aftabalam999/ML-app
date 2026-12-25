@@ -42,6 +42,8 @@ sealed interface Screen {
     data object Own : Screen
     data class OwnOpen(val id: String) : Screen
     data object OwnNew : Screen
+    data object Bugs : Screen
+    data object BugOpen : Screen
     data class Lessons(val track: Track) : Screen
     data object LessonOpen : Screen
 }
@@ -129,6 +131,20 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     fun leave() { screen = Screen.Login }
     fun showBadges() { screen = Screen.Badges }
     fun showOwn() { screen = Screen.Own }
+    fun showBugs() { screen = Screen.Bugs }
+
+    /** Opens a bug to repair. It is no lesson: where the learner was in the lessons stays as it is. */
+    fun openBug(bug: Bug) {
+        val was = last
+        open(bug.lesson)
+        last = was
+        progress.edit().putInt("last", was).apply()
+        screen = Screen.BugOpen
+    }
+    private val bugIds = catalog.bugs.flatMap { g -> g.bugs.map { it.lesson.id } }.toSet()
+    val bugsFixed get() = done.count { it in bugIds }
+    /** The bug after the open one that is not repaired yet, or null. */
+    val nextBug: Bug? get() = catalog.bugs.flatMap { it.bugs }.let { all -> (all.dropWhile { it.lesson != lesson }.drop(1) + all).firstOrNull { it.lesson.id !in done && it.lesson != lesson } }
     fun openOwn(id: String) { newStreak = null; screen = Screen.OwnOpen(id) }
     fun newOwn() { screen = Screen.OwnNew }
     fun createOwn(name: String, things: List<String>) { own.create(name, things, clock())?.let { openOwn(it.id) } }
@@ -140,6 +156,8 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
             Screen.LessonOpen -> Screen.Lessons(catalog.trackOf(lesson))
             is Screen.Lessons, Screen.Badges, Screen.Revision, Screen.Own -> Screen.Home
             is Screen.OwnOpen, Screen.OwnNew -> Screen.Own
+            Screen.Bugs -> Screen.Home
+            Screen.BugOpen -> Screen.Bugs
             else -> return false
         }
         return true
@@ -331,7 +349,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     private var days by mutableStateOf(progress.getStringSet("days", emptySet())!!.mapNotNull { it.toIntOrNull() }.toSet())
     private var today by mutableIntStateOf(dayOf(clock()))
     val streak get() = Streak(days, today)
-    val work get() = Work(done, catalog.tracks.flatMap { it.lessons }.count { quizBest[it.id] == it.quiz.size }, streak.best, own.right)
+    val work get() = Work(done - bugIds, catalog.lessons.count { quizBest[it.id] == it.quiz.size }, streak.best, own.right, bugsFixed)
     val badges = badgesFor(catalog)
     /** Ids of earned badges. Saved, so a badge stays even if its section gets more lessons later. */
     var earned by mutableStateOf(progress.getStringSet("badges", emptySet())!!.toSet())
@@ -540,7 +558,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         val cell = current(runId) ?: return
         if (cell == lesson.challenge.cell.id) ran.clear() // it may have changed some before it failed
         val where = if (line > 0) "Line $line: " else ""
-        results[cell] = (results[cell] ?: CellResult()).copy(error = "$where$name: $message", help = errorHelp(name, message))
+        results[cell] = (results[cell] ?: CellResult()).copy(error = "$where$name: $message", help = if (lesson.id in bugIds) null else errorHelp(name, message)) // a bug's help would give its answer away: it has hints
         target?.takeIf { it.id != cell }?.let {
             val number = lesson.cells.indexOfFirst { c -> c.id == cell } + 1
             results[it.id] = CellResult(error = "Cell $number mein error hai.", help = "Yeh cell uske variables use karta hai. Pehle cell $number theek karo.")

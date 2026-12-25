@@ -50,7 +50,7 @@ data class Backup(
         fun parse(json: String, catalog: Catalog, today: Int): Backup? = runCatching {
             val o = JSONObject(json)
             if (o.getString("app") != APP) return null
-            val lessons = catalog.tracks.flatMap { it.lessons }.associateBy { it.id }
+            val lessons = catalog.solvable.associateBy { it.id }
             fun ints(name: String) = o.optJSONArray(name)?.let { a -> List(a.length()) { a.optInt(it, -1) } }.orEmpty().toSet()
             fun texts(name: String) = o.optJSONObject(name)?.let { m -> m.keys().asSequence().associateWith { m.optString(it) } }.orEmpty()
             val known = badgesFor(catalog).map { it.id }.toSet()

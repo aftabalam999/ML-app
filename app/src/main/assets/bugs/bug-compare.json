@@ -1,0 +1,16 @@
+{
+  "id": 402,
+  "title": "Kitne pass hue?",
+  "kind": "error",
+  "text": "40 ya usse zyada marks wale pass hain. Code ko ginna hai ki kitne pass hue, par woh chalta hi nahi.",
+  "code": "marks = [35, 62, 48, 29, 71]\npassed = 0\nfor m in marks:\n    if m => 40:\n        passed = passed + 1\nanswer = passed\nprint(answer)",
+  "watch": "answer",
+  "solution": "marks = [35, 62, 48, 29, 71]\npassed = 0\nfor m in marks:\n    if m >= 40:\n        passed = passed + 1\nanswer = passed\nprint(answer)",
+  "hints": [
+    "Error ki line dekho. Us line mein tulna ka nishaan dhyan se padho.",
+    "Python mein 'bada ya barabar' ka nishaan `>=` hai: pehle `>`, phir `=`. Ulta likhne par SyntaxError aata hai."
+  ],
+  "why": "Bada ya barabar hamesha >= likha jaata hai, => nahi. SyntaxError ka matlab hai Python ko likhai hi samajh nahi aayi.",
+  "tolerance": 0.01,
+  "answer": 3
+}

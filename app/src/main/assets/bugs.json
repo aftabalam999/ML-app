@@ -1,0 +1,31 @@
+{
+  "groups": [
+    {
+      "title": "Python ki galtiyan",
+      "text": "Roz ki chhoti galtiyan, jo har coder karta hai.",
+      "bugs": [
+        "bug-range",
+        "bug-compare",
+        "bug-reset",
+        "bug-text-number",
+        "bug-last-item",
+        "bug-average",
+        "bug-no-return",
+        "bug-missing"
+      ]
+    },
+    {
+      "title": "ML ki galtiyan",
+      "text": "Yeh galtiyan asli ML projects ko bigaadti hain. Kai mein error bhi nahi aata.",
+      "bugs": [
+        "bug-2d",
+        "bug-not-fitted",
+        "bug-column-order",
+        "bug-test-on-train",
+        "bug-fit-on-test",
+        "bug-split-order",
+        "bug-no-scaling"
+      ]
+    }
+  ]
+}

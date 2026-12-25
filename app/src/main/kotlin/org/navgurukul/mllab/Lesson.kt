@@ -65,14 +65,38 @@ data class Lesson(
     }
 }
 
+/**
+ * Broken code to repair. It is kept as a lesson with only a challenge, so running, checking, hints and saved code work
+ * as everywhere else. [wrong] bugs run and give a wrong answer; the others stop with an error.
+ */
+data class Bug(val lesson: Lesson, val wrong: Boolean) {
+    companion object {
+        fun parse(slug: String, json: String): Bug {
+            val o = JSONObject(json)
+            val cell = Cell("bug", o.getString("title"), o.getString("text"), o.getString("code"), o.getString("watch"))
+            val challenge = Challenge(
+                cell, o.getDouble("answer"), o.getDouble("tolerance"), o.getJSONArray("hints").let { a -> List(a.length()) { a.getString(it) } },
+                // `fix` is for a repair that moves a line: the new lines alone would not show it.
+                o.optString("fix").ifEmpty { newLines(o.getString("code"), o.getString("solution")) }, o.getString("why"),
+            )
+            return Bug(Lesson(o.getInt("id"), slug, o.getString("title"), emptyList(), null, emptyList(), emptyList(), challenge, "{\"data\":{}}"), o.getString("kind") == "wrong")
+        }
+    }
+}
+
+data class BugGroup(val title: String, val text: String, val bugs: List<Bug>)
+
 data class Section(val title: String, val lessons: List<Lesson>)
 
 data class Track(val id: String, val title: String, val text: String, val sections: List<Section>) {
     val lessons = sections.flatMap { it.lessons }
 }
 
-/** Everything the app teaches, in order. Read from assets/courses.json and assets/lessons/. */
-class Catalog(val tracks: List<Track>) {
+/** Everything the app teaches, in order. Read from assets/courses.json and assets/lessons/, and the bugs from assets/bugs.json and assets/bugs/. */
+class Catalog(val tracks: List<Track>, val bugs: List<BugGroup> = emptyList()) {
+    val lessons = tracks.flatMap { it.lessons }
+    /** Lessons and bugs: all that has an id, saved code and a challenge to solve. */
+    val solvable = lessons + bugs.flatMap { g -> g.bugs.map { it.lesson } }
     fun trackOf(lesson: Lesson) = tracks.first { lesson in it.lessons }
 
     /** The next lesson of the same track, or null after the last one. */
@@ -81,6 +105,12 @@ class Catalog(val tracks: List<Track>) {
     companion object {
         fun parse(json: String, read: (path: String) -> String): Catalog {
             val tracks = JSONObject(json).getJSONArray("tracks")
+            val groups = JSONObject(read("bugs.json")).getJSONArray("groups")
+            val bugs = List(groups.length()) { g ->
+                val group = groups.getJSONObject(g)
+                val slugs = group.getJSONArray("bugs")
+                BugGroup(group.getString("title"), group.getString("text"), List(slugs.length()) { slugs.getString(it).let { slug -> Bug.parse(slug, read("bugs/$slug.json")) } })
+            }
             return Catalog(List(tracks.length()) { t ->
                 val track = tracks.getJSONObject(t)
                 val sections = track.getJSONArray("sections")
@@ -89,7 +119,7 @@ class Catalog(val tracks: List<Track>) {
                     val slugs = section.getJSONArray("lessons")
                     Section(section.getString("title"), List(slugs.length()) { slugs.getString(it).let { slug -> Lesson.parse(slug, read("lessons/$slug.json")) } })
                 })
-            })
+            }, bugs)
         }
     }
 }

@@ -1,0 +1,16 @@
+{
+  "id": 413,
+  "title": "Features ka order",
+  "kind": "wrong",
+  "text": "Model ne [size, kamre] se keemat seekhi hai. 1200 sq ft aur 3 kamre wale ghar ki keemat chahiye, par jawab ajeeb aa raha hai.",
+  "code": "from sklearn.linear_model import LinearRegression\n\n# har row: [size, kamre]\nX = [[800, 2], [1000, 2], [1200, 3], [1500, 3], [2000, 4]]\ny = [30, 36, 46, 55, 75]\nmodel = LinearRegression()\nmodel.fit(X, y)\nanswer = model.predict([[3, 1200]])\nprint(answer)",
+  "watch": "answer",
+  "solution": "from sklearn.linear_model import LinearRegression\n\n# har row: [size, kamre]\nX = [[800, 2], [1000, 2], [1200, 3], [1500, 3], [2000, 4]]\ny = [30, 36, 46, 55, 75]\nmodel = LinearRegression()\nmodel.fit(X, y)\nanswer = model.predict([[1200, 3]])\nprint(answer)",
+  "hints": [
+    "Koi error nahi aaya, phir bhi jawab galat hai. Dekho training ki rows mein pehle kya likha hai aur baad mein kya.",
+    "Model ke liye pehla number hamesha size hai. predict mein bhi wahi order rakho: `[[1200, 3]]`."
+  ],
+  "why": "Model naam nahi jaanta, sirf jagah jaanta hai. predict mein features usi order mein dene hote hain jis order mein sikhaya tha. Yeh bug error nahi deta, isliye sabse khatarnak hai.",
+  "tolerance": 0.05,
+  "answer": 46.130841
+}

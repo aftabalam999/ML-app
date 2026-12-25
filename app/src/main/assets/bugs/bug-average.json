@@ -1,0 +1,16 @@
+{
+  "id": 406,
+  "title": "Teen test ka average",
+  "kind": "wrong",
+  "text": "Teen test ke marks ka average nikalna hai. Sahi jawab 60 hai.",
+  "code": "a = 50\nb = 60\nc = 70\nanswer = a + b + c / 3\nprint(answer)",
+  "watch": "answer",
+  "solution": "a = 50\nb = 60\nc = 70\nanswer = (a + b + c) / 3\nprint(answer)",
+  "hints": [
+    "Python pehle bhaag karta hai, phir jod. Toh is line mein 3 se kya bhaag ho raha hai?",
+    "Sirf c ko 3 se bhaag diya ja raha hai. Pehle jodne ke liye bracket lagao: `(a + b + c) / 3`."
+  ],
+  "why": "Bhaag aur guna, jod aur ghataane se pehle hote hain. Jo pehle karna ho use bracket mein rakho.",
+  "tolerance": 0.01,
+  "answer": 60
+}

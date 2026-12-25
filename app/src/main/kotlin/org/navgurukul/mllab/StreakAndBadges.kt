@@ -100,7 +100,7 @@ fun BadgesScreen(vm: LessonViewModel) {
         TopBar("Tumhare badges", { vm.back() })
         Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).navigationBarsPadding().padding(16.dp), Arrangement.spacedBy(16.dp)) {
             val stats = listOf(
-                "${vm.done.size} / ${vm.catalog.tracks.sumOf { it.lessons.size }}" to "Lessons poore", "${work.fullQuizzes}" to "Quiz mein sab sahi",
+                "${work.done.size} / ${vm.catalog.lessons.size}" to "Lessons poore", "${work.fullQuizzes}" to "Quiz mein sab sahi",
                 "${streak.best} din" to "Sabse lambi streak", "${mine.size}" to "Badges mile",
             )
             stats.chunked(2).forEach { pair ->

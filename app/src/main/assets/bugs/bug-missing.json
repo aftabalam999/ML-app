@@ -1,0 +1,16 @@
+{
+  "id": 408,
+  "title": "Khaali value wala data",
+  "kind": "error",
+  "text": "Ek student ne test nahi diya, isliye uski jagah None hai. Baaki students ka average nikalna hai.",
+  "code": "marks = [60, None, 80, 70]\nanswer = sum(marks) / len(marks)\nprint(answer)",
+  "watch": "answer",
+  "solution": "marks = [60, None, 80, 70]\ngiven = [m for m in marks if m is not None]\nanswer = sum(given) / len(given)\nprint(answer)",
+  "hints": [
+    "None ko joda nahi ja sakta. Pehle un marks ki nayi list banao jo sach mein hain.",
+    "Nayi list aise banti hai: `given = [m for m in marks if m is not None]`. Iska matlab: marks ka har m lo, agar woh None nahi hai. Phir average `given` se nikalo."
+  ],
+  "why": "Asli data mein khaali jagahein hoti hi hain. Hisaab se pehle unhe hatana ya bharna padta hai, warna error ya galat jawab aata hai.",
+  "tolerance": 0.01,
+  "answer": 70
+}

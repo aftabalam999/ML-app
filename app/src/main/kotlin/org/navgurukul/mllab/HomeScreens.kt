@@ -102,7 +102,9 @@ fun HomeScreen(vm: LessonViewModel) {
                 Label(if (vm.started) "Yahan se aage" else "Pehla lesson")
                 Text(lesson.title, style = MaterialTheme.typography.titleLarge)
                 Text(vm.catalog.trackOf(lesson).title, color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
+                if (vm.path == "python" && vm.catalog.trackOf(lesson).id == "python") Text("Pehle Python, phir machine learning.", style = MaterialTheme.typography.bodyLarge)
                 MainButton(if (vm.started) "Aage badho" else "Shuru karo") { vm.open(lesson) }
+                TextButton(vm::askPath, Modifier.fillMaxWidth()) { Text("Raasta badlo") }
             }
         } ?: Panel {
             Text("Badhai ho! Saare lessons poore ho gaye.", style = MaterialTheme.typography.titleLarge)
@@ -173,7 +175,7 @@ private fun UpdatePanel(vm: LessonViewModel) = Panel(padding = 16.dp) {
 
 @Composable
 fun LessonsScreen(vm: LessonViewModel, track: Track) {
-    val here = track.lessons.firstOrNull { it.id !in vm.done }
+    val here = track.lessons.firstOrNull(vm::isOpen)
     Column(Modifier.fillMaxSize().background(Ink.page).statusBarsPadding()) {
         TopBar(track.title, { vm.back() }) { Chip("${track.lessons.count { it.id in vm.done }} / ${track.lessons.size}") }
         Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).navigationBarsPadding().padding(16.dp), Arrangement.spacedBy(16.dp)) {

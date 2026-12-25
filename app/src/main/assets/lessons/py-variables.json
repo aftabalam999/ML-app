@@ -323,7 +323,7 @@
     {
       "id": "c1",
       "title": "1. Naam do aur print karo",
-      "text": "Values badlo aur Run dabao.",
+      "text": "Values badlo aur Run dabao. print mein comma lagakar ek saath do cheezein dikha sakte ho.",
       "code": "name = \"Asha\"\nage = 19\nprint(\"Naam:\", name)\nprint(\"Agle saal umar:\", age + 1)"
     },
     {

@@ -3,11 +3,12 @@
     {
       "id": "python",
       "title": "Python",
-      "text": "Python ka chhota revision: variables, list, loop, function aur NumPy. ML ke liye itna kaafi hai.",
+      "text": "Python bilkul shuru se: pehla code, variables, list, loop, function aur NumPy. ML ke liye itna kaafi hai.",
       "sections": [
         {
-          "title": "Quick revision",
+          "title": "Shuru se",
           "lessons": [
+            "py-start",
             "py-variables",
             "py-lists-loops",
             "py-if-else",

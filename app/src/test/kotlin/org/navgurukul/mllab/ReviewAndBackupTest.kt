@@ -112,7 +112,7 @@ class ReviewAndBackupTest {
         assertEquals(mapOf(2 to 3), vm.quizBest.toMap())
         assertEquals(1, vm.streak.current)
         assertTrue("fake" !in vm.earned && "first-lesson" in vm.earned)
-        assertFalse("an unknown last lesson", vm.started)
+        assertEquals("an unknown last lesson", -1, app.getSharedPreferences("progress", 0).getInt("last", -1))
         assertEquals(setOf("1/challenge"), app.getSharedPreferences("cells", 0).all.keys)
         vm.startRevision()
         assertTrue(vm.revisionItems.isNotEmpty())

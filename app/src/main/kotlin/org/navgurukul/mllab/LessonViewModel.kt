@@ -36,6 +36,7 @@ data class CellResult(val output: String = "", val error: String? = null, val he
 
 sealed interface Screen {
     data object Login : Screen
+    data object Start : Screen
     data object Home : Screen
     data object Badges : Screen
     data object Revision : Screen
@@ -57,7 +58,8 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     val own = OwnModels(app.getSharedPreferences("own_model", Context.MODE_PRIVATE))
     private val runner = PythonRunner(app, lab, this)
 
-    var screen by mutableStateOf<Screen>(if (account.signedIn) Screen.Home else Screen.Login)
+    /** Set at the end of init, as it depends on what is saved. */
+    var screen by mutableStateOf<Screen>(Screen.Login)
         private set
     var lesson by mutableStateOf(catalog.tracks.first().lessons.first())
         private set
@@ -70,19 +72,55 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
 
     /** Id of the lesson opened last, or -1. */
     private var last by mutableIntStateOf(progress.getInt("last", -1))
-    val started get() = last >= 0
+    val started get() = last >= 0 || quizBest.isNotEmpty() || catalog.lessons.any { it.id in done }
     /** What to do next: the lesson left unfinished, or the first unfinished one of its track, or of any track. */
     val suggested: Lesson?
         get() {
             val all = catalog.tracks.flatMap { it.lessons }
             val recent = all.find { it.id == last }
             if (recent != null && recent.id !in done) return recent
-            // A newcomer starts with supervised learning; the Python revision is one tap away.
-            val track = recent?.let(catalog::trackOf) ?: catalog.tracks.first { it.id == "ml" }
+            val track = recent?.let(catalog::trackOf) ?: catalog.tracks.find { it.id == path } ?: catalog.tracks.first { it.id == "ml" }
             // After a track comes the one below it, not the one before.
             val onwards = catalog.tracks.dropWhile { it != track }.flatMap { it.lessons }
-            return (onwards + all).firstOrNull { it.id !in done }
+            return (onwards + all).firstOrNull(::isOpen)
         }
+
+    /** Still to do. The very first lesson came later: whoever solved another Python lesson does not need it. */
+    fun isOpen(lesson: Lesson) = lesson.id !in done && !(lesson.slug == "py-start" && catalog.trackOf(lesson).lessons.any { it.id in done })
+
+    // Where to start. Asked once, before the first lesson, and again whenever the learner wants to change it.
+    /** Id of the track to start with, [LATER] if the learner did not want to say, or null if not asked yet. */
+    var path by mutableStateOf(progress.getString("path", null))
+        private set
+    /** The short check for those who know some Python, while it is open. */
+    var check by mutableStateOf<QuizRun?>(null)
+        private set
+    /** True once a path is chosen, to show it before the first lesson. */
+    var pathShown by mutableStateOf(false)
+        private set
+    private val firstScreen get() = if (path == null && last < 0 && done.isEmpty() && quizBest.isEmpty()) Screen.Start else Screen.Home
+    /** Nowhere to go back to: the phone's back button closes the app. */
+    val atRoot get() = screen == Screen.Login || screen == Screen.Home || (screen == Screen.Start && check == null && !pathShown && firstScreen == Screen.Start)
+
+    fun askPath() { check = null; pathShown = false; screen = Screen.Start }
+    /** One question from each of four Python lessons, already in this app and known to be right. */
+    fun startCheck() { check = QuizRun(CHECK.map { (id, i) -> catalog.lessons.first { it.id == id }.quiz[i] }) }
+    fun nextCheck() {
+        val quiz = check ?: return
+        quiz.next()
+        if (quiz.finished) choosePath(if (quiz.score >= CHECK.size - 1) "ml" else "python")
+    }
+    fun choosePath(id: String) {
+        path = id
+        pathShown = true
+        // On another track the home screen suggests the new path; on the same one the learner keeps their place.
+        if (catalog.lessons.find { it.id == last }?.let { catalog.trackOf(it).id } != id) last = -1
+        progress.edit().putString("path", id).putInt("last", last).apply()
+    }
+    fun skipPath() {
+        if (path == null) { path = LATER; progress.edit().putString("path", LATER).apply() }
+        screen = Screen.Home
+    }
 
     // Updates. The app looks for one only when the learner taps the button on the home screen.
     private val updater = Updater(app)
@@ -127,7 +165,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         updateFailed = apk == null || runCatching { updater.install(apk) }.isFailure
     }
 
-    fun enter() { if (account.signedIn) screen = Screen.Home }
+    fun enter() { if (account.signedIn) screen = firstScreen }
     fun leave() { screen = Screen.Login }
     fun showBadges() { screen = Screen.Badges }
     fun showOwn() { screen = Screen.Own }
@@ -158,6 +196,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
             is Screen.OwnOpen, Screen.OwnNew -> Screen.Own
             Screen.Bugs -> Screen.Home
             Screen.BugOpen -> Screen.Bugs
+            Screen.Start -> if (check != null && !pathShown) { check = null; Screen.Start } else if (firstScreen == Screen.Home) Screen.Home else return false
             else -> return false
         }
         return true
@@ -366,6 +405,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         award() // work done before badges existed counts too
         progress.all.forEach { (key, value) -> if (key.startsWith("review/")) Review.parse(value.toString())?.let { reviews[key.removePrefix("review/")] = it } }
         startReviews()
+        enter()
     }
 
     /** Called when the app comes back to the screen: it may be another day by now. */
@@ -609,6 +649,9 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     override fun onCleared() = runner.close()
 
     private companion object {
+        const val LATER = "later"
+        /** Lesson id and place in its quiz: **, index 0, == and return. School maths alone answers none of them. */
+        val CHECK = listOf(1 to 1, 2 to 0, 3 to 0, 4 to 1)
         val START = Line(0.0, 10.0)
         val FIRST = Line(0.02, 20.0)
         val NO_POINTS = Points(listOf(0.0, 1.0), listOf(0.0, 1.0))

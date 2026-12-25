@@ -1,0 +1,327 @@
+{
+  "id": 7,
+  "title": "Pehla code",
+  "cards": [
+    {
+      "title": "Computer ko kaam kaise batate hain?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person",
+              "robot"
+            ],
+            "join": "arrow",
+            "text": "Tum computer ko kaam batate ho"
+          },
+          {
+            "icons": [
+              "list"
+            ],
+            "join": "",
+            "text": "Ek-ek kadam likh kar"
+          },
+          {
+            "icons": [
+              "robot"
+            ],
+            "join": "",
+            "text": "Computer wahi karta hai jo likha hai"
+          },
+          {
+            "icons": [
+              "screen"
+            ],
+            "join": "",
+            "text": "Aur nateeja screen par dikhata hai"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Likhe hue kadamon ko code kehte hain. Python woh bhasha hai jisme hum likhenge."
+    },
+    {
+      "title": "Chai ki recipe bhi code jaisi hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "tea"
+            ],
+            "join": "",
+            "text": "Paani ubaalo"
+          },
+          {
+            "icons": [
+              "tea"
+            ],
+            "join": "",
+            "text": "Patti daalo"
+          },
+          {
+            "icons": [
+              "tea"
+            ],
+            "join": "",
+            "text": "Doodh daalo"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Chai taiyar"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Kadam upar se neeche, ek ke baad ek. Order badla toh chai bigdi."
+    },
+    {
+      "title": "Tumhari pehli line",
+      "text": "print ka matlab hai: screen par dikhao.",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "print",
+            "screen par dikhao"
+          ],
+          [
+            "(\"Namaste\")",
+            "kya dikhana hai"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Python upar se neeche chalta hai",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "print(\"Paani\")",
+          "print(\"Patti\")",
+          "print(\"Chai taiyar\")"
+        ]
+      },
+      "caption": "Pehle line 1, phir line 2, phir line 3."
+    },
+    {
+      "title": "Text par quotes, number par nahi",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Text",
+            "icon": "text",
+            "good": 0,
+            "lines": [
+              "print(\"Asha\")",
+              "quotes ke andar"
+            ]
+          },
+          {
+            "title": "Number",
+            "icon": "number",
+            "good": 0,
+            "lines": [
+              "print(2 + 3)",
+              "5 dikhega"
+            ]
+          }
+        ]
+      },
+      "caption": "Number bina quotes ke likho toh Python hisaab bhi kar deta hai."
+    },
+    {
+      "title": "Is app mein code kaise chalayein",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "code"
+            ],
+            "join": "",
+            "text": "Kaale dabbe mein code likha hota hai"
+          },
+          {
+            "icons": [
+              "hammer"
+            ],
+            "join": "",
+            "text": "Us par tap karke badal sakte ho"
+          },
+          {
+            "icons": [
+              "bolt"
+            ],
+            "join": "",
+            "text": "Run dabao"
+          },
+          {
+            "icons": [
+              "eye"
+            ],
+            "join": "",
+            "text": "Neeche Output dekho"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Kuch bigad jaaye toh Reset dabao, shuru wala code wapas aa jaayega. Kuch toot nahi sakta."
+    },
+    {
+      "title": "Error se daro mat",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Galat",
+            "icon": "warning",
+            "good": -1,
+            "lines": [
+              "print(\"Asha)",
+              "ek quote chhoot gaya",
+              "Python ruk jaata hai"
+            ]
+          },
+          {
+            "title": "Sahi",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "print(\"Asha\")",
+              "dono quotes hain",
+              "Asha dikhega"
+            ]
+          }
+        ]
+      },
+      "caption": "Laal error ka matlab hai: Python ko samajh nahi aaya. Har coder ko roz error aate hain."
+    },
+    {
+      "title": "Challenge mein answer kya hai?",
+      "text": "Har lesson ke aakhir mein ek challenge hai. Apna jawab answer naam ke saath likho.",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "answer = 2 + 3",
+            "2 aur 3 ka jod answer mein rakho"
+          ],
+          [
+            "print(answer)",
+            "dekho answer mein kya hai"
+          ]
+        ]
+      },
+      "caption": "App dekhta hai ki answer mein sahi value hai ya nahi."
+    },
+    {
+      "title": "Yaad rakho",
+      "points": [
+        "Code upar se neeche chalta hai, ek line ke baad doosri.",
+        "print(...) screen par dikhata hai.",
+        "Text ke dono taraf quotes, number bina quotes ke.",
+        "Error aaye toh ghabrao mat: padho, badlo, phir Run karo."
+      ]
+    },
+    {
+      "title": "Likho, Run, dekho",
+      "figure": {
+        "type": "trick",
+        "icon": "repeat",
+        "say": "Likho, Run dabao, dekho, badlo!",
+        "parts": [
+          [
+            "Likho",
+            "ek line code"
+          ],
+          [
+            "Run",
+            "Python use chalata hai"
+          ],
+          [
+            "Dekho",
+            "Output kya aaya"
+          ],
+          [
+            "Badlo",
+            "aur phir se chalao"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Code kis order mein chalta hai?",
+      "options": [
+        "Upar se neeche, ek-ek line",
+        "Neeche se upar",
+        "Saari lines ek saath"
+      ],
+      "why": "Python pehli line se shuru karta hai aur ek-ek karke neeche jaata hai."
+    },
+    {
+      "text": "print(2 + 3) kya dikhayega?",
+      "options": [
+        "5",
+        "2 + 3",
+        "23"
+      ],
+      "why": "Quotes nahi hain, isliye Python pehle hisaab karta hai, phir 5 dikhata hai.",
+      "check": "2 + 3"
+    },
+    {
+      "text": "Screen par Asha dikhane ke liye kya likhoge?",
+      "options": [
+        "print(\"Asha\")",
+        "print(Asha",
+        "Asha print"
+      ],
+      "why": "Text quotes ke andar, aur poori cheez print ke bracket ke andar."
+    },
+    {
+      "text": "Error aa jaaye toh kya karna chahiye?",
+      "options": [
+        "Padho, code theek karo, phir Run dabao",
+        "App band kar do",
+        "Naya phone le lo"
+      ],
+      "why": "Error sirf batata hai ki kahan samajh nahi aaya. Theek karke phir chalao."
+    }
+  ],
+  "cells": [
+    {
+      "id": "hello",
+      "title": "1. Pehla code chalao",
+      "text": "Run dabao aur neeche Output dekho. Pehli baar app Python download karega: sirf ek baar, internet chahiye. Phir Asha ki jagah apna naam likh kar dobara Run karo.",
+      "code": "print(\"Namaste\")\nprint(\"Mera naam Asha hai\")"
+    },
+    {
+      "id": "calc",
+      "title": "2. Calculator ki tarah",
+      "text": "Number badal kar dekho kya hota hai. * ka matlab hai guna.",
+      "code": "print(2 + 3)\nprint(10 - 4)\nprint(6 * 7)"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Ek samosa 12 rupaye ka hai. 5 samose kitne ke honge? 0 hata kar hisaab likho, phir Run dabao.",
+    "code": "answer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "answer = 12 * 5\nprint(answer)",
+    "hints": [
+      "Ek samose ki keemat ko samoson ki ginti se guna karna hai.",
+      "Guna ke liye * lagta hai. 0 ki jagah likho: `12 * ___`"
+    ],
+    "success": "Wah! Tumne pehla program khud likha: 60 rupaye.",
+    "tolerance": 0.01,
+    "answer": 60
+  }
+}

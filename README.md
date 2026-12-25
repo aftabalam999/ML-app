@@ -3,7 +3,9 @@
 An Android app to learn machine learning by seeing it, running it and changing it, in Hinglish.
 
 - **Login** with a Google account, then a choice of two tracks.
-- **Python:** 6 short revision lessons (variables, lists and loops, if/else, functions, dictionaries, NumPy).
+- **A starting path:** before the first lesson the app asks how much Python the learner knows: none (starts with Python),
+  some (four questions decide), or well (starts with supervised learning). They can skip it, and change it on the home screen.
+- **Python:** 7 short lessons from the very first line of code (variables, lists and loops, if/else, functions, dictionaries, NumPy).
 - **Supervised Learning:** from the start, 25 lessons: regression, building a good model,
   classification, trees and beyond, and two projects.
 - **Unsupervised Learning:** 33 lessons: clustering (K-Means to HDBSCAN, GMM, spectral), fewer dimensions (PCA to t-SNE,
@@ -201,6 +203,7 @@ The Python runner is tested in Chromium with the app's own address, headers and 
 | `Updater.kt` | Finds, downloads and installs a newer version |
 | `Figure.kt`, `Figures.kt` | The pictures in lesson cards: their data and how they are drawn |
 | `Theme.kt`, `Components.kt` | Colours, fonts and the shared cards, top bar and progress bar |
+| `StartScreen.kt` | "How much Python do you know?" and the path that follows |
 | `Account.kt`, `HomeScreens.kt` | Google login, the home screen and the list of lessons |
 | `Quiz.kt` | One go at a quiz |
 | `BugScreens.kt` | "Bug pakdo": the list of bugs and the screen to repair one |

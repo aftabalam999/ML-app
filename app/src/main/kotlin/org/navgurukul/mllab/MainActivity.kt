@@ -20,11 +20,12 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             MlTheme {
-                BackHandler(vm.screen != Screen.Login && vm.screen != Screen.Home) { vm.back() }
+                BackHandler(!vm.atRoot) { vm.back() }
                 // A lesson list keeps its place while a lesson is open. Home does not: it opens at the streak.
                 val places = rememberSaveableStateHolder()
                 when (val screen = vm.screen) {
                     Screen.Login -> LoginScreen(vm)
+                    Screen.Start -> StartScreen(vm)
                     Screen.Home -> HomeScreen(vm)
                     Screen.Badges -> BadgesScreen(vm)
                     Screen.Revision -> RevisionScreen(vm)

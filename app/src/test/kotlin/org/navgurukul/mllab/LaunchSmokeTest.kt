@@ -47,14 +47,27 @@ class LaunchSmokeTest {
         rule.onNodeWithText("Google account se login karo").assertIsDisplayed()
         shot("0-login")
         rule.onNodeWithText("Bina login ke aage badho").performClick()
-        rule.onNodeWithText("Aaj kya seekhna hai?").assertIsDisplayed()
+        // A newcomer is asked where to start.
+        rule.onNodeWithText("Tumhe Python kitna aata hai?").assertIsDisplayed()
+        shot("start-1-ask")
+        rule.onNodeWithText("Thoda bahut").performScrollTo().performClick()
+        rule.onNodeWithText("Sawaal 1 / 4", ignoreCase = true).assertIsDisplayed()
+        shot("start-2-check")
+        rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        rule.onNodeWithText("Bilkul nahi").performScrollTo().performClick()
+        rule.onNodeWithText("Shuru karo: Pehla code").performScrollTo().assertIsDisplayed()
+        shot("start-3-path")
+        rule.onNodeWithText("Pehle app dekho").performScrollTo().performClick()
+        rule.onNodeWithText("Pehle Python, phir machine learning.").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("Aaj kya seekhna hai?").performScrollTo().assertIsDisplayed()
         rule.onNodeWithText("0 din ki streak").assertIsDisplayed()
         shot("0-home")
         // A test build has no update address, so the button says there is nothing newer.
         rule.onNodeWithText("Update check karo").performScrollTo().performClick()
         rule.waitUntil(5_000) { rule.onAllNodesWithText("Tumhare paas sabse naya version hai.").fetchSemanticsNodes().isNotEmpty() }
         assertEquals("badges are hidden until the first one", 0, rule.onAllNodesWithText("Tumhare badges").fetchSemanticsNodes().size)
-        rule.onNodeWithText("Python").performClick()
+        // The suggestion above names the track too; the tile comes last.
+        rule.onAllNodesWithText("Python").let { it[it.fetchSemanticsNodes().size - 1] }.performScrollTo().performClick()
         rule.onNodeWithText("Variables aur print").performClick()
         rule.onNodeWithText("Variable: value ka naam").assertIsDisplayed()
         rule.onNodeWithText("Ab chhota quiz").performScrollTo().performClick()
@@ -118,6 +131,11 @@ class LaunchSmokeTest {
         }
     }
 
+    private fun letIn() = listOf("Bina login ke aage badho", "Abhi nahi, pehle app dekhna hai").forEach { text ->
+        rule.onAllNodesWithText(text).let { if (it.fetchSemanticsNodes().isNotEmpty()) it.onFirst().performScrollTo().performClick() }
+        rule.waitForIdle()
+    }
+
     /** A digit, a little different each time [n]: the same drawing twice would count once. */
     private fun shape(digit: String, n: Int): String {
         val d = n % 5 * 0.2
@@ -132,7 +150,7 @@ class LaunchSmokeTest {
 
     @Test fun thePhoneLearnsToReadDigits() {
         // Another test may already have been let in.
-        rule.onAllNodesWithText("Bina login ke aage badho").let { if (it.fetchSemanticsNodes().isNotEmpty()) it.onFirst().performClick() }
+        letIn()
         rule.onNodeWithText("Apna model banao").performScrollTo()
         shot("own-0-home")
         rule.onNodeWithText("Phone ko sikhao").performScrollTo().performClick()
@@ -201,7 +219,7 @@ class LaunchSmokeTest {
     }
 
     @Test fun repairingABugStartsFromItsBrokenCode() {
-        rule.onAllNodesWithText("Bina login ke aage badho").let { if (it.fetchSemanticsNodes().isNotEmpty()) it.onFirst().performClick() }
+        letIn()
         rule.onNodeWithText("Pehla bug dhoondho").performScrollTo()
         shot("bug-0-home")
         rule.onNodeWithText("Pehla bug dhoondho").performClick()

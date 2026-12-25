@@ -123,7 +123,12 @@ fun LessonScreen(vm: LessonViewModel) {
                             vm.newStreak?.let { NewStreakCard(it) }
                             val next = vm.next
                             if (next != null) MainButton("Agla lesson: ${next.title}") { vm.open(next) }
-                            else MainButton(if (vm.trackDone) "Yeh track poora hua!" else "Baaki lessons dekho") { vm.back() }
+                            else if (!vm.trackDone) MainButton("Baaki lessons dekho") { vm.back() }
+                            else {
+                                Text("${vm.catalog.trackOf(vm.lesson).title} poora hua!", style = MaterialTheme.typography.titleLarge)
+                                val onwards = vm.suggested
+                                if (onwards != null) MainButton("Ab ${vm.catalog.trackOf(onwards).title}") { vm.open(onwards) } else MainButton("Home par jao") { vm.back(); vm.back() }
+                            }
                         }
                         false -> Feedback("Abhi nahi.", if (vm.helpOpen > challenge.hints.size) "Apna code neeche wale jawab se milao." else "Code ek baar phir dekho. Atak gaye ho toh neeche se hint kholo.", Ink.miss, Ink.missSoft)
                         null -> {}

@@ -768,8 +768,8 @@
       "text": "k-means++ kya karta hai?",
       "options": [
         "Shuru ke centre door-door rakhta hai",
-        "K khud chunta hai",
-        "Data chhota karta hai"
+        "Sabse achha K khud chunta hai",
+        "Saare centre ek hi jagah se shuru karta hai"
       ],
       "why": "Isse atakne ka khatra kam hota hai."
     },
@@ -796,8 +796,8 @@
       "text": "n_init=10 ka matlab?",
       "options": [
         "10 alag shuruaat, sabse achha rakho",
-        "10 group banao",
-        "10 points lo"
+        "Data ko 10 group mein baanto",
+        "Har group mein kam se kam 10 points rakho"
       ],
       "why": "Kharab shuruaat se bachne ke liye."
     }

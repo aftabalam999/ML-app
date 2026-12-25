@@ -350,8 +350,8 @@
       "text": "Thompson sampling kaise chunta hai?",
       "options": [
         "Har machine ki pahaadi se number uchhal kar",
-        "Hamesha pehli machine",
-        "ABC ke order mein"
+        "Har machine ko baari-baari se barabar khel kar",
+        "Jise sabse kam baar khela ho"
       ],
       "why": "Jiska uchhla number bada, wahi."
     },

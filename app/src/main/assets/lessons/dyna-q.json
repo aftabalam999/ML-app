@@ -318,8 +318,8 @@
       "text": "Dyna-Q aam Q-learning mein kya jodta hai?",
       "options": [
         "Yaad se dobara sochna",
-        "Neural network",
-        "Insaan ki raay"
+        "Bade state ke liye neural network",
+        "Do Q table, taaki mol zyada na lage"
       ],
       "why": "Isse planning kehte hain."
     },
@@ -337,8 +337,8 @@
       "text": "Kab sabse kaam ka?",
       "options": [
         "Jab asli kadam mehenge hon",
-        "Jab khelna muft ho",
-        "Kabhi nahi"
+        "Jab asli mein khelna bilkul muft ho",
+        "Jab duniya har baar badal jaati ho"
       ],
       "why": "Jaise asli robot."
     },
@@ -346,8 +346,8 @@
       "text": "Model-based ka matlab?",
       "options": [
         "Duniya kaise chalti hai yeh bhi seekhna",
-        "Fashion model",
-        "Bina yaad ke khelna"
+        "Sirf asli khel se seekhna, duniya ko samjhe bina",
+        "Neural network istemal karna"
       ],
       "why": "Phir us par soch sakte ho."
     }

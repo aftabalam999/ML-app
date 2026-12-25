@@ -287,8 +287,8 @@
       "text": "SARSA mein aakhri A kya hai?",
       "options": [
         "Agla kaam jo sach mein chuna",
-        "Sabse achha kaam",
-        "Average"
+        "Us jagah ka sabse achha kaam",
+        "Saare kaamon ka average"
       ],
       "why": "Isliye on-policy."
     },
@@ -296,8 +296,8 @@
       "text": "Q(s, a) kya batata hai?",
       "options": [
         "Is jagah se yeh kaam kitna achha",
-        "Sirf jagah kitni achhi",
-        "Kitne kadam chale"
+        "Yeh jagah kitni achhi hai, kaam chahe jo ho",
+        "Ab tak kul kitna inaam mila"
       ],
       "why": "Jagah + kaam ka mol."
     },

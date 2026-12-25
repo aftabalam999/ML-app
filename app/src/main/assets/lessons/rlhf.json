@@ -311,8 +311,8 @@
       "text": "Inaam model kya karta hai?",
       "options": [
         "Naye jawab ka andaza ki insaan ko kitna pasand aayega",
-        "Jawab likhta hai",
-        "Game khelta hai"
+        "Naya jawab khud likhta hai, insaan ke jawab ki nakal karke",
+        "Jawab ki spelling aur vyakaran jaanchta hai"
       ],
       "why": "Phir RL usi inaam ko badhata hai."
     },
@@ -329,8 +329,8 @@
       "text": "Khatra kya hai?",
       "options": [
         "Model inaam ko khush kare, insaan ko nahi",
-        "Data khatam ho jaaye",
-        "Naksha kho jaaye"
+        "Insaan ko har naya jawab khud likhna pade",
+        "Model seekhne ke baad jawab dena band kar de"
       ],
       "why": "Isse reward hacking kehte hain."
     }

@@ -346,8 +346,8 @@
       "text": "Robot ne chaalein kisse seekhi?",
       "options": [
         "Khud ke khilaaf khel kar",
-        "Insaan se",
-        "Kitaab se"
+        "Achhe khiladiyon ke purane khel dekh kar",
+        "Humne har board ka jawab bataya"
       ],
       "why": "Isse self-play kehte hain."
     },
@@ -364,8 +364,8 @@
       "text": "O kaun sa board chunta hai?",
       "options": [
         "Jiska X ke liye mol sabse kam",
-        "Jiska mol sabse zyada",
-        "Koi bhi"
+        "Jiska X ke liye mol sabse zyada",
+        "Jisme sabse zyada khaane khaali hon"
       ],
       "why": "X ki haar O ki jeet."
     },

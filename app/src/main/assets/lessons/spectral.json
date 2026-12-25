@@ -872,8 +872,8 @@
       "text": "Ghere ke andar ghera: K-Means kyun haara?",
       "options": [
         "Dono ghere ka beech ek hi jagah hai",
-        "Data kam tha",
-        "K galat tha"
+        "K-Means ko sirf ek hi group banana aata hai",
+        "Ghere mein points bahut kam the"
       ],
       "why": "Average se dono alag nahi hote."
     },

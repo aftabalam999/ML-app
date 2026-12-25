@@ -92,6 +92,32 @@ class StartPathTest {
         assertEquals("a look changes nothing", "python", vm.path)
     }
 
+    @Test fun theLastPythonLessonLeadsOnToMachineLearning() {
+        val python = newcomer().catalog.tracks[0].lessons
+        // Without the first lesson, which came later: whoever knew the rest is not sent back to it.
+        progress().edit().putString("path", "python").putStringSet("done", python.drop(1).map { "${it.id}" }.toSet()).commit()
+        val vm = newcomer()
+        vm.open(python.last())
+        assertNull(vm.next)
+        assertTrue(vm.trackDone)
+        assertEquals("ml-kya-hai", vm.suggested!!.slug)
+    }
+
+    @Test fun aBackupBringsTheChosenPath() {
+        val old = newcomer()
+        old.choosePath("python")
+        val file = old.backup()
+        clean()
+        newcomer().let { it.skipPath(); assertTrue(it.restore(file)); assertEquals("python", it.path) }
+        assertEquals("saved", "python", newcomer().path)
+        clean()
+        newcomer().let { it.choosePath("ml"); it.restore(file); assertEquals("this phone's choice stays", "ml", it.path) }
+        clean()
+        newcomer().let { it.restore(file.replace("\"path\": \"python\"", "\"path\": \"nowhere\"")); assertNull(it.path) }
+        val before = org.json.JSONObject(file).apply { remove("path") }.toString()
+        newcomer().let { it.choosePath("ml"); assertTrue(it.restore(before)); assertEquals("a file from before", "ml", it.path) }
+    }
+
     @Test fun learnersFromBeforeKeepTheirPlace() {
         progress().edit().putInt("last", 3).putStringSet("done", setOf("1", "2", "3")).commit()
         val vm = newcomer()

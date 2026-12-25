@@ -329,8 +329,8 @@
       "text": "Function approximation kyun chahiye?",
       "options": [
         "State bahut zyada hon toh table nahi banti",
-        "Table rangeen nahi hoti",
-        "Inaam badhane ke liye"
+        "Table se seekhne mein hamesha galat jawab aata hai",
+        "Taaki inaam ki zaroorat na rahe"
       ],
       "why": "Shatranj ki table kahin nahi samayegi."
     },
@@ -357,8 +357,8 @@
       "text": "Feature kya hai?",
       "options": [
         "State ki kaam ki baat number mein",
-        "Inaam",
-        "Ek khel"
+        "Robot ko mila hua kul inaam",
+        "Network ka ek weight"
       ],
       "why": "Jaise khazana kitna door."
     }

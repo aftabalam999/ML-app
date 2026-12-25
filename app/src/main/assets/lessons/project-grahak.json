@@ -311,8 +311,8 @@
       "text": "K-Means se pehle scaling kyun ki?",
       "options": [
         "Kharcha ka number baaki ko daba deta",
-        "Data khoobsurat lage",
-        "Label banane ke liye"
+        "K-Means bina scaling ke chalta hi nahi, error deta hai",
+        "Taaki har grahak ko label mile"
       ],
       "why": "Kharcha saikdon mein, kitni baar 5-12 mein."
     },
@@ -320,8 +320,8 @@
       "text": "K = 3 kyun chuna?",
       "options": [
         "Silhouette sabse zyada tha",
-        "3 achha number hai",
-        "Dukaandaar ne bola"
+        "K-Means 3 se zyada group bana hi nahi sakta",
+        "Inertia K = 3 par sabse kam tha"
       ],
       "why": "0.72 sabse ooncha."
     },
@@ -329,8 +329,8 @@
       "text": "Group ko naam kaise diya?",
       "options": [
         "Har group ka average dekh kar",
-        "Model ne bataya",
-        "Tukka"
+        "Model ne fit ke baad naam bataye",
+        "Group ke pehle grahak ko dekh kar"
       ],
       "why": "Average hi group ka chehra hai."
     },
@@ -338,8 +338,8 @@
       "text": "Group ka average kis data se dekhein?",
       "options": [
         "Asli number wale X se",
-        "Scaled number se",
-        "Random number se"
+        "Scaled number se, jo model ne dekhe",
+        "Sirf centre ke sabse paas wale grahak se"
       ],
       "why": "Scaled number insaan ko samajh nahi aate."
     }

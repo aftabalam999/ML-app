@@ -360,8 +360,8 @@
       "text": "Mean Shift mein kya batana padta hai?",
       "options": [
         "Khidki ka size (bandwidth)",
-        "Kitne group",
-        "Sahi jawab"
+        "Kul kitne group banane hain",
+        "Har point ka sahi label"
       ],
       "why": "Groups woh khud ginta hai."
     },

@@ -1979,8 +1979,8 @@
       "text": "Model ko kitne sahi jawab bataye?",
       "options": [
         "Ek bhi nahi",
-        "1797",
-        "10"
+        "Saare 1797",
+        "10, har ank ka ek"
       ],
       "why": "Jawab sirf aakhir mein jaanchne ke liye."
     },
@@ -1997,8 +1997,8 @@
       "text": "Ank 1 ke do group kyun bane?",
       "options": [
         "1 do tarah se likha jaata hai",
-        "Computer kharab tha",
-        "K kam tha"
+        "Data mein 1 ki tasveerein sabse zyada thin",
+        "Model ne 1 ko 7 samajh kar label diya"
       ],
       "why": "Model shakal dekhta hai, matlab nahi."
     },

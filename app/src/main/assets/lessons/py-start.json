@@ -261,8 +261,8 @@
       "text": "Code kis order mein chalta hai?",
       "options": [
         "Upar se neeche, ek-ek line",
-        "Neeche se upar",
-        "Saari lines ek saath"
+        "Neeche se upar, ek-ek line",
+        "Saari lines ek hi baar mein, ek saath"
       ],
       "why": "Python pehli line se shuru karta hai aur ek-ek karke neeche jaata hai."
     },
@@ -280,8 +280,8 @@
       "text": "Screen par Asha dikhane ke liye kya likhoge?",
       "options": [
         "print(\"Asha\")",
-        "print(Asha",
-        "Asha print"
+        "print(Asha)",
+        "Asha.print(\"screen\")"
       ],
       "why": "Text quotes ke andar, aur poori cheez print ke bracket ke andar."
     },
@@ -289,8 +289,8 @@
       "text": "Error aa jaaye toh kya karna chahiye?",
       "options": [
         "Padho, code theek karo, phir Run dabao",
-        "App band kar do",
-        "Naya phone le lo"
+        "App band karke phir se download karo",
+        "Poora code mita kar naya lesson kholo"
       ],
       "why": "Error sirf batata hai ki kahan samajh nahi aaya. Theek karke phir chalao."
     }

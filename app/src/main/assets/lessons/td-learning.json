@@ -358,8 +358,8 @@
       "text": "alpha kya hai?",
       "options": [
         "Ek baar mein kitna seekhna",
-        "Kitne kadam",
-        "Khazane ka naam"
+        "Door ke inaam ki keemat",
+        "Kitni baar naya aazmana hai"
       ],
       "why": "Learning rate."
     },
@@ -367,8 +367,8 @@
       "text": "Bootstrapping ka matlab?",
       "options": [
         "Apne hi agle andaze se seekhna",
-        "Khel dobara shuru karna",
-        "Naksha chhaapna"
+        "Khel khatam hone ke baad asli return se seekhna",
+        "Q table ko 0 se dobara shuru karna"
       ],
       "why": "Asli return ka intezaar nahi."
     }

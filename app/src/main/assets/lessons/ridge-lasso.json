@@ -336,8 +336,8 @@
       "text": "alpha = 0 ho toh model kaisa hota hai?",
       "options": [
         "Aam linear regression jaisa",
-        "Sab coefficients 0",
-        "Model banta hi nahi"
+        "Saare coefficients 0 ho jaate hain",
+        "Sabse sakht saza wala Ridge"
       ],
       "why": "alpha saza ki sakhti hai. 0 matlab koi saza nahi."
     },

@@ -326,8 +326,8 @@
       "text": "V aur Q mein farq?",
       "options": [
         "V jagah ka, Q jagah + kaam ka",
-        "Dono ek hi",
-        "V inaam hai, Q saza"
+        "V poore khel ka inaam, Q sirf aakhri kadam ka",
+        "Dono ek hi cheez ke do naam hain"
       ],
       "why": "Ek khaane mein 4 kaam toh 4 Q."
     },
@@ -344,8 +344,8 @@
       "text": "Bellman ka kaam?",
       "options": [
         "Agli jagah ke mol se is jagah ka mol nikaalna",
-        "Naksha banana",
-        "Tukka lagana"
+        "Har khaane ka inaam 0 kar dena",
+        "Pichhle khel yaad rakh kar average lena"
       ],
       "why": "Padosi se poochho."
     }

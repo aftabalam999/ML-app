@@ -323,8 +323,8 @@
       "text": "LDA mein ek khabar mein kitne topic ho sakte hain?",
       "options": [
         "Ek se zyada, mishran",
-        "Sirf ek",
-        "Ek bhi nahi"
+        "Theek ek, har khabar ka apna",
+        "Utne hi jitne us khabar mein shabd hain"
       ],
       "why": "Jaise 51% chunav, 49% khel."
     },
@@ -332,8 +332,8 @@
       "text": "LDA shabdon ka kya dekhta hai?",
       "options": [
         "Kaun se shabd saath aate hain",
-        "Shabd ki spelling",
-        "Shabd ka rang"
+        "Har shabd kitna lamba hai",
+        "Shabd ka matlab dictionary mein kya hai"
       ],
       "why": "Saath aane se topic banta hai."
     },
@@ -341,8 +341,8 @@
       "text": "CountVectorizer kya karta hai?",
       "options": [
         "Har shabd ki ginti ki table",
-        "Text ka anuvaad",
-        "Text mitata hai"
+        "Text ko doosri bhasha mein badalna",
+        "Har khabar ka topic batana"
       ],
       "why": "Model ko number chahiye."
     },

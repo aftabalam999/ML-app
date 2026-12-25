@@ -885,8 +885,8 @@
       "text": "Do awaazein alag karni hain. Kitne mic?",
       "options": [
         "Kam se kam 2",
-        "1 kaafi",
-        "0"
+        "Sirf 1 mic kaafi hai",
+        "Mic ki ginti se farq nahi padta"
       ],
       "why": "Jitni awaazein, kam se kam utne mic."
     },
@@ -894,8 +894,8 @@
       "text": "ICA ka nateeja ulta (minus) aaye toh?",
       "options": [
         "Chalega, awaaz wahi hai",
-        "Poora galat hai",
-        "Error aata hai"
+        "Poora nateeja galat hai, phir se chalao",
+        "Do awaazein abhi bhi mili hui hain"
       ],
       "why": "Nishaan pata nahi chalta."
     },
@@ -903,8 +903,8 @@
       "text": "I ka matlab?",
       "options": [
         "Independent",
-        "Internet",
-        "Image"
+        "Intelligent",
+        "Information"
       ],
       "why": "Independent Component Analysis."
     }

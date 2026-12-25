@@ -311,8 +311,8 @@
       "text": "Exploit ka matlab?",
       "options": [
         "Jo sabse achha pata hai wahi karo",
-        "Naya aazmao",
-        "Khel band karo"
+        "Har baar koi nayi cheez aazmao",
+        "Sab machine barabar baar khelo"
       ],
       "why": "Explore uska ulta hai."
     },
@@ -320,8 +320,8 @@
       "text": "epsilon = 0.1 ka matlab?",
       "options": [
         "10% baar naya aazmao",
-        "10 baar khelo",
-        "10% jeetoge"
+        "10% baar sabse achha chuno, baaki naya",
+        "Pehle 10 khel mein hi naya aazmao"
       ],
       "why": "Baaki 90% sabse achha chuno."
     },
@@ -329,8 +329,8 @@
       "text": "epsilon = 0 mein kya khatra hai?",
       "options": [
         "Ek galat pasand par atak jaana",
-        "Bahut zyada explore",
-        "Koi khatra nahi"
+        "Har baar nayi machine aazmate rehna",
+        "Kabhi koi machine na chun paana"
       ],
       "why": "Behtar machine kabhi aazmayi hi nahi."
     },

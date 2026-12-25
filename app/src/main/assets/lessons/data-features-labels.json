@@ -297,8 +297,8 @@
       "text": "X mein kya rakhte hain?",
       "options": [
         "Features ka table",
-        "Sahi jawab",
-        "Model"
+        "Sahi jawabon ki list",
+        "Model ke andaze"
       ],
       "why": "X features hain, y label."
     },

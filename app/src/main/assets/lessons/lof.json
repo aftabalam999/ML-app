@@ -576,8 +576,8 @@
       "text": "LOF 1 ke paas ka matlab?",
       "options": [
         "Apne padosiyon jaisa",
-        "Bahut ajeeb",
-        "Koi padosi nahi"
+        "Bheed se bahut door, ajeeb",
+        "Uska sirf ek hi padosi hai"
       ],
       "why": "1 se bahut bada ho toh ajeeb."
     },
@@ -594,8 +594,8 @@
       "text": "Kab LOF, sirf doori se behtar?",
       "options": [
         "Jab bheed ki ghanata alag-alag ho",
-        "Jab ek hi point ho",
-        "Jab label hon"
+        "Jab poora data ek hi barabar bheed ho",
+        "Jab har point ka label ho"
       ],
       "why": "Shehar aur gaon ka naap alag hota hai."
     },
@@ -603,8 +603,8 @@
       "text": "LOF kaise nikalta hai?",
       "options": [
         "Padosiyon ki bheed bhaag meri bheed",
-        "Points ki ginti",
-        "Sabse bada number"
+        "Sabse door wale point tak ki doori",
+        "Kul points ki ginti bhaag K"
       ],
       "why": "Muqabla mohalle se."
     }

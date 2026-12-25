@@ -276,8 +276,8 @@
       "text": "Policy kya hai?",
       "options": [
         "Har jagah kya karna hai, iska plan",
-        "Kul inaam",
-        "Ek khel"
+        "Ek khel mein mila kul inaam",
+        "Woh khaana jahan robot abhi khada hai"
       ],
       "why": "Teeron wala naksha."
     },
@@ -304,8 +304,8 @@
       "text": "Episode kya hai?",
       "options": [
         "Shuru se khatam tak ek khel",
-        "Ek kadam",
-        "Ek inaam"
+        "Ek kadam aur uska inaam",
+        "Sirf woh khel jisme khazana mila"
       ],
       "why": "Khazana ya gaddha aaya, episode khatam."
     }

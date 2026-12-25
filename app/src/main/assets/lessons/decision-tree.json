@@ -416,8 +416,8 @@
       "text": "Decision tree andar kya karta hai?",
       "options": [
         "Haan/na wale sawaal poochta hai",
-        "Doori naapta hai",
-        "Curve banata hai"
+        "Sabse paas ke padosi dhoondta hai",
+        "Features ko weights se guna karta hai"
       ],
       "why": "Har sawaal data ko do hisson mein baant deta hai."
     },
@@ -425,8 +425,8 @@
       "text": "max_depth kis kaam aata hai?",
       "options": [
         "Ped ko bahut gehra hone se rokta hai",
-        "Data badhata hai",
-        "Ped ka rang badalta hai"
+        "Batata hai ki kitne ped banane hain",
+        "Data mein naye examples jodta hai"
       ],
       "why": "Bina rok ke ped train data ratne lagta hai."
     },
@@ -443,8 +443,8 @@
       "text": "Decision tree ki sabse achhi baat?",
       "options": [
         "Uska faisla padh kar samajh sakte hain",
-        "Woh kabhi nahi ratta",
-        "Use data nahi chahiye"
+        "Woh train data ko kabhi nahi ratta",
+        "Use sikhane ke liye label nahi chahiye"
       ],
       "why": "Tum dekh sakte ho ki faisla kis sawaal se aaya."
     }

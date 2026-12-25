@@ -287,8 +287,8 @@
       "text": "Models mein se chunne ke liye kya dekha?",
       "options": [
         "Cross-validation score",
-        "Test score",
-        "Model ka naam"
+        "Test data ka score",
+        "Kaun sa model sabse naya hai"
       ],
       "why": "Test data aakhiri jaanch ke liye bachaya."
     },
@@ -306,8 +306,8 @@
       "text": "Sirf accuracy dekhna kyun kaafi nahi?",
       "options": [
         "Woh nahi batati ki galti kis tarah ki hai",
-        "Woh hamesha galat hoti hai",
-        "Woh nikalna mushkil hai"
+        "Woh hamesha asli se zyada nikalti hai",
+        "Use nikaalne ke liye bahut data chahiye"
       ],
       "why": "Pass ko fail bolna aur fail ko pass bolna alag galtiyan hain."
     }

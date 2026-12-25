@@ -352,8 +352,8 @@
       "text": "elif kab chalta hai?",
       "options": [
         "Jab upar wali shart galat ho aur elif ki sahi",
-        "Hamesha, if ke baad",
-        "Jab dono shartein sahi hon"
+        "Hamesha, if wali line ke theek baad",
+        "Jab upar wali shart aur elif dono sahi hon"
       ],
       "why": "Python upar se neeche check karta hai aur pehli sahi shart par ruk jaata hai."
     },

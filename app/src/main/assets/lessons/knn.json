@@ -378,8 +378,8 @@
       "text": "K = 1 mein kya khatra hai?",
       "options": [
         "Ek ajeeb example se bhatak sakta hai",
-        "Bahut dheema ho jaata hai",
-        "Jawab nahi milta"
+        "Code bahut dheema chalne lagta hai",
+        "Koi bhi padosi nahi milta, toh jawab khaali"
       ],
       "why": "Sirf ek padosi ki baat maan li jaati hai."
     },

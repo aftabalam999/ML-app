@@ -1584,8 +1584,8 @@
       "text": "PCA(n_components=0.9) ka matlab?",
       "options": [
         "Utne components jitne se 90% bache",
-        "0.9 component",
-        "9 components"
+        "Table ke pehle 9 column rakho",
+        "Har column ko 0.9 se guna karo"
       ],
       "why": "0 aur 1 ke beech ka number hissa hota hai."
     },

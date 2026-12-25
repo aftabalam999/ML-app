@@ -486,8 +486,8 @@
       "text": "Boosting mein naya ped kya karta hai?",
       "options": [
         "Pichhle pedon ki galti sudharta hai",
-        "Shuru se alag seekhta hai",
-        "Purane ped hata deta hai"
+        "Baaki pedon ko dekhe bina, alag se seekhta hai",
+        "Pichhle ped ko hata deta hai"
       ],
       "why": "Isliye ped ek ke baad ek bante hain."
     },
@@ -495,8 +495,8 @@
       "text": "Random forest aur boosting mein bada fark?",
       "options": [
         "Forest mein ped alag-alag, boosting mein ek ke baad ek",
-        "Forest mein ped nahi hote",
-        "Dono ek hi cheez hain"
+        "Forest ka har ped pichhle ki galti sudharta hai, boosting ka nahi",
+        "Boosting mein sirf ek hi ped hota hai"
       ],
       "why": "Boosting ka har ped pichhle par tika hota hai."
     },

@@ -294,8 +294,8 @@
       "text": "Reward hacking kya hai?",
       "options": [
         "Inaam mil jaaye par asli kaam na ho",
-        "Password churana",
-        "Inaam na milna"
+        "Inaam bahut der se milna, isliye seekh na paana",
+        "Doosre robot ka inaam chura lena"
       ],
       "why": "Niyam ke chhed ka fayda."
     },
@@ -303,8 +303,8 @@
       "text": "Safai robot ko sahi inaam kis par?",
       "options": [
         "Zameen kitni saaf bachi",
-        "Kitni baar uthaya",
-        "Kitna shor kiya"
+        "Kitni baar kachra uthaya",
+        "Kitni der tak chalta raha"
       ],
       "why": "Jo sach mein chahiye us par."
     },
@@ -312,8 +312,8 @@
       "text": "Reward shaping kya hai?",
       "options": [
         "Raaste mein chhote ishaare wale inaam",
-        "Naksha banana",
-        "Inaam band karna"
+        "Saare inaam sirf khel ke aakhir mein dena",
+        "Har inaam ko gamma se guna karna"
       ],
       "why": "Jaldi seekhne ke liye."
     },
@@ -321,8 +321,8 @@
       "text": "Har kadam ki saza bahut badi ho toh?",
       "options": [
         "Robot jaldi khatam karne ko gaddhe mein bhi kood sakta hai",
-        "Robot aur dhyan se chalega",
-        "Kuch nahi badlega"
+        "Robot aur dhyan se chalega, chahe raasta kitna bhi lamba ho",
+        "Kuch nahi badlega, raasta wahi rahega"
       ],
       "why": "Chhota inaam bhi raasta badal deta hai."
     }

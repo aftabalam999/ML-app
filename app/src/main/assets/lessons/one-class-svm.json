@@ -596,8 +596,8 @@
       "text": "predict ne -1 diya. Matlab?",
       "options": [
         "Ghere ke bahar, ajeeb",
-        "Normal",
-        "Pehla group"
+        "Ghere ke andar, normal",
+        "Pehle group ka hissa"
       ],
       "why": "1 normal hota hai."
     },
@@ -605,8 +605,8 @@
       "text": "nu badhaya toh ghera?",
       "options": [
         "Kas jaata hai, zyada alarm",
-        "Dheela ho jaata hai",
-        "Gayab ho jaata hai"
+        "Dheela ho jaata hai, kam alarm",
+        "Waisa hi rehta hai, sirf rang badalta hai"
       ],
       "why": "Zyada apne bhi bahar reh jaate hain."
     },
@@ -614,8 +614,8 @@
       "text": "Ek hi gol jhund ho toh aasaan tareeka?",
       "options": [
         "Elliptic Envelope",
-        "Apriori",
-        "t-SNE"
+        "DBSCAN, chhote eps ke saath",
+        "Apriori"
       ],
       "why": "Ande jaisa ghera."
     }

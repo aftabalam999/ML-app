@@ -313,8 +313,8 @@
       "text": "Machine learning normal program se kaise alag hai?",
       "options": [
         "Rule computer data se khud dhoondta hai",
-        "Usme code nahi hota",
-        "Woh hamesha sahi hota hai"
+        "Usme code likhne ki zaroorat nahi hoti",
+        "Uska jawab hamesha sahi hota hai"
       ],
       "why": "Hum examples dete hain, rule model nikalta hai."
     },
@@ -341,7 +341,7 @@
       "options": [
         "Classification",
         "Regression",
-        "Dono nahi"
+        "Dono mein se koi nahi"
       ],
       "why": "Jawab ek group hai, isliye classification."
     }

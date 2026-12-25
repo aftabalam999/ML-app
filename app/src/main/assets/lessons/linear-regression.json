@@ -538,8 +538,8 @@
       "text": "Slope kya batata hai?",
       "options": [
         "Size 1 badhne par keemat kitni badhti hai",
-        "Line kahan se shuru hoti hai",
-        "Kitne ghar hain"
+        "Size 0 hone par line kahan se shuru hoti hai",
+        "Data mein kul kitne ghar hain"
       ],
       "why": "Line kahan se shuru hoti hai, yeh intercept batata hai."
     },
@@ -566,8 +566,8 @@
       "text": "MSE mein galti ka square kyun lete hain?",
       "options": [
         "Taaki plus aur minus galtiyan ek doosre ko na kaatein",
-        "Taaki number chhota ho",
-        "Taaki line tedhi ho"
+        "Taaki galti ka number hamesha chhota ho jaaye",
+        "Taaki seedhi line mud kar dots se guzar sake"
       ],
       "why": "Square hamesha plus hota hai, aur badi galti par zyada saza milti hai."
     }

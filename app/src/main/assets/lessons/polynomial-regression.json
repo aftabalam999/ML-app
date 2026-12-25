@@ -315,7 +315,7 @@
       "text": "Polynomial regression kab kaam aata hai?",
       "options": [
         "Jab data tedhi line jaisa ho",
-        "Jab data bahut kam ho",
+        "Jab data bahut kam ho, sirf 2-3 dots",
         "Jab label ek group ho"
       ],
       "why": "Seedhi line mude hue data ko nahi pakad pati."
@@ -334,8 +334,8 @@
       "text": "Degree 2 wala model andar se kaun sa model hai?",
       "options": [
         "Linear regression, naye features ke saath",
-        "Decision tree",
-        "Bilkul alag model"
+        "Do alag seedhi lines, beech se judi hui",
+        "Bilkul naya model, regression nahi"
       ],
       "why": "Hum sirf square ko ek feature ki tarah jod dete hain."
     },

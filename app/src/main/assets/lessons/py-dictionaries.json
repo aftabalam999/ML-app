@@ -275,8 +275,8 @@
       "text": "house mein nayi key price kaise jodenge?",
       "options": [
         "house[\"price\"] = 50",
-        "house.add(50)",
-        "price = 50"
+        "house.add(\"price\", 50)",
+        "price = house[50]"
       ],
       "why": "Nayi key par value rakhte hi woh jud jaati hai."
     },

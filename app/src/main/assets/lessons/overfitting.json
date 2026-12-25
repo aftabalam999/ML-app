@@ -375,8 +375,8 @@
       "text": "Underfitting mein kya hota hai?",
       "options": [
         "Train aur test dono kharab",
-        "Sirf test kharab",
-        "Dono bahut achhe"
+        "Train achha, par test kharab",
+        "Train aur test dono bahut achhe"
       ],
       "why": "Model itna seedha hai ki pattern pakad hi nahi pata."
     },

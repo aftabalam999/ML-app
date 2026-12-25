@@ -309,8 +309,8 @@
       "text": "Outlier kya hai?",
       "options": [
         "Baaki sab se bahut alag value",
-        "Beech wali value",
-        "Sabse aam value"
+        "Woh value jo sabse zyada baar aaye",
+        "Beech wali value (median)"
       ],
       "why": "Jaise 4 foot walon mein 7 foot."
     },
@@ -328,8 +328,8 @@
       "text": "Ek bahut bada outlier kise bigaadta hai?",
       "options": [
         "Average aur Z-score",
-        "IQR",
-        "Kisi ko nahi"
+        "Median aur IQR",
+        "Dono ko barabar"
       ],
       "why": "IQR sirf beech ke data se banta hai."
     },

@@ -664,8 +664,8 @@
       "text": "EM mein E kadam kya karta hai?",
       "options": [
         "Andaza: kaun kis pahaadi ka",
-        "Data mitata hai",
-        "Pahaadi ginta hai"
+        "Pahaadi ko uske points ke hisaab se khiskana",
+        "Door wale points mitana"
       ],
       "why": "Phir M kadam pahaadi sudharta hai."
     },
@@ -683,8 +683,8 @@
       "text": "GMM ke group kis aakaar ke ho sakte hain?",
       "options": [
         "Ande jaise, tedhe bhi",
-        "Sirf ekdum gol",
-        "Sirf chaukor"
+        "Sirf ekdum gol, ek hi size ke",
+        "Sirf chaukor dabbe jaise"
       ],
       "why": "Har pahaadi ka apna phailaav hota hai."
     }

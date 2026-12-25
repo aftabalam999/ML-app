@@ -351,8 +351,8 @@
       "text": "Critic ka kaam?",
       "options": [
         "Batana ki kitna achha tha",
-        "Kaam chunna",
-        "Naksha chhaapna"
+        "Agla kaam khud chunna",
+        "Purane kadam yaad rakhna, buffer mein"
       ],
       "why": "Woh mol V seekhta hai."
     },
@@ -370,8 +370,8 @@
       "text": "Advantage minus ho toh actor?",
       "options": [
         "Us kaam ka chance ghataye",
-        "Chance badhaye",
-        "Kuch na kare"
+        "Us kaam ka chance badhaye",
+        "Khel wahin khatam kar de"
       ],
       "why": "Umeed se bura tha."
     },
@@ -379,8 +379,8 @@
       "text": "A2C mein kya khaas?",
       "options": [
         "Kai agent ek saath khelte hain",
-        "Do inaam",
-        "Do naksha"
+        "Ek agent, par do critic",
+        "Sirf khel ke ant mein seekhta hai"
       ],
       "why": "Seekhna tez aur sthir."
     }

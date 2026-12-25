@@ -290,8 +290,8 @@
       "text": "Pipeline ka fayda?",
       "options": [
         "Scaler sirf train data par fit hota hai",
-        "Data apne aap badhta hai",
-        "Test ki zaroorat nahi rehti"
+        "Model ko test data ki zaroorat nahi rehti",
+        "Naye ghar apne aap data mein judte hain"
       ],
       "why": "Scaling aur model ek saath bandhe rehte hain."
     },

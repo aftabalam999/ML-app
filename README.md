@@ -49,6 +49,8 @@ under it. Lessons are long text with code, so they live in the repo and not in a
 A lesson's `quiz` has four questions, each with `text`, `options` and `why`. The right option comes **first** in the
 file; the app shuffles them. A question whose answer Python can work out has a `check` expression, and
 `check_lessons.mjs` fails if Python does not print exactly the right option. The others need a person to read them.
+Write wrong options as long and as sensible as the right one: a test fails when the longest or the shortest option is right
+too often.
 
 A lesson whose `data` has a `naksha` (such a `map`) also gets `chalo` (one step), `dikhao` (print the world), `kaam_sab`,
 `jagahein` and `shuru` from the `mllab` module. `bootstrap.py` and `Maze.kt` hold the same rules; a pit costs 10 unless

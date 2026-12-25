@@ -446,8 +446,8 @@
       "text": "'Naive' kyun kehte hain?",
       "options": [
         "Woh features ko ek doosre se alag maanta hai",
-        "Woh hamesha galat hota hai",
-        "Use naye log banate hain"
+        "Woh sirf chhote aur aasaan data par chalta hai",
+        "Woh features ko dekhta hi nahi"
       ],
       "why": "Yeh baat poori sach nahi hoti, par model phir bhi aksar kaam karta hai."
     },
@@ -466,7 +466,7 @@
       "options": [
         "Bahut tez aur kam data mein bhi chalta hai",
         "Kabhi galti nahi karta",
-        "Use data nahi chahiye"
+        "Use seekhne ke liye data hi nahi chahiye hota"
       ],
       "why": "Isiliye spam pakadne mein yeh purana saathi hai."
     }

@@ -341,8 +341,8 @@
       "text": "Policy gradient seedha kya badalta hai?",
       "options": [
         "Kaam ka chance",
-        "Naksha",
-        "Inaam"
+        "Har jagah ka mol V",
+        "Duniya ka naksha"
       ],
       "why": "Q table ki zaroorat nahi."
     },
@@ -350,8 +350,8 @@
       "text": "Baseline kyun?",
       "options": [
         "Aam se behtar ya bura pata chale",
-        "Khel tez chale",
-        "Naksha bane"
+        "Taaki har kaam ka chance hamesha barabar rahe",
+        "Taaki khel jaldi khatam ho"
       ],
       "why": "Isse seekhna kam hilta hai."
     },
@@ -368,8 +368,8 @@
       "text": "REINFORCE kab seekhta hai?",
       "options": [
         "Poora khel khatam hone par",
-        "Har kadam par",
-        "Khel se pehle"
+        "Har ek kadam ke turant baad",
+        "Khel shuru hone se pehle"
       ],
       "why": "Return ka intezaar karta hai."
     }

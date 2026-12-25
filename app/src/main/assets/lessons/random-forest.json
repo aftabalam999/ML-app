@@ -302,8 +302,8 @@
       "text": "Sab ped ek jaise kyun nahi bante?",
       "options": [
         "Har ped thoda alag data aur features dekhta hai",
-        "Unka rang alag hota hai",
-        "Computer galti karta hai"
+        "Har ped ka max_depth alag hota hai",
+        "Har ped pichhle ped ki galti se seekhta hai"
       ],
       "why": "Alag-alag rai milkar behtar faisla deti hai."
     },
@@ -321,8 +321,8 @@
       "text": "Ek ped ke muqable forest mein kya khoya?",
       "options": [
         "Faisla padhna mushkil ho jaata hai",
-        "Accuracy hamesha girti hai",
-        "Kuch bhi nahi"
+        "Accuracy hamesha gir jaati hai",
+        "Naye data par andaza nahi laga sakte"
       ],
       "why": "30 pedon ko ek saath padhna aasan nahi."
     }

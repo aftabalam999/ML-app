@@ -393,8 +393,8 @@
       "text": "NMF mein kaun sa number kabhi nahi aata?",
       "options": [
         "Minus wala",
-        "0",
-        "1"
+        "Decimal wala",
+        "1 se bada wala"
       ],
       "why": "Non-negative."
     },
@@ -402,8 +402,8 @@
       "text": "NMF kis data par chalega?",
       "options": [
         "Jisme sab 0 ya usse bade hon",
-        "Jisme minus ho",
-        "Sirf text file"
+        "Jisme plus aur minus dono hon",
+        "Jisme har row ka label ho"
       ],
       "why": "Minus hone par error deta hai."
     },

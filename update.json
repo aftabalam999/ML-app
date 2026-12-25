@@ -1,8 +1,8 @@
 {
-  "versionCode": 17,
-  "versionName": "0.17",
-  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v17/ML-Lab-0.17.apk",
-  "sha256": "c72a84c5a8df688fe3fc8992f25ea2d8b53e0f22f9b4c1b708df3de662f10342",
-  "size": 2693737,
-  "notes": "Apna model mein naya: 1 se 99 tak ke number, aakaar, akshar aur chitra ke model, har model ka quiz, aur apna khud ka model banao."
+  "versionCode": 18,
+  "versionName": "0.18",
+  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v18/ML-Lab-0.18.apk",
+  "sha256": "1b063efa1ce4d270fca2904441a11076867509ca34274d8dccc4b9532e60f6f0",
+  "size": 2719497,
+  "notes": "Naya: Bug pakdo! 15 toote hue code, jin mein ek galti chhupi hai. Dhoondho, theek karo, chalao."
 }

@@ -1,8 +1,8 @@
 {
-  "versionCode": 18,
-  "versionName": "0.18",
-  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v18/ML-Lab-0.18.apk",
-  "sha256": "1b063efa1ce4d270fca2904441a11076867509ca34274d8dccc4b9532e60f6f0",
-  "size": 2719497,
-  "notes": "Naya: Bug pakdo! 15 toote hue code, jin mein ek galti chhupi hai. Dhoondho, theek karo, chalao."
+  "versionCode": 19,
+  "versionName": "0.19",
+  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v19/ML-Lab-0.19.apk",
+  "sha256": "b32272f4eceebce8517b52d866f8e8698cd9d1cfd1cfb598823db404fce9af7d",
+  "size": 2721779,
+  "notes": "Naye students ke liye: app poochta hai ki Python kitna aata hai, aur wahin se shuru karata hai. Saath mein bilkul pehla lesson, Pehla code."
 }

@@ -39,6 +39,8 @@ async function init() {
   py.setStderr(writer());
   const src = await (await fetch("/runner/bootstrap.py")).text();
   self.mllabDraw = draw;
+  // `import torch` in a lesson finds this small PyTorch; the real one cannot run here.
+  py.FS.writeFile("torch.py", await (await fetch("/runner/torch.py")).text());
   bootstrap = py.globals.get("dict")();
   py.runPython(src, { globals: bootstrap });
   bootstrap.get("setup")(JSON.stringify(lesson));
@@ -52,7 +54,7 @@ async function run(m) {
   let result;
   try {
     // numpy / scikit-learn load only when a cell imports them: a cheap phone pays only for what it uses.
-    await py.loadPackagesFromImports(m.code, {
+    await py.loadPackagesFromImports(/\btorch\b/.test(m.code) ? m.code + "\nimport numpy" : m.code, {
       messageCallback: (t) => { if (t.startsWith("Loading")) post({ type: "loading_package", runId }); },
       errorCallback: () => {},
     });

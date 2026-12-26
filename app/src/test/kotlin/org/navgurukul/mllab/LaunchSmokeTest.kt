@@ -28,7 +28,8 @@ import java.io.File
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w360dp-h640dp-xhdpi")
 class LaunchSmokeTest {
-    @get:Rule val rule = createAndroidComposeRule<MainActivity>()
+    @get:Rule(order = 0) val clean = NewLearner()
+    @get:Rule(order = 1) val rule = createAndroidComposeRule<MainActivity>()
 
     private fun shot(name: String) {
         val file = File("build/screens/$name.png").also { it.parentFile!!.mkdirs() }

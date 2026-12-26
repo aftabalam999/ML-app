@@ -32,6 +32,11 @@ An Android app to learn machine learning by seeing it, running it and changing i
   ten-question quiz the app marks, free play, and the data to look at. From 20 up a number is split into its digits, so
   about 17 written numbers teach all of 1 to 50. Plain KNN in Kotlin (`OwnModel.kt`, `OwnProjects.kt`): no Python, no
   download, no permission, and the drawings stay on the phone (and in the backup file the learner saves).
+- **Apna data:** a table of two number columns from the learner's own life, typed or pasted from a spreadsheet. The app
+  draws it, fits a line, predicts, and writes the same model in Python. "Bharosa karein?" is honest: every row is left out
+  once, the miss is compared with always saying the average, and it speaks up about a slip of the finger, a bend, copied
+  rows, too few rows, and predictions outside the data. Its limits were tried on thousands of made-up tables
+  (`OwnDataTest.kt`); `tools/check_own_data.mjs` compares the Python with the app. All on the phone (`OwnData.kt`).
 - **Roz ka reminder:** a notification once a day at a time the learner picks; off until they turn it on. None on a day a
   quiz or challenge is done, and once a week after a week away. All on the phone, no server (`Reminder.kt`). Android may
   bring it about ten minutes late, up to an hour if the phone is asleep: exact alarms would need a special permission.

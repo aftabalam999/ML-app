@@ -46,6 +46,9 @@ sealed interface Screen {
     data object Bugs : Screen
     data object BugOpen : Screen
     data class Cards(val deck: Deck) : Screen
+    data object Tables : Screen
+    data object TableNew : Screen
+    data class TableOpen(val id: String) : Screen
     data class Lessons(val track: Track) : Screen
     data object LessonOpen : Screen
 }
@@ -57,6 +60,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     private val saved = app.getSharedPreferences("cells", Context.MODE_PRIVATE)
     private val progress = app.getSharedPreferences("progress", Context.MODE_PRIVATE)
     val own = OwnModels(app.getSharedPreferences("own_model", Context.MODE_PRIVATE))
+    val tables = OwnTables(app.getSharedPreferences("own_data", Context.MODE_PRIVATE))
     private val runner = PythonRunner(app, lab, this)
 
     /** Set at the end of init, as it depends on what is saved. */
@@ -195,6 +199,11 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     fun openOwn(id: String) { newStreak = null; screen = Screen.OwnOpen(id) }
     fun newOwn() { screen = Screen.OwnNew }
     fun createOwn(name: String, things: List<String>) { own.create(name, things, clock())?.let { openOwn(it.id) } }
+    fun showTables() { screen = Screen.Tables }
+    fun newTable() { screen = Screen.TableNew }
+    fun openTable(id: String) { screen = Screen.TableOpen(id) }
+    fun createTable(name: String, x: String, y: String, rows: List<Entry> = emptyList()) { tables.create(name, x, y, rows, clock())?.let { openTable(it.id) } }
+    fun openSample(sample: OwnTable) = tables.copyOf(sample)?.let { openTable(it.id) } ?: createTable(sample.name, sample.xName, sample.yName, sample.rows)
     fun show(track: Track) { screen = Screen.Lessons(track) }
     fun show(deck: Deck) { screen = Screen.Cards(deck) }
 
@@ -204,7 +213,8 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
             Screen.LessonOpen -> cardsBehind ?: Screen.Lessons(catalog.trackOf(lesson))
             is Screen.Lessons, Screen.Badges, Screen.Revision, Screen.Own -> Screen.Home
             is Screen.OwnOpen, Screen.OwnNew -> Screen.Own
-            Screen.Bugs, is Screen.Cards -> Screen.Home
+            Screen.Bugs, is Screen.Cards, Screen.Tables -> Screen.Home
+            is Screen.TableOpen, Screen.TableNew -> Screen.Tables
             Screen.BugOpen -> Screen.Bugs
             Screen.Start -> if (check != null && !pathShown) { check = null; Screen.Start } else if (firstScreen == Screen.Home) Screen.Home else return false
             else -> return false
@@ -359,7 +369,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     }
 
     // Backup
-    private fun work() = Backup(done, days, earned, quizBest.toMap(), reviews.toMap(), saved.all.mapNotNull { (k, v) -> (v as? String)?.let { k to it } }.toMap(), last, own.all, own.right, path, known)
+    private fun work() = Backup(done, days, earned, quizBest.toMap(), reviews.toMap(), saved.all.mapNotNull { (k, v) -> (v as? String)?.let { k to it } }.toMap(), last, own.all, own.right, path, known, tables.all)
     fun backup(): String = work().toJson()
 
     /** Adds the work in a backup file to what is on this phone. False if [json] is not a backup of this app. */
@@ -369,6 +379,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         val all = work() + other
         path = all.path
         keepKnown(all.known)
+        tables.restore(all.tables)
         saved.edit().apply { all.code.forEach { (key, code) -> putString(key, code) } }.apply()
         progress.edit().apply {
             putStringSet("done", all.done.map { it.toString() }.toSet())

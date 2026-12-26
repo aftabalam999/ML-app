@@ -43,8 +43,18 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onStart() {
+        super.onStart()
+        Reminder.inFront = true
+    }
+
+    override fun onStop() {
+        super.onStop()
+        Reminder.inFront = false
+    }
+
     override fun onResume() {
         super.onResume()
-        vm.refreshDay()
+        vm.onShown()
     }
 }

@@ -320,7 +320,7 @@
       "why": "Rang wala number batch ke theek baad: unsqueeze(1)."
     },
     {
-      "text": "Do class hain. Aakhri layer ke kitne outputs?",
+      "text": "Do class hain aur loss CrossEntropyLoss hai. Aakhri layer ke kitne outputs?",
       "options": [
         "2",
         "1",

@@ -1,0 +1,415 @@
+{
+  "id": 614,
+  "title": "Web ke hamle aur bachaav",
+  "cards": [
+    {
+      "title": "Ek hi jad: anjaan input",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person"
+            ],
+            "join": "",
+            "text": "User ne kuch likha"
+          },
+          {
+            "icons": [
+              "code"
+            ],
+            "join": "",
+            "text": "App ne use code samajh liya"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Chor ka kaam ho gaya"
+          }
+        ]
+      },
+      "caption": "Yeh sab apne app ko bachane ke liye seekho. Doosre ke app par bina ijazat aazmana apradh hai."
+    },
+    {
+      "title": "SQL Injection kya hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "note"
+            ],
+            "join": "",
+            "text": "Form mein naam ki jagah SQL likha"
+          },
+          {
+            "icons": [
+              "table"
+            ],
+            "join": "",
+            "text": "Database ne command maan li"
+          },
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "Sabka data bahar"
+          }
+        ]
+      },
+      "caption": "Jaise cheque mein khaali jagah chhodi aur kisi ne aage zero jod diye."
+    },
+    {
+      "title": "SQL Injection ka ilaaj",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Jod kar banaya",
+            "icon": "no",
+            "lines": [
+              "'... naam = ' + naam",
+              "input command ban gaya"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Parameter diya",
+            "icon": "yes",
+            "lines": [
+              "'... naam = ?', (naam,)",
+              "input sirf data raha"
+            ],
+            "good": 1
+          }
+        ]
+      },
+      "caption": "Aam galti: quotes khud hatana. Hamesha parameterized query lo."
+    },
+    {
+      "title": "XSS: tumhare page par chor ka code",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "note"
+            ],
+            "join": "",
+            "text": "Comment mein script likhi"
+          },
+          {
+            "icons": [
+              "screen"
+            ],
+            "join": "",
+            "text": "Page ne waisa hi dikhaya"
+          },
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "Har padhne wale ke browser mein chali"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "XSS = Cross-Site Scripting. Notice board par kisi ne jaadui parchi chipka di."
+    },
+    {
+      "title": "XSS ka ilaaj",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Seedha dikhaya",
+            "icon": "no",
+            "lines": [
+              "<b> asli tag ban gaya"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Escape karke",
+            "icon": "yes",
+            "lines": [
+              "&lt;b&gt; sirf akshar raha",
+              "framework aksar khud kare"
+            ],
+            "good": 1
+          }
+        ]
+      },
+      "caption": "Dikhate waqt escape karo. Content Security Policy doosri deewar hai."
+    },
+    {
+      "title": "CSRF: tumhare naam par request",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person",
+              "key"
+            ],
+            "join": "arrow",
+            "text": "Tum bank mein login ho"
+          },
+          {
+            "icons": [
+              "spam"
+            ],
+            "join": "",
+            "text": "Doosre tab mein buri site"
+          },
+          {
+            "icons": [
+              "mail"
+            ],
+            "join": "",
+            "text": "Usne bank ko request bheji"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Cookie apne aap saath gayi"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "CSRF = Cross-Site Request Forgery."
+    },
+    {
+      "title": "CSRF ka ilaaj",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Sirf cookie dekhi",
+            "icon": "no",
+            "lines": [
+              "request kahan se aayi?",
+              "pata nahi"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Token bhi maanga",
+            "icon": "yes",
+            "lines": [
+              "form mein chhupa CSRF token",
+              "SameSite cookie"
+            ],
+            "good": 1
+          }
+        ]
+      },
+      "caption": "Buri site tumhara token padh nahi sakti. GET se kabhi paisa ya data mat badlo."
+    },
+    {
+      "title": "XSS vs CSRF",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Sawaal",
+          "XSS",
+          "CSRF"
+        ],
+        "rows": [
+          [
+            "Kya hota hai",
+            "chor ka code chalta hai",
+            "chor ki request jaati hai"
+          ],
+          [
+            "Bharosa kiska toota",
+            "user ka, site par",
+            "site ka, user par"
+          ],
+          [
+            "Pehla ilaaj",
+            "escape karo",
+            "token, SameSite"
+          ]
+        ]
+      },
+      "caption": "XSS ho toh chor CSRF token bhi padh sakta hai. Isliye dono band karo."
+    },
+    {
+      "title": "Input Validation vs Sanitization",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Validation",
+            "icon": "gate",
+            "lines": [
+              "sahi hai ya nahi?",
+              "galat: wapas bhejo",
+              "umar 1 se 120"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Sanitization",
+            "icon": "clean",
+            "lines": [
+              "saaf karke rakho",
+              "khatarnaak hissa hatao",
+              "HTML se script nikaalo"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Darwaan ticket dekhta hai; safai wala joote saaf karke andar bhejta hai."
+    },
+    {
+      "title": "Kab kaun sa",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Input",
+          "Karo"
+        ],
+        "rows": [
+          [
+            "Umar, phone, tareekh",
+            "validation"
+          ],
+          [
+            "Blog jisme bold chalega",
+            "sanitization, library se"
+          ],
+          [
+            "Search ka shabd",
+            "parameter + escape"
+          ]
+        ]
+      },
+      "caption": "Validation server par zaroor karo. Browser wali jaanch koi bhi hata sakta hai."
+    },
+    {
+      "title": "Blacklist mat banao",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Buri cheezein roko",
+            "icon": "warning",
+            "lines": [
+              "'script' roka",
+              "chor ne naya tareeka dhoondha"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Achhi cheezein chuno",
+            "icon": "yes",
+            "lines": [
+              "sirf 10 digit chalenge",
+              "baaki sab wapas"
+            ],
+            "good": 1
+          }
+        ]
+      },
+      "caption": "Ise allow-list kehte hain."
+    },
+    {
+      "title": "Suraksha yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "gate",
+        "say": "Sawaal mein parameter, screen par escape, form mein token: chor ka khel khatam!",
+        "parts": [
+          [
+            "parameter",
+            "SQL injection band"
+          ],
+          [
+            "escape",
+            "XSS band"
+          ],
+          [
+            "token",
+            "CSRF band"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "SQL injection ka sabse pakka ilaaj?",
+      "options": [
+        "Parameterized query",
+        "Lamba password",
+        "HTTPS lagana"
+      ],
+      "why": "Input kabhi SQL ka hissa nahi banta, sirf data rehta hai."
+    },
+    {
+      "text": "Buri site ne tumhari login cookie ka faayda uthakar bank ko request bheji. Yeh kya hai?",
+      "options": [
+        "CSRF",
+        "XSS",
+        "DNS"
+      ],
+      "why": "Chor ka code bank ke page par nahi chala, sirf request gayi."
+    },
+    {
+      "text": "Comment ko page par dikhane se pehle kya karein?",
+      "options": [
+        "HTML ko escape karke dikhayein",
+        "Comment ko bold kar dein",
+        "Comment ko ulta likh dein"
+      ],
+      "why": "Tab script sirf akshar ban kar dikhegi, chalegi nahi."
+    },
+    {
+      "text": "Umar mein 'abc' aaya aur app ne wapas bheja. Yeh kya tha?",
+      "options": [
+        "Validation",
+        "Sanitization",
+        "Encryption"
+      ],
+      "why": "Validation haan ya naa bolta hai. Sanitization saaf karke rakhta."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. SQL injection: chhed aur ilaaj",
+      "text": "Yeh khilauna database tumhare phone par hai. Chhed dekho, phir band hote dekho.",
+      "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE users (naam TEXT, phone TEXT)\")\ndb.executemany(\"INSERT INTO users VALUES (?, ?)\",\n               [(\"asha\", \"111\"), (\"ravi\", \"222\"), (\"meena\", \"333\")])\n\ndef kachcha(naam):\n    return db.execute(\"SELECT * FROM users WHERE naam = '\" + naam + \"'\").fetchall()\n\ndef pakka(naam):\n    return db.execute(\"SELECT * FROM users WHERE naam = ?\", (naam,)).fetchall()\n\nchaal = \"x' OR '1'='1\"\nprint(\"Aam user, kachcha:\", kachcha(\"asha\"))\nprint(\"Chor, kachcha    :\", kachcha(chaal))\nprint(\"Chor, pakka      :\", pakka(chaal))"
+    },
+    {
+      "id": "c2",
+      "title": "2. XSS aur CSRF ka ilaaj",
+      "text": "Escape se script akshar ban jaati hai. Token ke bina request wapas.",
+      "code": "import html, secrets\n\ncomment = \"Badhiya! <script>chori()</script>\"\nprint(\"Kachcha:\", \"<p>\" + comment + \"</p>\")\nprint(\"Escape :\", \"<p>\" + html.escape(comment) + \"</p>\")\n\nsession = {\"user\": \"asha\", \"csrf\": secrets.token_hex(8)}\n\ndef bhejo_paisa(cookie_hai, token):\n    if not cookie_hai:\n        return \"401 login nahi\"\n    if not secrets.compare_digest(token, session[\"csrf\"]):\n        return \"403 token galat, request roki\"\n    return \"200 paisa bheja\"\n\nprint(\"Asli form :\", bhejo_paisa(True, session[\"csrf\"]))\nprint(\"Buri site :\", bhejo_paisa(True, \"\"))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Form mein umar aayi hai. Validation pakki karo: sirf 1 se 120 tak ki umar chalegi. Sahi umar ka jod answer mein rakho.",
+    "code": "aaya = [\"25\", \"-3\", \"40\", \"abc\", \"230\", \"18\"]\n\ndef sahi(x):\n    return x.isdigit()\n\nanswer = sum(int(x) for x in aaya if sahi(x))\nprint(answer)",
+    "watch": "answer",
+    "solution": "aaya = [\"25\", \"-3\", \"40\", \"abc\", \"230\", \"18\"]\n\ndef sahi(x):\n    return x.isdigit() and 1 <= int(x) <= 120\n\nanswer = sum(int(x) for x in aaya if sahi(x))\nprint(answer)",
+    "hints": [
+      "Number hona kaafi nahi. 230 saal ka insaan bhi number hai! Had bhi jaancho.",
+      "`return x.isdigit() and ___ <= int(x) <= ___`: chhoti aur badi had bharo."
+    ],
+    "success": "25 + 40 + 18 = 83. -3, abc aur 230 darwaze se hi laut gaye.",
+    "tolerance": 0.5,
+    "answer": 83
+  }
+}

@@ -12,7 +12,7 @@
             "icon": "tortoise",
             "lines": [
               "har galti ka hisaab khud",
-              "100 line ka code"
+              "lamba code"
             ],
             "good": -1
           },
@@ -21,7 +21,7 @@
             "icon": "bolt",
             "lines": [
               "galti ka hisaab apne aap",
-              "10 line ka code"
+              "chhota code"
             ],
             "good": 1
           }

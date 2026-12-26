@@ -74,6 +74,8 @@ for f, *a in [
     (lambda a: a.view(2, 6), A), (lambda a: a.T, A), (lambda a: a.unsqueeze(1).expand(-1, 2, -1), A), (lambda a: a[1:, ::2], A),
     (lambda a: a[torch.tensor([0, 0, 2])], A), (lambda a, b: torch.cat([a, b], 1), A, W), (lambda a, b: torch.stack([a, b], 1), A, W),
     (lambda a, b: torch.where(torch.tensor([True, False, True, False]), a, b), A, W), (lambda a: torch.tril(a), A),
+    (lambda a: a.sin() + a.cos(), A), (lambda a: a.cumsum(1), A), (lambda a: 2 ** a, A), (lambda a, b: torch.max(a, b), A, W), (lambda a: F.leaky_relu(a), A),
+    (lambda a: F.binary_cross_entropy(a.sigmoid(), torch.Tensor((W > 1).astype(float))), A), (lambda a: a.sum(axis=0), A),
     (lambda a: a.masked_fill(torch.tensor([True, False, True, False]), 9.0), A),
     (lambda a: torch.softmax(a, 0), A), (lambda a: F.log_softmax(a, 1), A),
     (lambda a: F.cross_entropy(a, torch.tensor([1, 0, 3])), A), (lambda a: F.mse_loss(a, torch.Tensor(W)), A),
@@ -111,6 +113,8 @@ layer(lambda: nn.LayerNorm(3), 4, 3)
 layer(lambda: nn.RNN(3, 2, batch_first=True), 2, 3, 3)
 layer(lambda: nn.LSTM(3, 2, batch_first=True), 2, 3, 3)
 layer(lambda: nn.GRU(3, 2, batch_first=True), 2, 3, 3)
+layer(lambda: nn.LSTM(3, 2, num_layers=2, batch_first=True, bidirectional=True), 2, 3, 3)
+layer(lambda: nn.GRU(3, 2, bidirectional=True), 3, 2, 3)
 layer(lambda: nn.TransformerEncoderLayer(4, 2, 5, 0.0, batch_first=True), 2, 3, 4)
 
 # Numbers printed by real PyTorch (2.14), from the handbook the PyTorch lessons follow.
@@ -178,6 +182,22 @@ f = nn.Linear(2, 2)
 for p in f.parameters(): p.requires_grad = False
 head = nn.Linear(2, 1); torch.nn.MSELoss()(head(f(torch.randn(3, 2))), torch.zeros(3, 1)).backward(); assert f.weight.grad is None and head.weight.grad is not None
 
+w = torch.tensor([1.0, 2.0], requires_grad=True); (w ** 2).sum().backward()
+with torch.no_grad(): w -= 0.1 * w.grad
+assert w.requires_grad and w.grad is not None; w.grad.zero_(); same(w, [0.8, 1.6], "a step written by hand")
+fails(lambda: w.add_(1), RuntimeError, "in-place")
+one = torch.zeros(2); two = one; one += 1; same(two, [1, 1], "+= changes the same numbers")
+same(torch.arange(6).view(2, 3)[:, 0].view(-1, 1), [[0], [3]], "view of a column"); assert torch.Tensor([1, 2]).dtype is torch.float32
+live = net.state_dict(); first = next(net.parameters()); first.data += 1; same(live["0.weight"], first.data, "state_dict is live")
+opt = torch.optim.Adam([{"params": f.parameters()}, {"params": head.parameters(), "lr": 0.5}], lr=0.1); opt.zero_grad(); assert opt.param_groups[1]["lr"] == 0.5
+torch.save({"model": net.state_dict(), "epoch": 3, "opt": opt.state_dict()}, path); back = torch.load(path); assert back["epoch"] == 3; other.load_state_dict(back["model"])
+(head(torch.ones(1, 2)) ** 2).sum().backward(); opt.step(); state = opt.state_dict(); opt.load_state_dict(state); (head(torch.ones(1, 2)) ** 2).sum().backward(); opt.step()
+sch = torch.optim.lr_scheduler.StepLR(opt, 2, 0.1); sch.step(); sch.step(); assert abs(sch.get_last_lr()[1] - 0.05) < 1e-9
+out, (h, c) = nn.LSTM(3, 5, num_layers=2, bidirectional=True, batch_first=True)(torch.randn(4, 6, 3)); assert out.shape == (4, 6, 10) and h.shape == (4, 4, 5)
+same(out[:, -1, :5], h[2].data, "last layer, forwards"); same(out[:, 0, 5:], h[3].data, "last layer, backwards")
+assert repr(torch.relu(torch.tensor([-1., 2.]))) == "tensor([0., 2.])" and (~torch.tensor([True, False]) | torch.tensor([True, False])).all()
+assert [len(s) for s in torch.utils.data.random_split(Rows(), [0.7, 0.3])] == [7, 3]
+fails(lambda: nn.Conv3d(1, 1, 1), AttributeError, "asli PyTorch"); assert not hasattr(torch, "__path__")
 fails(lambda: torch.randn(2, 3) @ torch.randn(2, 3), RuntimeError, "mat1 and mat2 shapes cannot be multiplied (2x3 and 2x3)")
 fails(lambda: torch.randn(2, 3) + torch.randn(2, 4), RuntimeError, "must match the size of tensor b (4) at non-singleton dimension 1")
 fails(lambda: torch.randn(2, 3).view(4, 2), RuntimeError, "is invalid for input of size 6")

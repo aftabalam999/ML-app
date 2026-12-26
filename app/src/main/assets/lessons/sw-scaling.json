@@ -1,0 +1,394 @@
+{
+  "id": 609,
+  "title": "Speed aur scale: CPU, GPU, threads",
+  "cards": [
+    {
+      "title": "Latency vs Throughput",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Latency",
+            "icon": "clock",
+            "lines": [
+              "ek kaam mein kitni der",
+              "ek chai: 3 minute"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Throughput",
+            "icon": "up",
+            "lines": [
+              "ek ghante mein kitne kaam",
+              "60 chai har ghante"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Namoona numbers. Dono alag cheezein hain: ek tez ho sakta hai, doosra nahi."
+    },
+    {
+      "title": "Bike ya bus?",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Gaadi",
+          "Pahunchne ka samay",
+          "Ek chakkar mein"
+        ],
+        "rows": [
+          [
+            "Bike",
+            "20 minute",
+            "2 log"
+          ],
+          [
+            "Bus",
+            "40 minute",
+            "50 log"
+          ]
+        ]
+      },
+      "caption": "Bike ki latency kam, bus ka throughput zyada. Namoona. Aam galti: ek hi number dekh kar 'tez' bolna."
+    },
+    {
+      "title": "Kisko kya chahiye",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Kaam",
+          "Dhyaan do"
+        ],
+        "rows": [
+          [
+            "Video call",
+            "latency"
+          ],
+          [
+            "Game",
+            "latency"
+          ],
+          [
+            "Raat ka bada report",
+            "throughput"
+          ],
+          [
+            "Model ki training",
+            "throughput"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Bheed badhi toh?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Vertical scaling",
+            "icon": "up",
+            "lines": [
+              "wahi machine, badi karo",
+              "aasaan, code wahi",
+              "ek had ke baad band"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Horizontal scaling",
+            "icon": "people",
+            "lines": [
+              "aur machines jodo",
+              "ek giri toh baaki chalein",
+              "load balancer chahiye"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Horizontal vs Vertical Scaling: ek pehelwan ko aur khilao, ya aur log bulao."
+    },
+    {
+      "title": "Kab kaun sa scaling",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Pehle vertical",
+            "icon": "yes",
+            "lines": [
+              "chhota app, jaldi hal",
+              "ek database"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Phir horizontal",
+            "icon": "people",
+            "lines": [
+              "bheed badhti hi jaaye",
+              "band hona mana ho"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Aam galti: login ki jaankari ek server ki memory mein rakhna. Agli request doosre server par gayi toh user bahar."
+    },
+    {
+      "title": "CPU vs GPU",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "CPU",
+            "icon": "teacher",
+            "lines": [
+              "thode, par hoshiyaar core",
+              "alag-alag tarah ke kaam"
+            ],
+            "good": 0
+          },
+          {
+            "title": "GPU",
+            "icon": "people",
+            "lines": [
+              "hazaaron chhote core",
+              "ek hi kaam, bahut data par"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Ek professor aur hazaar bachche: 1000 jod ke sawaal bachche pehle khatam karenge."
+    },
+    {
+      "title": "GPU kab nahi",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "GPU lo",
+            "icon": "yes",
+            "lines": [
+              "neural network, video",
+              "bade tables ka guna"
+            ],
+            "good": 1
+          },
+          {
+            "title": "CPU theek",
+            "icon": "screen",
+            "lines": [
+              "chhota data",
+              "bahut if-else"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Data ko GPU tak bhejne mein bhi samay lagta hai. Chhota kaam CPU par hi pehle ho jaata hai."
+    },
+    {
+      "title": "Multithreading vs Multiprocessing",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Threads",
+            "icon": "people",
+            "lines": [
+              "ek rasoi, kai rasoiye",
+              "memory saanjhi, halke"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Processes",
+            "icon": "home",
+            "lines": [
+              "alag-alag rasoi",
+              "memory alag, bhaari"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Threads mein do log ek hi namakdaani badlein toh gadbad: use race condition kehte hain."
+    },
+    {
+      "title": "Python ka GIL",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "key"
+            ],
+            "join": "",
+            "text": "Rasoi mein ek hi karchhi"
+          },
+          {
+            "icons": [
+              "person"
+            ],
+            "join": "",
+            "text": "Jiske haath, wahi pakaaye"
+          },
+          {
+            "icons": [
+              "clock"
+            ],
+            "join": "",
+            "text": "Intezaar mein karchhi de do"
+          }
+        ]
+      },
+      "caption": "Aam Python mein ek process ke andar ek samay ek hi thread Python code chalata hai."
+    },
+    {
+      "title": "Python mein kya chunein",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Kaam",
+          "Chuno"
+        ],
+        "rows": [
+          [
+            "Internet, file ka intezaar",
+            "threads ya async"
+          ],
+          [
+            "Python ka bhaari hisaab",
+            "multiprocessing"
+          ],
+          [
+            "NumPy ka bada hisaab",
+            "NumPy khud, GIL aksar chhodta hai"
+          ]
+        ],
+        "mark": 1
+      },
+      "caption": "Aam galti: bhaari Python hisaab par 8 threads lagana aur 8 guna speed ki ummeed."
+    },
+    {
+      "title": "2026 mein GIL",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Aam Python",
+            "icon": "lock",
+            "lines": [
+              "GIL hai",
+              "yahi default hai"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Free-threaded build",
+            "icon": "key",
+            "lines": [
+              "GIL band, alag install",
+              "3.14 se officially supported"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Free-threaded Python marzi se lagta hai. Threads sach mein saath chalte hain, par akela thread thoda dheema ho sakta hai aur har library taiyaar nahi."
+    },
+    {
+      "title": "Scale yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "speed",
+        "say": "Bike jaldi, bus zyada; intezaar ho toh thread, hisaab ho toh process!",
+        "parts": [
+          [
+            "bike",
+            "latency"
+          ],
+          [
+            "bus",
+            "throughput"
+          ],
+          [
+            "GIL",
+            "ek samay ek Python thread"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "50 log bus se 40 minute mein pahunche. Bus ka faayda kya hai?",
+      "options": [
+        "Throughput zyada hai",
+        "Latency sabse kam hai",
+        "Petrol lagta hi nahi"
+      ],
+      "why": "Har ek ko der lagi, par ek baar mein bahut log gaye."
+    },
+    {
+      "text": "Horizontal scaling ka matlab?",
+      "options": [
+        "Aur bhi machines saath jodna",
+        "Machine ki RAM badhana",
+        "Server ko leta kar rakhna"
+      ],
+      "why": "RAM ya CPU badhana vertical scaling hai."
+    },
+    {
+      "text": "Aam Python mein bhaari hisaab tez karna hai. Kya lein?",
+      "options": [
+        "Multiprocessing, kyunki har process ka apna GIL hai",
+        "Threads, kyunki GIL unhe ek saath chalne deta hai",
+        "async, kyunki await processor ki speed badhata hai"
+      ],
+      "why": "NumPy bhi achha raasta hai: bhaari kaam C mein hota hai."
+    },
+    {
+      "text": "GPU training mein kyun kaam aata hai?",
+      "options": [
+        "Ek jaisa hisaab bahut saare data par ek saath karta hai",
+        "Internet se naya data dhoondh kar khud hi laata hai",
+        "Python ki galtiyan pakad kar unhe khud theek karta hai"
+      ],
+      "why": "Network mein bade tables ka guna hota hai."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Bike vs bus",
+      "text": "100 log pahunchane hain. Latency aur throughput dono nikaalo.",
+      "code": "from math import ceil\n\ndef safar(naam, log, minute, kul=100):\n    chakkar = ceil(kul / log)\n    # wapas bhi aana hai, aakhri baar nahi\n    samay = chakkar * minute + (chakkar - 1) * minute\n    print(f\"{naam}: pehla banda {minute} min | sab {samay} min\"\n          f\" | {kul / samay * 60:.0f} log per ghanta\")\n\nsafar(\"Bike\", 2, 20)\nsafar(\"Bus \", 50, 40)"
+    },
+    {
+      "id": "c2",
+      "title": "2. Threads, processes aur GIL",
+      "text": "Nakli ghadi: har kaam mein kuch hisaab (CPU) aur kuch intezaar. 4 kaam, 4 core.",
+      "code": "def ek_ek(cpu, ruko, n):\n    return n * (cpu + ruko)\n\ndef threads(cpu, ruko, n):\n    # GIL: hisaab baari-baari, intezaar saath-saath\n    return n * cpu + ruko\n\ndef processes(cpu, ruko, n, shuru=1):\n    # hisaab bhi saath, par process kholne mein samay\n    return cpu + ruko + shuru\n\nfor naam, cpu, ruko in [(\"Download\", 0.1, 5), (\"Hisaab  \", 5, 0)]:\n    print(naam)\n    for f in (ek_ek, threads, processes):\n        print(f\"  {f.__name__:9} {f(cpu, ruko, 4):.1f} second\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Sale mein 1500 requests per second aayengi. Ek server 110 sambhalta hai. Kam se kam kitne servers chahiye?",
+    "code": "requests = 1500\nek_server = 110\nanswer = requests // ek_server\nprint(answer)",
+    "watch": "answer",
+    "solution": "from math import ceil\nrequests = 1500\nek_server = 110\nanswer = ceil(requests / ek_server)\nprint(answer)",
+    "hints": [
+      "Bhaag mein kuch bach gaya. Bachi hui requests ko bhi server chahiye, aur aadha server nahi milta.",
+      "`from math import ceil` lao, phir `answer = ___(requests / ek_server)`: upar wala poora number."
+    ],
+    "success": "13 servers se 1430 hi sambhalti. 14 chahiye, aur asli duniya mein ek-do extra bhi.",
+    "tolerance": 0.5,
+    "answer": 14
+  }
+}

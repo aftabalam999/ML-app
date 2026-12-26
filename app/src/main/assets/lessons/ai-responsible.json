@@ -1,0 +1,443 @@
+{
+  "id": 514,
+  "title": "Zimmedaar AI: XAI, bias, privacy",
+  "cards": [
+    {
+      "title": "Explainable AI (XAI)",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Band dabba",
+            "icon": "lock",
+            "lines": [
+              "'loan nahi milega'",
+              "kyun? pata nahi"
+            ],
+            "good": -1
+          },
+          {
+            "title": "XAI",
+            "icon": "bulb",
+            "lines": [
+              "'kamaai kam, karz zyada'",
+              "wajah saamne"
+            ],
+            "good": 1
+          }
+        ]
+      }
+    },
+    {
+      "title": "Wajah kaise dikhti hai",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "kamaai",
+          "karz",
+          "umar",
+          "shehar"
+        ],
+        "values": [
+          40,
+          35,
+          15,
+          10
+        ],
+        "highlight": 0
+      },
+      "caption": "Namoona. Kis feature ka kitna asar. SHAP, LIME aur permutation importance iske mashhoor tareeke hain."
+    },
+    {
+      "title": "XAI ki had",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Yeh batata hai",
+            "icon": "eye",
+            "lines": [
+              "model ne kya dekha"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Yeh nahi batata",
+            "icon": "warning",
+            "lines": [
+              "duniya mein asli kaaran",
+              "ki faisla sahi hai"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Zaroori faislon mein jahan ho sake, seedha samajh aane wala model lo: chhota tree ya linear."
+    },
+    {
+      "title": "Bias in AI",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "book"
+            ],
+            "join": "",
+            "text": "Data mein sirf shehar ki awaazein"
+          },
+          {
+            "icons": [
+              "brain"
+            ],
+            "join": "",
+            "text": "Model ne wahi seekha"
+          },
+          {
+            "icons": [
+              "no"
+            ],
+            "join": "",
+            "text": "Gaon ki boli par zyada galti"
+          }
+        ]
+      },
+      "caption": "Yeh network wala bias (b) nahi hai. Yahan bias = pakshpaat."
+    },
+    {
+      "title": "Bias kahan se aata hai",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Jagah",
+          "Udaharan"
+        ],
+        "rows": [
+          [
+            "Data",
+            "kuch log bahut kam"
+          ],
+          [
+            "Label",
+            "purane insaani faisle"
+          ],
+          [
+            "Feature",
+            "pincode se samaaj ka andaaza"
+          ],
+          [
+            "Istemaal",
+            "jahan ke liye bana nahi tha"
+          ]
+        ],
+        "mark": 0
+      }
+    },
+    {
+      "title": "Fairness",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Ek hi score dekha",
+            "icon": "warning",
+            "lines": [
+              "kul 90% sahi",
+              "sab theek lagta hai"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Group-wise dekha",
+            "icon": "scale",
+            "lines": [
+              "group A 95%, B 70%",
+              "ab asli baat dikhi"
+            ],
+            "good": 1
+          }
+        ]
+      },
+      "caption": "Namoona. Fairness ki kai paribhasha hain, aur sab ek saath aksar poori nahi hoti. Kaam dekhkar chuno."
+    },
+    {
+      "title": "AI Ethics",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Kya yeh banana chahiye?"
+          },
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "Kise nuksaan ho sakta hai?"
+          },
+          {
+            "icons": [
+              "person"
+            ],
+            "join": "",
+            "text": "Galti ka zimmedaar kaun?"
+          },
+          {
+            "icons": [
+              "mail"
+            ],
+            "join": "",
+            "text": "Shikayat kahan karein?"
+          }
+        ]
+      },
+      "caption": "Kar sakte hain aur karna chahiye, do alag sawaal hain."
+    },
+    {
+      "title": "Data Privacy in AI",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Kadam",
+          "Matlab"
+        ],
+        "rows": [
+          [
+            "Kam lo",
+            "jitna kaam ka, utna hi"
+          ],
+          [
+            "Poochkar lo",
+            "saaf consent"
+          ],
+          [
+            "Chhupao",
+            "naam, number hatao"
+          ],
+          [
+            "Mita do",
+            "kaam khatam, data khatam"
+          ]
+        ],
+        "mark": 0
+      },
+      "caption": "India mein DPDP Act 2023 hai. Kisi ka private data chatbot mein mat chipkao."
+    },
+    {
+      "title": "Naam hataya, phir bhi pakda gaya",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "label"
+            ],
+            "join": "",
+            "text": "Naam nahi, par pincode, umar, naukri hai"
+          },
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "Teeno milao"
+          },
+          {
+            "icons": [
+              "person"
+            ],
+            "join": "",
+            "text": "Insaan mil gaya!"
+          }
+        ]
+      },
+      "caption": "Sirf naam hatana kaafi nahi hota."
+    },
+    {
+      "title": "Federated Learning",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "phone"
+            ],
+            "join": "",
+            "text": "Model phone par aaya"
+          },
+          {
+            "icons": [
+              "brain"
+            ],
+            "join": "",
+            "text": "Wahin data se seekha"
+          },
+          {
+            "icons": [
+              "up"
+            ],
+            "join": "",
+            "text": "Sirf weights ka badlaav bheja"
+          },
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "Server ne sabka ausat liya"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Jaise har dukaan apna khaata ghar rakhe, sirf seekh baante."
+    },
+    {
+      "title": "Sahi ausat: kiske paas kitna data",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "naya w",
+            "sabka model"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "jod(n x w)",
+            "har phone ka n guna w"
+          ],
+          [
+            "/",
+            ""
+          ],
+          [
+            "jod(n)",
+            "kul samples"
+          ]
+        ]
+      },
+      "caption": "Yeh FedAvg hai. Updates se bhi kabhi raaz nikal sakta hai, isliye secure aggregation aur differential privacy jodte hain."
+    },
+    {
+      "title": "Kab federated",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Accha",
+            "icon": "phone",
+            "lines": [
+              "data bheja nahi ja sakta",
+              "bahut saare devices"
+            ],
+            "good": 1
+          },
+          {
+            "title": "Mat lagao",
+            "icon": "shop",
+            "lines": [
+              "data pehle se ek jagah",
+              "bas uljhan badhegi"
+            ],
+            "good": -1
+          }
+        ]
+      }
+    },
+    {
+      "title": "Zimmedaari yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "scale",
+        "say": "Wajah batao, sabko barabar taulo, data ghar par rehne do!",
+        "parts": [
+          [
+            "wajah",
+            "XAI"
+          ],
+          [
+            "taulo",
+            "bias aur fairness"
+          ],
+          [
+            "ghar par",
+            "privacy, federated learning"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "XAI kya deta hai?",
+      "options": [
+        "Faisle ki wajah",
+        "Faisle ki guarantee",
+        "Faisle ki speed"
+      ],
+      "why": "Wajah dikhna aur faisla sahi hona, do alag baatein hain."
+    },
+    {
+      "text": "Kul accuracy 90%. Fairness ke liye aage kya dekhoge?",
+      "options": [
+        "Har group ki accuracy alag-alag",
+        "Sirf sabse bade group ki accuracy",
+        "Model ke kul weights ki ginti"
+      ],
+      "why": "Ausat ke peeche ek group ki takleef chhup jaati hai."
+    },
+    {
+      "text": "Federated learning mein server ke paas kya jaata hai?",
+      "options": [
+        "Model ke badle hue weights",
+        "Har user ki saari photos",
+        "Har user ka naam aur password"
+      ],
+      "why": "Raw data device par hi rehta hai."
+    },
+    {
+      "text": "Data se naam hata diye. Ab?",
+      "options": [
+        "Baaki column se pehchan ho sakti hai",
+        "Data ab poori tarah surakshit hai",
+        "Data ab kisi kaam ka nahi raha"
+      ],
+      "why": "Pincode, umar aur naukri milkar insaan tak pahuncha sakte hain."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Chhota federated learning",
+      "text": "3 phone, har ek ke paas alag data. Data bahar nahi jaata, sirf w jaata hai.",
+      "code": "import numpy as np\nrng = np.random.default_rng(0)\nphones = []\nfor n in (20, 50, 200):                 # kiske paas kitna data\n    x = rng.uniform(0, 1, n)\n    phones.append((x, 3 * x + rng.normal(0, 0.2, n)))   # asli w = 3\n\ndef phone_par_seekho(w, x, y):\n    for _ in range(5):\n        w -= 0.3 * 2 * np.mean((w * x - y) * x)\n    return w\n\nw = 0.0\nfor chakkar in range(1, 6):\n    naye = [phone_par_seekho(w, x, y) for x, y in phones]\n    w = np.average(naye, weights=[len(x) for x, _ in phones])\n    print(\"Chakkar\", chakkar, \"phones:\", np.round(naye, 2), \"-> server:\", round(w, 2))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Fairness aur wajah",
+      "text": "Purane faisle pakshpaati the. Model ne kya seekha?",
+      "code": "n = 2000\nmarks = rng.normal(60, 10, n)\ngaon = rng.integers(0, 2, n)            # 1 = gaon\npurana = marks - 8 * gaon + rng.normal(0, 3, n) > 58    # insaan ne gaon ke 8 kaate\n\nX = np.column_stack([(marks - 60) / 10, gaon, np.ones(n)])\nw = np.linalg.lstsq(X, purana.astype(float), rcond=None)[0]\nhaan = X @ w > 0.5\n\nprint(\"Wajah (weights): marks\", w[0].round(2), \" gaon\", w[1].round(2))\nprint(\"Shehar mein chune:\", round(100 * haan[gaon == 0].mean()), \"%\")\nprint(\"Gaon mein chune:  \", round(100 * haan[gaon == 1].mean()), \"%\")\nprint(\"Marks ka ausat: shehar\", round(marks[gaon == 0].mean()), \" gaon\", round(marks[gaon == 1].mean()))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "3 phones ne apna seekha hua w bheja, aur bataya ki kitne samples se seekha. Server ko FedAvg karna hai: jiske paas zyada data, uski baat ka zyada wazan. Naya w answer mein rakho.",
+    "code": "import numpy as np\nw = np.array([2.0, 4.0, 5.0])\nsamples = np.array([10, 30, 160])\n\nanswer = np.average(w)\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nw = np.array([2.0, 4.0, 5.0])\nsamples = np.array([10, 30, 160])\n\nanswer = np.average(w, weights=samples)\nprint(answer)",
+    "hints": [
+      "Abhi 10 samples wale phone ki baat bhi 160 wale ke barabar gini ja rahi hai.",
+      "`np.average(w, weights=___)`"
+    ],
+    "success": "(2 x 10 + 4 x 30 + 5 x 160) / 200 = 4.7.",
+    "tolerance": 0.05,
+    "answer": 4.7
+  }
+}

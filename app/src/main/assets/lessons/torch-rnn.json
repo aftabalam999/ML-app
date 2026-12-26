@@ -100,23 +100,24 @@
             ""
           ],
           [
-            "naya input",
-            "x"
+            "W1 x",
+            "naya input"
           ],
           [
             "+",
             ""
           ],
           [
-            "purani yaad",
-            "pichhla h"
+            "W2 h",
+            "purani yaad"
           ],
           [
             ")",
             ""
           ]
         ]
-      }
+      },
+      "caption": "W1 aur W2 hi training mein seekhe jaate hain."
     },
     {
       "title": "Kahan kaam aata hai",
@@ -373,7 +374,7 @@
   "challenge": {
     "id": "challenge",
     "title": "Ab tumhari baari",
-    "text": "Ek chhota RNN haath se chalao: yaad 0 se shuru, har step par yaad = 0.5 x yaad + x. Inputs 1, 2, 3, 4 ke baad yaad answer mein rakho.",
+    "text": "Ek chhota RNN haath se chalao. Yaad 0 se shuru. Har step par purani yaad aadhi reh jaati hai, phir naya input usme judta hai. Inputs 1, 2, 3, 4 ke baad yaad answer mein rakho.",
     "code": "x_sab = [1, 2, 3, 4]\nyaad = 0\n\nfor x in x_sab:\n    yaad = x\n\nanswer = yaad\nprint(answer)",
     "watch": "answer",
     "solution": "x_sab = [1, 2, 3, 4]\nyaad = 0\n\nfor x in x_sab:\n    yaad = 0.5 * yaad + x\n\nanswer = yaad\nprint(answer)",

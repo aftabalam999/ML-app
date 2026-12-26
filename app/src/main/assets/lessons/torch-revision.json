@@ -21,7 +21,7 @@
           ],
           [
             "3",
-            "init mein layers, forward mein raasta"
+            "init: layers, forward: raasta"
           ],
           [
             "4",
@@ -41,7 +41,7 @@
           ],
           [
             "8",
-            "CNN photo, RNN line, Transformer dono"
+            "CNN photo, RNN line, aur Transformer"
           ],
           [
             "9",
@@ -94,6 +94,34 @@
               "jaanch se pehle",
               "seedha logits do",
               "dono .to(device)"
+            ],
+            "good": 1
+          }
+        ]
+      }
+    },
+    {
+      "title": "Aur teen galtiyan",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Galti",
+            "icon": "no",
+            "lines": [
+              "data normalize nahi",
+              "lr bahut bada ya chhota",
+              "checkpoint save nahi"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Ilaaj",
+            "icon": "yes",
+            "lines": [
+              "ek scale par lao",
+              "0.001 se shuru, phir badlo",
+              "sabse achha model save"
             ],
             "good": 1
           }
@@ -173,7 +201,7 @@
           ],
           [
             "Attention",
-            "softmax(QK / √d) V"
+            "softmax(QKᵀ / √d) V"
           ]
         ],
         "mark": 1
@@ -399,16 +427,16 @@
   "challenge": {
     "id": "challenge",
     "title": "Ab tumhari baari",
-    "text": "Is training mein teen aam galtiyan hain: zero_grad nahi, softmax do baar, aur jaanch train mode mein. Theek karo. answer mein nayi photos par accuracy (0 se 1) rahegi.",
-    "code": "import torch\nimport torch.nn as nn\n\ntorch.manual_seed(5)\nX = torch.randn(300, 2)\ny = (X[:, 0] > X[:, 1]).long()\nmodel = nn.Sequential(nn.Linear(2, 16), nn.ReLU(), nn.Dropout(0.9), nn.Linear(16, 2), nn.Softmax(dim=1))\nopt = torch.optim.SGD(model.parameters(), lr=1.0)\nfor epoch in range(100):\n    loss = nn.CrossEntropyLoss()(model(X[:200]), y[:200])\n    loss.backward()\n    opt.step()\n\nanswer = (model(X[200:]).argmax(dim=1) == y[200:]).float().mean().item()\nprint(answer)",
+    "text": "Is training mein teen aam galtiyan hain: zero_grad nahi, softmax do baar, aur jaanch train mode mein. Teeno theek karo. answer mein naye data par loss rahega: jitna chhota, utna achha.",
+    "code": "import torch\nimport torch.nn as nn\n\ntorch.manual_seed(5)\nX = torch.randn(300, 2)\ny = (X[:, 0] > X[:, 1]).long()\nmodel = nn.Sequential(nn.Linear(2, 16), nn.ReLU(), nn.Dropout(0.5), nn.Linear(16, 2), nn.Softmax(dim=1))\nopt = torch.optim.SGD(model.parameters(), lr=0.5)\nloss_fn = nn.CrossEntropyLoss()\nfor epoch in range(100):\n    loss_fn(model(X[:200]), y[:200]).backward()\n    opt.step()\n\nanswer = loss_fn(model(X[200:]), y[200:]).item()\nprint(answer)",
     "watch": "answer",
-    "solution": "import torch\nimport torch.nn as nn\n\ntorch.manual_seed(5)\nX = torch.randn(300, 2)\ny = (X[:, 0] > X[:, 1]).long()\nmodel = nn.Sequential(nn.Linear(2, 16), nn.ReLU(), nn.Dropout(0.9), nn.Linear(16, 2))\nopt = torch.optim.SGD(model.parameters(), lr=1.0)\nfor epoch in range(100):\n    opt.zero_grad()\n    loss = nn.CrossEntropyLoss()(model(X[:200]), y[:200])\n    loss.backward()\n    opt.step()\n\nmodel.eval()\nanswer = (model(X[200:]).argmax(dim=1) == y[200:]).float().mean().item()\nprint(answer)",
+    "solution": "import torch\nimport torch.nn as nn\n\ntorch.manual_seed(5)\nX = torch.randn(300, 2)\ny = (X[:, 0] > X[:, 1]).long()\nmodel = nn.Sequential(nn.Linear(2, 16), nn.ReLU(), nn.Dropout(0.5), nn.Linear(16, 2))\nopt = torch.optim.SGD(model.parameters(), lr=0.5)\nloss_fn = nn.CrossEntropyLoss()\nfor epoch in range(100):\n    opt.zero_grad()\n    loss_fn(model(X[:200]), y[:200]).backward()\n    opt.step()\n\nmodel.eval()\nanswer = loss_fn(model(X[200:]), y[200:]).item()\nprint(answer)",
     "hints": [
-      "Teeno galtiyan 'Sabse aam galtiyan' wale card mein hain. Ek line hataani hai, do jodni hain.",
+      "Teeno galtiyan 'Sabse aam galtiyan' wale card mein hain. Ek cheez hataani hai, do line jodni hain.",
       "Model se `nn.Softmax(dim=1)` hatao. Loop ki pehli line `opt.___()`. Answer se theek pehle `model.___()`."
     ],
     "success": "Teeno galtiyan theek! Yahi sawaal interview mein bhi aate hain.",
-    "tolerance": 0.03,
-    "answer": 0.99
+    "tolerance": 0.004,
+    "answer": 0.068407
   }
 }

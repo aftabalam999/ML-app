@@ -1,0 +1,372 @@
+{
+  "id": 502,
+  "title": "Generative AI, LLM aur SLM",
+  "cards": [
+    {
+      "title": "Generative AI kya hai",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Pehchanne wala AI",
+            "icon": "search",
+            "lines": [
+              "photo mein billi hai?",
+              "jawab: haan ya na"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Generative AI",
+            "icon": "bulb",
+            "lines": [
+              "billi ki nayi photo banao",
+              "naya text, photo, awaaz"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Large Language Model (LLM)",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "book"
+            ],
+            "join": "",
+            "text": "Bahut saara text padha"
+          },
+          {
+            "icons": [
+              "puzzle"
+            ],
+            "join": "",
+            "text": "Khel: agla tukda kya hoga?"
+          },
+          {
+            "icons": [
+              "text"
+            ],
+            "join": "",
+            "text": "Ek-ek tukda jodkar jawab"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "LLM ke andar Transformer hota hai, jisme arbon weights ho sakte hain."
+    },
+    {
+      "title": "Agla tukda chuno",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "chai",
+          "kaafi",
+          "paani",
+          "patthar"
+        ],
+        "values": [
+          60,
+          25,
+          14,
+          1
+        ],
+        "highlight": 0
+      },
+      "caption": "Namoona: 'Subah uthkar maine garam ... pi'. Model har tukde ko chance deta hai."
+    },
+    {
+      "title": "Token kya hai",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "shabd",
+            "cells": [
+              "unbelievable"
+            ]
+          },
+          {
+            "name": "tokens",
+            "cells": [
+              "un",
+              "believ",
+              "able"
+            ]
+          }
+        ]
+      },
+      "caption": "Namoona. Har model ka todne ka tareeka alag hota hai. Token kabhi poora shabd, kabhi tukda."
+    },
+    {
+      "title": "Hinglish mehenga kyun pad sakta hai",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Aam English shabd",
+            "icon": "text",
+            "lines": [
+              "aksar 1 token"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Kam dikhne wale shabd",
+            "icon": "puzzle",
+            "lines": [
+              "kai tukde",
+              "zyada token, zyada kharcha"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "API ka bill aur speed, dono tokens se judte hain."
+    },
+    {
+      "title": "Context length",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "table"
+            ],
+            "join": "",
+            "text": "Padhne ki mez: jitna aaye utna hi dikhe"
+          },
+          {
+            "icons": [
+              "list"
+            ],
+            "join": "",
+            "text": "Sawaal, purani baat, file: sab mez par"
+          },
+          {
+            "icons": [
+              "empty"
+            ],
+            "join": "",
+            "text": "Mez se bahar: model ko dikhta nahi"
+          }
+        ]
+      },
+      "caption": "Context length = ek baar mein model kitne tokens dekh sakta hai."
+    },
+    {
+      "title": "Mez kaise bharti hai",
+      "figure": {
+        "type": "split",
+        "rows": [
+          {
+            "label": "mez",
+            "parts": [
+              {
+                "size": 15,
+                "kind": "rest",
+                "text": "niyam"
+              },
+              {
+                "size": 50,
+                "kind": "train",
+                "text": "purani baatein"
+              },
+              {
+                "size": 20,
+                "kind": "test",
+                "text": "sawaal"
+              },
+              {
+                "size": 15,
+                "kind": "rest",
+                "text": "jawab"
+              }
+            ]
+          }
+        ]
+      },
+      "caption": "Namoona. Aam taur par jawab ki jagah bhi isi mein se jaati hai."
+    },
+    {
+      "title": "Small Language Model (SLM)",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "LLM",
+            "icon": "machine",
+            "lines": [
+              "har tarah ke sawaal",
+              "badi machine, zyada kharcha"
+            ],
+            "good": 0
+          },
+          {
+            "title": "SLM",
+            "icon": "phone",
+            "lines": [
+              "kam weights",
+              "chhota kaam, sasta aur tez"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "SLM ki koi pakki had nahi. Aam taur par kuch arab weights ya usse kam."
+    },
+    {
+      "title": "LLM ya SLM: kab kya",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Kaam",
+          "Chuno"
+        ],
+        "rows": [
+          [
+            "SMS ko 3 hisson mein baantna",
+            "SLM"
+          ],
+          [
+            "Bina internet ka helper",
+            "SLM"
+          ],
+          [
+            "Lambi, uljhi soch",
+            "LLM"
+          ],
+          [
+            "Har vishay ke sawaal",
+            "LLM"
+          ]
+        ],
+        "mark": 0
+      }
+    },
+    {
+      "title": "Aam galtiyan",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "search",
+              "no"
+            ],
+            "join": "arrow",
+            "text": "LLM ko Google samajhna"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Har jawab ko sach maan lena"
+          },
+          {
+            "icons": [
+              "clock"
+            ],
+            "join": "",
+            "text": "Aaj ki khabar bina search ke poochna"
+          }
+        ]
+      },
+      "caption": "Model ki training kisi tareekh par ruk gayi thi. Taaza baat use batani padti hai."
+    },
+    {
+      "title": "LLM yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "puzzle",
+        "say": "Token jodo, line banao; mez bhare toh purana hatao!",
+        "parts": [
+          [
+            "token",
+            "text ka tukda"
+          ],
+          [
+            "mez",
+            "context length"
+          ],
+          [
+            "LLM, SLM",
+            "bada dimaag, chhota tez helper"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "LLM jawab kaise banata hai?",
+      "options": [
+        "Ek-ek token chunkar, jodte hue",
+        "Pura jawab file se copy karke",
+        "Google ka pehla link kholkar"
+      ],
+      "why": "Har baar agla token chunta hai, phir use jodkar aage badhta hai."
+    },
+    {
+      "text": "Context length kya batata hai?",
+      "options": [
+        "Ek baar mein kitne tokens dikhenge",
+        "Model ki training mein kitne saal lage",
+        "Model kitni bhashayein bol sakta hai"
+      ],
+      "why": "Yeh padhne ki mez hai. Jo mez par nahi, woh dikhta nahi."
+    },
+    {
+      "text": "Bina internet wale phone par SMS chhaantne hain. Pehle kya aazmaoge?",
+      "options": [
+        "Chhota SLM",
+        "Sabse bada LLM",
+        "Photo wala AI"
+      ],
+      "why": "Chhota, tay kaam aur phone ki kam memory: SLM theek baithta hai."
+    },
+    {
+      "text": "Inme se Generative AI ka kaam kaunsa hai?",
+      "options": [
+        "Bachchon ki nayi kahani likhna",
+        "Mail ko spam batana",
+        "Ghar ka daam batana"
+      ],
+      "why": "Naya content banana generative hai. Baaki do faisla ya number dete hain."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Chhota sa next-token model",
+      "text": "Sirf pichhla shabd dekhta hai, isliye kabhi-kabhi grammar bhi bigaad deta hai.",
+      "code": "import random\nfrom collections import defaultdict\nrandom.seed(1)\ntext = (\"main subah chai peeta hoon . main shaam ko chai peeta hoon . \"\n        \"dost subah doodh peeta hai . main subah doodh peeta hoon .\")\ntokens = text.split()\nagla = defaultdict(list)\nfor a, b in zip(tokens, tokens[1:]):\n    agla[a].append(b)\n\nprint(\"'subah' ke baad:\", agla[\"subah\"])\nline = [\"main\"]\nwhile line[-1] != \".\" and len(line) < 12:\n    line.append(random.choice(agla[line[-1]]))\nprint(\"Naya vaakya:\", \" \".join(line))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Mez bhar gayi",
+      "text": "Naam shuru mein bataya tha. Mez chhoti ho toh model bhool jaata hai.",
+      "code": "baat = \"mera naam Asha hai . mujhe cricket pasand hai . aaj garmi hai . mera naam kya hai ?\".split()\n\ndef model(dikha):                       # sirf wahi dekhta hai jo mez par hai\n    for a, b, c in zip(dikha, dikha[1:], dikha[2:]):\n        if a == \"naam\" and c == \"hai\" and b != \"kya\":\n            return b\n    return \"pata nahi, naam mez se gir gaya\"\n\nprint(\"Kul tokens:\", len(baat))\nfor context in (8, 12, 20):\n    print(\"context\", context, \"->\", model(baat[-context:]))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Context length 1000 tokens hai. Niyam 150 leta hai, aur jawab ke liye 200 khaali rakhne hain. Har purana message 60 ka hai. Zyada se zyada kitne poore purane messages rakh sakte ho? Ginti answer mein rakho.",
+    "code": "context = 1000\nniyam = 150\njawab = 200\nek_message = 60\n\nkhaali = context - niyam\nanswer = khaali // ek_message\nprint(answer)",
+    "watch": "answer",
+    "solution": "context = 1000\nniyam = 150\njawab = 200\nek_message = 60\n\nkhaali = context - niyam - jawab\nanswer = khaali // ek_message\nprint(answer)",
+    "hints": [
+      "Model ka jawab bhi usi mez par likha jaata hai. Uski jagah pehle se bachani padti hai.",
+      "`khaali` mein ek cheez aur ghatao: `context - niyam - ___`."
+    ],
+    "success": "650 // 60 = 10 messages. Jawab ki jagah bhoolte toh likhte-likhte mez bhar jaati.",
+    "tolerance": 0.5,
+    "answer": 10
+  }
+}

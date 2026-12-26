@@ -119,7 +119,7 @@
           }
         ]
       },
-      "caption": "Baayein roshni, daayein andhera: khadi kinara dhoondhne wala filter."
+      "caption": "Baayein bade number, daayein chhote: khada kinara dhoondhne wala filter."
     },
     {
       "title": "Ek jagah ka hisaab",
@@ -482,7 +482,7 @@
     "watch": "answer",
     "solution": "import torch\nimport torch.nn as nn\n\nphoto = torch.randn(1, 3, 64, 64)\nconv = nn.Conv2d(3, 16, 5, stride=2, padding=2)\nout = conv(photo)\nanswer = out.shape[-1]\nprint(out.shape)",
     "hints": [
-      "Pehle formula se socho: (64 - 5 + 4) / 2 + 1, neeche ki taraf gol karke. Phir layer mein do settings jodo.",
+      "Stride aur padding abhi likhe hi nahi, isliye 1 aur 0 maane ja rahe hain. Task mein kya likha hai?",
       "`nn.Conv2d(3, 16, 5, ...)` mein do naam wali settings: `stride=___` aur `padding=___`."
     ],
     "success": "(64 - 5 + 4) / 2 = 31.5, neeche gol 31, +1 = 32. Stride 2 ne photo aadhi kar di.",

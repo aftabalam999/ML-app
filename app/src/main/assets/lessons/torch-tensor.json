@@ -229,6 +229,33 @@
       }
     },
     {
+      "title": "NumPy array ya tensor?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "NumPy array",
+            "icon": "table",
+            "lines": [
+              "numbers ka dabba",
+              "sirf CPU"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Tensor",
+            "icon": "bolt",
+            "lines": [
+              "wahi dabba",
+              "GPU par bhi",
+              "gradient bhi"
+            ],
+            "good": 1
+          }
+        ]
+      }
+    },
+    {
       "title": "Number ka type",
       "figure": {
         "type": "compare",

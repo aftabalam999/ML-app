@@ -1,0 +1,481 @@
+{
+  "id": 509,
+  "title": "Transformer, multimodal AI, vision aur OCR",
+  "cards": [
+    {
+      "title": "Transformer Architecture: LLM ka engine",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Tokens",
+          "Embedding + jagah",
+          "Attention",
+          "Chhota network",
+          "Agla token"
+        ]
+      },
+      "caption": "Attention aur chhota network wala block kai baar dohraya jaata hai."
+    },
+    {
+      "title": "Attention ek nazar mein",
+      "figure": {
+        "type": "heat",
+        "headers": [
+          "Asha",
+          "ne",
+          "chai",
+          "pi",
+          "woh"
+        ],
+        "rows": [
+          {
+            "name": "woh",
+            "values": [
+              0.7,
+              0.05,
+              0.1,
+              0.05,
+              0.1
+            ]
+          }
+        ]
+      },
+      "caption": "Namoona. 'woh' ne sabse zyada 'Asha' ko dekha. Gehraai: PyTorch aur Deep Learning track."
+    },
+    {
+      "title": "LLM aage nahi jhaankta",
+      "figure": {
+        "type": "heat",
+        "headers": [
+          "main",
+          "chai",
+          "peeta",
+          "hoon"
+        ],
+        "rows": [
+          {
+            "name": "main",
+            "values": [
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "chai",
+            "values": [
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "peeta",
+            "values": [
+              1,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "hoon",
+            "values": [
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "caption": "Causal mask: har token sirf khud ko aur pichhle tokens ko dekhta hai. Exam mein agla panna dhaka hua."
+    },
+    {
+      "title": "Encoder ya decoder",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Encoder (BERT)",
+            "icon": "search",
+            "lines": [
+              "poora vaakya ek saath",
+              "samajhna, embedding"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Decoder (GPT jaise)",
+            "icon": "text",
+            "lines": [
+              "sirf peeche dekhe",
+              "likhna"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Aaj ke zyada-tar chat LLM decoder-only hain."
+    },
+    {
+      "title": "Multimodal AI",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "text"
+            ],
+            "join": "",
+            "text": "Text"
+          },
+          {
+            "icons": [
+              "eye"
+            ],
+            "join": "",
+            "text": "Photo"
+          },
+          {
+            "icons": [
+              "wave"
+            ],
+            "join": "",
+            "text": "Awaaz"
+          },
+          {
+            "icons": [
+              "robot"
+            ],
+            "join": "",
+            "text": "Ek hi model sab samjhe"
+          }
+        ]
+      },
+      "caption": "Modality = jaankari ka roop. Multimodal model ek se zyada roop leta ya deta hai."
+    },
+    {
+      "title": "Photo token kaise bane",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "eye"
+            ],
+            "join": "",
+            "text": "Photo lo"
+          },
+          {
+            "icons": [
+              "scissors"
+            ],
+            "join": "",
+            "text": "Chhote chaukor tukde kaato"
+          },
+          {
+            "icons": [
+              "number"
+            ],
+            "join": "",
+            "text": "Har tukda ek embedding"
+          },
+          {
+            "icons": [
+              "brain"
+            ],
+            "join": "",
+            "text": "Transformer ko do"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Vision Transformer: 224 x 224 photo, 16 ka tukda: 14 x 14 = 196 tukde."
+    },
+    {
+      "title": "Computer Vision",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Kaam",
+          "Sawaal"
+        ],
+        "rows": [
+          [
+            "Classification",
+            "photo mein kya hai?"
+          ],
+          [
+            "Detection",
+            "kahan hai? dabba banao"
+          ],
+          [
+            "Segmentation",
+            "kaunsa pixel kiska?"
+          ],
+          [
+            "OCR",
+            "kya likha hai?"
+          ]
+        ],
+        "mark": 0
+      }
+    },
+    {
+      "title": "Machine photo aise dekhti hai",
+      "figure": {
+        "type": "pixels",
+        "photos": [
+          {
+            "name": "L",
+            "rows": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "name": "T",
+            "rows": [
+              [
+                1,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          }
+        ],
+        "top": 1
+      },
+      "caption": "Photo bas numbers ki table hai: yahan 1 likha hua pixel, 0 khaali."
+    },
+    {
+      "title": "OCR kya hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "eye",
+              "text"
+            ],
+            "join": "arrow",
+            "text": "Bill ki photo se likha hua text"
+          },
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "Likhai kahan hai, dhoondo"
+          },
+          {
+            "icons": [
+              "text"
+            ],
+            "join": "",
+            "text": "Akshar pehchano"
+          },
+          {
+            "icons": [
+              "exam"
+            ],
+            "join": "",
+            "text": "Kul jod milakar jaancho"
+          }
+        ]
+      },
+      "caption": "Optical Character Recognition."
+    },
+    {
+      "title": "OCR ya multimodal LLM?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Aam OCR",
+            "icon": "text",
+            "lines": [
+              "text aur uski jagah",
+              "sasta, tez"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Multimodal LLM",
+            "icon": "brain",
+            "lines": [
+              "matlab bhi samjhe",
+              "kabhi text bana bhi de"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Paise wale number dono mein jaancho: 8 aur 3 aasaani se badal jaate hain."
+    },
+    {
+      "title": "Aam galtiyan",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "eye"
+            ],
+            "join": "",
+            "text": "Dhundhli, tedhi photo dena"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Photo ke andar likha hukm maan lena"
+          },
+          {
+            "icons": [
+              "table"
+            ],
+            "join": "",
+            "text": "Chhote kaam par bada model"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Yeh yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "eye",
+        "say": "Peeche dekho, agla likho; photo kaato, akshar seekho!",
+        "parts": [
+          [
+            "peeche dekho",
+            "causal mask"
+          ],
+          [
+            "photo kaato",
+            "patch = photo ka token"
+          ],
+          [
+            "akshar",
+            "OCR"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Causal mask kya rokta hai?",
+      "options": [
+        "Aage ke tokens dekhna",
+        "Pichhle tokens dekhna",
+        "Lambe shabd likhna"
+      ],
+      "why": "Warna training mein model agla jawab hi dekh leta."
+    },
+    {
+      "text": "Photo mein har gaadi kahan hai, dabba banana hai. Kaunsa kaam?",
+      "options": [
+        "Object detection",
+        "Classification",
+        "Speech recognition"
+      ],
+      "why": "Classification sirf batata hai kya hai, jagah nahi."
+    },
+    {
+      "text": "OCR kis kaam ke liye hai?",
+      "options": [
+        "Photo se text nikaalna",
+        "Text se photo banana",
+        "Photo ka rang badalna"
+      ],
+      "why": "Jaise bill ya form ki photo padhna."
+    },
+    {
+      "text": "Kaunsa kaam multimodal AI ka hai?",
+      "options": [
+        "Photo dekhkar text mein jawab",
+        "Text ka lamba text banana",
+        "Table se ghar ka daam batana"
+      ],
+      "why": "Photo aur text, do roop ek saath."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Aage mat jhaanko",
+      "text": "Mask ke baad har row ka jod 1 rehta hai, aur aage sab 0.",
+      "code": "import numpy as np\nrng = np.random.default_rng(0)\ntokens = [\"main\", \"chai\", \"peeta\", \"hoon\"]\nscore = rng.normal(size=(4, 4))\nmask = np.triu(np.ones((4, 4)), 1).astype(bool)   # aage wale\nscore[mask] = -np.inf\nw = np.exp(score)\nw /= w.sum(axis=1, keepdims=True)\nfor t, row in zip(tokens, w):\n    print(t.ljust(6), row.round(2), \"jod\", round(row.sum(), 2))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Chhota OCR",
+      "text": "Dhabbe wali photo ko 4 akshar ke dhaanche se milao.",
+      "code": "akshar = {\"L\": \"100 100 100 100 111\", \"T\": \"111 010 010 010 010\",\n          \"I\": \"010 010 010 010 010\", \"O\": \"111 101 101 101 111\"}\ntable = {k: np.array([[int(c) for c in r] for r in v.split()]) for k, v in akshar.items()}\n\ndef padho(photo):\n    return max(table, key=lambda k: (table[k] == photo).sum())\n\nprint(\"Saaf:\", \"\".join(padho(table[k]) for k in \"TOIL\"))\nfor dhabbe in (1, 3, 6):\n    sahi = 0\n    for _ in range(100):\n        k = rng.choice(list(table))\n        photo = table[k].copy().ravel()\n        photo[rng.choice(15, dhabbe, replace=False)] ^= 1\n        sahi += padho(photo.reshape(5, 3)) == k\n    print(dhabbe, \"pixel ulte:\", sahi, \"/ 100 sahi\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Photo 336 x 336 pixels ki hai. Vision Transformer 14 x 14 pixel ke chaukor tukde kaatta hai. Kul kitne tukde (tokens) banenge? answer mein rakho.",
+    "code": "photo = 336\ntukda = 14\n\nek_side = photo // tukda\nanswer = ek_side\nprint(answer)",
+    "watch": "answer",
+    "solution": "photo = 336\ntukda = 14\n\nek_side = photo // tukda\nanswer = ek_side * ek_side\nprint(answer)",
+    "hints": [
+      "Abhi sirf ek row ke tukde gine hain. Photo mein upar se neeche bhi rows hain.",
+      "Tukde = row x column: `ek_side * ___`."
+    ],
+    "success": "24 x 24 = 576 tokens. Isliye badi photo mehengi padti hai.",
+    "tolerance": 0.5,
+    "answer": 576
+  }
+}

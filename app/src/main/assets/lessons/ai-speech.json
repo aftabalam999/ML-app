@@ -1,0 +1,408 @@
+{
+  "id": 511,
+  "title": "Awaaz ka AI: STT, TTS aur STS",
+  "cards": [
+    {
+      "title": "STT vs TTS vs STS",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Naam",
+          "Andar",
+          "Bahar"
+        ],
+        "rows": [
+          [
+            "STT (speech to text)",
+            "awaaz",
+            "text"
+          ],
+          [
+            "TTS (text to speech)",
+            "text",
+            "awaaz"
+          ],
+          [
+            "STS (speech to speech)",
+            "awaaz",
+            "awaaz"
+          ]
+        ],
+        "mark": 0
+      },
+      "caption": "STT: bolkar likhwana. TTS: station ki announcement. STS: call par seedhi baat."
+    },
+    {
+      "title": "Speech Recognition",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "wave"
+            ],
+            "join": "",
+            "text": "Awaaz ki lehar"
+          },
+          {
+            "icons": [
+              "chart"
+            ],
+            "join": "",
+            "text": "Chhote tukdon ka spectrogram"
+          },
+          {
+            "icons": [
+              "brain"
+            ],
+            "join": "",
+            "text": "Model pehchane"
+          },
+          {
+            "icons": [
+              "text"
+            ],
+            "join": "",
+            "text": "Likha hua text"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Speech recognition = STT, ise ASR bhi kehte hain. KAUN bol raha hai, woh speaker recognition hai."
+    },
+    {
+      "title": "Awaaz numbers kaise banti hai",
+      "figure": {
+        "type": "lines",
+        "x": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "curves": [
+          {
+            "name": "awaaz",
+            "y": [
+              0,
+              0.5,
+              0.87,
+              1,
+              0.87,
+              0.5,
+              0,
+              -0.5,
+              -0.87,
+              -1,
+              -0.87,
+              -0.5,
+              0
+            ]
+          }
+        ],
+        "xLabel": "samay",
+        "yLabel": "hawa ka dabaav"
+      },
+      "caption": "Speech mein aksar 1 second mein 16000 baar naapte hain (16 kHz)."
+    },
+    {
+      "title": "STT ki galti: WER",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "WER",
+            "word error rate"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "S + D + I",
+            "badle, chhoote, faltu shabd"
+          ],
+          [
+            "/",
+            ""
+          ],
+          [
+            "N",
+            "sahi text ke kul shabd"
+          ]
+        ]
+      },
+      "caption": "Kam WER accha. Apne ilaake ki boli aur shor mein khud naapo."
+    },
+    {
+      "title": "Speech-to-Speech Models",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Teen kadam",
+            "icon": "link",
+            "lines": [
+              "STT, phir LLM, phir TTS",
+              "text beech mein dikhta hai"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Seedha STS model",
+            "icon": "wave",
+            "lines": [
+              "awaaz se awaaz",
+              "lehja, hansi bach sakti hai"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Jaanch aur record chahiye: teen kadam aasaan. Sehaj baatcheet chahiye: seedha model aazmao."
+    },
+    {
+      "title": "Speech Alignment",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "awaaz",
+            "cells": [
+              "namaste",
+              "aap",
+              "kaise",
+              "ho"
+            ],
+            "tops": [
+              "0.0 s",
+              "0.6 s",
+              "0.9 s",
+              "1.3 s"
+            ]
+          }
+        ]
+      },
+      "caption": "Namoona. Kaunsa shabd kis second par bola gaya. Karaoke aur subtitle isi se chalte hain."
+    },
+    {
+      "title": "Audio Streaming",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Poori file",
+            "icon": "tortoise",
+            "lines": [
+              "tanker bharne ka intezaar",
+              "phir sab ek saath"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Streaming",
+            "icon": "well",
+            "lines": [
+              "nal se paani jaisa",
+              "aata jaaye, chalta jaaye"
+            ],
+            "good": 1
+          }
+        ]
+      }
+    },
+    {
+      "title": "Buffer: thoda bachakar rakho",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "wave"
+            ],
+            "join": "",
+            "text": "Packets kabhi der se aate hain"
+          },
+          {
+            "icons": [
+              "box"
+            ],
+            "join": "",
+            "text": "Thode jama karke chalao"
+          },
+          {
+            "icons": [
+              "clock"
+            ],
+            "join": "",
+            "text": "Zyada jama: der bhi zyada"
+          }
+        ]
+      },
+      "caption": "Buffer chhota: awaaz katti hai. Buffer bada: jawab der se."
+    },
+    {
+      "title": "Real-Time Voice Processing",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Mic",
+          "20 ms ke tukde",
+          "Jaanch, STT",
+          "LLM",
+          "TTS",
+          "Speaker"
+        ]
+      },
+      "caption": "Har tukda apne samay ke andar nipatna chahiye, warna qataar lambi hoti jaayegi."
+    },
+    {
+      "title": "Der kahan lagti hai",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "chup hone ka pata",
+          "STT",
+          "LLM",
+          "TTS"
+        ],
+        "values": [
+          300,
+          150,
+          350,
+          120
+        ],
+        "highlight": 2
+      },
+      "caption": "Namoona, ms mein. Ilaaj: har hissa stream karo, poore jawab ka intezaar mat karo."
+    },
+    {
+      "title": "Aam galtiyan",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "ruler"
+            ],
+            "join": "",
+            "text": "44.1 kHz ki file 16 kHz wale model ko"
+          },
+          {
+            "icons": [
+              "text"
+            ],
+            "join": "",
+            "text": "Sirf saaf English par jaanch"
+          },
+          {
+            "icons": [
+              "clock"
+            ],
+            "join": "",
+            "text": "Poora LLM jawab banne tak chup"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Awaaz yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "wave",
+        "say": "Suno toh likho, padho toh bolo; nal kholo, tanker mat dhoondo!",
+        "parts": [
+          [
+            "suno, likho",
+            "STT"
+          ],
+          [
+            "padho, bolo",
+            "TTS"
+          ],
+          [
+            "nal",
+            "streaming"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Railway station par likhe text ko awaaz mein bolna. Yeh kya hai?",
+      "options": [
+        "TTS",
+        "STT",
+        "STS"
+      ],
+      "why": "Text se awaaz: text to speech."
+    },
+    {
+      "text": "Speech alignment kya batata hai?",
+      "options": [
+        "Kaunsa shabd kis samay bola gaya",
+        "Bolne wala khush tha ya udaas",
+        "Mic kitni door rakha hua tha"
+      ],
+      "why": "Subtitle aur karaoke isi se bante hain."
+    },
+    {
+      "text": "Sahi text 10 shabd ka. 1 shabd badla, 1 chhoota. WER kitne percent?",
+      "options": [
+        "20",
+        "10",
+        "80"
+      ],
+      "why": "(1 + 1 + 0) / 10.",
+      "check": "(1 + 1 + 0) * 100 // 10"
+    },
+    {
+      "text": "Streaming mein buffer bahut chhota ho toh?",
+      "options": [
+        "Awaaz beech-beech mein kat jaati hai",
+        "Awaaz ulti chalne lagti hai",
+        "File ka size badh jaata hai"
+      ],
+      "why": "Der se aaya packet, aur bajane ko kuch bacha nahi."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Frame se shabd aur samay",
+      "text": "Model har tukde par ek akshar bolta hai, '_' matlab kuch nahi. Dohraav hatao, samay nikaalo. Do 'a' ke beech '_' na ho toh ek hi gina jaata hai.",
+      "code": "frames = \"__nnaa_mm_aa_sss_tte___aa_aa_pp_\"\nek_frame = 0.04                         # second\n\nakshar, samay, pichhla = [], [], \"_\"\nfor i, f in enumerate(frames):\n    if f != \"_\" and f != pichhla:       # naya akshar\n        akshar.append(f)\n        samay.append(i * ek_frame)\n    pichhla = f\n\ntext = \"\".join(akshar)\nprint(\"Text:\", text)\nfor shabd in (\"namaste\", \"aap\"):\n    i = text.find(shabd)\n    ant = i + len(shabd) - 1\n    print(shabd, \"shuru:\", round(samay[i], 2), \"s, aakhri akshar:\", round(samay[ant], 2), \"s\")"
+    },
+    {
+      "id": "c2",
+      "title": "2. Buffer ka khel",
+      "text": "Har 20 ms par ek packet bajna hai, par network hilta hai.",
+      "code": "import random\nrandom.seed(4)\naaya = [i * 20 + random.choice([5, 15, 35, 55]) for i in range(50)]   # ms\n\nfor buffer in (0, 20, 40, 60):\n    kata = sum(a > i * 20 + buffer for i, a in enumerate(aaya))\n    print(f\"buffer {buffer:2} ms: {kata:2} / 50 packets der se, awaaz kati\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Mic 16000 baar har second naapta hai, aur har naap 2 bytes leta hai. 20 ms ke ek packet mein kitne bytes honge? answer mein rakho.",
+    "code": "rate = 16000\nsecond = 0.020\nbytes_har_naap = 2\n\nanswer = rate * second\nprint(answer)",
+    "watch": "answer",
+    "solution": "rate = 16000\nsecond = 0.020\nbytes_har_naap = 2\n\nanswer = rate * second * bytes_har_naap\nprint(answer)",
+    "hints": [
+      "Abhi sirf yeh pata chala ki packet mein kitni naap hain. Har naap ki jagah bhi gino.",
+      "`answer = rate * second * ___`"
+    ],
+    "success": "320 naap x 2 bytes = 640 bytes. Itne chhote packets se awaaz behti rehti hai.",
+    "tolerance": 0.5,
+    "answer": 640
+  }
+}

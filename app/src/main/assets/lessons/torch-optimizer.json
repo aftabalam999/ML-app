@@ -162,7 +162,7 @@
             "icon": "speed",
             "lines": [
               "pichhla josh bhi saath",
-              "gaddhe mein nahi atakta"
+              "gaddhe mein kam atakta"
             ],
             "good": 0
           }
@@ -256,7 +256,8 @@
             "good": 1
           }
         ]
-      }
+      },
+      "caption": "Kitaabon mein iska naam L2 regularization bhi milega. Jaise weight_decay=1e-4."
     },
     {
       "title": "Epoch, batch, iteration",

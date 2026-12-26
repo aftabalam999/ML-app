@@ -306,7 +306,7 @@
           ],
           [
             "nn.BatchNorm1d",
-            "numbers ko sambhaalna"
+            "numbers ek scale par laana"
           ],
           [
             "nn.MaxPool2d",

@@ -76,7 +76,7 @@
           "loss = y x y = 49"
         ]
       },
-      "caption": "Ise computational graph kehte hain. PyTorch har kadam likhta jaata hai."
+      "caption": "Ise computational graph kehte hain. PyTorch har kadam likhta jaata hai. Interview mein ise DAG bhi bolte hain: teer sirf aage, koi gol chakkar nahi."
     },
     {
       "title": "Ulta safar",
@@ -85,12 +85,10 @@
         "steps": [
           "loss = 49",
           "y ka gradient 14",
-          "w: 14 x 2 = 28",
-          "x: 14 x 3 = 42",
-          "b: 14 x 1 = 14"
+          "w 28, x 42, b 14"
         ]
       },
-      "caption": "backward() naksha ulta chalta hai."
+      "caption": "backward() naksha ulta chalta hai. y se teen raaste: 14 x 2, 14 x 3 aur 14 x 1."
     },
     {
       "title": "Chain rule: chain mein guna",
@@ -304,7 +302,7 @@
     {
       "id": "c1",
       "title": "1. Aage, phir peeche",
-      "text": "Handbook wala hisaab: 42, 28 aur 14 dekho.",
+      "text": "Card wala hisaab: 42, 28 aur 14 dekho.",
       "code": "import torch\n\nx = torch.tensor(2.0, requires_grad=True)\nw = torch.tensor(3.0, requires_grad=True)\nb = torch.tensor(1.0, requires_grad=True)\n\ny = w * x + b\nloss = y ** 2\nloss.backward()\nprint(\"y =\", y.item(), \" loss =\", loss.item())\nprint(\"x.grad =\", x.grad.item())\nprint(\"w.grad =\", w.grad.item())\nprint(\"b.grad =\", b.grad.item())"
     },
     {

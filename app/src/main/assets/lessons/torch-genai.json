@@ -198,6 +198,35 @@
       }
     },
     {
+      "title": "Chhota GPT ka dhaancha",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "self.emb = nn.Embedding(vocab, 128)",
+            "token → numbers"
+          ],
+          [
+            "self.pos = nn.Parameter(torch.randn(1, 512, 128))",
+            "position, khud seekhega"
+          ],
+          [
+            "self.body = nn.TransformerEncoder(layer, num_layers=4)",
+            "attention ke 4 block"
+          ],
+          [
+            "self.fc = nn.Linear(128, vocab)",
+            "agla token"
+          ],
+          [
+            "mask = torch.triu(torch.ones(n, n), 1).bool()",
+            "aage ka token mat dekho"
+          ]
+        ]
+      },
+      "caption": "Mask zaroori hai: bina iske model agla token dekhkar nakal kar lega."
+    },
+    {
       "title": "Temperature",
       "figure": {
         "type": "bars",

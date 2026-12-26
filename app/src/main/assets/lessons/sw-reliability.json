@@ -1,0 +1,444 @@
+{
+  "id": 610,
+  "title": "Logs, monitoring aur na girne wale system",
+  "cards": [
+    {
+      "title": "Logging vs Monitoring",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Logging",
+            "icon": "note",
+            "lines": [
+              "diary: kya hua, kab hua",
+              "baad mein wajah dhoondho"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Monitoring",
+            "icon": "chart",
+            "lines": [
+              "bukhaar ka thermometer",
+              "abhi sab theek hai?"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Monitoring bolta hai 'gadbad hai', logs batate hain 'kyun'."
+    },
+    {
+      "title": "Achha log kaisa ho",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Bekaar",
+            "icon": "no",
+            "lines": [
+              "error aaya"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Kaam ka",
+            "icon": "yes",
+            "lines": [
+              "samay, level, order id",
+              "payment timeout 30s"
+            ],
+            "good": 1
+          }
+        ]
+      },
+      "caption": "Aam galti: password ya card number log mein likh dena. Kabhi nahi."
+    },
+    {
+      "title": "Log ke level",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Level",
+          "Kab"
+        ],
+        "rows": [
+          [
+            "DEBUG",
+            "banate waqt ki baarikiyan"
+          ],
+          [
+            "INFO",
+            "order bana"
+          ],
+          [
+            "WARNING",
+            "dobara koshish karni padi"
+          ],
+          [
+            "ERROR",
+            "kaam nahi hua"
+          ]
+        ],
+        "mark": 3
+      },
+      "caption": "Python mein iske liye logging library hai."
+    },
+    {
+      "title": "Kya naapein",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "clock"
+            ],
+            "join": "",
+            "text": "Latency: kitni der"
+          },
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "Traffic: kitni requests"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Errors: kitni fail"
+          },
+          {
+            "icons": [
+              "scale"
+            ],
+            "join": "",
+            "text": "Saturation: kitna bhara"
+          }
+        ]
+      },
+      "caption": "Inhe four golden signals kehte hain. Aam galti: itne alert ki koi dekhe hi nahi."
+    },
+    {
+      "title": "Fault Tolerance",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "car"
+            ],
+            "join": "",
+            "text": "Ek tyre puncture"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Stepney lagao"
+          },
+          {
+            "icons": [
+              "road"
+            ],
+            "join": "",
+            "text": "Safar chalta raha"
+          }
+        ]
+      },
+      "caption": "Fault tolerance = ek hissa toote, phir bhi kaam chale."
+    },
+    {
+      "title": "Fault tolerance ke auzaar",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Auzaar",
+          "Kaam"
+        ],
+        "rows": [
+          [
+            "Timeout",
+            "hamesha intezaar mat karo"
+          ],
+          [
+            "Retry + backoff",
+            "ruk-ruk kar dobara"
+          ],
+          [
+            "Replica",
+            "doosri copy taiyaar"
+          ],
+          [
+            "Circuit breaker",
+            "beemar service ko aaraam"
+          ]
+        ]
+      },
+      "caption": "Aam galti: bina ruke retry. Beemar server aur beemar hota hai."
+    },
+    {
+      "title": "High Availability",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "99%",
+          "99.9%",
+          "99.99%"
+        ],
+        "values": [
+          87.6,
+          8.76,
+          0.88
+        ],
+        "highlight": 0
+      },
+      "caption": "Saal mein kitne ghante band: 99% ka matlab 87.6 ghante! Har 9 ke saath das guna kam."
+    },
+    {
+      "title": "Dono mein farak",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "High availability",
+            "icon": "clock",
+            "lines": [
+              "zyada se zyada samay chalu",
+              "chhota jhatka chalega"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Fault tolerance",
+            "icon": "lock",
+            "lines": [
+              "girne par bhi ruke nahi",
+              "zyada mehnga"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Chat app ko high availability kaafi. Hawai jahaz ko fault tolerance."
+    },
+    {
+      "title": "Load Testing vs Stress Testing",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Load testing",
+            "icon": "people",
+            "lines": [
+              "jitni bheed ki ummeed",
+              "speed theek rehti hai?"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Stress testing",
+            "icon": "warning",
+            "lines": [
+              "had se zyada bheed",
+              "kab aur kaise tootta hai?"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Pul par roz ki gaadiyan chalana, aur pul ki had dhoondhna."
+    },
+    {
+      "title": "Tasveer mein",
+      "figure": {
+        "type": "lines",
+        "x": [
+          20,
+          40,
+          60,
+          80,
+          100,
+          120,
+          140
+        ],
+        "curves": [
+          {
+            "name": "jawab ka samay",
+            "y": [
+              50,
+              52,
+              55,
+              65,
+              110,
+              300,
+              700
+            ]
+          }
+        ],
+        "marks": [
+          [
+            80,
+            65
+          ]
+        ],
+        "xLabel": "users",
+        "yLabel": "ms"
+      },
+      "caption": "Namoona: 80 users ki ummeed thi, wahan tak load test. Uske aage stress test. Aam galti: production par bina bataye karna."
+    },
+    {
+      "title": "Distributed Systems",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "machine",
+              "link",
+              "machine"
+            ],
+            "join": "",
+            "text": "Kai machines, ek system"
+          },
+          {
+            "icons": [
+              "hidden"
+            ],
+            "join": "",
+            "text": "Network kabhi bhi toot sakta hai"
+          },
+          {
+            "icons": [
+              "clock"
+            ],
+            "join": "",
+            "text": "Sabki ghadi thodi alag"
+          }
+        ]
+      },
+      "caption": "WhatsApp group jaisa: message kisi ko abhi, kisi ko baad mein milta hai."
+    },
+    {
+      "title": "Network toota: kya chunoge?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Sab ek jaisa dikhe",
+            "icon": "balance",
+            "lines": [
+              "kuch log ko error",
+              "bank ka balance"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Jawab zaroor mile",
+            "icon": "bolt",
+            "lines": [
+              "thoda purana data",
+              "likes ki ginti"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Ise CAP theorem kehte hain: network toota ho toh consistency aur availability mein se ek chunna padta hai. Aam galti: network ko pakka maan lena."
+    },
+    {
+      "title": "Bharosa yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "doctor",
+        "say": "Thermometer bole bukhaar, diary bole kyun, stepney bole chalo!",
+        "parts": [
+          [
+            "thermometer",
+            "monitoring"
+          ],
+          [
+            "diary",
+            "logging"
+          ],
+          [
+            "stepney",
+            "fault tolerance"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Raat 2 baje error badhe. Sabse pehle kaun batayega?",
+      "options": [
+        "Monitoring ka alert",
+        "Purani log file",
+        "Code ka comment"
+      ],
+      "why": "Phir wajah logs mein milegi."
+    },
+    {
+      "text": "Stress testing kya dhoondhta hai?",
+      "options": [
+        "System kitne load par jaakar tootta hai",
+        "Button ka rang sahi hai ya nahi",
+        "Code mein spelling ki galtiyan"
+      ],
+      "why": "Load testing ummeed jitni bheed par hoti hai."
+    },
+    {
+      "text": "99.9% availability mein saal ke kareeb kitne ghante band?",
+      "options": [
+        "8.76",
+        "87.6",
+        "0.1"
+      ],
+      "why": "365 din x 24 ghante ka 0.1%.",
+      "check": "round(365 * 24 * 0.1 / 100, 2)"
+    },
+    {
+      "text": "Service jawab nahi de rahi. Retry kaise karein?",
+      "options": [
+        "Har baar thoda zyada ruk kar",
+        "Bina ruke hazaar baar lagataar",
+        "Kabhi na karein, app band karein"
+      ],
+      "why": "Ise exponential backoff kehte hain."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Logs se alert tak",
+      "text": "Diary (logs) se ginti nikli, ginti se alert bana.",
+      "code": "logs = [\n    (\"10:01\", \"INFO\", \"order 1\"), (\"10:01\", \"INFO\", \"order 2\"),\n    (\"10:02\", \"INFO\", \"order 3\"), (\"10:02\", \"ERROR\", \"payment timeout\"),\n    (\"10:03\", \"ERROR\", \"payment timeout\"), (\"10:03\", \"ERROR\", \"payment timeout\"),\n    (\"10:03\", \"INFO\", \"order 4\"),\n]\nfor minute in sorted({t for t, _, _ in logs}):\n    levels = [l for t, l, _ in logs if t == minute]\n    dar = levels.count(\"ERROR\") / len(levels)\n    print(minute, f\"error {dar:.0%}\", \"<- ALERT\" if dar > 0.5 else \"\")\n\nprint(\"Ab diary mein wajah:\")\nwajah = [m for _, l, m in logs if l == \"ERROR\"]\nprint(\" \", max(set(wajah), key=wajah.count), \"x\", len(wajah))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Load test, phir stress test",
+      "text": "Server ek second mein 100 sambhalta hai, baaki line mein; line 50 par bhar jaati hai.",
+      "code": "def test(users, second=5):\n    line = fail = 0\n    for _ in range(second):\n        line += users\n        line -= min(line, 100)\n        if line > 50:\n            fail += line - 50\n            line = 50\n    return line, fail\n\nprint(\"Load test (ummeed: 80)\")\nprint(\"  80 ->\", \"line %d, fail %d\" % test(80))\nprint(\"Stress test (badhate jao)\")\nfor u in [100, 110, 120, 150]:\n    print(f\"  {u} ->\", \"line %d, fail %d\" % test(u))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Ek server 95% samay chalta hai. Do lagaye: ek gira toh doosra sambhale. Kam se kam ek chalne ka percent answer mein rakho. (Maan lo dono alag-alag wajah se girte hain.)",
+    "code": "ek = 0.95\nanswer = ek * ek * 100\nprint(round(answer, 2))",
+    "watch": "answer",
+    "solution": "ek = 0.95\nanswer = (1 - (1 - ek) * (1 - ek)) * 100\nprint(round(answer, 2))",
+    "hints": [
+      "Abhi 'dono chalein' ka hisaab hai. Humein sirf ek chahiye. Pehle socho: dono ek saath band hone ka chance kitna hai?",
+      "Ek ke band hone ka chance `1 - ek` hai. Dono band: isko isi se guna. Phir `answer = (1 - ___ * ___) * 100`."
+    ],
+    "success": "Ek par 95%, do par 99.75%. Yahi replica ki taaqat hai. Asli mein dono saath bhi gir sakte hain, jaise bijli jaane par.",
+    "tolerance": 0.05,
+    "answer": 99.75
+  }
+}

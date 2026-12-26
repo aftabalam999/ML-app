@@ -1,0 +1,395 @@
+{
+  "id": 505,
+  "title": "RAG vs fine-tuning",
+  "cards": [
+    {
+      "title": "Do tarah ki taiyaari",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "RAG",
+            "icon": "book",
+            "lines": [
+              "open book exam",
+              "kitaab dekhkar jawab"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Fine-Tuning",
+            "icon": "student",
+            "lines": [
+              "exam se pehle abhyaas",
+              "aadat badal jaati hai"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "RAG kya hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "Retrieval: sahi panna dhoondo"
+          },
+          {
+            "icons": [
+              "list"
+            ],
+            "join": "",
+            "text": "Augmented: panna sawaal ke saath rakho"
+          },
+          {
+            "icons": [
+              "text"
+            ],
+            "join": "",
+            "text": "Generation: padhkar jawab likho"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Retrieval-Augmented Generation. Model ke weights nahi badalte."
+    },
+    {
+      "title": "RAG ka poora raasta",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Documents",
+          "Tukde (chunks)",
+          "Embedding",
+          "Vector search",
+          "Prompt",
+          "LLM ka jawab"
+        ]
+      }
+    },
+    {
+      "title": "Chunk kitna bada?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Bahut chhota",
+            "icon": "scissors",
+            "lines": [
+              "aadhi baat",
+              "matlab kho gaya"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Bahut bada",
+            "icon": "layers",
+            "lines": [
+              "kaam ki baat dab gayi",
+              "zyada token"
+            ],
+            "good": -1
+          }
+        ]
+      },
+      "caption": "Beech ka size aazmakar chuno. Tukdon ko thoda overlap do, taaki baat beech se na kate."
+    },
+    {
+      "title": "Overlap kaisa dikhta hai",
+      "figure": {
+        "type": "heat",
+        "headers": [
+          "w1",
+          "w2",
+          "w3",
+          "w4",
+          "w5",
+          "w6"
+        ],
+        "rows": [
+          {
+            "name": "tukda 1",
+            "values": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "tukda 2",
+            "values": [
+              0,
+              0,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "caption": "w3 aur w4 dono tukdon mein hain. Yahi overlap hai."
+    },
+    {
+      "title": "Fine-Tuning kya hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "list"
+            ],
+            "join": "",
+            "text": "Sawaal-jawab ke udaharan"
+          },
+          {
+            "icons": [
+              "settings"
+            ],
+            "join": "",
+            "text": "Weights thode badle"
+          },
+          {
+            "icons": [
+              "robot"
+            ],
+            "join": "",
+            "text": "Naya andaaz, wahi model"
+          }
+        ]
+      },
+      "caption": "LoRA mein poore weights nahi, bas chhote naye tukde train hote hain: sasta padta hai."
+    },
+    {
+      "title": "RAG vs Fine-Tuning",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Sawaal",
+          "RAG",
+          "Fine-tuning"
+        ],
+        "rows": [
+          [
+            "Kya badla",
+            "prompt",
+            "weights"
+          ],
+          [
+            "Nayi jaankari",
+            "document jodo",
+            "dobara training"
+          ],
+          [
+            "Source dikhana",
+            "haan",
+            "nahi"
+          ],
+          [
+            "Style, format",
+            "thoda",
+            "accha"
+          ]
+        ],
+        "mark": 0
+      }
+    },
+    {
+      "title": "Kab kya chuno",
+      "figure": {
+        "type": "tree",
+        "root": {
+          "text": "Accha prompt kaafi hai?",
+          "yes": {
+            "text": "Wahi rakho"
+          },
+          "no": {
+            "text": "Kami jaankari ki hai?",
+            "yes": {
+              "text": "RAG lagao"
+            },
+            "no": {
+              "text": "Fine-tuning socho"
+            }
+          }
+        }
+      },
+      "caption": "Dono saath bhi chalte hain: andaaz fine-tuning se, taaza baat RAG se."
+    },
+    {
+      "title": "Prompt aisa banta hai",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "prompt = 'Sirf neeche likhe se jawab do.'",
+            "niyam"
+          ],
+          [
+            "prompt += panna",
+            "mila hua tukda"
+          ],
+          [
+            "prompt += sawaal",
+            "user ka sawaal"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "RAG kahan tootta hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "search",
+              "no"
+            ],
+            "join": "arrow",
+            "text": "Galat panna aaya: jawab bhi galat"
+          },
+          {
+            "icons": [
+              "clock"
+            ],
+            "join": "",
+            "text": "Panna purana hai"
+          },
+          {
+            "icons": [
+              "lock"
+            ],
+            "join": "",
+            "text": "Kisi aur ki file dikh gayi"
+          }
+        ]
+      },
+      "caption": "Jaanch do hisson mein karo: panna sahi mila? Jawab panne par tika hai?"
+    },
+    {
+      "title": "Aam galti",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Roz badalta daam",
+            "icon": "warning",
+            "lines": [
+              "fine-tuning se sikhaya",
+              "kal phir galat"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Roz badalta daam",
+            "icon": "yes",
+            "lines": [
+              "RAG ya database se laao",
+              "hamesha taaza"
+            ],
+            "good": 1
+          }
+        ]
+      }
+    },
+    {
+      "title": "RAG yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "book",
+        "say": "Jaankari chahiye toh kitaab kholo, aadat badalni ho toh abhyaas karo!",
+        "parts": [
+          [
+            "kitaab",
+            "RAG"
+          ],
+          [
+            "abhyaas",
+            "fine-tuning"
+          ],
+          [
+            "pehle",
+            "accha prompt aazmao"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "RAG mein model ke weights ka kya hota hai?",
+      "options": [
+        "Bilkul wahi ke wahi rehte hain",
+        "Har sawaal par badalte hain",
+        "Sab zero ho jaate hain"
+      ],
+      "why": "Bas prompt mein sahi panna joda jaata hai."
+    },
+    {
+      "text": "Company ke niyam har hafte badalte hain. Chatbot ke liye?",
+      "options": [
+        "RAG",
+        "Fine-tuning",
+        "Bada font"
+      ],
+      "why": "Document badlo aur kaam ho gaya. Har hafte training nahi karni."
+    },
+    {
+      "text": "Har jawab ek khaas format aur andaaz mein chahiye, prompt se nahi ho raha. Kya socho?",
+      "options": [
+        "Fine-tuning karna",
+        "Vector database badalna",
+        "Chunk overlap badhana"
+      ],
+      "why": "Yeh aadat ki baat hai, jaankari ki nahi."
+    },
+    {
+      "text": "RAG ne galat panna nikaala. Aage kya hoga?",
+      "options": [
+        "Panna galat, toh jawab bhi galat ho sakta hai",
+        "Model panna khud theek karega",
+        "Weights apne aap badal jaayenge"
+      ],
+      "why": "LLM wahi padhta hai jo use diya gaya. Isliye search ki jaanch alag karo."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Sahi panna dhoondo",
+      "text": "Shabdon ki ginti ko vector maanenge.",
+      "code": "import re, math\nfrom collections import Counter\npanne = [\"Library subah 9 baje khulti hai aur shaam 6 baje band hoti hai.\",\n         \"Kitaab 14 din ke liye milti hai. Der par roz 2 rupaye lagte hain.\",\n         \"Canteen mein chai 10 rupaye ki hai.\"]\n\ndef vec(t):\n    return Counter(re.findall(r\"[a-z0-9]+\", t.lower()))\n\ndef cosine(a, b):\n    size = lambda c: math.sqrt(sum(v * v for v in c.values()))\n    return sum(a[w] * b[w] for w in a) / (size(a) * size(b))\n\ndef dhoondo(sawaal):\n    return max((cosine(vec(sawaal), vec(p)), p) for p in panne)\n\nscore, panna = dhoondo(\"Library kab band hoti hai?\")\nprint(round(score, 2), panna)"
+    },
+    {
+      "id": "c2",
+      "title": "2. Prompt banao",
+      "text": "Yahi prompt asli LLM ko jaata hai. Panna na mile toh LLM ko bulao hi mat.",
+      "code": "def prompt(sawaal):\n    score, panna = dhoondo(sawaal)\n    if score < 0.2:\n        return \"(Kuch nahi mila. Seedha bolo: mujhe nahi pata.)\"\n    return (\"Sirf is jaankari se jawab do.\\n\"\n            \"Jaankari: \" + panna + \"\\nSawaal: \" + sawaal)\n\nfor s in (\"Der par kitne rupaye lagte hain?\", \"Mausam kaisa rahega?\"):\n    print(prompt(s))\n    print(\"-----\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "100 shabdon ka document hai. 20-20 shabd ke tukde banao, aur har tukda pichhle ke 5 shabd dohraaye (overlap). Kitne tukde bane? Ginti answer mein rakho.",
+    "code": "shabd = list(range(100))\nsize = 20\noverlap = 5\n\nkadam = size\ntukde = [shabd[i:i + size] for i in range(0, len(shabd), kadam)]\nanswer = len(tukde)\nprint(answer)",
+    "watch": "answer",
+    "solution": "shabd = list(range(100))\nsize = 20\noverlap = 5\n\nkadam = size - overlap\ntukde = [shabd[i:i + size] for i in range(0, len(shabd), kadam)]\nanswer = len(tukde)\nprint(answer)",
+    "hints": [
+      "Overlap chahiye toh agla tukda thoda pehle shuru hona chahiye. Kadam chhota hoga.",
+      "`kadam = size - ___` rakho."
+    ],
+    "success": "Kadam 15 ka hua: 0, 15, 30 ... 90. Kul 7 tukde.",
+    "tolerance": 0.5,
+    "answer": 7
+  }
+}

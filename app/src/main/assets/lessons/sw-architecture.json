@@ -1,0 +1,384 @@
+{
+  "id": 603,
+  "title": "Monolith, microservices, serverless",
+  "cards": [
+    {
+      "title": "Monolithic: ek hi badi dukaan",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "shop"
+            ],
+            "join": "",
+            "text": "Ek dukaan, sab kuch andar"
+          },
+          {
+            "icons": [
+              "person"
+            ],
+            "join": "",
+            "text": "Ek hi team, ek hi code"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Bijli gayi toh poori dukaan band"
+          }
+        ]
+      },
+      "caption": "Monolith = poora app ek hi program ke roop mein chalta hai."
+    },
+    {
+      "title": "Microservices: poora bazaar",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "tea"
+            ],
+            "join": "",
+            "text": "Chai wala: sirf chai"
+          },
+          {
+            "icons": [
+              "book"
+            ],
+            "join": "",
+            "text": "Kitaab wala: sirf kitaab"
+          },
+          {
+            "icons": [
+              "rupee"
+            ],
+            "join": "",
+            "text": "Bill wala: sirf hisaab"
+          }
+        ]
+      },
+      "caption": "Har service alag program hai. Sab network par ek doosre se baat karte hain."
+    },
+    {
+      "title": "Monolithic vs Microservices",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Monolithic",
+            "icon": "box",
+            "lines": [
+              "shuru karna aasaan",
+              "ek hi jagah debug",
+              "ek saath deploy"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Microservices",
+            "icon": "puzzle",
+            "lines": [
+              "alag-alag deploy, scale",
+              "badi teams ke liye",
+              "network ki nayi dikkatein"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kab kya?",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Haalat",
+          "Chuno"
+        ],
+        "rows": [
+          [
+            "Naya app, chhoti team",
+            "Monolith"
+          ],
+          [
+            "Kai teams atak rahi hain",
+            "Microservices sochna"
+          ],
+          [
+            "Ek hissa bahut zyada chalta hai",
+            "Use alag nikaalo"
+          ]
+        ]
+      },
+      "caption": "Aam galti: pehle din se 20 microservices. Kaam kam, sambhalna zyada."
+    },
+    {
+      "title": "Integrated vs Dedicated Architecture",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Integrated",
+            "icon": "home",
+            "lines": [
+              "sab ek system mein saath",
+              "sasta, sambhalna aasaan",
+              "ek ka bojh sab par"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Dedicated",
+            "icon": "key",
+            "lines": [
+              "ek kaam ka apna system",
+              "tez aur alag-thalag",
+              "mehnga, zyada dekhbhaal"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Shared auto aur apni gaadi jaisa. Yeh pakki definition wale shabd nahi: saamne wale se matlab pooch lo."
+    },
+    {
+      "title": "Integrated ya dedicated: misaal",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Cheez",
+          "Integrated",
+          "Dedicated"
+        ],
+        "rows": [
+          [
+            "Graphics",
+            "CPU ke saath bana GPU",
+            "alag GPU card"
+          ],
+          [
+            "Database",
+            "sab apps ka ek",
+            "is app ka apna"
+          ],
+          [
+            "Server",
+            "shared hosting",
+            "apna server"
+          ]
+        ]
+      },
+      "caption": "Kam bojh ho toh integrated. Speed ya data alag rakhna zaroori ho toh dedicated."
+    },
+    {
+      "title": "Serverless Architecture",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "car"
+            ],
+            "join": "",
+            "text": "Zaroorat par taxi bulao"
+          },
+          {
+            "icons": [
+              "road"
+            ],
+            "join": "",
+            "text": "Safar khatam, taxi gayi"
+          },
+          {
+            "icons": [
+              "rupee"
+            ],
+            "join": "",
+            "text": "Jitna chale utna kiraya"
+          }
+        ]
+      },
+      "caption": "Server hote hain, bas unhe cloud company sambhalti hai. Tum sirf function dete ho."
+    },
+    {
+      "title": "Serverless kab?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Achha hai",
+            "icon": "yes",
+            "lines": [
+              "kabhi-kabhi wala kaam",
+              "achanak bheed",
+              "photo aate hi chhoti karo"
+            ],
+            "good": 1
+          },
+          {
+            "title": "Soch lo",
+            "icon": "warning",
+            "lines": [
+              "din-raat ka bhaari kaam",
+              "bahut lamba kaam",
+              "pehli baar thodi deri"
+            ],
+            "good": -1
+          }
+        ]
+      },
+      "caption": "Pehli baar ki deri ko cold start kehte hain. Aam galti: function ki memory mein data rakhna, woh mit sakta hai."
+    },
+    {
+      "title": "API Gateway: society ka main gate",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "App",
+          "API Gateway",
+          "Login jaanch",
+          "Sahi service tak",
+          "Jawab wapas"
+        ]
+      },
+      "caption": "Bahar walon ke liye ek hi pata. Andar kaun si service kahan hai, gateway jaanta hai."
+    },
+    {
+      "title": "Gateway mein kya na daalein",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Gate ka kaam",
+            "icon": "gate",
+            "lines": [
+              "raasta batana",
+              "limit, login ki jaanch"
+            ],
+            "good": 1
+          },
+          {
+            "title": "Gate ka kaam nahi",
+            "icon": "warning",
+            "lines": [
+              "bill ka hisaab",
+              "dukaan ke niyam"
+            ],
+            "good": -1
+          }
+        ]
+      },
+      "caption": "Aam galti: ek hi gateway machine rakhna. Woh band toh sab band."
+    },
+    {
+      "title": "Middleware: beech ke pehredaar",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Request",
+          "Log likho",
+          "Login jaancho",
+          "Asli kaam",
+          "Jawab"
+        ]
+      },
+      "caption": "Middleware app ke andar har request par chalta hai. Order zaroori hai: pehle jaanch, phir kaam."
+    },
+    {
+      "title": "Architecture yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "shop",
+        "say": "Mono ek dukaan, micro poora bazaar, gateway darwaan, middleware pehredaar!",
+        "parts": [
+          [
+            "mono",
+            "sab ek program mein"
+          ],
+          [
+            "micro",
+            "har kaam alag service"
+          ],
+          [
+            "gateway",
+            "bahar ka ek gate"
+          ],
+          [
+            "middleware",
+            "app ke andar har request par"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Chhoti team naya app bana rahi hai. Shuruaat kisse?",
+      "options": [
+        "Ek saade, chhote monolith se",
+        "Bees microservices se",
+        "Har screen ke alag server se"
+      ],
+      "why": "Pehle seedha rakho. Zaroorat dikhe tab hisse alag karo."
+    },
+    {
+      "text": "Serverless ka sahi matlab?",
+      "options": [
+        "Server cloud company sambhalti hai",
+        "Kahin koi server hota hi nahi hai",
+        "App bina internet ke chalta rehta hai"
+      ],
+      "why": "Naam se dhokha mat khao: server hain, bas tumhari zimmedari nahi."
+    },
+    {
+      "text": "API Gateway ka kaam kya hai?",
+      "options": [
+        "Requests ko sahi service tak bhejna",
+        "Database ki tables ko design karna",
+        "Phone ki screen par buttons banana"
+      ],
+      "why": "Woh ek hi gate hai, jahan limit aur login ki jaanch bhi ho sakti hai."
+    },
+    {
+      "text": "Login ki jaanch wala middleware kahan lage?",
+      "options": [
+        "Asli kaam se pehle",
+        "Asli kaam ke baad",
+        "Jawab bhej dene ke baad"
+      ],
+      "why": "Baad mein lagaya toh bina login ke kaam ho chuka hoga."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Middleware ki line",
+      "text": "Har pehredaar agle ko bulata hai. Bina login wali request asli kaam tak nahi pahunchti.",
+      "code": "def asli_kaam(req):\n    print(\"    asli kaam: order bana\")\n    return 201\n\ndef login_jaanch(agla):\n    def f(req):\n        return agla(req) if req.get(\"user\") else 401\n    return f\n\ndef log_likho(agla):\n    def f(req):\n        code = agla(req)\n        print(\"  log:\", req[\"path\"], \"->\", code)\n        return code\n    return f\n\napp = log_likho(login_jaanch(asli_kaam))\nprint(\"Asha ka order\")\na = app({\"path\": \"/order\", \"user\": \"asha\"})\nprint(\"Bina login\")\nb = app({\"path\": \"/order\"})\nprint(\"Jawab:\", a, \"aur\", b)"
+    },
+    {
+      "id": "c2",
+      "title": "2. Gateway aur ek band service",
+      "text": "Review crash hua. Microservices mein baaki bazaar chalta hai. Monolith mein yeh crash poora program gira sakta hai: yahan wahi hota hai.",
+      "code": "def order(): return \"200 order ho gaya\"\ndef payment(): return \"200 paisa mila\"\ndef review(): raise RuntimeError(\"crash\")\n\nraaste = {\"/order\": order, \"/pay\": payment, \"/review\": review}\n\ndef gateway(path):\n    try:\n        return raaste[path]()\n    except RuntimeError:\n        return \"503 sirf yeh service band\"\n\nchalu = True\ndef monolith(path):\n    global chalu\n    if chalu:\n        try:\n            return raaste[path]()\n        except RuntimeError:\n            chalu = False      # poora program gir gaya\n    return \"poora app band\"\n\nfor p in [\"/order\", \"/review\", \"/order\", \"/pay\"]:\n    print(f\"{p:8} micro: {gateway(p):26} mono: {monolith(p)}\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Serverless function din mein 2000 baar chala, har baar 0.3 second. Namoona rate: 0.01 rupaye per second. Din ka bill answer mein rakho.",
+    "code": "baar = 2000\nek_baar = 0.3\nrate = 0.01\nsecond = 24 * 60 * 60\nanswer = second * rate\nprint(answer)",
+    "watch": "answer",
+    "solution": "baar = 2000\nek_baar = 0.3\nrate = 0.01\nsecond = baar * ek_baar\nanswer = second * rate\nprint(answer)",
+    "hints": [
+      "Abhi poore din ka kiraya lag raha hai, jaise taxi ghar ke bahar khadi ho. Serverless mein sirf chalne ka samay gino.",
+      "`second` mein poora din nahi, function ka kul chalne ka samay chahiye: `second = baar * ___`."
+    ],
+    "success": "Sirf 600 second ka paisa laga, poore din ka nahi. Asli bill mein memory aur requests bhi judte hain.",
+    "tolerance": 0.05,
+    "answer": 6
+  }
+}

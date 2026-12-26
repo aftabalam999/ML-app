@@ -1,0 +1,429 @@
+{
+  "id": 515,
+  "title": "Knowledge graph, digital twin aur revision",
+  "cards": [
+    {
+      "title": "Knowledge Graphs",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person"
+            ],
+            "join": "",
+            "text": "Asha"
+          },
+          {
+            "icons": [
+              "link"
+            ],
+            "join": "",
+            "text": "padhati hai"
+          },
+          {
+            "icons": [
+              "student"
+            ],
+            "join": "",
+            "text": "Ravi ko"
+          }
+        ]
+      },
+      "caption": "Cheezein (nodes) aur unke rishte (edges). Har baat ek teen-hissa line: kaun, rishta, kise."
+    },
+    {
+      "title": "Rishtedaari ka naksha",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Kaun",
+          "Rishta",
+          "Kise"
+        ],
+        "rows": [
+          [
+            "Asha",
+            "padhati hai",
+            "Ravi"
+          ],
+          [
+            "Ravi",
+            "rehta hai",
+            "Pune"
+          ],
+          [
+            "Pune",
+            "hissa hai",
+            "Maharashtra"
+          ]
+        ]
+      },
+      "caption": "Teen line jodo: Asha ka student kis rajya mein rehta hai? Maharashtra."
+    },
+    {
+      "title": "Knowledge graph vs vector database",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Knowledge graph",
+            "icon": "link",
+            "lines": [
+              "pakke rishte, kai kadam",
+              "banane mein mehnat"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Vector database",
+            "icon": "search",
+            "lines": [
+              "milta-julta matlab",
+              "jaldi shuru"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Dono saath bhi: GraphRAG mein LLM ko graph ke rishte bhi diye jaate hain."
+    },
+    {
+      "title": "Digital Twins",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "machine"
+            ],
+            "join": "",
+            "text": "Asli machine"
+          },
+          {
+            "icons": [
+              "wave",
+              "screen"
+            ],
+            "join": "arrow",
+            "text": "Sensor ka data aata rahe"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Twin par poocho: aisa karein toh?"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Phir asli mein karo"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Kisi asli cheez ki digital copy, jo asli data se update hoti rehti hai."
+    },
+    {
+      "title": "Simulation ya digital twin?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Simulation",
+            "icon": "dice",
+            "lines": [
+              "soch kar banayi",
+              "asli se judna zaroori nahi"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Digital twin",
+            "icon": "link",
+            "lines": [
+              "ek khaas asli cheez",
+              "live data se judi"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Aam galti: sirf 3D model ko twin kehna. Data na jude toh woh bas tasveer hai."
+    },
+    {
+      "title": "Bhasha aur gyaan: kaunsa kab",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Zaroorat",
+          "Chuno"
+        ],
+        "rows": [
+          [
+            "Matlab se dhoondhna",
+            "embeddings + vector search"
+          ],
+          [
+            "Company ke document se jawab",
+            "RAG"
+          ],
+          [
+            "Andaaz ya format badalna",
+            "fine-tuning"
+          ],
+          [
+            "Kai kadam ke rishte",
+            "knowledge graph"
+          ]
+        ],
+        "mark": 0
+      }
+    },
+    {
+      "title": "Kaam karwana: kaunsa kab",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Zaroorat",
+          "Chuno"
+        ],
+        "rows": [
+          [
+            "Ek saaf jawab",
+            "accha prompt"
+          ],
+          [
+            "Tay kadam",
+            "agentic workflow"
+          ],
+          [
+            "Raasta pata nahi",
+            "AI agent"
+          ],
+          [
+            "Tools jodna",
+            "MCP"
+          ]
+        ],
+        "mark": 0
+      }
+    },
+    {
+      "title": "Awaaz: kaunsa kab",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Zaroorat",
+          "Chuno"
+        ],
+        "rows": [
+          [
+            "Bola hua likhna",
+            "STT"
+          ],
+          [
+            "Likha hua bolna",
+            "TTS"
+          ],
+          [
+            "Kaun kab bola",
+            "diarization"
+          ],
+          [
+            "Koi bola ya nahi",
+            "VAD"
+          ],
+          [
+            "User ne toka",
+            "barge-in detection"
+          ]
+        ],
+        "mark": 0
+      }
+    },
+    {
+      "title": "Chalana: kaunsa kab",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Zaroorat",
+          "Chuno"
+        ],
+        "rows": [
+          [
+            "Bina internet, private",
+            "on-device, edge AI"
+          ],
+          [
+            "Sabse badi samajh",
+            "cloud AI, LLM"
+          ],
+          [
+            "Chhota tay kaam",
+            "SLM"
+          ],
+          [
+            "Kam memory",
+            "quantization"
+          ],
+          [
+            "Data bahar nahi ja sakta",
+            "federated learning"
+          ]
+        ],
+        "mark": 0
+      }
+    },
+    {
+      "title": "Bharosa: kya dekhein",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Hallucination: source kholo"
+          },
+          {
+            "icons": [
+              "mail"
+            ],
+            "join": "",
+            "text": "Injection: bahar ka text data hai"
+          },
+          {
+            "icons": [
+              "scale"
+            ],
+            "join": "",
+            "text": "Bias: har group alag naapo"
+          },
+          {
+            "icons": [
+              "lock"
+            ],
+            "join": "",
+            "text": "Privacy: kam data lo"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Pehla sawaal hamesha yahi",
+      "figure": {
+        "type": "tree",
+        "root": {
+          "text": "Seedha code se ho jaayega?",
+          "yes": {
+            "text": "AI mat lagao"
+          },
+          "no": {
+            "text": "Accha prompt kaafi hai?",
+            "yes": {
+              "text": "Wahi rakho, jaancho"
+            },
+            "no": {
+              "text": "RAG, tools ya fine-tuning"
+            }
+          }
+        }
+      },
+      "caption": "Sabse saral cheez se shuru karo, naapo, phir hi agla kadam."
+    },
+    {
+      "title": "Poora track yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "trophy",
+        "say": "Matlab dhoondo, kitaab kholo, tool chalao, jaanch ke bolo!",
+        "parts": [
+          [
+            "matlab, kitaab",
+            "embeddings, RAG"
+          ],
+          [
+            "tool",
+            "agents, MCP"
+          ],
+          [
+            "jaanch",
+            "evaluation, guardrails"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Digital twin ko simulation se kya alag karta hai?",
+      "options": [
+        "Asli cheez ke data se juda rehna",
+        "Hamesha 3D mein dikhna",
+        "Sirf game mein istemaal hona"
+      ],
+      "why": "Live data na ho toh woh bas model ya tasveer hai."
+    },
+    {
+      "text": "'Mere doctor ke hospital ke malik ki doosri company?' Kaunsa theek?",
+      "options": [
+        "Knowledge graph",
+        "Voice conversion",
+        "Quantization"
+      ],
+      "why": "Kai rishte ek ke baad ek jodne hain."
+    },
+    {
+      "text": "Shop ka chatbot naye daam galat bata raha hai. Pehle kya?",
+      "options": [
+        "Daam wali file se RAG",
+        "Awaaz ki cloning",
+        "Model ki fine-tuning"
+      ],
+      "why": "Kami taaza jaankari ki hai, aadat ki nahi."
+    },
+    {
+      "text": "Phone par bina internet, private notes ka summary. Kya jodi?",
+      "options": [
+        "SLM + quantization",
+        "Cloud LLM + batching",
+        "OCR + diarization"
+      ],
+      "why": "Chhota model, kam bits, aur data phone mein hi."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Chhota knowledge graph",
+      "text": "Rishte jodte-jodte jawab tak pahuncho.",
+      "code": "graph = [(\"Asha\", \"padhati_hai\", \"Ravi\"), (\"Asha\", \"padhati_hai\", \"Zoya\"),\n         (\"Ravi\", \"rehta_hai\", \"Pune\"), (\"Zoya\", \"rehta_hai\", \"Jaipur\"),\n         (\"Pune\", \"hissa_hai\", \"Maharashtra\"), (\"Jaipur\", \"hissa_hai\", \"Rajasthan\")]\n\ndef chalo(kahan, rishta):\n    return [c for a, r, c in graph if a in kahan and r == rishta]\n\nlog = [\"Asha\"]\nfor rishta in (\"padhati_hai\", \"rehta_hai\", \"hissa_hai\"):\n    log = chalo(log, rishta)\n    print(rishta.ljust(12), \"->\", log)\n\nulta = [a for a, r, c in graph if r == \"rehta_hai\" and c in\n        [x for x, r2, y in graph if r2 == \"hissa_hai\" and y == \"Rajasthan\"]]\nprint(\"Rajasthan mein rehne wale:\", ulta)"
+    },
+    {
+      "id": "c2",
+      "title": "2. Paani ki tanki ka digital twin",
+      "text": "Twin sensor se sudharta hai, phir bhavishya batata hai.",
+      "code": "import random\nrandom.seed(2)\nasli, twin, twin_kharch = 1000.0, 1000.0, 40.0      # twin sochta hai 40 litre/ghanta\nfor ghanta in range(1, 7):\n    asli -= 60                                      # asal mein leak bhi hai\n    sensor = asli + random.uniform(-3, 3)\n    twin -= twin_kharch\n    fark = twin - sensor\n    twin_kharch += 0.5 * fark                       # apni samajh sudhaaro\n    twin = sensor                                   # asli se mila lo\n    print(\"ghanta\", ghanta, \" fark\", round(fark, 1), \" twin ka kharch\", round(twin_kharch, 1))\n\nprint(\"Twin: tanki\", round(twin / twin_kharch, 1), \"ghante mein khaali\")\nprint(\"Asli:       \", round(asli / 60, 1), \"ghante\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Ek tanki ka twin banao. Abhi 500 litre hai. Har ghante 30 litre kharch hota hai, aur sensor ne bataya ki 20 litre leak bhi hota hai. Kitne ghante baad paani 100 litre par pahunchega? answer mein rakho.",
+    "code": "paani = 500\nkharch = 30\nleak = 20\n\nghante = 0\nwhile paani > 100:\n    paani -= kharch\n    ghante += 1\nanswer = ghante\nprint(answer)",
+    "watch": "answer",
+    "solution": "paani = 500\nkharch = 30\nleak = 20\n\nghante = 0\nwhile paani > 100:\n    paani -= kharch + leak\n    ghante += 1\nanswer = ghante\nprint(answer)",
+    "hints": [
+      "Twin tabhi kaam ka hai jab sensor ki baat maane. Kaunsi cheez hisaab mein nahi aayi?",
+      "`paani -= kharch + ___`"
+    ],
+    "success": "Har ghante 50 litre kam: 400 / 50 = 8 ghante. Leak bhoolte toh pump der se chalta.",
+    "tolerance": 0.5,
+    "answer": 8
+  }
+}

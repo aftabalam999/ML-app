@@ -1,0 +1,433 @@
+{
+  "id": 510,
+  "title": "Quantization, edge aur tez AI",
+  "cards": [
+    {
+      "title": "Training vs inference",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Training",
+            "icon": "student",
+            "lines": [
+              "padhna: kabhi-kabhi",
+              "bahut mehenga"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Inference",
+            "icon": "exam",
+            "lines": [
+              "jawab dena: har sawaal par",
+              "roz ka kharcha"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Model Quantization",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "ruler"
+            ],
+            "join": "",
+            "text": "Daam 49.87 tha"
+          },
+          {
+            "icons": [
+              "scissors"
+            ],
+            "join": "",
+            "text": "Likha 50"
+          },
+          {
+            "icons": [
+              "box"
+            ],
+            "join": "",
+            "text": "Kam jagah, lagbhag wahi baat"
+          }
+        ]
+      },
+      "caption": "Weights ko kam bits mein likhna: 32 ya 16 bit float se 8 ya 4 bit number."
+    },
+    {
+      "title": "Kitni jagah bachi",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "16 bit",
+          "8 bit",
+          "4 bit"
+        ],
+        "values": [
+          14,
+          7,
+          3.5
+        ],
+        "highlight": 2
+      },
+      "caption": "7 arab weights wale model ka size, GB mein. Bits x weights / 8."
+    },
+    {
+      "title": "Quantize ka formula",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "q",
+            "chhota int"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "round(",
+            "paas ka poora number"
+          ],
+          [
+            "w",
+            "asli weight"
+          ],
+          [
+            "/",
+            ""
+          ],
+          [
+            "s )",
+            "scale: ek kadam kitna"
+          ]
+        ]
+      },
+      "caption": "Wapas laane ke liye: q x s. Jo thoda fark bacha, wahi galti hai."
+    },
+    {
+      "title": "Nafa aur nuksaan",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Mila",
+            "icon": "speed",
+            "lines": [
+              "kam memory",
+              "aksar tez"
+            ],
+            "good": 1
+          },
+          {
+            "title": "Gaya",
+            "icon": "target",
+            "lines": [
+              "thodi accuracy",
+              "bahut kam bits: zyada galti"
+            ],
+            "good": -1
+          }
+        ]
+      },
+      "caption": "Quantize karke apne test par dobara jaancho."
+    },
+    {
+      "title": "AI Inference Optimization",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Tareeka",
+          "Kya bachta hai"
+        ],
+        "rows": [
+          [
+            "Quantization",
+            "memory"
+          ],
+          [
+            "Batching",
+            "GPU ka khaali samay"
+          ],
+          [
+            "Caching",
+            "dobara wahi hisaab"
+          ],
+          [
+            "Chhota model (distillation)",
+            "sab kuch, thodi samajh"
+          ]
+        ],
+        "mark": 0
+      }
+    },
+    {
+      "title": "Batching",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "car"
+            ],
+            "join": "",
+            "text": "Auto: 1 sawari, 1 chakkar"
+          },
+          {
+            "icons": [
+              "people",
+              "car"
+            ],
+            "join": "arrow",
+            "text": "Bus: 30 sawari, 1 chakkar"
+          },
+          {
+            "icons": [
+              "clock"
+            ],
+            "join": "",
+            "text": "Par bus bharne ka intezaar"
+          }
+        ]
+      },
+      "caption": "Kul kaam zyada hota hai, par ek user ko thoda rukna pad sakta hai."
+    },
+    {
+      "title": "Caching",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Jawab cache",
+            "icon": "box",
+            "lines": [
+              "wahi sawaal phir aaya",
+              "rakha jawab do"
+            ],
+            "good": 0
+          },
+          {
+            "title": "KV cache",
+            "icon": "brain",
+            "lines": [
+              "LLM ke andar",
+              "purane tokens dobara nahi"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Aam galti: purana jawab cache mein pada rahe. Expiry rakho."
+    },
+    {
+      "title": "On-device AI",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "phone"
+            ],
+            "join": "",
+            "text": "Model phone ke andar"
+          },
+          {
+            "icons": [
+              "lock"
+            ],
+            "join": "",
+            "text": "Data phone mein hi"
+          },
+          {
+            "icons": [
+              "bolt"
+            ],
+            "join": "",
+            "text": "Bina internet bhi"
+          }
+        ]
+      },
+      "caption": "Jaise phone mein face unlock ya offline translation."
+    },
+    {
+      "title": "Edge AI vs Cloud AI",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Sawaal",
+          "Edge AI",
+          "Cloud AI"
+        ],
+        "rows": [
+          [
+            "Kahan",
+            "camera, phone, machine",
+            "door ke server"
+          ],
+          [
+            "Internet",
+            "zaroori nahi",
+            "chahiye"
+          ],
+          [
+            "Model",
+            "chhota",
+            "bahut bada bhi"
+          ],
+          [
+            "Data",
+            "paas hi rehta hai",
+            "bahar jaata hai"
+          ]
+        ],
+        "mark": 0
+      },
+      "caption": "On-device AI, edge AI ka hi ek roop hai. Edge mein paas ka chhota server bhi aata hai."
+    },
+    {
+      "title": "Real-time AI",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "car"
+            ],
+            "join": "",
+            "text": "Brake: turant faisla chahiye"
+          },
+          {
+            "icons": [
+              "wave"
+            ],
+            "join": "",
+            "text": "Call: jawab mein der khatakti hai"
+          },
+          {
+            "icons": [
+              "calendar"
+            ],
+            "join": "",
+            "text": "Mahine ki report: aaram se"
+          }
+        ]
+      },
+      "caption": "Real-time ka matlab sabse tez nahi: tay samay ke andar, har baar."
+    },
+    {
+      "title": "Kab kahan chalayein",
+      "figure": {
+        "type": "tree",
+        "root": {
+          "text": "Internet hamesha hai?",
+          "yes": {
+            "text": "Bada model chahiye?",
+            "yes": {
+              "text": "Cloud AI"
+            },
+            "no": {
+              "text": "Dono theek: naapkar chuno"
+            }
+          },
+          "no": {
+            "text": "Edge ya on-device AI"
+          }
+        }
+      }
+    },
+    {
+      "title": "Tez AI yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "speed",
+        "say": "Bits ghatao, bus bharo, yaad rakho, paas chalao!",
+        "parts": [
+          [
+            "bits",
+            "quantization"
+          ],
+          [
+            "bus, yaad",
+            "batching, caching"
+          ],
+          [
+            "paas",
+            "edge aur on-device"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Quantization mein kya hota hai?",
+      "options": [
+        "Weights kam bits mein likhna",
+        "Weights ki ginti badhana",
+        "Weights ko lock karna"
+      ],
+      "why": "Number thode gol ho jaate hain, jagah bachti hai."
+    },
+    {
+      "text": "7 arab weights, 8 bit. Model lagbhag kitne GB?",
+      "options": [
+        "7",
+        "56",
+        "14"
+      ],
+      "why": "8 bit = 1 byte har weight.",
+      "check": "7 * 8 // 8"
+    },
+    {
+      "text": "Batching ka ek nuksaan?",
+      "options": [
+        "Pehle user ko rukna pad sakta hai",
+        "Weights apne aap delete ho jaate hain",
+        "GPU ka kaam hamesha aadha ho jaata hai"
+      ],
+      "why": "Bus bharne ka intezaar."
+    },
+    {
+      "text": "Khet mein bina internet camera se keede pehchanne hain. Kya chunoge?",
+      "options": [
+        "Edge AI",
+        "Cloud AI",
+        "LLM judge"
+      ],
+      "why": "Model wahi chale jahan camera hai."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Weights ko int8 banao",
+      "text": "Size, galti aur jawab par asar, teeno naapo.",
+      "code": "import numpy as np\nrng = np.random.default_rng(0)\nw = rng.normal(0, 0.1, (256, 64)).astype(np.float32)\nx = rng.normal(size=256).astype(np.float32)\n\ndef quantize(w, bits):\n    top = 2 ** (bits - 1) - 1           # int8 mein 127\n    s = np.abs(w).max() / top\n    return np.round(w / s).astype(np.int8), s\n\nprint(\"Asli size:\", w.nbytes, \"bytes. int8:\", quantize(w, 8)[0].nbytes, \"bytes\")\nfor bits in (8, 4, 2):\n    q, s = quantize(w, bits)\n    wapas = q * s\n    fark = np.abs(wapas - w).mean() / np.abs(w).mean() * 100\n    jawab = np.abs(x @ wapas - x @ w).mean() / np.abs(x @ w).mean() * 100\n    print(f\"{bits} bit: weight galti {fark:.1f}%  jawab galti {jawab:.1f}%\")"
+    },
+    {
+      "id": "c2",
+      "title": "2. Batching aur caching",
+      "text": "Nakli samay (ms): har chakkar ka fixed kharcha 50, har sawaal ka 5.",
+      "code": "def samay(sawaal, batch=1, cache=False):\n    if cache:\n        sawaal = list(dict.fromkeys(sawaal))    # har alag sawaal ek hi baar\n    chakkar = -(-len(sawaal) // batch)\n    return chakkar * 50 + len(sawaal) * 5\n\nsawaal = list(rng.integers(0, 20, 64))          # kai sawaal dohraate hain\nprint(\"Kul:\", len(sawaal), \" alag:\", len(set(sawaal)))\nprint(\"Ek-ek karke:      \", samay(sawaal), \"ms\")\nprint(\"Batch 16:         \", samay(sawaal, 16), \"ms\")\nprint(\"Batch 16 + cache: \", samay(sawaal, 16, True), \"ms\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Ek model mein 3 arab weights hain. Use 4 bit mein quantize kiya. Ab weights kitne GB lenge? (1 GB = 1 arab bytes maano.) answer mein rakho.",
+    "code": "weights = 3_000_000_000\nbits = 32\n\nbytes_kul = weights * bits / 8\nanswer = bytes_kul / 1_000_000_000\nprint(answer, \"GB\")",
+    "watch": "answer",
+    "solution": "weights = 3_000_000_000\nbits = 4\n\nbytes_kul = weights * bits / 8\nanswer = bytes_kul / 1_000_000_000\nprint(answer, \"GB\")",
+    "hints": [
+      "Abhi hisaab bina quantize kiye model ka hai. Har weight ab kam bits leta hai.",
+      "`bits = ___`: sawaal mein likha hai ki quantize ke baad har weight kitne bits ka hai."
+    ],
+    "success": "12 GB se seedha 1.5 GB. Ab phone mein aane ki ummeed hai.",
+    "tolerance": 0.05,
+    "answer": 1.5
+  }
+}

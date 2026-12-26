@@ -1,0 +1,503 @@
+{
+  "id": 615,
+  "title": "Memory, OOP aur data structures",
+  "cards": [
+    {
+      "title": "Memory Management",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "table"
+            ],
+            "join": "",
+            "text": "RAM: kaam ki mez"
+          },
+          {
+            "icons": [
+              "up"
+            ],
+            "join": "",
+            "text": "Naya object: mez par jagah lo"
+          },
+          {
+            "icons": [
+              "clean"
+            ],
+            "join": "",
+            "text": "Kaam khatam: jagah khaali karo"
+          }
+        ]
+      },
+      "caption": "C mein khud saaf karna padta hai. Python khud karta hai."
+    },
+    {
+      "title": "Python ginti rakhta hai",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "a = [1, 2]",
+            "cells": [
+              "list"
+            ],
+            "tops": [
+              "ginti 1"
+            ],
+            "mark": 0
+          },
+          {
+            "name": "b = a",
+            "cells": [
+              "wahi list"
+            ],
+            "tops": [
+              "ginti 2"
+            ],
+            "mark": 0
+          },
+          {
+            "name": "del a, b",
+            "cells": [
+              "hat gayi"
+            ],
+            "tops": [
+              "ginti 0"
+            ],
+            "mark": 0
+          }
+        ]
+      },
+      "caption": "Ise reference counting kehte hain: kitne naam is cheez ko pakde hain."
+    },
+    {
+      "title": "Garbage Collection",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "Do object ek doosre ko pakde"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Bahar se koi nahi, ginti 0 nahi"
+          },
+          {
+            "icons": [
+              "clean"
+            ],
+            "join": "",
+            "text": "GC aakar dono hatata hai"
+          }
+        ]
+      },
+      "caption": "Ginti 0 hote hi Python hata deta hai. Aise gol chakkar ke liye alag garbage collector hai."
+    },
+    {
+      "title": "Memory Leak",
+      "figure": {
+        "type": "lines",
+        "x": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "curves": [
+          {
+            "name": "leak",
+            "y": [
+              20,
+              34,
+              48,
+              62,
+              76,
+              90,
+              104
+            ]
+          },
+          {
+            "name": "theek",
+            "y": [
+              20,
+              28,
+              24,
+              29,
+              25,
+              28,
+              24
+            ]
+          }
+        ],
+        "xLabel": "ghante",
+        "yLabel": "memory (MB)"
+      },
+      "caption": "Namoona. Leak = kaam khatam, par jagah pakdi hui. Jaise nal ka tapakna: dheere-dheere tanki khaali."
+    },
+    {
+      "title": "Leak kahan se aata hai",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Leak",
+            "icon": "warning",
+            "lines": [
+              "cache jo kabhi saaf na ho",
+              "file kholi, band nahi ki"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Ilaaj",
+            "icon": "yes",
+            "lines": [
+              "cache ki had rakho",
+              "with open(...) likho"
+            ],
+            "good": 1
+          }
+        ]
+      },
+      "caption": "Aam galti: sochna ki garbage collector hai toh leak nahi hoga. Jo list mein pakda hai use GC nahi chhuta."
+    },
+    {
+      "title": "OOP: saancha aur cheez",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Class",
+            "icon": "ruler",
+            "lines": [
+              "saancha, naksha",
+              "class Khata"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Object",
+            "icon": "box",
+            "lines": [
+              "saanche se bani cheez",
+              "Asha ka khata"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Object-Oriented Programming: data aur uske kaam ek saath."
+    },
+    {
+      "title": "OOP ke chaar khambe",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Khamba",
+          "Matlab"
+        ],
+        "rows": [
+          [
+            "Encapsulation",
+            "andar ki cheez andar rakho"
+          ],
+          [
+            "Inheritance",
+            "purane se naya banao"
+          ],
+          [
+            "Polymorphism",
+            "ek naam, apna-apna kaam"
+          ],
+          [
+            "Abstraction",
+            "button dikhao, machine nahi"
+          ]
+        ]
+      },
+      "caption": "Aam galti: har chhoti cheez ki class banana. Do line ka kaam ho toh function kaafi."
+    },
+    {
+      "title": "Class ka code",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "class Khata:",
+            "saancha"
+          ],
+          [
+            "    def __init__(self):",
+            "naya khata bante hi chalta hai"
+          ],
+          [
+            "        self.paisa = 0",
+            "is khate ka apna data"
+          ],
+          [
+            "    def daalo(self, kitna):",
+            "khate ka kaam"
+          ],
+          [
+            "        self.paisa += kitna",
+            "apne hi paise badho"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Data Structures",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Kaisa",
+          "Jaise",
+          "Kab"
+        ],
+        "rows": [
+          [
+            "list",
+            "qataar",
+            "order chahiye"
+          ],
+          [
+            "dict",
+            "phone book",
+            "naam se turant"
+          ],
+          [
+            "set",
+            "haaziri",
+            "duplicate nahi"
+          ],
+          [
+            "tree",
+            "parivaar",
+            "upar-neeche ka rishta"
+          ],
+          [
+            "graph",
+            "sadkon ka naksha",
+            "sab juda hua"
+          ]
+        ],
+        "mark": 1
+      }
+    },
+    {
+      "title": "Stack aur Queue",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "stack",
+            "cells": [
+              "plate 1",
+              "plate 2",
+              "plate 3"
+            ],
+            "tops": [
+              "",
+              "",
+              "pehle niklegi"
+            ],
+            "mark": 2
+          },
+          {
+            "name": "queue",
+            "cells": [
+              "Asha",
+              "Ravi",
+              "Meena"
+            ],
+            "tops": [
+              "pehle jaayegi",
+              "",
+              ""
+            ],
+            "mark": 0
+          }
+        ]
+      },
+      "caption": "Stack: jo baad mein aaya, pehle gaya (undo). Queue: jo pehle aaya, pehle gaya (ticket ki line)."
+    },
+    {
+      "title": "Algorithms: kadam kitne badhte hain",
+      "figure": {
+        "type": "lines",
+        "x": [
+          1,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16
+        ],
+        "curves": [
+          {
+            "name": "O(n^2)",
+            "y": [
+              1,
+              4,
+              16,
+              36,
+              64,
+              100,
+              144,
+              196,
+              256
+            ]
+          },
+          {
+            "name": "O(n log n)",
+            "y": [
+              0,
+              2,
+              8,
+              15.5,
+              24,
+              33.2,
+              43,
+              53.3,
+              64
+            ]
+          },
+          {
+            "name": "O(n)",
+            "y": [
+              1,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16
+            ]
+          },
+          {
+            "name": "O(log n)",
+            "y": [
+              0,
+              1,
+              2,
+              2.6,
+              3,
+              3.3,
+              3.6,
+              3.8,
+              4
+            ]
+          }
+        ],
+        "xLabel": "data kitna",
+        "yLabel": "kadam"
+      },
+      "caption": "Algorithm = kaam ke tay kadam. O(...) batata hai ki data badhe toh kadam kaise badhenge."
+    },
+    {
+      "title": "Memory yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "clean",
+        "say": "Mez se uthao toh jagah bane; pakde raho toh leak bane!",
+        "parts": [
+          [
+            "uthao",
+            "ginti 0, Python hata dega"
+          ],
+          [
+            "gol chakkar",
+            "garbage collector aayega"
+          ],
+          [
+            "pakde raho",
+            "memory leak"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Garbage collector hone par bhi leak kaise hota hai?",
+      "options": [
+        "List ab bhi purani cheezein pakde hai",
+        "Collector sirf raat ko chalta hai",
+        "Python memory gin hi nahi sakta"
+      ],
+      "why": "Jab tak koi naam pakde hai, Python maanta hai ki zaroorat hai."
+    },
+    {
+      "text": "Class aur object mein farak?",
+      "options": [
+        "Class saancha hai, object usse bani cheez",
+        "Class badi file hai, object chhoti file",
+        "Class purani hai, object naya version"
+      ],
+      "why": "Ek class se jitne chaaho utne object banao."
+    },
+    {
+      "text": "Undo button ke liye kaun sa structure?",
+      "options": [
+        "Stack",
+        "Queue",
+        "Set"
+      ],
+      "why": "Jo sabse baad mein kiya, wahi pehle wapas hota hai."
+    },
+    {
+      "text": "Naam se phone number turant chahiye. Kya lein?",
+      "options": [
+        "dict",
+        "list",
+        "stack"
+      ],
+      "why": "dict naam se seedha value tak jaata hai, poori list nahi dekhta."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Leak banao, phir roko",
+      "text": "Do server: ek sab yaad rakhta hai, doosra sirf aakhri 50.",
+      "code": "from collections import deque\n\nleak = []\ntheek = deque(maxlen=50)\n\nprint(\"requests | leak | had wala\")\nfor i in range(1, 1001):\n    jawab = f\"photo {i}\"\n    leak.append(jawab)       # kabhi hataya nahi\n    theek.append(jawab)      # purana khud nikal jaata hai\n    if i in (10, 50, 100, 500, 1000):\n        print(f\"{i:8} | {len(leak):4} | {len(theek)}\")"
+    },
+    {
+      "id": "c2",
+      "title": "2. Ginti aur garbage collector",
+      "text": "weakref se bina pakde dekhte hain ki cheez abhi zinda hai ya nahi.",
+      "code": "import gc, weakref\ngc.disable()   # abhi khud chalayenge\n\nclass Dost:\n    pass\n\na = Dost()\nnazar = weakref.ref(a)\ndel a\nprint(\"Akela, del ke baad zinda?\", nazar() is not None)\n\na, b = Dost(), Dost()\na.dost, b.dost = b, a        # gol chakkar\nnazar = weakref.ref(a)\ndel a, b\nprint(\"Chakkar, del ke baad zinda?\", nazar() is not None)\ngc.collect()\nprint(\"GC ke baad zinda?\", nazar() is not None)\ngc.enable()"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Asha aur Ravi ke alag thaile hone chahiye, par saaman mil gaya! Class theek karo. Asha ke thaile ka kul daam answer mein aaye.",
+    "code": "class Thaila:\n    saaman = []\n\n    def daalo(self, daam):\n        self.saaman.append(daam)\n\nasha, ravi = Thaila(), Thaila()\nasha.daalo(45)\nravi.daalo(110)\nasha.daalo(30)\nanswer = sum(asha.saaman)\nprint(answer)",
+    "watch": "answer",
+    "solution": "class Thaila:\n    def __init__(self):\n        self.saaman = []\n\n    def daalo(self, daam):\n        self.saaman.append(daam)\n\nasha, ravi = Thaila(), Thaila()\nasha.daalo(45)\nravi.daalo(110)\nasha.daalo(30)\nanswer = sum(asha.saaman)\nprint(answer)",
+    "hints": [
+      "Class ke upar likhi list sab objects ki saanjhi hoti hai. Har object ko bante waqt apni list milni chahiye.",
+      "`def __init__(___):` banao aur uske andar `___.saaman = []` likho. Upar wali saanjhi list hata do."
+    ],
+    "success": "45 + 30 = 75. Ab Ravi ka saaman Ravi ke hi thaile mein hai.",
+    "tolerance": 0.5,
+    "answer": 75
+  }
+}

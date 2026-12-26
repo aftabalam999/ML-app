@@ -1,0 +1,411 @@
+{
+  "id": 503,
+  "title": "NLP: shabdon se numbers tak",
+  "cards": [
+    {
+      "title": "NLP kya hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "text"
+            ],
+            "join": "",
+            "text": "Insaan ki bhasha"
+          },
+          {
+            "icons": [
+              "number"
+            ],
+            "join": "",
+            "text": "Numbers mein badlo"
+          },
+          {
+            "icons": [
+              "robot"
+            ],
+            "join": "",
+            "text": "Machine kaam kare"
+          }
+        ]
+      },
+      "caption": "Natural Language Processing: chatbot, translation, spam pakadna."
+    },
+    {
+      "title": "Poora raasta",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Vaakya",
+          "Tokenization",
+          "Shabd saaf karo",
+          "Vector",
+          "Model"
+        ]
+      },
+      "caption": "Purane tareeke mein stemming hoti hai. LLM aam taur par stemming nahi karte."
+    },
+    {
+      "title": "Tokenization",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "vaakya",
+            "cells": [
+              "Main chai peeta hoon."
+            ]
+          },
+          {
+            "name": "tokens",
+            "cells": [
+              "main",
+              "chai",
+              "peeta",
+              "hoon",
+              "."
+            ]
+          }
+        ]
+      },
+      "caption": "Sabzi kaatne jaisa: pakane se pehle tukde. Tukda shabd, shabd ka hissa ya akshar ho sakta hai."
+    },
+    {
+      "title": "Tokenization ki galti",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Sirf space par todo",
+            "icon": "warning",
+            "lines": [
+              "'chai.' aur 'chai' alag",
+              "ginti galat"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Nishaan alag karo",
+            "icon": "yes",
+            "lines": [
+              "'chai' aur '.'",
+              "dono baar wahi shabd"
+            ],
+            "good": 1
+          }
+        ]
+      }
+    },
+    {
+      "title": "Stemming",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "scissors"
+            ],
+            "join": "",
+            "text": "Kainchi: shabd ki poonchh kaato"
+          },
+          {
+            "icons": [
+              "text"
+            ],
+            "join": "",
+            "text": "playing, played → play"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "studies → studi: asli shabd nahi"
+          }
+        ]
+      },
+      "caption": "Tez aur saral, par matlab nahi dekhta."
+    },
+    {
+      "title": "Lemmatization",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "book"
+            ],
+            "join": "",
+            "text": "Dictionary kholo"
+          },
+          {
+            "icons": [
+              "text"
+            ],
+            "join": "",
+            "text": "studies → study"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "better → good (visheshan ho toh)"
+          }
+        ]
+      },
+      "caption": "Asli mool shabd deta hai, isliye thoda dheema."
+    },
+    {
+      "title": "Stemming vs Lemmatization",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Shabd",
+          "Stem",
+          "Lemma"
+        ],
+        "rows": [
+          [
+            "running",
+            "run",
+            "run"
+          ],
+          [
+            "studies",
+            "studi",
+            "study"
+          ],
+          [
+            "better",
+            "better",
+            "good"
+          ],
+          [
+            "mice",
+            "mice",
+            "mouse"
+          ]
+        ],
+        "mark": 1
+      },
+      "caption": "Tez search: stemming. Sahi shabd chahiye: lemmatization."
+    },
+    {
+      "title": "Vector: numbers ki list",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "chai",
+            "cells": [
+              "1",
+              "0",
+              "1"
+            ],
+            "tops": [
+              "garam",
+              "thanda",
+              "peena"
+            ]
+          },
+          {
+            "name": "ice cream",
+            "cells": [
+              "0",
+              "1",
+              "0"
+            ],
+            "tops": [
+              "garam",
+              "thanda",
+              "peena"
+            ]
+          }
+        ]
+      },
+      "caption": "Vector bas numbers ki qataar hai. Order hamesha wahi rehna chahiye."
+    },
+    {
+      "title": "Vector Embeddings",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          1,
+          1.4,
+          1.2,
+          4,
+          4.5,
+          4.2
+        ],
+        "y": [
+          4,
+          4.3,
+          3.7,
+          1,
+          1.4,
+          0.8
+        ],
+        "group": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "names": [
+          "chai, kaafi, doodh",
+          "bus, train, auto"
+        ],
+        "xLabel": "number 1",
+        "yLabel": "number 2"
+      },
+      "caption": "Namoona. Embedding aisa vector hai jo seekha gaya hai: matlab paas, toh jagah paas."
+    },
+    {
+      "title": "Vector ya embedding?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Har vector",
+            "icon": "list",
+            "lines": [
+              "numbers ki list",
+              "matlab ho bhi, na bhi ho"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Embedding",
+            "icon": "brain",
+            "lines": [
+              "model ne seekha",
+              "paas = milta-julta matlab"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Har embedding vector hai, par har vector embedding nahi."
+    },
+    {
+      "title": "Ek galti jo sab karte hain",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Do alag embedding model",
+            "icon": "warning",
+            "lines": [
+              "model A ka vector",
+              "model B se tulna: bekaar"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Ek hi model",
+            "icon": "yes",
+            "lines": [
+              "dono vector usi se",
+              "ab tulna theek"
+            ],
+            "good": 1
+          }
+        ]
+      },
+      "caption": "Har model ka apna naksha hota hai."
+    },
+    {
+      "title": "NLP yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "scissors",
+        "say": "Todo, chhaanto, number banao; paas matlab toh paas bithao!",
+        "parts": [
+          [
+            "todo",
+            "tokenization"
+          ],
+          [
+            "chhaanto",
+            "stemming kainchi, lemma dictionary"
+          ],
+          [
+            "paas bithao",
+            "embedding"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Tokenization kya karta hai?",
+      "options": [
+        "Text ko chhote-chhote tukdon mein todta hai",
+        "Text ko Hindi mein badalta hai",
+        "Text ki galat spelling sudhaarta hai"
+      ],
+      "why": "Tukda shabd, shabd ka hissa ya akshar ho sakta hai."
+    },
+    {
+      "text": "'studies' ka lemma kaunsa hai?",
+      "options": [
+        "study",
+        "studi",
+        "studies"
+      ],
+      "why": "Lemma dictionary wala asli shabd hai. 'studi' stemming se aata hai."
+    },
+    {
+      "text": "Do shabdon ke embeddings paas-paas hain. Iska matlab?",
+      "options": [
+        "Matlab milta-julta hai",
+        "Spelling ek jaisi hai",
+        "Dono ki lambai barabar hai"
+      ],
+      "why": "Embedding matlab ke hisaab se jagah deta hai, spelling se nahi."
+    },
+    {
+      "text": "Stemming kab theek rehta hai?",
+      "options": [
+        "Jab speed chahiye aur thodi galti chalegi",
+        "Jab har shabd dictionary ka hi hona zaroori ho",
+        "Jab photo ke andar likha text padhna ho"
+      ],
+      "why": "Kainchi tez hai, par kabhi galat kaat deti hai."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Todo, kaato, dictionary dekho",
+      "text": "Kainchi aur dictionary ka fark dekho.",
+      "code": "import re\ntokens = re.findall(r\"[a-z]+|[.!?]\", \"She studies while mice are running. Better!\".lower())\nprint(\"Tokens:\", tokens)\n\ndef stem(w):                            # chhoti kainchi\n    for poonchh, naya in ((\"ies\", \"i\"), (\"nning\", \"n\"), (\"ing\", \"\"), (\"ed\", \"\")):\n        if w.endswith(poonchh):\n            return w[:-len(poonchh)] + naya\n    return w\n\nlemma = {\"studies\": \"study\", \"mice\": \"mouse\", \"are\": \"be\", \"running\": \"run\", \"better\": \"good\"}\nfor w in (\"studies\", \"mice\", \"running\", \"better\"):\n    print(w.ljust(8), \"stem:\", stem(w).ljust(7), \"lemma:\", lemma[w])"
+    },
+    {
+      "id": "c2",
+      "title": "2. Saathi dekhkar embedding",
+      "text": "Jo shabd ek jaise saathiyon ke saath aate hain, unke vector paas aate hain.",
+      "code": "import numpy as np\nlines = [\"garam chai piyo\", \"garam kaafi piyo\", \"thandi kaafi piyo\", \"thandi chai piyo\",\n         \"tez bus pakdo\", \"tez train pakdo\", \"lambi train pakdo\", \"lambi bus pakdo\"]\nwords = sorted({w for l in lines for w in l.split()})\nM = np.zeros((len(words), len(words)))\nfor l in lines:\n    t = l.split()\n    for a in t:\n        for b in t:\n            if a != b:\n                M[words.index(a), words.index(b)] += 1\n\ndef paas(a, b):\n    u, v = M[words.index(a)], M[words.index(b)]\n    return u @ v / np.linalg.norm(u) / np.linalg.norm(v)\n\nprint(\"chai ka vector:\", M[words.index(\"chai\")].astype(int))\nprint(\"chai - kaafi:\", round(paas(\"chai\", \"kaafi\"), 2))\nprint(\"bus - train: \", round(paas(\"bus\", \"train\"), 2))\nprint(\"chai - bus:  \", round(paas(\"chai\", \"bus\"), 2))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Text mein kitne ALAG mool shabd hain? Play, played, playing ko ek hi gino. Ginti answer mein rakho.",
+    "code": "text = \"play played playing jump jumped jumping cook cooked walk walking\"\n\ndef stem(w):\n    for poonchh in (\"ing\", \"ed\"):\n        if w.endswith(poonchh):\n            return w[:-len(poonchh)]\n    return w\n\nshabd = {w for w in text.split()}\nanswer = len(shabd)\nprint(shabd, answer)",
+    "watch": "answer",
+    "solution": "text = \"play played playing jump jumped jumping cook cooked walk walking\"\n\ndef stem(w):\n    for poonchh in (\"ing\", \"ed\"):\n        if w.endswith(poonchh):\n            return w[:-len(poonchh)]\n    return w\n\nshabd = {stem(w) for w in text.split()}\nanswer = len(shabd)\nprint(shabd, answer)",
+    "hints": [
+      "Kainchi bani hui hai, par kisi ne chalayi nahi. Har shabd ginne se pehle use kaato.",
+      "Set banate waqt `w` ki jagah `___(w)` rakho."
+    ],
+    "success": "Sirf play, jump, cook aur walk bache: 4 mool shabd.",
+    "tolerance": 0.5,
+    "answer": 4
+  }
+}

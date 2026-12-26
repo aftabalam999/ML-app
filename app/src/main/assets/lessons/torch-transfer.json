@@ -139,6 +139,39 @@
       }
     },
     {
+      "title": "Photo taiyaar karne ka code",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "from torchvision import datasets, transforms",
+            "computer par"
+          ],
+          [
+            "t = transforms.Compose([",
+            "kadam jodo"
+          ],
+          [
+            "    transforms.Resize((224, 224)),",
+            "ek size"
+          ],
+          [
+            "    transforms.ToTensor(),",
+            "0 se 1"
+          ],
+          [
+            "    transforms.Normalize((0.5,), (0.5,))])",
+            "-1 se 1"
+          ],
+          [
+            "data = datasets.CIFAR10('data', download=True, transform=t)",
+            "60,000 photos wala dataset"
+          ]
+        ]
+      },
+      "caption": "torchvision is phone par nahi hai, computer par chalao."
+    },
+    {
       "title": "Augmentation: 1 photo se 5",
       "figure": {
         "type": "story",

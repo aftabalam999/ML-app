@@ -105,6 +105,10 @@
         "type": "code",
         "rows": [
           [
+            "from PIL import Image",
+            "photo kholne ke liye"
+          ],
+          [
             "from transformers import BlipProcessor, BlipForConditionalGeneration",
             "library"
           ],
@@ -121,6 +125,10 @@
             "trained model"
           ],
           [
+            "image = Image.open('dog.jpg')",
+            "apni photo"
+          ],
+          [
             "inputs = processor(images=image, return_tensors='pt')",
             "photo → numbers"
           ],
@@ -134,10 +142,10 @@
           ]
         ]
       },
-      "caption": "BLIP bahut bada hai, isliye phone par nahi. Neeche wali beam search phone par chalegi."
+      "caption": "max_length=50: line 50 token se lambi nahi. num_beams=5: 5 raaste. BLIP bada hai, isliye phone par nahi; Chalao wali beam search chalegi."
     },
     {
-      "title": "Greedy: har mod par pehla raasta",
+      "title": "Greedy: har mod par sabse bada number",
       "figure": {
         "type": "table",
         "headers": [
@@ -180,7 +188,7 @@
             "icon": "fork",
             "lines": [
               "5 raaste saath",
-              "ant mein sabse achhi line"
+              "aksar behtar line"
             ],
             "good": 1
           }

@@ -1,0 +1,397 @@
+{
+  "id": 507,
+  "title": "Hallucination, evaluation aur guardrails",
+  "cards": [
+    {
+      "title": "AI Hallucination",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person",
+              "question"
+            ],
+            "join": "arrow",
+            "text": "Raasta pata nahi tha"
+          },
+          {
+            "icons": [
+              "text"
+            ],
+            "join": "",
+            "text": "Phir bhi poore vishwas se bata diya"
+          },
+          {
+            "icons": [
+              "no"
+            ],
+            "join": "",
+            "text": "Galat gali!"
+          }
+        ]
+      },
+      "caption": "AI ka banaya jawab jo sahi lagta hai, par sach ya diye gaye source par tika nahi."
+    },
+    {
+      "title": "Kyun hota hai",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Model kya karta hai",
+            "icon": "puzzle",
+            "lines": [
+              "agla token chunta hai",
+              "jo sahi LAGE"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Model kya nahi karta",
+            "icon": "search",
+            "lines": [
+              "har baat ki jaanch",
+              "sach ki guarantee"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kam kaise karein",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Tareeka",
+          "Kaise madad"
+        ],
+        "rows": [
+          [
+            "RAG",
+            "sahi panna saamne rakho"
+          ],
+          [
+            "'Pata nahi' ki chhoot",
+            "tukka kam"
+          ],
+          [
+            "Source maango",
+            "insaan jaanch sake"
+          ],
+          [
+            "Tool",
+            "hisaab calculator kare"
+          ]
+        ],
+        "mark": 0
+      },
+      "caption": "Kam hota hai, zero nahi. Source bhi kholkar dekho: woh bhi banaya hua ho sakta hai."
+    },
+    {
+      "title": "Model Evaluation",
+      "figure": {
+        "type": "split",
+        "rows": [
+          {
+            "label": "data",
+            "parts": [
+              {
+                "size": 70,
+                "kind": "train",
+                "text": "train: seekho"
+              },
+              {
+                "size": 15,
+                "kind": "rest",
+                "text": "jaanch"
+              },
+              {
+                "size": 15,
+                "kind": "test",
+                "text": "test: aakhir mein"
+              }
+            ]
+          }
+        ]
+      },
+      "caption": "Namoona. Marks hamesha un sawaalon par, jo model ne pehle nahi dekhe."
+    },
+    {
+      "title": "Kaunsa marks kab",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Kaam",
+          "Naap"
+        ],
+        "rows": [
+          [
+            "Haan ya na",
+            "accuracy, precision, recall, F1"
+          ],
+          [
+            "Number batana",
+            "MAE, RMSE"
+          ],
+          [
+            "LLM ka khula jawab",
+            "rubric, insaan, LLM judge"
+          ]
+        ],
+        "mark": 2
+      }
+    },
+    {
+      "title": "LLM Evaluation alag kyun",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Purana model",
+            "icon": "target",
+            "lines": [
+              "ek hi sahi jawab",
+              "seedha milaan"
+            ],
+            "good": 0
+          },
+          {
+            "title": "LLM",
+            "icon": "text",
+            "lines": [
+              "kai sahi jawab",
+              "matlab aur sach jaancho"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "LLM ko jaanchne ke 3 tareeke",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Code se",
+            "icon": "code",
+            "lines": [
+              "format, number",
+              "sasta, pakka"
+            ],
+            "good": 0
+          },
+          {
+            "title": "LLM judge",
+            "icon": "robot",
+            "lines": [
+              "rubric dekar marks",
+              "tez, par pakshpaat bhi"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Insaan",
+            "icon": "people",
+            "lines": [
+              "sabse bharosemand",
+              "dheema, mehenga"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "LLM judge ko pehle insaan ke marks se milakar dekho."
+    },
+    {
+      "title": "Aam galti: leaderboard",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "Benchmark mein sabse aage"
+          },
+          {
+            "icons": [
+              "shop"
+            ],
+            "join": "",
+            "text": "Par tumhari dukaan ke sawaal alag"
+          },
+          {
+            "icons": [
+              "exam"
+            ],
+            "join": "",
+            "text": "Apne 50 sawaalon ka test banao"
+          }
+        ]
+      }
+    },
+    {
+      "title": "AI Safety",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Galat salah se nuksaan"
+          },
+          {
+            "icons": [
+              "lock"
+            ],
+            "join": "",
+            "text": "Gair-zimmedaar istemaal rokna"
+          },
+          {
+            "icons": [
+              "person"
+            ],
+            "join": "",
+            "text": "Insaan ke haath mein control"
+          }
+        ]
+      },
+      "caption": "AI safety: AI se hone wala nuksaan pehle se sochna, jaanchna aur rokna."
+    },
+    {
+      "title": "Guardrails",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "User ka sawaal",
+          "Input jaanch",
+          "Model",
+          "Output jaanch",
+          "Jawab"
+        ]
+      },
+      "caption": "Guardrail sadak ki railing jaisi hai: gaadi nahi chalati, khaai se bachati hai."
+    },
+    {
+      "title": "Guardrail kahan lage",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Jagah",
+          "Kya rokta hai"
+        ],
+        "rows": [
+          [
+            "Input",
+            "phone number, khatarnaak maang"
+          ],
+          [
+            "Output",
+            "bina source ki baat, gaali"
+          ],
+          [
+            "Tool",
+            "bina manzoori ka kharch"
+          ]
+        ],
+        "mark": 0
+      },
+      "caption": "Bahut sakht guardrail sahi sawaal bhi rok deta hai. Dono galtiyan naapo."
+    },
+    {
+      "title": "Jaanch yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "exam",
+        "say": "Vishwas se bola, matlab sach nahi; exam lo, railing lagao, phir chalao kahin!",
+        "parts": [
+          [
+            "vishwas",
+            "hallucination"
+          ],
+          [
+            "exam",
+            "evaluation"
+          ],
+          [
+            "railing",
+            "guardrails"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Hallucination kya hai?",
+      "options": [
+        "Sahi lagta hua, par galat jawab",
+        "Model ka bahut dheere jawab dena",
+        "Model ka jawab dene se mana karna"
+      ],
+      "why": "Isliye zaroori baat ka source kholkar dekho."
+    },
+    {
+      "text": "Model ki asli jaanch kis data par ho?",
+      "options": [
+        "Jo usne pehle nahi dekha",
+        "Jis par usne training li",
+        "Jo sabse chhota aur aasaan ho"
+      ],
+      "why": "Dekhe hue sawaal par marks jhoothi tasalli dete hain."
+    },
+    {
+      "text": "LLM judge par bharosa kab karein?",
+      "options": [
+        "Insaan ke marks se milne par",
+        "Jab woh sabse mehenga model ho",
+        "Jab woh lambe jawab ko zyada marks de"
+      ],
+      "why": "Judge ko bhi jaanchna padta hai. Lambe jawab ko pasand karna uski aam kami hai."
+    },
+    {
+      "text": "Guardrail ka kaam?",
+      "options": [
+        "Input aur output par rok-jaanch",
+        "Training ko do guna tez karna",
+        "Model ke weights ko chhota karna"
+      ],
+      "why": "Model ke aage aur peeche lagi railing."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Marks do: seedha ya samajhkar",
+      "text": "Wahi jawab, do tarah ki jaanch.",
+      "code": "import re\nsahi  = [\"Delhi\", \"1947\", \"Eden Gardens\", \"pata nahi\"]\nmodel = [\"delhi.\", \"Saal 1947 mein\", \"Stadium: Eden Gardens\", \"Mars par 12 log rehte hain\"]\n\ndef seedha(a, b):\n    return float(a == b)\n\ndef f1(a, b):                           # kitne shabd mile\n    a, b = (re.findall(r\"\\w+\", t.lower()) for t in (a, b))\n    mile = sum(min(a.count(w), b.count(w)) for w in set(a))\n    return 2 * mile / (len(a) + len(b))\n\nfor s, m in zip(sahi, model):\n    print(\"seedha\", seedha(s, m), \" f1\", round(f1(s, m), 2), \" \", m)"
+    },
+    {
+      "id": "c2",
+      "title": "2. Chhoti railing",
+      "text": "Input mein phone number chhupao, output mein bina source ka number roko.",
+      "code": "def input_jaanch(t):\n    return re.sub(r\"\\b\\d{10}\\b\", \"[number chhupaya]\", t)\n\ndef output_jaanch(jawab, source):\n    naye = set(re.findall(r\"\\d+\", jawab)) - set(re.findall(r\"\\d+\", source))\n    return \"ROKA, source mein nahi: \" + \", \".join(sorted(naye)) if naye else jawab\n\nprint(input_jaanch(\"Mera number 9000000000 hai, fees batao\"))\nsource = \"Fees 500 rupaye hai. Aakhri tareekh 12 June.\"\nprint(output_jaanch(\"Fees 500 rupaye hai.\", source))\nprint(output_jaanch(\"Fees 500 hai, 30 percent chhoot bhi.\", source))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "8 sawaalon ke jawab hain. Hallucination rate nikaalo: galat bataye gaye jawab, kul sawaalon ka kitna percent? 'pata nahi' kehna hallucination nahi hai.",
+    "code": "sahi  = [\"7\", \"delhi\", \"1950\", \"lal\", \"12\", \"ganga\", \"9\", \"agra\"]\nmodel = [\"7\", \"mumbai\", \"1950\", \"pata nahi\", \"15\", \"ganga\", \"pata nahi\", \"pata nahi\"]\n\ngalat = 0\nfor s, m in zip(sahi, model):\n    if m != s:\n        galat += 1\nanswer = 100 * galat / len(sahi)\nprint(answer)",
+    "watch": "answer",
+    "solution": "sahi  = [\"7\", \"delhi\", \"1950\", \"lal\", \"12\", \"ganga\", \"9\", \"agra\"]\nmodel = [\"7\", \"mumbai\", \"1950\", \"pata nahi\", \"15\", \"ganga\", \"pata nahi\", \"pata nahi\"]\n\ngalat = 0\nfor s, m in zip(sahi, model):\n    if m != s and m != \"pata nahi\":\n        galat += 1\nanswer = 100 * galat / len(sahi)\nprint(answer)",
+    "hints": [
+      "Imaandaari se 'pata nahi' bolna aur jhooth bolna alag baatein hain. Shart mein ek baat jodo.",
+      "`if m != s and m != ___:`"
+    ],
+    "success": "Sirf 'mumbai' aur '15' banaye hue the: 2 / 8 = 25 percent.",
+    "tolerance": 0.5,
+    "answer": 25
+  }
+}

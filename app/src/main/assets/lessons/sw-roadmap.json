@@ -1,0 +1,437 @@
+{
+  "id": 616,
+  "title": "Software engineer ka naksha",
+  "cards": [
+    {
+      "title": "Aath seedhiyan",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Programming",
+          "Backend",
+          "Database",
+          "Debugging, testing",
+          "System design",
+          "AI/ML",
+          "Cloud, DevOps",
+          "Team ke saath kaam"
+        ]
+      },
+      "caption": "Order pakka nahi. Ek seedhi thodi chadho, kuch banao, phir aage."
+    },
+    {
+      "title": "1. Programming Fundamentals",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "code"
+            ],
+            "join": "",
+            "text": "Python, OOP, data structures"
+          },
+          {
+            "icons": [
+              "clock"
+            ],
+            "join": "",
+            "text": "async/await, memory, errors"
+          },
+          {
+            "icons": [
+              "target"
+            ],
+            "join": "",
+            "text": "Lakshya: bina AI logic khud likho"
+          }
+        ]
+      },
+      "caption": "Is app mein: Python section, aur 'Bug pakdo' mein galtiyan theek karna."
+    },
+    {
+      "title": "JavaScript aur TypeScript",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Is app mein",
+            "icon": "phone",
+            "lines": [
+              "sirf Python",
+              "logic yahin pakka karo"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Bahar seekhna hoga",
+            "icon": "screen",
+            "lines": [
+              "JavaScript: browser ki bhasha",
+              "TypeScript: usme types jude"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Seedhi baat: yeh app JavaScript ya TypeScript nahi sikhata. Loop, function, async ki soch dono mein kaam aati hai."
+    },
+    {
+      "title": "2. Backend Engineering",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Naam",
+          "Kya hai"
+        ],
+        "rows": [
+          [
+            "Node.js",
+            "browser ke bahar JavaScript"
+          ],
+          [
+            "Express.js",
+            "Node par chhota web framework"
+          ],
+          [
+            "FastAPI",
+            "Python mein API banane ka tool"
+          ]
+        ],
+        "mark": 2
+      },
+      "caption": "Lakshya: ek poora backend khud banana. Is app mein: API, async, login aur limit wale lessons."
+    },
+    {
+      "title": "FastAPI kaisa dikhta hai",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "from fastapi import FastAPI",
+            "computer par: pip install fastapi"
+          ],
+          [
+            "app = FastAPI()",
+            "app bana"
+          ],
+          [
+            "@app.get('/chai')",
+            "is pate par yeh chalao"
+          ],
+          [
+            "def chai():",
+            "aam Python function"
+          ],
+          [
+            "    return {'daam': 12}",
+            "JSON ban kar jaayega"
+          ]
+        ]
+      },
+      "caption": "Yeh computer par chalega. Phone par hum iska chhota khilauna banayenge."
+    },
+    {
+      "title": "3. Database Engineering",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "table"
+            ],
+            "join": "",
+            "text": "SQL, PostgreSQL, MongoDB"
+          },
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "Index, rishte, transactions"
+          },
+          {
+            "icons": [
+              "target"
+            ],
+            "join": "",
+            "text": "Lakshya: bada data sambhalo"
+          }
+        ]
+      },
+      "caption": "Is app mein: Database aur Cache wale lessons, asli SQLite ke saath."
+    },
+    {
+      "title": "4. Debugging aur Testing",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "exam"
+            ],
+            "join": "",
+            "text": "Unit, integration, end-to-end"
+          },
+          {
+            "icons": [
+              "chart"
+            ],
+            "join": "",
+            "text": "Logs aur monitoring"
+          },
+          {
+            "icons": [
+              "target"
+            ],
+            "join": "",
+            "text": "Lakshya: asli wajah pakdo"
+          }
+        ]
+      },
+      "caption": "Is app mein: Testing wala lesson aur 'Bug pakdo'."
+    },
+    {
+      "title": "5. System Design",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "shop"
+            ],
+            "join": "",
+            "text": "Monolith ya microservices"
+          },
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "Scale, cache, queue"
+          },
+          {
+            "icons": [
+              "target"
+            ],
+            "join": "",
+            "text": "Lakshya: poora system socho"
+          }
+        ]
+      },
+      "caption": "Is app mein: architecture, bheed aur scaling wale lessons."
+    },
+    {
+      "title": "6. AI/ML Engineering",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "brain"
+            ],
+            "join": "",
+            "text": "ML, neural network, PyTorch"
+          },
+          {
+            "icons": [
+              "robot"
+            ],
+            "join": "",
+            "text": "LLM, RAG, agents"
+          },
+          {
+            "icons": [
+              "target"
+            ],
+            "join": "",
+            "text": "Lakshya: AI wala app banao"
+          }
+        ]
+      },
+      "caption": "Is app ka sabse bada hissa yahi hai: ML aur PyTorch ke saare sections."
+    },
+    {
+      "title": "7. Cloud aur DevOps",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "box"
+            ],
+            "join": "",
+            "text": "Linux, Docker, AWS"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Git, CI/CD, deployment"
+          },
+          {
+            "icons": [
+              "target"
+            ],
+            "join": "",
+            "text": "Lakshya: app live karo, sambhalo"
+          }
+        ]
+      },
+      "caption": "Is app mein soch milegi. Haath se karne ke liye computer chahiye."
+    },
+    {
+      "title": "8. Engineering aur Communication",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Hunar",
+          "Roz ki aadat"
+        ],
+        "rows": [
+          [
+            "Requirement understanding",
+            "pehle poocho kya chahiye"
+          ],
+          [
+            "Documentation",
+            "agle ke liye likh do"
+          ],
+          [
+            "Code review",
+            "code par bolo, insaan par nahi"
+          ],
+          [
+            "Ownership",
+            "shuru kiya toh poora karo"
+          ],
+          [
+            "Technical decision",
+            "do raaste likho, wajah do"
+          ]
+        ]
+      },
+      "caption": "Problem solving aur teamwork bhi isi mein. Lakshya: team mein bharosa. Yeh kisi app se nahi, logon ke saath kaam karke aata hai."
+    },
+    {
+      "title": "Aam galti",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Sirf dekhte rehna",
+            "icon": "sleep",
+            "lines": [
+              "10 course, 0 project"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Banate rehna",
+            "icon": "hammer",
+            "lines": [
+              "ek chhota app, poora",
+              "GitHub par daalo"
+            ],
+            "good": 1
+          }
+        ]
+      },
+      "caption": "Pehla project: chhoti dukaan ka API + database + 3 tests."
+    },
+    {
+      "title": "Naksha yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "stairs",
+        "say": "Likho, jodo, rakho, jaancho; phir socho, sikhao, chadhao, bataao!",
+        "parts": [
+          [
+            "likho, jodo",
+            "programming, backend"
+          ],
+          [
+            "rakho, jaancho",
+            "database, testing"
+          ],
+          [
+            "socho, sikhao",
+            "system design, AI/ML"
+          ],
+          [
+            "chadhao, bataao",
+            "cloud, team ke saath"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Yeh app kaun si programming language sikhata hai?",
+      "options": [
+        "Sirf Python",
+        "Python aur JavaScript",
+        "JavaScript aur TypeScript"
+      ],
+      "why": "JavaScript ke liye alag jagah se seekhna hoga. Logic yahin se kaam aayega."
+    },
+    {
+      "text": "FastAPI kis kaam aata hai?",
+      "options": [
+        "Python mein jaldi API banane ke",
+        "Phone ki photo sudhaarne ke",
+        "Excel ki file ko print karne ke"
+      ],
+      "why": "Node.js duniya mein aisa hi kaam Express.js karta hai."
+    },
+    {
+      "text": "Naya kaam mila, par baat saaf nahi. Pehla kadam?",
+      "options": [
+        "Poochna ki asal mein kya chahiye",
+        "Turant code likhna shuru kar dena",
+        "Chupchaap kisi aur ko de dena"
+      ],
+      "why": "Ise requirement understanding kehte hain. Galat cheez tez banana bekaar hai."
+    },
+    {
+      "text": "Debugging wali seedhi ka lakshya?",
+      "options": [
+        "Bug ki asli wajah pehchanna",
+        "Bug ko user se chhupana",
+        "Har bug par server restart karna"
+      ],
+      "why": "Wajah mile toh wahi bug dobara nahi aata."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Tumhari agli seedhi",
+      "text": "Khud ko 0 se 5 number do. Numbers badal kar dobara chalao.",
+      "code": "mere_number = {\n    \"Programming\": 4, \"Backend\": 1, \"Database\": 2, \"Testing\": 1,\n    \"System design\": 0, \"AI/ML\": 3, \"Cloud\": 0, \"Team\": 2,\n}\nKAAFI = 3\n\nfor naam, n in mere_number.items():\n    print(f\"{naam:14}\", \"#\" * n + \".\" * (5 - n))\n\nbaaki = [naam for naam, n in mere_number.items() if n < KAAFI]\nprint(\"Agli seedhi:\", baaki[0] if baaki else \"sab theek, project banao!\")"
+    },
+    {
+      "id": "c2",
+      "title": "2. FastAPI ka khilauna",
+      "text": "@app.get wala jaadu andar se itna hi hai: pata aur function ki ek dictionary.",
+      "code": "import json\n\nclass ChhotaAPI:\n    def __init__(self):\n        self.raaste = {}\n\n    def get(self, pata):\n        def yaad_rakho(f):\n            self.raaste[pata] = f\n            return f\n        return yaad_rakho\n\n    def request(self, pata):\n        if pata not in self.raaste:\n            return 404, '{\"error\": \"nahi mila\"}'\n        return 200, json.dumps(self.raaste[pata]())\n\napp = ChhotaAPI()\n\n@app.get(\"/chai\")\ndef chai():\n    return {\"naam\": \"chai\", \"daam\": 12}\n\nprint(app.request(\"/chai\"))\nprint(app.request(\"/pizza\"))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Har seedhi ke ghante likhe hain (namoona) aur kuch poori ho chuki hain. Roz 2 ghante padho toh kitne din aur lagenge?",
+    "code": "ghante = {\"Programming\": 60, \"Backend\": 50, \"Database\": 34, \"Testing\": 24}\nho_gaya = {\"Programming\", \"Testing\"}\nroz = 2\n\nbaaki = sum(g for naam, g in ghante.items())\nanswer = baaki / roz\nprint(answer)",
+    "watch": "answer",
+    "solution": "ghante = {\"Programming\": 60, \"Backend\": 50, \"Database\": 34, \"Testing\": 24}\nho_gaya = {\"Programming\", \"Testing\"}\nroz = 2\n\nbaaki = sum(g for naam, g in ghante.items() if naam not in ho_gaya)\nanswer = baaki / roz\nprint(answer)",
+    "hints": [
+      "Jo seedhiyan chadh chuke ho unhe dobara mat gino.",
+      "sum ke andar shart jodo: `... in ghante.items() if naam ___ ho_gaya`."
+    ],
+    "success": "50 + 34 = 84 ghante, yaani 42 din. Roz thoda, par roz.",
+    "tolerance": 0.5,
+    "answer": 42
+  }
+}

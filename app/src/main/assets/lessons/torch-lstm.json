@@ -228,21 +228,21 @@
               "flat"
             ],
             "join": "",
-            "text": "Aage: mera ___ kho gaya"
+            "text": "Aage se: mera ___"
           },
           {
             "icons": [
               "repeat"
             ],
             "join": "",
-            "text": "Peeche se bhi: ...phone ka charger"
+            "text": "Peeche se: ___ ki battery khatam"
           },
           {
             "icons": [
               "bulb"
             ],
             "join": "",
-            "text": "Dono se jawab saaf"
+            "text": "Dono se: phone!"
           }
         ]
       }
@@ -263,6 +263,18 @@
           [
             "self.fc = nn.Linear(128, 2)",
             "achha ya bura"
+          ],
+          [
+            "def forward(self, x):",
+            "raasta"
+          ],
+          [
+            "    _, (h_n, _) = self.lstm(self.emb(x))",
+            "aakhri yaad lo"
+          ],
+          [
+            "    return self.fc(h_n[-1])",
+            "us par faisla"
           ]
         ]
       }

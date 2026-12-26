@@ -1,0 +1,430 @@
+{
+  "id": 601,
+  "title": "API, SDK aur status codes",
+  "cards": [
+    {
+      "title": "API kya hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "list"
+            ],
+            "join": "",
+            "text": "Menu: kya-kya maang sakte ho"
+          },
+          {
+            "icons": [
+              "person"
+            ],
+            "join": "",
+            "text": "Waiter: order andar le jaata hai"
+          },
+          {
+            "icons": [
+              "food"
+            ],
+            "join": "",
+            "text": "Khana bahar, rasoi chhupi rehti hai"
+          }
+        ]
+      },
+      "caption": "API = do programs ke beech baat karne ka tay tareeka. Andar ka code dekhne ki zaroorat nahi."
+    },
+    {
+      "title": "API vs SDK",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "API",
+            "icon": "food",
+            "lines": [
+              "order karne ke niyam",
+              "request bhejo, jawab lo",
+              "kisi bhi language se"
+            ],
+            "good": 0
+          },
+          {
+            "title": "SDK",
+            "icon": "box",
+            "lines": [
+              "bana-banaya toolkit",
+              "code, docs, namoone",
+              "ek language ke liye"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "SDK ke andar aksar wahi API hoti hai, bas use karna aasaan ho jaata hai."
+    },
+    {
+      "title": "Kab API, kab SDK?",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Haalat",
+          "Lo"
+        ],
+        "rows": [
+          [
+            "Tumhari language ka SDK hai",
+            "SDK"
+          ],
+          [
+            "Sirf ek chhoti request chahiye",
+            "seedha API"
+          ],
+          [
+            "Us language ka SDK nahi",
+            "seedha API"
+          ]
+        ]
+      },
+      "caption": "Aam galti: sochna ki SDK aur API mein se ek hi chalega. SDK andar se API ko hi bulata hai."
+    },
+    {
+      "title": "REST API: har cheez ka apna pata",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Request",
+          "Matlab"
+        ],
+        "rows": [
+          [
+            "GET /orders",
+            "saare orders dikhao"
+          ],
+          [
+            "GET /orders/7",
+            "order 7 dikhao"
+          ],
+          [
+            "POST /orders",
+            "naya order banao"
+          ],
+          [
+            "DELETE /orders/7",
+            "order 7 hatao"
+          ]
+        ],
+        "mark": 1
+      },
+      "caption": "REST mein pata batata hai kis cheez par, aur method batata hai kya karna hai."
+    },
+    {
+      "title": "GraphQL: jo chahiye wahi maango",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "home"
+            ],
+            "join": "",
+            "text": "Aksar ek hi pata: /graphql"
+          },
+          {
+            "icons": [
+              "note"
+            ],
+            "join": "",
+            "text": "Parchi: naam aur phone chahiye"
+          },
+          {
+            "icons": [
+              "gift"
+            ],
+            "join": "",
+            "text": "Bas naam aur phone hi mile"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Jaise thali ki jagah apni plate khud chunna."
+    },
+    {
+      "title": "REST API vs GraphQL",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "REST API",
+            "icon": "list",
+            "lines": [
+              "har cheez ka alag pata",
+              "seedha aur caching aasaan",
+              "kabhi zyada data aata hai"
+            ],
+            "good": 0
+          },
+          {
+            "title": "GraphQL",
+            "icon": "settings",
+            "lines": [
+              "ek pata, apni pasand",
+              "kai cheezein ek request mein",
+              "server ka kaam mushkil"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Seedha app ho toh REST. Bahut tarah ki screens alag-alag data maangti hon toh GraphQL sochna."
+    },
+    {
+      "title": "HTTP methods",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Method",
+          "Kaam"
+        ],
+        "rows": [
+          [
+            "GET",
+            "padho"
+          ],
+          [
+            "POST",
+            "naya banao ya kaam karwao"
+          ],
+          [
+            "PUT",
+            "poora badal do"
+          ],
+          [
+            "PATCH",
+            "thoda sa badlo"
+          ],
+          [
+            "DELETE",
+            "hatao"
+          ]
+        ],
+        "mark": 0
+      },
+      "caption": "Aam galti: GET se data badalna. GET sirf padhne ke liye hai."
+    },
+    {
+      "title": "Do baar bhej diya toh?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "PUT, DELETE",
+            "icon": "yes",
+            "lines": [
+              "do baar = ek baar jaisa",
+              "dobara bhejna theek"
+            ],
+            "good": 1
+          },
+          {
+            "title": "POST",
+            "icon": "warning",
+            "lines": [
+              "do order ban sakte hain",
+              "soch kar dobara bhejo"
+            ],
+            "good": -1
+          }
+        ]
+      },
+      "caption": "Do baar bhejne par bhi wahi haalat rahe, use idempotent kehte hain."
+    },
+    {
+      "title": "Status codes: pehla number dekho",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "2xx: kaam ho gaya"
+          },
+          {
+            "icons": [
+              "fork"
+            ],
+            "join": "",
+            "text": "3xx: kahin aur jao"
+          },
+          {
+            "icons": [
+              "person"
+            ],
+            "join": "",
+            "text": "4xx: request mein galti"
+          },
+          {
+            "icons": [
+              "machine"
+            ],
+            "join": "",
+            "text": "5xx: server mein galti"
+          }
+        ]
+      },
+      "caption": "Status code = server ka teen number wala jawab."
+    },
+    {
+      "title": "Roz dikhne wale codes",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Code",
+          "Matlab"
+        ],
+        "rows": [
+          [
+            "200, 201",
+            "theek hai, naya bana"
+          ],
+          [
+            "400",
+            "request galat likhi"
+          ],
+          [
+            "401, 403",
+            "pehchaan nahi, ijazat nahi"
+          ],
+          [
+            "404",
+            "cheez nahi mili"
+          ],
+          [
+            "429",
+            "bahut zyada requests"
+          ],
+          [
+            "500, 503",
+            "server toota, server busy"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Kaun sudhaare?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "4xx aaya",
+            "icon": "phone",
+            "lines": [
+              "apni request jaancho",
+              "pata, data, login dekho"
+            ],
+            "good": 0
+          },
+          {
+            "title": "5xx aaya",
+            "icon": "machine",
+            "lines": [
+              "server ke logs dekho",
+              "thodi der baad koshish"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Aam galti: 404 aane par wahi request baar-baar bhejna. Request badlo."
+    },
+    {
+      "title": "API yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "food",
+        "say": "Do sab theek, chaar meri bhool, paanch server ki dhool!",
+        "parts": [
+          [
+            "2xx",
+            "kaam ho gaya"
+          ],
+          [
+            "4xx",
+            "meri request galat"
+          ],
+          [
+            "5xx",
+            "server mein gadbad"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "API aur SDK mein farak kya hai?",
+      "options": [
+        "API baat karne ka tareeka hai, SDK poora toolkit",
+        "API phone ke liye hai, SDK computer ke liye",
+        "API paid hoti hai, SDK hamesha free hota hai"
+      ],
+      "why": "SDK mein code, docs aur namoone hote hain, jo aksar kisi API ko hi bulate hain."
+    },
+    {
+      "text": "GraphQL kis dikkat mein kaam aata hai?",
+      "options": [
+        "REST se faltu data aa raha ho",
+        "Phone mein internet hi na chal raha ho",
+        "Server ki hard disk poori bhar gayi ho"
+      ],
+      "why": "GraphQL mein client batata hai ki kaun se hisse chahiye."
+    },
+    {
+      "text": "Server ne 503 bheja. Kiski taraf dikkat hai?",
+      "options": [
+        "Server ki taraf, request sahi thi",
+        "Request likhne wale ki",
+        "Kisi ki nahi, sab theek"
+      ],
+      "why": "5xx hamesha server ki taraf ki galti hai. 503 = abhi busy ya band."
+    },
+    {
+      "text": "Naya order banane ke liye kaun sa method?",
+      "options": [
+        "POST",
+        "GET",
+        "DELETE"
+      ],
+      "why": "POST naya banata hai, GET sirf padhta hai."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Chhota sa REST server",
+      "text": "Ek function server ban gaya. Har request ka status code dekho.",
+      "code": "orders = {1: \"chai\", 2: \"poha\"}\n\ndef server(method, id=None, cheez=None):\n    if method == \"POST\":\n        if not cheez:\n            return 400, \"cheez likho\"\n        naya = max(orders) + 1\n        orders[naya] = cheez\n        return 201, {naya: cheez}\n    if id not in orders:\n        return 404, \"nahi mila\"\n    if method == \"GET\":\n        return 200, orders[id]\n    if method == \"DELETE\":\n        del orders[id]\n        return 204, \"hat gaya\"\n    return 405, \"yeh method nahi chalta\"\n\nprint(\"GET 1    \", server(\"GET\", 1))\nprint(\"GET 9    \", server(\"GET\", 9))\nprint(\"POST     \", server(\"POST\", cheez=\"idli\"))\nprint(\"POST khali\", server(\"POST\"))\nprint(\"DELETE 2 \", server(\"DELETE\", 2))\nprint(\"GET 2    \", server(\"GET\", 2))"
+    },
+    {
+      "id": "c2",
+      "title": "2. REST ka poora data, GraphQL ka chuna hua",
+      "text": "Screen ko sirf naam aur daam chahiye. Kitne akshar bheje gaye?",
+      "code": "import json\ndukaan = {\"naam\": \"Chai\", \"daam\": 12, \"photo\": \"chai-badi-photo.jpg\",\n          \"kahani\": \"Yeh chai adrak aur elaichi se banti hai\", \"stock\": 40}\n\ndef rest():\n    return dukaan\n\ndef graphql(chahiye):\n    return {k: dukaan[k] for k in chahiye}\n\na = json.dumps(rest())\nb = json.dumps(graphql([\"naam\", \"daam\"]))\nprint(\"REST   :\", len(a), \"akshar\")\nprint(\"GraphQL:\", len(b), \"akshar\")\nprint(b)"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Server ke log mein 10 status codes hain. Sirf server ki galtiyon (5xx) ki ginti answer mein rakho.",
+    "code": "log = [200, 404, 500, 201, 503, 401, 200, 502, 429, 404]\nanswer = sum(1 for c in log if c >= 400)\nprint(answer)",
+    "watch": "answer",
+    "solution": "log = [200, 404, 500, 201, 503, 401, 200, 502, 429, 404]\nanswer = sum(1 for c in log if c >= 500)\nprint(answer)",
+    "hints": [
+      "4xx bhejne wale ki galti hai, 5xx server ki. Abhi dono gine ja rahe hain.",
+      "Shart mein seema badlo: `if c >= ___`. Server ki galti kis number se shuru hoti hai?"
+    ],
+    "success": "500, 503 aur 502: teen baar server ki galti thi.",
+    "tolerance": 0.5,
+    "answer": 3
+  }
+}

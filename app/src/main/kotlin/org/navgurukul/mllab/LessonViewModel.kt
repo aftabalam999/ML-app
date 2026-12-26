@@ -201,7 +201,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     /** One step back. False on the first screen, where the phone's back button should close the app. */
     fun back(): Boolean {
         screen = when (screen) {
-            Screen.LessonOpen -> Screen.Lessons(catalog.trackOf(lesson))
+            Screen.LessonOpen -> cardsBehind ?: Screen.Lessons(catalog.trackOf(lesson))
             is Screen.Lessons, Screen.Badges, Screen.Revision, Screen.Own -> Screen.Home
             is Screen.OwnOpen, Screen.OwnNew -> Screen.Own
             Screen.Bugs, is Screen.Cards -> Screen.Home
@@ -212,7 +212,11 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         return true
     }
 
+    /** The cards from which the open lesson was opened: back leads there. */
+    private var cardsBehind: Screen.Cards? = null
+
     fun open(lesson: Lesson) {
+        cardsBehind = screen as? Screen.Cards ?: cardsBehind.takeIf { screen == Screen.LessonOpen }
         if (runningCell != null) stop()
         finish()
         waiting = null

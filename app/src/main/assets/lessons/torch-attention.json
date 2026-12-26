@@ -141,7 +141,7 @@
             ""
           ],
           [
-            "Q x K",
+            "Q x Kᵀ",
             "kitna milta hai"
           ],
           [
@@ -166,6 +166,41 @@
           ]
         ]
       }
+    },
+    {
+      "title": "Softmax ka hisaab",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Score",
+          "e^score",
+          "Hissa"
+        ],
+        "rows": [
+          [
+            "2",
+            "7.39",
+            "0.67"
+          ],
+          [
+            "1",
+            "2.72",
+            "0.24"
+          ],
+          [
+            "0",
+            "1.00",
+            "0.09"
+          ],
+          [
+            "Jod",
+            "11.11",
+            "1"
+          ]
+        ],
+        "mark": 2
+      },
+      "caption": "Har number ko e ki power banao, phir jod se bhaag. Isliye sab plus, aur kul 1."
     },
     {
       "title": "Chhota udaharan",
@@ -288,6 +323,23 @@
             ],
             "good": 0
           }
+        ]
+      },
+      "caption": "Dono 2017 ke paper 'Attention Is All You Need' ke Transformer se nikle."
+    },
+    {
+      "title": "Ready-made PyTorch mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "layer = nn.TransformerEncoderLayer(512, 8, batch_first=True)",
+            "ek block, 8 heads"
+          ],
+          [
+            "model = nn.TransformerEncoder(layer, num_layers=4)",
+            "4 block ek ke baad ek"
+          ]
         ]
       }
     },

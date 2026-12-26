@@ -8,6 +8,7 @@ import math
 import pickle
 import sys
 import types
+import warnings
 
 import numpy as np
 
@@ -121,7 +122,8 @@ class Tensor:
     __array_priority__ = 100
 
     def __init__(self, data, requires_grad=False, _parents=(), _back=None, _name=""):
-        self.data = data if isinstance(data, np.ndarray) else np.asarray(data)
+        # torch.Tensor([1, 2]) is always float32, unlike torch.tensor([1, 2])
+        self.data = data if isinstance(data, np.ndarray) else np.asarray(data) if isinstance(data, np.generic) else np.asarray(data, np.float32)
         self.requires_grad, self.grad = requires_grad, None
         self._parents, self._back, self._name = _parents, _back, _name
 
@@ -198,7 +200,7 @@ class Tensor:
         return f"tensor({text}{tail})"
 
     # autograd
-    def backward(self, gradient=None):
+    def backward(self, gradient=None, retain_graph=False):
         if not self.requires_grad:
             raise RuntimeError("element 0 of tensors does not require grad and does not have a grad_fn")
         if gradient is None:
@@ -228,7 +230,7 @@ class Tensor:
             for p, gp in zip(t._parents, t._back(g)):
                 if p.requires_grad and gp is not None:
                     grads[id(p)] = grads[id(p)] + gp if id(p) in grads else gp
-        for t in order:
+        for t in () if retain_graph else order:
             if t._back is not None:
                 t._back, t._parents = "used", ()
 
@@ -312,6 +314,83 @@ class Tensor:
     def __rtruediv__(self, o):
         return _t(o, self) / self
 
+    def _change(self, o, f):
+        """x += 1 changes the same numbers in memory, as in PyTorch."""
+        if _grad_on and self.requires_grad:
+            if self._back is None:
+                raise RuntimeError("a leaf Variable that requires grad is being used in an in-place operation.")
+            return f(self, o)
+        new = f(Tensor(self.data), o.detach() if isinstance(o, Tensor) else o).data
+        if new.shape != self.data.shape:
+            raise RuntimeError(f"output with shape {list(self.data.shape)} doesn't match the broadcast shape {list(new.shape)}")
+        if new.dtype.kind == "f" and self.data.dtype.kind != "f":
+            raise RuntimeError(f"result type Float can't be cast to the desired output type {'Long' if self.data.dtype == np.int64 else self.dtype}")
+        self.data[...] = new
+        return self
+
+    def __iadd__(self, o):
+        return self._change(o, Tensor.__add__)
+
+    def __isub__(self, o):
+        return self._change(o, Tensor.__sub__)
+
+    def __imul__(self, o):
+        return self._change(o, Tensor.__mul__)
+
+    def __itruediv__(self, o):
+        return self._change(o, Tensor.__truediv__)
+
+    add_, sub_, mul_, div_ = __iadd__, __isub__, __imul__, __itruediv__
+
+    def __rpow__(self, o):
+        return (self * math.log(o)).exp()
+
+    def pow(self, p):
+        return self ** p
+
+    def __invert__(self):
+        return Tensor(~self.data)
+
+    def __and__(self, o):
+        return Tensor(self.data & _array(o))
+
+    def __or__(self, o):
+        return Tensor(self.data | _array(o))
+
+    def all(self, dim=None):
+        return Tensor(np.asarray(self.data.all(axis=dim)))
+
+    def any(self, dim=None):
+        return Tensor(np.asarray(self.data.any(axis=dim)))
+
+    def isnan(self):
+        return Tensor(np.asarray(np.isnan(self.data)))
+
+    def sin(self):
+        return _op(np.sin(self.data), (self,), lambda g: (g * np.cos(self.data),), "Sin")
+
+    def cos(self):
+        return _op(np.cos(self.data), (self,), lambda g: (-g * np.sin(self.data),), "Cos")
+
+    def dot(self, o):
+        return (self * o).sum()
+
+    def cumsum(self, dim):
+        return _op(self.data.cumsum(dim), (self,), lambda g: (np.flip(np.flip(g, dim).cumsum(dim), dim),), "Cumsum")
+
+    def sort(self, dim=-1, descending=False):
+        at = np.argsort(-self.data if descending else self.data, axis=dim, kind="stable")
+        return _Best((Tensor(np.take_along_axis(self.data, at, dim)), Tensor(_whole(at))), "sort")
+
+    def topk(self, k):
+        return topk(self, k)
+
+    def unique(self):
+        return Tensor(np.unique(self.data))
+
+    def type(self, t):
+        return self._cast(t)
+
     def __floordiv__(self, o):
         return Tensor(self.data // _array(o))
 
@@ -372,7 +451,7 @@ class Tensor:
 
     def relu(self):
         on = self.data > 0
-        return _op(self.data * on, (self,), lambda g: (g * on,), "Relu")
+        return _op(np.maximum(self.data, 0), (self,), lambda g: (g * on,), "Relu")
 
     def sigmoid(self):
         y = 1 / (1 + np.exp(-np.clip(_real(self).data, -60, 60)))
@@ -451,9 +530,10 @@ class Tensor:
         return _op(y, (self,), lambda g: (g.reshape(self.data.shape),), "View")
 
     def view(self, *shape):
-        if not self.data.flags["C_CONTIGUOUS"]:
+        out = self.reshape(*shape)
+        if self.data.size and not np.shares_memory(out.data, self.data):
             raise RuntimeError("view size is not compatible with input tensor's size and stride (at least one dimension spans across two contiguous subspaces). Use .reshape(...) instead.")
-        return self.reshape(*shape)
+        return out
 
     def contiguous(self):
         return _op(np.ascontiguousarray(self.data), (self,), lambda g: (g,), "Contiguous")
@@ -517,14 +597,20 @@ dtype_ = dtype
 
 
 class _Best(tuple):
+    name = "max"
     values, indices = property(lambda s: s[0]), property(lambda s: s[1])
 
+    def __new__(cls, pair, name="max"):
+        out = super().__new__(cls, pair)
+        out.name = name
+        return out
+
     def __repr__(self):
-        return f"torch.return_types.max(\nvalues={self[0]},\nindices={self[1]})"
+        return f"torch.return_types.{self.name}(\nvalues={self[0]},\nindices={self[1]})"
 
 
 def _op(data, parents, back, name):
-    on = _grad_on and any(p.requires_grad for p in parents)
+    on = _grad_on and builtins.any(p.requires_grad for p in parents)
     return Tensor(np.asarray(data), on, parents if on else (), back if on else None, name)
 
 
@@ -591,12 +677,12 @@ def _make(f):
     return make
 
 
-zeros, ones = _make(np.zeros), _make(np.ones)
+zeros, ones, empty = _make(np.zeros), _make(np.ones), _make(np.zeros)
 randn, rand = _make(lambda s: _rng.standard_normal(s)), _make(lambda s: _rng.random(s))
 
 
-def full(shape, value):
-    return tensor(np.full(shape, value).tolist())
+def full(shape, value, dtype=None):
+    return tensor(np.full(shape, value).tolist(), dtype)
 
 
 def zeros_like(x):
@@ -687,8 +773,30 @@ def _of(name):
 
 
 for _n in ("exp log sqrt abs relu sigmoid tanh round clamp sum mean var std max min argmax argmin norm reshape flatten "
-           "squeeze unsqueeze permute transpose matmul mm masked_fill").split():
+           "squeeze unsqueeze permute transpose matmul mm masked_fill all any isnan sin cos dot cumsum sort unique pow").split():
     globals()[_n] = _of(_n)
+_max, _min = max, min  # noqa: F821
+
+
+def max(x, *a, **k):
+    return where(x >= a[0], x, a[0]) if a and isinstance(a[0], Tensor) else _max(x, *a, **k)
+
+
+def min(x, *a, **k):
+    return where(x <= a[0], x, a[0]) if a and isinstance(a[0], Tensor) else _min(x, *a, **k)
+
+
+def _both_names(f):
+    """`axis=`, as in NumPy, means `dim=`."""
+    def inner(self, *a, **k):
+        if "axis" in k:
+            k["dim"] = k.pop("axis")
+        return f(self, *a, **k)
+    return inner
+
+
+for _n in ("sum", "mean", "var", "std", "max", "min", "argmax", "argmin", "all", "any"):
+    setattr(Tensor, _n, _both_names(getattr(Tensor, _n)))
 
 
 def allclose(a, b, atol=1e-6):
@@ -701,7 +809,7 @@ def equal(a, b):
 
 def topk(x, k):
     at = np.argsort(-x.data, axis=-1, kind="stable")[..., :k]
-    return _Best((Tensor(np.take_along_axis(x.data, at, -1)), Tensor(_whole(at))))
+    return _Best((Tensor(np.take_along_axis(x.data, at, -1)), Tensor(_whole(at))), "topk")
 
 
 def multinomial(p, num_samples, replacement=False):
@@ -714,15 +822,24 @@ def is_tensor(x):
     return isinstance(x, Tensor)
 
 
+def _deep(x, kind, turn):
+    if isinstance(x, kind):
+        return turn(x)
+    if isinstance(x, dict):
+        return {k: _deep(v, kind, turn) for k, v in x.items()}
+    return type(x)(_deep(v, kind, turn) for v in x) if type(x) in (list, tuple) else x
+
+
 def save(obj, path):
+    if isinstance(obj, Module):
+        raise RuntimeError("Mini torch mein poora model save nahi hota. torch.save(model.state_dict(), path) likho: asli PyTorch mein bhi yahi salah di jaati hai.")
     with open(path, "wb") as f:
-        pickle.dump({k: v.data for k, v in obj.items()} if isinstance(obj, dict) else obj, f)
+        pickle.dump(_deep(obj, Tensor, lambda v: v.data), f)
 
 
 def load(path, weights_only=True, map_location=None):
     with open(path, "rb") as f:
-        d = pickle.load(f)
-    return {k: Tensor(v) if isinstance(v, np.ndarray) else v for k, v in d.items()} if isinstance(d, dict) else d
+        return _deep(pickle.load(f), np.ndarray, Tensor)
 
 
 class cuda:
@@ -745,7 +862,15 @@ def _reduce(x, how):
     return x.mean() if how == "mean" else x.sum() if how == "sum" else x
 
 
+def bce(p, y, reduction="mean"):
+    if p.data.size and not (0 <= p.data.min() and p.data.max() <= 1):
+        raise RuntimeError("all elements of input should be between 0 and 1")
+    return _reduce(-(y * p.clamp(1e-12, 1).log() + (1 - y) * (1 - p).clamp(1e-12, 1).log()), reduction)
+
+
 def cross_entropy(logits, target, reduction="mean"):
+    if logits.ndim == 1 and target.ndim == 0:
+        logits, target = logits.unsqueeze(0), target.reshape(1)
     if logits.ndim != 2 or target.data.ndim != 1 or len(logits) != len(target):
         raise ValueError(f"Expected input batch_size ({logits.shape[0]}) to match target batch_size ({target.numel()}).")
     if target.data.dtype.kind != "i":
@@ -755,11 +880,18 @@ def cross_entropy(logits, target, reduction="mean"):
     return _reduce(-log_softmax(logits, 1)[Tensor(np.arange(len(target))), target], reduction)
 
 
+def _same_size(a, b):
+    if a.shape != b.shape:
+        warnings.warn(f"Using a target size ({b.shape}) that is different to the input size ({a.shape}). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.", stacklevel=5)
+
+
 def mse_loss(a, b, reduction="mean"):
+    _same_size(a, b)
     return _reduce((a - b) ** 2, reduction)
 
 
 def l1_loss(a, b, reduction="mean"):
+    _same_size(a, b)
     return _reduce((a - b).abs(), reduction)
 
 
@@ -784,6 +916,10 @@ def _windows(x, k, s):
 
 
 def conv2d(x, w, bias=None, stride=1, padding=0):
+    if x.ndim == 3:
+        return conv2d(x.unsqueeze(0), w, bias, stride, padding).squeeze(0)
+    if padding == "same":
+        padding = tuple((k - 1) // 2 for k in w.shape[2:])  # odd sizes, stride 1
     s, p = _pair(stride), _pair(padding)
     if x.ndim != 4:
         raise RuntimeError(f"Expected 3D (unbatched) or 4D (batched) input to conv2d, but got input of size: {list(x.shape)}. Order: (batch, channels, height, width)")
@@ -835,7 +971,8 @@ def dropout(x, p=0.5, training=True):
 
 
 F.one_hot, F.cross_entropy, F.mse_loss, F.l1_loss, F.conv2d, F.dropout = one_hot, cross_entropy, mse_loss, l1_loss, conv2d, dropout
-F.binary_cross_entropy_with_logits, F.cosine_similarity = bce_with_logits, cosine_similarity
+F.binary_cross_entropy_with_logits, F.binary_cross_entropy, F.cosine_similarity = bce_with_logits, bce, cosine_similarity
+F.leaky_relu = lambda x, negative_slope=0.01: where(x > 0, x, x * negative_slope)
 F.max_pool2d = lambda x, k, stride=None: _pool(x, k, stride, True)
 F.avg_pool2d = lambda x, k, stride=None: _pool(x, k, stride, False)
 F.gelu = lambda x: x * 0.5 * (1 + _erf(x))
@@ -923,7 +1060,7 @@ class Module:
         return (p for _, p in self.named_parameters())
 
     def state_dict(self):
-        return {n: Tensor(p.data.copy()) for box in ("_parameters", "_buffers") for n, p in self._named(box)}
+        return {n: Tensor(p.data) for box in ("_parameters", "_buffers") for n, p in self._named(box)}
 
     def load_state_dict(self, state):
         mine = {n: p for box in ("_parameters", "_buffers") for n, p in self._named(box)}
@@ -1019,6 +1156,19 @@ Identity = _layer("Identity", lambda s, x: x)
 Softmax = _layer("Softmax", lambda s, x: softmax(x, *s.a, **s.k))
 MaxPool2d = _layer("MaxPool2d", lambda s, x: F.max_pool2d(x, *s.a, **{n.replace("kernel_size", "k"): v for n, v in s.k.items()}))
 AvgPool2d = _layer("AvgPool2d", lambda s, x: F.avg_pool2d(x, *s.a, **{n.replace("kernel_size", "k"): v for n, v in s.k.items()}))
+
+
+LeakyReLU = _layer("LeakyReLU", lambda s, x: F.leaky_relu(x, *s.a, **s.k))
+
+
+class AdaptiveAvgPool2d(Module):
+    def __init__(self, output_size):
+        super().__init__()
+        if _pair(output_size) != (1, 1):
+            raise NotImplementedError("Mini torch mein sirf AdaptiveAvgPool2d(1) hai.")
+
+    def forward(self, x):
+        return x.mean((-2, -1), True)
 
 
 class Flatten(Module):
@@ -1123,45 +1273,62 @@ class ModuleList(Sequential):
 
 
 class RNN(Module):
-    """One layer, one direction."""
     gates = 1
 
-    def __init__(self, input_size, hidden_size, batch_first=False):
+    def __init__(self, input_size, hidden_size, num_layers=1, batch_first=False, dropout=0.0, bidirectional=False):
         super().__init__()
-        self.input_size, self.hidden_size, self.batch_first = input_size, hidden_size, batch_first
+        self.input_size, self.hidden_size, self.num_layers = input_size, hidden_size, num_layers
+        self.batch_first, self.dropout, self.bidirectional = batch_first, dropout, bidirectional
         limit, g = 1 / math.sqrt(hidden_size), self.gates * hidden_size
-        self.weight_ih_l0, self.weight_hh_l0 = _uniform((g, input_size), limit), _uniform((g, hidden_size), limit)
-        self.bias_ih_l0, self.bias_hh_l0 = _uniform((g,), limit), _uniform((g,), limit)
+        for name, size in self._names(input_size):
+            for kind, shape in (("weight_ih", (g, size)), ("weight_hh", (g, hidden_size)), ("bias_ih", (g,)), ("bias_hh", (g,))):
+                setattr(self, kind + name, _uniform(shape, limit))
 
-    def step(self, x, h):
-        return ((x @ self.weight_ih_l0.T + self.bias_ih_l0 + h[0] @ self.weight_hh_l0.T + self.bias_hh_l0).tanh(),)
+    def _names(self, size=0):
+        for layer in range(self.num_layers):
+            for side in ("", "_reverse") if self.bidirectional else ("",):
+                yield f"_l{layer}{side}", size
+            size = self.hidden_size * (2 if self.bidirectional else 1)
+
+    def step(self, a, b, h):
+        """One word: `a` comes from the input, `b` from the memory `h`."""
+        return ((a + b).tanh(),)
 
     def forward(self, x, h=None):
         if x.ndim != 3 or x.shape[-1] != self.input_size:
             raise RuntimeError(f"input.size(-1) must be equal to input_size. Expected {self.input_size}, got {x.shape[-1]}")
         x = x.transpose(0, 1) if self.batch_first else x
-        count = 2 if isinstance(self, LSTM) else 1
-        if h is None:
-            h = tuple(zeros(x.shape[1], self.hidden_size, dtype=x.dtype) for _ in range(count))
-        else:
-            h = tuple(t[0] for t in (h if isinstance(h, tuple) else (h,)))
-        out = []
-        for one in x:
-            h = self.step(one, h)
-            out.append(h[0])
-        last = tuple(t.unsqueeze(0) for t in h)
-        return stack(out, 1 if self.batch_first else 0), last if count == 2 else last[0]
+        two = isinstance(self, LSTM)
+        given = h if isinstance(h, tuple) else (h,)
+        names = [n for n, _ in self._names()]
+        last, sides = [], []
+        for k, name in enumerate(names):
+            wi, wh, bi, bh = (getattr(self, kind + name) for kind in ("weight_ih", "weight_hh", "bias_ih", "bias_hh"))
+            m = tuple(zeros(x.shape[1], self.hidden_size, dtype=x.dtype) for _ in range(2 if two else 1)) if h is None else tuple(t[k] for t in given)
+            out, back = [], name.endswith("reverse")
+            for one in (reversed(list(x)) if back else x):
+                m = self.step(one @ wi.T + bi, m[0] @ wh.T + bh, m)
+                out.append(m[0])
+            last.append(m)
+            sides.append(stack(out[::-1] if back else out))
+            if len(sides) == (2 if self.bidirectional else 1):
+                x = cat(sides, -1) if self.bidirectional else sides[0]
+                sides = []
+                if k < len(names) - 1:
+                    x = dropout(x, self.dropout, self.training)
+        ends = tuple(stack(t) for t in zip(*last))
+        return x.transpose(0, 1) if self.batch_first else x, ends if two else ends[0]
 
     def extra_repr(self):
-        return f"{self.input_size}, {self.hidden_size}" + (", batch_first=True" if self.batch_first else "")
+        more = (("num_layers", 1), ("batch_first", False), ("dropout", 0.0), ("bidirectional", False))
+        return f"{self.input_size}, {self.hidden_size}" + "".join(f", {n}={getattr(self, n)}" for n, usual in more if getattr(self, n) != usual)
 
 
 class LSTM(RNN):
     gates = 4
 
-    def step(self, x, h):
-        n = self.hidden_size
-        a = x @ self.weight_ih_l0.T + self.bias_ih_l0 + h[0] @ self.weight_hh_l0.T + self.bias_hh_l0
+    def step(self, a, b, h):
+        n, a = self.hidden_size, a + b
         i, f, g, o = a[:, :n].sigmoid(), a[:, n:2 * n].sigmoid(), a[:, 2 * n:3 * n].tanh(), a[:, 3 * n:].sigmoid()
         c = f * h[1] + i * g
         return o * c.tanh(), c
@@ -1170,10 +1337,8 @@ class LSTM(RNN):
 class GRU(RNN):
     gates = 3
 
-    def step(self, x, h):
+    def step(self, a, b, h):
         n = self.hidden_size
-        a = x @ self.weight_ih_l0.T + self.bias_ih_l0
-        b = h[0] @ self.weight_hh_l0.T + self.bias_hh_l0
         r, z = (a + b)[:, :n].sigmoid(), (a + b)[:, n:2 * n].sigmoid()
         new = (a[:, 2 * n:] + r * b[:, 2 * n:]).tanh()
         return ((1 - z) * new + z * h[0],)
@@ -1248,11 +1413,11 @@ class CosineEmbeddingLoss(Module):
         return where(y == 1, 1 - c, (c - self.margin).relu()).mean()
 
 
-MSELoss, L1Loss = _loss("MSELoss", mse_loss), _loss("L1Loss", l1_loss)
+MSELoss, L1Loss, BCELoss = _loss("MSELoss", mse_loss), _loss("L1Loss", l1_loss), _loss("BCELoss", bce)
 CrossEntropyLoss, BCEWithLogitsLoss = _loss("CrossEntropyLoss", cross_entropy), _loss("BCEWithLogitsLoss", bce_with_logits)
 for _c in (Parameter, Module, Linear, Conv2d, ReLU, Sigmoid, Tanh, GELU, Identity, Softmax, MaxPool2d, AvgPool2d, Flatten, Dropout,
            BatchNorm1d, BatchNorm2d, LayerNorm, Embedding, Sequential, ModuleList, RNN, LSTM, GRU, MultiheadAttention,
-           TransformerEncoderLayer, TransformerEncoder, MSELoss, L1Loss, CrossEntropyLoss, BCEWithLogitsLoss, CosineEmbeddingLoss):
+           TransformerEncoderLayer, TransformerEncoder, MSELoss, L1Loss, CrossEntropyLoss, BCEWithLogitsLoss, BCELoss, CosineEmbeddingLoss, LeakyReLU, AdaptiveAvgPool2d):
     setattr(nn, _c.__name__, _c)
 nn.functional = F
 
@@ -1262,25 +1427,43 @@ optim = types.ModuleType("torch.optim")
 
 class Optimizer:
     def __init__(self, params, lr, weight_decay=0.0):
-        self.params = list(params)
-        if not self.params:
+        params = list(params)
+        if not params:
             raise ValueError("optimizer got an empty parameter list")
-        self.param_groups = [{"params": self.params, "lr": lr}]
-        self.weight_decay, self.t, self.memory = weight_decay, 0, {}
+        groups = params if isinstance(params[0], dict) else [{"params": params}]
+        self.param_groups = [{"lr": lr, "weight_decay": weight_decay, **g, "params": [g["params"]] if isinstance(g["params"], Tensor) else list(g["params"])} for g in groups]
+        self.memory = {}
 
     def zero_grad(self):
-        for p in self.params:
-            p.grad = None
+        for g in self.param_groups:
+            for p in g["params"]:
+                p.grad = None
 
     def step(self):
-        self.t += 1
-        for i, p in enumerate(self.params):
-            if p.grad is None or not p.requires_grad:
-                continue
-            g = p.grad.data
-            if self.weight_decay and not isinstance(self, AdamW):
-                g = g + self.weight_decay * p.data
-            p.data -= (self.param_groups[0]["lr"] * self.move(self.memory.setdefault(i, {}), g, p.data)).astype(p.data.dtype)
+        for group in self.param_groups:
+            for p in group["params"]:
+                if p.grad is None or not p.requires_grad:
+                    continue
+                g, decay = p.grad.data, group["weight_decay"]
+                if decay and isinstance(self, AdamW):
+                    p.data *= p.data.dtype.type(1 - group["lr"] * decay)
+                elif decay:
+                    g = g + decay * p.data
+                p.data -= (group["lr"] * self.move(self.memory.setdefault(id(p), {}), g)).astype(p.data.dtype)
+
+    def _params(self):
+        return [p for g in self.param_groups for p in g["params"]]
+
+    def state_dict(self):
+        return {"state": {i: self.memory[id(p)] for i, p in enumerate(self._params()) if id(p) in self.memory},
+                "param_groups": [{k: v for k, v in g.items() if k != "params"} for g in self.param_groups]}
+
+    def load_state_dict(self, state):
+        params = self._params()
+        # A saved file gives arrays back as tensors.
+        self.memory = {id(params[i]): {k: np.array(_array(v)) if isinstance(v, Tensor) else v for k, v in m.items()} for i, m in state["state"].items()}
+        for g, new in zip(self.param_groups, state["param_groups"]):
+            g.update(new)
 
 
 class SGD(Optimizer):
@@ -1288,7 +1471,7 @@ class SGD(Optimizer):
         super().__init__(params, lr, weight_decay)
         self.momentum = momentum
 
-    def move(self, m, g, w):
+    def move(self, m, g):
         m["v"] = self.momentum * m["v"] + g if "v" in m else g
         return m["v"]
 
@@ -1298,7 +1481,7 @@ class Adam(Optimizer):
         super().__init__(params, lr, weight_decay)
         self.betas, self.eps = betas, eps
 
-    def move(self, m, g, w):
+    def move(self, m, g):
         a, b = self.betas
         m["m"] = a * m.get("m", 0) + (1 - a) * g
         m["v"] = b * m.get("v", 0) + (1 - b) * g * g
@@ -1310,16 +1493,13 @@ class AdamW(Adam):
     def __init__(self, params, lr=1e-3, betas=(0.9, 0.999), eps=1e-8, weight_decay=0.01):
         super().__init__(params, lr, betas, eps, weight_decay)
 
-    def move(self, m, g, w):
-        return super().move(m, g, w) + self.weight_decay * w
-
 
 class RMSprop(Optimizer):
     def __init__(self, params, lr=0.01, alpha=0.99, eps=1e-8, weight_decay=0.0):
         super().__init__(params, lr, weight_decay)
         self.alpha, self.eps = alpha, eps
 
-    def move(self, m, g, w):
+    def move(self, m, g):
         m["v"] = self.alpha * m.get("v", 0) + (1 - self.alpha) * g * g
         return g / (np.sqrt(m["v"]) + self.eps)
 
@@ -1329,13 +1509,33 @@ class Adagrad(Optimizer):
         super().__init__(params, lr, weight_decay)
         self.eps = eps
 
-    def move(self, m, g, w):
+    def move(self, m, g):
         m["v"] = m.get("v", 0) + g * g
         return g / (np.sqrt(m["v"]) + self.eps)
 
 
 for _c in (Optimizer, SGD, Adam, AdamW, RMSprop, Adagrad):
     setattr(optim, _c.__name__, _c)
+
+
+
+class StepLR:
+    """Every `step_size` epochs the learning rate is multiplied by `gamma`."""
+    def __init__(self, optimizer, step_size, gamma=0.1):
+        self.optimizer, self.step_size, self.gamma, self.epoch = optimizer, step_size, gamma, 0
+
+    def step(self):
+        self.epoch += 1
+        if self.epoch % self.step_size == 0:
+            for g in self.optimizer.param_groups:
+                g["lr"] *= self.gamma
+
+    def get_last_lr(self):
+        return [g["lr"] for g in self.optimizer.param_groups]
+
+
+optim.lr_scheduler = types.ModuleType("torch.optim.lr_scheduler")
+optim.lr_scheduler.StepLR = StepLR
 
 # ---- torch.utils.data
 utils, _data = types.ModuleType("torch.utils"), types.ModuleType("torch.utils.data")
@@ -1369,6 +1569,10 @@ class Subset(Dataset):
 
 
 def random_split(dataset, lengths):
+    if all_(0 < n < 1 for n in lengths):  # parts of the whole, such as [0.8, 0.2]
+        lengths = [math.floor(n * len(dataset)) for n in lengths]
+        for i in range(len(dataset) - sum_(lengths)):
+            lengths[i % len(lengths)] += 1
     if sum_(lengths) != len(dataset):
         raise ValueError("Sum of input lengths does not equal the length of the input dataset!")
     order, out = _rng.permutation(len(dataset)).tolist(), []
@@ -1378,7 +1582,7 @@ def random_split(dataset, lengths):
     return out
 
 
-sum_ = builtins.sum
+sum_, all_ = builtins.sum, builtins.all
 
 
 class DataLoader:
@@ -1402,4 +1606,19 @@ class DataLoader:
 for _c in (Dataset, TensorDataset, Subset, DataLoader, random_split):
     setattr(_data, _c.__name__, _c)
 
-sys.modules.update({"torch.nn": nn, "torch.nn.functional": F, "torch.optim": optim, "torch.utils": utils, "torch.utils.data": _data})
+
+
+def _missing(module):
+    """Tell a learner that their code is fine, and only this small PyTorch lacks the name."""
+    def __getattr__(name):
+        if name.startswith("__"):
+            raise AttributeError(name)
+        raise AttributeError(f"{module}.{name} is phone ke mini torch mein nahi hai. Naam sahi hai toh computer ke asli PyTorch mein chalega.")
+    return __getattr__
+
+
+__getattr__ = _missing("torch")
+for _m in (nn, F, optim, optim.lr_scheduler, _data):
+    _m.__getattr__ = _missing(_m.__name__)
+
+sys.modules.update({"torch.optim.lr_scheduler": optim.lr_scheduler, "torch.nn": nn, "torch.nn.functional": F, "torch.optim": optim, "torch.utils": utils, "torch.utils.data": _data})

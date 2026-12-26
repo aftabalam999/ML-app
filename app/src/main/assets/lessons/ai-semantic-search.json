@@ -1,0 +1,391 @@
+{
+  "id": 504,
+  "title": "Semantic search aur vector database",
+  "cards": [
+    {
+      "title": "Dukaandaar jo matlab samjhe",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Keyword search",
+            "icon": "text",
+            "lines": [
+              "'sardi ki dawa' likha",
+              "wahi shabd dhoondhe"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Semantic Search",
+            "icon": "brain",
+            "lines": [
+              "'zukaam ki goli' bhi laaye",
+              "matlab dhoondhe"
+            ],
+            "good": 1
+          }
+        ]
+      }
+    },
+    {
+      "title": "Semantic Search kaise chalti hai",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Sawaal",
+          "Embedding",
+          "Paas ke vectors",
+          "Upar ke 3 nateeje"
+        ]
+      },
+      "caption": "Sawaal aur documents, dono ka embedding ek hi model se banta hai."
+    },
+    {
+      "title": "Paas matlab kya",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          1,
+          1.5,
+          4,
+          4.4,
+          1.3
+        ],
+        "y": [
+          4,
+          3.6,
+          1,
+          1.5,
+          4.3
+        ],
+        "group": [
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        "names": [
+          "sehat",
+          "cricket",
+          "sawaal"
+        ],
+        "xLabel": "number 1",
+        "yLabel": "number 2"
+      },
+      "caption": "Namoona. Sawaal sehat wale documents ke paas gira, toh wahi milenge."
+    },
+    {
+      "title": "Cosine similarity",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "cosine",
+            "disha kitni milti"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "a . b",
+            "saath guna, phir jod"
+          ],
+          [
+            "/",
+            ""
+          ],
+          [
+            "|a| x |b|",
+            "dono ki lambai"
+          ]
+        ]
+      },
+      "caption": "1: ek hi disha. 0: koi rishta nahi. -1: ulti disha."
+    },
+    {
+      "title": "Vector Database kya hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "box"
+            ],
+            "join": "",
+            "text": "Lakhon embeddings rakhe"
+          },
+          {
+            "icons": [
+              "label"
+            ],
+            "join": "",
+            "text": "Saath mein naam, tareekh, link"
+          },
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "Sabse paas wale jaldi laaye"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Aam database vs vector database",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "",
+          "Aam database",
+          "Vector database"
+        ],
+        "rows": [
+          [
+            "Sawaal",
+            "id = 7 kaunsa?",
+            "iske jaisa kaunsa?"
+          ],
+          [
+            "Milaan",
+            "bilkul barabar",
+            "sabse paas"
+          ],
+          [
+            "Jawab",
+            "pakka",
+            "kareeb-kareeb, score ke saath"
+          ]
+        ],
+        "mark": 2
+      }
+    },
+    {
+      "title": "Jaldi kaise dhoondhta hai",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Sabse milao",
+            "icon": "tortoise",
+            "lines": [
+              "har vector dekho",
+              "bilkul sahi, par dheema"
+            ],
+            "good": 0
+          },
+          {
+            "title": "ANN index",
+            "icon": "bolt",
+            "lines": [
+              "paas ka mohalla dekho",
+              "tez, kabhi ek chhoot jaaye"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "ANN = approximate nearest neighbour. HNSW aur IVF iske mashhoor tareeke hain."
+    },
+    {
+      "title": "Kuch naam",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Naam",
+          "Kya hai"
+        ],
+        "rows": [
+          [
+            "FAISS",
+            "library, code ke andar"
+          ],
+          [
+            "pgvector",
+            "PostgreSQL ka extension"
+          ],
+          [
+            "Chroma, Qdrant, Milvus",
+            "vector databases"
+          ],
+          [
+            "Pinecone",
+            "cloud service"
+          ]
+        ],
+        "mark": 0
+      }
+    },
+    {
+      "title": "Kab kya lagao",
+      "figure": {
+        "type": "tree",
+        "root": {
+          "text": "Documents bahut kam hain?",
+          "yes": {
+            "text": "NumPy ya FAISS kaafi"
+          },
+          "no": {
+            "text": "Pehle se PostgreSQL hai?",
+            "yes": {
+              "text": "pgvector aazmao"
+            },
+            "no": {
+              "text": "Vector database dekho"
+            }
+          }
+        }
+      },
+      "caption": "Chhote kaam ke liye naya database zaroori nahi."
+    },
+    {
+      "title": "Kahan keyword behtar",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Keyword accha",
+            "icon": "label",
+            "lines": [
+              "order number, model code",
+              "bilkul wahi naam"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Semantic accha",
+            "icon": "text",
+            "lines": [
+              "apne shabdon mein sawaal",
+              "alag bhasha ya spelling"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Dono ko milao toh use hybrid search kehte hain."
+    },
+    {
+      "title": "Aam galtiyan",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "shuffle"
+            ],
+            "join": "",
+            "text": "Naya embedding model, purane vectors"
+          },
+          {
+            "icons": [
+              "text"
+            ],
+            "join": "",
+            "text": "Poori kitaab ka ek hi vector"
+          },
+          {
+            "icons": [
+              "no"
+            ],
+            "join": "",
+            "text": "Kam score wala bhi dikha dena"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Search yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "search",
+        "say": "Shabd nahi, matlab milao; mohalle mein jaakar paas wala lao!",
+        "parts": [
+          [
+            "matlab",
+            "embedding"
+          ],
+          [
+            "milao",
+            "cosine similarity"
+          ],
+          [
+            "mohalla",
+            "vector database ka index"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Semantic search kis cheez ko milati hai?",
+      "options": [
+        "Matlab ko",
+        "Spelling ko",
+        "File ke size ko"
+      ],
+      "why": "Isliye 'zukaam' poochne par 'sardi' wala document bhi mil jaata hai."
+    },
+    {
+      "text": "Do vectors bilkul ek hi disha mein hain. Cosine similarity?",
+      "options": [
+        "1",
+        "0",
+        "-1"
+      ],
+      "why": "Disha poori milti hai. Lambai se fark nahi padta. Jaise (3, 4) aur (6, 8).",
+      "check": "(3 * 6 + 4 * 8) // (5 * 10)"
+    },
+    {
+      "text": "ANN index tez kyun hota hai?",
+      "options": [
+        "Sab nahi, sirf kuch hi vectors dekhta hai",
+        "Vectors ko text bana deta hai",
+        "Har vector ko do baar dekhta hai"
+      ],
+      "why": "Paas ka hissa dekhta hai, isliye kabhi ek sahi nateeja chhoot sakta hai."
+    },
+    {
+      "text": "Order number 'A-4471' dhoondhna hai. Kya theek?",
+      "options": [
+        "Keyword search",
+        "Semantic search",
+        "Photo wali search"
+      ],
+      "why": "Yahan bilkul wahi number chahiye, milta-julta nahi."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Chhoti vector search",
+      "text": "Vectors haath se likhe hain: [sehat, khel, paisa].",
+      "code": "import numpy as np\ndocs = {\"Sardi mein kya khaayein\": [0.9, 0.1, 0.0],\n        \"Kal ka cricket match\":    [0.1, 0.9, 0.1],\n        \"Bank mein khaata kholna\": [0.0, 0.1, 0.9],\n        \"Khiladi ki chot ka ilaaj\": [0.7, 0.6, 0.0]}\n\ndef cosine(a, b):\n    a, b = np.array(a), np.array(b)\n    return a @ b / (np.linalg.norm(a) * np.linalg.norm(b))\n\nsawaal = \"zukaam ki dawa\"               # ek bhi shabd docs mein nahi\nv = [0.8, 0.0, 0.1]\nfor naam in sorted(docs, key=lambda n: -cosine(v, docs[n])):\n    print(round(cosine(v, docs[naam]), 2), naam)"
+    },
+    {
+      "id": "c2",
+      "title": "2. Mohalla index",
+      "text": "Sab dekho, ya sirf paas ke mohalle? Kitna kaam bacha, kitna chhoota.",
+      "code": "rng = np.random.default_rng(0)\ncenters = rng.normal(size=(20, 8))\ncenters /= np.linalg.norm(centers, axis=1, keepdims=True)\ndata = centers[rng.integers(0, 20, 4000)] + rng.normal(0, 0.25, (4000, 8))\ndata /= np.linalg.norm(data, axis=1, keepdims=True)\nmohalla = (data @ centers.T).argmax(1)\n\nmila = dekhe = 0\nfor q in data[:100] + rng.normal(0, 0.1, (100, 8)):\n    sahi = set(np.argsort(-(data @ q))[:5])\n    paas = np.argsort(-(centers @ q))[:2]          # sirf 2 mohalle\n    ids = np.where(np.isin(mohalla, paas))[0]\n    top = ids[np.argsort(-(data[ids] @ q))[:5]]\n    mila += len(sahi & set(top)); dekhe += len(ids)\nprint(\"Sab milao: 4000 vectors dekhe\")\nprint(\"Index: ausat\", dekhe // 100, \"dekhe\")\nprint(\"Top 5 mein se sahi mile:\", round(100 * mila / 500), \"%\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "3 documents ke vectors aur unke page number hain. Sawaal ki DISHA se sabse zyada milne wala document chuno, aur uska page number answer mein rakho.",
+    "code": "import numpy as np\ndocs = np.array([[9.0, 8.0], [1.0, 0.1], [0.0, 5.0]])\npage = [12, 47, 88]\nsawaal = np.array([1.0, 0.0])\n\nscore = docs @ sawaal\nanswer = page[int(score.argmax())]\nprint(score, answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\ndocs = np.array([[9.0, 8.0], [1.0, 0.1], [0.0, 5.0]])\npage = [12, 47, 88]\nsawaal = np.array([1.0, 0.0])\n\nscore = docs @ sawaal / np.linalg.norm(docs, axis=1)\nanswer = page[int(score.argmax())]\nprint(score, answer)",
+    "hints": [
+      "Pehla vector bas lamba hai, isliye uska score bada aaya. Lambai ka asar hatao.",
+      "Score ko har document ki lambai se baanto: `docs @ sawaal / np.linalg.norm(___, axis=___)`."
+    ],
+    "success": "Page 47. Chhota vector tha, par disha lagbhag wahi thi.",
+    "tolerance": 0.5,
+    "answer": 47
+  }
+}

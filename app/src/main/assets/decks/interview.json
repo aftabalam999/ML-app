@@ -1,0 +1,2586 @@
+{
+ "id": "interview",
+ "title": "Interview sawaal",
+ "text": "Pehle khud jawab socho, phir card kholo. English wali line zor se bolkar dekho.",
+ "groups": [
+  {
+   "title": "Shuruaat: AI, ML aur data",
+   "cards": [
+    {
+     "id": 7001,
+     "title": "What is Artificial Intelligence?",
+     "icon": "brain",
+     "lines": [
+      [
+       "Jawab",
+       "Machine se aise kaam karwana jinmein aam taur par insaani samajh lagti hai: dekhna, bhasha samajhna, faisla lena."
+      ],
+      [
+       "Roz ka udaharan",
+       "Phone ka camera chehra dhoondh kar focus karta hai, map raasta sujhata hai."
+      ],
+      [
+       "English mein bolo",
+       "Artificial Intelligence is the field of building systems that do tasks which normally need human intelligence, such as understanding language or images."
+      ]
+     ],
+     "lesson": "ai-ml-dl"
+    },
+    {
+     "id": 7002,
+     "title": "What is Machine Learning?",
+     "icon": "student",
+     "lines": [
+      [
+       "Jawab",
+       "Har rule haath se likhne ke bajay machine ko examples dikhao, woh pattern khud seekhti hai. Yeh AI ka hissa hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Bachcha bahut saare aam dekh kar aam pehchanta hai, rule ratkar nahi."
+      ],
+      [
+       "English mein bolo",
+       "Machine Learning is a part of AI in which a model learns patterns from data instead of following hand-written rules."
+      ]
+     ],
+     "lesson": "ml-kya-hai"
+    },
+    {
+     "id": 7003,
+     "title": "What is Deep Learning?",
+     "icon": "layers",
+     "lines": [
+      [
+       "Jawab",
+       "Machine learning ka woh hissa jo kai layers wale neural network se seekhta hai. Photo, awaaz aur text mein yeh khaas kaam aata hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Chehra: pehli layers lakeerein pakadti hain, beech wali aankh-naak, aakhri poora chehra."
+      ],
+      [
+       "English mein bolo",
+       "Deep Learning is a part of Machine Learning that uses neural networks with many layers to learn features directly from raw data."
+      ]
+     ],
+     "lesson": "neural-network"
+    },
+    {
+     "id": 7016,
+     "title": "What is a feature?",
+     "icon": "list",
+     "lines": [
+      [
+       "Jawab",
+       "Woh jaankari jo model ko input mein milti hai. Table mein aam taur par ek column = ek feature."
+      ],
+      [
+       "Roz ka udaharan",
+       "Ghar ki keemat batani ho toh size, kamre aur mohalla features hain."
+      ],
+      [
+       "English mein bolo",
+       "A feature is an input variable that the model uses to make a prediction, for example age or salary."
+      ]
+     ],
+     "lesson": "data-features-labels"
+    },
+    {
+     "id": 7017,
+     "title": "What is a label?",
+     "icon": "label",
+     "lines": [
+      [
+       "Jawab",
+       "Training data mein diya hua sahi jawab, jise model ko batana seekhna hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Mail par laga \"spam\" ya \"spam nahi\", ya purane ghar ki asli keemat."
+      ],
+      [
+       "English mein bolo",
+       "A label is the correct answer attached to a training example; it is the value the model learns to predict."
+      ]
+     ],
+     "lesson": "data-features-labels"
+    },
+    {
+     "id": 7101,
+     "title": "What is data annotation?",
+     "icon": "note",
+     "lines": [
+      [
+       "Jawab",
+       "Kachche data par sahi label lagane ka kaam, taaki model usse seekh sake. Label galat toh seekh bhi galat."
+      ],
+      [
+       "Roz ka udaharan",
+       "Sadak ki photo mein log har auto ke charon taraf dabba banakar \"auto\" likhte hain."
+      ],
+      [
+       "English mein bolo",
+       "Data annotation is the process of adding labels to raw data, such as marking objects in images, so that a supervised model can learn from it."
+      ]
+     ],
+     "lesson": "data-features-labels"
+    },
+    {
+     "id": 7098,
+     "title": "What is classification?",
+     "icon": "group",
+     "lines": [
+      [
+       "Jawab",
+       "Supervised learning ka kaam jismein jawab ek category hoti hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Mail spam hai ya nahi, photo mein aam hai, kela ya seb."
+      ],
+      [
+       "English mein bolo",
+       "Classification is a supervised learning task in which the model predicts a category, such as spam or not spam."
+      ]
+     ],
+     "lesson": "logistic-regression"
+    },
+    {
+     "id": 7099,
+     "title": "What is regression?",
+     "icon": "chart",
+     "lines": [
+      [
+       "Jawab",
+       "Supervised learning ka kaam jismein jawab ek number hota hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Kal kitne cup chai bikegi, ya ghar kitne lakh ka hai."
+      ],
+      [
+       "English mein bolo",
+       "Regression is a supervised learning task in which the model predicts a continuous number, such as a price."
+      ]
+     ],
+     "lesson": "linear-regression"
+    },
+    {
+     "id": 7054,
+     "title": "What is a pipeline?",
+     "icon": "road",
+     "lines": [
+      [
+       "Jawab",
+       "Data saaf karne se prediction tak ke kadam, jo hamesha ek hi kram mein apne aap chalte hain."
+      ],
+      [
+       "Roz ka udaharan",
+       "Dosa: ghol, tawa, masala, plate. Har baar wahi kram."
+      ],
+      [
+       "English mein bolo",
+       "A pipeline chains the steps from data preparation to prediction, so the same steps run in the same order during training and in real use."
+      ]
+     ],
+     "lesson": "project-house-price"
+    }
+   ]
+  },
+  {
+   "title": "Data ki taiyari aur imtihaan",
+   "cards": [
+    {
+     "id": 7021,
+     "title": "What is data preprocessing?",
+     "icon": "clean",
+     "lines": [
+      [
+       "Jawab",
+       "Kachche data ko model ke layak banana: khaali jagah bharna, galat value theek karna, text ko number banana."
+      ],
+      [
+       "Roz ka udaharan",
+       "Sabzi pakane se pehle dhona, chheelna aur kaatna."
+      ],
+      [
+       "English mein bolo",
+       "Data preprocessing means cleaning and converting raw data into a form the model can use, such as filling missing values and encoding text."
+      ]
+     ],
+     "lesson": "data-cleaning"
+    },
+    {
+     "id": 7022,
+     "title": "What is normalization?",
+     "icon": "ruler",
+     "lines": [
+      [
+       "Jawab",
+       "Numbers ko ek tay range mein laana, aksar 0 se 1. Kai log scaling ke har tareeke ko bhi normalization keh dete hain."
+      ],
+      [
+       "Roz ka udaharan",
+       "50 mein se 40 aur 200 mein se 160: dono ko 0.8 likho, ab tulna aasaan hai."
+      ],
+      [
+       "English mein bolo",
+       "Normalization usually means rescaling values to a fixed range such as 0 to 1. Standardization is different: it gives mean 0 and standard deviation 1."
+      ]
+     ],
+     "lesson": "feature-scaling"
+    },
+    {
+     "id": 7074,
+     "title": "What is feature scaling?",
+     "icon": "scale",
+     "lines": [
+      [
+       "Jawab",
+       "Alag-alag features ko ek jaisi naap par laana, taaki bade number wala feature dadagiri na kare. Tree models ko iski zaroorat aam taur par nahi."
+      ],
+      [
+       "Roz ka udaharan",
+       "Kamre 3 hain aur size 1200 sq ft: bina scaling ke doori sirf size se tay hogi."
+      ],
+      [
+       "English mein bolo",
+       "Feature scaling brings all features to a similar range. It helps distance-based and gradient-based models such as KNN, SVM and neural networks."
+      ]
+     ],
+     "lesson": "feature-scaling"
+    },
+    {
+     "id": 7059,
+     "title": "What is feature engineering?",
+     "icon": "hammer",
+     "lines": [
+      [
+       "Jawab",
+       "Purane data se aise naye input banana jinse pattern saaf dikhe."
+      ],
+      [
+       "Roz ka udaharan",
+       "Order ki tareekh se \"Sunday hai ya nahi\" nikaalna, kyunki Sunday ko bikri alag hoti hai."
+      ],
+      [
+       "English mein bolo",
+       "Feature engineering means creating or transforming input features, using knowledge of the problem, so that the model can learn more easily."
+      ]
+     ]
+    },
+    {
+     "id": 7060,
+     "title": "What is imbalanced data?",
+     "icon": "balance",
+     "lines": [
+      [
+       "Jawab",
+       "Jab ek class ke examples bahut zyada hon aur doosri ke bahut kam. Tab sirf accuracy dhokha deti hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "100 log, 5 beemar: \"koi beemar nahi\" bolo toh bhi 95% accuracy, par ek bhi beemar nahi mila."
+      ],
+      [
+       "English mein bolo",
+       "Imbalanced data means one class has far more examples than another. I would check precision and recall, and try class weights or resampling."
+      ]
+     ],
+     "lesson": "confusion-matrix"
+    },
+    {
+     "id": 7061,
+     "title": "What is data augmentation?",
+     "icon": "shuffle",
+     "lines": [
+      [
+       "Jawab",
+       "Purane training data mein chhote badlav karke naye examples banana, jinka label sahi rahe. Test data par yeh nahi karte."
+      ],
+      [
+       "Roz ka udaharan",
+       "Billi ki photo palto ya thoda ghumao: woh ab bhi billi hai."
+      ],
+      [
+       "English mein bolo",
+       "Data augmentation creates extra training examples by changing existing ones in ways that keep the label correct, such as flipping an image."
+      ]
+     ],
+     "lesson": "torch-transfer"
+    },
+    {
+     "id": 7075,
+     "title": "What is data leakage?",
+     "icon": "warning",
+     "lines": [
+      [
+       "Jawab",
+       "Training mein aisi jaankari ghus jaana jo asli prediction ke waqt milegi hi nahi. Score jhootha achha aata hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Exam ka paper pehle hi mil gaya: number achhe aaye, par seekha kuch nahi."
+      ],
+      [
+       "English mein bolo",
+       "Data leakage happens when the model gets information in training that would not be available at prediction time, such as test data or future values."
+      ]
+     ],
+     "lesson": "train-test-split"
+    },
+    {
+     "id": 7013,
+     "title": "What is training?",
+     "icon": "repeat",
+     "lines": [
+      [
+       "Jawab",
+       "Model ko data dikhana, uski galti naapna aur weights sudhaarna, baar-baar."
+      ],
+      [
+       "Roz ka udaharan",
+       "Cricket ki net practice: ball khelo, galti dekho, agli ball par sudhaaro."
+      ],
+      [
+       "English mein bolo",
+       "Training is the process of adjusting the model's parameters on data so that its loss goes down."
+      ]
+     ],
+     "lesson": "torch-training"
+    },
+    {
+     "id": 7015,
+     "title": "What is validation data?",
+     "icon": "exam",
+     "lines": [
+      [
+       "Jawab",
+       "Alag rakha hua data jisse settings chunte hain aur dekhte hain ki kab rukna hai. Weights isse nahi seekhte."
+      ],
+      [
+       "Roz ka udaharan",
+       "Board exam se pehle ka pre-board: usse pata chalta hai ki taiyari kaise badalni hai."
+      ],
+      [
+       "English mein bolo",
+       "Validation data is held-out data used during development to tune hyperparameters and compare models. The model does not update its weights on it."
+      ]
+     ],
+     "lesson": "torch-training"
+    },
+    {
+     "id": 7014,
+     "title": "What is testing?",
+     "icon": "result",
+     "lines": [
+      [
+       "Jawab",
+       "Taiyaar model ko bilkul naye data par, sabse aakhir mein jaanchna. Test dekh kar settings mat badlo."
+      ],
+      [
+       "Roz ka udaharan",
+       "Asli board exam: ek baar hota hai aur sawaal pehle nahi dikhte."
+      ],
+      [
+       "English mein bolo",
+       "Testing measures the final model on unseen data to estimate how it will do in the real world. Validation is for choices, testing is for the final check."
+      ]
+     ],
+     "lesson": "train-test-split"
+    },
+    {
+     "id": 7057,
+     "title": "What is cross-validation?",
+     "icon": "repeat",
+     "lines": [
+      [
+       "Jawab",
+       "Data ke kai hisse karo. Har baar ek hissa jaanchne ko rakho, baaki par train karo, phir scores ka ausat lo."
+      ],
+      [
+       "Roz ka udaharan",
+       "Ek match se nahi, 5 match ke ausat se batsman ko parkhna."
+      ],
+      [
+       "English mein bolo",
+       "In k-fold cross-validation, the data is split into k parts and each part is used once for validation. The average score is more reliable than one split."
+      ]
+     ],
+     "lesson": "cross-validation"
+    }
+   ]
+  },
+  {
+   "title": "Kitna sahi, aur behtar kaise",
+   "cards": [
+    {
+     "id": 7023,
+     "title": "What is accuracy?",
+     "icon": "target",
+     "lines": [
+      [
+       "Jawab",
+       "Kul predictions mein se kitne sahi nikle, unka hissa."
+      ],
+      [
+       "Roz ka udaharan",
+       "20 sawaalon mein 18 sahi: accuracy 90%."
+      ],
+      [
+       "English mein bolo",
+       "Accuracy is the number of correct predictions divided by all predictions. It can mislead when the classes are imbalanced."
+      ]
+     ],
+     "lesson": "confusion-matrix"
+    },
+    {
+     "id": 7024,
+     "title": "What is precision?",
+     "icon": "search",
+     "lines": [
+      [
+       "Jawab",
+       "Model ne jinhe \"haan\" kaha, unmein se kitne sach mein \"haan\" the."
+      ],
+      [
+       "Roz ka udaharan",
+       "Spam folder kholo: usmein 10 mail hain, 8 sach mein spam. Precision 80%."
+      ],
+      [
+       "English mein bolo",
+       "Precision is true positives divided by all predicted positives. It matters when a false alarm is costly."
+      ]
+     ],
+     "lesson": "confusion-matrix"
+    },
+    {
+     "id": 7025,
+     "title": "What is recall?",
+     "icon": "doctor",
+     "lines": [
+      [
+       "Jawab",
+       "Jo sach mein \"haan\" the, unmein se model ne kitne pakde."
+      ],
+      [
+       "Roz ka udaharan",
+       "10 log beemar the, jaanch ne 7 pakde. Recall 70%, 3 chhoot gaye."
+      ],
+      [
+       "English mein bolo",
+       "Recall is true positives divided by all actual positives. It matters when missing a real case is costly, such as in disease screening."
+      ]
+     ],
+     "lesson": "confusion-matrix"
+    },
+    {
+     "id": 7026,
+     "title": "What is the F1 score?",
+     "icon": "balance",
+     "lines": [
+      [
+       "Jawab",
+       "Precision aur recall ka harmonic mean. Dono mein se ek bhi kam ho toh F1 neeche aata hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Do pahiye wali cycle: ek puncture ho toh doosra achha hone se kaam nahi chalta."
+      ],
+      [
+       "English mein bolo",
+       "The F1 score is the harmonic mean of precision and recall. It is useful when we need a balance of both."
+      ]
+     ],
+     "lesson": "confusion-matrix"
+    },
+    {
+     "id": 7027,
+     "title": "What is overfitting?",
+     "icon": "parrot",
+     "lines": [
+      [
+       "Jawab",
+       "Model training data rat leta hai, isliye wahan achha aur naye data par kamzor rehta hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Pichhle saal ka paper ratne wala bachcha naye sawaal par atak jaata hai."
+      ],
+      [
+       "English mein bolo",
+       "Overfitting is when a model fits the training data too closely, including its noise, and does not generalize to new data."
+      ]
+     ],
+     "lesson": "overfitting"
+    },
+    {
+     "id": 7028,
+     "title": "What is underfitting?",
+     "icon": "flat",
+     "lines": [
+      [
+       "Jawab",
+       "Model itna seedha hai, ya itna kam seekha hai, ki training data ka pattern bhi nahi pakadta."
+      ],
+      [
+       "Roz ka udaharan",
+       "Exam se pehle sirf chapter ke naam padhe: purane aur naye, dono sawaal galat."
+      ],
+      [
+       "English mein bolo",
+       "Underfitting is when a model is too simple or not trained enough, so it performs poorly on both training and test data."
+      ]
+     ],
+     "lesson": "overfitting"
+    },
+    {
+     "id": 7029,
+     "title": "What is regularization?",
+     "icon": "gate",
+     "lines": [
+      [
+       "Jawab",
+       "Model par halki rok lagana taaki woh zyada tedha na ho aur ratta na maare."
+      ],
+      [
+       "Roz ka udaharan",
+       "Bag par wazan ki had ho toh tum sirf kaam ki cheezein rakhte ho."
+      ],
+      [
+       "English mein bolo",
+       "Regularization reduces overfitting by limiting complexity, for example by adding a penalty on large weights as in L1 and L2."
+      ]
+     ],
+     "lesson": "ridge-lasso"
+    },
+    {
+     "id": 7055,
+     "title": "What is a hyperparameter?",
+     "icon": "settings",
+     "lines": [
+      [
+       "Jawab",
+       "Woh setting jo hum training se pehle chunte hain. Weights ki tarah model ise data se nahi seekhta."
+      ],
+      [
+       "Roz ka udaharan",
+       "Chai mein aanch aur samay tum tay karte ho: waise hi learning rate, KNN ka K, tree ki gehrai."
+      ],
+      [
+       "English mein bolo",
+       "A hyperparameter is a setting chosen before training, such as the learning rate or tree depth. Parameters such as weights are learned from data."
+      ]
+     ],
+     "lesson": "hyperparameter-tuning"
+    },
+    {
+     "id": 7056,
+     "title": "What is model tuning?",
+     "icon": "settings",
+     "lines": [
+      [
+       "Jawab",
+       "Alag-alag hyperparameters try karke woh chunna jo validation data par sabse achha chale."
+      ],
+      [
+       "Roz ka udaharan",
+       "Radio ka knob ghumana jab tak awaaz saaf na aaye."
+      ],
+      [
+       "English mein bolo",
+       "Model tuning means searching for the hyperparameters that give the best validation score, without using the test set."
+      ]
+     ],
+     "lesson": "hyperparameter-tuning"
+    },
+    {
+     "id": 7058,
+     "title": "What is grid search?",
+     "icon": "table",
+     "lines": [
+      [
+       "Jawab",
+       "Tum settings ki list do, yeh unka har mel try karke sabse achha batata hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "3 aanch aur 4 samay: 12 tarah ki chai banao aur sabse achhi chuno."
+      ],
+      [
+       "English mein bolo",
+       "Grid search tries every combination from a fixed list of hyperparameter values and keeps the best. It is thorough but slow when there are many settings."
+      ]
+     ],
+     "lesson": "hyperparameter-tuning"
+    },
+    {
+     "id": 7093,
+     "title": "What is early stopping?",
+     "icon": "clock",
+     "lines": [
+      [
+       "Jawab",
+       "Validation score sudharna band ho jaaye toh training rok do, aur sabse achhe waqt wala model rakho."
+      ],
+      [
+       "Roz ka udaharan",
+       "Roti phool gayi toh utaar lo: tawe par chhodoge toh jal jaayegi."
+      ],
+      [
+       "English mein bolo",
+       "Early stopping ends training when the validation loss stops improving for some epochs. It helps to prevent overfitting."
+      ]
+     ],
+     "lesson": "torch-training"
+    }
+   ]
+  },
+  {
+   "title": "Label ke saath seekhne wale models",
+   "cards": [
+    {
+     "id": 7031,
+     "title": "What is linear regression?",
+     "icon": "chart",
+     "lines": [
+      [
+       "Jawab",
+       "Input aur number wale jawab ke beech sabse sahi baithne wali seedhi line dhoondhna."
+      ],
+      [
+       "Roz ka udaharan",
+       "Auto ka kiraya: shuru ka fixed paisa, phir har km ka paisa."
+      ],
+      [
+       "English mein bolo",
+       "Linear regression predicts a continuous value as a weighted sum of the inputs plus a bias, usually by minimizing squared error."
+      ]
+     ],
+     "lesson": "linear-regression"
+    },
+    {
+     "id": 7032,
+     "title": "What is logistic regression?",
+     "icon": "yes",
+     "lines": [
+      [
+       "Jawab",
+       "Naam regression hai, par kaam classification ka. Yeh sigmoid se 0 aur 1 ke beech ka chance deta hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Padhai ke ghante dekh kar batana ki pass hone ka chance kitna hai."
+      ],
+      [
+       "English mein bolo",
+       "Logistic regression is a classification algorithm that applies a sigmoid to a linear score to estimate the probability of a class."
+      ]
+     ],
+     "lesson": "logistic-regression"
+    },
+    {
+     "id": 7033,
+     "title": "What is a decision tree?",
+     "icon": "fork",
+     "lines": [
+      [
+       "Jawab",
+       "Data par ek ke baad ek sawaal poochkar jawab tak pahunchne wala model."
+      ],
+      [
+       "Roz ka udaharan",
+       "Loan: kamaai kaafi hai? Purana loan baaki hai? Har jawab par raasta badalta hai."
+      ],
+      [
+       "English mein bolo",
+       "A decision tree splits the data with a series of simple conditions and predicts at the leaf. It is easy to explain but can overfit."
+      ]
+     ],
+     "lesson": "decision-tree"
+    },
+    {
+     "id": 7034,
+     "title": "What is a random forest?",
+     "icon": "forest",
+     "lines": [
+      [
+       "Jawab",
+       "Bahut saare decision tree, har ek thode alag data aur features par. Sabki rai milakar jawab banta hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Ek dost se nahi, 100 doston se poochkar film chunna."
+      ],
+      [
+       "English mein bolo",
+       "A random forest trains many trees on random samples of rows and features, then combines them by voting or averaging. This reduces overfitting."
+      ]
+     ],
+     "lesson": "random-forest"
+    },
+    {
+     "id": 7035,
+     "title": "What is KNN?",
+     "icon": "people",
+     "lines": [
+      [
+       "Jawab",
+       "Naye point ke K sabse paas wale points dekho. Classification mein vote lo, regression mein ausat."
+      ],
+      [
+       "Roz ka udaharan",
+       "Naye mohalle mein kiraya jaanna ho toh 5 padosiyon se poocho."
+      ],
+      [
+       "English mein bolo",
+       "K-Nearest Neighbours predicts from the K closest training points, by majority vote for classification or by average for regression."
+      ]
+     ],
+     "lesson": "knn"
+    },
+    {
+     "id": 7036,
+     "title": "What is SVM?",
+     "icon": "road",
+     "lines": [
+      [
+       "Jawab",
+       "Do classes ke beech aisi boundary dhoondhna jo dono ke sabse paas wale points se jitni ho sake utni door rahe."
+      ],
+      [
+       "Roz ka udaharan",
+       "Do mohallon ke beech sabse chaudi sadak nikaalna."
+      ],
+      [
+       "English mein bolo",
+       "A Support Vector Machine finds the hyperplane that separates classes with the largest margin. Kernels let it handle curved boundaries."
+      ]
+     ],
+     "lesson": "svm"
+    },
+    {
+     "id": 7040,
+     "title": "What is Naive Bayes?",
+     "icon": "dice",
+     "lines": [
+      [
+       "Jawab",
+       "Bayes ke niyam se har class ka chance nikaalta hai. Maan leta hai ki class pata ho toh features ek doosre se azaad hain."
+      ],
+      [
+       "Roz ka udaharan",
+       "Mail mein \"free\" aur \"inaam\" dikhe: har shabd spam ka chance alag se badhata hai."
+      ],
+      [
+       "English mein bolo",
+       "Naive Bayes is a probabilistic classifier based on Bayes' theorem. It assumes the features are independent given the class."
+      ]
+     ],
+     "lesson": "naive-bayes"
+    },
+    {
+     "id": 7100,
+     "title": "What is an ensemble?",
+     "icon": "vote",
+     "lines": [
+      [
+       "Jawab",
+       "Kai models ke jawab milakar ek jawab banana. Fayda tab hai jab unki galtiyan alag-alag hon."
+      ],
+      [
+       "Roz ka udaharan",
+       "Teen umpire milkar faisla dein toh ek ki chook dab jaati hai."
+      ],
+      [
+       "English mein bolo",
+       "An ensemble combines several models to get a better prediction than a single one, for example bagging, boosting or stacking."
+      ]
+     ],
+     "lesson": "random-forest"
+    }
+   ]
+  },
+  {
+   "title": "Bina jawab ke seekhna: groups aur inaam",
+   "cards": [
+    {
+     "id": 7037,
+     "title": "What is clustering?",
+     "icon": "group",
+     "lines": [
+      [
+       "Jawab",
+       "Bina label ke, milte-julte points ko ek group mein rakhna."
+      ],
+      [
+       "Roz ka udaharan",
+       "Dukaandaar dekhta hai: kuch grahak roz thoda lete hain, kuch mahine mein ek baar bahut."
+      ],
+      [
+       "English mein bolo",
+       "Clustering is an unsupervised technique that groups similar data points without using labels."
+      ]
+     ],
+     "lesson": "unsup-kya-hai"
+    },
+    {
+     "id": 7038,
+     "title": "What is K-means?",
+     "icon": "scatter",
+     "lines": [
+      [
+       "Jawab",
+       "K centre chuno, har point ko paas wale centre se jodo, centre ko apne group ke beech mein lao. Ruk jaane tak dohrao."
+      ],
+      [
+       "Roz ka udaharan",
+       "Mohalle mein 3 paani ki tanki: har ghar paas wali se jude, phir tanki beech mein khiske."
+      ],
+      [
+       "English mein bolo",
+       "K-means splits data into K clusters by assigning points to the nearest centroid and then updating the centroids. We must choose K ourselves."
+      ]
+     ],
+     "lesson": "kmeans"
+    },
+    {
+     "id": 7039,
+     "title": "What is PCA?",
+     "icon": "zoom",
+     "lines": [
+      [
+       "Jawab",
+       "Bahut saare features ko mila kar kam naye features banana, jinmein data ka phailaav zyada se zyada bacha rahe."
+      ],
+      [
+       "Roz ka udaharan",
+       "Cheez ki aisi kone se photo lena jahan se sabse zyada dikhe."
+      ],
+      [
+       "English mein bolo",
+       "PCA is a dimensionality reduction method. It projects data onto new axes, called principal components, that keep the most variance."
+      ]
+     ],
+     "lesson": "pca"
+    },
+    {
+     "id": 7085,
+     "title": "What is reinforcement learning?",
+     "icon": "robot",
+     "lines": [
+      [
+       "Jawab",
+       "Agent khud karke seekhta hai: kaam karo, inaam ya saza dekho, agli baar behtar karo."
+      ],
+      [
+       "Roz ka udaharan",
+       "Cycle chalana seekhna: girne se pata chalta hai ki kya nahi karna."
+      ],
+      [
+       "English mein bolo",
+       "In reinforcement learning, an agent learns by interacting with an environment and tries to maximize its total reward over time."
+      ]
+     ],
+     "lesson": "rl-kya-hai"
+    },
+    {
+     "id": 7091,
+     "title": "What is the environment in reinforcement learning?",
+     "icon": "mountain",
+     "lines": [
+      [
+       "Jawab",
+       "Agent ke bahar ki duniya. Agent kuch karta hai toh yeh nayi state aur reward wapas deti hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Ludo ka board aur uske niyam environment hain, khelne wala agent hai."
+      ],
+      [
+       "English mein bolo",
+       "The environment is everything the agent interacts with. It receives an action and returns the next state and a reward."
+      ]
+     ],
+     "lesson": "rl-shabd"
+    },
+    {
+     "id": 7089,
+     "title": "What is a state in reinforcement learning?",
+     "icon": "target",
+     "lines": [
+      [
+       "Jawab",
+       "Abhi ki haalat, jise dekh kar agent agla kaam chunta hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Shatranj mein abhi board par kaun si goti kahan hai."
+      ],
+      [
+       "English mein bolo",
+       "A state describes the current situation of the environment that the agent uses to decide its next action."
+      ]
+     ],
+     "lesson": "rl-shabd"
+    },
+    {
+     "id": 7090,
+     "title": "What is an action in reinforcement learning?",
+     "icon": "walk",
+     "lines": [
+      [
+       "Jawab",
+       "Woh kaam jo agent us haalat mein chun sakta hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Godaam ke robot ke liye: aage, peeche, daayein, baayein."
+      ],
+      [
+       "English mein bolo",
+       "An action is one of the choices the agent can make in a state, and it can change the environment."
+      ]
+     ],
+     "lesson": "rl-shabd"
+    },
+    {
+     "id": 7087,
+     "title": "What is a reward?",
+     "icon": "gift",
+     "lines": [
+      [
+       "Jawab",
+       "Har kadam ke baad mila ek number jo batata hai ki woh kadam kaisa raha. Agent kul inaam badhana chahta hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Video game mein sikka mila +1, gaddhe mein gire -10."
+      ],
+      [
+       "English mein bolo",
+       "A reward is a numeric signal from the environment after an action. The agent aims to maximize the total reward, not only the next one."
+      ]
+     ],
+     "lesson": "reward-design"
+    },
+    {
+     "id": 7088,
+     "title": "What is a policy?",
+     "icon": "note",
+     "lines": [
+      [
+       "Jawab",
+       "Agent ki aadat ya niyam: kis state mein kaun sa action lena hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Driver ka niyam: laal batti par ruko, hari par chalo."
+      ],
+      [
+       "English mein bolo",
+       "A policy maps each state to an action, or to probabilities over actions. The goal is to find the policy with the highest expected return."
+      ]
+     ],
+     "lesson": "rl-shabd"
+    },
+    {
+     "id": 7086,
+     "title": "What is Q-learning?",
+     "icon": "table",
+     "lines": [
+      [
+       "Jawab",
+       "Har state aur action ke jode ka ek number (Q-value) seekhna: yahan yeh karne se aage kul kitna inaam milega."
+      ],
+      [
+       "Roz ka udaharan",
+       "Roz office jaate hue yaad rakhna ki kis mod par kaun sa raasta aage chalkar tez nikla."
+      ],
+      [
+       "English mein bolo",
+       "Q-learning learns the expected future reward of each state-action pair. It is off-policy: it updates using the best next action."
+      ]
+     ],
+     "lesson": "q-learning"
+    }
+   ]
+  },
+  {
+   "title": "Neural network ke purze",
+   "cards": [
+    {
+     "id": 7004,
+     "title": "What is a neural network?",
+     "icon": "brain",
+     "lines": [
+      [
+       "Jawab",
+       "Chhoti-chhoti hisaab wali ikaiyan (neurons), layers mein judi hui. Weights badal kar yeh data se seekhta hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Team mein kaam baantna: koi kona dekhe, koi rang, aakhri banda bole \"billi\"."
+      ],
+      [
+       "English mein bolo",
+       "A neural network is a model made of layers of connected units. Each unit takes a weighted sum of its inputs and applies an activation function."
+      ]
+     ],
+     "lesson": "neural-network"
+    },
+    {
+     "id": 7005,
+     "title": "What are weights?",
+     "icon": "settings",
+     "lines": [
+      [
+       "Jawab",
+       "Seekhe hue numbers jo har input se guna hote hain. Weight jitna bada, asar utna zyada; minus ho toh asar ulta."
+      ],
+      [
+       "Roz ka udaharan",
+       "Mixer ke knob: gaane mein awaaz zyada, dhol kam."
+      ],
+      [
+       "English mein bolo",
+       "Weights are learned parameters that multiply the inputs. They control how strongly each input affects the output."
+      ]
+     ],
+     "lesson": "torch-nn-module"
+    },
+    {
+     "id": 7006,
+     "title": "What is bias in a neural network?",
+     "icon": "up",
+     "lines": [
+      [
+       "Jawab",
+       "Weighted sum mein joda gaya ek seekha hua number, jo output ko upar ya neeche khiskata hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Auto ka shuru ka kiraya: 0 km par bhi kuch paisa lagta hai."
+      ],
+      [
+       "English mein bolo",
+       "Here, bias is a learned constant added to the weighted sum, so the output need not be zero when inputs are zero. It is not the same as unfair bias in AI."
+      ]
+     ],
+     "lesson": "torch-nn-module"
+    },
+    {
+     "id": 7007,
+     "title": "What is an activation function?",
+     "icon": "bolt",
+     "lines": [
+      [
+       "Jawab",
+       "Neuron ke output ko mod dene wala function. Iske bina kai layers milkar bhi ek seedhi line jaisi hi rehti hain."
+      ],
+      [
+       "Roz ka udaharan",
+       "Seedhi patti se gol raasta nahi banta, modne wali patti chahiye."
+      ],
+      [
+       "English mein bolo",
+       "An activation function adds non-linearity, so the network can learn complex patterns. Without it, many linear layers equal one linear layer."
+      ]
+     ],
+     "lesson": "torch-nn-module"
+    },
+    {
+     "id": 7096,
+     "title": "What is ReLU?",
+     "icon": "up",
+     "lines": [
+      [
+       "Jawab",
+       "Plus wala number waise ka waisa, minus wala 0. Formula: max(0, x)."
+      ],
+      [
+       "Roz ka udaharan",
+       "Dukaan ka gate jo sirf ek taraf khulta hai: plus andar, minus bahar."
+      ],
+      [
+       "English mein bolo",
+       "ReLU returns x when x is positive and 0 otherwise. It is cheap to compute and is a common choice for hidden layers."
+      ]
+     ],
+     "lesson": "torch-nn-module"
+    },
+    {
+     "id": 7095,
+     "title": "What is sigmoid?",
+     "icon": "wave",
+     "lines": [
+      [
+       "Jawab",
+       "Kisi bhi number ko 0 aur 1 ke beech dabane wala S-shape function."
+      ],
+      [
+       "Roz ka udaharan",
+       "Fan ka regulator: kitna bhi ghumao, band aur full ke beech hi rahega."
+      ],
+      [
+       "English mein bolo",
+       "Sigmoid squashes any number into the range 0 to 1. It is often used at the output for binary classification, where we read it as a probability."
+      ]
+     ],
+     "lesson": "logistic-regression"
+    },
+    {
+     "id": 7097,
+     "title": "What is softmax?",
+     "icon": "bars",
+     "lines": [
+      [
+       "Jawab",
+       "Scores ki list ko chances mein badalna, jinka jod 1 hota hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Aam 0.7, seb 0.2, kela 0.1: ek ka chance badhe toh baaki ka ghatega."
+      ],
+      [
+       "English mein bolo",
+       "Softmax turns a list of scores into probabilities that add up to 1. It is used for multi-class classification."
+      ]
+     ],
+     "lesson": "torch-loss"
+    },
+    {
+     "id": 7008,
+     "title": "What is forward propagation?",
+     "icon": "road",
+     "lines": [
+      [
+       "Jawab",
+       "Input ka network mein aage badhna, layer dar layer, jab tak prediction na nikle."
+      ],
+      [
+       "Roz ka udaharan",
+       "Factory ki line: aata andar, har station par ek kaam, ant mein biscuit."
+      ],
+      [
+       "English mein bolo",
+       "Forward propagation passes the input through each layer to produce a prediction. No weights change in this step."
+      ]
+     ],
+     "lesson": "neural-network"
+    },
+    {
+     "id": 7010,
+     "title": "What is a loss function?",
+     "icon": "ruler",
+     "lines": [
+      [
+       "Jawab",
+       "Prediction aur sahi jawab ka farak ek number mein batata hai. Number kaise nikle, yeh loss ke type par hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Asli 100, bola 90: absolute error 10 hai, par squared error 100."
+      ],
+      [
+       "English mein bolo",
+       "A loss function measures how wrong a prediction is. Training tries to minimize it, for example with MSE or cross-entropy."
+      ]
+     ],
+     "lesson": "torch-loss"
+    },
+    {
+     "id": 7094,
+     "title": "What is the difference between loss and cost?",
+     "icon": "calculator",
+     "lines": [
+      [
+       "Jawab",
+       "Loss = ek example ki galti. Cost = saare examples (ya batch) ki ausat galti, kabhi regularization ke saath."
+      ],
+      [
+       "Roz ka udaharan",
+       "Ek ball par chook = loss. Poore over ki ausat chook = cost."
+      ],
+      [
+       "English mein bolo",
+       "Strictly, loss is the error on one example and cost is the average over the dataset. In practice, many people use the two words for the same thing."
+      ]
+     ],
+     "lesson": "torch-loss"
+    }
+   ]
+  },
+  {
+   "title": "Network seekhta kaise hai",
+   "cards": [
+    {
+     "id": 7009,
+     "title": "What is backpropagation?",
+     "icon": "repeat",
+     "lines": [
+      [
+       "Jawab",
+       "Galti ko peeche ki taraf le jaakar har weight ka hissa (gradient) nikaalna. Weight badalne ka kaam optimizer karta hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Match haarne ke baad peeche jaakar dekhna ki kis over ne kitna nuksaan kiya."
+      ],
+      [
+       "English mein bolo",
+       "Backpropagation uses the chain rule to compute the gradient of the loss for every weight. The optimizer then uses these gradients to update the weights."
+      ]
+     ],
+     "lesson": "torch-autograd"
+    },
+    {
+     "id": 7076,
+     "title": "What is a gradient?",
+     "icon": "mountain",
+     "lines": [
+      [
+       "Jawab",
+       "Batata hai ki weight thoda badlo toh loss kitna aur kis taraf badlega. Yeh chadhai ki taraf ishaara karta hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Andhere mein pahaad par pair se dhalaan mehsoos karna."
+      ],
+      [
+       "English mein bolo",
+       "The gradient is the vector of derivatives of the loss with respect to the parameters. It points to the steepest increase, so we move the opposite way."
+      ]
+     ],
+     "lesson": "gradient-descent"
+    },
+    {
+     "id": 7011,
+     "title": "What is gradient descent?",
+     "icon": "down",
+     "lines": [
+      [
+       "Jawab",
+       "Gradient ki ulti disha mein chhote kadam lekar loss ghataana."
+      ],
+      [
+       "Roz ka udaharan",
+       "Kohre mein pahaad se utarna: har kadam wahan jahan dhalaan neeche jaaye."
+      ],
+      [
+       "English mein bolo",
+       "Gradient descent is an optimization method that repeatedly moves the parameters a small step against the gradient to reduce the loss."
+      ]
+     ],
+     "lesson": "gradient-descent"
+    },
+    {
+     "id": 7012,
+     "title": "What is the learning rate?",
+     "icon": "stairs",
+     "lines": [
+      [
+       "Jawab",
+       "Har update mein kadam kitna bada ho. Bahut bada: jawab ke upar se kood jaate ho. Bahut chhota: bahut der."
+      ],
+      [
+       "Roz ka udaharan",
+       "Nal se geyser ka paani set karna: zor se ghumao toh kabhi bahut garam, kabhi thanda."
+      ],
+      [
+       "English mein bolo",
+       "The learning rate is a hyperparameter that controls the size of each weight update. Too high can diverge, too low makes training slow."
+      ]
+     ],
+     "lesson": "gradient-descent"
+    },
+    {
+     "id": 7077,
+     "title": "What is an optimizer?",
+     "icon": "machine",
+     "lines": [
+      [
+       "Jawab",
+       "Gradient dekh kar weights badalne wala algorithm."
+      ],
+      [
+       "Roz ka udaharan",
+       "Gradient naksha hai, optimizer woh driver jo gaadi modta hai."
+      ],
+      [
+       "English mein bolo",
+       "An optimizer updates the model's weights using the gradients in order to reduce the loss. Examples are SGD and Adam."
+      ]
+     ],
+     "lesson": "torch-optimizer"
+    },
+    {
+     "id": 7079,
+     "title": "What is SGD?",
+     "icon": "walk",
+     "lines": [
+      [
+       "Jawab",
+       "Stochastic Gradient Descent: poore data ke bajay random example ya chhoti batch se gradient nikaal kar update."
+      ],
+      [
+       "Roz ka udaharan",
+       "Poori daal nahi, ek chammach chakh kar namak theek karna."
+      ],
+      [
+       "English mein bolo",
+       "SGD updates the weights using the gradient from a random sample or mini-batch, instead of the full dataset. Updates are noisy but cheap."
+      ]
+     ],
+     "lesson": "torch-optimizer"
+    },
+    {
+     "id": 7078,
+     "title": "What is the Adam optimizer?",
+     "icon": "speed",
+     "lines": [
+      [
+       "Jawab",
+       "Pichhle gradients ki raftaar yaad rakhta hai, aur har weight ke liye kadam ka size khud set karta hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Dhalaan par lurhakti ball, jo ubad-khabad jagah par chhote kadam leti hai."
+      ],
+      [
+       "English mein bolo",
+       "Adam combines momentum with a separate adaptive step size for each parameter. It is a good default, but we still need to choose a learning rate."
+      ]
+     ],
+     "lesson": "torch-optimizer"
+    },
+    {
+     "id": 7018,
+     "title": "What is batch size?",
+     "icon": "box",
+     "lines": [
+      [
+       "Jawab",
+       "Ek update se pehle model kitne examples ek saath dekhta hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Idli ka saancha: ek baar mein 16 banti hain, poora ghol nahi."
+      ],
+      [
+       "English mein bolo",
+       "Batch size is the number of training examples processed before each weight update. Larger batches need more memory."
+      ]
+     ],
+     "lesson": "torch-dataloader"
+    },
+    {
+     "id": 7020,
+     "title": "What is an iteration?",
+     "icon": "stairs",
+     "lines": [
+      [
+       "Jawab",
+       "Ek batch par ek update. Itne iterations mein epoch poora: examples bhaag batch size."
+      ],
+      [
+       "Roz ka udaharan",
+       "1000 photo, batch 100: 10 iterations mein ek epoch."
+      ],
+      [
+       "English mein bolo",
+       "An iteration is one weight update on one batch. With 1000 examples and a batch size of 100, one epoch has 10 iterations."
+      ]
+     ],
+     "lesson": "torch-optimizer"
+    },
+    {
+     "id": 7019,
+     "title": "What is an epoch?",
+     "icon": "calendar",
+     "lines": [
+      [
+       "Jawab",
+       "Poore training data ko ek baar dekh lena."
+      ],
+      [
+       "Roz ka udaharan",
+       "Poori kitaab ek baar padh li = 1 epoch. Dobara padhi = 2."
+      ],
+      [
+       "English mein bolo",
+       "An epoch is one complete pass through the whole training dataset. Training usually takes several epochs."
+      ]
+     ],
+     "lesson": "torch-optimizer"
+    },
+    {
+     "id": 7030,
+     "title": "What is dropout?",
+     "icon": "hidden",
+     "lines": [
+      [
+       "Jawab",
+       "Training mein har baar kuch neurons random band kar dena, taaki network kisi ek par na tike. Test ke waqt sab chaalu."
+      ],
+      [
+       "Roz ka udaharan",
+       "Practice mein har din alag khiladi bahar baithe: poori team mazboot banti hai."
+      ],
+      [
+       "English mein bolo",
+       "Dropout randomly turns off some neurons during training to reduce overfitting. At test time all neurons are active."
+      ]
+     ],
+     "lesson": "torch-nn-module"
+    },
+    {
+     "id": 7092,
+     "title": "What is batch normalization?",
+     "icon": "balance",
+     "lines": [
+      [
+       "Jawab",
+       "Layer ke numbers ko batch ke mean aur spread se ek naap par laana, phir seekhe hue scale aur shift lagana."
+      ],
+      [
+       "Roz ka udaharan",
+       "Relay race mein har runner baton ek hi oonchai par pakdaye, toh agla aaram se daude."
+      ],
+      [
+       "English mein bolo",
+       "Batch normalization normalizes a layer's values using batch statistics, which usually makes training faster and more stable. In evaluation it uses running averages."
+      ]
+     ],
+     "lesson": "torch-nn-module"
+    }
+   ]
+  },
+  {
+   "title": "Photo aur naya banane wale models",
+   "cards": [
+    {
+     "id": 7052,
+     "title": "What is Computer Vision?",
+     "icon": "eye",
+     "lines": [
+      [
+       "Jawab",
+       "AI ka woh hissa jo photo aur video se matlab nikaalta hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Toll par camera gaadi ka number padh leta hai."
+      ],
+      [
+       "English mein bolo",
+       "Computer Vision is the field of AI that lets computers get information from images and video, such as detecting faces or objects."
+      ]
+     ],
+     "lesson": "torch-transfer"
+    },
+    {
+     "id": 7047,
+     "title": "What is a CNN?",
+     "icon": "zoom",
+     "lines": [
+      [
+       "Jawab",
+       "Aisa network jo chhote filter photo par sarka kar kinaare, shape aur phir cheezein pakadta hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Torch lekar andheri deewar ka har hissa baari-baari dekhna."
+      ],
+      [
+       "English mein bolo",
+       "A Convolutional Neural Network slides small learned filters over an image to detect local patterns. It is widely used for images."
+      ]
+     ],
+     "lesson": "torch-cnn"
+    },
+    {
+     "id": 7053,
+     "title": "What is OCR?",
+     "icon": "text",
+     "lines": [
+      [
+       "Jawab",
+       "Optical Character Recognition: photo ya scan mein dikhe akshar ko asli text banana."
+      ],
+      [
+       "Roz ka udaharan",
+       "Kirane ke bill ki photo se total ko copy karne layak number banana."
+      ],
+      [
+       "English mein bolo",
+       "OCR converts text in images or scanned pages into machine-readable text, for example to read a bill."
+      ]
+     ],
+     "lesson": "ai-transformer-multimodal"
+    },
+    {
+     "id": 7062,
+     "title": "What is transfer learning?",
+     "icon": "gift",
+     "lines": [
+      [
+       "Jawab",
+       "Bade data par seekhe model ko apne kaam ke liye istemaal karna, thodi si nayi training ke saath."
+      ],
+      [
+       "Roz ka udaharan",
+       "Cycle aati hai toh scooter jaldi seekh jaate ho."
+      ],
+      [
+       "English mein bolo",
+       "Transfer learning starts from a pre-trained model and adapts it to a new task. It is useful when we have little data."
+      ]
+     ],
+     "lesson": "torch-transfer"
+    },
+    {
+     "id": 7081,
+     "title": "What is an encoder?",
+     "icon": "down",
+     "lines": [
+      [
+       "Jawab",
+       "Input ko kaam ke numbers (representation) mein badalne wala hissa. Autoencoder mein chhota karta hai, par har encoder nahi."
+      ],
+      [
+       "Roz ka udaharan",
+       "Lambi film ko teen line ki kahani mein likhna."
+      ],
+      [
+       "English mein bolo",
+       "An encoder converts the input into a representation that keeps the useful information. In an autoencoder this representation is smaller than the input."
+      ]
+     ],
+     "lesson": "autoencoder"
+    },
+    {
+     "id": 7082,
+     "title": "What is a decoder?",
+     "icon": "up",
+     "lines": [
+      [
+       "Jawab",
+       "Andar ki representation se output banane wala hissa: photo, awaaz ya text."
+      ],
+      [
+       "Roz ka udaharan",
+       "Teen line ki kahani sunkar poora drama wapas khelna."
+      ],
+      [
+       "English mein bolo",
+       "A decoder turns an internal representation into an output. It may rebuild the input, or generate something new such as translated text."
+      ]
+     ],
+     "lesson": "autoencoder"
+    },
+    {
+     "id": 7084,
+     "title": "What is an autoencoder?",
+     "icon": "blender",
+     "lines": [
+      [
+       "Jawab",
+       "Encoder data ko chhota karta hai, decoder usse wapas banata hai. Wapas banane ki galti se dono seekhte hain, label nahi chahiye."
+      ],
+      [
+       "Roz ka udaharan",
+       "Kapde vacuum bag mein dabao, phir kholo: kam jagah mein kitna bacha?"
+      ],
+      [
+       "English mein bolo",
+       "An autoencoder is a neural network trained to compress its input and reconstruct it. It is used for compression, denoising and anomaly detection."
+      ]
+     ],
+     "lesson": "autoencoder"
+    },
+    {
+     "id": 7080,
+     "title": "What is latent space?",
+     "icon": "hidden",
+     "lines": [
+      [
+       "Jawab",
+       "Model ke andar ki numbers wali jagah, jahan milte-julte data aksar paas-paas hote hain."
+      ],
+      [
+       "Roz ka udaharan",
+       "Library ka naksha: ek jaisi kitaabein paas ki almariyon mein."
+      ],
+      [
+       "English mein bolo",
+       "Latent space is the space of internal representations a model learns, usually with fewer dimensions than the input. Similar items tend to be close together."
+      ]
+     ],
+     "lesson": "autoencoder"
+    },
+    {
+     "id": 7083,
+     "title": "What is a GAN?",
+     "icon": "puzzle",
+     "lines": [
+      [
+       "Jawab",
+       "Do network ka muqabla: generator nakli sample banata hai, discriminator asli-nakli pakadta hai. Dono behtar hote hain."
+      ],
+      [
+       "Roz ka udaharan",
+       "Nakli note banane wala aur use pakadne wali police."
+      ],
+      [
+       "English mein bolo",
+       "A Generative Adversarial Network trains a generator and a discriminator against each other, so that the generator learns to make realistic new samples."
+      ]
+     ],
+     "lesson": "torch-genai"
+    }
+   ]
+  },
+  {
+   "title": "Bhasha aur sequence",
+   "cards": [
+    {
+     "id": 7041,
+     "title": "What is NLP?",
+     "icon": "text",
+     "lines": [
+      [
+       "Jawab",
+       "Natural Language Processing: computer ka insaani bhasha ko samajhna aur likhna."
+      ],
+      [
+       "Roz ka udaharan",
+       "Hindi message ko English mein badalna, ya review khush hai ya naraaz yeh batana."
+      ],
+      [
+       "English mein bolo",
+       "Natural Language Processing is the field of AI that lets computers understand, process and generate human language."
+      ]
+     ],
+     "lesson": "ai-nlp"
+    },
+    {
+     "id": 7042,
+     "title": "What is tokenization?",
+     "icon": "scissors",
+     "lines": [
+      [
+       "Jawab",
+       "Text ko chhote tukdon (tokens) mein todna. Token shabd, shabd ka tukda, akshar ya nishaan ho sakta hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "\"unhappy\" aise toot sakta hai: \"un\" aur \"happy\". Asli tukde tokenizer par depend karte hain."
+      ],
+      [
+       "English mein bolo",
+       "Tokenization splits text into units called tokens. Modern language models mostly use subword tokens, not only whole words."
+      ]
+     ],
+     "lesson": "ai-nlp"
+    },
+    {
+     "id": 7043,
+     "title": "What is stemming?",
+     "icon": "scissors",
+     "lines": [
+      [
+       "Jawab",
+       "Rule se shabd ka ant kaat dena. Tez hai, par bacha hua tukda asli shabd na bhi ho."
+      ],
+      [
+       "Roz ka udaharan",
+       "\"studies\" se \"studi\" ban jaata hai, jo dictionary mein nahi milta."
+      ],
+      [
+       "English mein bolo",
+       "Stemming cuts word endings with simple rules to get a common stem. It is fast, but the stem may not be a real word."
+      ]
+     ],
+     "lesson": "ai-nlp"
+    },
+    {
+     "id": 7044,
+     "title": "What is lemmatization?",
+     "icon": "book",
+     "lines": [
+      [
+       "Jawab",
+       "Shabd ko uske dictionary wale roop mein laana, yeh dekh kar ki woh noun hai ya verb."
+      ],
+      [
+       "Roz ka udaharan",
+       "\"studies\" se \"study\", aur \"better\" (adjective) se \"good\"."
+      ],
+      [
+       "English mein bolo",
+       "Lemmatization reduces a word to its dictionary form using vocabulary and part of speech. It is slower than stemming but more accurate."
+      ]
+     ],
+     "lesson": "ai-nlp"
+    },
+    {
+     "id": 7045,
+     "title": "What is a vector?",
+     "icon": "list",
+     "lines": [
+      [
+       "Jawab",
+       "Kram mein likhi numbers ki list. Har jagah ka apna matlab hota hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Ek ghar = [1200, 3, 2]: size, kamre, bathroom."
+      ],
+      [
+       "English mein bolo",
+       "A vector is an ordered list of numbers. In Machine Learning we use vectors to represent data points, features and embeddings."
+      ]
+     ],
+     "lesson": "torch-tensor"
+    },
+    {
+     "id": 7046,
+     "title": "What is an embedding?",
+     "icon": "scatter",
+     "lines": [
+      [
+       "Jawab",
+       "Shabd, photo ya user ka seekha hua vector, jismein matlab mein paas wali cheezein numbers mein bhi paas hoti hain."
+      ],
+      [
+       "Roz ka udaharan",
+       "\"chai\" aur \"coffee\" paas, \"chai\" aur \"tractor\" door."
+      ],
+      [
+       "English mein bolo",
+       "An embedding is a learned vector that represents an item such as a word or image. Items with similar meaning have similar vectors."
+      ]
+     ],
+     "lesson": "torch-rnn"
+    },
+    {
+     "id": 7048,
+     "title": "What is an RNN?",
+     "icon": "repeat",
+     "lines": [
+      [
+       "Jawab",
+       "Sequence ko ek-ek kadam padhne wala network, jo pichhle kadmon ki yaad saath rakhta hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Kahani sunte waqt pichhli baat yaad rakhna, tabhi agli samajh aati hai."
+      ],
+      [
+       "English mein bolo",
+       "A Recurrent Neural Network processes a sequence step by step and carries a hidden state that summarizes what came before."
+      ]
+     ],
+     "lesson": "torch-rnn"
+    },
+    {
+     "id": 7049,
+     "title": "What is an LSTM?",
+     "icon": "lock",
+     "lines": [
+      [
+       "Jawab",
+       "RNN ka behtar roop. Gates tay karte hain ki kya yaad rakhna hai, kya bhoolna hai aur kya batana hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Diary: zaroori baat likho, purani kaat do, zaroorat par padho."
+      ],
+      [
+       "English mein bolo",
+       "An LSTM is a type of RNN with gates and a cell state. It keeps information over longer sequences and reduces the vanishing gradient problem."
+      ]
+     ],
+     "lesson": "torch-lstm"
+    },
+    {
+     "id": 7051,
+     "title": "What is attention?",
+     "icon": "eye",
+     "lines": [
+      [
+       "Jawab",
+       "Har shabd ke liye tay karna ki baaki kis shabd par kitna dhyan dena hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "\"Ravi ne chai pi kyunki use thand lagi\": \"use\" samajhne ke liye \"Ravi\" ko dekhna."
+      ],
+      [
+       "English mein bolo",
+       "Attention computes how relevant each part of the input is to the current part, and takes a weighted sum using those scores."
+      ]
+     ],
+     "lesson": "torch-attention"
+    },
+    {
+     "id": 7050,
+     "title": "What is a transformer?",
+     "icon": "layers",
+     "lines": [
+      [
+       "Jawab",
+       "Attention par bana network jo training mein poora sequence ek saath dekhta hai. Aaj ke zyada tar LLM isi par bane hain."
+      ],
+      [
+       "Roz ka udaharan",
+       "RNN qataar mein ek-ek se milta hai, transformer poori class ko ek saath dekhta hai."
+      ],
+      [
+       "English mein bolo",
+       "A transformer is a neural network architecture based on attention instead of recurrence. It is used for text and also for images and audio."
+      ]
+     ],
+     "lesson": "torch-attention"
+    }
+   ]
+  },
+  {
+   "title": "Asli duniya mein AI",
+   "cards": [
+    {
+     "id": 7072,
+     "title": "What is model deployment?",
+     "icon": "shop",
+     "lines": [
+      [
+       "Jawab",
+       "Taiyaar model ko aisi jagah chalana jahan asli log use istemaal kar sakein, aur uspar nazar rakhna."
+      ],
+      [
+       "Roz ka udaharan",
+       "Ghar ki recipe ko dhaba ke menu mein laana: ab roz, sabke liye, same swaad."
+      ],
+      [
+       "English mein bolo",
+       "Deployment means making a trained model available in a real product, for example behind an API or inside an app, and then monitoring it."
+      ]
+     ],
+     "lesson": "sw-docker-cloud"
+    },
+    {
+     "id": 7063,
+     "title": "What is inference?",
+     "icon": "bolt",
+     "lines": [
+      [
+       "Jawab",
+       "Seekhe hue model se naye data par jawab nikaalna. Is waqt weights nahi badalte."
+      ],
+      [
+       "Roz ka udaharan",
+       "Padhai khatam, ab exam mein jawab likhna."
+      ],
+      [
+       "English mein bolo",
+       "Inference is using a trained model to make predictions on new data. Unlike training, the weights stay fixed."
+      ]
+     ],
+     "lesson": "ai-inference"
+    },
+    {
+     "id": 7071,
+     "title": "What is an API?",
+     "icon": "door",
+     "lines": [
+      [
+       "Jawab",
+       "Do software ke baat karne ka tay tareeka. Model bhi API ke peeche rakh sakte ho: input bhejo, jawab lo."
+      ],
+      [
+       "Roz ka udaharan",
+       "Restaurant ka waiter: tum menu se order do, kitchen andar dekhne ki zaroorat nahi."
+      ],
+      [
+       "English mein bolo",
+       "An API is a defined way for one program to use another. A model can be served through an API that takes input and returns a prediction."
+      ]
+     ],
+     "lesson": "sw-api"
+    },
+    {
+     "id": 7073,
+     "title": "What is real-time AI?",
+     "icon": "clock",
+     "lines": [
+      [
+       "Jawab",
+       "Aisa AI jiska jawab tay samay ke andar aana zaroori hai. Kitna samay, yeh kaam par hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "UPI payment hote hi fraud ki jaanch: jawab kal mila toh bekaar."
+      ],
+      [
+       "English mein bolo",
+       "Real-time AI returns a result within a strict time limit while the event is happening. The limit depends on the use case."
+      ]
+     ],
+     "lesson": "ai-inference"
+    },
+    {
+     "id": 7069,
+     "title": "What is cloud AI?",
+     "icon": "city",
+     "lines": [
+      [
+       "Jawab",
+       "Model door ke server par chalta hai; phone data bhejta hai aur jawab leta hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Bade kitchen se khaana mangwana: variety zyada, par raasta khula hona chahiye."
+      ],
+      [
+       "English mein bolo",
+       "Cloud AI runs on remote servers. It can use large models, but it needs a network connection and sends data off the device."
+      ]
+     ],
+     "lesson": "ai-inference"
+    },
+    {
+     "id": 7070,
+     "title": "What is edge AI?",
+     "icon": "phone",
+     "lines": [
+      [
+       "Jawab",
+       "Model phone, camera ya machine par hi chalta hai, isliye data wahin reh sakta hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Ghar ka tiffin: menu chhota, par bina internet turant haazir."
+      ],
+      [
+       "English mein bolo",
+       "Edge AI runs models on the local device. It gives low latency, works offline and can keep data private, but the hardware is limited."
+      ]
+     ],
+     "lesson": "ai-inference"
+    },
+    {
+     "id": 7064,
+     "title": "What is bias in AI?",
+     "icon": "balance",
+     "lines": [
+      [
+       "Jawab",
+       "AI ka kisi group ke saath baar-baar galat ya kamzor hona. Wajah data, label, design ya istemaal, kuch bhi ho sakta hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Sirf ek ilaake ki boli par seekha voice app doosre ilaake walon ko kam samajhta hai."
+      ],
+      [
+       "English mein bolo",
+       "Bias in AI means systematic errors that disadvantage some groups. It can come from data, labels, design or use, and is different from the bias parameter."
+      ]
+     ],
+     "lesson": "ai-responsible"
+    },
+    {
+     "id": 7065,
+     "title": "What is fairness in AI?",
+     "icon": "people",
+     "lines": [
+      [
+       "Jawab",
+       "AI kisi group ke saath bina sahi wajah bura bartaav na kare. Iski ek hi paribhasha nahi, naap chunna padta hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Loan model mein dekho: sach mein loan chukane wale har group se barabar pass ho rahe hain?"
+      ],
+      [
+       "English mein bolo",
+       "Fairness means a system does not unjustly disadvantage people or groups. There are several metrics, and they cannot always be satisfied together."
+      ]
+     ],
+     "lesson": "ai-responsible"
+    },
+    {
+     "id": 7066,
+     "title": "What is explainability?",
+     "icon": "bulb",
+     "lines": [
+      [
+       "Jawab",
+       "Yeh samajh aur bata paana ki model ne yeh jawab kyun diya."
+      ],
+      [
+       "Roz ka udaharan",
+       "\"Loan nahi mila\" ke saath wajah: kamaai ke mukable purana karz zyada."
+      ],
+      [
+       "English mein bolo",
+       "Explainability is the ability to describe why a model made a prediction, for example with feature importance or SHAP values."
+      ]
+     ],
+     "lesson": "ai-responsible"
+    },
+    {
+     "id": 7067,
+     "title": "What is AI ethics?",
+     "icon": "vote",
+     "lines": [
+      [
+       "Jawab",
+       "AI banane aur chalane ke sahi-galat ke usool: nuksaan se bachao, insaaf, privacy, saaf-saaf batana, zimmedaari."
+      ],
+      [
+       "Roz ka udaharan",
+       "Class CCTV lagane se pehle poochna: zaroorat hai? Kaun dekhega? Bachchon ko bataya?"
+      ],
+      [
+       "English mein bolo",
+       "AI ethics is the set of principles for building and using AI responsibly, including fairness, privacy, safety, transparency and accountability."
+      ]
+     ],
+     "lesson": "ai-responsible"
+    },
+    {
+     "id": 7068,
+     "title": "What is data privacy?",
+     "icon": "lock",
+     "lines": [
+      [
+       "Jawab",
+       "Logon ki niji jaankari par unka haq: utni hi lo jitni chahiye, batakar lo, sambhaal kar rakho, sahi waqt par mitao."
+      ],
+      [
+       "Roz ka udaharan",
+       "Doctor tumhari report padosi ko nahi dikhata."
+      ],
+      [
+       "English mein bolo",
+       "Data privacy means collecting and using personal data fairly, with a clear purpose and proper consent, and protecting it from misuse."
+      ]
+     ],
+     "lesson": "ai-responsible"
+    }
+   ]
+  },
+  {
+   "title": "PyTorch: tensor se training tak",
+   "cards": [
+    {
+     "id": 7201,
+     "title": "What is a tensor in PyTorch?",
+     "icon": "box",
+     "lines": [
+      [
+       "Jawab",
+       "Numbers ka dabba jiske kitne bhi dimension ho sakte hain. GPU par chal sakta hai, aur maango toh gradient bhi rakhta hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Rangeen photo = 3 dimension: rang, height, width."
+      ],
+      [
+       "English mein bolo",
+       "A tensor is a multi-dimensional array that can run on a GPU. With requires_grad=True, autograd tracks its operations."
+      ]
+     ],
+     "lesson": "torch-tensor"
+    },
+    {
+     "id": 7202,
+     "title": "What is the difference between view and reshape?",
+     "icon": "table",
+     "lines": [
+      [
+       "Jawab",
+       "view wahi memory naye shape mein dikhata hai, copy kabhi nahi. reshape bhi ho sake toh wahi karta hai, warna copy banata hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "12 ande wahi hain: 3 x 4 tray mein dekho ya 2 x 6 mein."
+      ],
+      [
+       "English mein bolo",
+       "view never copies, so it fails if the memory layout is not compatible. reshape returns a view when possible and makes a copy otherwise."
+      ]
+     ],
+     "lesson": "torch-shape"
+    },
+    {
+     "id": 7203,
+     "title": "What is the difference between cat and stack?",
+     "icon": "layers",
+     "lines": [
+      [
+       "Jawab",
+       "cat purane dimension par jodta hai. stack naya dimension banata hai, aur sab tensors ka shape same hona chahiye."
+      ],
+      [
+       "Roz ka udaharan",
+       "cat = do qataar ko ek lambi qataar banana. stack = do page ko upar-neeche rakhna."
+      ],
+      [
+       "English mein bolo",
+       "torch.cat joins tensors along an existing dimension, while torch.stack joins same-shaped tensors along a new dimension."
+      ]
+     ],
+     "lesson": "torch-shape"
+    },
+    {
+     "id": 7204,
+     "title": "What does autograd do?",
+     "icon": "link",
+     "lines": [
+      [
+       "Jawab",
+       "Har hisaab ka graph banata hai. backward() par chain rule se saare gradients khud nikaalta hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Kharche ki diary: ant mein peeche jaakar pata chalta hai kis cheez ne kitna asar daala."
+      ],
+      [
+       "English mein bolo",
+       "Autograd records operations in a computational graph and, when backward() is called, computes the gradients using the chain rule."
+      ]
+     ],
+     "lesson": "torch-autograd"
+    },
+    {
+     "id": 7206,
+     "title": "What is the difference between no_grad and detach?",
+     "icon": "lock",
+     "lines": [
+      [
+       "Jawab",
+       "no_grad poore block mein graph banna rokta hai. detach ek tensor ko graph se alag karta hai, data wahi rehta hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "no_grad = poore kamre ka CCTV band. detach = ek aadmi ka naam list se hatao."
+      ],
+      [
+       "English mein bolo",
+       "torch.no_grad() disables gradient tracking for a block of code. detach() returns a tensor that shares the data but is cut off from the graph."
+      ]
+     ],
+     "lesson": "torch-autograd"
+    },
+    {
+     "id": 7207,
+     "title": "What are weight and bias in a PyTorch layer?",
+     "icon": "settings",
+     "lines": [
+      [
+       "Jawab",
+       "Linear layer karti hai: input guna weight, phir plus bias. Dono training mein seekhe jaate hain."
+      ],
+      [
+       "Roz ka udaharan",
+       "Auto ka bill: km guna rate (weight), plus shuru ka kiraya (bias)."
+      ],
+      [
+       "English mein bolo",
+       "In nn.Linear, the weight multiplies the input and the bias is added to shift the result. Both are learnable parameters."
+      ]
+     ],
+     "lesson": "torch-nn-module"
+    },
+    {
+     "id": 7208,
+     "title": "What is CrossEntropyLoss?",
+     "icon": "bars",
+     "lines": [
+      [
+       "Jawab",
+       "Kai class wala loss: sahi class ke chance ka minus log. Softmax andar hai, isliye kachche scores (logits) do."
+      ],
+      [
+       "Roz ka udaharan",
+       "Sahi jawab par poora bharosa = chhota loss. Galat jawab par poora bharosa = bada loss."
+      ],
+      [
+       "English mein bolo",
+       "nn.CrossEntropyLoss is used for multi-class classification. It takes raw logits, because it applies log-softmax internally."
+      ]
+     ],
+     "lesson": "torch-loss"
+    },
+    {
+     "id": 7209,
+     "title": "When do you use BCEWithLogitsLoss?",
+     "icon": "yes",
+     "lines": [
+      [
+       "Jawab",
+       "Haan ya na wale kaam mein, ya jab ek photo par kai label lag sakte hon. Sigmoid iske andar hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Mail spam hai? Haan ya na. Alag se sigmoid lagaya toh do baar lag jaayega."
+      ],
+      [
+       "English mein bolo",
+       "BCEWithLogitsLoss is for binary or multi-label classification. It combines sigmoid and binary cross-entropy in a numerically stable way."
+      ]
+     ],
+     "lesson": "torch-loss"
+    },
+    {
+     "id": 7210,
+     "title": "What is the difference between MSE and L1 loss?",
+     "icon": "ruler",
+     "lines": [
+      [
+       "Jawab",
+       "MSE galti ka square leta hai, isliye badi galti par badi saza. L1 seedhi galti leta hai, ajeeb values se kam hilta hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Galti 2 aur 10: L1 mein 2 aur 10, MSE mein 4 aur 100."
+      ],
+      [
+       "English mein bolo",
+       "MSE averages squared errors, so it punishes large errors more. L1 averages absolute errors, so it is more robust to outliers."
+      ]
+     ],
+     "lesson": "torch-loss"
+    },
+    {
+     "id": 7215,
+     "title": "Why do we shuffle training data?",
+     "icon": "shuffle",
+     "lines": [
+      [
+       "Jawab",
+       "Taaki har batch mein mila-jula data aaye aur model kram se na seekhe. Time series mein yeh soch-samajhkar karo."
+      ],
+      [
+       "Roz ka udaharan",
+       "Pehle 500 billi phir 500 kutte dikhao toh model pehle sirf billi bolna seekhega."
+      ],
+      [
+       "English mein bolo",
+       "Shuffling makes each batch a better sample of the whole dataset and stops the model from depending on the order. Test data need not be shuffled."
+      ]
+     ],
+     "lesson": "torch-dataloader"
+    },
+    {
+     "id": 7205,
+     "title": "Why do we call zero_grad?",
+     "icon": "clean",
+     "lines": [
+      [
+       "Jawab",
+       "PyTorch naye gradients ko purane mein jodta jaata hai. Har step se pehle saaf na karo toh galat update hoga."
+      ],
+      [
+       "Roz ka udaharan",
+       "Calculator mein naya hisaab shuru karne se pehle C dabana."
+      ],
+      [
+       "English mein bolo",
+       "PyTorch accumulates gradients in .grad, so we clear them with optimizer.zero_grad() before the next backward pass."
+      ]
+     ],
+     "lesson": "torch-optimizer"
+    },
+    {
+     "id": 7211,
+     "title": "What does an optimizer do in PyTorch?",
+     "icon": "down",
+     "lines": [
+      [
+       "Jawab",
+       "optimizer.step() har weight ko uske gradient ki ulti disha mein thoda khiskata hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Naya weight = purana weight minus learning rate guna gradient."
+      ],
+      [
+       "English mein bolo",
+       "The optimizer updates the parameters using their gradients. For plain SGD, the new weight is the old weight minus learning rate times gradient."
+      ]
+     ],
+     "lesson": "torch-optimizer"
+    },
+    {
+     "id": 7212,
+     "title": "Why is Adam popular?",
+     "icon": "speed",
+     "lines": [
+      [
+       "Jawab",
+       "Momentum aur har parameter ka apna kadam: kam tuning mein bhi aksar achhi shuruaat milti hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Nayi gaadi ka auto gear: khud adjust karta hai, par speed ab bhi tum chunte ho."
+      ],
+      [
+       "English mein bolo",
+       "Adam uses momentum and per-parameter adaptive learning rates, so it often works well with little tuning. For transformers, AdamW is common."
+      ]
+     ],
+     "lesson": "torch-optimizer"
+    },
+    {
+     "id": 7213,
+     "title": "What is the difference between train() and eval()?",
+     "icon": "fork",
+     "lines": [
+      [
+       "Jawab",
+       "train(): dropout chaalu, BatchNorm batch ke numbers le. eval(): dropout band, BatchNorm yaad rakhe hue ausat le."
+      ],
+      [
+       "Roz ka udaharan",
+       "Practice mein kuch khiladi bahar baithte hain, match mein poori team khelti hai."
+      ],
+      [
+       "English mein bolo",
+       "model.train() and model.eval() switch layers such as dropout and BatchNorm. eval() does not turn off gradients; for that we use torch.no_grad()."
+      ]
+     ],
+     "lesson": "torch-training"
+    },
+    {
+     "id": 7214,
+     "title": "How do you spot overfitting during training?",
+     "icon": "parrot",
+     "lines": [
+      [
+       "Jawab",
+       "Train loss girta rahe par validation loss badhne lage: model ratne laga hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Ghar ke practice paper mein 95, pre-board mein 55."
+      ],
+      [
+       "English mein bolo",
+       "If training loss keeps falling while validation loss rises, the model is overfitting. I would add data, regularization or early stopping."
+      ]
+     ],
+     "lesson": "torch-training"
+    }
+   ]
+  },
+  {
+   "title": "PyTorch: CNN, RNN aur attention",
+   "cards": [
+    {
+     "id": 7216,
+     "title": "What is convolution?",
+     "icon": "zoom",
+     "lines": [
+      [
+       "Jawab",
+       "Chhota filter photo par sarakta hai, har jagah guna aur jod karta hai. Pattern mile toh bada number aata hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Ek design ko photo ke har hisse par rakh kar milaana: jahan mel khaaye, wahan bada number."
+      ],
+      [
+       "English mein bolo",
+       "Convolution slides a small filter over the input and computes a weighted sum at each position. The result is called a feature map."
+      ]
+     ],
+     "lesson": "torch-cnn"
+    },
+    {
+     "id": 7217,
+     "title": "What is the convolution output size formula?",
+     "icon": "calculator",
+     "lines": [
+      [
+       "Jawab",
+       "(W - K + 2P) / S + 1, aur bhaag ka point ke baad wala hissa hata do. W = size, K = filter, P = padding, S = stride."
+      ],
+      [
+       "Roz ka udaharan",
+       "W=28, K=3, P=1, S=1: (28 - 3 + 2) / 1 + 1 = 28. Size wahi raha."
+      ],
+      [
+       "English mein bolo",
+       "The output size is the floor of (W minus K plus 2P) divided by S, plus 1, when dilation is 1."
+      ]
+     ],
+     "lesson": "torch-cnn"
+    },
+    {
+     "id": 7218,
+     "title": "What is the difference between max pooling and average pooling?",
+     "icon": "down",
+     "lines": [
+      [
+       "Jawab",
+       "Max pooling har khidki ka sabse bada number leta hai, average pooling ausat. Dono feature map chhota karte hain."
+      ],
+      [
+       "Roz ka udaharan",
+       "Class ka topper dekhna (max) ya class ka ausat dekhna (average)."
+      ],
+      [
+       "English mein bolo",
+       "Max pooling keeps the strongest value in each window, while average pooling keeps the mean. Both usually reduce the feature map size."
+      ]
+     ],
+     "lesson": "torch-cnn"
+    },
+    {
+     "id": 7219,
+     "title": "What is the hidden state in an RNN?",
+     "icon": "note",
+     "lines": [
+      [
+       "Jawab",
+       "Pichhle kadmon ka nichod, ek vector mein. Har kadam par naya input dekh kar badalta hai."
+      ],
+      [
+       "Roz ka udaharan",
+       "Cricket ka scoreboard: har ball nahi likhi, par ab tak ka haal dikhta hai."
+      ],
+      [
+       "English mein bolo",
+       "The hidden state is a vector that carries information from earlier steps of the sequence and is updated at every step."
+      ]
+     ],
+     "lesson": "torch-rnn"
+    },
+    {
+     "id": 7220,
+     "title": "What is the difference between LSTM and GRU?",
+     "icon": "lock",
+     "lines": [
+      [
+       "Jawab",
+       "LSTM mein teen gate aur do yaad (h aur c). GRU mein do gate aur ek yaad (h), isliye weights kam."
+      ],
+      [
+       "Roz ka udaharan",
+       "LSTM = diary aur parchi dono. GRU = sirf ek parchi."
+      ],
+      [
+       "English mein bolo",
+       "An LSTM has three gates and a separate cell state. A GRU has two gates and only a hidden state, so it has fewer parameters and is often faster."
+      ]
+     ],
+     "lesson": "torch-lstm"
+    },
+    {
+     "id": 7221,
+     "title": "What is the attention formula?",
+     "icon": "function",
+     "lines": [
+      [
+       "Jawab",
+       "softmax(Q K^T / sqrt(d_k)) V: milaan ka score, sqrt(d_k) se bhaag, softmax se hisse, phir values ka jod."
+      ],
+      [
+       "Roz ka udaharan",
+       "Doston ki rai lena: jiska sawaal se mel zyada, uski baat ka wazan zyada."
+      ],
+      [
+       "English mein bolo",
+       "Attention equals softmax of Q times K transpose over the square root of d_k, times V. The scaling keeps the softmax from becoming too sharp."
+      ]
+     ],
+     "lesson": "torch-attention"
+    },
+    {
+     "id": 7222,
+     "title": "What are Q, K and V in attention?",
+     "icon": "search",
+     "lines": [
+      [
+       "Jawab",
+       "Query = mujhe kya chahiye. Key = mere paas kis cheez ka label hai. Value = asli jaankari."
+      ],
+      [
+       "Roz ka udaharan",
+       "Library: tumhara sawaal (Q), kitaab ki peeth par naam (K), andar ka content (V)."
+      ],
+      [
+       "English mein bolo",
+       "Query, Key and Value are learned projections of the input. Queries are compared with keys, and the scores weight the values."
+      ]
+     ],
+     "lesson": "torch-attention"
+    },
+    {
+     "id": 7223,
+     "title": "Why do we need positional encoding?",
+     "icon": "number",
+     "lines": [
+      [
+       "Jawab",
+       "Attention ko khud kram ka pata nahi hota, isliye har token mein uski jagah ki jaankari jodte hain."
+      ],
+      [
+       "Roz ka udaharan",
+       "\"Ravi ne Sita ko bulaya\" aur \"Sita ne Ravi ko bulaya\": shabd wahi, matlab ulta."
+      ],
+      [
+       "English mein bolo",
+       "Self-attention does not know the order of tokens, so we add positional information to tell the model where each token is."
+      ]
+     ],
+     "lesson": "torch-attention"
+    },
+    {
+     "id": 7224,
+     "title": "How do you do transfer learning in PyTorch?",
+     "icon": "gift",
+     "lines": [
+      [
+       "Jawab",
+       "Trained model lo, purani layers freeze karo, aakhri layer apni classes ke hisaab se badlo. Baad mein kuch layers khol bhi sakte ho."
+      ],
+      [
+       "Roz ka udaharan",
+       "Bana-banaya dosa ghol lo, apni pasand ka masala khud banao."
+      ],
+      [
+       "English mein bolo",
+       "I load a pre-trained model, freeze its layers with requires_grad=False, replace the last layer and train it. Then I may fine-tune more layers."
+      ]
+     ],
+     "lesson": "torch-transfer"
+    },
+    {
+     "id": 7225,
+     "title": "What is beam search?",
+     "icon": "fork",
+     "lines": [
+      [
+       "Jawab",
+       "Text banate waqt har kadam par sabse achhe kuch raaste saath rakhna, ek nahi. Sabse achha jumla mile, yeh pakka nahi."
+      ],
+      [
+       "Roz ka udaharan",
+       "Ghar pahunchne ke 3 achhe raaste saath sochna, pehle mod par ek par atakna nahi."
+      ],
+      [
+       "English mein bolo",
+       "Beam search keeps the top k partial sequences at each step instead of only the best one. It is better than greedy search but not guaranteed optimal."
+      ]
+     ],
+     "lesson": "project-caption"
+    }
+   ]
+  }
+ ]
+}

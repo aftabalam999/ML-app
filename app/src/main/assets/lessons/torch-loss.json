@@ -211,6 +211,19 @@
       "caption": "Sahi jawab par bharosa jitna zyada, loss utna kam."
     },
     {
+      "title": "BCEWithLogits: do kaam ek saath",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Score 0.8",
+          "sigmoid: 0.69",
+          "sahi jawab 1",
+          "loss 0.37"
+        ]
+      },
+      "caption": "Sigmoid andar hi hai, isliye khud mat lagao. Ek saath karne se bahut bade score par bhi hisaab nahi bigadta."
+    },
+    {
       "title": "Do baar softmax mat lagao",
       "figure": {
         "type": "compare",
@@ -245,8 +258,9 @@
             "title": "CrossEntropy",
             "icon": "label",
             "lines": [
-              "class ke number: 0, 2, 1",
-              "int type"
+              "score: (N, C)",
+              "target: (N,), class number",
+              "one-hot nahi, int type"
             ],
             "good": 0
           },
@@ -254,8 +268,8 @@
             "title": "BCEWithLogits",
             "icon": "yes",
             "lines": [
-              "0.0 ya 1.0",
-              "float type"
+              "score aur target ek shape",
+              "0.0 ya 1.0, float type"
             ],
             "good": 0
           }

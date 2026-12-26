@@ -236,6 +236,58 @@
       }
     },
     {
+      "title": "Asli training: train aur val",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "for epoch in range(10):",
+            "har chakkar"
+          ],
+          [
+            "    model.train()",
+            "seekhne ka mode"
+          ],
+          [
+            "    for X, y in train_loader:",
+            "har packet"
+          ],
+          [
+            "        X, y = X.to(device), y.to(device)",
+            "model wali jagah"
+          ],
+          [
+            "        opt.zero_grad()",
+            "saaf"
+          ],
+          [
+            "        criterion(model(X), y).backward()",
+            "galti aur dhalaan"
+          ],
+          [
+            "        opt.step()",
+            "kadam"
+          ],
+          [
+            "    model.eval()",
+            "jaanch ka mode"
+          ],
+          [
+            "    with torch.no_grad():",
+            "weights nahi badlenge"
+          ],
+          [
+            "        for X, y in val_loader:",
+            "sirf dekho"
+          ],
+          [
+            "            out = model(X.to(device))",
+            "aur loss likho"
+          ]
+        ]
+      }
+    },
+    {
       "title": "Accuracy kaise",
       "figure": {
         "type": "code",
@@ -253,7 +305,8 @@
             "hissa"
           ]
         ]
-      }
+      },
+      "caption": "torch.max(outputs, 1) bhi milega: woh score aur class dono deta hai. 100 mein 95 billi hon toh accuracy dhokha deti hai: Supervised Learning mein precision, recall aur F1 dekho."
     },
     {
       "title": "Save aur wapas lao",

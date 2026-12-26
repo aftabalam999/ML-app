@@ -1,0 +1,411 @@
+{
+  "id": 508,
+  "title": "AI agents, workflows aur MCP",
+  "cards": [
+    {
+      "title": "Chatbot vs AI Agent",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Chatbot",
+            "icon": "text",
+            "lines": [
+              "sawaal ka jawab",
+              "bas bolta hai"
+            ],
+            "good": 0
+          },
+          {
+            "title": "AI Agent",
+            "icon": "robot",
+            "lines": [
+              "kaam ka target",
+              "tools chalata hai"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Agent = LLM + tools + chakkar."
+    },
+    {
+      "title": "Agent ka chakkar",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "brain"
+            ],
+            "join": "",
+            "text": "Socho: agla kadam kya?"
+          },
+          {
+            "icons": [
+              "hammer"
+            ],
+            "join": "",
+            "text": "Tool chalao"
+          },
+          {
+            "icons": [
+              "eye"
+            ],
+            "join": "",
+            "text": "Nateeja dekho"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Kaam poora hone tak"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Agentic Workflows",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Tay workflow",
+            "icon": "road",
+            "lines": [
+              "raasta code mein likha",
+              "saste, pakke kaam"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Khula agent",
+            "icon": "walk",
+            "lines": [
+              "raasta model chune",
+              "naye, uljhe kaam"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Agentic workflow: LLM ke kadam ek raaste mein jude hue. Pehle tay raasta aazmao, zaroorat ho toh khula agent."
+    },
+    {
+      "title": "Multi-Agent Systems",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "teacher"
+            ],
+            "join": "",
+            "text": "Mukhiya: kaam baanto"
+          },
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "Ek dhoondhe"
+          },
+          {
+            "icons": [
+              "text"
+            ],
+            "join": "",
+            "text": "Ek likhe"
+          },
+          {
+            "icons": [
+              "exam"
+            ],
+            "join": "",
+            "text": "Ek jaanche"
+          }
+        ]
+      },
+      "caption": "Shaadi ka kaam: halwai alag, tent wala alag."
+    },
+    {
+      "title": "Ek agent ya kai?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Ek agent",
+            "icon": "person",
+            "lines": [
+              "saral, sasta",
+              "galti dhoondhna aasaan"
+            ],
+            "good": 1
+          },
+          {
+            "title": "Kai agents",
+            "icon": "people",
+            "lines": [
+              "alag-alag kaam saath mein",
+              "zyada token, zyada uljhan"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Aam galti: bina wajah 5 agents bana dena."
+    },
+    {
+      "title": "AI Orchestration",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Kaam aaya",
+          "Kaun karega?",
+          "Chalao",
+          "Fail? dobara",
+          "Jodkar jawab"
+        ]
+      },
+      "caption": "Orchestration: models, tools aur agents ko sahi order mein chalana. Traffic police jaisa: gaadi nahi chalata, raasta deta hai."
+    },
+    {
+      "title": "MCP (Model Context Protocol)",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "MCP se pehle",
+            "icon": "link",
+            "lines": [
+              "har app, har tool ka",
+              "alag connector"
+            ],
+            "good": -1
+          },
+          {
+            "title": "MCP ke saath",
+            "icon": "puzzle",
+            "lines": [
+              "ek hi tarah ka plug",
+              "baar-baar kaam aaye"
+            ],
+            "good": 1
+          }
+        ]
+      },
+      "caption": "Khula standard, 2024 mein Anthropic ne shuru kiya. USB port jaisa: ek plug, kai cheezein."
+    },
+    {
+      "title": "MCP mein kaun kaun",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Hissa",
+          "Kaam"
+        ],
+        "rows": [
+          [
+            "Host",
+            "AI app, jaise chat app"
+          ],
+          [
+            "Client",
+            "host ke andar, ek server se juda"
+          ],
+          [
+            "Server",
+            "tools aur data deta hai"
+          ]
+        ],
+        "mark": 0
+      }
+    },
+    {
+      "title": "MCP server kya deta hai",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Cheez",
+          "Udaharan"
+        ],
+        "rows": [
+          [
+            "Tools",
+            "calendar mein entry daalo"
+          ],
+          [
+            "Resources",
+            "file ya table padho"
+          ],
+          [
+            "Prompts",
+            "bana-banaya kaam ka dhaancha"
+          ]
+        ],
+        "mark": 0
+      },
+      "caption": "MCP samajh nahi deta, bas jodta hai. Anjaan server jodna, anjaan app daalne jaisa: soch kar."
+    },
+    {
+      "title": "Kab kya",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Zaroorat",
+          "Chuno"
+        ],
+        "rows": [
+          [
+            "Ek sawaal, ek jawab",
+            "seedha LLM"
+          ],
+          [
+            "Kadam pehle se pata",
+            "workflow"
+          ],
+          [
+            "Kadam pata nahi",
+            "agent"
+          ],
+          [
+            "Kai alag hunar",
+            "multi-agent"
+          ],
+          [
+            "App ko tools se jodna",
+            "MCP"
+          ]
+        ],
+        "mark": 0
+      }
+    },
+    {
+      "title": "Agent ki lagaam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "clock"
+            ],
+            "join": "",
+            "text": "Kadam ki had rakho"
+          },
+          {
+            "icons": [
+              "rupee"
+            ],
+            "join": "",
+            "text": "Kharche ki had rakho"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Bhejne, mitane se pehle poocho"
+          },
+          {
+            "icons": [
+              "list"
+            ],
+            "join": "",
+            "text": "Har kadam likhkar rakho"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Agent yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "robot",
+        "say": "Socho, karo, dekho, phir se: jab tak kaam na ho poora!",
+        "parts": [
+          [
+            "socho karo dekho",
+            "agent loop"
+          ],
+          [
+            "traffic police",
+            "orchestration"
+          ],
+          [
+            "USB plug",
+            "MCP"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Chatbot aur agent mein asli fark?",
+      "options": [
+        "Agent tools chalakar kaam karta hai",
+        "Agent hamesha chhota model hota hai",
+        "Agent sirf awaaz mein baat karta hai"
+      ],
+      "why": "Agent nateeja dekhkar agla kadam chunta hai."
+    },
+    {
+      "text": "MCP kis kaam ka hai?",
+      "options": [
+        "AI app ko tools aur data se jodna",
+        "AI model ko chhota aur tez karna",
+        "AI ke jawab ko marks dena"
+      ],
+      "why": "Ek hi tarah ka plug, kai tools."
+    },
+    {
+      "text": "Har baar wahi 3 kadam karne hain. Kya chunoge?",
+      "options": [
+        "Tay workflow",
+        "Khula agent",
+        "10 agents ki team"
+      ],
+      "why": "Raasta pata hai toh code mein likho: sasta aur pakka."
+    },
+    {
+      "text": "Agent ek hi tool baar-baar chala raha hai. Pehla bachaav?",
+      "options": [
+        "Kadam ki had lagana",
+        "Ek aur agent jodna",
+        "Prompt mita dena"
+      ],
+      "why": "Had na ho toh chakkar aur kharcha dono chalte rahenge."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Chhota agent",
+      "text": "Yahan 'dimaag' saral niyam hain. Asli agent mein yeh faisla LLM karta hai.",
+      "code": "daam = {\"chai\": 12, \"samosa\": 15}\ntools = {\"daam_dekho\": lambda x: daam[x],\n         \"guna\": lambda x: x[0] * x[1]}\n\ndef dimaag(kaam, yaad):                 # agla kadam chuno\n    if \"daam\" not in yaad:\n        return \"daam_dekho\", kaam[\"cheez\"], \"daam\"\n    if \"kul\" not in yaad:\n        return \"guna\", (yaad[\"daam\"], kaam[\"kitne\"]), \"kul\"\n    return \"bas\", None, None\n\nkaam, yaad = {\"cheez\": \"samosa\", \"kitne\": 6}, {}\nfor kadam in range(1, 6):               # had: 5 kadam\n    tool, andar, naam = dimaag(kaam, yaad)\n    if tool == \"bas\":\n        break\n    yaad[naam] = tools[tool](andar)\n    print(\"Kadam\", kadam, \":\", tool, andar, \"->\", yaad[naam])\nprint(\"Jawab:\", yaad[\"kul\"], \"rupaye\")"
+    },
+    {
+      "id": "c2",
+      "title": "2. Mukhiya aur team",
+      "text": "Orchestrator kaam baantta hai, aur jaanch fail ho toh dobara karwata hai.",
+      "code": "def khoji(kaam):\n    return [\"chai 12\", \"samosa 15\"]\n\ndef lekhak(points, koshish):            # pehli baar ek baat bhool jaata hai\n    return \" aur \".join(points[:koshish]) + \" rupaye\"\n\ndef jaanchkar(points, text):\n    return [p for p in points if p not in text]\n\ndef mukhiya(kaam, had=3):\n    points = khoji(kaam)\n    for koshish in range(1, had + 1):\n        text = lekhak(points, koshish)\n        kami = jaanchkar(points, text)\n        print(\"koshish\", koshish, \":\", text, \"| kami:\", kami)\n        if not kami:\n            return text\n    return \"Insaan ko bulao\"\n\nprint(\"Final:\", mukhiya(\"menu likho\"))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Agent ko 3 tools ek ke baad ek chalane hain: 40 rupaye ka 5 guna karo, 30 chhoot ghatao, phir 20 delivery jodo. Har tool ko pichhle tool ka nateeja milna chahiye. Final rakam answer mein rakho.",
+    "code": "tools = [lambda x: x * 5, lambda x: x - 30, lambda x: x + 20]\n\nshuru = 40\nnateeja = shuru\nfor tool in tools:\n    nateeja = tool(shuru)\nanswer = nateeja\nprint(answer)",
+    "watch": "answer",
+    "solution": "tools = [lambda x: x * 5, lambda x: x - 30, lambda x: x + 20]\n\nshuru = 40\nnateeja = shuru\nfor tool in tools:\n    nateeja = tool(nateeja)\nanswer = nateeja\nprint(answer)",
+    "hints": [
+      "Agent har baar shuru se kaam kar raha hai: pichhle kadam ka nateeja dekh hi nahi raha.",
+      "Loop mein tool ko `shuru` nahi, pichhla `___` do."
+    ],
+    "success": "200, phir 170, phir 190 rupaye. Dekho, phir agla kadam: yahi agent loop hai.",
+    "tolerance": 0.5,
+    "answer": 190
+  }
+}

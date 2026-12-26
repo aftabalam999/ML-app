@@ -1,0 +1,390 @@
+{
+  "id": 605,
+  "title": "Cache, Redis aur index",
+  "cards": [
+    {
+      "title": "Cache kya hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "table"
+            ],
+            "join": "",
+            "text": "Fridge: roz ka doodh paas mein"
+          },
+          {
+            "icons": [
+              "shop"
+            ],
+            "join": "",
+            "text": "Dukaan: sab hai par door"
+          },
+          {
+            "icons": [
+              "bolt"
+            ],
+            "join": "",
+            "text": "Pehle fridge dekho, phir dukaan"
+          }
+        ]
+      },
+      "caption": "Cache = baar-baar chahiye wali cheez ki paas rakhi copy."
+    },
+    {
+      "title": "Caching vs Database",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Cache",
+            "icon": "bolt",
+            "lines": [
+              "bahut tez, thodi jagah",
+              "copy hai, mit sakti hai"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Database",
+            "icon": "box",
+            "lines": [
+              "asli data, pakka",
+              "thoda dheema, bahut jagah"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Aam galti: cache ko asli data maan lena. Cache khaali ho jaaye toh app chalna chahiye."
+    },
+    {
+      "title": "Hit aur miss",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Data chahiye",
+          "Cache mein dekho",
+          "Mila: hit, turant lo",
+          "Nahi: miss, database jao",
+          "Cache mein bhi rakh lo"
+        ]
+      }
+    },
+    {
+      "title": "Purani copy ki dikkat",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "rupee"
+            ],
+            "join": "",
+            "text": "Database: chai 15 ki hui"
+          },
+          {
+            "icons": [
+              "hidden"
+            ],
+            "join": "",
+            "text": "Cache abhi bhi 12 bole"
+          },
+          {
+            "icons": [
+              "clock"
+            ],
+            "join": "",
+            "text": "TTL: 60 second baad copy hatao"
+          }
+        ]
+      },
+      "caption": "TTL = copy kitni der chalegi. Data badle toh cache bhi saaf karo."
+    },
+    {
+      "title": "Redis vs MongoDB",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Redis",
+            "icon": "bolt",
+            "lines": [
+              "data RAM mein, bahut tez",
+              "key se seedha value",
+              "cache, session, ginti"
+            ],
+            "good": 0
+          },
+          {
+            "title": "MongoDB",
+            "icon": "box",
+            "lines": [
+              "data disk par, documents",
+              "andar ki cheez se dhoondho",
+              "app ka asli data"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Aksar dono saath: MongoDB mein asli data, Redis mein garam copy."
+    },
+    {
+      "title": "Redis kab nahi",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Theek",
+            "icon": "yes",
+            "lines": [
+              "OTP 5 minute ke liye",
+              "game ka leaderboard"
+            ],
+            "good": 1
+          },
+          {
+            "title": "Soch lo",
+            "icon": "warning",
+            "lines": [
+              "RAM se bada data",
+              "ek hi copy, bina backup"
+            ],
+            "good": -1
+          }
+        ]
+      },
+      "caption": "Redis disk par bhi bacha sakta hai, par uski setting samajh kar lagao."
+    },
+    {
+      "title": "Database Indexing: kitaab ka index",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Bina index",
+            "icon": "tortoise",
+            "lines": [
+              "har panna palto",
+              "full scan"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Index ke saath",
+            "icon": "bolt",
+            "lines": [
+              "naam dekho, panna number lo",
+              "seedha wahi panna"
+            ],
+            "good": 1
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kitne kadam?",
+      "figure": {
+        "type": "lines",
+        "x": [
+          8,
+          16,
+          32,
+          64,
+          128
+        ],
+        "curves": [
+          {
+            "name": "full scan",
+            "y": [
+              8,
+              16,
+              32,
+              64,
+              128
+            ]
+          },
+          {
+            "name": "index",
+            "y": [
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          }
+        ],
+        "xLabel": "kitni rows",
+        "yLabel": "zyada se zyada kadam"
+      },
+      "caption": "10 lakh rows: full scan mein 10 lakh kadam tak, index mein kareeb 20. Index aksar B-tree hota hai, isse bhi kam pannon mein."
+    },
+    {
+      "title": "Index muft nahi",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "up"
+            ],
+            "join": "",
+            "text": "Padhna tez"
+          },
+          {
+            "icons": [
+              "down"
+            ],
+            "join": "",
+            "text": "Likhna thoda dheema"
+          },
+          {
+            "icons": [
+              "box"
+            ],
+            "join": "",
+            "text": "Extra jagah lagti hai"
+          }
+        ]
+      },
+      "caption": "Aam galti: har column par index. Jis column se roz dhoondhte ho, uspar lagao."
+    },
+    {
+      "title": "Query Optimization",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Dheema",
+          "Tez"
+        ],
+        "rows": [
+          [
+            "SELECT *",
+            "sirf zaroori column"
+          ],
+          [
+            "bina index WHERE",
+            "WHERE wale column par index"
+          ],
+          [
+            "loop mein 100 queries",
+            "ek JOIN"
+          ],
+          [
+            "sab rows laao",
+            "LIMIT 20"
+          ]
+        ],
+        "mark": 2
+      },
+      "caption": "Loop wali galti ka naam N+1 query hai."
+    },
+    {
+      "title": "Pehle naapo",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Dheemi query dhoondho",
+          "EXPLAIN chalao",
+          "Full scan dikha?",
+          "Index ya query badlo",
+          "Dobara naapo"
+        ]
+      },
+      "caption": "EXPLAIN batata hai ki database query kaise chalayega."
+    },
+    {
+      "title": "Cache yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "bolt",
+        "say": "Fridge mein dekho, phir dukaan jao; index dekho, phir panna khulwao!",
+        "parts": [
+          [
+            "fridge",
+            "cache: tez copy"
+          ],
+          [
+            "dukaan",
+            "database: asli maal"
+          ],
+          [
+            "index",
+            "seedha sahi panna"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Cache khaali ho gaya. Kya hona chahiye?",
+      "options": [
+        "App seedha database se data le aaye",
+        "App hamesha ke liye band ho",
+        "Saara asli data mit jaaye"
+      ],
+      "why": "Cache sirf copy hai. Asli data database mein hai."
+    },
+    {
+      "text": "Redis aur MongoDB mein mukhya farak?",
+      "options": [
+        "Redis data RAM mein rakhta hai, MongoDB disk par",
+        "Redis sirf photo rakhta hai, aur MongoDB sirf video",
+        "Redis paid cloud hai, MongoDB phone ka app"
+      ],
+      "why": "Isliye Redis cache ke liye aur MongoDB asli data ke liye aam hai."
+    },
+    {
+      "text": "Index lagane ka nuksaan kya hai?",
+      "options": [
+        "Har baar likhna thoda dheema ho jaata hai",
+        "Data ka aadha hissa mit jaata hai",
+        "Padhna pehle se dheema hota hai"
+      ],
+      "why": "Har nayi row ke saath index bhi badalna padta hai."
+    },
+    {
+      "text": "16 sorted naam. Har baar aadhe hatao. 1 bachne tak kitni baar?",
+      "options": [
+        "4",
+        "8",
+        "16"
+      ],
+      "why": "16, 8, 4, 2, 1: chaar baar.",
+      "check": "__import__('math').ceil(__import__('math').log2(16))"
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Cache: hit aur miss gino",
+      "text": "Cache mein sirf 2 jagah hai. Sabse purana istemaal hua bahar jaata hai (LRU).",
+      "code": "from collections import OrderedDict\n\ncache, JAGAH, ms = OrderedDict(), 2, 0\nfor cheez in [\"chai\", \"poha\", \"chai\", \"chai\", \"idli\", \"poha\", \"chai\"]:\n    if cheez in cache:\n        cache.move_to_end(cheez)\n        ms += 1\n        print(\"hit \", cheez)\n    else:\n        ms += 50\n        cache[cheez] = True\n        if len(cache) > JAGAH:\n            cache.popitem(last=False)\n        print(\"miss\", cheez, \"| cache:\", list(cache))\n\nprint(\"Kul:\", ms, \"ms | bina cache:\", 7 * 50, \"ms\")"
+    },
+    {
+      "id": "c2",
+      "title": "2. Full scan vs index",
+      "text": "Ek lakh sorted id mein ek id dhoondho. Kadam gino.",
+      "code": "rows = list(range(0, 200000, 2))\n\ndef full_scan(x):\n    for kadam, r in enumerate(rows, 1):\n        if r == x:\n            return kadam\n\ndef index_se(x):\n    lo, hi, kadam = 0, len(rows) - 1, 0\n    while lo <= hi:\n        kadam += 1\n        beech = (lo + hi) // 2\n        if rows[beech] == x:\n            return kadam\n        if rows[beech] < x: lo = beech + 1\n        else: hi = beech - 1\n\nfor x in [10, 77778, 199998]:\n    print(f\"id {x:6}: full scan {full_scan(x):6} | index {index_se(x)}\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "9 requests aayi. Cache lagao taaki har cheez ke liye database sirf ek baar jaana pade. Database ke chakkar answer mein rakho.",
+    "code": "requests = [\"chai\", \"vada\", \"chai\", \"chai\", \"dosa\", \"vada\", \"chai\", \"upma\", \"dosa\"]\ncache = set()\nanswer = 0\nfor r in requests:\n    if r not in cache:\n        answer += 1\nprint(answer)",
+    "watch": "answer",
+    "solution": "requests = [\"chai\", \"vada\", \"chai\", \"chai\", \"dosa\", \"vada\", \"chai\", \"upma\", \"dosa\"]\ncache = set()\nanswer = 0\nfor r in requests:\n    if r not in cache:\n        answer += 1\n        cache.add(r)\nprint(answer)",
+    "hints": [
+      "Cache check toh ho raha hai, par miss ke baad copy rakhi hi nahi ja rahi. Fridge khaali hi rehta hai.",
+      "Database se laane ke baad use cache mein bhi rakho: `cache.___(r)`, if ke andar."
+    ],
+    "success": "Chaar alag cheezein, toh database ke sirf chaar chakkar.",
+    "tolerance": 0.5,
+    "answer": 4
+  }
+}

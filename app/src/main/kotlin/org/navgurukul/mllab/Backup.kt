@@ -11,6 +11,8 @@ data class Backup(
     val models: Map<String, Project> = emptyMap(), val guessed: Int = 0,
     /** Where the learner chose to start: a track id, or [LATER]. */
     val path: String? = null,
+    /** Ids of the cards the learner knows (Deck.kt). */
+    val known: Set<Int> = emptySet(),
 ) {
     fun toJson(): String = JSONObject()
         .put("app", APP).put("format", 1)
@@ -20,6 +22,7 @@ data class Backup(
         .put("models", JSONObject(models.mapValues { it.value.toJson() }))
         // Version 0.16 reads only this: the digits of the numbers model.
         .put("drawings", JSONArray(models[Project.NUMBERS]?.examples.orEmpty().map { "${it.label}:${it.drawing.hex}" })).put("guessed", guessed)
+        .put("known", JSONArray(known.sorted()))
         .put("path", path).toString(1) // a null is left out
 
     /** This phone's work together with [other]'s: nothing done on either is lost. Where both have code, this phone's stays; of two records of a question, the later answer counts. */
@@ -30,6 +33,7 @@ data class Backup(
         other.code + code, if (last >= 0) last else other.last,
         OwnModels.join(models, other.models), maxOf(guessed, other.guessed),
         path?.takeIf { it != LATER } ?: other.path ?: path,
+        known + other.known,
     )
 
     companion object {
@@ -77,6 +81,7 @@ data class Backup(
                 models(o),
                 o.optInt("guessed").coerceAtLeast(0),
                 o.optString("path").takeIf { it in listOf("python", "ml", LATER) },
+                catalog.decks.flatMap { d -> d.cards.map { it.id } }.toSet().let { all -> ints("known").filter { it in all }.toSet() },
             )
         }.getOrNull()
     }

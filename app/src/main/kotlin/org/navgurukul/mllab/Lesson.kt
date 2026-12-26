@@ -93,7 +93,7 @@ data class Track(val id: String, val title: String, val text: String, val sectio
 }
 
 /** Everything the app teaches, in order. Read from assets/courses.json and assets/lessons/, and the bugs from assets/bugs.json and assets/bugs/. */
-class Catalog(val tracks: List<Track>, val bugs: List<BugGroup> = emptyList()) {
+class Catalog(val tracks: List<Track>, val bugs: List<BugGroup> = emptyList(), val decks: List<Deck> = emptyList()) {
     val lessons = tracks.flatMap { it.lessons }
     /** Lessons and bugs: all that has an id, saved code and a challenge to solve. */
     val solvable = lessons + bugs.flatMap { g -> g.bugs.map { it.lesson } }
@@ -111,7 +111,7 @@ class Catalog(val tracks: List<Track>, val bugs: List<BugGroup> = emptyList()) {
                 val slugs = group.getJSONArray("bugs")
                 BugGroup(group.getString("title"), group.getString("text"), List(slugs.length()) { slugs.getString(it).let { slug -> Bug.parse(slug, read("bugs/$slug.json")) } })
             }
-            return Catalog(List(tracks.length()) { t ->
+            val all = List(tracks.length()) { t ->
                 val track = tracks.getJSONObject(t)
                 val sections = track.getJSONArray("sections")
                 Track(track.getString("id"), track.getString("title"), track.getString("text"), List(sections.length()) { s ->
@@ -119,7 +119,10 @@ class Catalog(val tracks: List<Track>, val bugs: List<BugGroup> = emptyList()) {
                     val slugs = section.getJSONArray("lessons")
                     Section(section.getString("title"), List(slugs.length()) { slugs.getString(it).let { slug -> Lesson.parse(slug, read("lessons/$slug.json")) } })
                 })
-            }, bugs)
+            }
+            val lessons = all.flatMap { it.lessons }.associateBy { it.slug }
+            val decks = JSONObject(json).optJSONArray("decks")
+            return Catalog(all, bugs, List(decks?.length() ?: 0) { Deck.parse(read("decks/${decks!!.getString(it)}.json"), lessons) })
         }
     }
 }

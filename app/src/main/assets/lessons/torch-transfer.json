@@ -1,0 +1,397 @@
+{
+  "id": 466,
+  "title": "Computer vision aur transfer learning",
+  "cards": [
+    {
+      "title": "Cycle aati hai toh scooter jaldi",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "Cycle ka balance seekha"
+          },
+          {
+            "icons": [
+              "speed"
+            ],
+            "join": "",
+            "text": "Scooter: sirf gear seekhna"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Shuru se nahi"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Transfer learning",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Lakhon photos par train model",
+          "Neev jamao (freeze)",
+          "Nayi aakhri layer",
+          "Apni 200 photos",
+          "Taiyaar!"
+        ]
+      }
+    },
+    {
+      "title": "Kyun chalta hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "ruler"
+            ],
+            "join": "",
+            "text": "Pehli layers: kinare"
+          },
+          {
+            "icons": [
+              "puzzle"
+            ],
+            "join": "",
+            "text": "Beech: aakaar"
+          },
+          {
+            "icons": [
+              "label"
+            ],
+            "join": "",
+            "text": "Sirf aakhri: tumhari class"
+          }
+        ]
+      },
+      "caption": "Kinare har photo mein ek jaise hote hain."
+    },
+    {
+      "title": "Do tareeke",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Feature extraction",
+            "icon": "lock",
+            "lines": [
+              "purana sab jamaa",
+              "sirf nayi layer seekhe",
+              "kam data"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Fine-tuning",
+            "icon": "settings",
+            "lines": [
+              "sab thoda-thoda seekhe",
+              "bahut chhota lr",
+              "zyada data"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "model = models.resnet18(weights='DEFAULT')",
+            "bana-banaya"
+          ],
+          [
+            "for p in model.parameters():",
+            "har knob"
+          ],
+          [
+            "    p.requires_grad = False",
+            "jama do"
+          ],
+          [
+            "model.fc = nn.Linear(model.fc.in_features, 10)",
+            "nayi aakhri layer"
+          ]
+        ]
+      },
+      "caption": "Purani kitaabon mein pretrained=True milega. Naya tareeka weights= hai. Yeh computer par chalega."
+    },
+    {
+      "title": "Photo taiyaar karna",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Resize 224 x 224",
+          "ToTensor: 0 se 1",
+          "Normalize"
+        ]
+      }
+    },
+    {
+      "title": "Photo taiyaar karne ka code",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "from torchvision import datasets, transforms",
+            "computer par"
+          ],
+          [
+            "t = transforms.Compose([",
+            "kadam jodo"
+          ],
+          [
+            "    transforms.Resize((224, 224)),",
+            "ek size"
+          ],
+          [
+            "    transforms.ToTensor(),",
+            "0 se 1"
+          ],
+          [
+            "    transforms.Normalize((0.5,), (0.5,))])",
+            "-1 se 1"
+          ],
+          [
+            "data = datasets.CIFAR10('data', download=True, transform=t)",
+            "60,000 photos wala dataset"
+          ]
+        ]
+      },
+      "caption": "torchvision is phone par nahi hai, computer par chalao."
+    },
+    {
+      "title": "Augmentation: 1 photo se 5",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "eye"
+            ],
+            "join": "",
+            "text": "Asli"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Ulti (flip)"
+          },
+          {
+            "icons": [
+              "scissors"
+            ],
+            "join": "",
+            "text": "Kaati (crop)"
+          },
+          {
+            "icons": [
+              "shuffle"
+            ],
+            "join": "",
+            "text": "Ghumayi (rotate)"
+          },
+          {
+            "icons": [
+              "bulb"
+            ],
+            "join": "",
+            "text": "Roshni badli"
+          }
+        ]
+      },
+      "caption": "Naya data laaye bina zyada data."
+    },
+    {
+      "title": "Dhyan se ghumao",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Billi ulti (flip)",
+            "icon": "yes",
+            "lines": [
+              "phir bhi billi"
+            ],
+            "good": 1
+          },
+          {
+            "title": "Ank 6 ulta ghumaya",
+            "icon": "no",
+            "lines": [
+              "9 ban gaya!"
+            ],
+            "good": -1
+          }
+        ]
+      }
+    },
+    {
+      "title": "Vision ke kaam",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Classification",
+            "icon": "label",
+            "lines": [
+              "kya hai?"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Detection",
+            "icon": "box",
+            "lines": [
+              "kya, aur kahan?"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Segmentation",
+            "icon": "scissors",
+            "lines": [
+              "har pixel kiska?"
+            ],
+            "good": 0
+          },
+          {
+            "title": "OCR",
+            "icon": "text",
+            "lines": [
+              "photo se text"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kaun kiske liye",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Kaam",
+          "Model"
+        ],
+        "rows": [
+          [
+            "Classification",
+            "ResNet, EfficientNet"
+          ],
+          [
+            "Detection",
+            "YOLO, Faster R-CNN"
+          ],
+          [
+            "Segmentation",
+            "U-Net"
+          ]
+        ],
+        "mark": 1
+      }
+    },
+    {
+      "title": "Transfer yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "home",
+        "say": "Neev purani, chhat apni!",
+        "parts": [
+          [
+            "neev",
+            "trained model, jama hua"
+          ],
+          [
+            "chhat",
+            "nayi aakhri layer"
+          ],
+          [
+            "kam data",
+            "phir bhi achha result"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Sirf 150 photos hain. Sabse samajhdaari ka kaam?",
+      "options": [
+        "Trained model par nayi aakhri layer",
+        "Bilkul naya, bada model shuru se banana",
+        "Photos ko aur bhi kam kar dena"
+      ],
+      "why": "Neev pehle se seekhi hui hai."
+    },
+    {
+      "text": "Layer freeze karne ka code?",
+      "options": [
+        "p.requires_grad = False",
+        "p.requires_grad = True",
+        "p.zero_grad = False"
+      ],
+      "why": "Gradient nahi, toh sudhaar bhi nahi."
+    },
+    {
+      "text": "Photo mein har gaadi par dabba banana hai. Yeh kya hai?",
+      "options": [
+        "Detection",
+        "Classification",
+        "OCR"
+      ],
+      "why": "Kya hai aur kahan hai, dono."
+    },
+    {
+      "text": "Haath se likhe ank mein 180 degree ghumana kyun galat?",
+      "options": [
+        "6 aur 9 aapas mein badal jaate hain",
+        "Ghumane se photo ka size double ho jaata hai",
+        "GPU ghumayi photo nahi padh paata"
+      ],
+      "why": "Augmentation se jawab nahi badalna chahiye."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Neev banao",
+      "text": "Pehle bade kaam par train: point gole ke andar hai ya bahar?",
+      "code": "import torch\nimport torch.nn as nn\n\ntorch.manual_seed(0)\ndef sikhao(model, params, X, y, kitna):\n    opt = torch.optim.Adam(params, lr=0.02)\n    for _ in range(kitna):\n        opt.zero_grad()\n        nn.CrossEntropyLoss()(model(X), y).backward()\n        opt.step()\n\ndef score(model, X, y):\n    with torch.no_grad():\n        return round((model(X).argmax(dim=1) == y).float().mean().item(), 2)\n\nX = torch.rand(600, 2) * 4 - 2\ny = ((X ** 2).sum(dim=1) < 1.5).long()\nneev = nn.Sequential(nn.Linear(2, 24), nn.ReLU(), nn.Linear(24, 24), nn.ReLU())\nbada = nn.Sequential(neev, nn.Linear(24, 2))\nsikhao(bada, bada.parameters(), X, y, 300)\nprint(\"Bade kaam par accuracy:\", score(bada, X, y))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Naya kaam, sirf 16 points",
+      "text": "Milta-julta kaam: gola thoda bada. Neev jamao, nayi chhat sikhao.",
+      "code": "naya_X = torch.rand(400, 2) * 4 - 2\nnaya_y = ((naya_X ** 2).sum(dim=1) < 2.2).long()\nkam_X, kam_y = naya_X[:16], naya_y[:16]\ntest_X, test_y = naya_X[16:], naya_y[16:]\n\nfor p in neev.parameters():\n    p.requires_grad = False\nchhat = nn.Linear(24, 2)\ntransfer = nn.Sequential(neev, chhat)\nsikhao(transfer, chhat.parameters(), kam_X, kam_y, 200)\n\nshuru_se = nn.Sequential(nn.Linear(2, 24), nn.ReLU(), nn.Linear(24, 24), nn.ReLU(), nn.Linear(24, 2))\nsikhao(shuru_se, shuru_se.parameters(), kam_X, kam_y, 200)\nprint(\"Transfer:\", score(transfer, test_X, test_y))\nprint(\"Shuru se:\", score(shuru_se, test_X, test_y))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Model diya hai. Pehli dono Linear layers jamao, aakhri ko 3 class wali nayi layer se badlo. Ab kitne parameters seekhenge? answer mein rakho.",
+    "code": "import torch.nn as nn\n\nmodel = nn.Sequential(nn.Linear(10, 32), nn.ReLU(), nn.Linear(32, 16), nn.ReLU(), nn.Linear(16, 100))\nneev = list(model.children())[:-1]\nmodel = nn.Sequential(*neev, nn.Linear(16, 100))\n\nanswer = sum(p.numel() for p in model.parameters() if p.requires_grad)\nprint(answer)",
+    "watch": "answer",
+    "solution": "import torch.nn as nn\n\nmodel = nn.Sequential(nn.Linear(10, 32), nn.ReLU(), nn.Linear(32, 16), nn.ReLU(), nn.Linear(16, 100))\nneev = list(model.children())[:-1]\nfor layer in neev:\n    for p in layer.parameters():\n        p.requires_grad = False\nmodel = nn.Sequential(*neev, nn.Linear(16, 3))\n\nanswer = sum(p.numel() for p in model.parameters() if p.requires_grad)\nprint(answer)",
+    "hints": [
+      "Do kaam: neev ki har layer ke har parameter ko jamao, aur nayi chhat mein 100 ki jagah sahi ginti rakho.",
+      "`neev` par loop, uske andar `layer.parameters()` par loop, aur `p.requires_grad = ___`. Nayi layer `nn.Linear(16, ___)`."
+    ],
+    "success": "16 x 3 + 3 = 51. Baaki sab jama hua hai.",
+    "tolerance": 0.5,
+    "answer": 51
+  }
+}

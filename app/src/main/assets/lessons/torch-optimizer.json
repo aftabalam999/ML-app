@@ -1,0 +1,422 @@
+{
+  "id": 457,
+  "title": "Optimizer: weights kaise sudhrein",
+  "cards": [
+    {
+      "title": "Gradient Descent: kohre mein pahaad",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "mountain"
+            ],
+            "join": "",
+            "text": "Neeche utarna hai"
+          },
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "Pair se dhalaan dekho"
+          },
+          {
+            "icons": [
+              "down"
+            ],
+            "join": "",
+            "text": "Chhota kadam neeche"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Phir se"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Dhalaan = gradient. Neeche = kam loss."
+    },
+    {
+      "title": "Kadam ka formula",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "naya w",
+            "sudhra weight"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "purana w",
+            "abhi ka"
+          ],
+          [
+            "-",
+            ""
+          ],
+          [
+            "lr",
+            "kadam kitna bada"
+          ],
+          [
+            "x",
+            ""
+          ],
+          [
+            "gradient",
+            "dhalaan"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Learning rate",
+      "figure": {
+        "type": "lines",
+        "x": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "curves": [
+          {
+            "name": "bahut chhota",
+            "y": [
+              10,
+              9.6,
+              9.2,
+              8.9,
+              8.5,
+              8.2,
+              7.8
+            ]
+          },
+          {
+            "name": "sahi",
+            "y": [
+              10,
+              5,
+              2.5,
+              1.2,
+              0.6,
+              0.3,
+              0.2
+            ]
+          },
+          {
+            "name": "bahut bada",
+            "y": [
+              10,
+              12,
+              9,
+              14,
+              11,
+              16,
+              13
+            ]
+          }
+        ],
+        "xLabel": "step",
+        "yLabel": "loss"
+      },
+      "caption": "Namoone ki lines: chhota toh dheema, bada toh uchhal-kood."
+    },
+    {
+      "title": "Teen kadam, yahi order",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "zero_grad: saaf",
+          "backward: dhalaan",
+          "step: kadam",
+          "phir se"
+        ]
+      }
+    },
+    {
+      "title": "SGD aur momentum",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "SGD",
+            "icon": "walk",
+            "lines": [
+              "har baar sirf abhi ki dhalaan"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Momentum",
+            "icon": "speed",
+            "lines": [
+              "pichhla josh bhi saath",
+              "gaddhe mein kam atakta"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Dhalaan par ludhakti gend jaisa."
+    },
+    {
+      "title": "Adam: har weight ka apna kadam",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "speed"
+            ],
+            "join": "",
+            "text": "Momentum bhi"
+          },
+          {
+            "icons": [
+              "settings"
+            ],
+            "join": "",
+            "text": "Har weight ka alag kadam"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Shuruaat ke liye achha chunaav"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Optimizer ki family",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Naam",
+          "Khaas baat"
+        ],
+        "rows": [
+          [
+            "SGD",
+            "seedha niyam"
+          ],
+          [
+            "SGD + momentum",
+            "pichhla josh"
+          ],
+          [
+            "Adam",
+            "sabse aam shuruaat"
+          ],
+          [
+            "AdamW",
+            "weight decay sahi tareeke se"
+          ],
+          [
+            "RMSprop, Adagrad",
+            "purane, khaas kaam"
+          ]
+        ],
+        "mark": 0
+      }
+    },
+    {
+      "title": "Weight decay",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Bina",
+            "icon": "up",
+            "lines": [
+              "weights bahut bade",
+              "ratne ka khatra"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Ke saath",
+            "icon": "balance",
+            "lines": [
+              "har kadam thoda 0 ki taraf",
+              "model seedha-saada"
+            ],
+            "good": 1
+          }
+        ]
+      },
+      "caption": "Kitaabon mein iska naam L2 regularization bhi milega. Jaise weight_decay=1e-4."
+    },
+    {
+      "title": "Epoch, batch, iteration",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Epoch",
+            "icon": "book",
+            "lines": [
+              "poori kitaab ek baar"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Batch",
+            "icon": "note",
+            "lines": [
+              "ek baar mein kitne panne"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Iteration",
+            "icon": "repeat",
+            "lines": [
+              "ek batch, ek sudhaar"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "1000 photos, 100 ka batch",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "1000 photos",
+          "10 batches",
+          "10 iterations",
+          "= 1 epoch"
+        ]
+      }
+    },
+    {
+      "title": "Code",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "opt = torch.optim.Adam(model.parameters(), lr=1e-3)",
+            "kaun sudhaarega"
+          ],
+          [
+            "opt.zero_grad()",
+            "1. saaf"
+          ],
+          [
+            "loss.backward()",
+            "2. dhalaan"
+          ],
+          [
+            "opt.step()",
+            "3. kadam"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Teen kadam yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "stairs",
+        "say": "Saaf karo, peeche jao, aage badho!",
+        "parts": [
+          [
+            "saaf",
+            "zero_grad()"
+          ],
+          [
+            "peeche",
+            "backward()"
+          ],
+          [
+            "aage",
+            "step()"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Training ke teen kadam ka sahi order?",
+      "options": [
+        "zero_grad, backward, step",
+        "step, backward, zero_grad",
+        "backward, zero_grad, step"
+      ],
+      "why": "Backward ke baad zero_grad kiya toh dhalaan hi mit jaayegi."
+    },
+    {
+      "text": "w = 5, gradient = 2, lr = 0.5. Naya w?",
+      "options": [
+        "4.0",
+        "6.0",
+        "4.5"
+      ],
+      "why": "5 - 0.5 x 2.",
+      "check": "5 - 0.5 * 2"
+    },
+    {
+      "text": "600 photos, batch 50. Ek epoch mein kitne iterations?",
+      "options": [
+        "12",
+        "50",
+        "600"
+      ],
+      "why": "600 / 50.",
+      "check": "600 // 50"
+    },
+    {
+      "text": "Loss upar-neeche uchhal raha hai. Pehle kya karo?",
+      "options": [
+        "Learning rate chhota karo",
+        "Learning rate aur bada karo",
+        "zero_grad() ko hata do"
+      ],
+      "why": "Bahut bade kadam ghaati ke aar-paar kood jaate hain."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Haath se ek kadam",
+      "text": "loss = (w - 3) ka square. w ko 3 ki taraf jaate dekho.",
+      "code": "import torch\n\nw = torch.tensor(0.0, requires_grad=True)\nopt = torch.optim.SGD([w], lr=0.1)\nfor i in range(5):\n    opt.zero_grad()\n    loss = (w - 3) ** 2\n    loss.backward()\n    opt.step()\n    print(\"step\", i + 1, \" w =\", round(w.item(), 3), \" loss =\", round(loss.item(), 3))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Learning rate ka asar",
+      "text": "Wahi 20 kadam, teen alag lr.",
+      "code": "for lr in (0.01, 0.3, 1.1):\n    w = torch.tensor(0.0, requires_grad=True)\n    opt = torch.optim.SGD([w], lr=lr)\n    for i in range(20):\n        opt.zero_grad()\n        ((w - 3) ** 2).backward()\n        opt.step()\n    print(\"lr\", lr, \" → w =\", round(w.item(), 2), \" (chahiye 3)\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "loss = (w - 8) ka square. SGD, lr = 0.25, w = 0 se shuru. Theek 3 kadam ke baad w kitna hoga? answer mein rakho.",
+    "code": "import torch\n\nw = torch.tensor(0.0, requires_grad=True)\nopt = torch.optim.SGD([w], lr=0.25)\nfor i in range(3):\n    loss = (w - 8) ** 2\n    loss.backward()\n\nanswer = w.item()\nprint(answer)",
+    "watch": "answer",
+    "solution": "import torch\n\nw = torch.tensor(0.0, requires_grad=True)\nopt = torch.optim.SGD([w], lr=0.25)\nfor i in range(3):\n    opt.zero_grad()\n    loss = (w - 8) ** 2\n    loss.backward()\n    opt.step()\n\nanswer = w.item()\nprint(answer)",
+    "hints": [
+      "Abhi w hil hi nahi raha. Teen kadam mein se do gayab hain: ek loop ke shuru mein, ek aakhir mein.",
+      "Loop ki pehli line `opt.___()` aur aakhri line `opt.___()`, dono loop ke andar."
+    ],
+    "success": "0 → 4 → 6 → 7. Har kadam mein bachi doori aadhi.",
+    "tolerance": 0.05,
+    "answer": 7
+  }
+}

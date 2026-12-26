@@ -1,0 +1,436 @@
+{
+  "id": 464,
+  "title": "Transformer aur attention",
+  "cards": [
+    {
+      "title": "Class mein kiski suno?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "Sab bol rahe hain"
+          },
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "Kaam ki baat kaun?"
+          },
+          {
+            "icons": [
+              "eye"
+            ],
+            "join": "",
+            "text": "Us par zyada dhyaan"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Woh kaun?",
+      "figure": {
+        "type": "heat",
+        "headers": [
+          "Ravi",
+          "ne",
+          "gend",
+          "phenki",
+          "woh"
+        ],
+        "rows": [
+          {
+            "name": "woh",
+            "values": [
+              0.55,
+              0.05,
+              0.3,
+              0.05,
+              0.05
+            ]
+          }
+        ]
+      },
+      "caption": "Namoona: 'woh' samajhne ke liye model 'Ravi' par sabse zyada dhyaan deta hai."
+    },
+    {
+      "title": "RNN aur Transformer",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "RNN",
+            "icon": "walk",
+            "lines": [
+              "ek-ek shabd",
+              "dheema",
+              "door ki baat bhoole"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Transformer",
+            "icon": "bolt",
+            "lines": [
+              "poori line ek saath",
+              "tez",
+              "door ki baat bhi"
+            ],
+            "good": 1
+          }
+        ]
+      }
+    },
+    {
+      "title": "Q, K, V: library mein",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Query: mujhe kya chahiye?"
+          },
+          {
+            "icons": [
+              "label"
+            ],
+            "join": "",
+            "text": "Key: kitaab ki chippi"
+          },
+          {
+            "icons": [
+              "book"
+            ],
+            "join": "",
+            "text": "Value: kitaab ke andar ka maal"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Chaar kadam",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Q aur K milao: score",
+          "√d se bhaag",
+          "softmax: dhyaan baanto",
+          "V ka milaan"
+        ]
+      },
+      "caption": "√d ka bhaag isliye ki bade score softmax ko bigaad na dein."
+    },
+    {
+      "title": "Formula",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "softmax",
+            "jod 1"
+          ],
+          [
+            "(",
+            ""
+          ],
+          [
+            "Q x Kᵀ",
+            "kitna milta hai"
+          ],
+          [
+            "/",
+            ""
+          ],
+          [
+            "√d",
+            "sambhaalo"
+          ],
+          [
+            ")",
+            ""
+          ],
+          [
+            "x",
+            ""
+          ],
+          [
+            "V",
+            "maal"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Softmax ka hisaab",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Score",
+          "e^score",
+          "Hissa"
+        ],
+        "rows": [
+          [
+            "2",
+            "7.39",
+            "0.67"
+          ],
+          [
+            "1",
+            "2.72",
+            "0.24"
+          ],
+          [
+            "0",
+            "1.00",
+            "0.09"
+          ],
+          [
+            "Jod",
+            "11.11",
+            "1"
+          ]
+        ],
+        "mark": 2
+      },
+      "caption": "Har number ko e ki power banao, phir jod se bhaag. Isliye sab plus, aur kul 1."
+    },
+    {
+      "title": "Chhota udaharan",
+      "figure": {
+        "type": "heat",
+        "headers": [
+          "shabd 1",
+          "shabd 2"
+        ],
+        "rows": [
+          {
+            "name": "shabd 1",
+            "values": [
+              0.67,
+              0.33
+            ]
+          },
+          {
+            "name": "shabd 2",
+            "values": [
+              0.33,
+              0.67
+            ]
+          }
+        ]
+      },
+      "caption": "Har row ka jod 1. Shabd 1 khud par 67% dhyaan de raha hai."
+    },
+    {
+      "title": "Kai aankhein ek saath",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Head 1",
+            "icon": "link",
+            "lines": [
+              "kaun kiska"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Head 2",
+            "icon": "clock",
+            "lines": [
+              "kab hua"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Head 3",
+            "icon": "person",
+            "lines": [
+              "kisne kiya"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Multi-head attention: har head alag rishta pakadta hai. Yeh kaam model khud baantta hai."
+    },
+    {
+      "title": "Position batao",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Bina position",
+            "icon": "shuffle",
+            "lines": [
+              "'main ghar gaya' aur",
+              "'ghar main gaya' ek jaise"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Position ke saath",
+            "icon": "list",
+            "lines": [
+              "1: main, 2: ghar, 3: gaya"
+            ],
+            "good": 1
+          }
+        ]
+      }
+    },
+    {
+      "title": "Transformer ka ek block",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Shabd + position",
+          "Attention",
+          "Jodo + normalize",
+          "Feed forward",
+          "Jodo + normalize"
+        ]
+      }
+    },
+    {
+      "title": "Do mashhoor bhai",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "BERT",
+            "icon": "eye",
+            "lines": [
+              "dono taraf padhta hai",
+              "samajhne mein achha"
+            ],
+            "good": 0
+          },
+          {
+            "title": "GPT",
+            "icon": "text",
+            "lines": [
+              "sirf pichhla dekhta hai",
+              "likhne mein achha"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Dono 2017 ke paper 'Attention Is All You Need' ke Transformer se nikle."
+    },
+    {
+      "title": "Ready-made PyTorch mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "layer = nn.TransformerEncoderLayer(512, 8, batch_first=True)",
+            "ek block, 8 heads"
+          ],
+          [
+            "model = nn.TransformerEncoder(layer, num_layers=4)",
+            "4 block ek ke baad ek"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Attention yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "eye",
+        "say": "Query poochhe, Key bataaye, Value kaam aaye!",
+        "parts": [
+          [
+            "Q",
+            "kya dhoondh raha hoon"
+          ],
+          [
+            "K",
+            "mere paas kya hai"
+          ],
+          [
+            "V",
+            "main kya dunga"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Attention kya karta hai?",
+      "options": [
+        "Kis shabd par kitna dhyaan, yeh tay karta hai",
+        "Har shabd ko hamesha ek jaisa barabar dhyaan deta hai",
+        "Sirf line ke aakhri shabd ko hi dekhta hai"
+      ],
+      "why": "Dhyaan ka jod har row mein 1 hota hai."
+    },
+    {
+      "text": "Positional encoding kyun chahiye?",
+      "options": [
+        "Order ki jaankari jodne ke liye",
+        "Shabdon ka size chhota karne ke liye",
+        "Galat spelling theek karne ke liye"
+      ],
+      "why": "Sab ek saath padhne se order kho jaata hai."
+    },
+    {
+      "text": "Transformer RNN se tez train kyun hota hai?",
+      "options": [
+        "Poori line ek saath dekhta hai",
+        "Line ke aadhe shabd chhod deta hai",
+        "Weights rakhta hi nahi hai"
+      ],
+      "why": "RNN ko ek-ek shabd ka intezaar karna padta hai."
+    },
+    {
+      "text": "Score 0 aur 0 par softmax?",
+      "options": [
+        "0.5 aur 0.5",
+        "0 aur 0",
+        "1 aur 1"
+      ],
+      "why": "Barabar score, barabar dhyaan. Jod hamesha 1."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Attention haath se",
+      "text": "2 shabd, chhote numbers.",
+      "code": "import torch\nimport torch.nn.functional as F\n\nQ = torch.tensor([[1., 0.], [0., 1.]])\nK = torch.tensor([[1., 0.], [0., 1.]])\nV = torch.tensor([[10., 0.], [0., 20.]])\n\nscore = Q @ K.T / (2 ** 0.5)\ndhyaan = F.softmax(score, dim=-1)\nout = dhyaan @ V\nprint(\"Dhyaan:\", dhyaan.round(decimals=2))\nprint(\"Har row ka jod:\", dhyaan.sum(dim=-1))\nprint(\"Nateeja:\", out.round(decimals=1))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Bana-banaya block",
+      "text": "Shape andar aur bahar wahi rehta hai.",
+      "code": "import torch.nn as nn\n\nblock = nn.TransformerEncoderLayer(d_model=16, nhead=4, dim_feedforward=32, batch_first=True)\nx = torch.randn(2, 6, 16)\nprint(\"Andar:\", x.shape, \" Bahar:\", block(x).shape)\nprint(\"Parameters:\", sum(p.numel() for p in block.parameters()))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Ek sawaal (q) aur 3 kitaabein: keys K aur values V. Attention chalao (d = 2) aur nateeja answer mein rakho.",
+    "code": "import torch\nimport torch.nn.functional as F\n\nq = torch.tensor([2.0, 0.0])\nK = torch.tensor([[2.0, 0.0], [0.0, 2.0], [1.0, 1.0]])\nV = torch.tensor([100.0, 0.0, 50.0])\n\ndhyaan = torch.ones(3) / 3\nanswer = (dhyaan * V).sum().item()\nprint(dhyaan, answer)",
+    "watch": "answer",
+    "solution": "import torch\nimport torch.nn.functional as F\n\nq = torch.tensor([2.0, 0.0])\nK = torch.tensor([[2.0, 0.0], [0.0, 2.0], [1.0, 1.0]])\nV = torch.tensor([100.0, 0.0, 50.0])\n\ndhyaan = F.softmax(K @ q / 2 ** 0.5, dim=0)\nanswer = (dhyaan * V).sum().item()\nprint(dhyaan, answer)",
+    "hints": [
+      "Abhi teeno kitaabon par barabar dhyaan hai. Dhyaan score se banna chahiye: K aur q ka milaan, √2 se bhaag, phir softmax.",
+      "`dhyaan = F.___(K @ ___ / 2 ** 0.5, dim=0)`."
+    ],
+    "success": "Pehli kitaab sawaal se sabse zyada milti hai, isliye jawab 100 ki taraf jhuka.",
+    "tolerance": 0.1,
+    "answer": 86.12648
+  }
+}

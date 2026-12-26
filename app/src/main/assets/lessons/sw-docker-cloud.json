@@ -1,0 +1,417 @@
+{
+  "id": 608,
+  "title": "Docker, Kubernetes aur cloud",
+  "cards": [
+    {
+      "title": "Mere computer par toh chalta tha",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "screen",
+              "yes"
+            ],
+            "join": "arrow",
+            "text": "Mere yahan: sab theek"
+          },
+          {
+            "icons": [
+              "machine",
+              "no"
+            ],
+            "join": "arrow",
+            "text": "Server par: version alag"
+          },
+          {
+            "icons": [
+              "box"
+            ],
+            "join": "",
+            "text": "Hal: sab saamaan dabbe mein"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Docker vs Virtual Machine",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Docker container",
+            "icon": "bag",
+            "lines": [
+              "tiffin: sirf apna khana",
+              "host ka kernel saanjha",
+              "second mein shuru"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Virtual Machine",
+            "icon": "home",
+            "lines": [
+              "poora alag ghar",
+              "apna poora OS",
+              "bhaari, zyada alag-thalag"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Kernel = OS ka dil. Container use saanjha karta hai, VM apna laata hai."
+    },
+    {
+      "title": "Kab kya?",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Zaroorat",
+          "Chuno"
+        ],
+        "rows": [
+          [
+            "App ek jaisa har jagah",
+            "Docker"
+          ],
+          [
+            "Bilkul alag OS chahiye",
+            "VM"
+          ],
+          [
+            "Anjaan code, kadi deewar",
+            "VM"
+          ],
+          [
+            "Cloud par containers",
+            "dono: VM ke andar Docker"
+          ]
+        ]
+      },
+      "caption": "Aam galti: container ko poori deewar samajhna. Kernel saanjha hai."
+    },
+    {
+      "title": "Docker ka safar",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Dockerfile: recipe",
+          "Image: pack kiya dabba",
+          "Registry: godown",
+          "Container: khula, chalta hua"
+        ]
+      },
+      "caption": "Container mitao toh andar ka data bhi jaata hai. Zaroori data volume mein rakho."
+    },
+    {
+      "title": "Kubernetes: dabbon ka manager",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "note"
+            ],
+            "join": "",
+            "text": "Tum: 3 container chahiye"
+          },
+          {
+            "icons": [
+              "eye"
+            ],
+            "join": "",
+            "text": "Manager: ginta rehta hai"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Ek gira? Naya chala deta hai"
+          }
+        ]
+      },
+      "caption": "Tum haalat batate ho, tareeka nahi. Short mein K8s."
+    },
+    {
+      "title": "Kubernetes kab?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Haan",
+            "icon": "yes",
+            "lines": [
+              "bahut saare containers",
+              "kai machines, kai teams"
+            ],
+            "good": 1
+          },
+          {
+            "title": "Abhi nahi",
+            "icon": "warning",
+            "lines": [
+              "ek chhota app",
+              "akela banda"
+            ],
+            "good": -1
+          }
+        ]
+      },
+      "caption": "Aam galti: chhote app par Kubernetes. Sambhalna app se bada kaam ban jaata hai."
+    },
+    {
+      "title": "Cloud Computing",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "bolt"
+            ],
+            "join": "",
+            "text": "Bijli: ghar mein plant nahi lagate"
+          },
+          {
+            "icons": [
+              "rupee"
+            ],
+            "join": "",
+            "text": "Meter jitna chale utna bill"
+          },
+          {
+            "icons": [
+              "up"
+            ],
+            "join": "",
+            "text": "Zaroorat par zyada le lo"
+          }
+        ]
+      },
+      "caption": "Doosre ke computer kiraye par, internet se. Aam galti: istemaal ke baad band karna bhool jaana, bill chalta rehta hai."
+    },
+    {
+      "title": "AWS ke roz wale naam",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "AWS service",
+          "Kya hai"
+        ],
+        "rows": [
+          [
+            "EC2",
+            "kiraye ki machine"
+          ],
+          [
+            "S3",
+            "files ka godown"
+          ],
+          [
+            "RDS",
+            "sambhala hua SQL database"
+          ],
+          [
+            "Lambda",
+            "serverless function"
+          ],
+          [
+            "IAM",
+            "kisko kya ijazat"
+          ]
+        ]
+      },
+      "caption": "AWS = Amazon ka cloud. Google Cloud aur Azure mein bhi aisi hi cheezein hain. Bill par alert zaroor lagao."
+    },
+    {
+      "title": "Linux basics",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Command",
+          "Kaam"
+        ],
+        "rows": [
+          [
+            "ls",
+            "files dikhao"
+          ],
+          [
+            "cd logs",
+            "folder mein jao"
+          ],
+          [
+            "cat app.log",
+            "file padho"
+          ],
+          [
+            "grep error app.log",
+            "shabd dhoondho"
+          ],
+          [
+            "ps aux",
+            "kya chal raha hai"
+          ],
+          [
+            "chmod 600 key.pem",
+            "ijazat badlo"
+          ]
+        ]
+      },
+      "caption": "Zyadatar servers Linux par chalte hain. Aam galti: rm chalane se pehle folder na dekhna."
+    },
+    {
+      "title": "Linux ki ijazat: r, w, x",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "ijazat",
+            "cells": [
+              "r",
+              "w",
+              "x"
+            ],
+            "tops": [
+              "4",
+              "2",
+              "1"
+            ]
+          },
+          {
+            "name": "600",
+            "cells": [
+              "rw-",
+              "---",
+              "---"
+            ],
+            "tops": [
+              "maalik",
+              "group",
+              "baaki"
+            ],
+            "mark": 0
+          }
+        ]
+      },
+      "caption": "Padho 4, likho 2, chalao 1. Jodo: rw = 4 + 2 = 6. Yahan sirf maalik padh-likh sakta hai."
+    },
+    {
+      "title": "Deployment: users tak pahunchana",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Tareeka",
+          "Kaise"
+        ],
+        "rows": [
+          [
+            "Rolling",
+            "ek-ek server badlo"
+          ],
+          [
+            "Blue-green",
+            "naya set taiyaar, phir switch"
+          ],
+          [
+            "Canary",
+            "pehle thode users ko do"
+          ]
+        ],
+        "mark": 0
+      },
+      "caption": "Aam galti: wapas jaane ka raasta (rollback) na sochna."
+    },
+    {
+      "title": "Docker aur cloud yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "bag",
+        "say": "Docker tiffin pack kare, Kubernetes tiffin gine, cloud rasoi kiraye par de!",
+        "parts": [
+          [
+            "Docker",
+            "app + uska saamaan"
+          ],
+          [
+            "Kubernetes",
+            "girne par naya chalaye"
+          ],
+          [
+            "cloud",
+            "machine kiraye par"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Container VM se halka kyun hai?",
+      "options": [
+        "Host ka kernel saanjha karta hai",
+        "Uske andar ka code chhota hota hai",
+        "Uski files hamesha zip rehti hain"
+      ],
+      "why": "VM apna poora OS laati hai, isliye bhaari hai."
+    },
+    {
+      "text": "Kubernetes ko 3 container bataye, ek gir gaya. Kya hoga?",
+      "options": [
+        "Naya chala kar phir 3 karega",
+        "Baaki do bhi band kar dega",
+        "Tumhare naye hukm ka intezaar karega"
+      ],
+      "why": "Woh chahi hui haalat aur asli haalat ko milata rehta hai."
+    },
+    {
+      "text": "rw- ijazat ka number?",
+      "options": [
+        "6",
+        "7",
+        "5"
+      ],
+      "why": "r = 4, w = 2, x nahi.",
+      "check": "4 + 2"
+    },
+    {
+      "text": "Canary deployment kya hai?",
+      "options": [
+        "Pehle thode users ko naya version dena",
+        "Saare users ko ek saath naya version dena",
+        "Naya version sirf apne laptop par rakhna"
+      ],
+      "why": "Gadbad ho toh kam log pareshaan hote hain."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Chhota Kubernetes",
+      "text": "Chahiye 3. Har chakkar mein ginta hai aur kami poori karta hai.",
+      "code": "from itertools import count\nCHAHIYE = 3\nnumber = count(1)\nchalu = []\n\ndef milao():\n    while len(chalu) < CHAHIYE:\n        chalu.append(f\"app-{next(number)}\")\n        print(\"   naya chalaya:\", chalu[-1])\n    while len(chalu) > CHAHIYE:\n        print(\"   band kiya:\", chalu.pop())\n\nprint(\"Shuru\"); milao()\nchalu.remove(\"app-2\")\nprint(\"app-2 gir gaya, bache\", chalu); milao()\nCHAHIYE = 2\nprint(\"Ab 2 hi chahiye\"); milao()\nprint(\"Chalu:\", chalu)"
+    },
+    {
+      "id": "c2",
+      "title": "2. Rolling deployment",
+      "text": "Ek-ek server badlo. Naya version beemar nikle toh wahin ruko aur wapas jao.",
+      "code": "def deploy(servers, naya, theek_hai):\n    purane = servers[:]\n    for i in range(len(servers)):\n        servers[i] = naya\n        if not theek_hai(naya):\n            print(\"  \", servers, \"health check fail\")\n            return purane\n        print(\"  \", servers)\n    return servers\n\nservers = [\"v1\", \"v1\", \"v1\"]\nprint(\"v2 bhejo\")\nservers = deploy(servers, \"v2\", lambda v: True)\nprint(\"v3 bhejo (isme bug hai)\")\nservers = deploy(servers, \"v3\", lambda v: v != \"v3\")\nprint(\"Aakhir mein:\", servers)"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "chmod ka number nikaalo: maalik rwx, group r-x, baaki r--. Teen digit wala number answer mein rakho.",
+    "code": "value = {\"r\": 4, \"w\": 2, \"x\": 0, \"-\": 0}\n\ndef digit(ijazat):\n    return sum(value[a] for a in ijazat)\n\nanswer = digit(\"rwx\") * 100 + digit(\"r-x\") * 10 + digit(\"r--\")\nprint(answer)",
+    "watch": "answer",
+    "solution": "value = {\"r\": 4, \"w\": 2, \"x\": 1, \"-\": 0}\n\ndef digit(ijazat):\n    return sum(value[a] for a in ijazat)\n\nanswer = digit(\"rwx\") * 100 + digit(\"r-x\") * 10 + digit(\"r--\")\nprint(answer)",
+    "hints": [
+      "Teen ijazat ke teen number hote hain. Chalane (x) wali ka number abhi galat hai, isliye woh gini hi nahi ja rahi.",
+      "Pehli line mein x ka number theek karo: `\"x\": ___`. r 4 hai, w 2 hai, x uska bhi aadha."
+    ],
+    "success": "rwx = 7, r-x = 5, r-- = 4: chmod 754.",
+    "tolerance": 0.5,
+    "answer": 754
+  }
+}

@@ -1,0 +1,452 @@
+{
+  "id": 512,
+  "title": "VAD, shor, diarization aur barge-in",
+  "cards": [
+    {
+      "title": "Voice Activity Detection (VAD)",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Koi bol raha hai",
+            "icon": "wave",
+            "lines": [
+              "aage bhejo"
+            ],
+            "good": 1
+          },
+          {
+            "title": "Khamoshi ya shor",
+            "icon": "sleep",
+            "lines": [
+              "mat bhejo",
+              "battery, data bacha"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "VAD sirf batata hai: awaaz hai ya nahi. Kya bola, yeh STT ka kaam hai."
+    },
+    {
+      "title": "Awaaz ki taakat dekho",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "chup",
+          "chup",
+          "bola",
+          "bola",
+          "bola",
+          "chup"
+        ],
+        "values": [
+          0.1,
+          0.12,
+          0.9,
+          1.1,
+          0.8,
+          0.1
+        ],
+        "highlight": 3
+      },
+      "caption": "Namoona. Sabse saral VAD: taakat (energy) had se upar, toh koi bol raha hai."
+    },
+    {
+      "title": "Had kahan rakhein",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Had bahut neeche",
+            "icon": "warning",
+            "lines": [
+              "pankha bhi 'bolta' hai"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Had bahut upar",
+            "icon": "warning",
+            "lines": [
+              "dheemi awaaz kat gayi"
+            ],
+            "good": -1
+          }
+        ]
+      },
+      "caption": "Asli duniya mein shor badalta hai, isliye aksar chhota neural VAD lagta hai."
+    },
+    {
+      "title": "Vaakya ke beech mat kaato",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "text"
+            ],
+            "join": "",
+            "text": "'Mujhe... chai chahiye'"
+          },
+          {
+            "icons": [
+              "clock"
+            ],
+            "join": "",
+            "text": "Beech ki chuppi par thoda ruko"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Phir maano ki baat poori hui"
+          }
+        ]
+      },
+      "caption": "Is rukne ko hangover ya silence timeout kehte hain."
+    },
+    {
+      "title": "Noise Cancellation",
+      "figure": {
+        "type": "lines",
+        "x": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "curves": [
+          {
+            "name": "shor",
+            "y": [
+              0,
+              0.7,
+              1,
+              0.7,
+              0,
+              -0.7,
+              -1,
+              -0.7,
+              0
+            ]
+          },
+          {
+            "name": "ulti lehar",
+            "y": [
+              0,
+              -0.7,
+              -1,
+              -0.7,
+              0,
+              0.7,
+              1,
+              0.7,
+              0
+            ]
+          },
+          {
+            "name": "dono milkar",
+            "y": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "xLabel": "samay",
+        "yLabel": "awaaz"
+      },
+      "caption": "Headphone (ANC) kaan ke liye ulti lehar banata hai, aur shor kat jaata hai."
+    },
+    {
+      "title": "Do alag kaam, ek naam",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "ANC headphone",
+            "icon": "person",
+            "lines": [
+              "sunne wale ka shor kam",
+              "ulti lehar se"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Noise suppression",
+            "icon": "phone",
+            "lines": [
+              "mic ki awaaz saaf",
+              "call ke doosri taraf ke liye"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Call mein echo bhi hatana padta hai: apne speaker ki awaaz wapas mic mein."
+    },
+    {
+      "title": "Zyada safai ka nuksaan",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "clean"
+            ],
+            "join": "",
+            "text": "Shor bahut zyada ghisa"
+          },
+          {
+            "icons": [
+              "sick"
+            ],
+            "join": "",
+            "text": "Awaaz robot jaisi ho gayi"
+          },
+          {
+            "icons": [
+              "exam"
+            ],
+            "join": "",
+            "text": "STT ka WER pehle aur baad naapo"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Speaker Diarization",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "kaun",
+            "cells": [
+              "A",
+              "A",
+              "B",
+              "A",
+              "B"
+            ],
+            "tops": [
+              "0 s",
+              "2 s",
+              "4 s",
+              "7 s",
+              "9 s"
+            ]
+          }
+        ]
+      },
+      "caption": "Namoona. Kaun kab bola. Meeting ke notes mein naam ke aage baat isi se aati hai."
+    },
+    {
+      "title": "Diarization kaise",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "VAD: awaaz ke tukde",
+          "Har tukde ka voice embedding",
+          "Milte-julte ek group",
+          "Speaker A, B"
+        ]
+      },
+      "caption": "Yeh A aur B batata hai, asli naam nahi. Do log ek saath bolein toh mushkil."
+    },
+    {
+      "title": "Barge-in Detection",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "robot"
+            ],
+            "join": "",
+            "text": "AI bol raha hai..."
+          },
+          {
+            "icons": [
+              "person"
+            ],
+            "join": "",
+            "text": "User: 'ruko!'"
+          },
+          {
+            "icons": [
+              "no"
+            ],
+            "join": "",
+            "text": "AI turant chup"
+          },
+          {
+            "icons": [
+              "wave"
+            ],
+            "join": "",
+            "text": "Ab user ki suno"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Jaise acche dost: beech mein tokne par ruk jaate hain."
+    },
+    {
+      "title": "Barge-in ki galtiyan",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Galat ruka",
+            "icon": "warning",
+            "lines": [
+              "apni hi awaaz mic mein",
+              "khaansi, 'haan haan'"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Sahi ruka",
+            "icon": "yes",
+            "lines": [
+              "echo hata diya",
+              "thodi der tak pakki awaaz"
+            ],
+            "good": 1
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kaun kya batata hai",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Auzaar",
+          "Sawaal"
+        ],
+        "rows": [
+          [
+            "VAD",
+            "koi bol raha hai?"
+          ],
+          [
+            "Noise suppression",
+            "shor hata doon?"
+          ],
+          [
+            "Diarization",
+            "kaun kab bola?"
+          ],
+          [
+            "Barge-in",
+            "user ne toka?"
+          ]
+        ],
+        "mark": 0
+      }
+    },
+    {
+      "title": "Live awaaz yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "wave",
+        "say": "Bola? Kaun bola? Shor hatao, toke toh ruk jao!",
+        "parts": [
+          [
+            "bola?",
+            "VAD"
+          ],
+          [
+            "kaun bola?",
+            "diarization"
+          ],
+          [
+            "toke",
+            "barge-in"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "VAD kya batata hai?",
+      "options": [
+        "Koi bol raha hai ya nahi",
+        "Kis bhasha mein baat hui",
+        "Kaunsa shabd bola gaya"
+      ],
+      "why": "Shabd pehchanna STT ka kaam hai."
+    },
+    {
+      "text": "Meeting mein kaun kab bola, kaun batayega?",
+      "options": [
+        "Diarization",
+        "Noise cancellation",
+        "Voice cloning"
+      ],
+      "why": "Awaaz ke tukdon ko speaker ke hisaab se group karta hai."
+    },
+    {
+      "text": "AI bol raha hai aur user beech mein bol pada. Kya hona chahiye?",
+      "options": [
+        "AI ruke aur user ki sune",
+        "AI aur zor se bolne lage",
+        "AI user ka mic band kar de"
+      ],
+      "why": "Yahi barge-in hai."
+    },
+    {
+      "text": "AI apni hi awaaz sunkar baar-baar ruk raha hai. Ilaaj?",
+      "options": [
+        "Echo cancellation lagana",
+        "TTS ki awaaz badalna",
+        "LLM ka size badhana"
+      ],
+      "why": "Speaker ki awaaz mic mein laut rahi thi."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Energy wala VAD",
+      "text": "2 second ka nakli signal: beech mein 0.6 se 1.4 second tak awaaz.",
+      "code": "import numpy as np\nrng = np.random.default_rng(0)\nrate = 8000\nt = np.arange(2 * rate) / rate\nbol = (t >= 0.6) & (t < 1.4)\nawaaz = 0.05 * rng.normal(size=t.size) + bol * 0.4 * np.sin(2 * np.pi * 180 * t)\n\nframes = awaaz.reshape(-1, 800)         # 0.1 second ke tukde\nenergy = (frames ** 2).mean(axis=1)\nhad = 5 * energy[:3].mean()             # shuru ki chuppi se shor naapa\nvad = energy > had\n\nprint(\"Energy:\", (energy * 1000).round(0).astype(int))\nprint(\"VAD:   \", \"\".join(\"#\" if v else \".\" for v in vad))\nprint(\"Bolna shuru:\", round(vad.argmax() * 0.1, 1), \"s\")"
+    },
+    {
+      "id": "c2",
+      "title": "2. Kaun kab bola",
+      "text": "Do nakli awaazein: ek bhaari (120 Hz), ek patli (220 Hz). Pitch se pehchano.",
+      "code": "asli = \"AABBBABB\"\ndef bolo(kaun):\n    f = (120 if kaun == \"A\" else 220) + rng.normal(0, 5)\n    s = np.arange(4000) / rate          # aadha second\n    return np.sin(2 * np.pi * f * s) + 0.3 * rng.normal(size=4000)\n\npitch = []\nfor kaun in asli:\n    spec = np.abs(np.fft.rfft(bolo(kaun)))\n    pitch.append(spec.argmax() * rate / 4000)\n\nbeech = (min(pitch) + max(pitch)) / 2   # do group\nmila = \"\".join(\"A\" if p < beech else \"B\" for p in pitch)\nprint(\"Pitch:\", [int(p) for p in pitch])\nprint(\"Asli:\", asli, \" Mila:\", mila)\nprint(\"A bola\", mila.count(\"A\") * 0.5, \"s, B bola\", mila.count(\"B\") * 0.5, \"s\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Har tukda 0.1 second ka hai aur uski energy di hai. Pehle 4 tukde sirf shor hain. Had = shor ke ausat ka 3 guna rakho, aur kul kitne second koi bola, answer mein rakho.",
+    "code": "import numpy as np\nenergy = np.array([2, 3, 2, 1, 14, 20, 17, 5, 19, 22, 3, 2, 16, 15])\n\nhad = energy[:4].mean()\nanswer = (energy > had).sum() * 0.1\nprint(had, answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nenergy = np.array([2, 3, 2, 1, 14, 20, 17, 5, 19, 22, 3, 2, 16, 15])\n\nhad = 3 * energy[:4].mean()\nanswer = (energy > had).sum() * 0.1\nprint(had, answer)",
+    "hints": [
+      "Abhi had shor ke barabar hi hai, isliye thoda sa zyada shor bhi 'bolna' gina ja raha hai.",
+      "`had = ___ * energy[:4].mean()`"
+    ],
+    "success": "Had 6 hui. 7 tukde upar nikle: 0.7 second.",
+    "tolerance": 0.05,
+    "answer": 0.7
+  }
+}

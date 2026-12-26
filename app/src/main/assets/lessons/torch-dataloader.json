@@ -1,0 +1,364 @@
+{
+  "id": 459,
+  "title": "Dataset aur DataLoader",
+  "cards": [
+    {
+      "title": "Shaadi ka khaana",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "box"
+            ],
+            "join": "",
+            "text": "Rasoi mein sab khaana"
+          },
+          {
+            "icons": [
+              "food"
+            ],
+            "join": "",
+            "text": "Ek baar mein 32 thaali"
+          },
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "Network khaata hai"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Phir agli 32"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Dabba aur conveyor belt",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Dataset",
+            "icon": "box",
+            "lines": [
+              "kul kitne samples",
+              "i-th sample kya hai"
+            ],
+            "good": 0
+          },
+          {
+            "title": "DataLoader",
+            "icon": "machine",
+            "lines": [
+              "packet banao",
+              "order badlo",
+              "model tak pahunchao"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Dataset ke do sawaal",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "def __len__(self):",
+            "kul kitne?"
+          ],
+          [
+            "    return len(self.X)",
+            ""
+          ],
+          [
+            "def __getitem__(self, i):",
+            "i-th cheez do"
+          ],
+          [
+            "    return self.X[i], self.y[i]",
+            "sawaal aur jawab"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "100 photos, 32 ka packet",
+      "figure": {
+        "type": "split",
+        "rows": [
+          {
+            "label": "100",
+            "parts": [
+              {
+                "size": 32,
+                "kind": "train",
+                "text": "32"
+              },
+              {
+                "size": 32,
+                "kind": "train",
+                "text": "32"
+              },
+              {
+                "size": 32,
+                "kind": "train",
+                "text": "32"
+              },
+              {
+                "size": 4,
+                "kind": "rest",
+                "text": "4"
+              }
+            ]
+          }
+        ]
+      },
+      "caption": "Aakhri packet chhota reh gaya: 4 packet."
+    },
+    {
+      "title": "Shuffle kyun",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Bina shuffle",
+            "icon": "parrot",
+            "lines": [
+              "pehle sab billi",
+              "phir sab kutte",
+              "order rat gaya"
+            ],
+            "good": -1
+          },
+          {
+            "title": "shuffle=True",
+            "icon": "shuffle",
+            "lines": [
+              "har baar naya order"
+            ],
+            "good": 1
+          }
+        ]
+      },
+      "caption": "Training mein shuffle, jaanch mein zaroorat nahi."
+    },
+    {
+      "title": "Batch chhota ya bada",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Chhota (8)",
+            "icon": "walk",
+            "lines": [
+              "kam memory",
+              "hilta-dulta raasta"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Bada (512)",
+            "icon": "speed",
+            "lines": [
+              "GPU par tez",
+              "zyada memory"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Settings",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Setting",
+          "Kaam"
+        ],
+        "rows": [
+          [
+            "batch_size",
+            "ek packet mein kitne"
+          ],
+          [
+            "shuffle",
+            "order badlo"
+          ],
+          [
+            "num_workers",
+            "kitne helper data laayein"
+          ],
+          [
+            "pin_memory",
+            "GPU tak jaldi pahunche"
+          ]
+        ],
+        "mark": 0
+      }
+    },
+    {
+      "title": "Helper workers",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person"
+            ],
+            "join": "",
+            "text": "1 worker: ek hi plate laata hai"
+          },
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "4 workers: agla packet pehle se taiyaar"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Bane-banaye datasets",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Naam",
+          "Kya hai"
+        ],
+        "rows": [
+          [
+            "MNIST",
+            "haath se likhe ank"
+          ],
+          [
+            "CIFAR10",
+            "10 cheezon ki chhoti photos"
+          ],
+          [
+            "ImageNet",
+            "lakhon photos, 1000 class"
+          ]
+        ],
+        "mark": 0
+      },
+      "caption": "torchvision.datasets mein. ImageNet alag se download karna padta hai."
+    },
+    {
+      "title": "Loop mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "for xb, yb in loader:",
+            "har packet ke liye"
+          ],
+          [
+            "    loss = criterion(model(xb), yb)",
+            "ek packet, ek sudhaar"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "DataLoader yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "food",
+        "say": "Dataset rasoi hai, DataLoader waiter!",
+        "parts": [
+          [
+            "__len__",
+            "kitni plate"
+          ],
+          [
+            "__getitem__",
+            "yeh wali plate"
+          ],
+          [
+            "batch, shuffle",
+            "ek saath kitni, kis order mein"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Apne Dataset mein kaunse do functions chahiye?",
+      "options": [
+        "__len__ aur __getitem__",
+        "__start__ aur __stop__",
+        "train aur eval"
+      ],
+      "why": "Kul kitne, aur i-th kaunsa."
+    },
+    {
+      "text": "250 photos, batch 100. Kitne packets?",
+      "options": [
+        "3",
+        "2",
+        "4"
+      ],
+      "why": "100, 100 aur aakhri 50.",
+      "check": "-(-250 // 100)"
+    },
+    {
+      "text": "Training mein shuffle kyun?",
+      "options": [
+        "Taaki model order na rat le",
+        "Taaki photos zyada saaf dikhein",
+        "Taaki kam data lage"
+      ],
+      "why": "Warna pehle sab billi, phir sab kutte."
+    },
+    {
+      "text": "num_workers kya hai?",
+      "options": [
+        "Data laane wale helpers",
+        "Network ki kul layers",
+        "Ek batch ke samples"
+      ],
+      "why": "Zyada helper: agla packet pehle se taiyaar."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Apna Dataset",
+      "text": "100 nakli photos aur unke jawab.",
+      "code": "import torch\nfrom torch.utils.data import Dataset, DataLoader\n\nclass PhotoDataset(Dataset):\n    def __init__(self, X, y):\n        self.X, self.y = X, y\n\n    def __len__(self):\n        return len(self.X)\n\n    def __getitem__(self, i):\n        return self.X[i], self.y[i]\n\ntorch.manual_seed(0)\ndata = PhotoDataset(torch.randn(100, 784), torch.randint(0, 10, (100,)))\nprint(\"Kul:\", len(data))\nphoto, jawab = data[0]\nprint(\"Pehli photo:\", photo.shape, \" jawab:\", jawab.item())"
+    },
+    {
+      "id": "c2",
+      "title": "2. Packet banao",
+      "text": "Har packet ka size dekho.",
+      "code": "loader = DataLoader(data, batch_size=32, shuffle=True)\nfor xb, yb in loader:\n    print(\"X:\", xb.shape, \" y:\", yb.shape)\nprint(\"Kul packets:\", len(loader))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "1 se 50 tak ke numbers hain. 8-8 ke packet banao (bina shuffle), aur sirf aakhri packet ka jod answer mein rakho.",
+    "code": "import torch\nfrom torch.utils.data import DataLoader\n\nnumbers = torch.arange(1, 51)\nloader = DataLoader(numbers, batch_size=50)\n\nfor packet in loader:\n    answer = packet.sum().item()\nprint(len(loader), answer)",
+    "watch": "answer",
+    "solution": "import torch\nfrom torch.utils.data import DataLoader\n\nnumbers = torch.arange(1, 51)\nloader = DataLoader(numbers, batch_size=8)\n\nfor packet in loader:\n    answer = packet.sum().item()\nprint(len(loader), answer)",
+    "hints": [
+      "Loop har packet par answer badalta hai, isliye ant mein aakhri packet hi bachta hai. Bas packet ka size theek nahi.",
+      "Loader banate waqt `batch_size=___` rakho: ek packet mein utne numbers."
+    ],
+    "success": "7 packets. Aakhri mein sirf 49 aur 50 bache: 99.",
+    "tolerance": 0.5,
+    "answer": 99
+  }
+}

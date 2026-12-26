@@ -1,0 +1,356 @@
+{
+  "id": 451,
+  "title": "PyTorch kya hai?",
+  "cards": [
+    {
+      "title": "Bina PyTorch, aur PyTorch ke saath",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Sab haath se",
+            "icon": "tortoise",
+            "lines": [
+              "har galti ka hisaab khud",
+              "lamba code"
+            ],
+            "good": -1
+          },
+          {
+            "title": "PyTorch se",
+            "icon": "bolt",
+            "lines": [
+              "galti ka hisaab apne aap",
+              "chhota code"
+            ],
+            "good": 1
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kya hai yeh",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "code"
+            ],
+            "join": "",
+            "text": "Python ki free library"
+          },
+          {
+            "icons": [
+              "brain"
+            ],
+            "join": "",
+            "text": "Neural network banane ke liye"
+          },
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "Meta (Facebook) ne shuru ki"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Do superpowers",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "GPU",
+            "icon": "bolt",
+            "lines": [
+              "hazaaron hisaab ek saath",
+              "training tez"
+            ],
+            "good": 1
+          },
+          {
+            "title": "Autograd",
+            "icon": "calculator",
+            "lines": [
+              "kis number ko kitna badlein",
+              "khud nikaalta hai"
+            ],
+            "good": 1
+          }
+        ]
+      }
+    },
+    {
+      "title": "CPU aur GPU",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "teacher"
+            ],
+            "join": "",
+            "text": "CPU: ek tez teacher, ek-ek sawaal"
+          },
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "GPU: hazaaron bachche, sab ek saath"
+          },
+          {
+            "icons": [
+              "table",
+              "bolt"
+            ],
+            "join": "arrow",
+            "text": "Bade tables ka guna GPU par tez"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Naksha chalte-chalte banta hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "code"
+            ],
+            "join": "",
+            "text": "Code ki line chali"
+          },
+          {
+            "icons": [
+              "puzzle"
+            ],
+            "join": "",
+            "text": "Naksha mein ek tukda juda"
+          },
+          {
+            "icons": [
+              "print"
+            ],
+            "join": "",
+            "text": "Beech mein print bhi kar sakte ho"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Agli baar naya naksha"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Ise dynamic computational graph kehte hain. Isliye galti dhoondhna aasaan hai."
+    },
+    {
+      "title": "Poora safar",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Data",
+          "Model",
+          "Training",
+          "Jaanch",
+          "Sudhaar",
+          "Duniya mein"
+        ]
+      }
+    },
+    {
+      "title": "Kaun kya karta hai",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Hissa",
+          "Kaam"
+        ],
+        "rows": [
+          [
+            "torch",
+            "numbers ke dabbe (tensor)"
+          ],
+          [
+            "torch.nn",
+            "network ke tukde"
+          ],
+          [
+            "torch.optim",
+            "weights sudhaarna"
+          ],
+          [
+            "torch.utils.data",
+            "data khilana"
+          ],
+          [
+            "torchvision",
+            "photo ka kaam"
+          ],
+          [
+            "torchaudio",
+            "awaaz ka kaam"
+          ]
+        ],
+        "mark": 0
+      }
+    },
+    {
+      "title": "Computer par kaise daalein",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Terminal kholo",
+          "pip install torch torchvision",
+          "python kholo",
+          "import torch"
+        ]
+      }
+    },
+    {
+      "title": "Is app mein kya chalta hai",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Is phone par",
+            "icon": "phone",
+            "lines": [
+              "mini torch: chhota PyTorch",
+              "wahi naam, wahi code",
+              "sirf CPU"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Computer par",
+            "icon": "screen",
+            "lines": [
+              "poora PyTorch",
+              "GPU bhi",
+              "bade models"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Yahan ka code computer ke asli PyTorch mein bhi chalega. Asli PyTorch phone ke browser wale Python mein nahi chalta, isliye humne chhota wala banaya."
+    },
+    {
+      "title": "Pehli line",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "import torch",
+            "library lao"
+          ],
+          [
+            "x = torch.tensor([1, 2, 3])",
+            "numbers ka dabba"
+          ],
+          [
+            "torch.cuda.is_available()",
+            "GPU mila? True ya False"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "PyTorch yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "bolt",
+        "say": "PyTorch: Python ki torch, jo network ka andhera raasta dikhaye!",
+        "parts": [
+          [
+            "tensor",
+            "numbers ka dabba"
+          ],
+          [
+            "autograd",
+            "galti ka hisaab khud"
+          ],
+          [
+            "GPU",
+            "sab ek saath"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "PyTorch kis kaam ki library hai?",
+      "options": [
+        "Neural network banana aur train karna",
+        "Website ke page banana aur unhe sajana",
+        "Phone ki battery ko lamba chalana"
+      ],
+      "why": "Deep learning ke liye sabse zyada istemaal hone wali libraries mein se ek."
+    },
+    {
+      "text": "Autograd kya karta hai?",
+      "options": [
+        "Gradient khud nikaal deta hai",
+        "Photo khud kheench kar save karta hai",
+        "Data khud download karta hai"
+      ],
+      "why": "Pehle yeh hisaab haath se likhna padta tha."
+    },
+    {
+      "text": "GPU training ko tez kyun karta hai?",
+      "options": [
+        "Hazaaron hisaab ek saath karta hai",
+        "Phone ke internet ki speed badha deta hai",
+        "Data ki photo chhoti kar deta hai"
+      ],
+      "why": "Network mein bade tables ka guna hota hai, jo saath-saath ho sakta hai."
+    },
+    {
+      "text": "Dynamic graph ka matlab?",
+      "options": [
+        "Naksha code chalne par banta hai",
+        "Naksha library mein pehle se bana hota hai",
+        "Naksha har hafte badalta hai"
+      ],
+      "why": "Isliye beech mein print lagakar dekh sakte ho."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. PyTorch se milo",
+      "text": "Is phone par chhota wala PyTorch hai, isliye version mein 'mini' dikhega.",
+      "code": "import torch\n\nprint(\"Version:\", torch.__version__)\nprint(\"GPU mila?\", torch.cuda.is_available())"
+    },
+    {
+      "id": "c2",
+      "title": "2. Pehla dabba",
+      "text": "Poore dabbe par ek saath hisaab.",
+      "code": "x = torch.tensor([10.0, 20.0, 30.0])\nprint(x)\nprint(\"Double:\", x * 2)\nprint(\"Ausat:\", x.mean())"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "4 dost ne chai ke liye 12, 15, 10 aur 23 rupaye diye. Tensor banao aur kul rupaye answer mein rakho.",
+    "code": "import torch\n\npaise = torch.tensor([12, 15, 10, 23])\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import torch\n\npaise = torch.tensor([12, 15, 10, 23])\nanswer = paise.sum()\nprint(answer)",
+    "hints": [
+      "Tensor ke saare numbers jodne ka ek chhota tareeka hota hai, loop ki zaroorat nahi.",
+      "Jaise ausat `x.mean()` se nikla, waise jod ke liye `mean` ki jagah `___` lagao aur `paise` par chalao."
+    ],
+    "success": "12 + 15 + 10 + 23 = 60 rupaye.",
+    "tolerance": 0.5,
+    "answer": 60
+  }
+}

@@ -1,0 +1,411 @@
+{
+  "id": 604,
+  "title": "Database: SQL, NoSQL, transactions",
+  "cards": [
+    {
+      "title": "Database kya hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "note"
+            ],
+            "join": "",
+            "text": "Kaagaz: kho jaata hai"
+          },
+          {
+            "icons": [
+              "table"
+            ],
+            "join": "",
+            "text": "Database: sambhal kar rakhe"
+          },
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "Sawaal poocho, turant mile"
+          }
+        ]
+      },
+      "caption": "App band ho jaaye, tab bhi data bacha rehta hai."
+    },
+    {
+      "title": "SQL vs NoSQL",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "SQL",
+            "icon": "table",
+            "lines": [
+              "pakke column wali tables",
+              "tables aapas mein judi",
+              "bank, order, school"
+            ],
+            "good": 0
+          },
+          {
+            "title": "NoSQL",
+            "icon": "box",
+            "lines": [
+              "document, key-value, graph",
+              "dhaancha badal sakta hai",
+              "catalogue, session, feed"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "NoSQL ek database nahi, kai tarah ke databases ka naam hai."
+    },
+    {
+      "title": "SQL ek bhasha hai, PostgreSQL ek database",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "SQL",
+            "icon": "text",
+            "lines": [
+              "sawaal poochne ki bhasha",
+              "SELECT, INSERT, UPDATE"
+            ],
+            "good": 0
+          },
+          {
+            "title": "PostgreSQL",
+            "icon": "machine",
+            "lines": [
+              "bhasha samajhne wala system",
+              "free aur open source"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Jaise Hindi bhasha hai aur Hindi bolne wala dukaandaar insaan. Dono ki tulna 'kaun behtar' nahi hoti."
+    },
+    {
+      "title": "PostgreSQL kab?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "rupee"
+            ],
+            "join": "",
+            "text": "Paisa aur order: hisaab pakka"
+          },
+          {
+            "icons": [
+              "link"
+            ],
+            "join": "",
+            "text": "Data ek doosre se juda ho"
+          },
+          {
+            "icons": [
+              "list"
+            ],
+            "join": "",
+            "text": "JSON bhi rakh sakta hai"
+          }
+        ]
+      },
+      "caption": "Samajh na aaye toh PostgreSQL ek achhi shuruaat hai."
+    },
+    {
+      "title": "MongoDB: ek dabba, poori kahani",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "customer 1",
+            "cells": [
+              "naam: Asha",
+              "city: Pune",
+              "orders: [chai, poha]"
+            ]
+          },
+          {
+            "name": "customer 2",
+            "cells": [
+              "naam: Ravi",
+              "phone: 98xxx"
+            ]
+          }
+        ]
+      },
+      "caption": "Yeh document database hai. Har document mein alag cheezein ho sakti hain."
+    },
+    {
+      "title": "MongoDB kab, kab nahi",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Achha hai",
+            "icon": "yes",
+            "lines": [
+              "data ek saath hi padhna ho",
+              "har item alag dhaanche ka"
+            ],
+            "good": 1
+          },
+          {
+            "title": "Soch lo",
+            "icon": "warning",
+            "lines": [
+              "har report mein kai joins",
+              "rishte bahut zyada"
+            ],
+            "good": -1
+          }
+        ]
+      },
+      "caption": "Aam galti: 'MongoDB mein design nahi chahiye'. Dhaancha dheela hai, soch nahi. Transactions bhi milti hain."
+    },
+    {
+      "title": "Database design",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Galat",
+            "icon": "no",
+            "lines": [
+              "phone har order mein likha",
+              "badla toh 50 jagah badlo"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Sahi",
+            "icon": "yes",
+            "lines": [
+              "phone sirf customer mein",
+              "order mein customer ka id"
+            ],
+            "good": 1
+          }
+        ]
+      },
+      "caption": "Ek baat ek hi jagah likho. Ise normalization kehte hain."
+    },
+    {
+      "title": "Relationships: tables ka rishta",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Rishta",
+          "Misaal"
+        ],
+        "rows": [
+          [
+            "1 se 1",
+            "student aur uska roll card"
+          ],
+          [
+            "1 se kai",
+            "customer aur uske orders"
+          ],
+          [
+            "kai se kai",
+            "students aur courses"
+          ]
+        ],
+        "mark": 1
+      },
+      "caption": "Kai se kai ke liye beech mein teesri table lagti hai: kaun student, kaun course."
+    },
+    {
+      "title": "Primary key aur foreign key",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "customers",
+            "cells": [
+              "1",
+              "Asha"
+            ],
+            "tops": [
+              "id",
+              "naam"
+            ],
+            "mark": 0
+          },
+          {
+            "name": "orders",
+            "cells": [
+              "10",
+              "1",
+              "chai"
+            ],
+            "tops": [
+              "id",
+              "customer_id",
+              "cheez"
+            ],
+            "mark": 1
+          }
+        ]
+      },
+      "caption": "customer_id foreign key hai: bina customer wala order yeh rok sakti hai."
+    },
+    {
+      "title": "Transaction: sab ya kuch nahi",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "rupee",
+              "down"
+            ],
+            "join": "arrow",
+            "text": "Asha ke khaate se nikla"
+          },
+          {
+            "icons": [
+              "bolt"
+            ],
+            "join": "",
+            "text": "Beech mein bijli gayi!"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Rollback: paisa wapas"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Dono kaam poore hon toh COMMIT, warna ROLLBACK. Aadha kaam kabhi nahi bachta."
+    },
+    {
+      "title": "ACID",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Akshar",
+          "Matlab"
+        ],
+        "rows": [
+          [
+            "Atomicity",
+            "sab ya kuch nahi"
+          ],
+          [
+            "Consistency",
+            "niyam kabhi na tootein"
+          ],
+          [
+            "Isolation",
+            "do log aapas mein na uljhein"
+          ],
+          [
+            "Durability",
+            "commit hua toh bacha rahega"
+          ]
+        ]
+      },
+      "caption": "Aam galti: do judi hui UPDATE bina transaction ke chalana."
+    },
+    {
+      "title": "Database yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "table",
+        "say": "Ek baat ek jagah, id se rishta, aur paisa ho toh transaction pakka!",
+        "parts": [
+          [
+            "ek jagah",
+            "achha design"
+          ],
+          [
+            "id",
+            "foreign key ka rishta"
+          ],
+          [
+            "transaction",
+            "sab ya kuch nahi"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "SQL aur PostgreSQL ka rishta?",
+      "options": [
+        "SQL bhasha hai, PostgreSQL use samajhne wala database",
+        "SQL purana version hai, PostgreSQL uska naya version",
+        "SQL phone ke liye hai, PostgreSQL sirf website ke liye"
+      ],
+      "why": "MySQL aur SQLite bhi SQL samajhte hain."
+    },
+    {
+      "text": "Ek customer ke kai orders hain. Rishta kaise banega?",
+      "options": [
+        "Order mein customer ka id rakho",
+        "Har order ki alag table bana do",
+        "Customer ka naam har jagah copy karo"
+      ],
+      "why": "Yeh id foreign key kehlati hai."
+    },
+    {
+      "text": "Paisa bhejte waqt beech mein crash hua. Transaction kya karega?",
+      "options": [
+        "Sab kuch wapas pehle jaisa kar dega",
+        "Aadha paisa bank ke paas rakhega",
+        "Agle din apne aap poora bhej dega"
+      ],
+      "why": "Rollback: ya dono kaam, ya ek bhi nahi."
+    },
+    {
+      "text": "MongoDB data kaise rakhta hai?",
+      "options": [
+        "JSON jaise documents mein",
+        "Sirf pakke column mein",
+        "Excel ki files mein"
+      ],
+      "why": "Isliye do documents ka dhaancha alag ho sakta hai."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Do tables, ek rishta",
+      "text": "Yeh asli SQL hai: SQLite Python ke saath aata hai aur phone par chal raha hai.",
+      "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.executescript('''\nCREATE TABLE customers (id INTEGER PRIMARY KEY, naam TEXT);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, cheez TEXT, daam INTEGER);\nINSERT INTO customers VALUES (1,'Asha'), (2,'Ravi');\nINSERT INTO orders VALUES (10,1,'chai',12), (11,1,'poha',30), (12,2,'idli',40);\n''')\nsawaal = '''SELECT naam, COUNT(*), SUM(daam)\nFROM orders JOIN customers ON customers.id = customer_id\nGROUP BY naam'''\nfor naam, kitne, kul in db.execute(sawaal):\n    print(naam, \"|\", kitne, \"order |\", kul, \"rupaye\")"
+    },
+    {
+      "id": "c2",
+      "title": "2. Transaction: aadha kaam nahi bachega",
+      "text": "Khaate mein minus mana hai. Doosra transfer bada hai, isliye poora wapas hota hai.",
+      "code": "db.executescript('''\nCREATE TABLE khaata (naam TEXT, paisa INTEGER CHECK (paisa >= 0));\nINSERT INTO khaata VALUES ('Asha', 100), ('Ravi', 50);\n''')\ndef bhejo(se, ko, kitna):\n    try:\n        with db:   # poora hua toh commit, galti hui toh rollback\n            db.execute(\"UPDATE khaata SET paisa = paisa + ? WHERE naam = ?\", (kitna, ko))\n            db.execute(\"UPDATE khaata SET paisa = paisa - ? WHERE naam = ?\", (kitna, se))\n        print(\"bheja\", kitna)\n    except sqlite3.IntegrityError:\n        print(\"ruka\", kitna, \"-> rollback\")\n    print(\"  \", dict(db.execute(\"SELECT * FROM khaata\")))\n\nbhejo(\"Asha\", \"Ravi\", 30)\nbhejo(\"Asha\", \"Ravi\", 500)"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Orders ki table mein sirf Meena (customer_id 2) ka kul kharcha nikaalo aur answer mein rakho.",
+    "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE orders (customer_id INTEGER, daam INTEGER)\")\ndb.executemany(\"INSERT INTO orders VALUES (?, ?)\", [(1, 45), (2, 60), (2, 35), (3, 80), (2, 20)])\n\nsawaal = \"SELECT SUM(daam) FROM orders\"\nanswer = db.execute(sawaal).fetchone()[0]\nprint(answer)",
+    "watch": "answer",
+    "solution": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE orders (customer_id INTEGER, daam INTEGER)\")\ndb.executemany(\"INSERT INTO orders VALUES (?, ?)\", [(1, 45), (2, 60), (2, 35), (3, 80), (2, 20)])\n\nsawaal = \"SELECT SUM(daam) FROM orders WHERE customer_id = 2\"\nanswer = db.execute(sawaal).fetchone()[0]\nprint(answer)",
+    "hints": [
+      "Abhi sabka kharcha jud raha hai. SQL ko batao ki kaun si rows chahiye.",
+      "Sawaal ke aakhir mein shart jodo: `... FROM orders WHERE ___ = 2`."
+    ],
+    "success": "60 + 35 + 20 = 115 rupaye. Rishta id se hi pakda gaya.",
+    "tolerance": 0.5,
+    "answer": 115
+  }
+}

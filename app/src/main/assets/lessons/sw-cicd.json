@@ -1,0 +1,412 @@
+{
+  "id": 607,
+  "title": "Git, CI/CD aur environments",
+  "cards": [
+    {
+      "title": "Git aur GitHub",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Git",
+            "icon": "code",
+            "lines": [
+              "code ki history",
+              "tumhare computer par"
+            ],
+            "good": 0
+          },
+          {
+            "title": "GitHub",
+            "icon": "people",
+            "lines": [
+              "Git ka online ghar",
+              "team, review, issues"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Git tool hai, GitHub ek website. GitLab aur Bitbucket bhi aisi hi website hain."
+    },
+    {
+      "title": "Pull request ka safar",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Branch banao",
+          "Commit karo",
+          "Pull request",
+          "Doston ka review",
+          "main mein jodo"
+        ]
+      },
+      "caption": "GitHub par yeh roz ka tareeka hai. Seedha main par likhna khatarnaak."
+    },
+    {
+      "title": "Do branch ko jodna",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "fork"
+            ],
+            "join": "",
+            "text": "Tumne alag raasta liya"
+          },
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "Tab tak main aage badh gaya"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Ab dono ko kaise jodein?"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Git Merge vs Rebase",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Merge",
+            "icon": "fork",
+            "lines": [
+              "dono raaste dikhte hain",
+              "ek jodne wala commit",
+              "purani history wahi"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Rebase",
+            "icon": "road",
+            "lines": [
+              "seedhi ek line",
+              "commits dobara likhe",
+              "nayi commit id"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Tasveer mein",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "main",
+            "cells": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          {
+            "name": "merge",
+            "cells": [
+              "A",
+              "B",
+              "C",
+              "x",
+              "y",
+              "M"
+            ],
+            "tops": [],
+            "mark": 5
+          },
+          {
+            "name": "rebase",
+            "cells": [
+              "A",
+              "B",
+              "C",
+              "x'",
+              "y'"
+            ],
+            "tops": [],
+            "mark": 3
+          }
+        ]
+      },
+      "caption": "x, y tumhare commits. Merge ne M banaya. Rebase ne x aur y ki nayi copy banayi. (Merge mein asal mein do raaste hote hain.)"
+    },
+    {
+      "title": "Rebase kab nahi",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Apni akeli branch",
+            "icon": "yes",
+            "lines": [
+              "rebase theek hai"
+            ],
+            "good": 1
+          },
+          {
+            "title": "Sabki saanjhi branch",
+            "icon": "warning",
+            "lines": [
+              "rebase mat karo",
+              "doston ki history toot jaayegi"
+            ],
+            "good": -1
+          }
+        ]
+      },
+      "caption": "Samajh na aaye toh merge karo: usme purana commit kabhi nahi badalta."
+    },
+    {
+      "title": "CI: har badlav ki jaanch",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Code push",
+          "Build",
+          "Tests",
+          "Hara ya laal"
+        ]
+      },
+      "caption": "Continuous Integration. Jaise halwai har batch ko chakh kar dekhe."
+    },
+    {
+      "title": "CI vs CD",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "CI",
+            "icon": "exam",
+            "lines": [
+              "code jodo aur jaancho",
+              "galti jaldi pakdo"
+            ],
+            "good": 0
+          },
+          {
+            "title": "CD",
+            "icon": "car",
+            "lines": [
+              "jaancha hua code pahunchao",
+              "staging, phir production"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "CD ke do matlab: Delivery (taiyaar, button insaan dabaye) aur Deployment (sab apne aap)."
+    },
+    {
+      "title": "CI/CD ki aam galti",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Laal test ko 'chalta hai' bola"
+          },
+          {
+            "icons": [
+              "spam"
+            ],
+            "join": "",
+            "text": "Galti users tak pahunchi"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Laal ho toh pehle theek karo"
+          }
+        ]
+      },
+      "caption": "Tests ke bina CD matlab galti bhi tezi se pahunchegi."
+    },
+    {
+      "title": "Production vs Staging vs Development",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Jagah",
+          "Kaun",
+          "Data"
+        ],
+        "rows": [
+          [
+            "Development",
+            "tum",
+            "nakli"
+          ],
+          [
+            "Staging",
+            "team, jaanch",
+            "asli jaisa, par nakli"
+          ],
+          [
+            "Production",
+            "asli users",
+            "asli"
+          ]
+        ],
+        "mark": 2
+      },
+      "caption": "Natak jaisa: ghar par practice, dress rehearsal, phir asli show."
+    },
+    {
+      "title": "Environment management",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Galat",
+            "icon": "no",
+            "lines": [
+              "password code mein likha",
+              "prod ka data dev mein"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Sahi",
+            "icon": "yes",
+            "lines": [
+              "settings environment se lo",
+              "har jagah alag key"
+            ],
+            "good": 1
+          }
+        ]
+      },
+      "caption": "Code wahi rahe, sirf settings badlein. Key GitHub par chali gayi toh use turant badlo, sirf mitana kaafi nahi."
+    },
+    {
+      "title": "Code mein setting kaise",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "import os",
+            "computer ki settings"
+          ],
+          [
+            "mode = os.environ.get('APP_ENV', 'dev')",
+            "na mile toh dev"
+          ],
+          [
+            "debug = mode != 'production'",
+            "asli users ko debug mat dikhao"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Git aur CI/CD yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "repeat",
+        "say": "Merge raaste jode, rebase line mode; CI jaanche, CD pahunchaye!",
+        "parts": [
+          [
+            "merge",
+            "history wahi, naya jod"
+          ],
+          [
+            "rebase",
+            "history dobara likhi"
+          ],
+          [
+            "CI",
+            "build aur test"
+          ],
+          [
+            "CD",
+            "users tak"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Rebase ke baad commits ka kya hota hai?",
+      "options": [
+        "Unki nayi copy banti hai, nayi id ke saath",
+        "Woh hamesha ke liye GitHub se mit jaate hain",
+        "Woh sab ek zip file mein band ho jaate hain"
+      ],
+      "why": "Isliye saanjhi branch par rebase se doston ko dikkat hoti hai."
+    },
+    {
+      "text": "CI ka mukhya kaam?",
+      "options": [
+        "Har badlav ko apne aap build aur test karna",
+        "Users se paise lena aur unka bill bhi banana",
+        "Server ki bijli ka kharcha kam karna"
+      ],
+      "why": "Galti jitni jaldi pakdo, utni sasti."
+    },
+    {
+      "text": "Staging kis liye hai?",
+      "options": [
+        "Asli jaisi jagah par aakhri jaanch",
+        "Asli users ka roz ka saara kaam",
+        "Purane code ko hamesha ke liye rakhna"
+      ],
+      "why": "Dress rehearsal: sab asli jaisa, par darshak nahi."
+    },
+    {
+      "text": "API key kahan rakhein?",
+      "options": [
+        "Environment ya secret store mein",
+        "Code ke upar comment mein",
+        "README file ki pehli line mein"
+      ],
+      "why": "Code sab dekhte hain, secret sirf server ko pata hona chahiye."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Chhoti si CI/CD line",
+      "text": "chhoot percent mein hai. Pehla test galat code ko bhi hara bol deta hai, doosra pakad leta hai.",
+      "code": "def pipeline(naam, daam_nikaalo):\n    print(naam)\n    tests = [(daam_nikaalo(100, 10), 90), (daam_nikaalo(50, 10), 45)]\n    for i, (mila, chahiye) in enumerate(tests, 1):\n        theek = mila == chahiye\n        print(f\"  test {i}:\", \"hara\" if theek else f\"laal ({mila}, chahiye {chahiye})\")\n        if not theek:\n            print(\"  ruk gaye, deploy nahi\")\n            return\n    for jagah in [\"staging\", \"production\"]:\n        print(\"  deploy:\", jagah)\n\npipeline(\"commit 1: seedha ghataya\", lambda daam, chhoot: daam - chhoot)\npipeline(\"commit 2: percent ghataya\", lambda daam, chhoot: daam - daam * chhoot // 100)"
+    },
+    {
+      "id": "c2",
+      "title": "2. Merge vs rebase, id ke saath",
+      "text": "Commit ki id uske 'baap' se bhi banti hai. Isliye rebase mein id badalti hai.",
+      "code": "import hashlib\n\ndef commit(msg, *parents):\n    return hashlib.sha1((msg + \"|\".join(parents)).encode()).hexdigest()[:6]\n\nA = commit(\"shuru\")\nB = commit(\"main ka kaam\", A)\nx = commit(\"mera kaam\", A)\nprint(\"main:\", A, B, \"| meri branch:\", A, x)\n\nM = commit(\"merge\", B, x)\nprint(\"Merge : mera commit\", x, \"(wahi) + jod\", M)\n\nx2 = commit(\"mera kaam\", B)\nprint(\"Rebase: mera commit\", x2, \"(naya), line:\", A, B, x2)\nprint(\"id badli?\", x != x2)"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Production ki settings base ke upar lagni chahiye. Phir answer = workers x timeout.",
+    "code": "base = {\"workers\": 1, \"timeout\": 30}\nproduction = {\"workers\": 6}\n\nconfig = {**production, **base}\nanswer = config[\"workers\"] * config[\"timeout\"]\nprint(answer)",
+    "watch": "answer",
+    "solution": "base = {\"workers\": 1, \"timeout\": 30}\nproduction = {\"workers\": 6}\n\nconfig = {**base, **production}\nanswer = config[\"workers\"] * config[\"timeout\"]\nprint(answer)",
+    "hints": [
+      "Baad mein likhi dictionary pehli wali ko dhak deti hai. Abhi base ne production ko dhak diya.",
+      "Pehle aam settings, phir khaas: `config = {**___, **___}`."
+    ],
+    "success": "6 x 30 = 180. Timeout base se aaya, workers production se.",
+    "tolerance": 0.5,
+    "answer": 180
+  }
+}

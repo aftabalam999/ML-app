@@ -1,0 +1,336 @@
+{
+  "id": 602,
+  "title": "WebSocket aur async/await",
+  "cards": [
+    {
+      "title": "HTTP: poocho, jawab lo",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person",
+              "question"
+            ],
+            "join": "arrow",
+            "text": "Tum: naya message hai?"
+          },
+          {
+            "icons": [
+              "machine",
+              "no"
+            ],
+            "join": "arrow",
+            "text": "Server: abhi nahi"
+          },
+          {
+            "icons": [
+              "person",
+              "question"
+            ],
+            "join": "arrow",
+            "text": "Tum phir se: ab hai?"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "HTTP mein baat client shuru karta hai. Server khud se baat shuru nahi karta."
+    },
+    {
+      "title": "WebSocket: line khuli rakho",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "phone",
+              "link"
+            ],
+            "join": "arrow",
+            "text": "Ek baar line judi"
+          },
+          {
+            "icons": [
+              "machine",
+              "mail"
+            ],
+            "join": "arrow",
+            "text": "Server jab chahe bheje"
+          },
+          {
+            "icons": [
+              "phone",
+              "mail"
+            ],
+            "join": "arrow",
+            "text": "Tum bhi jab chaho bhejo"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Jaise phone call: ek baar uthaya, phir dono taraf se baat."
+    },
+    {
+      "title": "HTTP vs WebSocket",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "HTTP",
+            "icon": "mail",
+            "lines": [
+              "chitthi: ek sawaal, ek jawab",
+              "page, form, photo"
+            ],
+            "good": 0
+          },
+          {
+            "title": "WebSocket",
+            "icon": "phone",
+            "lines": [
+              "call: dono taraf, lagataar",
+              "chat, live score, game"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kab kya lein?",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Kaam",
+          "Sahi chunaav"
+        ],
+        "rows": [
+          [
+            "Khabar ka page kholna",
+            "HTTP"
+          ],
+          [
+            "Form bhejna",
+            "HTTP"
+          ],
+          [
+            "Do logon ki chat",
+            "WebSocket"
+          ],
+          [
+            "Live cricket score",
+            "WebSocket ya SSE"
+          ]
+        ]
+      },
+      "caption": "SSE = sirf server se client tak lagataar khabar. Aam galti: har cheez ke liye WebSocket. Khuli line sambhalna mehnat hai."
+    },
+    {
+      "title": "Synchronous: ek ke baad ek",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Chai chadhao",
+          "Khade raho",
+          "Chai utaro",
+          "Ab toast lagao",
+          "Khade raho"
+        ]
+      },
+      "caption": "Jab tak pehla kaam poora na ho, doosra shuru nahi hota."
+    },
+    {
+      "title": "Asynchronous: intezaar mein doosra kaam",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Chai chadhao",
+          "Tab tak toast lagao",
+          "Chai taiyaar: utaro",
+          "Toast taiyaar: nikalo"
+        ]
+      },
+      "caption": "Rasoiya ek hi hai. Bas khaali khada nahi rehta."
+    },
+    {
+      "title": "Synchronous vs Asynchronous Programming",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "Synchronous",
+          "Asynchronous"
+        ],
+        "values": [
+          12,
+          5
+        ],
+        "highlight": 1
+      },
+      "caption": "Namoona: 3, 5 aur 4 second ke intezaar. Ek-ek karke jod lagta hai, saath mein sabse lamba wala."
+    },
+    {
+      "title": "async/await ka matlab",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "async def chai():",
+            "ruk-ruk kar chalne wala function"
+          ],
+          [
+            "    await paani_ubalo()",
+            "yahan ruko, tab tak doosre chalein"
+          ],
+          [
+            "    return 'chai'",
+            "ho gaya, jawab do"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Kahan faayda, kahan nahi",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Intezaar wala kaam",
+            "icon": "clock",
+            "lines": [
+              "internet, database, file",
+              "async se bahut faayda"
+            ],
+            "good": 1
+          },
+          {
+            "title": "Dimaag wala kaam",
+            "icon": "calculator",
+            "lines": [
+              "bada hisaab, training",
+              "async se tez nahi hota"
+            ],
+            "good": -1
+          }
+        ]
+      },
+      "caption": "Async hisaab ko tez nahi karta, sirf khaali samay bharta hai."
+    },
+    {
+      "title": "Aam galti",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "await bhool gaye",
+            "icon": "warning",
+            "lines": [
+              "kaam chala hi nahi",
+              "jawab ki jagah coroutine"
+            ],
+            "good": -1
+          },
+          {
+            "title": "await lagaya",
+            "icon": "yes",
+            "lines": [
+              "kaam chala",
+              "asli jawab mila"
+            ],
+            "good": 1
+          }
+        ]
+      },
+      "caption": "Doosri galti: async function mein time.sleep(). Usse sab ruk jaate hain; asyncio.sleep() lagao."
+    },
+    {
+      "title": "Async yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "tea",
+        "say": "Chai ubalti rahe, toast sikta rahe, rasoiya khaali na rahe!",
+        "parts": [
+          [
+            "async",
+            "ruk sakne wala kaam"
+          ],
+          [
+            "await",
+            "yahan ruko, doosron ko chalne do"
+          ],
+          [
+            "WebSocket",
+            "khuli line, call jaisi"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Live chat ke liye WebSocket kyun?",
+      "options": [
+        "Server bhi khud message bhej sakta hai",
+        "Isme internet ki zaroorat nahi padti",
+        "Isme messages apne aap translate hote hain"
+      ],
+      "why": "Line khuli rehti hai, isliye baar-baar poochna nahi padta."
+    },
+    {
+      "text": "Teen kaam 3, 5 aur 4 second intezaar karte hain. Sab ek saath async chalein toh kitne second?",
+      "options": [
+        "5",
+        "12",
+        "4"
+      ],
+      "why": "Sabse lamba intezaar hi kul samay ban jaata hai.",
+      "check": "max(3, 5, 4)"
+    },
+    {
+      "text": "await kya karta hai?",
+      "options": [
+        "Kaam poora hone tak ruk kar doosron ko chalne deta hai",
+        "Function ko hamesha ke liye band karke memory khaali karta hai",
+        "Program ko naye processor par bhej kar speed double karta hai"
+      ],
+      "why": "Ruka hua kaam baad mein wahin se aage badhta hai."
+    },
+    {
+      "text": "Bada hisaab async banane se kya hoga?",
+      "options": [
+        "Tez nahi hoga, hisaab utna hi hai",
+        "Bahut tez, kyunki sab saath hoga",
+        "GPU par chalega"
+      ],
+      "why": "Async intezaar ke samay ka faayda uthata hai. Hisaab mein intezaar hai hi nahi."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Nakli ghadi wala rasoiya",
+      "text": "Asli intezaar nahi karenge: ghadi hum khud aage badhate hain. async aur await asli hain.",
+      "code": "import heapq\n\nclass Ruko:\n    def __init__(self, sec): self.sec = sec\n    def __await__(self): yield self.sec\n\nasync def banao(naam, sec):\n    await Ruko(sec)\n    return naam\n\ndef saath_chalao(kaam):\n    ghadi, line = 0, [(0, i, k) for i, k in enumerate(kaam)]\n    while line:\n        ghadi, i, k = heapq.heappop(line)\n        try:\n            heapq.heappush(line, (ghadi + k.send(None), i, k))\n        except StopIteration as e:\n            print(f\"  {ghadi}s: {e.value} taiyaar\")\n    return ghadi\n\nmenu = [(\"chai\", 3), (\"paratha\", 5), (\"toast\", 4)]\nprint(\"Sync :\", sum(s for _, s in menu), \"second\")\nprint(\"Async:\", saath_chalao([banao(n, s) for n, s in menu]), \"second\")"
+    },
+    {
+      "id": "c2",
+      "title": "2. Baar-baar poochna vs khuli line",
+      "text": "60 second mein 3 message aaye. HTTP har 5 second mein poochta hai.",
+      "code": "messages = [7, 18, 41]\nhar = 5\n\nrequests = 60 // har\nder = [(-m) % har for m in messages]\nprint(\"HTTP polling\")\nprint(\"  requests:\", requests, \"| message:\", len(messages))\nprint(\"  khaali jawab:\", requests - len(messages))\nprint(\"  har message ki deri:\", der, \"second\")\n\nprint(\"WebSocket\")\nprint(\"  line judi: 1 baar | message:\", len(messages))\nprint(\"  poochne ki deri: 0 second\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "App ek saath 4 jagah se data laata hai. Intezaar 2, 11, 7 aur 6 second hai. Async mein kul kitne second lagenge? answer mein rakho.",
+    "code": "intezaar = [2, 11, 7, 6]\nanswer = sum(intezaar)\nprint(answer)",
+    "watch": "answer",
+    "solution": "intezaar = [2, 11, 7, 6]\nanswer = max(intezaar)\nprint(answer)",
+    "hints": [
+      "Jod tab lagta hai jab ek ke baad ek chale. Saath chalein toh sabse dheema wala hi tay karta hai.",
+      "`sum` ki jagah woh function lagao jo list ka sabse bada number deta hai: `answer = ___(intezaar)`."
+    ],
+    "success": "Baaki teeno kaam sabse lambe intezaar ke andar hi ho gaye.",
+    "tolerance": 0.5,
+    "answer": 11
+  }
+}

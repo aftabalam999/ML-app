@@ -32,6 +32,7 @@ class MainActivity : ComponentActivity() {
                     Screen.Own -> OwnModelsScreen(vm)
                     Screen.Bugs -> BugsScreen(vm)
                     Screen.BugOpen -> BugScreen(vm)
+                    is Screen.Cards -> places.SaveableStateProvider(screen.deck.id) { DeckScreen(vm, screen.deck) }
                     Screen.OwnNew -> NewModelScreen(vm)
                     is Screen.OwnOpen -> androidx.compose.runtime.key(screen.id) { OwnModelScreen(vm, screen.id) }
                     is Screen.Lessons -> places.SaveableStateProvider(screen.track.id) { LessonsScreen(vm, screen.track) }

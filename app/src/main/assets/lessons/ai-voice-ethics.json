@@ -1,0 +1,415 @@
+{
+  "id": 513,
+  "title": "Voice cloning, deepfake aur synthetic data",
+  "cards": [
+    {
+      "title": "Voice Cloning vs Voice Conversion",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Voice Cloning",
+            "icon": "parrot",
+            "lines": [
+              "Asha ki awaaz seekhi",
+              "naya text usi awaaz mein"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Voice Conversion",
+            "icon": "repeat",
+            "lines": [
+              "Ravi ne bola",
+              "shabd wahi, awaaz Asha ki"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Cloning aam taur par text se bolti hai. Conversion ek asli recording ko badalti hai."
+    },
+    {
+      "title": "Ek nazar mein",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Sawaal",
+          "Cloning",
+          "Conversion"
+        ],
+        "rows": [
+          [
+            "Andar kya jaata hai",
+            "text + awaaz ka namoona",
+            "kisi ki recording"
+          ],
+          [
+            "Bolne ka andaaz",
+            "model banata hai",
+            "bolne wale ka"
+          ],
+          [
+            "Kahan",
+            "audiobook, helper",
+            "dubbing, pehchan chhupana"
+          ]
+        ],
+        "mark": 0
+      }
+    },
+    {
+      "title": "Actual Voice vs Synthetic Voice",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Asli awaaz",
+            "icon": "person",
+            "lines": [
+              "gale se nikli",
+              "record hui"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Synthetic awaaz",
+            "icon": "robot",
+            "lines": [
+              "machine ne banayi",
+              "TTS, cloning ya conversion"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kaan se pehchan loge?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Purana tareeka",
+            "icon": "warning",
+            "lines": [
+              "'robot jaisi hogi'",
+              "ab bharosa nahi"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Naya tareeka",
+            "icon": "phone",
+            "lines": [
+              "call kaato",
+              "apne number par wapas call"
+            ],
+            "good": 1
+          }
+        ]
+      },
+      "caption": "Acchi synthetic awaaz asli jaisi lagti hai. Detector bhi galti karte hain."
+    },
+    {
+      "title": "Consent: pehle poocho",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person",
+              "question"
+            ],
+            "join": "arrow",
+            "text": "Kiski awaaz hai?"
+          },
+          {
+            "icons": [
+              "list"
+            ],
+            "join": "",
+            "text": "Kis kaam ke liye haan kaha?"
+          },
+          {
+            "icons": [
+              "clock"
+            ],
+            "join": "",
+            "text": "Kab tak ke liye?"
+          },
+          {
+            "icons": [
+              "no"
+            ],
+            "join": "",
+            "text": "Mana kare toh hata do"
+          }
+        ]
+      },
+      "caption": "Ek kaam ki haan, har kaam ki haan nahi hoti."
+    },
+    {
+      "title": "Deepfake Safety",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "phone"
+            ],
+            "join": "",
+            "text": "'Beta, turant paise bhejo'"
+          },
+          {
+            "icons": [
+              "clock"
+            ],
+            "join": "",
+            "text": "Jaldi machana: khatre ki ghanti"
+          },
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "Ghar ka secret shabd poocho"
+          },
+          {
+            "icons": [
+              "rupee",
+              "no"
+            ],
+            "join": "arrow",
+            "text": "Jaanche bina paise nahi"
+          }
+        ]
+      },
+      "caption": "India mein cyber thagi ki helpline: 1930."
+    },
+    {
+      "title": "Banane wale ki zimmedaari",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Kadam",
+          "Kyun"
+        ],
+        "rows": [
+          [
+            "Likhit consent",
+            "awaaz us insaan ki hai"
+          ],
+          [
+            "'AI awaaz' ka label",
+            "sunne wala dhokha na khaaye"
+          ],
+          [
+            "Watermark",
+            "pehchan, par mit sakta hai"
+          ],
+          [
+            "Rok",
+            "bina haan ke cloning band"
+          ]
+        ],
+        "mark": 0
+      },
+      "caption": "Kanoon badalte rehte hain. Launch se pehle naye niyam dekho."
+    },
+    {
+      "title": "Synthetic Data",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "table"
+            ],
+            "join": "",
+            "text": "Asli data kam ya private"
+          },
+          {
+            "icons": [
+              "machine"
+            ],
+            "join": "",
+            "text": "Uska pattern seekho"
+          },
+          {
+            "icons": [
+              "table"
+            ],
+            "join": "",
+            "text": "Naye, banaye hue rows"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Synthetic data kaisa ho",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          1.4,
+          2.5,
+          3.4,
+          4.6,
+          5.3
+        ],
+        "y": [
+          1.2,
+          1.9,
+          3.2,
+          3.8,
+          5.1,
+          1.3,
+          2.7,
+          3.1,
+          4.8,
+          5
+        ],
+        "group": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "names": [
+          "asli",
+          "banaya hua"
+        ],
+        "xLabel": "padhai ke ghante",
+        "yLabel": "marks"
+      },
+      "caption": "Namoona. Pattern wahi, par kisi asli insaan ki copy nahi."
+    },
+    {
+      "title": "Synthetic data kab",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Accha",
+            "icon": "yes",
+            "lines": [
+              "kam milne wale case",
+              "code test karna"
+            ],
+            "good": 1
+          },
+          {
+            "title": "Khatra",
+            "icon": "warning",
+            "lines": [
+              "asli ka pakshpaat bhi copy",
+              "private row nikal sakti hai"
+            ],
+            "good": -1
+          }
+        ]
+      },
+      "caption": "Final jaanch hamesha asli data par. Synthetic matlab apne aap private nahi."
+    },
+    {
+      "title": "Yeh yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "parrot",
+        "say": "Tota awaaz churaye toh pehle poocho; paise maange toh wapas call karo!",
+        "parts": [
+          [
+            "tota",
+            "voice cloning"
+          ],
+          [
+            "poocho",
+            "consent"
+          ],
+          [
+            "wapas call",
+            "deepfake se bachaav"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Ravi ki recording ke shabd wahi, par awaaz Asha ki. Yeh kya hai?",
+      "options": [
+        "Voice conversion",
+        "Speech recognition",
+        "Speaker diarization"
+      ],
+      "why": "Andar recording gayi, bahar doosri awaaz mein wahi baat."
+    },
+    {
+      "text": "Maa ki awaaz mein call: turant paise bhejo. Pehla kadam?",
+      "options": [
+        "Call kaatkar unke number par call",
+        "Awaaz sahi lage toh paise bhejna",
+        "Usi call par OTP bata dena"
+      ],
+      "why": "Awaaz ab saboot nahi rahi."
+    },
+    {
+      "text": "Asha ne audiobook ke liye haan ki thi. Ab ad mein uski awaaz?",
+      "options": [
+        "Dobara poochna padega",
+        "Haan ek baar ho gayi, chalega",
+        "Awaaz thodi badal do, chalega"
+      ],
+      "why": "Consent us kaam ka hota hai jiske liye liya gaya."
+    },
+    {
+      "text": "Synthetic data par train kiya. Final jaanch kis par?",
+      "options": [
+        "Alag rakhe hue asli data par",
+        "Usi synthetic data par",
+        "Jaanch ki zaroorat nahi"
+      ],
+      "why": "Synthetic par accha hona asli duniya ki guarantee nahi."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Awaaz badlo, dhun wahi",
+      "text": "Nakli conversion: har sur ki pitch 1.5 guna, par samay aur dhun wahi.",
+      "code": "import numpy as np\nrate = 8000\ns = np.arange(2000) / rate              # har sur 0.25 second\n\ndef gaao(pitches):\n    return np.concatenate([np.sin(2 * np.pi * p * s) for p in pitches])\n\ndef pitch_naapo(awaaz):\n    return [int(np.abs(np.fft.rfft(x)).argmax() * rate / 2000) for x in awaaz.reshape(-1, 2000)]\n\nravi = gaao([120, 160, 140, 200])\nsuni = pitch_naapo(ravi)\nasha = gaao([p * 1.5 for p in suni])    # doosri awaaz mein\n\nprint(\"Ravi pitch:\", suni, \" samay:\", len(ravi) / rate, \"s\")\nprint(\"Asha pitch:\", pitch_naapo(asha), \" samay:\", len(asha) / rate, \"s\")\nprint(\"Dhun wahi?\", np.argsort(suni).tolist() == np.argsort(pitch_naapo(asha)).tolist())"
+    },
+    {
+      "id": "c2",
+      "title": "2. Synthetic data banao",
+      "text": "Asli 300 bachchon ka pattern seekho, naye 300 banao.",
+      "code": "rng = np.random.default_rng(1)\nghante = rng.normal(5, 1.5, 300)\nmarks = 30 + 8 * ghante + rng.normal(0, 6, 300)\nasli = np.column_stack([ghante, marks])\n\nnaya = rng.multivariate_normal(asli.mean(axis=0), np.cov(asli.T), 300)\nalag = np.column_stack([naya[:, 0], rng.permutation(naya[:, 1])])   # rishta toda\n\nfor naam, d in ((\"asli\", asli), (\"synthetic\", naya), (\"rishta toda\", alag)):\n    print(naam.ljust(12), \"ausat\", d.mean(axis=0).round(1), \" rishta\", round(np.corrcoef(d.T)[0, 1], 2))\ncopy = sum((abs(asli - r) < 0.001).all(axis=1).any() for r in naya)\nprint(\"Asli row ki copy:\", copy)"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Audiobook ke liye awaaz ki clips chuno. Sirf woh clips lo jinke maalik ne audiobook ke liye haan ki hai. Kul kitne second milenge? answer mein rakho.",
+    "code": "clips = [(\"Asha\", 40, [\"audiobook\"]), (\"Ravi\", 55, [\"ad\"]), (\"Meena\", 30, []),\n         (\"Kabir\", 25, [\"ad\", \"audiobook\"]), (\"Zoya\", 70, [\"ad\"])]\n\nkul = 0\nfor naam, second, haan in clips:\n    if haan:\n        kul += second\nanswer = kul\nprint(answer)",
+    "watch": "answer",
+    "solution": "clips = [(\"Asha\", 40, [\"audiobook\"]), (\"Ravi\", 55, [\"ad\"]), (\"Meena\", 30, []),\n         (\"Kabir\", 25, [\"ad\", \"audiobook\"]), (\"Zoya\", 70, [\"ad\"])]\n\nkul = 0\nfor naam, second, haan in clips:\n    if \"audiobook\" in haan:\n        kul += second\nanswer = kul\nprint(answer)",
+    "hints": [
+      "Kisi ne ad ke liye haan ki, toh kya audiobook ke liye bhi ho gayi? Kaam dekhkar jaancho.",
+      "Shart mein dekho ki kaam ka naam list mein hai: `if ___ in haan:`"
+    ],
+    "success": "Sirf Asha aur Kabir: 40 + 25 = 65 second.",
+    "tolerance": 0.5,
+    "answer": 65
+  }
+}

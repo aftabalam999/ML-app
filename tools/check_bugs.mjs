@@ -16,12 +16,13 @@ let out = "";
 const sink = { write: (b) => { out += new TextDecoder().decode(b); return b.length; } };
 py.setStdout(sink); py.setStderr(sink);
 globalThis.mllabDraw = () => {};
+py.FS.writeFile("torch.py", fs.readFileSync(assets + "/runner/torch.py"));
 const boot = py.globals.get("dict")();
 py.runPython(fs.readFileSync(assets + "/runner/bootstrap.py", "utf8"), { globals: boot });
 async function run(code, watch) {
   out = "";
   boot.get("setup")("{}"); // each run starts clean, as a stale `answer` would hide a bug
-  await py.loadPackagesFromImports(code, { messageCallback: () => {}, errorCallback: () => {} });
+  await py.loadPackagesFromImports(/\btorch\b/.test(code) ? code + "\nimport numpy" : code, { messageCallback: () => {}, errorCallback: () => {} });
   return { ...JSON.parse(boot.get("run_cell")(code, JSON.stringify([watch]))), out };
 }
 const slugs = JSON.parse(fs.readFileSync(assets + "/bugs.json")).groups.flatMap((g) => g.bugs);

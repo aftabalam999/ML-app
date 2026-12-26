@@ -1,0 +1,417 @@
+{
+  "id": 613,
+  "title": "Login: authentication, JWT, OAuth",
+  "cards": [
+    {
+      "title": "Authentication vs Authorization",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Authentication",
+            "icon": "person",
+            "lines": [
+              "tum kaun ho?",
+              "ID card dikhao"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Authorization",
+            "icon": "key",
+            "lines": [
+              "tum kya kar sakte ho?",
+              "kaun sa kamra khulega"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Pehle pehchaan, phir ijazat. Short mein authn aur authz."
+    },
+    {
+      "title": "School ka example",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person"
+            ],
+            "join": "",
+            "text": "Gate: haan, tum student ho"
+          },
+          {
+            "icons": [
+              "door",
+              "yes"
+            ],
+            "join": "arrow",
+            "text": "Classroom: aa jao"
+          },
+          {
+            "icons": [
+              "door",
+              "no"
+            ],
+            "join": "arrow",
+            "text": "Office ka locker: mana"
+          }
+        ]
+      },
+      "caption": "Gate par authentication, har darwaze par authorization."
+    },
+    {
+      "title": "401 ya 403?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "401",
+            "icon": "question",
+            "lines": [
+              "pata nahi tum kaun ho",
+              "login karo"
+            ],
+            "good": 0
+          },
+          {
+            "title": "403",
+            "icon": "no",
+            "lines": [
+              "pata hai tum kaun ho",
+              "par ijazat nahi"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "401 ka naam Unauthorized hai, par matlab pehchaan na hona hai."
+    },
+    {
+      "title": "Pehchaan ke saboot",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Saboot",
+          "Misaal"
+        ],
+        "rows": [
+          [
+            "Jo tum jaante ho",
+            "password, PIN"
+          ],
+          [
+            "Jo tumhare paas hai",
+            "phone, security key"
+          ],
+          [
+            "Jo tum ho",
+            "ungli, chehra"
+          ]
+        ]
+      },
+      "caption": "Do alag tarah ke saath maango toh use MFA kehte hain."
+    },
+    {
+      "title": "Ijazat ki aam galti",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Sirf button chhupaya",
+            "icon": "warning",
+            "lines": [
+              "API seedha bula li",
+              "doosre ka bill khul gaya"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Server par jaanch",
+            "icon": "yes",
+            "lines": [
+              "yeh bill iska hai?",
+              "har request par"
+            ],
+            "good": 1
+          }
+        ]
+      },
+      "caption": "Screen par chhupana suraksha nahi hai."
+    },
+    {
+      "title": "JWT: mohar lagi parchi",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "JWT",
+            "cells": [
+              "header",
+              "payload",
+              "signature"
+            ],
+            "tops": [
+              "kaise bana",
+              "kaun, kab tak",
+              "mohar"
+            ],
+            "mark": 2
+          }
+        ]
+      },
+      "caption": "JSON Web Token. Teen hisse, beech mein dot. Mohar batati hai ki parchi badli nahi gayi."
+    },
+    {
+      "title": "JWT chhupa hua nahi hai",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Galat soch",
+            "icon": "no",
+            "lines": [
+              "andar password rakh do",
+              "koi padh nahi sakta"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Sahi",
+            "icon": "yes",
+            "lines": [
+              "koi bhi padh sakta hai",
+              "par badal nahi sakta"
+            ],
+            "good": 1
+          }
+        ]
+      },
+      "caption": "Aam JWT signed hota hai, encrypted nahi."
+    },
+    {
+      "title": "JWT ki dhyan wali baatein",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "clock"
+            ],
+            "join": "",
+            "text": "Chhoti expiry rakho"
+          },
+          {
+            "icons": [
+              "hidden"
+            ],
+            "join": "",
+            "text": "Chori hui toh tab tak chalegi"
+          },
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "Mohar aur expiry hamesha jaancho"
+          }
+        ]
+      },
+      "caption": "Turant logout chahiye toh server wali session aasaan padti hai."
+    },
+    {
+      "title": "OAuth: chaabi diye bina ijazat",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "phone"
+            ],
+            "join": "",
+            "text": "App ko tumhara Calendar chahiye"
+          },
+          {
+            "icons": [
+              "person",
+              "yes"
+            ],
+            "join": "arrow",
+            "text": "Google par tumne haan bola"
+          },
+          {
+            "icons": [
+              "key"
+            ],
+            "join": "",
+            "text": "App ko sirf Calendar ka token"
+          }
+        ]
+      },
+      "caption": "Jaise hotel ka card: ek kamra, kuch din. Google ka password app ko kabhi nahi mila."
+    },
+    {
+      "title": "OAuth ka safar",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "App: Google par jao",
+          "Tum wahan login karo",
+          "Ijazat do",
+          "App ko code mila",
+          "Code se access token"
+        ]
+      },
+      "caption": "Login ke liye OAuth ke upar OpenID Connect lagta hai. 'Sign in with Google' yahi hai."
+    },
+    {
+      "title": "JWT vs OAuth",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "JWT",
+            "icon": "note",
+            "lines": [
+              "token ka dhaancha",
+              "ek mohar lagi parchi"
+            ],
+            "good": 0
+          },
+          {
+            "title": "OAuth 2.0",
+            "icon": "road",
+            "lines": [
+              "ijazat dene ka tareeka",
+              "token kaise mile"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Yeh muqabla nahi hai: OAuth ka token JWT ho bhi sakta hai, nahi bhi."
+    },
+    {
+      "title": "Kab kya?",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Zaroorat",
+          "Lo"
+        ],
+        "rows": [
+          [
+            "Apni website ka login",
+            "session cookie"
+          ],
+          [
+            "Kai services mein pehchaan",
+            "JWT"
+          ],
+          [
+            "Doosri app ka data chahiye",
+            "OAuth"
+          ],
+          [
+            "Google se login",
+            "OpenID Connect"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Login yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "key",
+        "say": "Pehle 'kaun', phir 'kya'; JWT parchi, OAuth ka hotel card bhaiya!",
+        "parts": [
+          [
+            "kaun",
+            "authentication"
+          ],
+          [
+            "kya",
+            "authorization"
+          ],
+          [
+            "parchi",
+            "JWT: padh sakte ho, badal nahi"
+          ],
+          [
+            "hotel card",
+            "OAuth: thodi si ijazat"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Student ne login kiya, par principal ki file nahi khuli. Kya fail hua?",
+      "options": [
+        "Authorization",
+        "Authentication",
+        "Internet connection"
+      ],
+      "why": "Pehchaan ho gayi thi, ijazat nahi thi. Isliye 403."
+    },
+    {
+      "text": "JWT ke payload mein password kyun nahi rakhte?",
+      "options": [
+        "Payload koi bhi khol kar padh sakta hai",
+        "Password bahut lamba hota hai, bas isliye",
+        "JWT sirf numbers rakhta hai"
+      ],
+      "why": "Mohar badalne se rokti hai, padhne se nahi."
+    },
+    {
+      "text": "JWT aur OAuth ka sahi rishta?",
+      "options": [
+        "OAuth ijazat ka tareeka hai, JWT token ka dhaancha",
+        "OAuth purana naam hai, aur JWT usi ka naya version hai",
+        "OAuth phone ke liye hai, JWT sirf computer ke liye"
+      ],
+      "why": "OAuth ke andar token JWT ho sakta hai."
+    },
+    {
+      "text": "Ijazat ki jaanch kahan zaroori hai?",
+      "options": [
+        "Server par, har request mein",
+        "Sirf app ke button par",
+        "Sirf pehli baar login karne par"
+      ],
+      "why": "Button chhupane se API band nahi hoti."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Khud ka JWT",
+      "text": "Parchi banao, padho, phir badal kar pakde jao. Asli app mein jaani-maani library lo.",
+      "code": "import hmac, hashlib, json, base64\nCHAABI = b\"sirf-server-ko-pata\"\n\ndef b64(b): return base64.urlsafe_b64encode(b).rstrip(b\"=\").decode()\ndef kholo(s): return json.loads(base64.urlsafe_b64decode(s + \"=\" * (-len(s) % 4)))\ndef mohar(t): return b64(hmac.new(CHAABI, t.encode(), hashlib.sha256).digest())\n\ndef banao(data):\n    t = b64(b'{\"alg\":\"HS256\"}') + \".\" + b64(json.dumps(data).encode())\n    return t + \".\" + mohar(t)\n\ndef jaancho(token):\n    t, m = token.rsplit(\".\", 1)\n    return hmac.compare_digest(m, mohar(t))\n\ntoken = banao({\"user\": \"asha\", \"role\": \"student\"})\nh, p, m = token.split(\".\")\nprint(\"Koi bhi padh le:\", kholo(p))\nprint(\"Asli parchi:\", jaancho(token))\nnakli = h + \".\" + b64(b'{\"user\": \"asha\", \"role\": \"admin\"}') + \".\" + m\nprint(\"Badli parchi:\", kholo(nakli.split(\".\")[1])[\"role\"], jaancho(nakli))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Kaun, phir kya",
+      "text": "Pehle 401 ki jaanch, phir 403 ki.",
+      "code": "users = {\"t1\": (\"asha\", \"student\"), \"t2\": (\"meena\", \"teacher\")}\nijazat = {\"student\": {\"marks dekho\"}, \"teacher\": {\"marks dekho\", \"marks badlo\"}}\n\ndef server(token, kaam):\n    if token not in users:              # authentication\n        return \"401 pehle login karo\"\n    naam, role = users[token]\n    if kaam not in ijazat[role]:        # authorization\n        return f\"403 {naam}, ijazat nahi\"\n    return f\"200 {naam}, ho gaya\"\n\nfor token in [\"xx\", \"t1\", \"t2\"]:\n    for kaam in [\"marks dekho\", \"marks badlo\"]:\n        print(token, \"|\", kaam, \"|\", server(token, kaam))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Paanch tokens aaye. Abhi samay 1000 hai. Kitne token chalne chahiye? Mohar sahi ho aur expiry baaki ho. Ginti answer mein rakho.",
+    "code": "abhi = 1000\ntokens = [(\"asha\", True, 1500), (\"ravi\", True, 900), (\"chor\", False, 2000),\n          (\"meena\", True, 1200), (\"john\", True, 400)]   # naam, mohar sahi?, expiry\n\nanswer = 0\nfor naam, mohar_sahi, expiry in tokens:\n    if mohar_sahi:\n        answer += 1\nprint(answer)",
+    "watch": "answer",
+    "solution": "abhi = 1000\ntokens = [(\"asha\", True, 1500), (\"ravi\", True, 900), (\"chor\", False, 2000),\n          (\"meena\", True, 1200), (\"john\", True, 400)]   # naam, mohar sahi?, expiry\n\nanswer = 0\nfor naam, mohar_sahi, expiry in tokens:\n    if mohar_sahi and expiry > abhi:\n        answer += 1\nprint(answer)",
+    "hints": [
+      "Mohar sahi hona kaafi nahi. Purani parchi bhi asli mohar wali hoti hai, par uska samay nikal chuka hai.",
+      "Shart mein samay bhi jodo: `if mohar_sahi and expiry > ___`."
+    ],
+    "success": "Sirf asha aur meena: mohar bhi sahi, samay bhi baaki.",
+    "tolerance": 0.5,
+    "answer": 2
+  }
+}

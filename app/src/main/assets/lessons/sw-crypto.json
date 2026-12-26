@@ -1,0 +1,391 @@
+{
+  "id": 612,
+  "title": "Encryption, hashing aur HTTPS",
+  "cards": [
+    {
+      "title": "Encryption vs Hashing",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Encryption",
+            "icon": "lock",
+            "lines": [
+              "taala: chaabi se khulta hai",
+              "message chhupana"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Hashing",
+            "icon": "blender",
+            "lines": [
+              "mixer: wapas nahi hota",
+              "badla ya nahi, jaanchna"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Encryption do taraf ka raasta, hashing ek taraf ka."
+    },
+    {
+      "title": "Kab kaun sa?",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Kaam",
+          "Chuno"
+        ],
+        "rows": [
+          [
+            "Chat chhupani hai",
+            "encryption"
+          ],
+          [
+            "Password rakhna",
+            "khaas password hash"
+          ],
+          [
+            "File badli toh nahi?",
+            "hashing"
+          ],
+          [
+            "Backup ki file",
+            "encryption"
+          ]
+        ]
+      },
+      "caption": "Aam galti: password ko encrypt karke rakhna. Chaabi chori toh saare password khule."
+    },
+    {
+      "title": "Hash ki khaas baatein",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "ruler"
+            ],
+            "join": "",
+            "text": "Kitna bhi bada data, lambai wahi"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Wahi data, hamesha wahi hash"
+          },
+          {
+            "icons": [
+              "shuffle"
+            ],
+            "join": "",
+            "text": "Ek akshar badla, sab badla"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Do tarah ki chaabi",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Symmetric",
+            "icon": "key",
+            "lines": [
+              "ek hi chaabi, tez",
+              "AES"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Public key",
+            "icon": "people",
+            "lines": [
+              "khula taala, chhupi chaabi",
+              "RSA, elliptic curve"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Asli apps dono milate hain: public key se chaabi tay karo, phir tez wali se data."
+    },
+    {
+      "title": "Salt kya hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person",
+              "person"
+            ],
+            "join": "arrow",
+            "text": "Do log, ek hi password"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Bina salt: hash bhi same"
+          },
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "Salt: har ek ka alag random"
+          }
+        ]
+      },
+      "caption": "Salt chhupana zaroori nahi. Uska kaam hai har hash ko alag banana, taaki pehle se bani list kaam na aaye."
+    },
+    {
+      "title": "Password ke liye sahi hash",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "SHA-256 akela",
+            "icon": "no",
+            "lines": [
+              "bahut tez hai",
+              "chor arabon koshish kare"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Argon2, scrypt, bcrypt",
+            "icon": "yes",
+            "lines": [
+              "jaan-boojh kar dheeme",
+              "salt andar hi hota hai"
+            ],
+            "good": 1
+          }
+        ]
+      },
+      "caption": "Asli app mein password ke liye inhi teen mein se ek ki library lo. Khud ka tareeka mat banao."
+    },
+    {
+      "title": "HTTPS vs HTTP",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "HTTP",
+            "icon": "mail",
+            "lines": [
+              "postcard: sab padh sakein",
+              "raaste mein badal sakta hai"
+            ],
+            "good": -1
+          },
+          {
+            "title": "HTTPS",
+            "icon": "lock",
+            "lines": [
+              "band lifafa",
+              "badla toh pata chalega"
+            ],
+            "good": 1
+          }
+        ]
+      },
+      "caption": "HTTPS = HTTP + TLS. TLS hi taala lagata hai."
+    },
+    {
+      "title": "HTTPS kaise judta hai",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Browser: namaste",
+          "Server: mera certificate",
+          "Browser jaanchta hai",
+          "Chaabi tay hui",
+          "Ab sab encrypted"
+        ]
+      }
+    },
+    {
+      "title": "HTTPS hai, toh kya pakka?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Matlab hai",
+            "icon": "yes",
+            "lines": [
+              "raasta surakshit",
+              "domain ka certificate sahi"
+            ],
+            "good": 1
+          },
+          {
+            "title": "Matlab nahi",
+            "icon": "warning",
+            "lines": [
+              "website imaandaar hai",
+              "dukaandaar asli hai"
+            ],
+            "good": -1
+          }
+        ]
+      },
+      "caption": "Aam galti: HTTPS dekh kar har site par bharosa. Thag bhi HTTPS lagate hain. Pata dhyan se padho. Naye Chrome mein taale ka nishaan nahi dikhta."
+    },
+    {
+      "title": "End-to-end Encryption",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "phone",
+              "lock"
+            ],
+            "join": "arrow",
+            "text": "Tumhare phone par band hua"
+          },
+          {
+            "icons": [
+              "machine",
+              "hidden"
+            ],
+            "join": "arrow",
+            "text": "Server ne sirf kachra dekha"
+          },
+          {
+            "icons": [
+              "phone",
+              "key"
+            ],
+            "join": "arrow",
+            "text": "Dost ke phone par khula"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "WhatsApp aur Signal ki chats aisi hoti hain."
+    },
+    {
+      "title": "HTTPS vs End-to-end",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Sawaal",
+          "HTTPS",
+          "End-to-end"
+        ],
+        "rows": [
+          [
+            "Raaste mein chor padhe?",
+            "nahi",
+            "nahi"
+          ],
+          [
+            "Company ka server padhe?",
+            "haan",
+            "nahi"
+          ]
+        ],
+        "mark": 1
+      },
+      "caption": "Kisne kisko kab message kiya, yeh aksar phir bhi dikhta hai. Aur phone hi chori ho toh taala kaam nahi aata."
+    },
+    {
+      "title": "Taala yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "lock",
+        "say": "Taala khul jaata hai, mixer nahi khulta; namak alag toh swaad alag!",
+        "parts": [
+          [
+            "taala",
+            "encryption: chaabi se wapas"
+          ],
+          [
+            "mixer",
+            "hashing: wapas nahi"
+          ],
+          [
+            "namak",
+            "salt: har hash alag"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Password database mein kaise rakhein?",
+      "options": [
+        "Argon2 ya bcrypt jaise dheeme hash se",
+        "SHA-256 se, kyunki woh sabse tez hota hai",
+        "Encrypt karke, chaabi usi table mein rakh kar"
+      ],
+      "why": "Dheema hash chor ki koshishon ko mehnga bana deta hai."
+    },
+    {
+      "text": "Browser mein HTTPS ka matlab?",
+      "options": [
+        "Browser se server tak data encrypted hai",
+        "Website ka maalik pakka imaandaar insaan hai",
+        "Website par virus aa hi nahi sakta"
+      ],
+      "why": "Nakli dukaan bhi HTTPS laga sakti hai. Pata dhyan se dekho."
+    },
+    {
+      "text": "Salt ka kaam kya hai?",
+      "options": [
+        "Same password ke hash bhi alag banana",
+        "Hash ko wapas password mein badalna",
+        "Password ko chhota karke jagah bachana"
+      ],
+      "why": "Isse pehle se bani hash ki list bekaar ho jaati hai."
+    },
+    {
+      "text": "End-to-end encryption mein chat kaun padh sakta hai?",
+      "options": [
+        "Sirf bhejne aur paane wale",
+        "Company ke server bhi",
+        "Beech ka har router aur ISP bhi"
+      ],
+      "why": "Chaabi sirf dono phone ke paas hoti hai."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Hash aur salt",
+      "text": "Sirf samajhne ke liye. Asli password ke liye bcrypt, argon2 ya scrypt ki library hi lo.",
+      "code": "import hashlib, random\nrandom.seed(1)\n\ndef h(text):\n    return hashlib.sha256(text.encode()).hexdigest()[:16]\n\nprint(\"chai :\", h(\"chai\"))\nprint(\"chai :\", h(\"chai\"), \"(wahi)\")\nprint(\"chai!:\", h(\"chai!\"), \"(sab badla)\")\n\nprint(\"Asha aur Ravi, dono ka password: cricket\")\nprint(\"bina salt:\", h(\"cricket\"), h(\"cricket\"))\nfor naam in [\"Asha\", \"Ravi\"]:\n    # asli app mein salt secrets.token_hex() se aata hai\n    salt = f\"{random.getrandbits(32):08x}\"\n    print(naam, \"salt\", salt, \"->\", h(salt + \"cricket\"))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Khule mein chaabi tay karo",
+      "text": "Diffie-Hellman ka khilauna: server sab dekhta hai, phir bhi chaabi nahi jaanta. Chhote numbers, asli mein mat lagana.",
+      "code": "import hashlib\np, g = 97, 5                       # sabko pata\nasha_secret, ravi_secret = 36, 58  # kisi ko nahi batate\n\nA = pow(g, asha_secret, p)\nB = pow(g, ravi_secret, p)\nprint(\"Server ne dekha:\", A, B)\n\nchaabi_asha = pow(B, asha_secret, p)\nchaabi_ravi = pow(A, ravi_secret, p)\nprint(\"Dono ki chaabi same?\", chaabi_asha == chaabi_ravi)\n\ndef taala(data, chaabi):           # XOR: dobara lagao toh khul jaaye\n    k = hashlib.sha256(str(chaabi).encode()).digest()\n    return bytes(d ^ k[i % 32] for i, d in enumerate(data))\n\nband = taala(b\"kal milte hain\", chaabi_asha)\nprint(\"Server ko dikha:\", band.hex())\nprint(\"Ravi ne khola  :\", taala(band, chaabi_ravi).decode())"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Meena ne apna public number 40 bheja. Tumhara secret 13 hai (p = 101, g = 2). Dono ki saanjhi chaabi answer mein rakho.",
+    "code": "p, g = 101, 2\nmera_secret = 13\nmeena_public = 40\n\nanswer = pow(g, mera_secret, p)\nprint(answer)",
+    "watch": "answer",
+    "solution": "p, g = 101, 2\nmera_secret = 13\nmeena_public = 40\n\nanswer = pow(meena_public, mera_secret, p)\nprint(answer)",
+    "hints": [
+      "Abhi jo nikla woh tumhara public number hai, jo sabko bhejte ho. Saanjhi chaabi mein saamne wale ka number bhi chahiye.",
+      "Saamne wale ke public number par apna secret lagao: `pow(___, mera_secret, p)`."
+    ],
+    "success": "Meena apne secret se yahi number nikaalegi, bina tumhara secret jaane.",
+    "tolerance": 0.5,
+    "answer": 99
+  }
+}

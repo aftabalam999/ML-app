@@ -221,6 +221,155 @@
           ]
         }
       ]
+    },
+    {
+      "id": "pytorch",
+      "title": "PyTorch aur Deep Learning",
+      "text": "Neural network khud banao aur sikhao: tensor se lekar CNN, LSTM, Transformer aur Generative AI tak.",
+      "sections": [
+        {
+          "title": "PyTorch ki neev",
+          "lessons": [
+            "torch-kya-hai",
+            "torch-tensor",
+            "torch-shape",
+            "torch-autograd"
+          ]
+        },
+        {
+          "title": "Model banao aur sikhao",
+          "lessons": [
+            "torch-nn-module",
+            "torch-loss",
+            "torch-optimizer",
+            "torch-training",
+            "torch-dataloader"
+          ]
+        },
+        {
+          "title": "Photo ke network",
+          "lessons": [
+            "torch-cnn",
+            "torch-cnn-train",
+            "torch-transfer"
+          ]
+        },
+        {
+          "title": "Shabdon ke network",
+          "lessons": [
+            "torch-rnn",
+            "torch-lstm",
+            "torch-attention",
+            "torch-genai"
+          ]
+        },
+        {
+          "title": "PyTorch project aur revision",
+          "lessons": [
+            "project-caption",
+            "torch-revision"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aiengineer",
+      "title": "AI Engineer",
+      "text": "ChatGPT jaise AI andar se: LLM, RAG, agents, awaaz ka AI, aur AI ko surakshit aur sahi rakhna.",
+      "sections": [
+        {
+          "title": "AI ka naksha",
+          "lessons": [
+            "ai-ml-dl",
+            "ai-llm",
+            "ai-nlp"
+          ]
+        },
+        {
+          "title": "LLM se app banao",
+          "lessons": [
+            "ai-semantic-search",
+            "ai-rag",
+            "ai-prompt",
+            "ai-evaluation",
+            "ai-agents"
+          ]
+        },
+        {
+          "title": "Photo, shabd aur speed",
+          "lessons": [
+            "ai-transformer-multimodal",
+            "ai-inference"
+          ]
+        },
+        {
+          "title": "Awaaz ka AI",
+          "lessons": [
+            "ai-speech",
+            "ai-voice-live",
+            "ai-voice-ethics"
+          ]
+        },
+        {
+          "title": "Zimmedaar AI aur revision",
+          "lessons": [
+            "ai-responsible",
+            "ai-revision"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "software",
+      "title": "Software Engineer",
+      "text": "Model ko asli app banane ke liye: API, database, cache, Docker, security, testing aur career ka naksha.",
+      "sections": [
+        {
+          "title": "Backend",
+          "lessons": [
+            "sw-api",
+            "sw-async",
+            "sw-architecture"
+          ]
+        },
+        {
+          "title": "Data aur speed",
+          "lessons": [
+            "sw-database",
+            "sw-cache-index",
+            "sw-traffic"
+          ]
+        },
+        {
+          "title": "Duniya tak pahunchana",
+          "lessons": [
+            "sw-cicd",
+            "sw-docker-cloud",
+            "sw-scaling",
+            "sw-reliability"
+          ]
+        },
+        {
+          "title": "Sahi aur surakshit",
+          "lessons": [
+            "sw-testing",
+            "sw-crypto",
+            "sw-auth",
+            "sw-websecurity"
+          ]
+        },
+        {
+          "title": "Neev aur career",
+          "lessons": [
+            "sw-memory-oop",
+            "sw-roadmap"
+          ]
+        }
+      ]
     }
+  ],
+  "decks": [
+    "interview",
+    "errors"
   ]
 }

@@ -1,0 +1,390 @@
+{
+  "id": 611,
+  "title": "Testing aur asli wajah dhoondhna",
+  "cards": [
+    {
+      "title": "Test kyun?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "tea"
+            ],
+            "join": "",
+            "text": "Halwai pehle khud chakhta hai"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Bina chakhe: grahak ko pata chalta"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Test: galti pehle tumhe dikhe"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Unit Testing",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "puzzle"
+            ],
+            "join": "",
+            "text": "Ek chhota tukda, akela"
+          },
+          {
+            "icons": [
+              "bolt"
+            ],
+            "join": "",
+            "text": "Bahut tez chalta hai"
+          },
+          {
+            "icons": [
+              "target"
+            ],
+            "join": "",
+            "text": "Toota toh pata kahan toota"
+          }
+        ]
+      },
+      "caption": "Unit test = ek function ki jaanch. Jaise sirf bulb jaancho, poora ghar nahi."
+    },
+    {
+      "title": "Integration Testing",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "bulb",
+              "bolt"
+            ],
+            "join": "plus",
+            "text": "Bulb aur switch saath mein"
+          },
+          {
+            "icons": [
+              "link"
+            ],
+            "join": "",
+            "text": "Tukdon ka jod sahi hai?"
+          },
+          {
+            "icons": [
+              "clock"
+            ],
+            "join": "",
+            "text": "Unit se thoda dheema"
+          }
+        ]
+      },
+      "caption": "Aksar galti tukdon mein nahi, unke beech hoti hai."
+    },
+    {
+      "title": "End-to-end Testing",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "App kholo",
+          "Login karo",
+          "Chai order karo",
+          "Order dikha?"
+        ]
+      },
+      "caption": "Poora safar, user ki tarah. Short mein E2E."
+    },
+    {
+      "title": "Unit vs Integration vs End-to-end",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Test",
+          "Jaanche",
+          "Kitne"
+        ],
+        "rows": [
+          [
+            "Unit",
+            "ek function",
+            "sabse zyada"
+          ],
+          [
+            "Integration",
+            "tukdon ka jod",
+            "kuch"
+          ],
+          [
+            "End-to-end",
+            "poora safar",
+            "thode, zaroori"
+          ]
+        ],
+        "mark": 0
+      },
+      "caption": "Aam galti: sab E2E banana. Dheeme hote hain aur kabhi bina wajah fail hote hain."
+    },
+    {
+      "title": "Test likhna",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "def test_chhoot():",
+            "naam test_ se shuru"
+          ],
+          [
+            "    mila = chhoot(200, 10)",
+            "function chalao"
+          ],
+          [
+            "    assert mila == 180",
+            "jawab milao"
+          ]
+        ]
+      },
+      "caption": "pytest jaisa tool computer par aise saare tests khud dhoondh kar chalata hai."
+    },
+    {
+      "title": "Performance Testing",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Sirf ausat",
+            "icon": "warning",
+            "lines": [
+              "ek dheema user chhup gaya"
+            ],
+            "good": -1
+          },
+          {
+            "title": "p95 dekho",
+            "icon": "chart",
+            "lines": [
+              "100 mein 95 isse tez",
+              "dheeme users bhi dikhe"
+            ],
+            "good": 1
+          }
+        ]
+      },
+      "caption": "Kitna tez, kitni bheed tak. Aam galti: ek baar chala kar bol dena ki tez hai."
+    },
+    {
+      "title": "Debugging ki aadat",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Galti dobara karwao",
+          "Error poora padho",
+          "Jagah aadhi karo",
+          "Ek cheez badlo",
+          "Test jodo"
+        ]
+      }
+    },
+    {
+      "title": "Aadhi-aadhi karke pakdo",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "commits",
+            "cells": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8"
+            ],
+            "tops": [
+              "theek",
+              "",
+              "",
+              "theek",
+              "theek",
+              "bug",
+              "",
+              "bug"
+            ],
+            "mark": 5
+          }
+        ]
+      },
+      "caption": "Beech wala jaancho, aadha hatao. Git mein yeh kaam git bisect karta hai."
+    },
+    {
+      "title": "Root Cause Analysis: 5 baar kyun",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "App band. Kyun? Memory bhar gayi"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Kyun? List khaali nahi hui"
+          },
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "Kyun? Limit rakhi hi nahi thi"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Limit lagao, test jodo"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "5 pakka number nahi. Tab tak poocho jab tak asli wajah na mile."
+    },
+    {
+      "title": "Lakshan ya jad?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Lakshan dabaya",
+            "icon": "sick",
+            "lines": [
+              "server restart kar diya",
+              "kal phir band hoga"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Jad theek ki",
+            "icon": "doctor",
+            "lines": [
+              "limit lagayi",
+              "dobara nahi hoga"
+            ],
+            "good": 1
+          }
+        ]
+      },
+      "caption": "Aam galti: insaan ko dosh dena. Poocho ki system ne galti hone kaise di."
+    },
+    {
+      "title": "Testing yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "doctor",
+        "say": "Bulb jaancho, taar jaancho, poora ghar jaancho; bujhe toh kyun, kyun, kyun!",
+        "parts": [
+          [
+            "bulb",
+            "unit test"
+          ],
+          [
+            "taar",
+            "integration test"
+          ],
+          [
+            "poora ghar",
+            "end-to-end test"
+          ],
+          [
+            "kyun",
+            "root cause analysis"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Do functions alag-alag sahi hain, saath mein galat. Kaun sa test pakdega?",
+      "options": [
+        "Integration test",
+        "Akela unit test",
+        "Spelling wala test"
+      ],
+      "why": "Galti unke jod mein hai, jaise ek rupaye deta hai aur doosra paise samajhta hai."
+    },
+    {
+      "text": "Sabse zyada kaun se test rakhte hain?",
+      "options": [
+        "Unit, kyunki tez aur chhote hain",
+        "End-to-end, kyunki poora app chalta hai",
+        "Koi bhi nahi, kyunki user khud bata dega"
+      ],
+      "why": "Poore safar wale test thode rakho, sabse zaroori raaston ke liye."
+    },
+    {
+      "text": "Server roz band hota hai. Root cause analysis kya karega?",
+      "options": [
+        "Band hone ki asli wajah dhoondhega",
+        "Roz subah khud server ko restart karega",
+        "Server ka naam badal kar dekhega"
+      ],
+      "why": "Restart lakshan dabata hai, wajah wahin rehti hai."
+    },
+    {
+      "text": "p95 = 400 ms ka matlab?",
+      "options": [
+        "95% requests 400 ms ya kam mein",
+        "95 requests mein kul 400 ms lage",
+        "Har request theek 400 ms leti hai"
+      ],
+      "why": "Bache 5% isse bhi dheeme hain."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Unit hara, integration laal",
+      "text": "Dono function akele sahi hain. Saath aate hi 100 guna galti.",
+      "code": "def cart_ka_kul(items):           # rupaye deta hai\n    return sum(items)\n\ndef payment(paise):               # paise maangta hai\n    return f\"{paise / 100:.2f} rupaye kate\"\n\ndef jaancho(naam, mila, chahiye):\n    print(\"hara\" if mila == chahiye else \"LAAL\", \"|\", naam, \"|\", mila)\n\njaancho(\"unit cart   \", cart_ka_kul([12, 30]), 42)\njaancho(\"unit payment\", payment(4200), \"42.00 rupaye kate\")\nkul = cart_ka_kul([12, 30])\njaancho(\"integration \", payment(kul), \"42.00 rupaye kate\")\njaancho(\"theek kiya  \", payment(kul * 100), \"42.00 rupaye kate\")"
+    },
+    {
+      "id": "c2",
+      "title": "2. Aadhi-aadhi karke bug pakdo",
+      "text": "64 commits mein kahin bug aaya. Ek-ek dekhne ki zaroorat nahi.",
+      "code": "BUG_AAYA = 41      # humein pata nahi, sirf test ko pata hai\n\ndef test(commit):\n    return commit < BUG_AAYA\n\ntheek, kharab, baar = 0, 64, 0\nwhile kharab - theek > 1:\n    beech = (theek + kharab) // 2\n    baar += 1\n    if test(beech):\n        theek = beech\n    else:\n        kharab = beech\n    print(f\"{baar}. commit {beech}: {'theek' if test(beech) else 'bug hai'}\")\nprint(\"Bug commit\", kharab, \"mein aaya,\", baar, \"test lage\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Class ka ausat ajeeb kam aa raha hai. None matlab bachcha gair-haazir tha. Asli wajah theek karo: sirf jinhone exam diya unka ausat answer mein rakho.",
+    "code": "marks = [72, None, 64, None, 83]\ndiye = [m or 0 for m in marks]\nanswer = sum(diye) / len(diye)\nprint(answer)",
+    "watch": "answer",
+    "solution": "marks = [72, None, 64, None, 83]\ndiye = [m for m in marks if m is not None]\nanswer = sum(diye) / len(diye)\nprint(answer)",
+    "hints": [
+      "Ausat ka formula theek hai. Peeche jao: gair-haazir bachche list mein kya ban kar ghuse?",
+      "None ko 0 mat banao, bahar rakho: `[m for m in marks if m ___ None]`."
+    ],
+    "success": "219 / 3 = 73. Jad data mein thi, formula mein nahi.",
+    "tolerance": 0.05,
+    "answer": 73
+  }
+}

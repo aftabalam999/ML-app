@@ -1,0 +1,377 @@
+{
+  "id": 453,
+  "title": "Shape badalna aur jodna",
+  "cards": [
+    {
+      "title": "Wahi 6 ande, alag tray",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "box"
+            ],
+            "join": "",
+            "text": "2 x 3 ki tray"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "ande wahi, tray badli"
+          },
+          {
+            "icons": [
+              "box"
+            ],
+            "join": "",
+            "text": "3 x 2 ki tray"
+          }
+        ]
+      }
+    },
+    {
+      "title": "reshape: naya aakaar",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "(2, 3)",
+            "icon": "table",
+            "lines": [
+              "1 2 3",
+              "4 5 6"
+            ],
+            "good": 0
+          },
+          {
+            "title": "(3, 2)",
+            "icon": "table",
+            "lines": [
+              "1 2",
+              "3 4",
+              "5 6"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Kul numbers wahi rehne chahiye: 2 x 3 = 3 x 2 = 6."
+    },
+    {
+      "title": "view ya reshape?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "view",
+            "icon": "eye",
+            "lines": [
+              "wahi memory, naya nazariya",
+              "tez",
+              "numbers lagataar (contiguous)"
+            ],
+            "good": 0
+          },
+          {
+            "title": "reshape",
+            "icon": "settings",
+            "lines": [
+              "zaroorat ho toh copy",
+              "hamesha chalta hai"
+            ],
+            "good": 1
+          }
+        ]
+      },
+      "caption": "Confusion ho toh reshape."
+    },
+    {
+      "title": "flatten: sab ek line mein",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "table",
+              "list"
+            ],
+            "join": "arrow",
+            "text": "2 x 3 ki table → 6 ki line"
+          },
+          {
+            "icons": [
+              "eye",
+              "list"
+            ],
+            "join": "arrow",
+            "text": "28 x 28 photo → 784 ki line"
+          }
+        ]
+      }
+    },
+    {
+      "title": "unsqueeze aur squeeze",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "unsqueeze(0)",
+            "icon": "box",
+            "lines": [
+              "(3, 4) → (1, 3, 4)",
+              "bahar naya dabba"
+            ],
+            "good": 0
+          },
+          {
+            "title": "squeeze()",
+            "icon": "scissors",
+            "lines": [
+              "(1, 3, 4) → (3, 4)",
+              "size 1 wale dabbe hatao"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Ek photo bhejni ho",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "eye"
+            ],
+            "join": "",
+            "text": "Photo: (3, 32, 32)"
+          },
+          {
+            "icons": [
+              "box"
+            ],
+            "join": "",
+            "text": "Model packet maangta hai"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "unsqueeze(0): (1, 3, 32, 32)"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "cat: chipka do",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "a",
+            "cells": [
+              "1",
+              "2",
+              "3"
+            ]
+          },
+          {
+            "name": "b",
+            "cells": [
+              "4",
+              "5",
+              "6"
+            ]
+          },
+          {
+            "name": "cat",
+            "cells": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6"
+            ]
+          }
+        ]
+      },
+      "caption": "Shape (6,). Naya dimension nahi bana."
+    },
+    {
+      "title": "stack: upar-neeche rakho",
+      "figure": {
+        "type": "heat",
+        "headers": [
+          "0",
+          "1",
+          "2"
+        ],
+        "rows": [
+          {
+            "name": "a",
+            "values": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "name": "b",
+            "values": [
+              4,
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      "caption": "Shape (2, 3). Naya dimension bana."
+    },
+    {
+      "title": "Ek nazar mein",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Code",
+          "(2, 3, 4) se"
+        ],
+        "rows": [
+          [
+            "t.reshape(6, 4)",
+            "(6, 4)"
+          ],
+          [
+            "t.flatten()",
+            "(24,)"
+          ],
+          [
+            "t.unsqueeze(0)",
+            "(1, 2, 3, 4)"
+          ],
+          [
+            "t.reshape(-1, 4)",
+            "(6, 4)"
+          ]
+        ],
+        "mark": 1
+      },
+      "caption": "-1 ka matlab: yeh number tum khud nikaal lo."
+    },
+    {
+      "title": "Code",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "t.reshape(6, 4)",
+            "6 row, 4 column"
+          ],
+          [
+            "torch.cat([a, b])",
+            "chipkao"
+          ],
+          [
+            "torch.stack([a, b])",
+            "naya dabba banakar jodo"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Jodna yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "layers",
+        "say": "cat chipkaaye, stack sajaaye!",
+        "parts": [
+          [
+            "cat",
+            "lambi qataar, dimension wahi"
+          ],
+          [
+            "stack",
+            "ek ke upar ek, naya dimension"
+          ],
+          [
+            "reshape",
+            "ande wahi, tray nayi"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "(2, 3) wala tensor kis shape mein badal sakta hai?",
+      "options": [
+        "(6, 1)",
+        "(4, 2)",
+        "(3, 3)"
+      ],
+      "why": "Kul 6 numbers hain, aur 6 x 1 = 6."
+    },
+    {
+      "text": "(3,) wale do tensors ko stack karo toh shape?",
+      "options": [
+        "(2, 3)",
+        "(6,)",
+        "(3, 3)"
+      ],
+      "why": "stack naya dimension banata hai. cat se (6,) milta."
+    },
+    {
+      "text": "(4, 5) ko flatten karo toh kitne numbers ki line?",
+      "options": [
+        "20",
+        "9",
+        "5"
+      ],
+      "why": "4 x 5.",
+      "check": "4 * 5"
+    },
+    {
+      "text": "view kab mana kar deta hai?",
+      "options": [
+        "Jab numbers memory mein lagataar na hon",
+        "Jab tensor mein minus wale number bhi hon",
+        "Jab tensor mein sirf 0 aur 1 hi hon"
+      ],
+      "why": "Jaise .T ke baad. Tab reshape use karo."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Aakaar badlo",
+      "text": "Numbers wahi, dabba naya.",
+      "code": "import torch\n\nt = torch.arange(24).reshape(2, 3, 4)\nprint(\"reshape:\", t.reshape(6, 4).shape)\nprint(\"flatten:\", t.flatten().shape)\nprint(\"unsqueeze:\", t.unsqueeze(0).shape)\nprint(\"squeeze:\", t.unsqueeze(0).squeeze().shape)"
+    },
+    {
+      "id": "c2",
+      "title": "2. cat aur stack",
+      "text": "Dono ka shape dekho.",
+      "code": "a = torch.tensor([1, 2, 3])\nb = torch.tensor([4, 5, 6])\nprint(\"cat:\", torch.cat([a, b]), torch.cat([a, b]).shape)\nprint(\"stack:\", torch.stack([a, b]), torch.stack([a, b]).shape)"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Teen din ka taapmaan alag tensors mein hai. Inhe aise jodo ki har din ek row bane, phir har row ka ausat nikaalkar sabse garam din ka ausat answer mein rakho.",
+    "code": "import torch\n\nsom = torch.tensor([20.0, 30.0])\nmangal = torch.tensor([24.0, 36.0])\nbudh = torch.tensor([22.0, 32.0])\n\nhafta = torch.cat([som, mangal, budh])\nanswer = hafta.mean()\nprint(hafta.shape, answer)",
+    "watch": "answer",
+    "solution": "import torch\n\nsom = torch.tensor([20.0, 30.0])\nmangal = torch.tensor([24.0, 36.0])\nbudh = torch.tensor([22.0, 32.0])\n\nhafta = torch.stack([som, mangal, budh])\nanswer = hafta.mean(dim=1).max()\nprint(hafta.shape, answer)",
+    "hints": [
+      "Har din ko apni row chahiye, yaani naya dimension. Ausat har row ka alag chahiye, poore dabbe ka nahi.",
+      "`cat` ki jagah naya dimension banane wala `___`. Phir `mean(dim=1)` har row ka ausat dega, aur uske aage sabse bada chunne wala `.___()`."
+    ],
+    "success": "Mangal: (24 + 36) / 2 = 30 degree.",
+    "tolerance": 0.1,
+    "answer": 30
+  }
+}

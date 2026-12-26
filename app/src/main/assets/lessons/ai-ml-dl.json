@@ -1,0 +1,416 @@
+{
+  "id": 501,
+  "title": "AI, ML aur Deep Learning",
+  "cards": [
+    {
+      "title": "Teen dabbe, ek ke andar ek",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "robot"
+            ],
+            "join": "",
+            "text": "AI: machine jo samajhdaari ka kaam kare"
+          },
+          {
+            "icons": [
+              "chart"
+            ],
+            "join": "",
+            "text": "ML: AI ka hissa, data se seekhta hai"
+          },
+          {
+            "icons": [
+              "brain"
+            ],
+            "join": "",
+            "text": "Deep Learning: ML ka hissa, bada network"
+          }
+        ]
+      },
+      "caption": "Artificial Intelligence > Machine Learning > Deep Learning."
+    },
+    {
+      "title": "AI vs ML",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "AI bina ML ke",
+            "icon": "list",
+            "lines": [
+              "insaan ne niyam likhe",
+              "agar yeh, toh woh"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Machine Learning",
+            "icon": "chart",
+            "lines": [
+              "udaharan dikhao",
+              "niyam khud nikaale"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Purane chess program mein niyam likhe hote the. Woh bhi AI hai, par ML nahi."
+    },
+    {
+      "title": "Machine Learning vs Deep Learning",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Sawaal",
+          "Aam ML",
+          "Deep Learning"
+        ],
+        "rows": [
+          [
+            "Data",
+            "table, kam bhi chalega",
+            "photo, awaaz, text; bahut"
+          ],
+          [
+            "Features",
+            "aksar insaan chunta hai",
+            "network khud dhoondhta hai"
+          ],
+          [
+            "Machine",
+            "aam computer",
+            "aksar GPU"
+          ],
+          [
+            "Samjhana",
+            "aasaan",
+            "mushkil"
+          ]
+        ],
+        "mark": 0
+      }
+    },
+    {
+      "title": "Kab kya chuno",
+      "figure": {
+        "type": "tree",
+        "root": {
+          "text": "Niyam saaf likh sakte ho?",
+          "yes": {
+            "text": "Seedha code likho"
+          },
+          "no": {
+            "text": "Data table mein hai?",
+            "yes": {
+              "text": "Aam ML se shuru karo"
+            },
+            "no": {
+              "text": "Deep Learning dekho"
+            }
+          }
+        }
+      },
+      "caption": "Aam galti: chhote kaam par bhi sabse bada model lagana."
+    },
+    {
+      "title": "Neural Network",
+      "figure": {
+        "type": "network",
+        "layers": [
+          3,
+          4,
+          2
+        ],
+        "names": [
+          "andar aata data",
+          "beech ki layers",
+          "jawab"
+        ]
+      },
+      "caption": "Har line ek weight hai. Seekhna matlab weights ko thoda-thoda badalna."
+    },
+    {
+      "title": "Supervised vs Unsupervised",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Supervised",
+            "icon": "teacher",
+            "lines": [
+              "sawaal ke saath jawab",
+              "daam batao, spam pakdo"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Unsupervised",
+            "icon": "group",
+            "lines": [
+              "sirf data, jawab nahi",
+              "milte-julte group banao"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Reinforcement Learning",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "robot"
+            ],
+            "join": "",
+            "text": "Kuch karke dekho"
+          },
+          {
+            "icons": [
+              "gift",
+              "warning"
+            ],
+            "join": "not",
+            "text": "Inaam ya saza mili"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Agli baar behtar chaal"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Jaise cycle seekhna: girke, sambhalke."
+    },
+    {
+      "title": "Overfitting vs Underfitting",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Kya hua",
+          "Purane sawaal",
+          "Naye sawaal"
+        ],
+        "rows": [
+          [
+            "Underfitting",
+            "galat",
+            "galat"
+          ],
+          [
+            "Theek model",
+            "sahi",
+            "sahi"
+          ],
+          [
+            "Overfitting",
+            "bilkul sahi",
+            "galat"
+          ]
+        ],
+        "mark": 1
+      },
+      "caption": "Overfitting: guide rat li. Underfitting: padha hi nahi."
+    },
+    {
+      "title": "Galti ka graph",
+      "figure": {
+        "type": "lines",
+        "x": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "curves": [
+          {
+            "name": "purana data",
+            "y": [
+              9,
+              6,
+              4,
+              2.5,
+              1.2,
+              0.3
+            ]
+          },
+          {
+            "name": "naya data",
+            "y": [
+              9.5,
+              6.8,
+              4.8,
+              4.6,
+              6.5,
+              9
+            ]
+          }
+        ],
+        "marks": [
+          [
+            4,
+            4.6
+          ]
+        ],
+        "xLabel": "model kitna uljha",
+        "yLabel": "galti"
+      },
+      "caption": "Namoona. Baayein underfitting, daayein overfitting, beech mein sahi jagah."
+    },
+    {
+      "title": "Ilaaj",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Overfitting ho toh",
+            "icon": "scissors",
+            "lines": [
+              "aur data lao",
+              "model saral karo"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Underfitting ho toh",
+            "icon": "up",
+            "lines": [
+              "model bada karo",
+              "behtar features do"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Poora kahan seekhein",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Is app ka track",
+          "Kya milega"
+        ],
+        "rows": [
+          [
+            "Supervised Learning",
+            "regression, trees, overfitting"
+          ],
+          [
+            "Unsupervised Learning",
+            "clustering, PCA"
+          ],
+          [
+            "Reinforcement Learning",
+            "inaam se seekhna"
+          ],
+          [
+            "PyTorch aur Deep Learning",
+            "network, CNN, Transformer"
+          ]
+        ],
+        "mark": 0
+      },
+      "caption": "Yeh card sirf yaad dilane ke liye hai. Gehraai un tracks mein hai."
+    },
+    {
+      "title": "Teeno yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "layers",
+        "say": "Bada dabba AI, beech mein ML, sabse andar DL!",
+        "parts": [
+          [
+            "AI",
+            "samajhdaar kaam, kisi bhi tareeke se"
+          ],
+          [
+            "ML",
+            "data se seekha"
+          ],
+          [
+            "DL",
+            "kai layer wale network se seekha"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Kaunsi baat sahi hai?",
+      "options": [
+        "ML, AI ka ek hissa hai",
+        "AI, ML ka ek hissa hai",
+        "AI aur ML ek hi cheez hain"
+      ],
+      "why": "AI bada dabba hai. Uske andar ML, uske andar Deep Learning."
+    },
+    {
+      "text": "Niyam insaan ne likhe, data se kuch nahi seekha. Yeh kya hai?",
+      "options": [
+        "AI, par ML nahi",
+        "Deep Learning ka model",
+        "Unsupervised learning"
+      ],
+      "why": "Niyam wali machine bhi AI kehlaati hai, par usne seekha kuch nahi."
+    },
+    {
+      "text": "Purane data par sab sahi, naye par bahut galtiyan?",
+      "options": [
+        "Overfitting",
+        "Underfitting",
+        "Reinforcement"
+      ],
+      "why": "Usne data rat liya, pattern nahi samjha."
+    },
+    {
+      "text": "Grahakon ke group banane hain, par koi jawab diya nahi hai. Kya chuno?",
+      "options": [
+        "Unsupervised learning",
+        "Supervised learning",
+        "Reinforcement learning"
+      ],
+      "why": "Jawab nahi hain, aur inaam bhi nahi. Bas milte-julte group."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Niyam likho ya seekho",
+      "text": "Ek niyam humne socha, doosra data se nikla.",
+      "code": "links = [0, 1, 1, 2, 3, 4, 5, 6]        # mail mein kitne link\nspam  = [0, 0, 0, 0, 1, 1, 1, 1]\n\ndef sahi(had):\n    return sum((l > had) == bool(s) for l, s in zip(links, spam))\n\nprint(\"Humara andaaza (4 se zyada link):\", sahi(4), \"/ 8 sahi\")\n\nhad = max(range(7), key=sahi)           # data se seekho\nprint(\"Data se seekhi had:\", had)\nprint(\"Seekha hua niyam:\", sahi(had), \"/ 8 sahi\")"
+    },
+    {
+      "id": "c2",
+      "title": "2. Ratna ya samajhna",
+      "text": "Degree badhao: purane data ki galti ghatti jaati hai. Naye ki pehle ghatti hai, phir bahut badhti hai.",
+      "code": "import numpy as np\nrng = np.random.default_rng(3)\nx = np.linspace(-1, 1, 12)\nnx = np.linspace(-0.95, 0.95, 40)\nasli = lambda t: np.sin(3 * t)\ny = asli(x) + rng.normal(0, 0.25, 12)\nny = asli(nx) + rng.normal(0, 0.25, 40)\n\nfor degree in (0, 3, 11):\n    p = np.polyfit(x, y, degree)\n    purana = np.mean((np.polyval(p, x) - y) ** 2)\n    naya = np.mean((np.polyval(p, nx) - ny) ** 2)\n    print(f\"degree {degree:2}: purana {purana:.3f}  naya {naya:.3f}\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "5 models ki galti di hai: purane data par aur naye data par. Jo model asli duniya mein sabse accha chalega usse chuno, aur naye data par uski galti answer mein rakho.",
+    "code": "purana = [30, 18, 11, 5, 1]\nnaya   = [33, 21, 14, 19, 38]\n\nbest = purana.index(min(purana))\nanswer = naya[best]\nprint(\"Model\", best, \"galti\", answer)",
+    "watch": "answer",
+    "solution": "purana = [30, 18, 11, 5, 1]\nnaya   = [33, 21, 14, 19, 38]\n\nbest = naya.index(min(naya))\nanswer = naya[best]\nprint(\"Model\", best, \"galti\", answer)",
+    "hints": [
+      "Jisne guide rat li, woh purane sawaalon mein sabse aage hoga. Kya usi ko chunna chahiye?",
+      "Sabse chhoti galti doosri list mein dhoondo: `best = ___.index(min(___))`."
+    ],
+    "success": "Model 2 chuna. Aakhri model ne purana data rat liya tha: yahi overfitting hai.",
+    "tolerance": 0.5,
+    "answer": 14
+  }
+}

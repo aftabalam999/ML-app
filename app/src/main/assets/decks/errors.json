@@ -1,0 +1,2406 @@
+{
+ "id": "errors",
+ "title": "Error guide",
+ "text": "Error dushman nahi, ishaara hai. Naam dhoondho, wajah samjho, theek karo.",
+ "groups": [
+  {
+   "title": "Programming errors",
+   "cards": [
+    {
+     "id": 8001,
+     "title": "SyntaxError",
+     "icon": "text",
+     "lines": [
+      [
+       "Kya hai",
+       "Code Python ke likhne ke niyam se nahi likha, isliye program shuru hi nahi hota."
+      ],
+      [
+       "Kyun aata hai",
+       "Colon, bracket ya quote chhoot gaya, ya koi shabd galat jagah aa gaya."
+      ],
+      [
+       "Kaise pehchano",
+       "Error line number aur ^ nishaan dikhata hai. Asli chook kabhi ek line upar hoti hai."
+      ],
+      [
+       "Kaise theek karo",
+       "Us line aur upar wali line mein colon, bracket aur quote jodi mein milao."
+      ]
+     ],
+     "code": "x = 7\nif x > 5 print(x)   # SyntaxError\nif x > 5: print(x)"
+    },
+    {
+     "id": 8002,
+     "title": "Runtime Error",
+     "icon": "warning",
+     "lines": [
+      [
+       "Kya hai",
+       "Code sahi likha hai, par chalte-chalte kisi line par ruk jaata hai."
+      ],
+      [
+       "Kyun aata hai",
+       "Chalte waqt aisi value aayi jo kaam nahi kar sakti, jaise 0 se bhaag."
+      ],
+      [
+       "Kaise pehchano",
+       "Python asli naam batata hai: ZeroDivisionError, ValueError, ya seedha RuntimeError."
+      ],
+      [
+       "Kaise theek karo",
+       "Traceback ki aakhri line padho, phir us value ko pehle jaancho ya try/except lagao."
+      ]
+     ],
+     "code": "log = 0\nprint(100 / log)   # ZeroDivisionError\nif log: print(100 / log)\nelse: print(\"koi nahi aaya\")"
+    },
+    {
+     "id": 8003,
+     "title": "Logical Error",
+     "icon": "question",
+     "lines": [
+      [
+       "Kya hai",
+       "Program chalta hai, koi error nahi aata, par jawab galat hota hai."
+      ],
+      [
+       "Kyun aata hai",
+       "Formula, condition ya kram galat socha, jaise bracket bhoolna."
+      ],
+      [
+       "Kaise pehchano",
+       "Chhota example haath se karo aur program ke jawab se milao."
+      ],
+      [
+       "Kaise theek karo",
+       "Beech ki values print karo, aur jawab pata ho aise test likho."
+      ]
+     ],
+     "code": "a, b = 10, 20\nprint(a + b / 2)     # 20.0 galat ausat\nprint((a + b) / 2)   # 15.0 sahi ausat"
+    },
+    {
+     "id": 8004,
+     "title": "TypeError",
+     "icon": "puzzle",
+     "lines": [
+      [
+       "Kya hai",
+       "Galat type par kaam karwaya, jaise text mein number jodna."
+      ],
+      [
+       "Kyun aata hai",
+       "input() hamesha text deta hai, ya function ko galat type ya ginti ki cheezein mili."
+      ],
+      [
+       "Kaise pehchano",
+       "Message mein types likhe hote hain, jaise \"str\" aur \"int\". type(x) se jaancho."
+      ],
+      [
+       "Kaise theek karo",
+       "Pehle sahi type mein badlo: int(), float() ya str()."
+      ]
+     ],
+     "code": "umar = 20\nprint(\"Umar: \" + umar)   # TypeError\nprint(\"Umar: \" + str(umar))"
+    },
+    {
+     "id": 8005,
+     "title": "ReferenceError (JavaScript)",
+     "icon": "link",
+     "lines": [
+      [
+       "Kya hai",
+       "JavaScript mein aisa naam use kiya jo bana hi nahi. Python mein iska naam NameError hai."
+      ],
+      [
+       "Kyun aata hai",
+       "Variable banaya nahi, spelling galat hai, ya let/const banne se pehle use kiya."
+      ],
+      [
+       "Kaise pehchano",
+       "Browser console mein \"x is not defined\" dikhta hai. Python bhi aisa hi likhta hai."
+      ],
+      [
+       "Kaise theek karo",
+       "Use karne se pehle variable banao aur spelling milao."
+      ]
+     ],
+     "code": "console.log(skor)    // ReferenceError\nlet score = 10\nconsole.log(score)"
+    },
+    {
+     "id": 8006,
+     "title": "NameError",
+     "icon": "label",
+     "lines": [
+      [
+       "Kya hai",
+       "Python ko yeh naam mila hi nahi."
+      ],
+      [
+       "Kyun aata hai",
+       "Spelling galat, variable baad mein bana, ya text ke quotes bhool gaye."
+      ],
+      [
+       "Kaise pehchano",
+       "Message mein naam likha hota hai: name 'totl' is not defined."
+      ],
+      [
+       "Kaise theek karo",
+       "Spelling theek karo. Function ke andar UnboundLocalError aaye toh value pehle do."
+      ]
+     ],
+     "code": "total = 50\nprint(totl)   # NameError\nprint(total)"
+    },
+    {
+     "id": 8007,
+     "title": "AttributeError",
+     "icon": "search",
+     "lines": [
+      [
+       "Kya hai",
+       "Is cheez ke paas woh method ya property hai hi nahi."
+      ],
+      [
+       "Kyun aata hai",
+       "Type kuch aur nikla (aksar None), ya method ka naam galat hai."
+      ],
+      [
+       "Kaise pehchano",
+       "Message padho: 'tuple' object has no attribute 'append'. Pehle type dekho."
+      ],
+      [
+       "Kaise theek karo",
+       "type(x) aur dir(x) dekho, phir sahi type ya sahi method lo."
+      ]
+     ],
+     "code": "x = (3, 1)\nx.append(2)   # AttributeError\nx = list(x)\nx.append(2)"
+    },
+    {
+     "id": 8008,
+     "title": "IndexError",
+     "icon": "number",
+     "lines": [
+      [
+       "Kya hai",
+       "List mein us jagah kuch hai hi nahi."
+      ],
+      [
+       "Kyun aata hai",
+       "Ginti 0 se shuru hoti hai: 2 cheezon ki list mein aakhri index 1 hai."
+      ],
+      [
+       "Kaise pehchano",
+       "Message: list index out of range. len(list) aur index dono print karo."
+      ],
+      [
+       "Kaise theek karo",
+       "Aakhri ke liye [-1] lo, aur loop seedha list par chalao."
+      ]
+     ],
+     "code": "phal = [\"aam\", \"seb\"]\nprint(phal[2])   # IndexError\nprint(phal[-1])"
+    },
+    {
+     "id": 8009,
+     "title": "KeyError",
+     "icon": "key",
+     "lines": [
+      [
+       "Kya hai",
+       "Dictionary mein woh key hai hi nahi."
+      ],
+      [
+       "Kyun aata hai",
+       "Spelling ya capital letter alag hai, ya woh naam kabhi daala nahi."
+      ],
+      [
+       "Kaise pehchano",
+       "Error mein wahi key likhi aati hai. print(d.keys()) se milao."
+      ],
+      [
+       "Kaise theek karo",
+       "d.get(key, default) lo, ya pehle \"if key in d\" se jaancho."
+      ]
+     ],
+     "code": "marks = {\"Ravi\": 40}\nprint(marks[\"Asha\"])   # KeyError\nprint(marks.get(\"Asha\", 0))"
+    },
+    {
+     "id": 8010,
+     "title": "ImportError",
+     "icon": "box",
+     "lines": [
+      [
+       "Kya hai",
+       "Library mili, par usmein se woh cheez nahi nikli."
+      ],
+      [
+       "Kyun aata hai",
+       "Naam galat hai, version alag hai, ya do files ek doosre ko import kar rahi hain."
+      ],
+      [
+       "Kaise pehchano",
+       "Message: cannot import name 'squareroot' from 'math'."
+      ],
+      [
+       "Kaise theek karo",
+       "Docs mein sahi naam dekho, aur apni file ka naam library jaisa mat rakho."
+      ]
+     ],
+     "code": "from math import squareroot   # ImportError\nfrom math import sqrt\nprint(sqrt(9))"
+    },
+    {
+     "id": 8011,
+     "title": "ModuleNotFoundError",
+     "icon": "empty",
+     "lines": [
+      [
+       "Kya hai",
+       "Python ko us naam ki library mili hi nahi. Yeh ImportError ka ek roop hai."
+      ],
+      [
+       "Kyun aata hai",
+       "Library install nahi hai, doosre environment mein hai, ya spelling galat hai."
+      ],
+      [
+       "Kaise pehchano",
+       "Message mein naam dekho: No module named 'maths'."
+      ],
+      [
+       "Kaise theek karo",
+       "Spelling milao, phir usi Python mein daalo: python -m pip install naam."
+      ]
+     ],
+     "code": "import maths   # ModuleNotFoundError\nimport math\nprint(math.sqrt(9))"
+    },
+    {
+     "id": 8012,
+     "title": "RecursionError",
+     "icon": "repeat",
+     "lines": [
+      [
+       "Kya hai",
+       "Function khud ko itni baar bulata raha ki Python ne rok diya."
+      ],
+      [
+       "Kyun aata hai",
+       "Rukne ki shart nahi hai, ya woh shart kabhi poori nahi hoti."
+      ],
+      [
+       "Kaise pehchano",
+       "Message: maximum recursion depth exceeded. Traceback mein wahi line baar-baar."
+      ],
+      [
+       "Kaise theek karo",
+       "Rukne ki shart (base case) lagao, ya loop se likho."
+      ]
+     ],
+     "code": "def f(n): return f(n - 1)\nf(5)   # RecursionError\ndef f(n): return 0 if n == 0 else f(n - 1)\nprint(f(5))"
+    },
+    {
+     "id": 8013,
+     "title": "MemoryError",
+     "icon": "bag",
+     "lines": [
+      [
+       "Kya hai",
+       "Program ne itni memory maangi jitni mil nahi sakti."
+      ],
+      [
+       "Kyun aata hai",
+       "Poora bada data ek saath list ya array mein rakh liya."
+      ],
+      [
+       "Kaise pehchano",
+       "MemoryError dikhta hai, ya system program ko bina message band kar deta hai."
+      ],
+      [
+       "Kaise theek karo",
+       "Data tukdon mein padho, generator ya range lo, chhota dtype chuno."
+      ]
+     ],
+     "code": "n = [0] * 10**15   # MemoryError\nn = range(10**15)\nprint(n[5])"
+    },
+    {
+     "id": 8014,
+     "title": "OverflowError",
+     "icon": "up",
+     "lines": [
+      [
+       "Kya hai",
+       "Number itna bada ho gaya ki uske dabbe mein nahi aata."
+      ],
+      [
+       "Kyun aata hai",
+       "Python mein yeh float ke hisaab mein aata hai; int apne aap bada ho jaata hai."
+      ],
+      [
+       "Kaise pehchano",
+       "Message: math range error. NumPy mein error nahi, inf ya ulta number dikhta hai."
+      ],
+      [
+       "Kaise theek karo",
+       "Log mein hisaab karo ya value par had lagao; NumPy mein bada dtype lo."
+      ]
+     ],
+     "code": "import math\nprint(math.exp(1000))   # OverflowError\nprint(math.exp(min(1000, 700)))"
+    },
+    {
+     "id": 8015,
+     "title": "Null Pointer Error (Java)",
+     "icon": "hidden",
+     "lines": [
+      [
+       "Kya hai",
+       "Khaali cheez (null) se kaam karwaya. Python mein khaali None hai: AttributeError ya TypeError."
+      ],
+      [
+       "Kyun aata hai",
+       "Function ne None lautaya, jaise return likhna bhool gaye ya data mila nahi."
+      ],
+      [
+       "Kaise pehchano",
+       "Python message mein 'NoneType' dikhta hai. Java mein NullPointerException."
+      ],
+      [
+       "Kaise theek karo",
+       "Use karne se pehle \"if x is not None\" jaancho, aur None aaya kahan se woh dhoondho."
+      ]
+     ],
+     "code": "naam = None\nprint(naam.upper())   # AttributeError\nif naam is not None: print(naam.upper())\nelse: print(\"naam khaali hai\")"
+    }
+   ]
+  },
+  {
+   "title": "HTTP aur API errors",
+   "cards": [
+    {
+     "id": 8016,
+     "title": "400 Bad Request",
+     "icon": "mail",
+     "lines": [
+      [
+       "Kya hai",
+       "Client ki galti: server request ko samajh nahi paaya."
+      ],
+      [
+       "Kyun aata hai",
+       "JSON toota hua hai, zaroori field nahi hai, ya URL ka hissa galat hai."
+      ],
+      [
+       "Kaise pehchano",
+       "Response ka body padho, aksar galat field ka naam wahin likha hota hai."
+      ],
+      [
+       "Kaise theek karo",
+       "Request theek karke bhejo. Wahi request dobara bhejne se fayda nahi."
+      ]
+     ],
+     "lesson": "sw-api"
+    },
+    {
+     "id": 8017,
+     "title": "401 Unauthorized",
+     "icon": "key",
+     "lines": [
+      [
+       "Kya hai",
+       "Client ki taraf: server nahi jaanta ki tum kaun ho. Login ya token chahiye."
+      ],
+      [
+       "Kyun aata hai",
+       "Token bheja nahi, galat hai, ya uska samay khatam ho gaya."
+      ],
+      [
+       "Kaise pehchano",
+       "Authorization header dekho: token hai? \"Bearer \" sahi likha hai?"
+      ],
+      [
+       "Kaise theek karo",
+       "Naya token lo ya dobara login karo, phir retry. Purane token se retry bekaar."
+      ]
+     ],
+     "lesson": "sw-api"
+    },
+    {
+     "id": 8018,
+     "title": "403 Forbidden",
+     "icon": "lock",
+     "lines": [
+      [
+       "Kya hai",
+       "Client ki taraf: server ne request samjhi, par is kaam ki ijazat nahi di."
+      ],
+      [
+       "Kyun aata hai",
+       "Tumhare role ya key ko us cheez ka haq nahi, ya server ne rok lagayi hai."
+      ],
+      [
+       "Kaise pehchano",
+       "Login sahi hai phir bhi mana ho raha hai: yahi 401 se farak hai."
+      ],
+      [
+       "Kaise theek karo",
+       "Owner se sahi permission lo. Retry se kuch nahi badlega."
+      ]
+     ],
+     "lesson": "sw-api"
+    },
+    {
+     "id": 8019,
+     "title": "404 Not Found",
+     "icon": "search",
+     "lines": [
+      [
+       "Kya hai",
+       "Client ki taraf: is URL par server ko kuch nahi mila."
+      ],
+      [
+       "Kyun aata hai",
+       "URL ki spelling ya id galat hai, ya cheez hata di gayi hai."
+      ],
+      [
+       "Kaise pehchano",
+       "Poora URL aur method print karke docs se milao."
+      ],
+      [
+       "Kaise theek karo",
+       "URL ya id theek karo. Retry tabhi jab cheez abhi-abhi ban rahi ho."
+      ]
+     ],
+     "lesson": "sw-api"
+    },
+    {
+     "id": 8020,
+     "title": "405 Method Not Allowed",
+     "icon": "fork",
+     "lines": [
+      [
+       "Kya hai",
+       "Client ki galti: URL sahi hai, par yeh method (GET, POST...) wahan nahi chalta."
+      ],
+      [
+       "Kyun aata hai",
+       "POST wali jagah GET bheja, jaise browser mein seedha link khol diya."
+      ],
+      [
+       "Kaise pehchano",
+       "Response ka Allow header batata hai ki kaun se method chalte hain."
+      ],
+      [
+       "Kaise theek karo",
+       "Docs se sahi method lagao. Wahi request retry mat karo."
+      ]
+     ],
+     "lesson": "sw-api"
+    },
+    {
+     "id": 8021,
+     "title": "408 Request Timeout",
+     "icon": "clock",
+     "lines": [
+      [
+       "Kya hai",
+       "Client ki taraf: server request poori aane ka intezaar karte-karte thak gaya."
+      ],
+      [
+       "Kyun aata hai",
+       "Internet dheema hai, ya bahut badi file dheere-dheere ja rahi hai."
+      ],
+      [
+       "Kaise pehchano",
+       "504 se farak: yahan request hi poori nahi pahunchi."
+      ],
+      [
+       "Kaise theek karo",
+       "Network dekho, data chhota karo, phir retry karna theek hai."
+      ]
+     ],
+     "lesson": "sw-api"
+    },
+    {
+     "id": 8022,
+     "title": "409 Conflict",
+     "icon": "people",
+     "lines": [
+      [
+       "Kya hai",
+       "Client ki request server ki abhi ki haalat se takra rahi hai."
+      ],
+      [
+       "Kyun aata hai",
+       "Wahi email pehle se bana hai, ya kisi aur ne record tumse pehle badal diya."
+      ],
+      [
+       "Kaise pehchano",
+       "Body mein dekho ki kis cheez se takraav hai."
+      ],
+      [
+       "Kaise theek karo",
+       "Nayi haalat laakar badlav milao, phir bhejo. Seedha retry phir takrayega."
+      ]
+     ],
+     "lesson": "sw-api"
+    },
+    {
+     "id": 8023,
+     "title": "415 Unsupported Media Type",
+     "icon": "label",
+     "lines": [
+      [
+       "Kya hai",
+       "Client ki galti: data aise format mein bheja jo server nahi leta."
+      ],
+      [
+       "Kyun aata hai",
+       "JSON bheja par Content-Type header galat ya gayab hai, ya XML bhej diya."
+      ],
+      [
+       "Kaise pehchano",
+       "Request ka Content-Type header docs se milao."
+      ],
+      [
+       "Kaise theek karo",
+       "application/json jaisa sahi header lagao. requests mein json= yeh khud karta hai."
+      ]
+     ],
+     "lesson": "sw-api"
+    },
+    {
+     "id": 8024,
+     "title": "422 Unprocessable Entity",
+     "icon": "note",
+     "lines": [
+      [
+       "Kya hai",
+       "Client ki galti: format sahi hai, par andar ki values niyam nahi maanti."
+      ],
+      [
+       "Kyun aata hai",
+       "Umar -5 bheji, ya email field mein email nahi hai. FastAPI mein aam hai."
+      ],
+      [
+       "Kaise pehchano",
+       "Body mein har galat field aur wajah likhi hoti hai."
+      ],
+      [
+       "Kaise theek karo",
+       "Values theek karo, phir bhejo. Bina badle retry bekaar hai."
+      ]
+     ],
+     "lesson": "sw-api"
+    },
+    {
+     "id": 8025,
+     "title": "429 Too Many Requests",
+     "icon": "speed",
+     "lines": [
+      [
+       "Kya hai",
+       "Client ne thode samay mein had se zyada requests bheji."
+      ],
+      [
+       "Kyun aata hai",
+       "Loop bina ruke chal raha hai, ya plan ki had poori ho gayi."
+      ],
+      [
+       "Kaise pehchano",
+       "Retry-After header dekho: woh batata hai kitna rukna hai."
+      ],
+      [
+       "Kaise theek karo",
+       "Ruko, phir retry karo, har baar zyada rukkar. Jawab cache karo."
+      ]
+     ],
+     "lesson": "sw-traffic"
+    },
+    {
+     "id": 8026,
+     "title": "500 Internal Server Error",
+     "icon": "warning",
+     "lines": [
+      [
+       "Kya hai",
+       "Server ki galti: uske code mein kuch toota aur usne aam sa error de diya."
+      ],
+      [
+       "Kyun aata hai",
+       "Aksar server par koi exception pakda nahi gaya, kabhi tumhare ajeeb input se."
+      ],
+      [
+       "Kaise pehchano",
+       "Client ko wajah nahi dikhti. Server ka log aur stack trace dekho."
+      ],
+      [
+       "Kaise theek karo",
+       "Server ka bug theek karo. Client ek-do baar retry kare; payment jaise kaam mein sambhalkar."
+      ]
+     ],
+     "lesson": "sw-api"
+    },
+    {
+     "id": 8027,
+     "title": "501 Not Implemented",
+     "icon": "hammer",
+     "lines": [
+      [
+       "Kya hai",
+       "Server ki taraf: yeh suvidha ya method usmein bani hi nahi."
+      ],
+      [
+       "Kyun aata hai",
+       "Server us HTTP method ko kisi bhi URL par nahi jaanta."
+      ],
+      [
+       "Kaise pehchano",
+       "405 se farak: wahan method sirf us URL par mana hai, yahan server mein hai hi nahi."
+      ],
+      [
+       "Kaise theek karo",
+       "Doosra tareeka lo ya server mein banao. Retry se kuch nahi hoga."
+      ]
+     ],
+     "lesson": "sw-api"
+    },
+    {
+     "id": 8028,
+     "title": "502 Bad Gateway",
+     "icon": "link",
+     "lines": [
+      [
+       "Kya hai",
+       "Server ki taraf: beech wale server ko peeche wale se kharab jawab mila."
+      ],
+      [
+       "Kyun aata hai",
+       "Peeche wala app band ho gaya, crash hua, ya galat port par hai."
+      ],
+      [
+       "Kaise pehchano",
+       "Proxy (jaise Nginx) aur app, dono ke log dekho."
+      ],
+      [
+       "Kaise theek karo",
+       "App ko chalu karo aur port milao. Client GET ko thoda rukkar retry kare; payment jaise kaam mein pehle jaanche."
+      ]
+     ],
+     "lesson": "sw-api"
+    },
+    {
+     "id": 8029,
+     "title": "503 Service Unavailable",
+     "icon": "tortoise",
+     "lines": [
+      [
+       "Kya hai",
+       "Server ki taraf: abhi kaam nahi le sakta, aam taur par thodi der ke liye."
+      ],
+      [
+       "Kyun aata hai",
+       "Load zyada hai ya maintenance chal rahi hai."
+      ],
+      [
+       "Kaise pehchano",
+       "Status page aur Retry-After header dekho."
+      ],
+      [
+       "Kaise theek karo",
+       "Thoda rukkar retry karo. Server par: capacity badhao ya load kam karo."
+      ]
+     ],
+     "lesson": "sw-api"
+    },
+    {
+     "id": 8030,
+     "title": "504 Gateway Timeout",
+     "icon": "clock",
+     "lines": [
+      [
+       "Kya hai",
+       "Server ki taraf: beech wale server ko peeche wale ka jawab samay par nahi mila."
+      ],
+      [
+       "Kyun aata hai",
+       "Dheemi database query, lamba kaam, ya band padi service."
+      ],
+      [
+       "Kaise pehchano",
+       "Dekho kaun sa kadam sabse zyada samay le raha hai."
+      ],
+      [
+       "Kaise theek karo",
+       "Query tez karo, lamba kaam background mein daalo. Client GET ko rukkar retry kare; payment jaisa kaam ho toh pehle jaanche ki ho toh nahi gaya."
+      ]
+     ],
+     "lesson": "sw-api"
+    }
+   ]
+  },
+  {
+   "title": "Backend aur database errors",
+   "cards": [
+    {
+     "id": 8031,
+     "title": "Database Connection Error",
+     "icon": "table",
+     "lines": [
+      [
+       "Kya hai",
+       "App database se jud hi nahi paaya."
+      ],
+      [
+       "Kyun aata hai",
+       "Host, port, naam ya password galat, database band, ya connection ki had poori."
+      ],
+      [
+       "Kaise pehchano",
+       "Usi machine se database client se jud kar dekho, aur error ka asli text padho."
+      ],
+      [
+       "Kaise theek karo",
+       "Settings theek karo, database chalu karo, aur connection pool istemaal karo."
+      ]
+     ]
+    },
+    {
+     "id": 8032,
+     "title": "Authentication Error",
+     "icon": "key",
+     "lines": [
+      [
+       "Kya hai",
+       "Pehchaan saabit nahi hui: \"tum kaun ho?\" ka jawab galat hai."
+      ],
+      [
+       "Kyun aata hai",
+       "Password ya token galat hai, ya token ka samay nikal gaya."
+      ],
+      [
+       "Kaise pehchano",
+       "API mein aksar 401 aata hai. Token ki expiry dekho."
+      ],
+      [
+       "Kaise theek karo",
+       "Dobara login karo ya token naya karo. Password code mein mat likho."
+      ]
+     ],
+     "lesson": "sw-auth"
+    },
+    {
+     "id": 8033,
+     "title": "Authorization Error",
+     "icon": "lock",
+     "lines": [
+      [
+       "Kya hai",
+       "Pehchaan sahi hai, par is kaam ka haq nahi hai."
+      ],
+      [
+       "Kyun aata hai",
+       "User ka role chhota hai, ya permission ka niyam galat likha hai."
+      ],
+      [
+       "Kaise pehchano",
+       "API mein aksar 403 aata hai. User ka role aur niyam milao."
+      ],
+      [
+       "Kaise theek karo",
+       "Sirf zaroori permission do. Sabko admin banana ilaaj nahi hai."
+      ]
+     ],
+     "lesson": "sw-auth"
+    },
+    {
+     "id": 8034,
+     "title": "Connection Refused",
+     "icon": "door",
+     "lines": [
+      [
+       "Kya hai",
+       "Machine mili, par us port par koi sunne wala nahi hai."
+      ],
+      [
+       "Kyun aata hai",
+       "Server chalu nahi hai, port galat hai, ya firewall ne mana kiya."
+      ],
+      [
+       "Kaise pehchano",
+       "Jawab turant aata hai. Python mein ConnectionRefusedError."
+      ],
+      [
+       "Kaise theek karo",
+       "Server chalao aur port milao. Docker mein localhost ka matlab wahi container hai."
+      ]
+     ],
+     "code": "import socket\ns = socket.socket()\ns.connect((\"127.0.0.1\", 1))   # ConnectionRefusedError\ns.close()"
+    },
+    {
+     "id": 8035,
+     "title": "Connection Timeout",
+     "icon": "tortoise",
+     "lines": [
+      [
+       "Kya hai",
+       "Judne ki koshish ki, par tay samay mein koi jawab nahi aaya."
+      ],
+      [
+       "Kyun aata hai",
+       "Galat IP, firewall chup-chaap rok raha hai, ya network bahut dheema hai."
+      ],
+      [
+       "Kaise pehchano",
+       "Refused turant mana karta hai, timeout der tak latka kar fail hota hai."
+      ],
+      [
+       "Kaise theek karo",
+       "Address aur firewall dekho, timeout hamesha set karo, phir thoda rukkar retry."
+      ]
+     ]
+    },
+    {
+     "id": 8036,
+     "title": "Deadlock Error",
+     "icon": "lock",
+     "lines": [
+      [
+       "Kya hai",
+       "Do kaam ek doosre ka lock chhootne ka intezaar karte hain, dono ruk jaate hain."
+      ],
+      [
+       "Kyun aata hai",
+       "Ek ne A phir B lock kiya, doosre ne B phir A."
+      ],
+      [
+       "Kaise pehchano",
+       "Database ek transaction ko deadlock error dekar rad kar deta hai. Log dekho."
+      ],
+      [
+       "Kaise theek karo",
+       "Sab jagah lock ek hi kram mein lo, transaction chhoti rakho, rad hui ko retry karo."
+      ]
+     ]
+    },
+    {
+     "id": 8037,
+     "title": "Duplicate Key Error",
+     "icon": "group",
+     "lines": [
+      [
+       "Kya hai",
+       "Unique column mein wahi value dobara daalne ki koshish."
+      ],
+      [
+       "Kyun aata hai",
+       "Wahi id ya email pehle se hai, ya ek request do baar chal gayi."
+      ],
+      [
+       "Kaise pehchano",
+       "Error mein constraint ka naam hota hai. Python sqlite3 mein IntegrityError."
+      ],
+      [
+       "Kaise theek karo",
+       "Pehle se ho toh update karo (upsert) ya user ko batao. Unique niyam mat hatao."
+      ]
+     ],
+     "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE s(id UNIQUE)\")\ndb.execute(\"INSERT INTO s VALUES (1)\")\ndb.execute(\"INSERT INTO s VALUES (1)\")   # IntegrityError\ndb.execute(\"INSERT OR IGNORE INTO s VALUES (1)\")"
+    },
+    {
+     "id": 8038,
+     "title": "Foreign Key Constraint Error",
+     "icon": "link",
+     "lines": [
+      [
+       "Kya hai",
+       "Aisi row se jodna chaha jo doosri table mein hai hi nahi, ya judi row ko mitana chaha."
+      ],
+      [
+       "Kyun aata hai",
+       "Order mein customer 99 likha, par customer 99 bana hi nahi."
+      ],
+      [
+       "Kaise pehchano",
+       "Postgres aur MySQL constraint aur table ka naam batate hain, SQLite nahi. Us id ko parent table mein dhoondho."
+      ],
+      [
+       "Kaise theek karo",
+       "Pehle parent banao, phir child. Mitate waqt pehle child ka faisla karo."
+      ]
+     ]
+    },
+    {
+     "id": 8039,
+     "title": "Transaction Error",
+     "icon": "repeat",
+     "lines": [
+      [
+       "Kya hai",
+       "Kai kadam ka ek kaam beech mein fail hua, isliye sab wapas hona chahiye."
+      ],
+      [
+       "Kyun aata hai",
+       "Koi query toot gayi, commit bhool gaye, ya do transaction takra gayi."
+      ],
+      [
+       "Kaise pehchano",
+       "Log mein pehla error dhoondho. Uske baad wale aksar usi ka asar hote hain."
+      ],
+      [
+       "Kaise theek karo",
+       "Fail par rollback, sab sahi ho toh commit. Python mein \"with\" se likho."
+      ]
+     ],
+     "lesson": "sw-database"
+    },
+    {
+     "id": 8040,
+     "title": "Migration Error",
+     "icon": "stairs",
+     "lines": [
+      [
+       "Kya hai",
+       "Database ka dhaancha badalne wali script fail ho gayi."
+      ],
+      [
+       "Kyun aata hai",
+       "Script galat kram mein chali, purana data naye niyam mein nahi baitha."
+      ],
+      [
+       "Kaise pehchano",
+       "Dekho kaun si migration tak ho chuka hai aur kis line par ruki."
+      ],
+      [
+       "Kaise theek karo",
+       "Backup lo, copy par try karo, chhote kadam mein badlo."
+      ]
+     ]
+    },
+    {
+     "id": 8041,
+     "title": "Serialization Error",
+     "icon": "box",
+     "lines": [
+      [
+       "Kya hai",
+       "Object ko JSON jaise format mein badalna, ya wapas laana, fail hua."
+      ],
+      [
+       "Kyun aata hai",
+       "Date, set ya apni class ko JSON nahi jaanta."
+      ],
+      [
+       "Kaise pehchano",
+       "Python mein TypeError: Object of type date is not JSON serializable."
+      ],
+      [
+       "Kaise theek karo",
+       "Pehle str, list ya dict mein badlo, ya json.dumps mein default= do."
+      ]
+     ],
+     "code": "import json, datetime\nd = {\"din\": datetime.date(2026, 1, 5)}\njson.dumps(d)   # TypeError\nprint(json.dumps(d, default=str))"
+    },
+    {
+     "id": 8042,
+     "title": "Validation Error",
+     "icon": "exam",
+     "lines": [
+      [
+       "Kya hai",
+       "Aaya hua data tay niyam par khara nahi utra."
+      ],
+      [
+       "Kyun aata hai",
+       "Khaali field, galat type, ya had se bahar ki value."
+      ],
+      [
+       "Kaise pehchano",
+       "Error mein field ka naam dekho. API mein aksar 400 ya 422."
+      ],
+      [
+       "Kaise theek karo",
+       "Server par hamesha jaancho aur saaf message do. Sirf frontend ki jaanch kaafi nahi."
+      ]
+     ],
+     "code": "umar = \"bees\"\nint(umar)   # ValueError\nif umar.isdigit(): print(int(umar))\nelse: print(\"Umar number mein likho\")"
+    },
+    {
+     "id": 8043,
+     "title": "CORS Error (server ki taraf)",
+     "icon": "gate",
+     "lines": [
+      [
+       "Kya hai",
+       "Server ne apne jawab mein us website ko ijazat wala header nahi diya."
+      ],
+      [
+       "Kyun aata hai",
+       "Access-Control-Allow-Origin nahi lagaya, ya OPTIONS wali pehli request ka jawab nahi."
+      ],
+      [
+       "Kaise pehchano",
+       "curl se chalta hai par browser mein nahi: header server par gayab hai."
+      ],
+      [
+       "Kaise theek karo",
+       "Server mein CORS middleware lagao aur sirf apni website ke naam likho."
+      ]
+     ]
+    },
+    {
+     "id": 8044,
+     "title": "SSL Certificate Error",
+     "icon": "lock",
+     "lines": [
+      [
+       "Kya hai",
+       "Site ka certificate bharose layak saabit nahi hua, isliye secure connection ruka."
+      ],
+      [
+       "Kyun aata hai",
+       "Certificate ki date nikal gayi, naam alag hai, ya beech ka certificate gayab hai."
+      ],
+      [
+       "Kaise pehchano",
+       "Browser mein certificate ki date aur naam dekho. Apni ghadi bhi dekho."
+      ],
+      [
+       "Kaise theek karo",
+       "Certificate naya karo aur poori chain lagao. verify=False asli ilaaj nahi hai."
+      ]
+     ]
+    },
+    {
+     "id": 8045,
+     "title": "Payload Too Large (413)",
+     "icon": "bag",
+     "lines": [
+      [
+       "Kya hai",
+       "Client ne had se bada data bheja, server ne lene se mana kiya."
+      ],
+      [
+       "Kyun aata hai",
+       "Badi photo ya file, ya Nginx aur app ki chhoti had."
+      ],
+      [
+       "Kaise pehchano",
+       "Status 413 dekho, phir file ka size aur server ki had milao."
+      ],
+      [
+       "Kaise theek karo",
+       "File chhoti karo ya tukdon mein bhejo, ya had badhao. Seedha retry bekaar."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Frontend aur browser errors",
+   "cards": [
+    {
+     "id": 8046,
+     "title": "CORS Policy Error (browser ki taraf)",
+     "icon": "gate",
+     "lines": [
+      [
+       "Kya hai",
+       "Browser ne doosri site ka jawab tumhare page ke code ko padhne nahi diya."
+      ],
+      [
+       "Kyun aata hai",
+       "Page aur API ka origin alag hai, aur API ne ijazat nahi di."
+      ],
+      [
+       "Kaise pehchano",
+       "Console mein \"blocked by CORS policy\" aur kaun sa header gayab hai, likha hota hai."
+      ],
+      [
+       "Kaise theek karo",
+       "API ke server par ijazat do, ya apne backend ke raaste bulao. Frontend se nahi hatega."
+      ]
+     ]
+    },
+    {
+     "id": 8047,
+     "title": "Failed to Fetch",
+     "icon": "link",
+     "lines": [
+      [
+       "Kya hai",
+       "fetch() ko koi jawab hi nahi mila. Chrome ise TypeError: Failed to fetch likhta hai."
+      ],
+      [
+       "Kyun aata hai",
+       "Internet band, URL galat, server band, CORS, ya https page se http call."
+      ],
+      [
+       "Kaise pehchano",
+       "Network tab mein laal request dekho. 404 ya 500 par yeh nahi aata."
+      ],
+      [
+       "Kaise theek karo",
+       "Wajah theek karo, catch lagao, aur response.ok alag se jaancho."
+      ]
+     ]
+    },
+    {
+     "id": 8048,
+     "title": "Network Error",
+     "icon": "phone",
+     "lines": [
+      [
+       "Kya hai",
+       "Request raaste mein atak gayi, server ka jawab page tak nahi aaya."
+      ],
+      [
+       "Kyun aata hai",
+       "Phone offline hai, DNS fail hua, ya connection beech mein toota."
+      ],
+      [
+       "Kaise pehchano",
+       "Doosri site kholo, aur Network tab mein status khaali hai ya nahi dekho."
+      ],
+      [
+       "Kaise theek karo",
+       "User ko \"dobara koshish\" button do, aur GET ko thoda rukkar retry karo."
+      ]
+     ]
+    },
+    {
+     "id": 8049,
+     "title": "Hydration Error",
+     "icon": "puzzle",
+     "lines": [
+      [
+       "Kya hai",
+       "Server se aaya HTML aur browser mein bana HTML alag nikle."
+      ],
+      [
+       "Kyun aata hai",
+       "Render mein Date.now(), random number ya window use kiya, ya HTML tags galat bithaye."
+      ],
+      [
+       "Kaise pehchano",
+       "React/Next.js console mein hydration mismatch aur alag hissa dikhata hai."
+      ],
+      [
+       "Kaise theek karo",
+       "Pehla render dono jagah same rakho. Browser wali cheez useEffect mein lao."
+      ]
+     ]
+    },
+    {
+     "id": 8050,
+     "title": "React Rendering Error",
+     "icon": "screen",
+     "lines": [
+      [
+       "Kya hai",
+       "Component banate waqt error aaya, isliye screen ka hissa gayab ho gaya."
+      ],
+      [
+       "Kyun aata hai",
+       "undefined par map chalaya, ya object ko seedha JSX mein likh diya."
+      ],
+      [
+       "Kaise pehchano",
+       "Console mein component ka naam aur stack dekho."
+      ],
+      [
+       "Kaise theek karo",
+       "Data aane se pehle ki haalat sambhaalo, aur Error Boundary lagao."
+      ]
+     ]
+    },
+    {
+     "id": 8051,
+     "title": "State Update Error",
+     "icon": "repeat",
+     "lines": [
+      [
+       "Kya hai",
+       "State galat tareeke se badli: screen purani rahi ya render ka chakkar ban gaya."
+      ],
+      [
+       "Kyun aata hai",
+       "State ko seedha badla, ya render ke andar hi setState chala diya."
+      ],
+      [
+       "Kaise pehchano",
+       "\"Too many re-renders\" dikhta hai, ya value ek kadam peeche rehti hai."
+      ],
+      [
+       "Kaise theek karo",
+       "Nayi copy do, purani value se setX(p => p + 1), aur update event mein karo."
+      ]
+     ]
+    },
+    {
+     "id": 8052,
+     "title": "Memory Leak (page mein)",
+     "icon": "bag",
+     "lines": [
+      [
+       "Kya hai",
+       "Page khula rehne par memory badhti jaati hai aur page dheema hota hai."
+      ],
+      [
+       "Kyun aata hai",
+       "Timer, event listener ya socket component hatne ke baad bhi chalta raha."
+      ],
+      [
+       "Kaise pehchano",
+       "DevTools ke Memory tab mein thodi-thodi der ke snapshot milao."
+      ],
+      [
+       "Kaise theek karo",
+       "useEffect ke cleanup mein timer aur listener band karo."
+      ]
+     ]
+    },
+    {
+     "id": 8053,
+     "title": "Unhandled Promise Rejection",
+     "icon": "warning",
+     "lines": [
+      [
+       "Kya hai",
+       "Promise fail hua aur kisi ne us error ko pakda nahi."
+      ],
+      [
+       "Kyun aata hai",
+       "await bina try/catch, ya .then() ke baad .catch() nahi lagaya."
+      ],
+      [
+       "Kaise pehchano",
+       "Console mein \"Uncaught (in promise)\" dikhta hai."
+      ],
+      [
+       "Kaise theek karo",
+       "try/catch ya .catch() lagao aur user ko saaf message dikhao."
+      ]
+     ]
+    },
+    {
+     "id": 8054,
+     "title": "Chunk Load Error",
+     "icon": "puzzle",
+     "lines": [
+      [
+       "Kya hai",
+       "App ka JavaScript ka ek tukda download nahi hua."
+      ],
+      [
+       "Kyun aata hai",
+       "Naya version aane par purani file hat gayi, ya internet toota."
+      ],
+      [
+       "Kaise pehchano",
+       "\"Loading chunk 5 failed\" dikhta hai, aur Network tab mein 404."
+      ],
+      [
+       "Kaise theek karo",
+       "Page ek baar reload karwao, aur purani files kuch din server par rakho."
+      ]
+     ]
+    },
+    {
+     "id": 8055,
+     "title": "MIME Type Error",
+     "icon": "label",
+     "lines": [
+      [
+       "Kya hai",
+       "Browser ko file ka type galat bataya gaya, isliye usne chalane se mana kiya."
+      ],
+      [
+       "Kyun aata hai",
+       "JS file ki jagah 404 wala HTML page aa gaya, ya server ka Content-Type galat hai."
+      ],
+      [
+       "Kaise pehchano",
+       "Network tab mein us file ka Content-Type aur asli content dekho."
+      ],
+      [
+       "Kaise theek karo",
+       "File ka raasta theek karo aur server se sahi type bhejo."
+      ]
+     ]
+    },
+    {
+     "id": 8056,
+     "title": "WebSocket Connection Error",
+     "icon": "wave",
+     "lines": [
+      [
+       "Kya hai",
+       "Lagaataar baat karne wala connection bana nahi, ya toot gaya."
+      ],
+      [
+       "Kyun aata hai",
+       "Server ya proxy WebSocket upgrade nahi karta, ya https page par ws:// likha hai."
+      ],
+      [
+       "Kaise pehchano",
+       "Network tab ke WS hisse mein status 101 aana chahiye. Close code bhi dekho."
+      ],
+      [
+       "Kaise theek karo",
+       "wss:// lo, proxy mein upgrade chalu karo, tootne par rukkar dobara jodo."
+      ]
+     ]
+    },
+    {
+     "id": 8057,
+     "title": "Microphone Permission Error",
+     "icon": "parrot",
+     "lines": [
+      [
+       "Kya hai",
+       "Browser ko mic use karne ki ijazat nahi mili."
+      ],
+      [
+       "Kyun aata hai",
+       "User ne mana kiya, page https par nahi hai, ya phone ki setting band hai."
+      ],
+      [
+       "Kaise pehchano",
+       "Mana ho toh getUserMedia NotAllowedError deta hai, mic na ho toh NotFoundError. https na ho toh navigator.mediaDevices hi nahi milta."
+      ],
+      [
+       "Kaise theek karo",
+       "Button dabne par wajah batakar maango. Mana ho toh setting ka raasta dikhao."
+      ]
+     ]
+    },
+    {
+     "id": 8058,
+     "title": "Audio Playback Error",
+     "icon": "screen",
+     "lines": [
+      [
+       "Kya hai",
+       "Awaaz bajne se pehle hi ruk gayi."
+      ],
+      [
+       "Kyun aata hai",
+       "Browser user ke chhuye bina awaaz nahi chalne deta, ya format support nahi hai."
+      ],
+      [
+       "Kaise pehchano",
+       "play() ka error naam dekho: NotAllowedError ya NotSupportedError."
+      ],
+      [
+       "Kaise theek karo",
+       "Awaaz button dabne par chalao, play() ka catch lagao, MP3 ya AAC rakho."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "AI aur machine learning errors",
+   "cards": [
+    {
+     "id": 8059,
+     "title": "AI Hallucination",
+     "icon": "parrot",
+     "lines": [
+      [
+       "Kya hai",
+       "Model ne bharose se aisi baat boli jo galat ya mangadhant hai."
+      ],
+      [
+       "Kyun aata hai",
+       "Woh agla sambhav token chunta hai, sach ki jaanch khud nahi karta."
+      ],
+      [
+       "Kaise pehchano",
+       "Naam, number aur source ko asli jagah par milao. Link sach mein khulta hai?"
+      ],
+      [
+       "Kaise theek karo",
+       "Sahi document saath do (RAG), source maango, \"pata nahi\" bolne do, zaroori baat jaancho."
+      ]
+     ],
+     "lesson": "ai-evaluation"
+    },
+    {
+     "id": 8060,
+     "title": "Model Loading Error",
+     "icon": "box",
+     "lines": [
+      [
+       "Kya hai",
+       "Save kiya hua model wapas khul nahi raha."
+      ],
+      [
+       "Kyun aata hai",
+       "File ka raasta galat, download adhoora, library ka version ya layers alag."
+      ],
+      [
+       "Kaise pehchano",
+       "FileNotFoundError ho toh raasta, \"Missing key(s) in state_dict\" ho toh layers dekho."
+      ],
+      [
+       "Kaise theek karo",
+       "Raasta aur version milao, wahi architecture banao. Anjaan pickle file mat kholo."
+      ]
+     ],
+     "code": "from pathlib import Path\np = Path(\"model_v1.pkl\")\nopen(p, \"rb\")   # FileNotFoundError\nif p.exists(): open(p, \"rb\")\nelse: print(\"Yahan dekha:\", p.resolve())"
+    },
+    {
+     "id": 8061,
+     "title": "Token Limit Error",
+     "icon": "scissors",
+     "lines": [
+      [
+       "Kya hai",
+       "Tay kiye tokens se zyada maange, ya jawab had par aakar kat gaya."
+      ],
+      [
+       "Kyun aata hai",
+       "max tokens bahut chhota ya model ki had se bada rakha."
+      ],
+      [
+       "Kaise pehchano",
+       "Response mein rukne ki wajah dekho: \"length\" ya \"max_tokens\" matlab jawab kata."
+      ],
+      [
+       "Kaise theek karo",
+       "Had sahi rakho, chhota jawab maango, ya lamba kaam tukdon mein karo."
+      ]
+     ]
+    },
+    {
+     "id": 8062,
+     "title": "Context Length Exceeded",
+     "icon": "book",
+     "lines": [
+      [
+       "Kya hai",
+       "Prompt, purani baatein aur jawab milkar model ki context window se bade ho gaye."
+      ],
+      [
+       "Kyun aata hai",
+       "Poori chat ya lambi PDF har baar bhej di."
+      ],
+      [
+       "Kaise pehchano",
+       "API aam taur par 400 deti hai. Bhejne se pehle tokens gino."
+      ],
+      [
+       "Kaise theek karo",
+       "Purani chat ka saar banao aur sirf kaam ke hisse bhejo. Retry se nahi hoga."
+      ]
+     ]
+    },
+    {
+     "id": 8063,
+     "title": "Rate Limit Error",
+     "icon": "speed",
+     "lines": [
+      [
+       "Kya hai",
+       "AI API ko ek minute ya din mein had se zyada request ya token bheje."
+      ],
+      [
+       "Kyun aata hai",
+       "Bahut saare kaam ek saath chalaye, ya plan ki had chhoti hai."
+      ],
+      [
+       "Kaise pehchano",
+       "Status 429. Message batata hai ki had request ki hai ya token ki."
+      ],
+      [
+       "Kaise theek karo",
+       "Retry-After tak ruko, phir badhte gap se retry. Kaam ko qataar mein lagao."
+      ]
+     ],
+     "lesson": "sw-traffic"
+    },
+    {
+     "id": 8064,
+     "title": "Model Not Found Error",
+     "icon": "search",
+     "lines": [
+      [
+       "Kya hai",
+       "Jis naam ka model maanga woh API ya folder mein nahi mila."
+      ],
+      [
+       "Kyun aata hai",
+       "Naam ki spelling galat, model band ho chuka, ya account ko access nahi."
+      ],
+      [
+       "Kaise pehchano",
+       "Aksar 404 aata hai. Provider ki model list se naam milao."
+      ],
+      [
+       "Kaise theek karo",
+       "Sahi aur chalu model ka naam lo, aur use ek config jagah par rakho."
+      ]
+     ]
+    },
+    {
+     "id": 8065,
+     "title": "Invalid API Key Error",
+     "icon": "key",
+     "lines": [
+      [
+       "Kya hai",
+       "API ne key ko nahi maana, aksar 401."
+      ],
+      [
+       "Kyun aata hai",
+       "Key adhoori copy hui, hata di gayi, ya environment variable khaali hai."
+      ],
+      [
+       "Kaise pehchano",
+       "Key print mat karo. Sirf dekho ki hai ya nahi, aur kitni lambi hai."
+      ],
+      [
+       "Kaise theek karo",
+       "Nayi key lo, environment variable mein rakho. Leak hui key turant band karo."
+      ]
+     ]
+    },
+    {
+     "id": 8066,
+     "title": "Inference Error",
+     "icon": "machine",
+     "lines": [
+      [
+       "Kya hai",
+       "Training theek thi, par prediction ke waqt model toot gaya."
+      ],
+      [
+       "Kyun aata hai",
+       "Input ka shape, type ya preprocessing training jaisa nahi hai."
+      ],
+      [
+       "Kaise pehchano",
+       "Ek training wala example bhejo. Woh chale toh dikkat naye input mein hai."
+      ],
+      [
+       "Kaise theek karo",
+       "Wahi preprocessing lagao, input jaancho, PyTorch mein eval() aur no_grad() lagao."
+      ]
+     ]
+    },
+    {
+     "id": 8067,
+     "title": "CUDA Out of Memory",
+     "icon": "bag",
+     "lines": [
+      [
+       "Kya hai",
+       "GPU ki memory bhar gayi."
+      ],
+      [
+       "Kyun aata hai",
+       "Batch ya photo badi hai, model bada hai, ya purane tensors pakde hue hain."
+      ],
+      [
+       "Kaise pehchano",
+       "\"CUDA out of memory\" dikhta hai. nvidia-smi se dekho kaun kitni le raha hai."
+      ],
+      [
+       "Kaise theek karo",
+       "Batch chhota karo, mixed precision lo, no_grad lagao, loss ko .item() se jodo."
+      ]
+     ]
+    },
+    {
+     "id": 8068,
+     "title": "Shape Mismatch Error",
+     "icon": "table",
+     "lines": [
+      [
+       "Kya hai",
+       "Do tensors ke shape us hisaab ke liye mel nahi khaate."
+      ],
+      [
+       "Kyun aata hai",
+       "Matrix guna mein pehle ke column aur doosre ki row barabar nahi hain."
+      ],
+      [
+       "Kaise pehchano",
+       "Dono ke .shape print karo. NumPy mein yeh ValueError hota hai."
+      ],
+      [
+       "Kaise theek karo",
+       "Layer ka input size theek karo, ya soch-samajhkar .T ya reshape lagao."
+      ]
+     ],
+     "code": "import numpy as np\na, w = np.ones((4, 3)), np.ones((4, 2))\na @ w   # ValueError\nw = np.ones((3, 2))\nprint((a @ w).shape)"
+    },
+    {
+     "id": 8069,
+     "title": "Dimension Mismatch Error",
+     "icon": "layers",
+     "lines": [
+      [
+       "Kya hai",
+       "Dimension ki ginti hi galat hai, jaise 2D chahiye tha aur 1D diya."
+      ],
+      [
+       "Kyun aata hai",
+       "Ek hi example bheja aur batch wala dimension bhool gaye."
+      ],
+      [
+       "Kaise pehchano",
+       ".ndim dekho. sklearn likhta hai: Expected 2D array, got 1D array."
+      ],
+      [
+       "Kaise theek karo",
+       "Ek example ke kai features: reshape(1, -1) ya unsqueeze(0). Ek feature ke kai examples (neeche wala code): reshape(-1, 1)."
+      ]
+     ],
+     "code": "import numpy as np\nfrom sklearn.preprocessing import StandardScaler\nx = np.array([1.0, 2.0, 3.0])\nStandardScaler().fit(x)   # ValueError\nStandardScaler().fit(x.reshape(-1, 1))"
+    },
+    {
+     "id": 8070,
+     "title": "NaN Loss Error",
+     "icon": "question",
+     "lines": [
+      [
+       "Kya hai",
+       "Loss number ki jagah NaN ban gaya, ab model kuch nahi seekhega."
+      ],
+      [
+       "Kyun aata hai",
+       "Learning rate bada, data mein NaN, log(0) ya 0 se bhaag."
+      ],
+      [
+       "Kaise pehchano",
+       "Har step par loss print karo. Pehli baar NaN kab aaya aur us batch mein kya tha?"
+      ],
+      [
+       "Kaise theek karo",
+       "Data saaf karo, learning rate ghatao, gradient clipping lagao, log mein chhota number jodo."
+      ]
+     ],
+     "code": "import numpy as np\np = np.array([0.0, 1.0])\nprint((p * np.log(p)).sum())          # nan\nprint((p * np.log(p + 1e-9)).sum())   # lagbhag 0"
+    },
+    {
+     "id": 8071,
+     "title": "Overfitting",
+     "icon": "parrot",
+     "lines": [
+      [
+       "Kya hai",
+       "Model ne training data rat liya, naye data par kamzor hai."
+      ],
+      [
+       "Kyun aata hai",
+       "Data kam hai, model bahut bada hai, ya training bahut lambi chali."
+      ],
+      [
+       "Kaise pehchano",
+       "Train score bahut achha, validation score kaafi neeche."
+      ],
+      [
+       "Kaise theek karo",
+       "Zyada data, augmentation, regularization, dropout ya early stopping lagao."
+      ]
+     ],
+     "lesson": "overfitting"
+    },
+    {
+     "id": 8072,
+     "title": "Underfitting",
+     "icon": "flat",
+     "lines": [
+      [
+       "Kya hai",
+       "Model training data ka pattern bhi nahi seekh paaya."
+      ],
+      [
+       "Kyun aata hai",
+       "Model bahut seedha hai, training kam hui, ya features kaam ke nahi."
+      ],
+      [
+       "Kaise pehchano",
+       "Train aur validation, dono score kharab."
+      ],
+      [
+       "Kaise theek karo",
+       "Behtar features do, thoda bada model lo, zyada train karo, rok (regularization) ghatao."
+      ]
+     ],
+     "lesson": "overfitting"
+    },
+    {
+     "id": 8073,
+     "title": "Data Leakage",
+     "icon": "warning",
+     "lines": [
+      [
+       "Kya hai",
+       "Model ko training mein woh jaankari mil gayi jo asli waqt par nahi milegi."
+      ],
+      [
+       "Kyun aata hai",
+       "Poore data par scaling ki, ya test ki rows train mein aa gayin."
+      ],
+      [
+       "Kaise pehchano",
+       "Score had se zyada achha lage, ya ek feature akela sab bata de, toh shak karo."
+      ],
+      [
+       "Kaise theek karo",
+       "Pehle split karo. Scaler ko sirf train par fit karo, pipeline istemaal karo."
+      ]
+     ],
+     "code": "Xtr, Xte = train_test_split(X, random_state=0)\nsc = StandardScaler().fit(Xtr)   # sirf train\nXtr, Xte = sc.transform(Xtr), sc.transform(Xte)",
+     "lesson": "train-test-split"
+    },
+    {
+     "id": 8074,
+     "title": "Class Imbalance",
+     "icon": "balance",
+     "lines": [
+      [
+       "Kya hai",
+       "Ek class ke examples bahut zyada, doosri ke bahut kam."
+      ],
+      [
+       "Kyun aata hai",
+       "Asli duniya mein fraud ya bimari jaise case hote hi kam hain."
+      ],
+      [
+       "Kaise pehchano",
+       "value_counts() dekho. Accuracy achhi par chhoti class ka recall kharab."
+      ],
+      [
+       "Kaise theek karo",
+       "Precision-recall dekho, class_weight lagao, ya sirf train data mein resample karo."
+      ]
+     ],
+     "code": "y = np.array([0] * 95 + [1] * 5)\nprint(np.bincount(y))   # [95  5]\nm = LogisticRegression(class_weight=\"balanced\")\nm.fit(X, y)",
+     "lesson": "confusion-matrix"
+    },
+    {
+     "id": 8075,
+     "title": "Model Convergence Error",
+     "icon": "wave",
+     "lines": [
+      [
+       "Kya hai",
+       "Training tay kadmon mein theek jawab par tik nahi paayi."
+      ],
+      [
+       "Kyun aata hai",
+       "Data scale nahi kiya, kadam kam hain, ya learning rate sahi nahi."
+      ],
+      [
+       "Kaise pehchano",
+       "Loss ghatne ke bajay uchhalta hai. sklearn ConvergenceWarning deta hai, error nahi."
+      ],
+      [
+       "Kaise theek karo",
+       "Pehle data scale karo, phir max_iter badhao ya learning rate badlo."
+      ]
+     ],
+     "code": "LogisticRegression(max_iter=2).fit(X, y)     # warning\nXs = StandardScaler().fit_transform(X)\nLogisticRegression(max_iter=500).fit(Xs, y)  # theek"
+    }
+   ]
+  },
+  {
+   "title": "DevOps aur deployment errors",
+   "cards": [
+    {
+     "id": 8076,
+     "title": "Build Error",
+     "icon": "hammer",
+     "lines": [
+      [
+       "Kya hai",
+       "Code se chalne layak app banana beech mein ruk gaya."
+      ],
+      [
+       "Kyun aata hai",
+       "Library gayab, config galat, ya test ya compile ka kadam fail."
+      ],
+      [
+       "Kaise pehchano",
+       "Log mein sabse pehla error dhoondho, aakhri wala aksar uska asar hai."
+      ],
+      [
+       "Kaise theek karo",
+       "Pehla error theek karo, phir saaf (clean) build chalao."
+      ]
+     ]
+    },
+    {
+     "id": 8077,
+     "title": "Compilation Error",
+     "icon": "code",
+     "lines": [
+      [
+       "Kya hai",
+       "Compiler ne code ko machine ya bytecode mein badalne se mana kiya."
+      ],
+      [
+       "Kyun aata hai",
+       "Type galat, semicolon gayab, ya naam bana nahi. Java, C++, Kotlin mein aam."
+      ],
+      [
+       "Kaise pehchano",
+       "File aur line number likha hota hai. Python mein iske paas SyntaxError hai."
+      ],
+      [
+       "Kaise theek karo",
+       "Upar se pehla error theek karo aur dobara compile karo."
+      ]
+     ]
+    },
+    {
+     "id": 8078,
+     "title": "Dependency Conflict",
+     "icon": "puzzle",
+     "lines": [
+      [
+       "Kya hai",
+       "Do libraries ko ek hi library ke alag-alag version chahiye."
+      ],
+      [
+       "Kyun aata hai",
+       "A ko numpy 1 chahiye, B ko numpy 2. Dono saath nahi baithte."
+      ],
+      [
+       "Kaise pehchano",
+       "pip check chalao, ya install ke waqt \"conflict\" wali line padho."
+      ],
+      [
+       "Kaise theek karo",
+       "Har project ka alag virtual environment rakho aur mel wale version likho."
+      ]
+     ]
+    },
+    {
+     "id": 8079,
+     "title": "Version Mismatch",
+     "icon": "fork",
+     "lines": [
+      [
+       "Kya hai",
+       "Code jis version ke liye likha tha, machine par doosra version hai."
+      ],
+      [
+       "Kyun aata hai",
+       "Tumhare laptop aur server par Python ya library alag hai."
+      ],
+      [
+       "Kaise pehchano",
+       "Dono jagah python --version aur pip show naam chalakar milao."
+      ],
+      [
+       "Kaise theek karo",
+       "requirements.txt ya lock file mein pakka version likho, aur wahi har jagah daalo."
+      ]
+     ]
+    },
+    {
+     "id": 8080,
+     "title": "Environment Variable Error",
+     "icon": "settings",
+     "lines": [
+      [
+       "Kya hai",
+       "App ko jo setting bahar se milni thi, woh khaali hai."
+      ],
+      [
+       "Kyun aata hai",
+       "Server par variable set nahi kiya, naam alag hai, ya .env load nahi hua."
+      ],
+      [
+       "Kaise pehchano",
+       "Python mein os.environ[\"NAAM\"] KeyError deta hai."
+      ],
+      [
+       "Kaise theek karo",
+       "Variable set karo, app shuru hote hi jaancho. Secret ko git mein mat daalo."
+      ]
+     ],
+     "code": "import os\nkey = os.environ[\"MERI_KEY\"]   # KeyError\nkey = os.environ.get(\"MERI_KEY\")\nif not key: print(\"MERI_KEY set karo\")"
+    },
+    {
+     "id": 8081,
+     "title": "Docker Build Error",
+     "icon": "box",
+     "lines": [
+      [
+       "Kya hai",
+       "Dockerfile ka koi kadam fail hua, isliye image nahi bani."
+      ],
+      [
+       "Kyun aata hai",
+       "COPY wali file nahi mili, package ka naam galat, ya .dockerignore ne file chhupa di."
+      ],
+      [
+       "Kaise pehchano",
+       "Jis kadam par ruka uska output padho. --progress=plain se poora log dikhta hai."
+      ],
+      [
+       "Kaise theek karo",
+       "Us ek kadam ko theek karo aur base image ka version pakka likho."
+      ]
+     ]
+    },
+    {
+     "id": 8082,
+     "title": "Container Crash",
+     "icon": "machine",
+     "lines": [
+      [
+       "Kya hai",
+       "Container shuru hua aur turant ya kuch der baad band ho gaya."
+      ],
+      [
+       "Kyun aata hai",
+       "App mein error aaya, setting gayab hai, ya memory khatam ho gayi."
+      ],
+      [
+       "Kaise pehchano",
+       "docker logs dekho aur exit code padho. 137 ka matlab zabardasti band, aksar memory."
+      ],
+      [
+       "Kaise theek karo",
+       "Log wala error theek karo. Sirf restart karne se wajah nahi jaati."
+      ]
+     ]
+    },
+    {
+     "id": 8083,
+     "title": "Port Already in Use",
+     "icon": "door",
+     "lines": [
+      [
+       "Kya hai",
+       "Us port par pehle se koi program baitha hai."
+      ],
+      [
+       "Kyun aata hai",
+       "Purana server band nahi hua, ya do app ek hi port maang rahe hain."
+      ],
+      [
+       "Kaise pehchano",
+       "Python mein OSError: Address already in use. lsof -i :8000 se program dekho."
+      ],
+      [
+       "Kaise theek karo",
+       "Apna purana server band karo, ya doosra port lo."
+      ]
+     ],
+     "code": "import socket\na, b = socket.socket(), socket.socket()\na.bind((\"127.0.0.1\", 0))   # koi khaali port\nb.bind(a.getsockname())   # OSError\nb.bind((\"127.0.0.1\", 0))"
+    },
+    {
+     "id": 8084,
+     "title": "Permission Denied",
+     "icon": "lock",
+     "lines": [
+      [
+       "Kya hai",
+       "System ne file ya folder padhne, likhne ya chalane se mana kiya."
+      ],
+      [
+       "Kyun aata hai",
+       "File kisi aur user ki hai, ya script ko chalane ka haq nahi hai."
+      ],
+      [
+       "Kaise pehchano",
+       "Python mein PermissionError. ls -l se dekho owner kaun hai aur haq kya hain."
+      ],
+      [
+       "Kaise theek karo",
+       "Sirf zaroori haq do, jaise chmod +x script.sh. chmod 777 mat lagao."
+      ]
+     ]
+    },
+    {
+     "id": 8085,
+     "title": "CI/CD Pipeline Failure",
+     "icon": "road",
+     "lines": [
+      [
+       "Kya hai",
+       "Code push karne par apne aap chalne wali jaanch ya release ruk gayi."
+      ],
+      [
+       "Kyun aata hai",
+       "Test fail, secret gayab, ya CI ki machine par version alag."
+      ],
+      [
+       "Kaise pehchano",
+       "Laal kadam kholo aur uska pehla error padho."
+      ],
+      [
+       "Kaise theek karo",
+       "Wahi command apne laptop par chalao, theek karo, phir push. Test hatao mat."
+      ]
+     ]
+    },
+    {
+     "id": 8086,
+     "title": "Deployment Failure",
+     "icon": "shop",
+     "lines": [
+      [
+       "Kya hai",
+       "Naya version live nahi ho paaya."
+      ],
+      [
+       "Kyun aata hai",
+       "Setting gayab, migration fail, health check fail, ya resources kam."
+      ],
+      [
+       "Kaise pehchano",
+       "Release ka log aur health check dekho: app shuru hua ya nahi?"
+      ],
+      [
+       "Kaise theek karo",
+       "Pehle purane version par lauto (rollback), phir wajah dhoondho."
+      ]
+     ]
+    },
+    {
+     "id": 8087,
+     "title": "Git Merge Conflict",
+     "icon": "fork",
+     "lines": [
+      [
+       "Kya hai",
+       "Do logon ne ek hi line alag tarah se badli, Git khud nahi chun sakta."
+      ],
+      [
+       "Kyun aata hai",
+       "Branch purani ho gayi, aur dono ne wahi hissa badla."
+      ],
+      [
+       "Kaise pehchano",
+       "git status mein \"both modified\", aur file mein <<<<<<< nishaan."
+      ],
+      [
+       "Kaise theek karo",
+       "Dono badlav samjho, sahi roop rakho, nishaan hatao, test karke commit karo."
+      ]
+     ]
+    },
+    {
+     "id": 8088,
+     "title": "Disk Space Error",
+     "icon": "box",
+     "lines": [
+      [
+       "Kya hai",
+       "Disk bhar gayi, nayi file nahi likhi ja sakti."
+      ],
+      [
+       "Kyun aata hai",
+       "Purane log, Docker images, model files ya temp files jama ho gaye."
+      ],
+      [
+       "Kaise pehchano",
+       "Message: No space left on device. df -h aur du -sh se dekho kaun bada hai."
+      ],
+      [
+       "Kaise theek karo",
+       "Purane log aur images dekh kar hatao, log rotation lagao, ya disk badhao."
+      ]
+     ]
+    },
+    {
+     "id": 8089,
+     "title": "Out of Memory (OOM)",
+     "icon": "bag",
+     "lines": [
+      [
+       "Kya hai",
+       "Machine ki RAM khatam hui, toh system ne program ko zabardasti band kiya."
+      ],
+      [
+       "Kyun aata hai",
+       "Program ko had se zyada memory chahiye thi, ya memory dheere-dheere badhti rahi."
+      ],
+      [
+       "Kaise pehchano",
+       "Log mein \"OOMKilled\" ya exit code 137. Python ka traceback aksar nahi dikhta."
+      ],
+      [
+       "Kaise theek karo",
+       "Data tukdon mein lo, leak dhoondho, phir zaroorat ho toh memory ki had badhao."
+      ]
+     ]
+    },
+    {
+     "id": 8090,
+     "title": "Server Crash",
+     "icon": "warning",
+     "lines": [
+      [
+       "Kya hai",
+       "Server ka program ya machine band ho gayi, kisi ko jawab nahi mil raha."
+      ],
+      [
+       "Kyun aata hai",
+       "Error pakda nahi gaya, memory ya disk khatam, ya load bahut zyada."
+      ],
+      [
+       "Kaise pehchano",
+       "Monitoring, log ka aakhri hissa aur crash se pehle ka badlav dekho."
+      ],
+      [
+       "Kaise theek karo",
+       "Pehle service wapas lao, phir wajah theek karo, alert aur auto-restart lagao."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Debugging aur troubleshooting",
+   "cards": [
+    {
+     "id": 8091,
+     "title": "Root Cause Analysis",
+     "icon": "tree",
+     "lines": [
+      [
+       "Kya hai",
+       "Upar dikhte error ke peeche ki asli wajah dhoondhna."
+      ],
+      [
+       "Kyun aata hai",
+       "Sirf lakshan theek karo toh wahi dikkat phir lautti hai."
+      ],
+      [
+       "Kaise pehchano",
+       "Baar-baar \"kyun?\" poocho, aur dekho ki kab shuru hua aur kya badla tha."
+      ],
+      [
+       "Kaise theek karo",
+       "Wajah theek karo, uska test likho, aur seekhi baat note karo."
+      ]
+     ],
+     "lesson": "sw-testing"
+    },
+    {
+     "id": 8092,
+     "title": "Stack Trace Analysis",
+     "icon": "layers",
+     "lines": [
+      [
+       "Kya hai",
+       "Error tak pahunchne wale function calls ki list padhna."
+      ],
+      [
+       "Kyun aata hai",
+       "Error ek jagah dikhta hai, par galat value aksar pehle wale function se aati hai."
+      ],
+      [
+       "Kaise pehchano",
+       "Python mein neeche se padho: aakhri line mein naam aur wajah, upar raasta."
+      ],
+      [
+       "Kaise theek karo",
+       "Apni file wali sabse neeche ki line kholo aur wahan ki values dekho."
+      ]
+     ],
+     "code": "import traceback\ntry:\n    int(\"abc\")\nexcept ValueError:\n    print(traceback.format_exc())"
+    },
+    {
+     "id": 8093,
+     "title": "Error Logging",
+     "icon": "note",
+     "lines": [
+      [
+       "Kya hai",
+       "Error ko samay aur jaankari ke saath likh kar rakhna."
+      ],
+      [
+       "Kyun aata hai",
+       "Asli users ke phone ya server par tum screen nahi dekh sakte."
+      ],
+      [
+       "Kaise pehchano",
+       "Log mein samay, kaam, id aur stack trace hona chahiye."
+      ],
+      [
+       "Kaise theek karo",
+       "logging.exception() lo. Password, key ya niji data log mein mat likho."
+      ]
+     ],
+     "code": "import logging\ntry:\n    10 / 0\nexcept ZeroDivisionError:\n    logging.exception(\"Ausat nahi nikla\")"
+    },
+    {
+     "id": 8094,
+     "title": "Breakpoints aur Debugging",
+     "icon": "search",
+     "lines": [
+      [
+       "Kya hai",
+       "Program ko ek line par rokna aur andar ki values dekhna."
+      ],
+      [
+       "Kyun aata hai",
+       "Har jagah print lagane se tez hai, khaaskar lambe loop mein."
+      ],
+      [
+       "Kaise pehchano",
+       "Socho value kahan tak sahi thi, breakpoint usse thoda pehle lagao."
+      ],
+      [
+       "Kaise theek karo",
+       "Python mein breakpoint() likho: n agli line, p x value dikhaye, c aage chale."
+      ]
+     ]
+    },
+    {
+     "id": 8095,
+     "title": "Race Conditions",
+     "icon": "shuffle",
+     "lines": [
+      [
+       "Kya hai",
+       "Do kaam ek hi cheez saath badalte hain, jawab is par tika hai ki kaun pehle pahuncha."
+      ],
+      [
+       "Kyun aata hai",
+       "Dono ne purani value padhi, dono ne apni likhi, ek ka badlav kho gaya."
+      ],
+      [
+       "Kaise pehchano",
+       "Kabhi sahi, kabhi galat, aur debug karne par gayab ho jaata hai."
+      ],
+      [
+       "Kaise theek karo",
+       "Lock lagao, database ka atomic update lo, ya data baanto hi mat."
+      ]
+     ],
+     "code": "import threading\ntotal, lock = 0, threading.Lock()\ndef jodo():\n    global total\n    with lock: total += 1"
+    },
+    {
+     "id": 8096,
+     "title": "Infinite Loops",
+     "icon": "repeat",
+     "lines": [
+      [
+       "Kya hai",
+       "Loop jo kabhi rukta nahi."
+      ],
+      [
+       "Kyun aata hai",
+       "Rukne wali shart kabhi poori nahi hoti, jaise counter badhana bhool gaye."
+      ],
+      [
+       "Kaise pehchano",
+       "Program atka hai aur CPU poora chal raha hai. Loop mein counter print karo."
+      ],
+      [
+       "Kaise theek karo",
+       "Loop mein shart badalne wali line daalo, ya for aur had lagao. Ctrl+C se roko."
+      ]
+     ],
+     "code": "n = 3\nwhile n > 0:\n    print(n)\n    n -= 1   # yeh line bhoole toh loop anant"
+    },
+    {
+     "id": 8097,
+     "title": "Retry Mechanism",
+     "icon": "repeat",
+     "lines": [
+      [
+       "Kya hai",
+       "Fail hue kaam ko tay ginti tak dobara karna."
+      ],
+      [
+       "Kyun aata hai",
+       "Network ki chhoti gadbad aksar agli koshish mein theek ho jaati hai."
+      ],
+      [
+       "Kaise pehchano",
+       "Pehle dekho: timeout, 429, 503 par retry theek. 400, 401, 404 par bekaar."
+      ],
+      [
+       "Kaise theek karo",
+       "Ginti ki had rakho. Payment jaise kaam par idempotency key ke bina retry mat karo."
+      ]
+     ],
+     "code": "import time\nfor koshish in range(3):\n    try:\n        print(kaam()); break\n    except TimeoutError:\n        if koshish == 2: raise\n        time.sleep(2 ** koshish)",
+     "lesson": "sw-reliability"
+    },
+    {
+     "id": 8098,
+     "title": "Exponential Backoff",
+     "icon": "stairs",
+     "lines": [
+      [
+       "Kya hai",
+       "Har fail ke baad pehle se dugna rukna: 1, 2, 4, 8 second."
+      ],
+      [
+       "Kyun aata hai",
+       "Sab turant retry karein toh thaka hua server aur dab jaata hai."
+      ],
+      [
+       "Kaise pehchano",
+       "Server lautte hi phir gir jaata hai: matlab sab ek saath retry kar rahe hain."
+      ],
+      [
+       "Kaise theek karo",
+       "Rukne ka samay dugna karo, thoda random (jitter) jodo, aur had rakho."
+      ]
+     ],
+     "code": "import random\nfor i in range(5):\n    ruko = min(30, 2 ** i)\n    print(ruko + random.random())",
+     "lesson": "sw-reliability"
+    },
+    {
+     "id": 8099,
+     "title": "Circuit Breaker Pattern",
+     "icon": "bolt",
+     "lines": [
+      [
+       "Kya hai",
+       "Baar-baar fail hoti service ko kuch der bulana band karna, ghar ke MCB jaisa."
+      ],
+      [
+       "Kyun aata hai",
+       "Band service ka intezaar tumhare poore app ko bhi atka deta hai."
+      ],
+      [
+       "Kaise pehchano",
+       "Ek service girte hi baaki pages bhi dheeme: wahan breaker chahiye."
+      ],
+      [
+       "Kaise theek karo",
+       "Kai fail par band, thodi der baad ek jaanch, sahi ho toh phir chalu."
+      ]
+     ],
+     "code": "fails = 0   # dobara jaanch ka timer yahan nahi hai\ndef bulao(kaam):\n    global fails\n    if fails >= 3: return \"abhi band hai\"\n    try: ans = kaam(); fails = 0; return ans\n    except OSError: fails += 1; return \"fail\"",
+     "lesson": "sw-reliability"
+    },
+    {
+     "id": 8100,
+     "title": "Error Handling vs Exception Handling",
+     "icon": "balance",
+     "lines": [
+      [
+       "Kya hai",
+       "Error handling poori soch hai; exception handling uska ek tareeka, try/except."
+      ],
+      [
+       "Kyun aata hai",
+       "Har galti exception nahi hoti: khaali input ya status 404 ko if se bhi sambhaalte hain."
+      ],
+      [
+       "Kaise pehchano",
+       "Jo pehle se pata ho use jaancho. Jo achanak ho, jaise file gayab, use pakdo."
+      ],
+      [
+       "Kaise theek karo",
+       "Sirf woh exception pakdo jo sambhaal sakte ho. Khaali \"except: pass\" mat likho."
+      ]
+     ],
+     "code": "def bhaag(a, b):\n    if b == 0: return None        # pehle jaancho\n    return a / b\ntry: print(bhaag(10, int(\"do\")))\nexcept ValueError: print(\"Number likho\")"
+    }
+   ]
+  }
+ ]
+}

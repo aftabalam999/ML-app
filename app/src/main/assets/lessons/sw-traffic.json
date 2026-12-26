@@ -1,0 +1,425 @@
+{
+  "id": 606,
+  "title": "Bheed sambhalna: limit, queue, events",
+  "cards": [
+    {
+      "title": "Bheed ka din",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "Sale shuru, sab ek saath"
+          },
+          {
+            "icons": [
+              "machine"
+            ],
+            "join": "",
+            "text": "Server ki bhi had hai"
+          },
+          {
+            "icons": [
+              "sick"
+            ],
+            "join": "",
+            "text": "Had paar: sabke liye dheema"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Rate Limiting: had paar, mana",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "gate"
+            ],
+            "join": "",
+            "text": "Niyam: 1 minute mein 5 baar"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Pehli 5: andar aao"
+          },
+          {
+            "icons": [
+              "no"
+            ],
+            "join": "",
+            "text": "Chhathi: 429, baad mein aana"
+          }
+        ]
+      },
+      "caption": "Jaise ration ki dukaan: ek card par tay maal. API ko galat istemaal se bachata hai."
+    },
+    {
+      "title": "Throttling: had paar, dheere",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "road"
+            ],
+            "join": "",
+            "text": "Toll par sab ek saath aaye"
+          },
+          {
+            "icons": [
+              "gate"
+            ],
+            "join": "",
+            "text": "Ek-ek karke chhodo"
+          },
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "Sab pahunche, bas der se"
+          }
+        ]
+      },
+      "caption": "Request phenki nahi jaati, line mein lagti hai ya speed kam hoti hai."
+    },
+    {
+      "title": "Rate Limiting vs Throttling",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Rate limiting",
+            "icon": "no",
+            "lines": [
+              "ginti ki had",
+              "had paar: 429 jawab"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Throttling",
+            "icon": "tortoise",
+            "lines": [
+              "raftaar ki had",
+              "had paar: dheema karo"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Kai log dono shabd ek hi matlab mein bolte hain. Docs mein dekho ki had paar hone par hota kya hai."
+    },
+    {
+      "title": "429 mile toh?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Galat",
+            "icon": "warning",
+            "lines": [
+              "turant dobara, baar-baar"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Sahi",
+            "icon": "yes",
+            "lines": [
+              "Retry-After dekho",
+              "ruko, phir koshish"
+            ],
+            "good": 1
+          }
+        ]
+      },
+      "caption": "Retry-After header batata hai kitna rukna hai. Har server ise nahi bhejta."
+    },
+    {
+      "title": "Load Balancing",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Requests",
+          "Load balancer",
+          "Server A, B ya C",
+          "Jawab"
+        ]
+      },
+      "caption": "Bank mein token machine jaisa: agla customer khaali counter par."
+    },
+    {
+      "title": "Kaise baante?",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Tareeka",
+          "Kaise"
+        ],
+        "rows": [
+          [
+            "Round robin",
+            "baari-baari A, B, C"
+          ],
+          [
+            "Least connections",
+            "jis par kam kaam ho"
+          ],
+          [
+            "IP hash",
+            "ek IP aksar ek hi server par"
+          ]
+        ],
+        "mark": 0
+      },
+      "caption": "Aam galti: band server ko bhi bhejte rehna. Health check se use line se hatao."
+    },
+    {
+      "title": "Message Queues",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "App parchi daale",
+          "Queue",
+          "Worker uthaaye",
+          "Email chala gaya"
+        ]
+      },
+      "caption": "Darzi ki dukaan: parchi lo, ghar jao. Kapda silte waqt khade nahi rehna padta. Misaal: RabbitMQ, Amazon SQS."
+    },
+    {
+      "title": "Queue jhatka seh leti hai",
+      "figure": {
+        "type": "lines",
+        "x": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "curves": [
+          {
+            "name": "aayi requests",
+            "y": [
+              2,
+              9,
+              9,
+              2,
+              2,
+              2,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "line mein baaki",
+            "y": [
+              0,
+              5,
+              10,
+              8,
+              6,
+              4,
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "xLabel": "second",
+        "yLabel": "ginti"
+      },
+      "caption": "Namoona: worker 1 second mein 4 kaam karta hai. Bheed aayi, line badhi, phir khatam hui."
+    },
+    {
+      "title": "Queue ki aam galti",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Wahi parchi do baar",
+            "icon": "warning",
+            "lines": [
+              "email do baar gaya"
+            ],
+            "good": -1
+          },
+          {
+            "title": "ID dekh kar kaam",
+            "icon": "yes",
+            "lines": [
+              "ho chuka? chhod do"
+            ],
+            "good": 1
+          }
+        ]
+      },
+      "caption": "Bahut si queues mein ek message do baar aa sakta hai. Kaam aisa banao ki dobara se nuksaan na ho."
+    },
+    {
+      "title": "Event-Driven Architecture",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "bolt"
+            ],
+            "join": "",
+            "text": "Ghanti baji: 'order hua'"
+          },
+          {
+            "icons": [
+              "mail"
+            ],
+            "join": "",
+            "text": "Email wale ne suna, bheja"
+          },
+          {
+            "icons": [
+              "box"
+            ],
+            "join": "",
+            "text": "Stock wale ne suna, ghataya"
+          }
+        ]
+      },
+      "caption": "Ghanti bajane wale ko pata nahi kaun sun raha hai. Naya sunne wala jodna aasaan. Misaal: Kafka."
+    },
+    {
+      "title": "Queue ya event?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Queue",
+            "icon": "list",
+            "lines": [
+              "ek kaam, ek worker kare",
+              "bill ki PDF banao"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Event",
+            "icon": "bolt",
+            "lines": [
+              "ek khabar, kai sunein",
+              "order ho gaya"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Event ki mushkil: kya kis wajah se hua, dhoondhna kathin. Har event par ek id rakho."
+    },
+    {
+      "title": "Bheed yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "gate",
+        "say": "Had lagao, baant do, line banao, ghanti bajao!",
+        "parts": [
+          [
+            "had",
+            "rate limit, throttle"
+          ],
+          [
+            "baant",
+            "load balancer"
+          ],
+          [
+            "line",
+            "message queue"
+          ],
+          [
+            "ghanti",
+            "event"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Throttling aur rate limiting mein aam farak?",
+      "options": [
+        "Throttling dheema karta hai, rate limiting mana",
+        "Throttling sirf photo par lagta hai, limiting video par",
+        "Throttling free hota hai, rate limiting ka bill aata hai"
+      ],
+      "why": "Par kai log dono shabd ek jaise bolte hain, isliye docs padho."
+    },
+    {
+      "text": "Load balancer band server ko kaise pehchanta hai?",
+      "options": [
+        "Baar-baar health check karke",
+        "User ki shikayat aane par",
+        "Server ke naam se"
+      ],
+      "why": "Jo jawab na de, use baari se hata diya jaata hai."
+    },
+    {
+      "text": "Sale ke din 1000 email bhejne hain. User ko turant jawab bhi dena hai. Kya karein?",
+      "options": [
+        "Kaam queue mein daalo, worker baad mein bheje",
+        "User ko tab tak rokein jab tak saare email chale jaayein",
+        "Email wala hissa hata dein aur user se maafi maangein"
+      ],
+      "why": "User ko 'order ho gaya' turant milta hai, email peeche se jaata hai."
+    },
+    {
+      "text": "Event-driven mein naya SMS wala feature kaise judega?",
+      "options": [
+        "Woh bhi order wala event sun lega",
+        "Order ka poora code dobara likhna hoga",
+        "Purane sunne walon ko hatana padega"
+      ],
+      "why": "Event bhejne wale ka code badalta hi nahi."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Mana karo ya dheema karo",
+      "text": "Ek hi bheed, do tareeke. Had: 1 second mein 3.",
+      "code": "aaye = [0.0, 0.1, 0.2, 0.3, 0.4, 1.2]   # kis second par aaye\nHAD = 3\n\nprint(\"Rate limiting\")\ngine = {}\nfor t in aaye:\n    s = int(t)\n    gine[s] = gine.get(s, 0) + 1\n    print(f\"  {t}s ->\", \"200\" if gine[s] <= HAD else \"429\")\n\nprint(\"Throttling\")\nagla = 0.0\nfor t in aaye:\n    chala = max(t, agla)\n    agla = chala + 1 / HAD\n    print(f\"  {t}s -> chala {chala:.1f}s\")"
+    },
+    {
+      "id": "c2",
+      "title": "2. Load balancer aur ek band server",
+      "text": "Baari-baari baanto, par band server ko chhod do.",
+      "code": "from itertools import cycle\n\ntheek = {\"A\": True, \"B\": True, \"C\": True}\nkaam = {\"A\": 0, \"B\": 0, \"C\": 0}\nbaari = cycle(\"ABC\")\n\ndef bhejo():\n    while True:\n        s = next(baari)\n        if theek[s]:          # health check\n            kaam[s] += 1\n            return s\n\nprint(\"Sab theek :\", [bhejo() for _ in range(6)])\ntheek[\"B\"] = False\nprint(\"B band    :\", [bhejo() for _ in range(6)])\nprint(\"Kul kaam  :\", kaam)"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Har second aayi requests list mein hain. Had 10 per second hai. Kul kitni requests ko 429 mila? answer mein rakho.",
+    "code": "aaye = [12, 4, 15, 9, 20]\nhad = 10\nanswer = sum(aaye) - had\nprint(answer)",
+    "watch": "answer",
+    "solution": "aaye = [12, 4, 15, 9, 20]\nhad = 10\nanswer = sum(max(0, a - had) for a in aaye)\nprint(answer)",
+    "hints": [
+      "Had har second ke liye nayi hoti hai. Har second mein alag dekho ki kitni upar gayi. Kam aayi toh 0.",
+      "`answer = sum(max(0, ___ - had) for a in ___)`: har second ka alag hisaab."
+    ],
+    "success": "2 + 0 + 5 + 0 + 10 = 17 requests ko 429 mila.",
+    "tolerance": 0.5,
+    "answer": 17
+  }
+}

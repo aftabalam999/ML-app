@@ -1,8 +1,8 @@
 {
-  "versionCode": 20,
-  "versionName": "0.20",
-  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v20/ML-Lab-0.20.apk",
-  "sha256": "19d0bf9ef12fad536604bb0325b3bfb56b561734b06f31257aba0c8ab30b7848",
-  "size": 2723875,
-  "notes": "Quiz ab aur mazedaar: jawab ki lambai dekhkar andaza nahi lagega. Python poora hone par seedha Machine Learning ka raasta, aur backup mein tumhara raasta bhi yaad rehta hai."
+  "versionCode": 21,
+  "versionName": "0.21",
+  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v21/ML-Lab-0.21.apk",
+  "sha256": "4424c9af77171f5e6bd66354a180805a79916ed6bf35e13770ad7fd7c97ef2c5",
+  "size": 2988771,
+  "notes": "Teen naye track: PyTorch aur Deep Learning, AI Engineer, Software Engineer. Saath mein 126 interview sawaal aur 100 errors ke cards."
 }

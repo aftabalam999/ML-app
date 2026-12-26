@@ -39,6 +39,8 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.util.Locale
@@ -108,26 +110,40 @@ internal fun DrawScope.cross(at: Offset, r: Float, color: Color, width: Float) {
     drawLine(color, Offset(at.x - r, at.y + r), Offset(at.x + r, at.y - r), width, StrokeCap.Round)
 }
 
+/** A number at the end of an axis, where there is little room: 12k, 2.5L, 3Cr. */
+internal fun axisNumber(v: Double): String = kotlin.math.abs(v).let { a ->
+    when {
+        a >= 1e7 -> short(Math.round(v / 1e5) / 100.0) + "Cr"
+        a >= 1e5 -> short(Math.round(v / 1e3) / 100.0) + "L"
+        a >= 1e4 -> short(Math.round(v / 1e2) / 10.0) + "k"
+        else -> short(v)
+    }
+}
+
 /** Draws the frame and labels of a graph and returns nothing; [body] draws inside the plot area. */
 internal fun DrawScope.axes(measurer: TextMeasurer, xLabel: String, yLabel: String, x0: Double, x1: Double, y0: Double, y1: Double, body: DrawScope.(px: (Double) -> Float, py: (Double) -> Float) -> Unit) {
-    val left = 38.dp.toPx()
+    val ys = listOf(y0, y1).map { it to measurer.measure(axisNumber(it), small) }
+    val xs = listOf(x0, x1).map { it to measurer.measure(axisNumber(it), small) }
+    // KnnPlay counts on 38 dp, which is enough for all but long numbers.
+    val left = maxOf(38.dp.toPx(), ys.maxOf { it.second.size.width } + 8.dp.toPx())
     val top = 20.dp.toPx()
     val right = size.width - 10.dp.toPx()
-    val bottom = size.height - 22.dp.toPx()
+    val name = measurer.measure(xLabel, small, TextOverflow.Ellipsis, maxLines = 1, constraints = Constraints(maxWidth = (right - left).toInt().coerceAtLeast(1)))
+    // A long name does not fit between the two numbers and gets a line of its own.
+    val ownLine = xLabel.isNotEmpty() && name.size.width / 2 + xs.maxOf { it.second.size.width } + 6.dp.toPx() > (right - left) / 2
+    val bottom = size.height - 22.dp.toPx() - (if (ownLine) name.size.height else 0)
     val px = { x: Double -> (left + (x - x0) / (x1 - x0) * (right - left)).toFloat() }
     val py = { y: Double -> (bottom - (y - y0) / (y1 - y0) * (bottom - top)).toFloat() }
     drawLine(Ink.line, Offset(left, bottom), Offset(right, bottom), 1.5.dp.toPx())
     drawLine(Ink.line, Offset(left, top), Offset(left, bottom), 1.5.dp.toPx())
-    for (y in listOf(y0, y1)) {
-        val t = measurer.measure(short(y), small)
+    for ((y, t) in ys) {
         drawText(t, topLeft = Offset(left - t.size.width - 5.dp.toPx(), py(y) - t.size.height / 2))
     }
-    for (x in listOf(x0, x1)) {
-        val t = measurer.measure(short(x), small)
+    for ((x, t) in xs) {
         drawText(t, topLeft = Offset((px(x) - t.size.width / 2).coerceIn(left, right - t.size.width), bottom + 4.dp.toPx()))
     }
     if (yLabel.isNotEmpty()) drawText(measurer, yLabel, Offset(left, 0f), small)
-    if (xLabel.isNotEmpty()) measurer.measure(xLabel, small).let { drawText(it, topLeft = Offset((left + right - it.size.width) / 2, bottom + 4.dp.toPx())) }
+    if (xLabel.isNotEmpty()) drawText(name, topLeft = Offset((left + right - name.size.width) / 2, bottom + 4.dp.toPx() + (if (ownLine) name.size.height else 0)))
     clipRect(left, top - 8.dp.toPx(), right + 8.dp.toPx(), bottom) { body(px, py) }
 }
 

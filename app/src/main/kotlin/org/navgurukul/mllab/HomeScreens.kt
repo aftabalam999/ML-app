@@ -122,7 +122,10 @@ fun HomeScreen(vm: LessonViewModel) {
         ReminderPanel(vm)
         BackupPanel(vm)
         UpdatePanel(vm)
-        TextButton({ scope.launch { vm.account.signOut(context); vm.leave() } }) { Text("Logout") }
+        Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
+            About()
+            if (BuildConfig.LOGIN) TextButton({ scope.launch { vm.account.signOut(context); vm.leave() } }) { Text("Logout") }
+        }
     }
 }
 
@@ -160,6 +163,7 @@ private fun UpdatePanel(vm: LessonViewModel) = Panel(padding = 16.dp) {
         Text("Naya version aa gaya hai: ${newer.versionName}", color = Ink.good, style = MaterialTheme.typography.titleMedium)
         if (newer.notes.isNotEmpty()) Text(newer.notes, style = MaterialTheme.typography.bodyLarge)
     }
+    if (!BuildConfig.SELF_UPDATE) return@Panel Text("Naye versions Play Store se aate hain.", color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
     if (bytes != null && newer != null) {
         Text("Download ho raha hai: ${(bytes / 100_000) / 10.0} / ${(newer.size / 100_000) / 10.0} MB", style = MaterialTheme.typography.bodyMedium)
         LinearProgressIndicator({ bytes.toFloat() / newer.size }, Modifier.fillMaxWidth())

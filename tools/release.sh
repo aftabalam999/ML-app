@@ -1,5 +1,6 @@
 #!/bin/sh
-# Publishes the version in gradle.properties as an update for apps already on phones.
+# Publishes the version in gradle.properties as an update for apps already on phones that came from GitHub.
+# The Play version is built and sent separately (README, "Two versions").
 # Usage: tools/release.sh "what is new, in one or two lines for learners"
 #
 # It runs the tests, builds the release APK, puts it in a GitHub release, and then writes update.json on main, which is
@@ -18,9 +19,9 @@ name=$(grep '^appVersionName=' gradle.properties | cut -d= -f2)
 repo=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
 if gh release view "v$code" >/dev/null 2>&1; then echo "Version $code is already released. Raise appVersionCode."; exit 1; fi
 
-./gradlew testDebugUnitTest assembleRelease lintRelease --console=plain -q
+./gradlew testDirectDebugUnitTest assembleDirectRelease lintDirectRelease --console=plain -q
 apk="app/build/ML-Lab-$name.apk"
-cp app/build/outputs/apk/release/app-release.apk "$apk"
+cp app/build/outputs/apk/direct/release/app-direct-release.apk "$apk"
 tools=$(ls -d "${ANDROID_HOME:-$HOME/Library/Android/sdk}"/build-tools/* | tail -1)
 cert=$("$tools/apksigner" verify --print-certs "$apk" | grep 'SHA-256' | awk '{print $NF}')
 [ "$cert" = "$(cat tools/signing-cert.sha256)" ] || { echo "This APK is signed with another key ($cert). Phones would refuse it."; exit 1; }

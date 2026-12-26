@@ -44,10 +44,12 @@ class LaunchSmokeTest {
     }
 
     @Test fun everyStepOpens() {
-        // No Google client id in a test build, so the login screen offers a way in.
-        rule.onNodeWithText("Google account se login karo").assertIsDisplayed()
-        shot("0-login")
-        rule.onNodeWithText("Bina login ke aage badho").performClick()
+        // No Google client id in a test build, so the login screen offers a way in. The Play version has no login at all.
+        if (BuildConfig.LOGIN) {
+            rule.onNodeWithText("Google account se login karo").assertIsDisplayed()
+            shot("0-login")
+            rule.onNodeWithText("Bina login ke aage badho").performClick()
+        }
         // A newcomer is asked where to start.
         rule.onNodeWithText("Tumhe Python kitna aata hai?").assertIsDisplayed()
         shot("start-1-ask")
@@ -64,8 +66,10 @@ class LaunchSmokeTest {
         rule.onNodeWithText("0 din ki streak").assertIsDisplayed()
         shot("0-home")
         // A test build has no update address, so the button says there is nothing newer.
-        rule.onNodeWithText("Update check karo").performScrollTo().performClick()
-        rule.waitUntil(5_000) { rule.onAllNodesWithText("Tumhare paas sabse naya version hai.").fetchSemanticsNodes().isNotEmpty() }
+        if (BuildConfig.SELF_UPDATE) {
+            rule.onNodeWithText("Update check karo").performScrollTo().performClick()
+            rule.waitUntil(5_000) { rule.onAllNodesWithText("Tumhare paas sabse naya version hai.").fetchSemanticsNodes().isNotEmpty() }
+        }
         assertEquals("badges are hidden until the first one", 0, rule.onAllNodesWithText("Tumhare badges").fetchSemanticsNodes().size)
         // The suggestion above names the track too; the tile comes last.
         rule.onAllNodesWithText("Python").let { it[it.fetchSemanticsNodes().size - 1] }.performScrollTo().performClick()
@@ -115,8 +119,10 @@ class LaunchSmokeTest {
         rule.onNodeWithTag("code-train").performTextInput("# mera code\n")
         shot("4-code")
         rule.onAllNodesWithText("Run").onFirst().performScrollTo().performClick()
-        rule.onNodeWithText("Python download karein?").assertIsDisplayed()
-        rule.onNodeWithText("Baad mein").performClick()
+        if (!BuildConfig.PYTHON_INSIDE) {
+            rule.onNodeWithText("Python download karein?").assertIsDisplayed()
+            rule.onNodeWithText("Baad mein").performClick()
+        }
         rule.onNodeWithText("Karo").performClick()
         rule.onNodeWithText("Ab tumhari baari").assertIsDisplayed()
         shot("5-khud-karo")
@@ -236,8 +242,10 @@ class LaunchSmokeTest {
         rule.onNodeWithText("POORA JAWAB").performScrollTo().assertIsDisplayed()
         shot("bug-3-help")
         rule.onAllNodesWithText("Run").onFirst().performScrollTo().performClick()
-        rule.onNodeWithText("Python download karein?").assertIsDisplayed()
-        rule.onNodeWithText("Baad mein").performClick()
+        if (!BuildConfig.PYTHON_INSIDE) {
+            rule.onNodeWithText("Python download karein?").assertIsDisplayed()
+            rule.onNodeWithText("Baad mein").performClick()
+        }
         rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         rule.onNodeWithText("0 / 15").assertIsDisplayed()
     }

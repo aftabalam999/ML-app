@@ -143,7 +143,7 @@ app uses, and fails if a lesson breaks or an answer in a file is wrong (`--write
 
 ## Updates for installed apps
 
-The app is not on Play yet, so it updates itself. The home screen has one button, "Update check karo". It reads
+The `direct` version updates itself. The home screen has one button, "Update check karo". It reads
 `update.json` from this repo's `main` branch, or from a public mirror if a network blocks that address. If that names a
 newer version, the app downloads the APK from the GitHub release, checks its SHA-256 and that it is this app, and hands it to Android's
 installer, which asks the learner. Code and progress are kept. The app never looks by itself (the owner's choice,
@@ -162,8 +162,8 @@ The script ends by making the mirror show the new version. If it says the mirror
   keystore kept safely outside the repo before the app has many learners.
 - The first time, Android asks the learner to allow ML Lab to install apps.
 - A phone with a version from before 0.3 has no updater: install 0.3 by hand once.
-- **Remove this before a Play release** (`Updater.kt` and `REQUEST_INSTALL_PACKAGES`): Play updates apps itself and
-  does not allow apps to update themselves.
+- **The Play version has none of this** (see "Two versions"): Play updates apps itself and does not allow apps to
+  update themselves.
 
 ## Streak and badges
 
@@ -203,7 +203,7 @@ them after changing a lesson or a picture: the test catches crashes, not words t
 
 Needs JDK 21 and the Android SDK (platform 36).
 
-    ./gradlew testDebugUnitTest assembleRelease
+    ./gradlew testDirectDebugUnitTest assembleDirectRelease
 
 The Python runner is tested in Chromium with the app's own address, headers and file rules (needs Node and Playwright):
 
@@ -233,9 +233,23 @@ The Python runner is tested in Chromium with the app's own address, headers and 
 | `CodeLab.kt` | One-time download: goes on by itself when a weak network breaks, resumes, checks SHA-256 |
 | `LessonScreen.kt`, `HouseChart.kt`, `CodeCell.kt` | Screens |
 
-## Before a Play release
+## Two versions
 
-- Deliver Python through a Play on-demand asset pack instead of the CDN (`CodeLab.kt`).
-- Choose the final application id and a real signing key (the prototype uses the debug key).
+| | `direct` (from GitHub) | `play` (from Google Play) |
+|---|---|---|
+| Login | Google login, if a client id is set | none |
+| Updates | "Update check karo" (`Updater.kt`) | by Play |
+| Python | downloaded once (35 MB) | inside the app (`fetchPython` in `app/build.gradle.kts`) |
+| Internet permission | yes | **no** |
+| Signed with | this Mac's debug key; must never change | an upload key, then Google's |
+
+The differences are `BuildConfig.LOGIN`, `SELF_UPDATE` and `PYTHON_INSIDE`, and the folders `app/src/direct` and `app/src/play`.
+`PlayVersionTest` keeps the promises made on Play.
+
+    ./gradlew testDirectDebugUnitTest assembleDirectRelease
+    ./gradlew testPlayDebugUnitTest bundlePlayRelease
+
+A Play build is signed for upload only when `PLAY_KEYSTORE`, `PLAY_KEYSTORE_PASSWORD`, `PLAY_KEY_ALIAS` and
+`PLAY_KEY_PASSWORD` are set. That key never goes into the repo. The listing, pictures and form answers are in `store/`.
 
 Font: Baloo 2, SIL Open Font License (`docs/Baloo2-OFL.txt`).

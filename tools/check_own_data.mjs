@@ -1,5 +1,5 @@
 // Runs the Python that "Apna data" writes for a learner's table in real scikit-learn, and compares it with the app's own numbers.
-// First `./gradlew testDebugUnitTest --tests '*OwnDataTest*'`, which writes the cases to app/build/own-data. Then, from a
+// First `./gradlew testDirectDebugUnitTest --tests '*OwnDataTest*'`, which writes the cases to app/build/own-data. Then, from a
 // folder where `npm i pyodide@<version in codelab.json>` was run: node <repo>/tools/check_own_data.mjs
 import { createRequire } from "module";
 import fs from "fs";

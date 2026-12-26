@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only in the version installed from GitHub. The Play version has none of this: see README, "Two versions". -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- For the one-time Python download and the update check. Learner code itself has no internet. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- To install an update the app downloaded itself (Updater.kt). -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <application>
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

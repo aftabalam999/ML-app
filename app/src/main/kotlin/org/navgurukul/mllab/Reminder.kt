@@ -75,7 +75,7 @@ class Reminder(private val context: Context) {
         if (time == null || due == 0L || now < due) return // the other alarm of the pair was first
         schedule(now)
         val today = dayOf(now)
-        val signedIn = context.getSharedPreferences("account", Context.MODE_PRIVATE).contains("name")
+        val signedIn = !BuildConfig.LOGIN || context.getSharedPreferences("account", Context.MODE_PRIVATE).contains("name")
         // Its day may be over when a sleeping phone wakes; and a learner who has the app open needs no reminder.
         if (!signedIn || inFront || dayOf(due) != today || prefs.getInt("shown", -1) == today) return
         val days = context.getSharedPreferences("progress", Context.MODE_PRIVATE).getStringSet("days", emptySet())!!.mapNotNull { it.toIntOrNull() }.toSet()

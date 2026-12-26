@@ -26,7 +26,7 @@ data class Update(val versionCode: Int, val versionName: String, val apk: String
 class Updater(
     private val context: Context,
     /** Addresses of update.json, best first. */
-    private val urls: List<String> = BuildConfig.UPDATE_URLS.split(' ').filter { it.isNotEmpty() },
+    private val urls: List<String> = (if (BuildConfig.DEBUG) "" else BuildConfig.UPDATE_URLS).split(' ').filter { it.isNotEmpty() },
     private val current: Int = BuildConfig.VERSION_CODE,
     /** How long to wait for one address before asking the next as well, and for all of them together. */
     private val patienceMs: Long = 4_000,

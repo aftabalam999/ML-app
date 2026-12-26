@@ -1,8 +1,8 @@
 {
-  "versionCode": 22,
-  "versionName": "0.22",
-  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v22/ML-Lab-0.22.apk",
-  "sha256": "ea66cea6fdb3e359586cdb02a3251c860c018a6600392ec6926d63d723c5b1af",
-  "size": 2989599,
-  "notes": "Naya: Roz ka reminder! Apna time chuno, app roz yaad dilayega. Jis din quiz ya challenge kar liya, us din nahi aayega."
+  "versionCode": 23,
+  "versionName": "0.23",
+  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v23/ML-Lab-0.23.apk",
+  "sha256": "e6c9837eb18d1a854b63d98cb28cd30175a6a543e49dd8ee1dbb5b28c25302f4",
+  "size": 3022575,
+  "notes": "Naya: Apna data! Dukaan, marks ya kharche ke apne numbers likho, graph dekho, model se andaza lagwao, aur jaano ki us par bharosa karein ya nahi."
 }

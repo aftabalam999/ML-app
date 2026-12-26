@@ -16,6 +16,13 @@ An Android app to learn machine learning by seeing it, running it and changing i
 - **PyTorch aur Deep Learning:** 18 lessons, from the first tensor to CNN, LSTM, attention and a tiny language model.
   Real PyTorch has no build for the phone, so `import torch` finds `assets/runner/torch.py`: a small one written with
   NumPy, with the same names, shapes and error messages. `python3 tools/test_torch.py` checks its gradients and results.
+- **AI Engineer:** 15 lessons: LLMs, embeddings, semantic search, RAG, agents and MCP, quantization, speech and voice, and
+  using AI responsibly.
+- **Software Engineer:** 16 lessons on turning a model into a product: APIs, databases, caching, Docker, scaling, testing,
+  security, and a career map. The code is small Python simulations; the app does not teach JavaScript and says so.
+- **Cards to look up and remember:** 126 interview questions (Hinglish answer, everyday example, an English line to say)
+  and 100 errors (what, why, how to spot, how to fix), with search and a "Yaad hai" mark kept in the backup. They are in
+  `assets/decks/`; a card's `id` never changes, and `lesson` links the lesson that teaches it (`Deck.kt`, `DeckScreens.kt`).
 - Every lesson has cards with pictures to read (**Padho**), a four-question
   **Quiz** to tap through, editable Python cells with real scikit-learn
   (**Chalao**) and a challenge the app checks (**Karo**). The linear regression lesson also has a graph to drag

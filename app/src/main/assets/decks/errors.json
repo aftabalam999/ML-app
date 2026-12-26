@@ -124,7 +124,7 @@
        "Use karne se pehle variable banao aur spelling milao."
       ]
      ],
-     "code": "print(score)   # NameError\nscore = 10\nprint(score)"
+     "code": "console.log(skor)    // ReferenceError\nlet score = 10\nconsole.log(score)"
     },
     {
      "id": 8006,
@@ -392,7 +392,8 @@
        "Kaise theek karo",
        "Request theek karke bhejo. Wahi request dobara bhejne se fayda nahi."
       ]
-     ]
+     ],
+     "lesson": "sw-api"
     },
     {
      "id": 8017,
@@ -415,7 +416,8 @@
        "Kaise theek karo",
        "Naya token lo ya dobara login karo, phir retry. Purane token se retry bekaar."
       ]
-     ]
+     ],
+     "lesson": "sw-api"
     },
     {
      "id": 8018,
@@ -438,7 +440,8 @@
        "Kaise theek karo",
        "Owner se sahi permission lo. Retry se kuch nahi badlega."
       ]
-     ]
+     ],
+     "lesson": "sw-api"
     },
     {
      "id": 8019,
@@ -461,7 +464,8 @@
        "Kaise theek karo",
        "URL ya id theek karo. Retry tabhi jab cheez abhi-abhi ban rahi ho."
       ]
-     ]
+     ],
+     "lesson": "sw-api"
     },
     {
      "id": 8020,
@@ -484,7 +488,8 @@
        "Kaise theek karo",
        "Docs se sahi method lagao. Wahi request retry mat karo."
       ]
-     ]
+     ],
+     "lesson": "sw-api"
     },
     {
      "id": 8021,
@@ -507,7 +512,8 @@
        "Kaise theek karo",
        "Network dekho, data chhota karo, phir retry karna theek hai."
       ]
-     ]
+     ],
+     "lesson": "sw-api"
     },
     {
      "id": 8022,
@@ -530,7 +536,8 @@
        "Kaise theek karo",
        "Nayi haalat laakar badlav milao, phir bhejo. Seedha retry phir takrayega."
       ]
-     ]
+     ],
+     "lesson": "sw-api"
     },
     {
      "id": 8023,
@@ -553,7 +560,8 @@
        "Kaise theek karo",
        "application/json jaisa sahi header lagao. requests mein json= yeh khud karta hai."
       ]
-     ]
+     ],
+     "lesson": "sw-api"
     },
     {
      "id": 8024,
@@ -576,7 +584,8 @@
        "Kaise theek karo",
        "Values theek karo, phir bhejo. Bina badle retry bekaar hai."
       ]
-     ]
+     ],
+     "lesson": "sw-api"
     },
     {
      "id": 8025,
@@ -599,7 +608,8 @@
        "Kaise theek karo",
        "Ruko, phir retry karo, har baar zyada rukkar. Jawab cache karo."
       ]
-     ]
+     ],
+     "lesson": "sw-traffic"
     },
     {
      "id": 8026,
@@ -622,7 +632,8 @@
        "Kaise theek karo",
        "Server ka bug theek karo. Client ek-do baar retry kare; payment jaise kaam mein sambhalkar."
       ]
-     ]
+     ],
+     "lesson": "sw-api"
     },
     {
      "id": 8027,
@@ -645,7 +656,8 @@
        "Kaise theek karo",
        "Doosra tareeka lo ya server mein banao. Retry se kuch nahi hoga."
       ]
-     ]
+     ],
+     "lesson": "sw-api"
     },
     {
      "id": 8028,
@@ -666,9 +678,10 @@
       ],
       [
        "Kaise theek karo",
-       "App ko chalu karo aur port milao. Client thoda rukkar retry kar sakta hai."
+       "App ko chalu karo aur port milao. Client GET ko thoda rukkar retry kare; payment jaise kaam mein pehle jaanche."
       ]
-     ]
+     ],
+     "lesson": "sw-api"
     },
     {
      "id": 8029,
@@ -691,7 +704,8 @@
        "Kaise theek karo",
        "Thoda rukkar retry karo. Server par: capacity badhao ya load kam karo."
       ]
-     ]
+     ],
+     "lesson": "sw-api"
     },
     {
      "id": 8030,
@@ -712,9 +726,10 @@
       ],
       [
        "Kaise theek karo",
-       "Query tez karo, lamba kaam background mein daalo. Client rukkar retry kare."
+       "Query tez karo, lamba kaam background mein daalo. Client GET ko rukkar retry kare; payment jaisa kaam ho toh pehle jaanche ki ho toh nahi gaya."
       ]
-     ]
+     ],
+     "lesson": "sw-api"
     }
    ]
   },
@@ -765,7 +780,8 @@
        "Kaise theek karo",
        "Dobara login karo ya token naya karo. Password code mein mat likho."
       ]
-     ]
+     ],
+     "lesson": "sw-auth"
     },
     {
      "id": 8033,
@@ -788,7 +804,8 @@
        "Kaise theek karo",
        "Sirf zaroori permission do. Sabko admin banana ilaaj nahi hai."
       ]
-     ]
+     ],
+     "lesson": "sw-auth"
     },
     {
      "id": 8034,
@@ -899,7 +916,7 @@
       ],
       [
        "Kaise pehchano",
-       "Error constraint aur table ka naam batata hai. Us id ko parent table mein dhoondho."
+       "Postgres aur MySQL constraint aur table ka naam batate hain, SQLite nahi. Us id ko parent table mein dhoondho."
       ],
       [
        "Kaise theek karo",
@@ -928,7 +945,8 @@
        "Kaise theek karo",
        "Fail par rollback, sab sahi ho toh commit. Python mein \"with\" se likho."
       ]
-     ]
+     ],
+     "lesson": "sw-database"
     },
     {
      "id": 8040,
@@ -1343,7 +1361,7 @@
       ],
       [
        "Kaise pehchano",
-       "getUserMedia NotAllowedError deta hai. Mic hi na ho toh NotFoundError."
+       "Mana ho toh getUserMedia NotAllowedError deta hai, mic na ho toh NotFoundError. https na ho toh navigator.mediaDevices hi nahi milta."
       ],
       [
        "Kaise theek karo",
@@ -1400,7 +1418,8 @@
        "Kaise theek karo",
        "Sahi document saath do (RAG), source maango, \"pata nahi\" bolne do, zaroori baat jaancho."
       ]
-     ]
+     ],
+     "lesson": "ai-evaluation"
     },
     {
      "id": 8060,
@@ -1493,7 +1512,8 @@
        "Kaise theek karo",
        "Retry-After tak ruko, phir badhte gap se retry. Kaam ko qataar mein lagao."
       ]
-     ]
+     ],
+     "lesson": "sw-traffic"
     },
     {
      "id": 8064,
@@ -1630,7 +1650,7 @@
       ],
       [
        "Kaise theek karo",
-       "reshape(1, -1) ya unsqueeze(0) se batch dimension jodo."
+       "Ek example ke kai features: reshape(1, -1) ya unsqueeze(0). Ek feature ke kai examples (neeche wala code): reshape(-1, 1)."
       ]
      ],
      "code": "import numpy as np\nfrom sklearn.preprocessing import StandardScaler\nx = np.array([1.0, 2.0, 3.0])\nStandardScaler().fit(x)   # ValueError\nStandardScaler().fit(x.reshape(-1, 1))"
@@ -1680,7 +1700,8 @@
        "Kaise theek karo",
        "Zyada data, augmentation, regularization, dropout ya early stopping lagao."
       ]
-     ]
+     ],
+     "lesson": "overfitting"
     },
     {
      "id": 8072,
@@ -1703,7 +1724,8 @@
        "Kaise theek karo",
        "Behtar features do, thoda bada model lo, zyada train karo, rok (regularization) ghatao."
       ]
-     ]
+     ],
+     "lesson": "overfitting"
     },
     {
      "id": 8073,
@@ -1727,7 +1749,8 @@
        "Pehle split karo. Scaler ko sirf train par fit karo, pipeline istemaal karo."
       ]
      ],
-     "code": "Xtr, Xte = train_test_split(X, random_state=0)\nsc = StandardScaler().fit(Xtr)   # sirf train\nXtr, Xte = sc.transform(Xtr), sc.transform(Xte)"
+     "code": "Xtr, Xte = train_test_split(X, random_state=0)\nsc = StandardScaler().fit(Xtr)   # sirf train\nXtr, Xte = sc.transform(Xtr), sc.transform(Xte)",
+     "lesson": "train-test-split"
     },
     {
      "id": 8074,
@@ -1751,7 +1774,8 @@
        "Precision-recall dekho, class_weight lagao, ya sirf train data mein resample karo."
       ]
      ],
-     "code": "y = np.array([0] * 95 + [1] * 5)\nprint(np.bincount(y))   # [95  5]\nm = LogisticRegression(class_weight=\"balanced\")\nm.fit(X, y)"
+     "code": "y = np.array([0] * 95 + [1] * 5)\nprint(np.bincount(y))   # [95  5]\nm = LogisticRegression(class_weight=\"balanced\")\nm.fit(X, y)",
+     "lesson": "confusion-matrix"
     },
     {
      "id": 8075,
@@ -2155,7 +2179,8 @@
        "Kaise theek karo",
        "Wajah theek karo, uska test likho, aur seekhi baat note karo."
       ]
-     ]
+     ],
+     "lesson": "sw-testing"
     },
     {
      "id": 8092,
@@ -2298,7 +2323,8 @@
        "Ginti ki had rakho. Payment jaise kaam par idempotency key ke bina retry mat karo."
       ]
      ],
-     "code": "for koshish in range(3):\n    try:\n        print(kaam()); break\n    except TimeoutError:\n        print(\"Phir se:\", koshish + 1)"
+     "code": "import time\nfor koshish in range(3):\n    try:\n        print(kaam()); break\n    except TimeoutError:\n        if koshish == 2: raise\n        time.sleep(2 ** koshish)",
+     "lesson": "sw-reliability"
     },
     {
      "id": 8098,
@@ -2322,7 +2348,8 @@
        "Rukne ka samay dugna karo, thoda random (jitter) jodo, aur had rakho."
       ]
      ],
-     "code": "import random\nfor i in range(5):\n    ruko = min(30, 2 ** i)\n    print(ruko + random.random())"
+     "code": "import random\nfor i in range(5):\n    ruko = min(30, 2 ** i)\n    print(ruko + random.random())",
+     "lesson": "sw-reliability"
     },
     {
      "id": 8099,
@@ -2346,7 +2373,8 @@
        "Kai fail par band, thodi der baad ek jaanch, sahi ho toh phir chalu."
       ]
      ],
-     "code": "fails = 0   # dobara jaanch ka timer yahan nahi hai\ndef bulao(kaam):\n    global fails\n    if fails >= 3: return \"abhi band hai\"\n    try: ans = kaam(); fails = 0; return ans\n    except OSError: fails += 1; return \"fail\""
+     "code": "fails = 0   # dobara jaanch ka timer yahan nahi hai\ndef bulao(kaam):\n    global fails\n    if fails >= 3: return \"abhi band hai\"\n    try: ans = kaam(); fails = 0; return ans\n    except OSError: fails += 1; return \"fail\"",
+     "lesson": "sw-reliability"
     },
     {
      "id": 8100,

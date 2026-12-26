@@ -268,7 +268,8 @@
        "English mein bolo",
        "Feature engineering means creating or transforming input features, using knowledge of the problem, so that the model can learn more easily."
       ]
-     ]
+     ],
+     "lesson": "polynomial-regression"
     },
     {
      "id": 7060,
@@ -2306,7 +2307,7 @@
       ],
       [
        "Roz ka udaharan",
-       "Naya weight = purana weight minus learning rate guna gradient."
+       "Pahaad se utarna: dhalaan dekho, ulti taraf chhota kadam lo. Naya weight = purana weight minus learning rate guna gradient."
       ],
       [
        "English mein bolo",
@@ -2575,7 +2576,7 @@
       ],
       [
        "English mein bolo",
-       "Beam search keeps the top k partial sequences at each step instead of only the best one. It is better than greedy search but not guaranteed optimal."
+       "Beam search keeps the top k partial sequences at each step instead of only the best one. It often finds better sequences than greedy search, but it is slower and not guaranteed to be optimal."
       ]
      ],
      "lesson": "project-caption"

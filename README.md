@@ -249,7 +249,8 @@ The differences are `BuildConfig.LOGIN`, `SELF_UPDATE` and `PYTHON_INSIDE`, and 
     ./gradlew testDirectDebugUnitTest assembleDirectRelease
     ./gradlew testPlayDebugUnitTest bundlePlayRelease
 
-A Play build is signed for upload only when `PLAY_KEYSTORE`, `PLAY_KEYSTORE_PASSWORD`, `PLAY_KEY_ALIAS` and
-`PLAY_KEY_PASSWORD` are set. That key never goes into the repo. The listing, pictures and form answers are in `store/`.
+`tools/play_build.sh` tests the Play version and builds the signed bundle to upload. The upload key stays outside the repo
+(`~/keys/ml-lab`) and its password in the Mac's Keychain. If it is lost, Google can replace it: Play Console, App signing,
+"Request upload key reset". The listing, pictures and form answers are in `store/`.
 
 Font: Baloo 2, SIL Open Font License (`docs/Baloo2-OFL.txt`).

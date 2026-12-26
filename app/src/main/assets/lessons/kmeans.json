@@ -448,8 +448,8 @@
       "text": "K-Means kab rukta hai?",
       "options": [
         "Jab koi point group na badle",
-        "Hamesha 3 kadam baad",
-        "Kabhi nahi"
+        "Jab har group mein barabar points ho jaayein",
+        "Theek K kadam ke baad"
       ],
       "why": "Phir centre bhi nahi hilte."
     }

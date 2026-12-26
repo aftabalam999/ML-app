@@ -420,8 +420,8 @@
       "text": "Silhouette 0 ke paas ho toh?",
       "options": [
         "Groups ek doosre mein mile hue hain",
-        "Groups perfect hain",
-        "Data khaali hai"
+        "Groups ek doosre se bahut door hain",
+        "Har group mein ek hi point hai"
       ],
       "why": "Points do groups ke beech mein hain."
     }

@@ -828,8 +828,8 @@
       "text": "DBSCAN kis baat mein atakta hai?",
       "options": [
         "Jab bheed ki ghanata alag-alag ho",
-        "Jab jhund gol ho",
-        "Jab data chhota ho"
+        "Jab jhund gol na hon, tedhe hon",
+        "Jab data mein akele points hon"
       ],
       "why": "Ek eps sab ke liye theek nahi baithta."
     },
@@ -837,8 +837,8 @@
       "text": "HDBSCAN ko kya batana padta hai?",
       "options": [
         "Sabse chhota group kitna bada",
-        "eps",
-        "Kitne group"
+        "Padosi kitni door tak maanein (eps)",
+        "Kul kitne group banane hain"
       ],
       "why": "min_cluster_size."
     },
@@ -855,8 +855,8 @@
       "text": "HDBSCAN kaun si bheed chunta hai?",
       "options": [
         "Jo sabse zyada der tiki rahe",
-        "Jo sabse pehle mile",
-        "Jo sabse upar ho"
+        "Jo sabse pehle mil jaaye",
+        "Jisme sabse kam points hon"
       ],
       "why": "Kai eps par bani rahi, toh asli hai."
     }

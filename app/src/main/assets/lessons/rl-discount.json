@@ -290,8 +290,8 @@
       "text": "gamma 0 ka matlab?",
       "options": [
         "Sirf abhi ka inaam dikhta hai",
-        "Sab inaam barabar",
-        "Koi inaam nahi"
+        "Door ka inaam bhi poora ginte hain",
+        "Har inaam 0 ho jaata hai, abhi ka bhi"
       ],
       "why": "Agla sab 0 se guna ho jaata hai."
     },
@@ -299,8 +299,8 @@
       "text": "Return kya hai?",
       "options": [
         "Aage ke saare inaam ka jod, gamma ke saath",
-        "Sirf aakhri inaam",
-        "Kadam ki ginti"
+        "Sirf aakhri kadam ka inaam",
+        "Sabse bada inaam jo khel mein kahin mil sakta hai"
       ],
       "why": "Door wale thode chhote karke jodte hain."
     },

@@ -521,8 +521,8 @@
       "text": "Shuru aur baad ke steps mein kya fark dikhta hai?",
       "options": [
         "Shuru mein error tezi se girta hai, baad mein dheere",
-        "Error hamesha barabar girta hai",
-        "Baad mein tezi se girta hai"
+        "Shuru mein error dheere girta hai, baad mein tezi se",
+        "Error har step mein barabar girta hai"
       ],
       "why": "Jaise-jaise sahi jagah paas aati hai, kadam chhote hote jaate hain."
     }

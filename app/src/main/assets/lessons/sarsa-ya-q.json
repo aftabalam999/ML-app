@@ -358,8 +358,8 @@
       "text": "Q-learning kinare se kyun jaata hai?",
       "options": [
         "Maan leta hai aage sab sahi karega",
-        "Use khaai dikhti nahi",
-        "Use girna pasand hai"
+        "Use khaai ka inaam pata hi nahi hota",
+        "Woh seekhte waqt ke tukke bhi ginta hai"
       ],
       "why": "max hamesha sabse achha kal leta hai."
     },
@@ -376,8 +376,8 @@
       "text": "Expected SARSA kya leta hai?",
       "options": [
         "Agle kaamon ka average, chance ke saath",
-        "Sirf sabse bura",
-        "Kuch nahi"
+        "Agle kaamon mein sabse bade mol wala",
+        "Sirf woh kaam jo sach mein chuna"
       ],
       "why": "Isliye kam hilta hai."
     }

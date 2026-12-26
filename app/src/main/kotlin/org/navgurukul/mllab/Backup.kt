@@ -9,6 +9,8 @@ data class Backup(
     val quiz: Map<Int, Int> = emptyMap(), val review: Map<String, Review> = emptyMap(), val code: Map<String, String> = emptyMap(), val last: Int = -1,
     /** The learner's own models (OwnProjects.kt) by id, and their right answers. */
     val models: Map<String, Project> = emptyMap(), val guessed: Int = 0,
+    /** Where the learner chose to start: a track id, or [LATER]. */
+    val path: String? = null,
 ) {
     fun toJson(): String = JSONObject()
         .put("app", APP).put("format", 1)
@@ -17,7 +19,8 @@ data class Backup(
         .put("code", JSONObject(code)).put("last", last)
         .put("models", JSONObject(models.mapValues { it.value.toJson() }))
         // Version 0.16 reads only this: the digits of the numbers model.
-        .put("drawings", JSONArray(models[Project.NUMBERS]?.examples.orEmpty().map { "${it.label}:${it.drawing.hex}" })).put("guessed", guessed).toString(1)
+        .put("drawings", JSONArray(models[Project.NUMBERS]?.examples.orEmpty().map { "${it.label}:${it.drawing.hex}" })).put("guessed", guessed)
+        .put("path", path).toString(1) // a null is left out
 
     /** This phone's work together with [other]'s: nothing done on either is lost. Where both have code, this phone's stays; of two records of a question, the later answer counts. */
     operator fun plus(other: Backup) = Backup(
@@ -26,6 +29,7 @@ data class Backup(
         (review.keys + other.review.keys).associateWith { key -> listOfNotNull(review[key], other.review[key]).maxBy { it.answered } },
         other.code + code, if (last >= 0) last else other.last,
         OwnModels.join(models, other.models), maxOf(guessed, other.guessed),
+        path?.takeIf { it != LATER } ?: other.path ?: path,
     )
 
     companion object {
@@ -40,6 +44,7 @@ data class Backup(
             return mapOf(Project.NUMBERS to Project.READY.first().copy(upTo = Project.RANGES.last { it <= most.coerceAtLeast(3) }, examples = Project.limit(digits)))
         }
 
+        const val LATER = "later"
         private const val APP = "ml-lab"
         const val MAX_BYTES = 5_000_000
 
@@ -71,6 +76,7 @@ data class Backup(
                 o.optInt("last", -1).takeIf { it in lessons } ?: -1,
                 models(o),
                 o.optInt("guessed").coerceAtLeast(0),
+                o.optString("path").takeIf { it in listOf("python", "ml", LATER) },
             )
         }.getOrNull()
     }

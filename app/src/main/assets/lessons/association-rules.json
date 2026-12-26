@@ -360,8 +360,8 @@
       "text": "chai -> biscuit ka confidence poochta hai...",
       "options": [
         "Chai lene walon mein kitne biscuit lete hain",
-        "Kul kitne bill hain",
-        "Biscuit ka daam"
+        "Kul bills mein se kitno mein chai hai",
+        "Biscuit lene walon mein kitne chai lete hain"
       ],
       "why": "Pehli cheez wale bills mein doosri."
     },

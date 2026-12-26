@@ -279,8 +279,8 @@
       "text": "Test data ka kaam kya hai?",
       "options": [
         "Model ko naye data par jaanchna",
-        "Model ko sikhana",
-        "Data badhana"
+        "Model ko aur examples se sikhana",
+        "Kharab data ko saaf karna"
       ],
       "why": "Test hissa model ne seekhte waqt nahi dekha hota."
     },
@@ -307,8 +307,8 @@
       "text": "random_state kyun dete hain?",
       "options": [
         "Taaki har baar wahi batwara ho",
-        "Taaki model tez chale",
-        "Taaki test bada ho"
+        "Taaki model tezi se seekhe",
+        "Taaki test ka hissa bada ho jaaye"
       ],
       "why": "Tab nateeja dobara waisa hi mil sakta hai."
     }

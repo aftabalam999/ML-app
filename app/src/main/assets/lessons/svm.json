@@ -393,8 +393,8 @@
       "text": "SVM kaun si line chunta hai?",
       "options": [
         "Jo dono groups se sabse door ho",
-        "Jo sabse chhoti ho",
-        "Jo pehle dot se guzre"
+        "Jo sabse zyada dots ko chhoo kar guzre",
+        "Jo graph mein sabse chhoti ho"
       ],
       "why": "Dono ke beech sabse chaudi sadak."
     },
@@ -402,8 +402,8 @@
       "text": "Support vectors kaun hain?",
       "options": [
         "Sadak ke kinare wale examples",
-        "Saare examples",
-        "Galat examples"
+        "Sadak se sabse door wale examples",
+        "Har group ke theek beech wale examples"
       ],
       "why": "Line sirf inhi par tiki hoti hai."
     },

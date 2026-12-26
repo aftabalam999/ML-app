@@ -288,8 +288,8 @@
       "text": "Markov ka matlab?",
       "options": [
         "Agla kadam sirf abhi ki state par tika hai",
-        "Sab kuch yaad rakhna",
-        "Sab pakka hota hai"
+        "Agla kadam poore beete hue raaste par tika hai",
+        "Har kadam ka nateeja pakka hota hai"
       ],
       "why": "Beeta hua maayne nahi rakhta."
     },
@@ -297,8 +297,8 @@
       "text": "MDP mein D kya jodta hai?",
       "options": [
         "Tumhare faisle",
-        "Data",
-        "Doori"
+        "Raaste ki doori",
+        "Pehle se diya data"
       ],
       "why": "Decision."
     },
@@ -315,8 +315,8 @@
       "text": "Taash mein saamne ke patte nahi dikhte. Yeh kya hai?",
       "options": [
         "POMDP: poora nahi dikhta",
-        "Aam MDP",
-        "Bandit"
+        "MDP: sab kuch dikhta hai",
+        "Multi-armed bandit"
       ],
       "why": "P matlab partially."
     }

@@ -415,8 +415,8 @@
       "text": "Unsupervised learning mein kya nahi hota?",
       "options": [
         "Sahi jawab (label)",
-        "Data",
-        "Computer"
+        "Features wala data",
+        "Model ko sikhana (fit)"
       ],
       "why": "Sirf X hota hai, y nahi."
     },
@@ -424,8 +424,8 @@
       "text": "Kaun sa kaam unsupervised hai?",
       "options": [
         "Grahakon ko ek jaise groups mein baantna",
-        "Marks se pass ya fail batana",
-        "Size se ghar ki keemat batana"
+        "Purane marks se pass ya fail batana",
+        "Size aur kamron se ghar ki keemat batana"
       ],
       "why": "Baaki dono mein sahi jawab pehle se diya hota hai."
     },
@@ -433,8 +433,8 @@
       "text": "Model ne group 0, 1, 2 diye. Unka naam kaun rakhega?",
       "options": [
         "Hum, average dekh kar",
-        "Model khud",
-        "Python"
+        "Model khud, data padh kar",
+        "Python, group ke number se"
       ],
       "why": "Model sirf number deta hai."
     },
@@ -442,8 +442,8 @@
       "text": "Clustering ka matlab?",
       "options": [
         "Ek jaisi cheezon ke group banana",
-        "Number ka andaza lagana",
-        "Data mitana"
+        "Agle number ka andaza lagana",
+        "Ek jaisi rows ko data se mitana"
       ],
       "why": "Cluster matlab jhund."
     }

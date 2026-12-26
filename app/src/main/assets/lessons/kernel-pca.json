@@ -859,8 +859,8 @@
       "text": "Kernel PCA kab chahiye?",
       "options": [
         "Jab data mudi hui shakal ka ho",
-        "Jab data seedha ho",
-        "Jab label hon"
+        "Jab data ekdum seedhi line jaisa ho",
+        "Jab har row ka label pata ho"
       ],
       "why": "Ghere aur mode aam PCA se nahi khulte."
     },
@@ -877,8 +877,8 @@
       "text": "Kernel table mein kya hota hai?",
       "options": [
         "Har jodi kitni milti-julti",
-        "Sahi jawab",
-        "Sirf naam"
+        "Har row ka sahi jawab",
+        "Har column ka average aur phailaav"
       ],
       "why": "Isi table par PCA chalta hai."
     },

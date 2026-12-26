@@ -318,8 +318,8 @@
       "text": "Poora naksha pata ho toh sabse seedha?",
       "options": [
         "Value iteration",
-        "DQN",
-        "RLHF"
+        "Monte Carlo",
+        "Policy gradient"
       ],
       "why": "Ek bhi khel khele bina."
     },
@@ -327,7 +327,7 @@
       "text": "Kaam ek number ho (steering) toh?",
       "options": [
         "SAC ya TD3",
-        "Q table",
+        "Q-learning ki table",
         "UCB"
       ],
       "why": "Anginat kaam mein se max lena mushkil."
@@ -336,8 +336,8 @@
       "text": "Asli kadam mehenge hon toh?",
       "options": [
         "Dyna-Q jaisa jo sochta bhi hai",
-        "Monte Carlo",
-        "Tukka"
+        "Monte Carlo, jo poora khel khatam karta hai",
+        "REINFORCE"
       ],
       "why": "Kam asli kadam lagte hain."
     },

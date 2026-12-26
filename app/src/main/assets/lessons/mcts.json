@@ -323,8 +323,8 @@
       "text": "MCTS kis tehni mein zyada utarta hai?",
       "options": [
         "Jo achhi ho ya kam dekhi ho",
-        "Hamesha pehli",
-        "Jo sabse buri ho"
+        "Jisme ab tak sabse zyada haar mili ho",
+        "Hamesha sabse pehli tehni mein"
       ],
       "why": "UCB yahan bhi kaam aaya."
     },

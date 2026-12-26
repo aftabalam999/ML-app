@@ -394,8 +394,8 @@
       "text": "Cross-validation ek train/test se behtar kyun hai?",
       "options": [
         "Nateeja ek batware ki kismat par nahi tikta",
-        "Yeh hamesha tez hota hai",
-        "Isme test ki zaroorat nahi"
+        "Yeh ek train/test se hamesha tez chalta hai",
+        "Isme model ko train karna hi nahi padta"
       ],
       "why": "Kai imtihaanon ka average zyada bharosemand hai."
     },

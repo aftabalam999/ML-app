@@ -50,6 +50,24 @@ class LogicTest {
         assertEquals(ml, catalog.trackOf(lesson.let { l -> ml.lessons.first { it.id == l.id } }))
     }
 
+    /** Whoever always taps the longest option, or always the shortest, must do no better than by guessing. */
+    @Test fun theLengthOfAnOptionDoesNotGiveTheAnswerAway() {
+        catalog.tracks.forEach { track ->
+            val quiz = track.lessons.flatMap { it.quiz }
+            for ((name, pick) in listOf<Pair<String, (List<Int>) -> Int>>("longest" to { it.max() }, "shortest" to { it.min() })) {
+                val right = quiz.sumOf { q ->
+                    val lengths = q.options.map { it.length }
+                    if (lengths[0] == pick(lengths)) 1.0 / lengths.count { it == lengths[0] } else 0.0
+                }
+                assertTrue("${track.id}: always the $name option gets ${(100 * right / quiz.size).toInt()}%", right / quiz.size < 0.42)
+            }
+            track.lessons.forEach { l -> l.quiz.forEachIndexed { i, q ->
+                val next = q.options.drop(1).maxOf { it.length }
+                assertTrue("${l.slug} question ${i + 1}: the right option stands out", q.right.length < next * 1.3 || q.right.length < next + 6)
+            } }
+        }
+    }
+
     @Test fun lessonsAreMostlyPictures() {
         catalog.tracks.flatMap { it.lessons }.forEach { lesson ->
             val figures = lesson.cards.mapNotNull { it.figure }

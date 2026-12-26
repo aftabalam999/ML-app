@@ -821,8 +821,8 @@
       "text": "DBSCAN mein label -1 ka matlab?",
       "options": [
         "Akela point, kisi group mein nahi",
-        "Pehla group",
-        "Galat data"
+        "Sabse pehla aur sabse bada group",
+        "Point ka number galat hai"
       ],
       "why": "Ise noise kehte hain."
     },
@@ -830,8 +830,8 @@
       "text": "eps bahut bada kar do toh?",
       "options": [
         "Sab ek hi group ban jaate hain",
-        "Sab akele ho jaate hain",
-        "Kuch nahi badalta"
+        "Saare points akele reh jaate hain",
+        "Groups ki ginti badhti jaati hai"
       ],
       "why": "Haath itna lamba ki sab jud gaye."
     },
@@ -839,8 +839,8 @@
       "text": "DBSCAN ko pehle se kya NAHI batana padta?",
       "options": [
         "Kitne group hain",
-        "eps",
-        "min_samples"
+        "Kitni door tak padosi maanein (eps)",
+        "Bheed ke liye kitne point (min_samples)"
       ],
       "why": "Woh khud ginta hai."
     },

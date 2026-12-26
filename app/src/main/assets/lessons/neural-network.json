@@ -380,8 +380,8 @@
       "text": "Neuron kya karta hai?",
       "options": [
         "Inputs ko weights se guna karke jodta hai",
-        "Data saaf karta hai",
-        "Sawaal poochta hai"
+        "Sabse paas ke padosiyon se vote leta hai",
+        "Data ke khaali hisse bharta hai"
       ],
       "why": "Phir nateeja aage bhejta hai."
     },
@@ -389,8 +389,8 @@
       "text": "Hidden layer kyun chahiye?",
       "options": [
         "Tedhe-medhe pattern seekhne ke liye",
-        "Data chhupane ke liye",
-        "Model chhota karne ke liye"
+        "Data ko logon se chhupane ke liye",
+        "Weights ki ginti kam karne ke liye"
       ],
       "why": "Iske bina network seedhi line jaisa hi reh jaata hai."
     },

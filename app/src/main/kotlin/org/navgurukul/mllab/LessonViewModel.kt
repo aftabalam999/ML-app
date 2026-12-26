@@ -67,8 +67,8 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     var done by mutableStateOf(progress.getStringSet("done", emptySet())!!.mapNotNull { it.toIntOrNull() }.toSet())
         private set
     val next get() = catalog.after(lesson)
-    /** Every lesson of the open lesson's track is solved, not just its last one. */
-    val trackDone get() = catalog.trackOf(lesson).lessons.all { it.id in done }
+    /** Nothing is left to do in the open lesson's track; its last lesson alone is not enough. */
+    val trackDone get() = catalog.trackOf(lesson).lessons.none(::isOpen)
 
     /** Id of the lesson opened last, or -1. */
     private var last by mutableIntStateOf(progress.getInt("last", -1))
@@ -89,7 +89,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     fun isOpen(lesson: Lesson) = lesson.id !in done && !(lesson.slug == "py-start" && catalog.trackOf(lesson).lessons.any { it.id in done })
 
     // Where to start. Asked once, before the first lesson, and again whenever the learner wants to change it.
-    /** Id of the track to start with, [LATER] if the learner did not want to say, or null if not asked yet. */
+    /** Id of the track to start with, [Backup.LATER] if the learner did not want to say, or null if not asked yet. */
     var path by mutableStateOf(progress.getString("path", null))
         private set
     /** The short check for those who know some Python, while it is open. */
@@ -118,7 +118,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         progress.edit().putString("path", id).putInt("last", last).apply()
     }
     fun skipPath() {
-        if (path == null) { path = LATER; progress.edit().putString("path", LATER).apply() }
+        if (path == null) { path = Backup.LATER; progress.edit().putString("path", path).apply() }
         screen = Screen.Home
     }
 
@@ -345,7 +345,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     }
 
     // Backup
-    private fun work() = Backup(done, days, earned, quizBest.toMap(), reviews.toMap(), saved.all.mapNotNull { (k, v) -> (v as? String)?.let { k to it } }.toMap(), last, own.all, own.right)
+    private fun work() = Backup(done, days, earned, quizBest.toMap(), reviews.toMap(), saved.all.mapNotNull { (k, v) -> (v as? String)?.let { k to it } }.toMap(), last, own.all, own.right, path)
     fun backup(): String = work().toJson()
 
     /** Adds the work in a backup file to what is on this phone. False if [json] is not a backup of this app. */
@@ -353,6 +353,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         refreshDay()
         val other = Backup.parse(json, catalog, today) ?: return false
         val all = work() + other
+        path = all.path
         saved.edit().apply { all.code.forEach { (key, code) -> putString(key, code) } }.apply()
         progress.edit().apply {
             putStringSet("done", all.done.map { it.toString() }.toSet())
@@ -361,6 +362,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
             all.quiz.forEach { (id, score) -> putInt("quiz/$id", score) }
             all.review.forEach { (key, review) -> putString("review/$key", review.toString()) }
             putInt("last", all.last)
+            putString("path", all.path)
         }.apply()
         done = all.done
         days = all.days
@@ -649,7 +651,6 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     override fun onCleared() = runner.close()
 
     private companion object {
-        const val LATER = "later"
         /** Lesson id and place in its quiz: **, index 0, == and return. School maths alone answers none of them. */
         val CHECK = listOf(1 to 1, 2 to 0, 3 to 0, 4 to 1)
         val START = Line(0.0, 10.0)

@@ -308,8 +308,8 @@
       "text": "epsilon dheere-dheere kyun ghataya?",
       "options": [
         "Shuru mein aazmao, baad mein seekha hua karo",
-        "Computer thak gaya",
-        "Inaam khatam"
+        "Shuru mein seekha hua karo, baad mein aazmao",
+        "Taaki robot purana seekha hua bhool jaaye"
       ],
       "why": "Explore se exploit."
     },
@@ -327,8 +327,8 @@
       "text": "Robot kabhi khazana na dhoondh paaye toh?",
       "options": [
         "epsilon badhao, zyada khel do",
-        "epsilon 0 kar do",
-        "Khazana hata do"
+        "epsilon 0 kar do, taaki bhatke nahi",
+        "Khel ki ginti kam kar do"
       ],
       "why": "Zyada explore karna hoga."
     },
@@ -336,8 +336,8 @@
       "text": "Asli robot ko pehle kahan sikhate hain?",
       "options": [
         "Computer ki nakli duniya mein",
-        "Seedha sadak par",
-        "Kitaab mein"
+        "Seedha asli sadak par, dheere chala kar",
+        "Kisi doosre robot ke upar"
       ],
       "why": "Wahan girna muft hai."
     }

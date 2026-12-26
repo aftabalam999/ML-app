@@ -72,7 +72,8 @@ private fun Choice(title: String, text: String, color: Color, onClick: () -> Uni
 /** What comes when, with the first lesson one tap away. */
 @Composable
 private fun YourPath(vm: LessonViewModel) {
-    val python = vm.path == "python"
+    // Whoever chose Python with nothing left to do there goes on to machine learning.
+    val python = vm.path == "python" && vm.suggested?.let(vm.catalog::trackOf)?.id == "python"
     val score = vm.check?.takeIf { it.finished }
     val result = if (score != null) "${score.score} / ${score.questions.size} sahi. " else ""
     if (python) Feedback("Python se shuru karte hain", result + "Pehle chhote-chhote lessons, bilkul aasaan se.", Ink.brandDeep, Ink.brandSoft, happy = true)

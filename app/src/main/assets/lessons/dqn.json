@@ -336,8 +336,8 @@
       "text": "DQN mein Q kahan rakha hai?",
       "options": [
         "Neural network mein",
-        "Table mein",
-        "Naksha mein"
+        "Har state-kaam ki badi table mein",
+        "Replay buffer ke dabbe mein"
       ],
       "why": "Bahut saari state ke liye."
     },
@@ -345,8 +345,8 @@
       "text": "Replay buffer kyun?",
       "options": [
         "Yaadein mila-jula kar seekhne ke liye",
-        "Game record karne ke liye",
-        "Inaam badhane ke liye"
+        "Taaki network ko inaam ki zaroorat hi na pade",
+        "Taaki sirf sabse naye kadam se seekhe"
       ],
       "why": "Lagataar ek jaise kadam se network bhatakta hai."
     },
@@ -354,8 +354,8 @@
       "text": "Target network kya karta hai?",
       "options": [
         "Nishana thodi der jama rakhta hai",
-        "Naksha banata hai",
-        "Gaddha dhoondta hai"
+        "Agla kaam chunta hai, bilkul bina tukke ke",
+        "Purane kadam yaad rakhta hai"
       ],
       "why": "Warna nishana har kadam hilta hai."
     },

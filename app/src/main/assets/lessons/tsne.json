@@ -1269,8 +1269,8 @@
       "text": "t-SNE ka aam kaam?",
       "options": [
         "Data ko 2D mein dekhna",
-        "Keemat batana",
-        "Text likhna"
+        "Naye data ka label batana",
+        "Khaali number bharna, taaki model chale"
       ],
       "why": "Aankh se jhund dekhne ke liye."
     },
@@ -1278,8 +1278,8 @@
       "text": "perplexity kya hai?",
       "options": [
         "Kitne padosiyon par dhyan do",
-        "Kitne group",
-        "Kitni speed"
+        "Kitne group banane hain",
+        "Data ko kitne dimension mein laana hai"
       ],
       "why": "Aam taur par 5 se 50."
     },

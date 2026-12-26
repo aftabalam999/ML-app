@@ -286,8 +286,8 @@
       "text": "GridSearchCV kya karta hai?",
       "options": [
         "Kai settings ko cross-validation se jaanchta hai",
-        "Data badhata hai",
-        "Model ko tez karta hai"
+        "Data mein naye examples jod deta hai",
+        "Test data par model ko dobara sikhata hai"
       ],
       "why": "Phir sabse achhi setting bata deta hai."
     },

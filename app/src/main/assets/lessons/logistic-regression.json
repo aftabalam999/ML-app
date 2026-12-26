@@ -451,8 +451,8 @@
       "text": "S jaisa curve kya deta hai?",
       "options": [
         "0 aur 1 ke beech ki probability",
-        "Koi bhi number",
-        "Sirf 0"
+        "Koi bhi number, chahe 1 se bada",
+        "Sirf 0 ya 1, beech ka kuch nahi"
       ],
       "why": "Score chahe jitna bada ho, probability 0 se 1 ke beech rehti hai."
     },
@@ -469,8 +469,8 @@
       "text": "Probability jaanne ke liye kya likhte hain?",
       "options": [
         "predict_proba()",
-        "predict()",
-        "fit()"
+        "predict_group()",
+        "fit_transform()"
       ],
       "why": "predict() sirf group batata hai."
     }

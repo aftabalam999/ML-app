@@ -320,8 +320,8 @@
       "text": "Beech ki layer chhoti kyun?",
       "options": [
         "Taaki sirf zaroori baat bache",
-        "Taaki galti badhe",
-        "Jagah nahi thi"
+        "Taaki wapas banane mein galti badhe",
+        "Taaki network har cheez ko poora copy kar le"
       ],
       "why": "Warna network bas copy kar deta."
     },
@@ -329,8 +329,8 @@
       "text": "Wapas banane mein bahut badi galti. Matlab?",
       "options": [
         "Yeh cheez ajeeb ho sakti hai",
-        "Data perfect hai",
-        "K badhao"
+        "Yeh cheez bilkul aam hai",
+        "Beech ki layer bahut badi hai"
       ],
       "why": "Aisa pattern usne nahi dekha."
     },

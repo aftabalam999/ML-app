@@ -676,8 +676,8 @@
       "text": "bandwidth bahut chhota ho toh?",
       "options": [
         "Har point ki alag nok",
-        "Ek hi bada dher",
-        "Sab 0"
+        "Poore data ka ek hi bada dher",
+        "Curve bilkul seedhi line ban jaata hai"
       ],
       "why": "Ret phaili hi nahi."
     },
@@ -685,8 +685,8 @@
       "text": "KDE mein bahut neeche wala point?",
       "options": [
         "Ajeeb ho sakta hai",
-        "Sabse aam hai",
-        "Centre hai"
+        "Woh sabse aam, bheed wala point hai",
+        "Woh data ka centre hai"
       ],
       "why": "Wahan bheed hai hi nahi."
     },
@@ -694,8 +694,8 @@
       "text": "Histogram mein kya jhanjhat hai?",
       "options": [
         "Dabba khiska toh tasveer badal jaati hai",
-        "Rang nahi hota",
-        "Number nahi chalte"
+        "Usme sirf 10 dabbe hi ban sakte hain",
+        "Woh sirf label wale data par chalta hai"
       ],
       "why": "KDE mein dabbe nahi."
     }

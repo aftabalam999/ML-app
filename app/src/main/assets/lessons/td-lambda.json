@@ -389,8 +389,8 @@
       "text": "Eligibility trace kya hai?",
       "options": [
         "Kahan se guzre, uska halka padta nishaan",
-        "Naksha",
-        "Inaam ki list"
+        "Aage kahan jaana hai, uska poora plan",
+        "Ab tak mile har inaam ki list"
       ],
       "why": "Taaza nishaan zyada gehra."
     }

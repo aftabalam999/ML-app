@@ -395,8 +395,8 @@
       "text": "SVD table ke saath kya karta hai?",
       "options": [
         "Use chhoti tables ke guna mein todta hai",
-        "Use mita deta hai",
-        "Use seedha print karta hai"
+        "Uske khaali khaane average se bhar deta hai",
+        "Uski rows ko groups mein baant deta hai"
       ],
       "why": "Beech mein chhupe karan milte hain."
     },
@@ -404,8 +404,8 @@
       "text": "Karan 2 mein action plus, comedy minus. Matlab?",
       "options": [
         "Yeh action aur comedy ka farq hai",
-        "Comedy kharab hai",
-        "Galti hui"
+        "Karan 2 mein comedy filmein kharab hain",
+        "Table mein kahin galat number hai"
       ],
       "why": "Minus sirf ulti taraf dikhata hai."
     },
@@ -413,8 +413,8 @@
       "text": "Recommendation mein SVD kya batata hai?",
       "options": [
         "Jo film nahi dekhi, us par andaza",
-        "Film ki lambai",
-        "Ticket ka daam"
+        "Film ko kul kitne log dekhenge",
+        "Agli film kab aayegi"
       ],
       "why": "Chhupi pasand se baaki stars ka andaza."
     },
@@ -422,8 +422,8 @@
       "text": "Truncated ka matlab?",
       "options": [
         "Sirf pehle kuch karan rakhe",
-        "Sab karan rakhe",
-        "Koi karan nahi"
+        "Sirf table ki pehli kuch rows rakhin",
+        "Saare karan rakhe, kuch nahi kaata"
       ],
       "why": "Baaki kaat diye."
     }

@@ -355,8 +355,8 @@
       "text": "Off-policy ka matlab?",
       "options": [
         "Chaal kuch aur, seekh sabse achhe ki",
-        "Policy hoti hi nahi",
-        "Khel band hai"
+        "Jo chaal chalte ho, theek usi se seekhna",
+        "Bina kisi policy ke, sirf naksha dekh kar chalna"
       ],
       "why": "Tukka khel kar bhi best seekhta hai."
     },
@@ -364,8 +364,8 @@
       "text": "Q table kab mushkil ho jaati hai?",
       "options": [
         "Jab state bahut zyada hon",
-        "Jab inaam ho",
-        "Jab khel chhota ho"
+        "Jab state kam aur khel chhote hon",
+        "Jab har khel mein raasta alag nikle"
       ],
       "why": "Shatranj ki table kahin nahi samayegi."
     }

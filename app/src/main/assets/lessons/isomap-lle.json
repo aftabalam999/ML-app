@@ -639,8 +639,8 @@
       "text": "Isomap kaun si doori leta hai?",
       "options": [
         "Data ke raaste par chal kar",
-        "Seedhi ud kar",
-        "Koi doori nahi"
+        "Do points ke beech seedhi ud kar",
+        "Sirf upar-neeche wali doori"
       ],
       "why": "Isliye jalebi khul jaati hai."
     },
@@ -657,8 +657,8 @@
       "text": "Jalebi par PCA ka score 0.25. Kyun?",
       "options": [
         "PCA mod nahi khol sakta",
-        "Data galat tha",
-        "K galat tha"
+        "PCA ko kam se kam 3 columns chahiye the",
+        "Data mein label galat lage the"
       ],
       "why": "PCA sirf seedha dekhta hai."
     },
@@ -666,8 +666,8 @@
       "text": "LLE har point ko kaise yaad rakhta hai?",
       "options": [
         "Uske padosiyon ke mishran se",
-        "Uske naam se",
-        "Uske rang se"
+        "Poore data ke average se uski doori se",
+        "Uske row number se"
       ],
       "why": "Wahi mishran naye naksha mein."
     }

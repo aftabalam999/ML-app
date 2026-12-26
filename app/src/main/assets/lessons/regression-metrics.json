@@ -353,8 +353,8 @@
       "text": "R2 = 1 ka matlab?",
       "options": [
         "Andaze ekdum sahi hain",
-        "Model bekaar hai",
-        "Ek hi galti hui"
+        "Model average bolne jitna hi achha hai",
+        "Model ka har andaza 1 se galat hai"
       ],
       "why": "1 sabse achha hai. 0 matlab model average bolne jitna hi kaam ka."
     },

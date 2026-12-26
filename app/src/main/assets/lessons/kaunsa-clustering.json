@@ -362,8 +362,8 @@
       "text": "Rishton ka ped chahiye toh?",
       "options": [
         "Hierarchical",
-        "K-Means",
-        "BIRCH"
+        "MiniBatch K-Means",
+        "Gaussian Mixture"
       ],
       "why": "Dendrogram milta hai."
     }

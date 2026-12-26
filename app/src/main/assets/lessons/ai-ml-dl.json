@@ -394,7 +394,7 @@
     {
       "id": "c2",
       "title": "2. Ratna ya samajhna",
-      "text": "Degree badhao: purane data ki galti ghatti hai, naye ki nahi.",
+      "text": "Degree badhao: purane data ki galti ghatti jaati hai. Naye ki pehle ghatti hai, phir bahut badhti hai.",
       "code": "import numpy as np\nrng = np.random.default_rng(3)\nx = np.linspace(-1, 1, 12)\nnx = np.linspace(-0.95, 0.95, 40)\nasli = lambda t: np.sin(3 * t)\ny = asli(x) + rng.normal(0, 0.25, 12)\nny = asli(nx) + rng.normal(0, 0.25, 40)\n\nfor degree in (0, 3, 11):\n    p = np.polyfit(x, y, degree)\n    purana = np.mean((np.polyval(p, x) - y) ** 2)\n    naya = np.mean((np.polyval(p, nx) - ny) ** 2)\n    print(f\"degree {degree:2}: purana {purana:.3f}  naya {naya:.3f}\")"
     }
   ],

@@ -220,7 +220,7 @@
         "xLabel": "kitni rows",
         "yLabel": "zyada se zyada kadam"
       },
-      "caption": "10 lakh rows: full scan mein 10 lakh kadam tak, index mein kareeb 20. Index B-tree hota hai, isse bhi kam pannon mein."
+      "caption": "10 lakh rows: full scan mein 10 lakh kadam tak, index mein kareeb 20. Index aksar B-tree hota hai, isse bhi kam pannon mein."
     },
     {
       "title": "Index muft nahi",

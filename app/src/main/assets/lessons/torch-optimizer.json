@@ -3,7 +3,7 @@
   "title": "Optimizer: weights kaise sudhrein",
   "cards": [
     {
-      "title": "Kohre mein pahaad",
+      "title": "Gradient Descent: kohre mein pahaad",
       "figure": {
         "type": "story",
         "panels": [

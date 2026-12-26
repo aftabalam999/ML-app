@@ -103,7 +103,7 @@
           ]
         ]
       },
-      "caption": "1: ek hi disha. 0: koi rishta nahi. -1: ulti disha."
+      "caption": "1: ek hi disha. 0: disha ka mel nahi. -1: ulti disha."
     },
     {
       "title": "Vector Database kya hai",

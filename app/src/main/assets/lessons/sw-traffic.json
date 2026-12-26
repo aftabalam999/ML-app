@@ -176,7 +176,7 @@
           ],
           [
             "IP hash",
-            "ek user hamesha ek server par"
+            "ek IP aksar ek hi server par"
           ]
         ],
         "mark": 0
@@ -370,7 +370,7 @@
       "options": [
         "Baar-baar health check karke",
         "User ki shikayat aane par",
-        "Server ke rang se"
+        "Server ke naam se"
       ],
       "why": "Jo jawab na de, use baari se hata diya jaata hai."
     },

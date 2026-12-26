@@ -435,7 +435,7 @@
     "solution": "ek = 0.95\nanswer = (1 - (1 - ek) * (1 - ek)) * 100\nprint(round(answer, 2))",
     "hints": [
       "Abhi 'dono chalein' ka hisaab hai. Humein sirf ek chahiye. Pehle socho: dono ek saath band hone ka chance kitna hai?",
-      "Ek ke band hone ka chance `1 - ek` hai. Dono band: isko isi se guna. Phir `answer = (1 - ___ * ___) * 100`."
+      "Ek ke band hone ka chance `1 - ek` hai. Dono band: isko isi se guna. Phir `answer = (1 - (___) * (___)) * 100`."
     ],
     "success": "Ek par 95%, do par 99.75%. Yahi replica ki taaqat hai. Asli mein dono saath bhi gir sakte hain, jaise bijli jaane par.",
     "tolerance": 0.05,

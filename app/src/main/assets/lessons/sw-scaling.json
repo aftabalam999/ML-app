@@ -339,7 +339,7 @@
       "options": [
         "Aur bhi machines saath jodna",
         "Machine ki RAM badhana",
-        "Server ko leta kar rakhna"
+        "Code ko doosri language mein likhna"
       ],
       "why": "RAM ya CPU badhana vertical scaling hai."
     },
@@ -379,7 +379,7 @@
   "challenge": {
     "id": "challenge",
     "title": "Ab tumhari baari",
-    "text": "Sale mein 1500 requests per second aayengi. Ek server 110 sambhalta hai. Kam se kam kitne servers chahiye?",
+    "text": "Sale mein 1500 requests per second aayengi. Ek server 110 sambhalta hai. Kam se kam kitne servers chahiye? answer mein rakho.",
     "code": "requests = 1500\nek_server = 110\nanswer = requests // ek_server\nprint(answer)",
     "watch": "answer",
     "solution": "from math import ceil\nrequests = 1500\nek_server = 110\nanswer = ceil(requests / ek_server)\nprint(answer)",

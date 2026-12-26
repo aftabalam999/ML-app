@@ -380,7 +380,7 @@
         "Sanitization",
         "Encryption"
       ],
-      "why": "Validation haan ya naa bolta hai. Sanitization saaf karke rakhta."
+      "why": "Validation haan ya naa bolta hai. Sanitization saaf karke rakhta hai."
     }
   ],
   "cells": [
@@ -400,16 +400,16 @@
   "challenge": {
     "id": "challenge",
     "title": "Ab tumhari baari",
-    "text": "Form mein umar aayi hai. Validation pakki karo: sirf 1 se 120 tak ki umar chalegi. Sahi umar ka jod answer mein rakho.",
-    "code": "aaya = [\"25\", \"-3\", \"40\", \"abc\", \"230\", \"18\"]\n\ndef sahi(x):\n    return x.isdigit()\n\nanswer = sum(int(x) for x in aaya if sahi(x))\nprint(answer)",
+    "text": "Form mein umar aayi hai. Validation pakki karo: sirf 1 se 120 tak ki umar chalegi. Kitni umar sahi hain? Ginti answer mein rakho.",
+    "code": "aaya = [\"25\", \"-3\", \"40\", \"abc\", \"230\", \"18\", \"0\"]\n\ndef sahi(x):\n    return x.isdigit()\n\nanswer = sum(1 for x in aaya if sahi(x))\nprint(answer)",
     "watch": "answer",
-    "solution": "aaya = [\"25\", \"-3\", \"40\", \"abc\", \"230\", \"18\"]\n\ndef sahi(x):\n    return x.isdigit() and 1 <= int(x) <= 120\n\nanswer = sum(int(x) for x in aaya if sahi(x))\nprint(answer)",
+    "solution": "aaya = [\"25\", \"-3\", \"40\", \"abc\", \"230\", \"18\", \"0\"]\n\ndef sahi(x):\n    return x.isdigit() and 1 <= int(x) <= 120\n\nanswer = sum(1 for x in aaya if sahi(x))\nprint(answer)",
     "hints": [
       "Number hona kaafi nahi. 230 saal ka insaan bhi number hai! Had bhi jaancho.",
       "`return x.isdigit() and ___ <= int(x) <= ___`: chhoti aur badi had bharo."
     ],
-    "success": "25 + 40 + 18 = 83. -3, abc aur 230 darwaze se hi laut gaye.",
+    "success": "25, 40 aur 18: teen sahi. -3, 0, abc aur 230 darwaze se hi laut gaye.",
     "tolerance": 0.5,
-    "answer": 83
+    "answer": 3
   }
 }

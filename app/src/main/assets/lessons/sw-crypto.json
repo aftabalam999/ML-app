@@ -213,7 +213,7 @@
       }
     },
     {
-      "title": "Taala dikhe toh?",
+      "title": "HTTPS hai, toh kya pakka?",
       "figure": {
         "type": "compare",
         "sides": [
@@ -237,7 +237,7 @@
           }
         ]
       },
-      "caption": "Aam galti: HTTPS dekh kar har site par bharosa. Thag bhi HTTPS lagate hain. Pata dhyan se padho."
+      "caption": "Aam galti: HTTPS dekh kar har site par bharosa. Thag bhi HTTPS lagate hain. Pata dhyan se padho. Naye Chrome mein taale ka nishaan nahi dikhta."
     },
     {
       "title": "End-to-end Encryption",

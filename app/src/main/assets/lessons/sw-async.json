@@ -321,7 +321,7 @@
   "challenge": {
     "id": "challenge",
     "title": "Ab tumhari baari",
-    "text": "App ek saath 4 jagah se data laata hai. Intezaar 2, 11, 7 aur 6 second hai. Async mein kul kitne second lagenge?",
+    "text": "App ek saath 4 jagah se data laata hai. Intezaar 2, 11, 7 aur 6 second hai. Async mein kul kitne second lagenge? answer mein rakho.",
     "code": "intezaar = [2, 11, 7, 6]\nanswer = sum(intezaar)\nprint(answer)",
     "watch": "answer",
     "solution": "intezaar = [2, 11, 7, 6]\nanswer = max(intezaar)\nprint(answer)",

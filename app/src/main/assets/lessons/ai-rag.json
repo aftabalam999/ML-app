@@ -340,7 +340,7 @@
       "options": [
         "RAG",
         "Fine-tuning",
-        "Bada font"
+        "Quantization"
       ],
       "why": "Document badlo aur kaam ho gaya. Har hafte training nahi karni."
     },

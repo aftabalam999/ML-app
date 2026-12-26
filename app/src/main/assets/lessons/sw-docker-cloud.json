@@ -352,7 +352,7 @@
       "options": [
         "Host ka kernel saanjha karta hai",
         "Uske andar ka code chhota hota hai",
-        "Woh sirf raat ko hi chalta hai"
+        "Uski files hamesha zip rehti hain"
       ],
       "why": "VM apna poora OS laati hai, isliye bhaari hai."
     },
@@ -361,7 +361,7 @@
       "options": [
         "Naya chala kar phir 3 karega",
         "Baaki do bhi band kar dega",
-        "Agle Monday tak intezaar karega"
+        "Tumhare naye hukm ka intezaar karega"
       ],
       "why": "Woh chahi hui haalat aur asli haalat ko milata rehta hai."
     },

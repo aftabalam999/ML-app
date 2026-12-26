@@ -315,6 +315,70 @@
       "caption": "Problem solving aur teamwork bhi isi mein. Lakshya: team mein bharosa. Yeh kisi app se nahi, logon ke saath kaam karke aata hai."
     },
     {
+      "title": "Problem solving ki aadat",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "note"
+            ],
+            "join": "",
+            "text": "Sawaal apne shabdon mein likho"
+          },
+          {
+            "icons": [
+              "scissors"
+            ],
+            "join": "",
+            "text": "Chhote tukdon mein todo"
+          },
+          {
+            "icons": [
+              "target"
+            ],
+            "join": "",
+            "text": "Sabse chhota tukda pehle"
+          },
+          {
+            "icons": [
+              "clock"
+            ],
+            "join": "",
+            "text": "30 minute atke? Poocho"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Teamwork aur faisle",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Akele mat ghuto",
+            "icon": "people",
+            "good": 1,
+            "lines": [
+              "kya aazmaya, yeh batao",
+              "kaam baant kar batao"
+            ]
+          },
+          {
+            "title": "Technical decision",
+            "icon": "balance",
+            "good": 0,
+            "lines": [
+              "do raaste likho",
+              "nafa-nuksaan likho, phir chuno"
+            ]
+          }
+        ]
+      },
+      "caption": "Faisla kyun liya, yeh do line mein likh do. Chhe mahine baad kaam aayega."
+    },
+    {
       "title": "Aam galti",
       "figure": {
         "type": "compare",
@@ -422,7 +486,7 @@
   "challenge": {
     "id": "challenge",
     "title": "Ab tumhari baari",
-    "text": "Har seedhi ke ghante likhe hain (namoona) aur kuch poori ho chuki hain. Roz 2 ghante padho toh kitne din aur lagenge?",
+    "text": "Har seedhi ke ghante likhe hain (namoona) aur kuch poori ho chuki hain. Roz 2 ghante padho toh kitne din aur lagenge? answer mein rakho.",
     "code": "ghante = {\"Programming\": 60, \"Backend\": 50, \"Database\": 34, \"Testing\": 24}\nho_gaya = {\"Programming\", \"Testing\"}\nroz = 2\n\nbaaki = sum(g for naam, g in ghante.items())\nanswer = baaki / roz\nprint(answer)",
     "watch": "answer",
     "solution": "ghante = {\"Programming\": 60, \"Backend\": 50, \"Database\": 34, \"Testing\": 24}\nho_gaya = {\"Programming\", \"Testing\"}\nroz = 2\n\nbaaki = sum(g for naam, g in ghante.items() if naam not in ho_gaya)\nanswer = baaki / roz\nprint(answer)",

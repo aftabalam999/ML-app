@@ -428,6 +428,25 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     /** Called when the app comes back to the screen: it may be another day by now. */
     fun refreshDay() { today = dayOf(clock()) }
 
+    // The daily reminder (Reminder.kt).
+    val reminder = Reminder(app)
+    /** Whether the phone lets the app show it. The learner can change that outside the app, so it is looked up again on return. */
+    var reminderAllowed by mutableStateOf(reminder.isAllowed())
+        private set
+    /** The offer on the home screen. After a choice it stays until closed, to show what was set, or that the phone refuses. */
+    var reminderOffer by mutableStateOf(!reminder.answered)
+        private set
+    fun closeReminderOffer() { if (!reminder.answered) reminder.decline(); reminderOffer = false }
+    fun checkReminderAllowed() { reminderAllowed = reminder.isAllowed() }
+    fun setReminder(minutes: Int?) { reminder.set(minutes, clock()); checkReminderAllowed() }
+    /** The learner is in the app: the reminder has done its work, and a phone that dropped the alarm gets it again. */
+    fun onShown() {
+        refreshDay()
+        checkReminderAllowed()
+        reminder.hide()
+        reminder.schedule()
+    }
+
     private fun award(): List<Badge> {
         val fresh = badges.filter { it.id !in earned && it.isEarned(work) }
         if (fresh.isNotEmpty()) {
@@ -446,6 +465,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
             progress.edit().putStringSet("days", days.map { it.toString() }.toSet()).apply()
         }
         newStreak = if (first) streak.current else null
+        reminder.hide()
         unlocked = unlocked + award()
     }
 

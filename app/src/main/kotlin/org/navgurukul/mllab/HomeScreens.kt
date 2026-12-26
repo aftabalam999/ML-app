@@ -97,6 +97,7 @@ fun HomeScreen(vm: LessonViewModel) {
         StreakCard(vm.streak)
         // Badges stay a surprise: nothing here until the first one is earned.
         if (vm.earned.isNotEmpty()) BadgeRow(vm)
+        ReminderOffer(vm)
         vm.suggested?.let { lesson ->
             Panel {
                 Label(if (vm.started) "Yahan se aage" else "Pehla lesson")
@@ -117,6 +118,7 @@ fun HomeScreen(vm: LessonViewModel) {
             Row(Modifier.height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp)) { pair.forEach { TrackTile(vm, it, Modifier.weight(1f)) } }
         }
         vm.catalog.decks.forEach { DeckPanel(vm, it) }
+        ReminderPanel(vm)
         BackupPanel(vm)
         UpdatePanel(vm)
         TextButton({ scope.launch { vm.account.signOut(context); vm.leave() } }) { Text("Logout") }

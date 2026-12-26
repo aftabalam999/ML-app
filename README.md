@@ -32,6 +32,9 @@ An Android app to learn machine learning by seeing it, running it and changing i
   ten-question quiz the app marks, free play, and the data to look at. From 20 up a number is split into its digits, so
   about 17 written numbers teach all of 1 to 50. Plain KNN in Kotlin (`OwnModel.kt`, `OwnProjects.kt`): no Python, no
   download, no permission, and the drawings stay on the phone (and in the backup file the learner saves).
+- **Roz ka reminder:** a notification once a day at a time the learner picks; off until they turn it on. None on a day a
+  quiz or challenge is done, and once a week after a week away. All on the phone, no server (`Reminder.kt`). Android may
+  bring it about ten minutes late, up to an hour if the phone is asleep: exact alarms would need a special permission.
 - **Bug pakdo:** 15 pieces of broken code to repair, Python slips and real ML mistakes (testing on training data, a
   scaler fitted on test data, features in the wrong order). Some stop with an error, some run and give a wrong answer.
   Listed in `assets/bugs.json`, one file each in `assets/bugs/`; `tools/check_bugs.mjs` proves in real Python that the

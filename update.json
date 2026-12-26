@@ -1,8 +1,8 @@
 {
-  "versionCode": 19,
-  "versionName": "0.19",
-  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v19/ML-Lab-0.19.apk",
-  "sha256": "b32272f4eceebce8517b52d866f8e8698cd9d1cfd1cfb598823db404fce9af7d",
-  "size": 2721779,
-  "notes": "Naye students ke liye: app poochta hai ki Python kitna aata hai, aur wahin se shuru karata hai. Saath mein bilkul pehla lesson, Pehla code."
+  "versionCode": 20,
+  "versionName": "0.20",
+  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v20/ML-Lab-0.20.apk",
+  "sha256": "19d0bf9ef12fad536604bb0325b3bfb56b561734b06f31257aba0c8ab30b7848",
+  "size": 2723875,
+  "notes": "Quiz ab aur mazedaar: jawab ki lambai dekhkar andaza nahi lagega. Python poora hone par seedha Machine Learning ka raasta, aur backup mein tumhara raasta bhi yaad rehta hai."
 }

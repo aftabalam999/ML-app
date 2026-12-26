@@ -298,7 +298,7 @@
       "text": "Bada hisaab async banane se kya hoga?",
       "options": [
         "Tez nahi hoga, hisaab utna hi hai",
-        "Bahut tez ho jaayega",
+        "Bahut tez, kyunki sab saath hoga",
         "GPU par chalega"
       ],
       "why": "Async intezaar ke samay ka faayda uthata hai. Hisaab mein intezaar hai hi nahi."

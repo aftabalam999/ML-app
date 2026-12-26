@@ -361,7 +361,7 @@
       "text": "JWT ke payload mein password kyun nahi rakhte?",
       "options": [
         "Payload koi bhi khol kar padh sakta hai",
-        "Password bahut lamba hota hai",
+        "Password bahut lamba hota hai, bas isliye",
         "JWT sirf numbers rakhta hai"
       ],
       "why": "Mohar badalne se rokti hai, padhne se nahi."
@@ -370,7 +370,7 @@
       "text": "JWT aur OAuth ka sahi rishta?",
       "options": [
         "OAuth ijazat ka tareeka hai, JWT token ka dhaancha",
-        "OAuth purana naam hai, JWT usi ka naya version hai",
+        "OAuth purana naam hai, aur JWT usi ka naya version hai",
         "OAuth phone ke liye hai, JWT sirf computer ke liye"
       ],
       "why": "OAuth ke andar token JWT ho sakta hai."
@@ -380,7 +380,7 @@
       "options": [
         "Server par, har request mein",
         "Sirf app ke button par",
-        "Sirf pehli baar login par"
+        "Sirf pehli baar login karne par"
       ],
       "why": "Button chhupane se API band nahi hoti."
     }

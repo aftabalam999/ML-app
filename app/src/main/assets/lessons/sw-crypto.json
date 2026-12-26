@@ -335,7 +335,7 @@
       "text": "Browser mein HTTPS ka matlab?",
       "options": [
         "Browser se server tak data encrypted hai",
-        "Website ka maalik imaandaar hai",
+        "Website ka maalik pakka imaandaar insaan hai",
         "Website par virus aa hi nahi sakta"
       ],
       "why": "Nakli dukaan bhi HTTPS laga sakti hai. Pata dhyan se dekho."
@@ -354,7 +354,7 @@
       "options": [
         "Sirf bhejne aur paane wale",
         "Company ke server bhi",
-        "Beech ka har router bhi"
+        "Beech ka har router aur ISP bhi"
       ],
       "why": "Chaabi sirf dono phone ke paas hoti hai."
     }

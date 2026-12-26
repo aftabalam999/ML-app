@@ -369,7 +369,7 @@
       "text": "Load balancer band server ko kaise pehchanta hai?",
       "options": [
         "Baar-baar health check karke",
-        "User ki shikayat se",
+        "User ki shikayat aane par",
         "Server ke rang se"
       ],
       "why": "Jo jawab na de, use baari se hata diya jaata hai."

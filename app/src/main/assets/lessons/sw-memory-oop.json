@@ -438,7 +438,7 @@
       "text": "Garbage collector hone par bhi leak kaise hota hai?",
       "options": [
         "List ab bhi purani cheezein pakde hai",
-        "Collector sirf raat ko chalta hai",
+        "Garbage collector sirf raat ko hi chalta hai",
         "Python memory gin hi nahi sakta"
       ],
       "why": "Jab tak koi naam pakde hai, Python maanta hai ki zaroorat hai."

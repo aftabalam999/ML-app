@@ -356,7 +356,7 @@
       "text": "GPU training mein kyun kaam aata hai?",
       "options": [
         "Ek jaisa hisaab bahut saare data par ek saath karta hai",
-        "Internet se naya data dhoondh kar khud hi laata hai",
+        "Internet se naya data dhoondh kar khud hi le aata hai",
         "Python ki galtiyan pakad kar unhe khud theek karta hai"
       ],
       "why": "Network mein bade tables ka guna hota hai."

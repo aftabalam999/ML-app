@@ -365,7 +365,7 @@
       "text": "API aur SDK mein farak kya hai?",
       "options": [
         "API baat karne ka tareeka hai, SDK poora toolkit",
-        "API phone ke liye hai, SDK computer ke liye",
+        "API sirf phone ke liye hai, SDK sirf computer ke liye",
         "API paid hoti hai, SDK hamesha free hota hai"
       ],
       "why": "SDK mein code, docs aur namoone hote hain, jo aksar kisi API ko hi bulate hain."
@@ -384,7 +384,7 @@
       "options": [
         "Server ki taraf, request sahi thi",
         "Request likhne wale ki",
-        "Kisi ki nahi, sab theek"
+        "Kisi ki nahi, sab kuch theek hai"
       ],
       "why": "5xx hamesha server ki taraf ki galti hai. 503 = abhi busy ya band."
     },

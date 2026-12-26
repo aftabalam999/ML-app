@@ -343,7 +343,7 @@
       "text": "Server roz band hota hai. Root cause analysis kya karega?",
       "options": [
         "Band hone ki asli wajah dhoondhega",
-        "Roz subah server restart karega",
+        "Roz subah khud server ko restart karega",
         "Server ka naam badal kar dekhega"
       ],
       "why": "Restart lakshan dabata hai, wajah wahin rehti hai."

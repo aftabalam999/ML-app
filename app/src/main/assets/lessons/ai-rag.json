@@ -357,7 +357,7 @@
       "text": "RAG ne galat panna nikaala. Aage kya hoga?",
       "options": [
         "Panna galat, toh jawab bhi galat ho sakta hai",
-        "Model panna khud theek karega",
+        "Model us panne ko khud theek kar dega",
         "Weights apne aap badal jaayenge"
       ],
       "why": "LLM wahi padhta hai jo use diya gaya. Isliye search ki jaanch alag karo."

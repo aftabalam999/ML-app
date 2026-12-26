@@ -337,7 +337,7 @@
       "text": "API Gateway ka kaam kya hai?",
       "options": [
         "Requests ko sahi service tak bhejna",
-        "Database ki tables ko design karna",
+        "Database ki saari tables ko design karna",
         "Phone ki screen par buttons banana"
       ],
       "why": "Woh ek hi gate hai, jahan limit aur login ki jaanch bhi ho sakti hai."

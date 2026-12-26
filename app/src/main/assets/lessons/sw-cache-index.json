@@ -333,7 +333,7 @@
       "text": "Redis aur MongoDB mein mukhya farak?",
       "options": [
         "Redis data RAM mein rakhta hai, MongoDB disk par",
-        "Redis sirf photo rakhta hai, MongoDB sirf video",
+        "Redis sirf photo rakhta hai, aur MongoDB sirf video",
         "Redis paid cloud hai, MongoDB phone ka app"
       ],
       "why": "Isliye Redis cache ke liye aur MongoDB asli data ke liye aam hai."

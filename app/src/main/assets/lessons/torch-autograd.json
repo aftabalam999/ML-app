@@ -1,0 +1,332 @@
+{
+  "id": 454,
+  "title": "Autograd: galti ka hisaab khud",
+  "cards": [
+    {
+      "title": "Shower ka knob",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "up"
+            ],
+            "join": "",
+            "text": "Paani zyada garam"
+          },
+          {
+            "icons": [
+              "settings"
+            ],
+            "join": "",
+            "text": "Knob thoda ghumao"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Kis taraf? Kitna?"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Gradient yahi batata hai"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Gradient kya hai",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Gradient +",
+            "icon": "up",
+            "lines": [
+              "number badhao: galti badhegi",
+              "toh ghatao"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Gradient -",
+            "icon": "down",
+            "lines": [
+              "number badhao: galti ghategi",
+              "toh badhao"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Chalte hamesha gradient ke ulti taraf hain."
+    },
+    {
+      "title": "Hisaab ka naksha",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "x=2, w=3, b=1",
+          "y = w x + b = 7",
+          "loss = y x y = 49"
+        ]
+      },
+      "caption": "Ise computational graph kehte hain. PyTorch har kadam likhta jaata hai."
+    },
+    {
+      "title": "Ulta safar",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "loss = 49",
+          "y ka gradient 14",
+          "w: 14 x 2 = 28",
+          "x: 14 x 3 = 42",
+          "b: 14 x 1 = 14"
+        ]
+      },
+      "caption": "backward() naksha ulta chalta hai."
+    },
+    {
+      "title": "Chain rule: chain mein guna",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "dL/dw",
+            "w ka asar loss par"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "dL/dy",
+            "y ka asar loss par"
+          ],
+          [
+            "x",
+            ""
+          ],
+          [
+            "dy/dw",
+            "w ka asar y par"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Cycle ki chain jaisa",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person"
+            ],
+            "join": "",
+            "text": "Pedal ghuma: 2 guna"
+          },
+          {
+            "icons": [
+              "settings"
+            ],
+            "join": "",
+            "text": "Chain ne aage badhaya: 7 guna"
+          },
+          {
+            "icons": [
+              "speed"
+            ],
+            "join": "",
+            "text": "Pahiya: 2 x 7 = 14 guna"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Nazar rakho!",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "w = torch.tensor(3.0, requires_grad=True)",
+            "iska gradient chahiye"
+          ],
+          [
+            "loss.backward()",
+            "saare gradients nikaalo"
+          ],
+          [
+            "w.grad",
+            "yahan milega"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Bhoole toh jama hota rahega",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "1 baar",
+          "2 baar",
+          "3 baar"
+        ],
+        "values": [
+          28,
+          56,
+          84
+        ],
+        "highlight": 2
+      },
+      "caption": "Bina zero_grad ke w.grad har baar judta jaata hai."
+    },
+    {
+      "title": "Teen kaam ke auzaar",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Auzaar",
+          "Kab"
+        ],
+        "rows": [
+          [
+            "zero_grad()",
+            "har step se pehle, purana saaf"
+          ],
+          [
+            "torch.no_grad()",
+            "jaanch ke time, poora block"
+          ],
+          [
+            "x.detach()",
+            "sirf ek tensor ko alag karna"
+          ]
+        ],
+        "mark": 0
+      }
+    },
+    {
+      "title": "no_grad ya detach?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "no_grad()",
+            "icon": "hidden",
+            "lines": [
+              "poora block",
+              "hisaab likhna band"
+            ],
+            "good": 0
+          },
+          {
+            "title": "detach()",
+            "icon": "scissors",
+            "lines": [
+              "ek tensor",
+              "naksha se kaat do"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Autograd yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "repeat",
+        "say": "Aage jao naksha banao, peeche aao gradient pao!",
+        "parts": [
+          [
+            "aage",
+            "forward: y aur loss"
+          ],
+          [
+            "peeche",
+            "backward: har number ka gradient"
+          ],
+          [
+            "saaf",
+            "zero_grad, warna jama"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "w ka gradient +5 hai. Loss kam karne ke liye?",
+      "options": [
+        "w ko thoda ghatao",
+        "w ko thoda badhao",
+        "w ko waisa hi chhodo"
+      ],
+      "why": "Gradient plus: badhane se loss badhta hai, isliye ulta chalo."
+    },
+    {
+      "text": "y = w * x + b, x = 2, w = 3, b = 1. y kitna?",
+      "options": [
+        "7",
+        "6",
+        "9"
+      ],
+      "why": "3 x 2 + 1.",
+      "check": "3 * 2 + 1"
+    },
+    {
+      "text": "zero_grad() kyun zaroori hai?",
+      "options": [
+        "Warna purane gradients judte rehte hain",
+        "Warna model ke saare weights zero ho jaate hain",
+        "Warna model file save nahi hoti"
+      ],
+      "why": "backward() har baar purane mein jodta hai."
+    },
+    {
+      "text": "Jaanch ke time torch.no_grad() kyun?",
+      "options": [
+        "Memory bachti hai aur kaam tez hota hai",
+        "Model jaanch wale data se bhi seekhne lagta hai",
+        "Loss apne aap zero ho jaata hai"
+      ],
+      "why": "Jaanch mein seekhna nahi hai, toh naksha banana bekaar hai."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Aage, phir peeche",
+      "text": "Handbook wala hisaab: 42, 28 aur 14 dekho.",
+      "code": "import torch\n\nx = torch.tensor(2.0, requires_grad=True)\nw = torch.tensor(3.0, requires_grad=True)\nb = torch.tensor(1.0, requires_grad=True)\n\ny = w * x + b\nloss = y ** 2\nloss.backward()\nprint(\"y =\", y.item(), \" loss =\", loss.item())\nprint(\"x.grad =\", x.grad.item())\nprint(\"w.grad =\", w.grad.item())\nprint(\"b.grad =\", b.grad.item())"
+    },
+    {
+      "id": "c2",
+      "title": "2. Saaf na karo toh",
+      "text": "Wahi hisaab teen baar. Gradient jama hota dekho.",
+      "code": "w = torch.tensor(3.0, requires_grad=True)\nfor i in range(3):\n    loss = (w * 2 + 1) ** 2\n    loss.backward()\n    print(\"baar\", i + 1, \"w.grad =\", w.grad.item())"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "loss = (w x 4 - 10) ka square hai aur w = 5. w ka gradient PyTorch se nikaalo aur answer mein rakho.",
+    "code": "import torch\n\nw = torch.tensor(5.0)\nloss = (w * 4 - 10) ** 2\nanswer = loss.item()\nprint(answer)",
+    "watch": "answer",
+    "solution": "import torch\n\nw = torch.tensor(5.0, requires_grad=True)\nloss = (w * 4 - 10) ** 2\nloss.backward()\nanswer = w.grad.item()\nprint(answer)",
+    "hints": [
+      "PyTorch ko batana padega ki w par nazar rakhe. Phir loss se peeche chalna hai.",
+      "w banate waqt `requires_grad=___` do. Loss ke baad `loss.___()` chalao, phir gradient `w.___` mein milega."
+    ],
+    "success": "2 x (5 x 4 - 10) x 4 = 80.",
+    "tolerance": 0.5,
+    "answer": 80
+  }
+}

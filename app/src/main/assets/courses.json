@@ -221,6 +221,56 @@
           ]
         }
       ]
+    },
+    {
+      "id": "pytorch",
+      "title": "PyTorch aur Deep Learning",
+      "text": "Neural network khud banao aur sikhao: tensor se lekar CNN, LSTM, Transformer aur Generative AI tak.",
+      "sections": [
+        {
+          "title": "PyTorch ki neev",
+          "lessons": [
+            "torch-kya-hai",
+            "torch-tensor",
+            "torch-shape",
+            "torch-autograd"
+          ]
+        },
+        {
+          "title": "Model banao aur sikhao",
+          "lessons": [
+            "torch-nn-module",
+            "torch-loss",
+            "torch-optimizer",
+            "torch-training",
+            "torch-dataloader"
+          ]
+        },
+        {
+          "title": "Photo ke network",
+          "lessons": [
+            "torch-cnn",
+            "torch-cnn-train",
+            "torch-transfer"
+          ]
+        },
+        {
+          "title": "Shabdon ke network",
+          "lessons": [
+            "torch-rnn",
+            "torch-lstm",
+            "torch-attention",
+            "torch-genai"
+          ]
+        },
+        {
+          "title": "PyTorch project aur revision",
+          "lessons": [
+            "project-caption",
+            "torch-revision"
+          ]
+        }
+      ]
     }
   ]
 }

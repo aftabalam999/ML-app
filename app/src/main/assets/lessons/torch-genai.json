@@ -1,0 +1,352 @@
+{
+  "id": 465,
+  "title": "Generative AI: naya banane wala",
+  "cards": [
+    {
+      "title": "Do tarah ke model",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Pehchanne wala",
+            "icon": "eye",
+            "lines": [
+              "photo → billi"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Banane wala",
+            "icon": "bulb",
+            "lines": [
+              "billi → nayi photo"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Chaar tareeke",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Naam",
+          "Kaise",
+          "Jaise"
+        ],
+        "rows": [
+          [
+            "Autoregressive",
+            "ek-ek token",
+            "GPT"
+          ],
+          [
+            "GAN",
+            "do network ki ladai",
+            "nakli chehre"
+          ],
+          [
+            "VAE",
+            "chhota karo, phir banao",
+            "photo badalna"
+          ],
+          [
+            "Diffusion",
+            "shor se saaf photo",
+            "Stable Diffusion"
+          ]
+        ],
+        "mark": 0
+      }
+    },
+    {
+      "title": "GAN: chor aur police",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person"
+            ],
+            "join": "",
+            "text": "Generator: nakli note banata"
+          },
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "Discriminator: nakli pakadta"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Dono behtar hote jaate"
+          },
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "Ant: nakli asli jaisa"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Diffusion: dhool jhaadna",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Poora shor",
+          "Thoda saaf",
+          "Aur saaf",
+          "Saaf photo"
+        ]
+      }
+    },
+    {
+      "title": "Token",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "line",
+            "cells": [
+              "mu",
+              "jhe",
+              " chai",
+              " chah",
+              "iye"
+            ]
+          }
+        ]
+      },
+      "caption": "Namoona: token shabd, shabd ka tukda ya akshar ho sakta hai."
+    },
+    {
+      "title": "GPT ek khel khelta hai",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Aaj mausam bahut ___",
+          "achha 60%, garam 30%",
+          "achha chuna",
+          "phir agla token"
+        ]
+      }
+    },
+    {
+      "title": "Bigram: sabse chhota model",
+      "figure": {
+        "type": "heat",
+        "headers": [
+          "e",
+          "l",
+          "o",
+          "d"
+        ],
+        "rows": [
+          {
+            "name": "h",
+            "values": [
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "l",
+            "values": [
+              0,
+              0.33,
+              0.33,
+              0.33
+            ]
+          }
+        ]
+      },
+      "caption": "'hello world' mein h ke baad hamesha e. l ke baad l, o ya d."
+    },
+    {
+      "title": "Bigram ya GPT",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Bigram",
+            "icon": "sleep",
+            "lines": [
+              "sirf 1 pichhla akshar"
+            ],
+            "good": 0
+          },
+          {
+            "title": "GPT",
+            "icon": "brain",
+            "lines": [
+              "hazaaron token peeche tak"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Temperature",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "kam: pakka",
+          "1",
+          "zyada: masti"
+        ],
+        "values": [
+          0.95,
+          0.7,
+          0.45
+        ]
+      },
+      "caption": "Namoona: sabse upar wale shabd ki probability. Kam temperature: wahi jawab. Zyada: naye, kabhi ajeeb."
+    },
+    {
+      "title": "Top-k aur top-p",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Top-k",
+            "icon": "list",
+            "lines": [
+              "sirf upar ke k shabd"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Top-p",
+            "icon": "chart",
+            "lines": [
+              "jab tak jod p na ho"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Dono bekaar shabdon ko bahar rakhte hain."
+    },
+    {
+      "title": "Likhna: ek chakkar",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "p = F.softmax(score / temperature, dim=-1)",
+            "probability"
+          ],
+          [
+            "agla = torch.multinomial(p, 1)",
+            "ek chuno"
+          ],
+          [
+            "line.append(agla.item())",
+            "jodo, phir se"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "GenAI yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "dice",
+        "say": "Agla token socho, chuno, jodo, dohrao!",
+        "parts": [
+          [
+            "temperature",
+            "masti ka knob"
+          ],
+          [
+            "top-k, top-p",
+            "bekaar bahar"
+          ],
+          [
+            "bigram",
+            "GPT ka chhota bhai"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "GPT ek waqt par kya karta hai?",
+      "options": [
+        "Agla token batata hai",
+        "Poora paragraph ek saath likhta hai",
+        "Internet se jawab dhoondh kar laata hai"
+      ],
+      "why": "Phir usse jodkar dobara."
+    },
+    {
+      "text": "Har baar pakka, ek jaisa jawab chahiye. Temperature?",
+      "options": [
+        "Kam",
+        "Zyada",
+        "Farak nahi"
+      ],
+      "why": "Kam temperature mein sabse bada option hi jeetta hai."
+    },
+    {
+      "text": "GAN mein kaun-kaun?",
+      "options": [
+        "Banane wala aur pakadne wala",
+        "Padhne wala aur likhne wala",
+        "Bhoolne wala aur yaad karne wala"
+      ],
+      "why": "Generator aur discriminator."
+    },
+    {
+      "text": "Diffusion model kahan se shuru karta hai?",
+      "options": [
+        "Poore shor se",
+        "Khaali kagaz se",
+        "Aadhi photo se"
+      ],
+      "why": "Dheere-dheere shor hataata hai."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Bigram seekhta hai",
+      "text": "Text: 'hello world'. Pichhla akshar dekhkar agla batao.",
+      "code": "import torch\nimport torch.nn as nn\nimport torch.nn.functional as F\n\ntorch.manual_seed(0)\ntext = \"hello world\"\nchars = sorted(set(text))\nstoi = {c: i for i, c in enumerate(chars)}\ndata = torch.tensor([stoi[c] for c in text])\nx, y = data[:-1], data[1:]\nx_oh = F.one_hot(x, num_classes=len(chars)).float()\n\nmodel = nn.Linear(len(chars), len(chars))\nopt = torch.optim.Adam(model.parameters(), lr=0.1)\nfor step in range(300):\n    opt.zero_grad()\n    loss = F.cross_entropy(model(x_oh), y)\n    loss.backward()\n    opt.step()\nprint(\"Loss:\", round(loss.item(), 3))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Ab likhwao",
+      "text": "Har baar thoda alag. Temperature badal kar dekho.",
+      "code": "temperature = 1.0\n\ndef likho(kitne):\n    c, line = \"h\", \"h\"\n    for _ in range(kitne):\n        score = model(F.one_hot(torch.tensor(stoi[c]), len(chars)).float())\n        p = F.softmax(score / temperature, dim=-1)\n        c = chars[torch.multinomial(p, 1).item()]\n        line += c\n    return line\n\nwith torch.no_grad():\n    for i in range(3):\n        print(repr(likho(15)))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Teen shabdon ke score [2, 1, 0] hain. Temperature 0.5 par pehle shabd ki probability answer mein rakho.",
+    "code": "import torch\nimport torch.nn.functional as F\n\nscore = torch.tensor([2.0, 1.0, 0.0])\ntemperature = 0.5\n\np = F.softmax(score, dim=-1)\nanswer = p[0].item()\nprint(p, answer)",
+    "watch": "answer",
+    "solution": "import torch\nimport torch.nn.functional as F\n\nscore = torch.tensor([2.0, 1.0, 0.0])\ntemperature = 0.5\n\np = F.softmax(score / temperature, dim=-1)\nanswer = p[0].item()\nprint(p, answer)",
+    "hints": [
+      "Temperature bana toh hai, par kahin laga nahi. Softmax se pehle score par lagta hai.",
+      "`F.softmax(score / ___, dim=-1)`."
+    ],
+    "success": "0.67 se badhkar 0.87: kam temperature ne pehle shabd ko aur pakka kar diya.",
+    "tolerance": 0.01,
+    "answer": 0.866813
+  }
+}

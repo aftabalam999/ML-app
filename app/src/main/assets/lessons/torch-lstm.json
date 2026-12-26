@@ -1,0 +1,360 @@
+{
+  "id": 463,
+  "title": "LSTM aur GRU: lambi yaaddasht",
+  "cards": [
+    {
+      "title": "Diary rakhne wala",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person"
+            ],
+            "join": "",
+            "text": "RNN: sab dimaag mein"
+          },
+          {
+            "icons": [
+              "note"
+            ],
+            "join": "",
+            "text": "LSTM: diary bhi rakhta hai"
+          },
+          {
+            "icons": [
+              "clock"
+            ],
+            "join": "",
+            "text": "Purani baat bhi yaad"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Teen darwaze",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Bhoolo gate",
+            "icon": "clean",
+            "lines": [
+              "diary se kya mitaun?"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Likho gate",
+            "icon": "note",
+            "lines": [
+              "naya kya likhun?"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Batao gate",
+            "icon": "parrot",
+            "lines": [
+              "abhi kya bolun?"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Asli naam: forget, input aur output gate."
+    },
+    {
+      "title": "Darwaza ek number hai",
+      "figure": {
+        "type": "sigmoid"
+      },
+      "caption": "Sigmoid 0 se 1 deta hai. 0: band, 1: poora khula, 0.5: aadha."
+    },
+    {
+      "title": "Do yaaddasht",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "h_n",
+            "icon": "brain",
+            "lines": [
+              "abhi ke kaam ki",
+              "hidden state"
+            ],
+            "good": 0
+          },
+          {
+            "title": "c_n",
+            "icon": "note",
+            "lines": [
+              "lambi diary",
+              "cell state"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Diary ka hisaab",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "nayi diary",
+            "c"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "bhoolo",
+            "0 se 1"
+          ],
+          [
+            "x",
+            ""
+          ],
+          [
+            "purani diary",
+            "pichhla c"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "likho",
+            "0 se 1"
+          ],
+          [
+            "x",
+            ""
+          ],
+          [
+            "nayi baat",
+            "naya"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "GRU: chhota bhai",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "LSTM",
+            "icon": "layers",
+            "lines": [
+              "3 gate, 2 yaad",
+              "zyada parameters"
+            ],
+            "good": 0
+          },
+          {
+            "title": "GRU",
+            "icon": "bolt",
+            "lines": [
+              "2 gate, 1 yaad",
+              "halka, tez"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Parameters",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "RNN",
+          "GRU",
+          "LSTM"
+        ],
+        "values": [
+          640,
+          1920,
+          2560
+        ]
+      },
+      "caption": "Input 10, hidden 20. GRU mein RNN se 3 guna, LSTM mein 4 guna."
+    },
+    {
+      "title": "Kaunsa kab?",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Type",
+          "Kab",
+          "Kami"
+        ],
+        "rows": [
+          [
+            "RNN",
+            "chhoti line",
+            "lambi yaad nahi"
+          ],
+          [
+            "LSTM",
+            "lambi line",
+            "bhaari"
+          ],
+          [
+            "GRU",
+            "lambi line, tez chahiye",
+            "kabhi thoda kam"
+          ],
+          [
+            "Bidirectional",
+            "poori line pehle se ho",
+            "double hisaab"
+          ]
+        ],
+        "mark": 0
+      }
+    },
+    {
+      "title": "Dono taraf se padhna",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "flat"
+            ],
+            "join": "",
+            "text": "Aage: mera ___ kho gaya"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Peeche se bhi: ...phone ka charger"
+          },
+          {
+            "icons": [
+              "bulb"
+            ],
+            "join": "",
+            "text": "Dono se jawab saaf"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Review samajhne wala",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "self.emb = nn.Embedding(vocab, 64)",
+            "shabd → numbers"
+          ],
+          [
+            "self.lstm = nn.LSTM(64, 128, batch_first=True)",
+            "yaad rakho"
+          ],
+          [
+            "self.fc = nn.Linear(128, 2)",
+            "achha ya bura"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "LSTM yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "door",
+        "say": "Bhoolo, likho, batao: teen darwaze, ek diary!",
+        "parts": [
+          [
+            "LSTM",
+            "h_n aur c_n"
+          ],
+          [
+            "GRU",
+            "sirf h_n, halka"
+          ],
+          [
+            "gate",
+            "0 se 1 ka darwaza"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "LSTM kitni yaaddasht lautata hai?",
+      "options": [
+        "Do: h_n aur c_n",
+        "Ek: sirf h_n",
+        "Teen: har gate ki ek"
+      ],
+      "why": "c_n lambi diary hai."
+    },
+    {
+      "text": "Forget gate = 0. Diary ka kya?",
+      "options": [
+        "Purani baat mit jaati hai",
+        "Purani baat double hoti hai",
+        "Purani baat waisi rehti hai"
+      ],
+      "why": "0 se guna."
+    },
+    {
+      "text": "GRU kab chuno?",
+      "options": [
+        "Jab halka aur tez model chahiye",
+        "Jab sirf photo ya video ka kaam ho",
+        "Jab data mein koi order na ho"
+      ],
+      "why": "Kam gate, kam parameters."
+    },
+    {
+      "text": "Bidirectional LSTM kab nahi chalega?",
+      "options": [
+        "Jab agle shabd abhi aaye hi na hon",
+        "Jab line mein bahut saare shabd hon",
+        "Jab line ke saare shabd pata hon"
+      ],
+      "why": "Live baat mein aage ka pata nahi hota."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. LSTM aur GRU ke outputs",
+      "text": "Kaun kitni yaad deta hai?",
+      "code": "import torch\nimport torch.nn as nn\n\nx = torch.randn(4, 5, 10)\nout, (h_n, c_n) = nn.LSTM(10, 20, batch_first=True)(x)\nprint(\"LSTM out\", tuple(out.shape), \" h_n\", tuple(h_n.shape), \" c_n\", tuple(c_n.shape))\nout, h_n = nn.GRU(10, 20, batch_first=True)(x)\nprint(\"GRU  out\", tuple(out.shape), \" h_n\", tuple(h_n.shape))\nfor layer in (nn.RNN, nn.GRU, nn.LSTM):\n    print(layer.__name__, sum(p.numel() for p in layer(10, 20).parameters()), \"parameters\")"
+    },
+    {
+      "id": "c2",
+      "title": "2. Pehla number yaad rakho",
+      "text": "Line mein 8 numbers. Model ko ant mein batana hai ki PEHLA number 1 tha ya 0.",
+      "code": "torch.manual_seed(0)\nX = torch.randint(0, 2, (200, 8, 1)).float()\ny = X[:, 0, 0].long()\n\nlstm, fc = nn.LSTM(1, 8, batch_first=True), nn.Linear(8, 2)\nopt = torch.optim.Adam([*lstm.parameters(), *fc.parameters()], lr=0.03)\nfor epoch in range(150):\n    opt.zero_grad()\n    _, (h_n, _) = lstm(X)\n    loss = nn.CrossEntropyLoss()(fc(h_n[-1]), y)\n    loss.backward()\n    opt.step()\n    if epoch % 50 == 49:\n        sahi = (fc(h_n[-1]).argmax(dim=1) == y).float().mean().item()\n        print(\"Epoch\", epoch + 1, \" accuracy =\", round(sahi, 2))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "LSTM ki diary ka ek step: purani diary 10, nayi baat 6, bhoolo gate 0.5, likho gate 0.25. Nayi diary answer mein rakho.",
+    "code": "purani, nayi_baat = 10, 6\nbhoolo, likho = 0.5, 0.25\n\nanswer = purani + nayi_baat\nprint(answer)",
+    "watch": "answer",
+    "solution": "purani, nayi_baat = 10, 6\nbhoolo, likho = 0.5, 0.25\n\nanswer = bhoolo * purani + likho * nayi_baat\nprint(answer)",
+    "hints": [
+      "Abhi dono darwaze poore khule hain. Bhoolo gate purani diary par lagta hai, likho gate nayi baat par.",
+      "`answer = bhoolo * ___ + likho * ___`."
+    ],
+    "success": "0.5 x 10 + 0.25 x 6 = 6.5.",
+    "tolerance": 0.01,
+    "answer": 6.5
+  }
+}

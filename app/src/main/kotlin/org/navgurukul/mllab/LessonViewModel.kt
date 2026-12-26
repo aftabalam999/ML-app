@@ -45,6 +45,7 @@ sealed interface Screen {
     data object OwnNew : Screen
     data object Bugs : Screen
     data object BugOpen : Screen
+    data class Cards(val deck: Deck) : Screen
     data class Lessons(val track: Track) : Screen
     data object LessonOpen : Screen
 }
@@ -66,6 +67,14 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     /** Ids of lessons whose challenge was solved. */
     var done by mutableStateOf(progress.getStringSet("done", emptySet())!!.mapNotNull { it.toIntOrNull() }.toSet())
         private set
+    /** Ids of the deck cards the learner knows. */
+    var known by mutableStateOf(progress.getStringSet("known", emptySet())!!.mapNotNull { it.toIntOrNull() }.toSet())
+        private set
+    fun know(card: DeckCard, yes: Boolean) = keepKnown(if (yes) known + card.id else known - card.id)
+    private fun keepKnown(ids: Set<Int>) {
+        known = ids
+        progress.edit().putStringSet("known", ids.map { it.toString() }.toSet()).apply()
+    }
     val next get() = catalog.after(lesson)
     /** Nothing is left to do in the open lesson's track; its last lesson alone is not enough. */
     val trackDone get() = catalog.trackOf(lesson).lessons.none(::isOpen)
@@ -187,6 +196,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     fun newOwn() { screen = Screen.OwnNew }
     fun createOwn(name: String, things: List<String>) { own.create(name, things, clock())?.let { openOwn(it.id) } }
     fun show(track: Track) { screen = Screen.Lessons(track) }
+    fun show(deck: Deck) { screen = Screen.Cards(deck) }
 
     /** One step back. False on the first screen, where the phone's back button should close the app. */
     fun back(): Boolean {
@@ -194,7 +204,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
             Screen.LessonOpen -> Screen.Lessons(catalog.trackOf(lesson))
             is Screen.Lessons, Screen.Badges, Screen.Revision, Screen.Own -> Screen.Home
             is Screen.OwnOpen, Screen.OwnNew -> Screen.Own
-            Screen.Bugs -> Screen.Home
+            Screen.Bugs, is Screen.Cards -> Screen.Home
             Screen.BugOpen -> Screen.Bugs
             Screen.Start -> if (check != null && !pathShown) { check = null; Screen.Start } else if (firstScreen == Screen.Home) Screen.Home else return false
             else -> return false
@@ -345,7 +355,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     }
 
     // Backup
-    private fun work() = Backup(done, days, earned, quizBest.toMap(), reviews.toMap(), saved.all.mapNotNull { (k, v) -> (v as? String)?.let { k to it } }.toMap(), last, own.all, own.right, path)
+    private fun work() = Backup(done, days, earned, quizBest.toMap(), reviews.toMap(), saved.all.mapNotNull { (k, v) -> (v as? String)?.let { k to it } }.toMap(), last, own.all, own.right, path, known)
     fun backup(): String = work().toJson()
 
     /** Adds the work in a backup file to what is on this phone. False if [json] is not a backup of this app. */
@@ -354,6 +364,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         val other = Backup.parse(json, catalog, today) ?: return false
         val all = work() + other
         path = all.path
+        keepKnown(all.known)
         saved.edit().apply { all.code.forEach { (key, code) -> putString(key, code) } }.apply()
         progress.edit().apply {
             putStringSet("done", all.done.map { it.toString() }.toSet())

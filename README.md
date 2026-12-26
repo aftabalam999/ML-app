@@ -13,6 +13,9 @@ An Android app to learn machine learning by seeing it, running it and changing i
   pictures, and in each lesson how the algorithm solves the problem, step by step.
 - **Reinforcement Learning:** 29 lessons in the same style: bandits, planning in a small maze, learning by playing
   (Monte Carlo to Q-learning and Dyna-Q), deep and policy methods (DQN, PPO, SAC), MCTS, RLHF, and two projects.
+- **PyTorch aur Deep Learning:** 18 lessons, from the first tensor to CNN, LSTM, attention and a tiny language model.
+  Real PyTorch has no build for the phone, so `import torch` finds `assets/runner/torch.py`: a small one written with
+  NumPy, with the same names, shapes and error messages. `python3 tools/test_torch.py` checks its gradients and results.
 - Every lesson has cards with pictures to read (**Padho**), a four-question
   **Quiz** to tap through, editable Python cells with real scikit-learn
   (**Chalao**) and a challenge the app checks (**Karo**). The linear regression lesson also has a graph to drag

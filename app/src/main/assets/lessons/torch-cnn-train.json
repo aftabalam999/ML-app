@@ -1,0 +1,379 @@
+{
+  "id": 461,
+  "title": "CNN ko train karo: + ya x?",
+  "cards": [
+    {
+      "title": "Kya karna hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "eye"
+            ],
+            "join": "",
+            "text": "9 x 9 ki chhoti photo"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "+ hai ya x?"
+          },
+          {
+            "icons": [
+              "brain"
+            ],
+            "join": "",
+            "text": "CNN khud seekhega"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Do nishaan",
+      "figure": {
+        "type": "pixels",
+        "photos": [
+          {
+            "name": "+",
+            "rows": [
+              [
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "name": "x",
+            "rows": [
+              [
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        ],
+        "top": 1
+      },
+      "caption": "Baayein plus, daayein cross. Network ko inhi do mein farak seekhna hai."
+    },
+    {
+      "title": "Asli duniya jaisi mushkil",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "shuffle"
+            ],
+            "join": "",
+            "text": "Nishaan har baar alag jagah"
+          },
+          {
+            "icons": [
+              "wave"
+            ],
+            "join": "",
+            "text": "Photo mein shor"
+          },
+          {
+            "icons": [
+              "eye"
+            ],
+            "join": "",
+            "text": "Phir bhi pehchanna hai"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Plan",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "300 photos banao",
+          "240 train, 60 test",
+          "CNN banao",
+          "Train karo",
+          "Jaancho"
+        ]
+      }
+    },
+    {
+      "title": "Hamara network",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "photo (1, 9, 9)",
+          "8 filters",
+          "ReLU",
+          "MaxPool 9",
+          "8 numbers",
+          "2 score"
+        ]
+      }
+    },
+    {
+      "title": "Poori photo par ek MaxPool",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Kahan mila?",
+            "icon": "road",
+            "lines": [
+              "farak nahi padta"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Mila ya nahi?",
+            "icon": "yes",
+            "lines": [
+              "yahi chahiye"
+            ],
+            "good": 1
+          }
+        ]
+      },
+      "caption": "Isse nishaan kahin bhi ho, network pakad leta hai."
+    },
+    {
+      "title": "Yaad hai chhe kadam?",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "mode",
+          "saaf",
+          "andaza",
+          "galti",
+          "peeche",
+          "kadam"
+        ]
+      }
+    },
+    {
+      "title": "Accuracy",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "jawab = model(X).argmax(dim=1)",
+            "bada score wala"
+          ],
+          [
+            "(jawab == y).float().mean()",
+            "kitne sahi"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Train aur test alag kyun",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Train par jaanch",
+            "icon": "parrot",
+            "lines": [
+              "ratta bhi pass"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Test par jaanch",
+            "icon": "exam",
+            "lines": [
+              "nayi photos",
+              "sachcha number"
+            ],
+            "good": 1
+          }
+        ]
+      }
+    },
+    {
+      "title": "Filter ne khud kya seekha",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "Shuru: filter mein random numbers"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Har galti se thoda sudhaar"
+          },
+          {
+            "icons": [
+              "eye"
+            ],
+            "join": "",
+            "text": "Ant: tirchhi aur seedhi line pakadte hain"
+          }
+        ]
+      }
+    },
+    {
+      "title": "CNN training yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "stairs",
+        "say": "Photo do, score lo, galti naapo, filter sudhaaro!",
+        "parts": [
+          [
+            "photo",
+            "(batch, rang, h, w)"
+          ],
+          [
+            "score",
+            "har class ka ek"
+          ],
+          [
+            "sudhaar",
+            "optimizer.step()"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Photos (300, 9, 9) hain. Conv2d ko kya chahiye?",
+      "options": [
+        "(300, 1, 9, 9)",
+        "(300, 9, 9, 1)",
+        "(9, 9, 300, 1)"
+      ],
+      "why": "Rang wala number batch ke theek baad: unsqueeze(1)."
+    },
+    {
+      "text": "Do class hain. Aakhri layer ke kitne outputs?",
+      "options": [
+        "2",
+        "1",
+        "9"
+      ],
+      "why": "CrossEntropyLoss ko har class ka ek score chahiye."
+    },
+    {
+      "text": "Test photos train mein mila di toh?",
+      "options": [
+        "Accuracy jhoothi oonchi aayegi",
+        "Training beech mein hi ruk jaayegi",
+        "Photos ka size badal jaayega"
+      ],
+      "why": "Isko data leakage kehte hain."
+    },
+    {
+      "text": "Poori photo par MaxPool ka fayda?",
+      "options": [
+        "Nishaan kahin bhi ho, pakda jaata hai",
+        "Photo ke rang aur chamak badhte hain",
+        "Training photos apne aap badh jaati hain"
+      ],
+      "why": "Sirf yeh bachta hai ki pattern mila ya nahi."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Photos banao",
+      "text": "+ aur x, alag jagah, thode shor ke saath.",
+      "code": "import torch\nimport torch.nn as nn\n\ntorch.manual_seed(0)\nplus = torch.zeros(5, 5); plus[2, :] = 1; plus[:, 2] = 1\ncross = torch.zeros(5, 5)\nfor i in range(5):\n    cross[i, i] = 1; cross[i, 4 - i] = 1\n\ndef photos(n):\n    X, y = torch.randn(n, 1, 9, 9) * 0.3, torch.randint(0, 2, (n,))\n    for k in range(n):\n        r, c = torch.randint(0, 5, (2,)).tolist()\n        X[k, 0, r:r + 5, c:c + 5] = X[k, 0, r:r + 5, c:c + 5] + (cross if y[k] == 1 else plus)\n    return X, y\n\nX, y = photos(240)\nX_test, y_test = photos(60)\nprint(\"Train:\", X.shape, \" Test:\", X_test.shape)\nfor row in X[0, 0]:\n    print(\"\".join(\"#\" if v > 0.5 else \".\" for v in row.tolist()))\nprint(\"Jawab:\", \"x\" if y[0] == 1 else \"+\")"
+    },
+    {
+      "id": "c2",
+      "title": "2. Train aur jaanch",
+      "text": "60 chakkar, thoda time lagega.",
+      "code": "model = nn.Sequential(nn.Conv2d(1, 8, 5, padding=2), nn.ReLU(), nn.MaxPool2d(9), nn.Flatten(), nn.Linear(8, 2))\nopt = torch.optim.Adam(model.parameters(), lr=0.02)\nloss_fn = nn.CrossEntropyLoss()\nfor epoch in range(60):\n    opt.zero_grad()\n    loss = loss_fn(model(X), y)\n    loss.backward()\n    opt.step()\n    if epoch % 20 == 19:\n        print(\"Epoch\", epoch + 1, \" loss =\", round(loss.item(), 3))\nwith torch.no_grad():\n    sahi = (model(X_test).argmax(dim=1) == y_test).float().mean().item()\nprint(\"Nayi photos par accuracy:\", round(sahi, 2))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Model ke 5 photos ke score diye hain (kutta, billi, gaay). Sahi jawab bhi diye hain. Accuracy nikaalkar answer mein rakho.",
+    "code": "import torch\n\nscore = torch.tensor([[2.0, 0.1, 0.3],\n                      [0.2, 1.5, 0.9],\n                      [0.1, 0.4, 2.2],\n                      [1.1, 1.0, 0.2],\n                      [0.3, 0.2, 0.8]])\nsahi = torch.tensor([0, 1, 2, 1, 2])\n\njawab = score.max(dim=1).values\nanswer = 0\nprint(jawab, answer)",
+    "watch": "answer",
+    "solution": "import torch\n\nscore = torch.tensor([[2.0, 0.1, 0.3],\n                      [0.2, 1.5, 0.9],\n                      [0.1, 0.4, 2.2],\n                      [1.1, 1.0, 0.2],\n                      [0.3, 0.2, 0.8]])\nsahi = torch.tensor([0, 1, 2, 1, 2])\n\njawab = score.argmax(dim=1)\nanswer = (jawab == sahi).float().mean().item()\nprint(jawab, answer)",
+    "hints": [
+      "Abhi sabse bada score mil raha hai. Tumhe chahiye ki woh kis number ki class hai. Phir sahi se milao.",
+      "`score.arg___(dim=1)` se class milegi. Phir `(jawab == ___).float().mean().item()`."
+    ],
+    "success": "5 mein se 4 sahi: 0.8. Chauthi photo mein model chook gaya.",
+    "tolerance": 0.01,
+    "answer": 0.8
+  }
+}

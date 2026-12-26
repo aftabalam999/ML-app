@@ -1,0 +1,388 @@
+{
+  "id": 462,
+  "title": "RNN: yaaddasht wala network",
+  "cards": [
+    {
+      "title": "Kahani beech se nahi samajh aati",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "book"
+            ],
+            "join": "",
+            "text": "Panna 1: raja tha"
+          },
+          {
+            "icons": [
+              "book",
+              "brain"
+            ],
+            "join": "arrow",
+            "text": "Yaad rakha"
+          },
+          {
+            "icons": [
+              "book"
+            ],
+            "join": "",
+            "text": "Panna 2: woh beemar tha"
+          },
+          {
+            "icons": [
+              "bulb"
+            ],
+            "join": "",
+            "text": "Woh = raja!"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Order matter karta hai",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Kutte ne aadmi ko kaata",
+            "icon": "text",
+            "lines": [
+              "roz ki khabar"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Aadmi ne kutte ko kaata",
+            "icon": "text",
+            "lines": [
+              "badi khabar!"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Shabd wahi, order alag, matlab alag."
+    },
+    {
+      "title": "Hidden state",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "shabd 1",
+          "yaad 1",
+          "shabd 2 + yaad 1",
+          "yaad 2",
+          "shabd 3 + yaad 2",
+          "yaad 3"
+        ]
+      }
+    },
+    {
+      "title": "Formula",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "nayi yaad",
+            "h"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "tanh",
+            "-1 se 1 mein"
+          ],
+          [
+            "(",
+            ""
+          ],
+          [
+            "naya input",
+            "x"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "purani yaad",
+            "pichhla h"
+          ],
+          [
+            ")",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Kahan kaam aata hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "text"
+            ],
+            "join": "",
+            "text": "Review achha ya bura"
+          },
+          {
+            "icons": [
+              "chart"
+            ],
+            "join": "",
+            "text": "Kal ka taapmaan"
+          },
+          {
+            "icons": [
+              "parrot"
+            ],
+            "join": "",
+            "text": "Awaaz se text"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Shabd ko numbers mein badlo",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "'chai'",
+          "ID 5",
+          "Embedding",
+          "64 numbers"
+        ]
+      }
+    },
+    {
+      "title": "Embedding: shabdon ka naksha",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          1,
+          1.3,
+          1.1,
+          4,
+          4.3,
+          4.1
+        ],
+        "y": [
+          1,
+          1.2,
+          0.8,
+          3.5,
+          3.8,
+          3.3
+        ],
+        "group": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "names": [
+          "chai, coffee, doodh",
+          "bus, train, auto"
+        ],
+        "xLabel": "",
+        "yLabel": ""
+      },
+      "caption": "Milte-julte shabd paas-paas aa jaate hain."
+    },
+    {
+      "title": "Shape padhna",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Cheez",
+          "Shape",
+          "Matlab"
+        ],
+        "rows": [
+          [
+            "x",
+            "(4, 5, 10)",
+            "4 line, 5 shabd, 10 numbers"
+          ],
+          [
+            "out",
+            "(4, 5, 20)",
+            "har shabd ke baad yaad"
+          ],
+          [
+            "h_n",
+            "(1, 4, 20)",
+            "sirf aakhri yaad"
+          ]
+        ],
+        "mark": 1
+      }
+    },
+    {
+      "title": "batch_first mat bhoolna",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "batch_first=True",
+            "icon": "yes",
+            "lines": [
+              "(batch, line, size)"
+            ],
+            "good": 1
+          },
+          {
+            "title": "Bhool gaye",
+            "icon": "warning",
+            "lines": [
+              "PyTorch (line, batch, size) samjhega"
+            ],
+            "good": -1
+          }
+        ]
+      }
+    },
+    {
+      "title": "Poori pipeline",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Token ID",
+          "Embedding",
+          "RNN",
+          "Aakhri yaad",
+          "Linear",
+          "Achha / bura"
+        ]
+      }
+    },
+    {
+      "title": "RNN ki kamzori",
+      "figure": {
+        "type": "lines",
+        "x": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30
+        ],
+        "curves": [
+          {
+            "name": "pehle shabd ka asar",
+            "y": [
+              1,
+              0.59,
+              0.35,
+              0.2,
+              0.12,
+              0.07,
+              0.04
+            ]
+          }
+        ],
+        "xLabel": "kitne shabd pehle",
+        "yLabel": "asar"
+      },
+      "caption": "Namoona: lambi line mein shuru ki baat fade ho jaati hai. Ise vanishing gradient kehte hain."
+    },
+    {
+      "title": "RNN yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "brain",
+        "say": "Padho, yaad rakho, aage badho!",
+        "parts": [
+          [
+            "padho",
+            "naya shabd"
+          ],
+          [
+            "yaad",
+            "hidden state"
+          ],
+          [
+            "kamzori",
+            "lambi baat bhool jaata hai"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Hidden state kya hai?",
+      "options": [
+        "Pichhle steps ki yaaddasht",
+        "Network ki ek chhupi hui file",
+        "Model ka secret password"
+      ],
+      "why": "Har step par naye input se milkar badalti hai."
+    },
+    {
+      "text": "RNN kab chuno?",
+      "options": [
+        "Jab data ka order matter kare",
+        "Jab data mein sirf ek number ho",
+        "Jab photo ka rang badalna ho"
+      ],
+      "why": "Shabd, awaaz, din-ba-din ke numbers."
+    },
+    {
+      "text": "x ka shape (8, 12, 30), batch_first=True. Har line mein kitne shabd?",
+      "options": [
+        "12",
+        "8",
+        "30"
+      ],
+      "why": "(batch, line ki lambai, size)."
+    },
+    {
+      "text": "Vanishing gradient ka asar?",
+      "options": [
+        "Shuru ke shabd ka asar mit jaata hai",
+        "Sirf aakhri shabd ka asar mit jaata hai",
+        "Sabhi shabdon ka asar badh jaata hai"
+      ],
+      "why": "LSTM aur GRU isi ko sudhaarte hain."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Yaad banti dekho",
+      "text": "4 line, har line mein 5 shabd, har shabd 10 numbers.",
+      "code": "import torch\nimport torch.nn as nn\n\nrnn = nn.RNN(input_size=10, hidden_size=20, batch_first=True)\nx = torch.randn(4, 5, 10)\nout, h_n = rnn(x)\nprint(\"out:\", out.shape)\nprint(\"h_n:\", h_n.shape)\nprint(\"Aakhri out hi h_n hai?\", torch.allclose(out[:, -1], h_n[0]))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Embedding",
+      "text": "Shabd ki ID se 6 numbers.",
+      "code": "shabd = {\"chai\": 0, \"garam\": 1, \"hai\": 2}\nemb = nn.Embedding(num_embeddings=3, embedding_dim=6)\nline = torch.tensor([[shabd[\"chai\"], shabd[\"garam\"], shabd[\"hai\"]]])\nprint(\"IDs:\", line)\nprint(\"Embedding ke baad:\", emb(line).shape)"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Ek chhota RNN haath se chalao: yaad 0 se shuru, har step par yaad = 0.5 x yaad + x. Inputs 1, 2, 3, 4 ke baad yaad answer mein rakho.",
+    "code": "x_sab = [1, 2, 3, 4]\nyaad = 0\n\nfor x in x_sab:\n    yaad = x\n\nanswer = yaad\nprint(answer)",
+    "watch": "answer",
+    "solution": "x_sab = [1, 2, 3, 4]\nyaad = 0\n\nfor x in x_sab:\n    yaad = 0.5 * yaad + x\n\nanswer = yaad\nprint(answer)",
+    "hints": [
+      "Abhi har step purani baat poori bhool jaata hai. Nayi yaad mein purani yaad ka aadha hissa bhi chahiye.",
+      "Loop ke andar: `yaad = 0.5 * ___ + ___`."
+    ],
+    "success": "1 → 2.5 → 4.25 → 6.125. Pehle input ka asar har step aadha hota gaya: yahi vanishing hai.",
+    "tolerance": 0.01,
+    "answer": 6.125
+  }
+}

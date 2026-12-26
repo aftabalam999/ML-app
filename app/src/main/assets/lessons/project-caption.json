@@ -1,0 +1,373 @@
+{
+  "id": 467,
+  "title": "Project: photo dekhkar line likho",
+  "cards": [
+    {
+      "title": "Kya banana hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "eye"
+            ],
+            "join": "",
+            "text": "Photo"
+          },
+          {
+            "icons": [
+              "brain"
+            ],
+            "join": "",
+            "text": "Model dekhta hai"
+          },
+          {
+            "icons": [
+              "text"
+            ],
+            "join": "",
+            "text": "'Ek kutta ghaas par baitha hai'"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Do dimaag, ek kaam",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Computer vision",
+            "icon": "eye",
+            "lines": [
+              "photo samjho"
+            ],
+            "good": 0
+          },
+          {
+            "title": "NLP",
+            "icon": "text",
+            "lines": [
+              "line likho"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Dono milkar image captioning."
+    },
+    {
+      "title": "Poori pipeline",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Photo",
+          "Processor",
+          "BLIP model",
+          "generate()",
+          "Caption"
+        ]
+      }
+    },
+    {
+      "title": "BLIP",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "box"
+            ],
+            "join": "",
+            "text": "HuggingFace par bana-banaya"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Khud train nahi karna"
+          },
+          {
+            "icons": [
+              "screen"
+            ],
+            "join": "",
+            "text": "Computer par chalao"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Computer wala code",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "from transformers import BlipProcessor, BlipForConditionalGeneration",
+            "library"
+          ],
+          [
+            "name = 'Salesforce/blip-image-captioning-base'",
+            "kaunsa model"
+          ],
+          [
+            "processor = BlipProcessor.from_pretrained(name)",
+            "photo taiyaar karne wala"
+          ],
+          [
+            "model = BlipForConditionalGeneration.from_pretrained(name)",
+            "trained model"
+          ],
+          [
+            "inputs = processor(images=image, return_tensors='pt')",
+            "photo → numbers"
+          ],
+          [
+            "out = model.generate(**inputs, max_length=50, num_beams=5)",
+            "line likho"
+          ],
+          [
+            "print(processor.decode(out[0], skip_special_tokens=True))",
+            "numbers → shabd"
+          ]
+        ]
+      },
+      "caption": "BLIP bahut bada hai, isliye phone par nahi. Neeche wali beam search phone par chalegi."
+    },
+    {
+      "title": "Greedy: har mod par pehla raasta",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Raasta",
+          "Hisaab",
+          "Kul"
+        ],
+        "rows": [
+          [
+            "ek kutta hai",
+            "0.9 x 0.6 x 0.3",
+            "0.16"
+          ],
+          [
+            "ek billi soyi",
+            "0.9 x 0.4 x 0.9",
+            "0.32"
+          ]
+        ],
+        "mark": 2
+      },
+      "caption": "Greedy ne kutta chuna kyunki 0.6 bada tha. Par poori line billi wali behtar thi."
+    },
+    {
+      "title": "Beam search",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Greedy",
+            "icon": "walk",
+            "lines": [
+              "1 raasta",
+              "aage ka nahi sochta"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Beam = 5",
+            "icon": "fork",
+            "lines": [
+              "5 raaste saath",
+              "ant mein sabse achhi line"
+            ],
+            "good": 1
+          }
+        ]
+      }
+    },
+    {
+      "title": "Beam ka chakkar",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "fork"
+            ],
+            "join": "",
+            "text": "Har raaste ko aage badhao"
+          },
+          {
+            "icons": [
+              "list"
+            ],
+            "join": "",
+            "text": "Sab ko score do"
+          },
+          {
+            "icons": [
+              "scissors"
+            ],
+            "join": "",
+            "text": "Sirf upar ke 5 rakho"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Phir se"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Duniya mein",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "shop"
+            ],
+            "join": "",
+            "text": "Dukaan: product ke tag khud"
+          },
+          {
+            "icons": [
+              "hidden"
+            ],
+            "join": "",
+            "text": "Na dekh paane walon ko photo batana"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Galat photo pakadna"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Dhyan rakho",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Model galat bhi bolta hai",
+            "icon": "warning",
+            "lines": [
+              "kutta ko billi",
+              "jo nahi hai woh bhi"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Isliye",
+            "icon": "person",
+            "lines": [
+              "zaroori kaam mein",
+              "insaan bhi dekhe"
+            ],
+            "good": 1
+          }
+        ]
+      }
+    },
+    {
+      "title": "Caption yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "fork",
+        "say": "Ek raasta greedy, kai raaste beam: poori line jise jeetaaye wahi team!",
+        "parts": [
+          [
+            "processor",
+            "photo taiyaar"
+          ],
+          [
+            "generate",
+            "token dar token"
+          ],
+          [
+            "beam",
+            "kai raaste saath"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Image captioning mein kya-kya milta hai?",
+      "options": [
+        "Computer vision aur NLP",
+        "Awaaz ka kaam aur clustering",
+        "Clustering aur PCA"
+      ],
+      "why": "Photo samjho, phir line likho."
+    },
+    {
+      "text": "Beam search greedy se behtar kyun?",
+      "options": [
+        "Kai raaste saath mein dekhta hai",
+        "Hamesha sabse chhoti line deta hai",
+        "Photo ko pehle bada kar deta hai"
+      ],
+      "why": "Pehla achha shabd hamesha achhi line nahi banata."
+    },
+    {
+      "text": "Raasta: 0.5, phir 0.4. Kul probability?",
+      "options": [
+        "0.2",
+        "0.9",
+        "0.1"
+      ],
+      "why": "Guna hota hai.",
+      "check": "0.5 * 0.4"
+    },
+    {
+      "text": "processor ka kaam?",
+      "options": [
+        "Photo ko model ke layak numbers banana",
+        "Photo ko zyada sundar aur chamkeela banana",
+        "Photo ko internet par upload karna"
+      ],
+      "why": "Size, range aur shape model ke hisaab se."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Greedy likhne wala",
+      "text": "Har shabd ke baad kya aa sakta hai, uski table.",
+      "code": "agla = {\n    \"shuru\": {\"ek\": 0.9, \"do\": 0.1},\n    \"ek\": {\"kutta\": 0.6, \"billi\": 0.4},\n    \"do\": {\"bachche\": 1.0},\n    \"kutta\": {\"hai\": 0.3, \"daudta\": 0.25, \"sota\": 0.25, \"khaata\": 0.2},\n    \"billi\": {\"soyi\": 0.9, \"hai\": 0.1},\n    \"bachche\": {\"khelte\": 1.0},\n}\nshabd, line, p = \"shuru\", [], 1.0\nwhile shabd in agla:\n    shabd, q = max(agla[shabd].items(), key=lambda kv: kv[1])\n    line.append(shabd)\n    p *= q\nprint(\"Greedy:\", \" \".join(line), \" p =\", round(p, 3))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Beam search",
+      "text": "2 raaste saath mein.",
+      "code": "def beam_search(k):\n    raaste = [(1.0, [\"shuru\"])]\n    for _ in range(3):\n        naye = []\n        for p, line in raaste:\n            if line[-1] not in agla:\n                naye.append((p, line))\n                continue\n            for shabd, q in agla[line[-1]].items():\n                naye.append((p * q, line + [shabd]))\n        raaste = sorted(naye, reverse=True)[:k]\n    return raaste\n\nfor p, line in beam_search(2):\n    print(\" \".join(line[1:]), \" p =\", round(p, 3))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Teen lines ke shabdon ki probabilities di hain. Har line ka guna nikaalo aur sabse achhi line ki kul probability answer mein rakho.",
+    "code": "lines = {\n    \"ladka gend khelta\": [0.7, 0.3, 0.5],\n    \"ladki kitaab padhti\": [0.3, 0.8, 0.9],\n    \"aadmi chai peeta\": [0.5, 0.4, 0.6],\n}\nanswer = 0\nfor line, shabd_p in lines.items():\n    kul = shabd_p[0]\n    print(line, round(kul, 3))\n    answer = max(answer, kul)\nprint(answer)",
+    "watch": "answer",
+    "solution": "lines = {\n    \"ladka gend khelta\": [0.7, 0.3, 0.5],\n    \"ladki kitaab padhti\": [0.3, 0.8, 0.9],\n    \"aadmi chai peeta\": [0.5, 0.4, 0.6],\n}\nanswer = 0\nfor line, shabd_p in lines.items():\n    kul = shabd_p[0] * shabd_p[1] * shabd_p[2]\n    print(line, round(kul, 3))\n    answer = max(answer, kul)\nprint(answer)",
+    "hints": [
+      "Abhi sirf pehla shabd dekha ja raha hai: yahi greedy ki galti hai. Teeno shabdon ka guna chahiye.",
+      "`kul = shabd_p[0] * shabd_p[___] * shabd_p[___]`."
+    ],
+    "success": "0.3 x 0.8 x 0.9 = 0.216. Kamzor shuruaat wali line jeet gayi!",
+    "tolerance": 0.001,
+    "answer": 0.216
+  }
+}

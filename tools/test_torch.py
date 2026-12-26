@@ -140,6 +140,8 @@ text = repr(torch.tensor([1, 2, 3])), repr(torch.zeros(2, 3)), repr(torch.tensor
 assert text == ("tensor([1, 2, 3])", "tensor([[0., 0., 0.],\n        [0., 0., 0.]])", "tensor([0.5000, 2.0000])", "tensor(5)", "torch.Size([4, 5, 10])", "tensor(2., requires_grad=True)"), text
 assert torch.tensor([1, 2]).dtype is torch.int64 and torch.tensor([1.0]).dtype is torch.float32 and (torch.tensor([1, 2]) * 0.5).dtype is torch.float32
 assert (torch.tensor([1, 2]) / 2).dtype is torch.float32 and nn.Linear(2, 2)(torch.randn(1, 2)).dtype is torch.float32
+for whole in (torch.tensor([1, 2]).sum(), torch.randn(3).argmax(), torch.randn(3, 2).max(1).indices, torch.randint(0, 5, (3,)), torch.randperm(3), torch.arange(3)):
+    assert whole.dtype is torch.int64
 same(torch.tensor([1.0, 2, 3, 4]).std(), 1.2910, "std divides by n - 1")
 
 # Training really learns, with each optimizer.

@@ -116,6 +116,7 @@ fun HomeScreen(vm: LessonViewModel) {
         vm.catalog.tracks.chunked(if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.3f) 1 else 2).forEach { pair ->
             Row(Modifier.height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp)) { pair.forEach { TrackTile(vm, it, Modifier.weight(1f)) } }
         }
+        vm.catalog.decks.forEach { DeckPanel(vm, it) }
         BackupPanel(vm)
         UpdatePanel(vm)
         TextButton({ scope.launch { vm.account.signOut(context); vm.leave() } }) { Text("Logout") }
@@ -130,6 +131,9 @@ private fun TrackTile(vm: LessonViewModel, track: Track, modifier: Modifier) {
         "python" -> Tile(Ink.accent, Color(0xFFB04C00), Color(0xFFFFC38F))
         "ml" -> Tile(Ink.good, Color(0xFF2C6106), Color(0xFFB5E08A))
         "unsupervised" -> Tile(Ink.violet, Color(0xFF5B2A9C), Color(0xFFD9BEFA))
+        "pytorch" -> Tile(Ink.pink, Color(0xFF8E1549), Color(0xFFFFB3D1))
+        "aiengineer" -> Tile(Ink.brand, Ink.brandDeep, Color(0xFFB9CDFF))
+        "software" -> Tile(Color(0xFF4B5563), Color(0xFF2B323C), Color(0xFFCBD3DF))
         else -> Tile(Color(0xFF0F7F86), Color(0xFF0A5A5F), Color(0xFF9ADFE3))
     }
     Box(modifier.fillMaxHeight().heightIn(min = 200.dp).raised(26.dp, look.edge).clip(RoundedCornerShape(26.dp)).background(look.color).clickable { vm.show(track) }) {

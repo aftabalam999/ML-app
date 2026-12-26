@@ -1,0 +1,391 @@
+{
+  "id": 452,
+  "title": "Tensor: numbers ka dabba",
+  "cards": [
+    {
+      "title": "Sab kuch numbers hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "eye",
+              "number"
+            ],
+            "join": "arrow",
+            "text": "Photo = pixels ke numbers"
+          },
+          {
+            "icons": [
+              "text",
+              "number"
+            ],
+            "join": "arrow",
+            "text": "Shabd = numbers ki list"
+          },
+          {
+            "icons": [
+              "parrot",
+              "number"
+            ],
+            "join": "arrow",
+            "text": "Awaaz = lehron ke numbers"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Dabbe ke andar dabba",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Kitne dimension",
+          "Naam",
+          "Jaise"
+        ],
+        "rows": [
+          [
+            "0",
+            "scalar",
+            "5"
+          ],
+          [
+            "1",
+            "vector",
+            "[1, 2, 3]"
+          ],
+          [
+            "2",
+            "matrix",
+            "table"
+          ],
+          [
+            "3",
+            "tensor",
+            "rangeen photo"
+          ],
+          [
+            "4",
+            "tensor",
+            "photos ka packet"
+          ]
+        ],
+        "mark": 1
+      }
+    },
+    {
+      "title": "1D: ek qataar",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "x",
+            "cells": [
+              "1",
+              "2",
+              "3"
+            ],
+            "tops": [
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "2D: table",
+      "figure": {
+        "type": "heat",
+        "headers": [
+          "c0",
+          "c1",
+          "c2"
+        ],
+        "rows": [
+          {
+            "name": "row 0",
+            "values": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "name": "row 1",
+            "values": [
+              4,
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      "caption": "shape = (2, 3): 2 row, 3 column."
+    },
+    {
+      "title": "Tensor banane ke tareeke",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Code",
+          "Milta hai"
+        ],
+        "rows": [
+          [
+            "torch.zeros(2, 3)",
+            "sab 0"
+          ],
+          [
+            "torch.ones(2, 2)",
+            "sab 1"
+          ],
+          [
+            "torch.randn(2, 2)",
+            "random numbers"
+          ],
+          [
+            "torch.arange(0, 10, 2)",
+            "0 2 4 6 8"
+          ],
+          [
+            "torch.eye(3)",
+            "tirchhi line mein 1"
+          ]
+        ],
+        "mark": 0
+      }
+    },
+    {
+      "title": "eye(3) ki tasveer",
+      "figure": {
+        "type": "heat",
+        "headers": [
+          "0",
+          "1",
+          "2"
+        ],
+        "rows": [
+          {
+            "name": "0",
+            "values": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "1",
+            "values": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "2",
+            "values": [
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "caption": "Identity matrix: isse guna karo toh kuch nahi badalta."
+    },
+    {
+      "title": "Har tensor ke 5 dost",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Poocho",
+          "Jawab"
+        ],
+        "rows": [
+          [
+            "x.shape",
+            "har side ka size"
+          ],
+          [
+            "x.ndim",
+            "kitne dimensions"
+          ],
+          [
+            "x.dtype",
+            "number ka type"
+          ],
+          [
+            "x.device",
+            "CPU ya GPU"
+          ],
+          [
+            "x.numel()",
+            "kul kitne numbers"
+          ]
+        ],
+        "mark": 0
+      }
+    },
+    {
+      "title": "Number ka type",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "int64",
+            "icon": "number",
+            "lines": [
+              "1, 2, 3",
+              "ginti, class ke number"
+            ],
+            "good": 0
+          },
+          {
+            "title": "float32",
+            "icon": "ruler",
+            "lines": [
+              "1.5, 0.2",
+              "weights, network ka khana"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Network ko float32 chahiye. 1 likhoge toh int, 1.0 likhoge toh float."
+    },
+    {
+      "title": "Dono ek jagah hone chahiye",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Model GPU par, data CPU par",
+            "icon": "warning",
+            "lines": [
+              "device mismatch error"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Dono ek jagah",
+            "icon": "yes",
+            "lines": [
+              "model.to(device)",
+              "x.to(device)"
+            ],
+            "good": 1
+          }
+        ]
+      }
+    },
+    {
+      "title": "Device wala code",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+            "GPU ho toh GPU, warna CPU"
+          ],
+          [
+            "x = x.to(device)",
+            "data wahan bhejo"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Tensor yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "box",
+        "say": "Shape poocho, type poocho, jagah poocho: phir hi kaam shuru karo!",
+        "parts": [
+          [
+            "shape",
+            "kitna bada"
+          ],
+          [
+            "dtype",
+            "kis type ka"
+          ],
+          [
+            "device",
+            "kahan rakha hai"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Rangeen photo aam taur par kitne dimensions ka tensor hai?",
+      "options": [
+        "3",
+        "1",
+        "0"
+      ],
+      "why": "Rang, height aur width: teen side."
+    },
+    {
+      "text": "torch.arange(0, 10, 2) mein kitne numbers?",
+      "options": [
+        "5",
+        "10",
+        "2"
+      ],
+      "why": "0, 2, 4, 6, 8. Aakhri 10 nahi aata.",
+      "check": "len(range(0, 10, 2))"
+    },
+    {
+      "text": "torch.zeros(2, 3) mein kul kitne numbers?",
+      "options": [
+        "6",
+        "5",
+        "3"
+      ],
+      "why": "2 row x 3 column.",
+      "check": "2 * 3"
+    },
+    {
+      "text": "Model GPU par aur data CPU par ho toh?",
+      "options": [
+        "Device mismatch ka error aata hai",
+        "Jawab sahi aata hai, bas thoda der se",
+        "Data khud GPU par chala jaata hai"
+      ],
+      "why": "Dono ko .to(device) se ek jagah lao."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Dabbe banao",
+      "text": "Har line ek naya tareeka.",
+      "code": "import torch\n\nprint(torch.tensor([1, 2, 3]))\nprint(torch.zeros(2, 3))\nprint(torch.arange(0, 10, 2))\nprint(torch.eye(3))"
+    },
+    {
+      "id": "c2",
+      "title": "2. 5 dost",
+      "text": "Kisi bhi tensor se yeh 5 baatein pooch sakte ho.",
+      "code": "x = torch.tensor([1, 2, 3])\nprint(\"shape:\", x.shape)\nprint(\"ndim:\", x.ndim)\nprint(\"dtype:\", x.dtype)\nprint(\"device:\", x.device)\nprint(\"numel:\", x.numel())"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "8 rangeen photos ka packet: har photo mein 3 rang, 32 x 32 pixels. Aisa tensor banao aur usme kul kitne numbers hain, answer mein rakho.",
+    "code": "import torch\n\nphotos = torch.zeros(3, 32, 32)\nanswer = photos.ndim\nprint(answer)",
+    "watch": "answer",
+    "solution": "import torch\n\nphotos = torch.zeros(8, 3, 32, 32)\nanswer = photos.numel()\nprint(answer)",
+    "hints": [
+      "Abhi sirf ek photo hai. Packet ka number sabse aage aata hai. Phir kul ginti poochne wala dost yaad karo.",
+      "Shape mein sabse aage `8` jodo, taaki 4 numbers ho jaayein. Phir `ndim` ki jagah kul ginti wala `___()` lagao."
+    ],
+    "success": "8 x 3 x 32 x 32 = 24576 numbers, sirf 8 chhoti photos mein!",
+    "tolerance": 0.5,
+    "answer": 24576
+  }
+}

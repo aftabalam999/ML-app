@@ -1,0 +1,412 @@
+{
+  "id": 458,
+  "title": "Poori training, shuru se aakhir",
+  "cards": [
+    {
+      "title": "Exam ki taiyaari",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "book"
+            ],
+            "join": "",
+            "text": "Padho"
+          },
+          {
+            "icons": [
+              "exam"
+            ],
+            "join": "",
+            "text": "Mock test do"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Galti dekho"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Phir padho"
+          },
+          {
+            "icons": [
+              "result"
+            ],
+            "join": "",
+            "text": "Asli exam"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Poora chakkar",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Data",
+          "Model",
+          "Loss",
+          "Optimizer",
+          "Training loop",
+          "Jaanch",
+          "Sabse achha save"
+        ]
+      }
+    },
+    {
+      "title": "Data ke teen hisse",
+      "figure": {
+        "type": "split",
+        "rows": [
+          {
+            "label": "Data",
+            "parts": [
+              {
+                "size": 70,
+                "kind": "train",
+                "text": "train"
+              },
+              {
+                "size": 15,
+                "kind": "rest",
+                "text": "val"
+              },
+              {
+                "size": 15,
+                "kind": "test",
+                "text": "test"
+              }
+            ]
+          }
+        ]
+      },
+      "caption": "Train se seekho, validation se sudhaaro, test se aakhri jaanch."
+    },
+    {
+      "title": "Do mode",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "model.train()",
+            "icon": "book",
+            "lines": [
+              "Dropout chaalu",
+              "BatchNorm seekhta hai"
+            ],
+            "good": 0
+          },
+          {
+            "title": "model.eval()",
+            "icon": "exam",
+            "lines": [
+              "Dropout band",
+              "BatchNorm jama hua hisaab"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Galat mode, galat result."
+    },
+    {
+      "title": "Loss girta hai",
+      "figure": {
+        "type": "lines",
+        "x": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30
+        ],
+        "curves": [
+          {
+            "name": "train loss",
+            "y": [
+              29,
+              18,
+              10,
+              5,
+              2,
+              1,
+              0.5
+            ]
+          }
+        ],
+        "xLabel": "epoch",
+        "yLabel": "loss"
+      },
+      "caption": "Namoona: loss gir raha hai, matlab model seekh raha hai."
+    },
+    {
+      "title": "Kab rukein?",
+      "figure": {
+        "type": "lines",
+        "x": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "curves": [
+          {
+            "name": "train",
+            "y": [
+              9,
+              6,
+              4,
+              3,
+              2,
+              1.4,
+              1,
+              0.7
+            ]
+          },
+          {
+            "name": "validation",
+            "y": [
+              9.5,
+              7,
+              5,
+              4,
+              3.8,
+              4.2,
+              5,
+              6
+            ]
+          }
+        ],
+        "marks": [
+          [
+            5,
+            3.8
+          ]
+        ],
+        "xLabel": "epoch",
+        "yLabel": "loss"
+      },
+      "caption": "Epoch 5 ke baad validation bigadne laga: yahin ruko. Ise early stopping kehte hain."
+    },
+    {
+      "title": "Ratna ya na seekhna",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Overfitting",
+            "icon": "parrot",
+            "lines": [
+              "train loss kam",
+              "validation loss zyada"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Underfitting",
+            "icon": "sleep",
+            "lines": [
+              "dono loss zyada"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Sahi",
+            "icon": "yes",
+            "lines": [
+              "dono kam"
+            ],
+            "good": 1
+          }
+        ]
+      }
+    },
+    {
+      "title": "Accuracy kaise",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "jawab = outputs.argmax(dim=1)",
+            "sabse bada score"
+          ],
+          [
+            "sahi = (jawab == y).sum().item()",
+            "kitne mile"
+          ],
+          [
+            "accuracy = sahi / len(y)",
+            "hissa"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Save aur wapas lao",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "torch.save(model.state_dict(), 'model.pth')",
+            "weights file mein"
+          ],
+          [
+            "model.load_state_dict(torch.load('model.pth'))",
+            "wapas daalo"
+          ],
+          [
+            "model.eval()",
+            "jaanch mode"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Achhi aadatein",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "scissors"
+            ],
+            "join": "",
+            "text": "Data sahi baanto"
+          },
+          {
+            "icons": [
+              "chart"
+            ],
+            "join": "",
+            "text": "Dono loss dekho"
+          },
+          {
+            "icons": [
+              "clock"
+            ],
+            "join": "",
+            "text": "Time par ruko"
+          },
+          {
+            "icons": [
+              "box"
+            ],
+            "join": "",
+            "text": "Sabse achha save karo"
+          },
+          {
+            "icons": [
+              "dice"
+            ],
+            "join": "",
+            "text": "Seed jamao: wahi result dobara"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Training loop yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "repeat",
+        "say": "Mode, saaf, andaza, galti, peeche, kadam: chhe ka chakkar!",
+        "parts": [
+          [
+            "mode",
+            "model.train()"
+          ],
+          [
+            "andaza, galti",
+            "model(x), loss"
+          ],
+          [
+            "saaf, peeche, kadam",
+            "zero_grad, backward, step"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Jaanch se pehle kya lagana hai?",
+      "options": [
+        "model.eval()",
+        "model.train()",
+        "opt.step()"
+      ],
+      "why": "Tabhi Dropout band hota hai."
+    },
+    {
+      "text": "Train loss 0.1, validation loss 5. Kya hua?",
+      "options": [
+        "Overfitting: data rat liya",
+        "Underfitting: kuch nahi seekha",
+        "Sab theek: training poori hui"
+      ],
+      "why": "Naye data par haar gaya."
+    },
+    {
+      "text": "state_dict() mein kya hota hai?",
+      "options": [
+        "Saare seekhe hue weights",
+        "Training ki saari photos",
+        "Poora Python code"
+      ],
+      "why": "Isliye load karte waqt model ki class bhi chahiye."
+    },
+    {
+      "text": "100 mein se 92 sahi. Accuracy?",
+      "options": [
+        "0.92",
+        "0.08",
+        "9.2"
+      ],
+      "why": "92 / 100.",
+      "check": "92 / 100"
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Model ko formula sikhao",
+      "text": "Data y = 3x + 2 se bana hai, thode shor ke saath. Model ko yeh nahi pata.",
+      "code": "import torch\nimport torch.nn as nn\n\ntorch.manual_seed(0)\nX = torch.rand(200, 1) * 4\ny = 3 * X + 2 + torch.randn(200, 1) * 0.3\n\nmodel = nn.Linear(1, 1)\ncriterion = nn.MSELoss()\nopt = torch.optim.Adam(model.parameters(), lr=0.05)\n\nfor epoch in range(300):\n    model.train()\n    opt.zero_grad()\n    loss = criterion(model(X), y)\n    loss.backward()\n    opt.step()\n    if epoch in (0, 49, 299):\n        print(\"Epoch\", epoch + 1, \" loss =\", round(loss.item(), 3))\n\nprint(\"Seekha: w =\", round(model.weight.item(), 2), \" b =\", round(model.bias.item(), 2))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Save, load, naya sawaal",
+      "text": "Naya khaali model, purani seekh.",
+      "code": "torch.save(model.state_dict(), \"model.pth\")\n\nnaya = nn.Linear(1, 1)\nnaya.load_state_dict(torch.load(\"model.pth\"))\nnaya.eval()\nwith torch.no_grad():\n    print(\"x = 10 par:\", round(naya(torch.tensor([[10.0]])).item(), 1), \" (formula: 32)\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Auto ka kiraya: 30 rupaye + 15 rupaye har km. Model ko sikhao, phir 8 km ka kiraya answer mein rakho. Training loop adhoora hai.",
+    "code": "import torch\nimport torch.nn as nn\n\ntorch.manual_seed(1)\nkm = torch.rand(100, 1) * 5\nkiraya = 15 * km + 30\n\nmodel = nn.Linear(1, 1)\nopt = torch.optim.Adam(model.parameters(), lr=0.5)\nfor epoch in range(1500):\n    opt.zero_grad()\n    loss = nn.MSELoss()(model(km), kiraya)\n\nanswer = model(torch.tensor([[8.0]])).item()\nprint(answer)",
+    "watch": "answer",
+    "solution": "import torch\nimport torch.nn as nn\n\ntorch.manual_seed(1)\nkm = torch.rand(100, 1) * 5\nkiraya = 15 * km + 30\n\nmodel = nn.Linear(1, 1)\nopt = torch.optim.Adam(model.parameters(), lr=0.5)\nfor epoch in range(1500):\n    opt.zero_grad()\n    loss = nn.MSELoss()(model(km), kiraya)\n    loss.backward()\n    opt.step()\n\nanswer = model(torch.tensor([[8.0]])).item()\nprint(answer)",
+    "hints": [
+      "Loss toh nikal raha hai, par model use dekhkar sudhar nahi raha. Loop mein do kadam baaki hain.",
+      "Loss wali line ke neeche, loop ke andar: `loss.___()` aur phir `opt.___()`."
+    ],
+    "success": "30 + 15 x 8 = 150 rupaye. Model ne formula data se khud nikaala!",
+    "tolerance": 2,
+    "answer": 150.000076
+  }
+}

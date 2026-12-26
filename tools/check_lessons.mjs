@@ -1,7 +1,8 @@
 // Runs every lesson in the real Python the app uses (Pyodide) and checks each challenge.
 // Answers are worked out here, never typed: `--write` stores them in the lesson files.
 // Usage, from a folder where `npm i pyodide@<version in codelab.json>` was run:
-//   node <repo>/tools/check_lessons.mjs [--write] [--show]   (--show prints what each cell prints)
+//   node <repo>/tools/check_lessons.mjs [--write] [--show] [--part=1/4]   (--show prints what each cell prints;
+//   --part checks every 4th lesson, so four of them side by side check all)
 import { createRequire } from "module";
 import fs from "fs";
 import path from "path";
@@ -32,13 +33,15 @@ async function run(code, watch = []) {
 const catalog = JSON.parse(fs.readFileSync(assets + "/courses.json"));
 const slugs = catalog.tracks.flatMap((t) => t.sections.flatMap((s) => s.lessons));
 const problems = [], ids = new Set();
+const [part, parts] = (process.argv.find((a) => a.startsWith("--part="))?.slice(7) ?? "1/1").split("/").map(Number);
 let checked = 0;
-for (const slug of slugs) {
+for (const [at, slug] of slugs.entries()) {
   const file = `${assets}/lessons/${slug}.json`;
   const lesson = JSON.parse(fs.readFileSync(file));
   const bad = (m) => problems.push(`${slug}: ${m}`);
   if (ids.has(lesson.id)) bad(`id ${lesson.id} is used twice`);
   ids.add(lesson.id);
+  if (at % parts !== part - 1) continue;
   boot.get("setup")(JSON.stringify(lesson));
   for (const cell of lesson.cells) {
     const r = await run(cell.code);
@@ -76,12 +79,12 @@ for (const slug of slugs) {
   if (!r.ok || answer === undefined) { bad(`the solution fails: ${r.name || "no value"}: ${r.message || ""}`); continue; }
   if (start !== undefined && Math.abs(start - answer) < tolerance) bad("the starting code already passes");
   const rounded = Math.round(answer * 1e6) / 1e6;
-  if (write) { lesson.challenge.answer = rounded; fs.writeFileSync(file, JSON.stringify(lesson, null, 2) + "\n"); }
+  if (write) { if (c.answer !== rounded) { c.answer = rounded; fs.writeFileSync(file, JSON.stringify(lesson, null, 2) + "\n"); } }
   else if (c.answer === undefined || Math.abs(c.answer - rounded) > 1e-6) bad(`answer is ${c.answer} in the file, Python gives ${rounded}`);
   console.log(`ok - ${slug}: ${rounded}`);
 }
 const loaded = Object.keys(py.loadedPackages).map((n) => py.lockfile?.packages?.[n]?.file_name).filter(Boolean);
 for (const f of loaded) if (!shipped.has(f)) problems.push(`a lesson imports ${f}, which the app does not download`);
 for (const f of fs.readdirSync(assets + "/lessons")) if (!slugs.includes(f.replace(".json", ""))) problems.push(`${f} is not in courses.json`);
-console.log(problems.length ? "\nPROBLEMS\n" + problems.join("\n") : `\nall ${slugs.length} lessons pass (${checked} quiz answers worked out by Python)`);
+console.log(problems.length ? "\nPROBLEMS\n" + problems.join("\n") : `\n${parts > 1 ? `part ${part} of ${parts}` : `all ${slugs.length} lessons`} pass (${checked} quiz answers worked out by Python)`);
 process.exit(problems.length ? 1 : 0);

@@ -1,0 +1,474 @@
+{
+  "id": 455,
+  "title": "nn.Module: Lego se network",
+  "cards": [
+    {
+      "title": "Lego ka base plate",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "puzzle"
+            ],
+            "join": "",
+            "text": "Tukde: layers"
+          },
+          {
+            "icons": [
+              "layers"
+            ],
+            "join": "",
+            "text": "Base plate: nn.Module"
+          },
+          {
+            "icons": [
+              "robot"
+            ],
+            "join": "",
+            "text": "Jodkar: poora model"
+          }
+        ]
+      }
+    },
+    {
+      "title": "nn.Module kya sambhaalta hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "list"
+            ],
+            "join": "",
+            "text": "Saare weights ki list"
+          },
+          {
+            "icons": [
+              "bolt"
+            ],
+            "join": "",
+            "text": "Sabko GPU par bhejna"
+          },
+          {
+            "icons": [
+              "box"
+            ],
+            "join": "",
+            "text": "Save aur load"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Ek Linear layer",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "y",
+            "jawab"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "W",
+            "weight: kitna zaroori"
+          ],
+          [
+            "x",
+            ""
+          ],
+          [
+            "x",
+            "input"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "b",
+            "bias: poora upar-neeche"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Weight aur bias",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Weight",
+            "icon": "settings",
+            "lines": [
+              "input se guna",
+              "ghar: jagah ka weight bada, rang ka chhota"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Bias",
+            "icon": "up",
+            "lines": [
+              "aakhir mein jodo",
+              "input 0 ho tab bhi jawab"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Poora network",
+      "figure": {
+        "type": "network",
+        "layers": [
+          4,
+          6,
+          3
+        ],
+        "names": [
+          "784 pixels",
+          "128 neurons",
+          "10 jawab"
+        ]
+      },
+      "caption": "Tasveer chhoti banayi hai. Asli mein 784, 128 aur 10 hain."
+    },
+    {
+      "title": "Golden rule",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "__init__",
+            "icon": "hammer",
+            "lines": [
+              "layers banao",
+              "ek baar chalta hai"
+            ],
+            "good": 0
+          },
+          {
+            "title": "forward",
+            "icon": "walk",
+            "lines": [
+              "data ka raasta",
+              "har baar chalta hai"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Activation kyun chahiye",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Bina activation",
+            "icon": "flat",
+            "lines": [
+              "kitni bhi layers",
+              "phir bhi seedhi line"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Activation ke saath",
+            "icon": "wave",
+            "lines": [
+              "tedhe pattern bhi"
+            ],
+            "good": 1
+          }
+        ]
+      }
+    },
+    {
+      "title": "Teen activation",
+      "figure": {
+        "type": "lines",
+        "x": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "curves": [
+          {
+            "name": "ReLU",
+            "y": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "name": "Sigmoid",
+            "y": [
+              0.018,
+              0.047,
+              0.119,
+              0.269,
+              0.5,
+              0.731,
+              0.881,
+              0.953,
+              0.982
+            ]
+          },
+          {
+            "name": "Tanh",
+            "y": [
+              -0.999,
+              -0.995,
+              -0.964,
+              -0.762,
+              0,
+              0.762,
+              0.964,
+              0.995,
+              0.999
+            ]
+          }
+        ],
+        "xLabel": "andar",
+        "yLabel": "bahar"
+      },
+      "caption": "ReLU: minus ko 0. Sigmoid: 0 se 1. Tanh: -1 se 1."
+    },
+    {
+      "title": "Parameters ginna",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Layer",
+          "Weights + bias",
+          "Kul"
+        ],
+        "rows": [
+          [
+            "784 → 128",
+            "784 x 128 + 128",
+            "100480"
+          ],
+          [
+            "128 → 10",
+            "128 x 10 + 10",
+            "1290"
+          ],
+          [
+            "Poora",
+            "",
+            "101770"
+          ]
+        ],
+        "mark": 2
+      }
+    },
+    {
+      "title": "Dukaan ki layers",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Layer",
+          "Kaam"
+        ],
+        "rows": [
+          [
+            "nn.Linear",
+            "sab se sab jude"
+          ],
+          [
+            "nn.Conv2d",
+            "photo mein pattern"
+          ],
+          [
+            "nn.Dropout",
+            "kuch neurons band, ratna kam"
+          ],
+          [
+            "nn.BatchNorm1d",
+            "numbers ko sambhaalna"
+          ],
+          [
+            "nn.MaxPool2d",
+            "photo chhoti"
+          ],
+          [
+            "nn.Embedding",
+            "shabd → numbers"
+          ],
+          [
+            "nn.LSTM / nn.GRU",
+            "line wala data"
+          ]
+        ],
+        "mark": 0
+      }
+    },
+    {
+      "title": "Shortcut: Sequential",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "model = nn.Sequential(",
+            "seedhi line mein layers"
+          ],
+          [
+            "    nn.Linear(784, 128),",
+            "pehli"
+          ],
+          [
+            "    nn.ReLU(),",
+            "mod do"
+          ],
+          [
+            "    nn.Linear(128, 10))",
+            "aakhri"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Layer ko jamaana (freeze)",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "brain"
+            ],
+            "join": "",
+            "text": "Purani seekh achhi hai"
+          },
+          {
+            "icons": [
+              "lock"
+            ],
+            "join": "",
+            "text": "requires_grad = False"
+          },
+          {
+            "icons": [
+              "flat"
+            ],
+            "join": "",
+            "text": "Yeh weights ab nahi badlenge"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Transfer learning mein kaam aata hai."
+    },
+    {
+      "title": "nn.Module yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "puzzle",
+        "say": "init mein saamaan, forward mein safar!",
+        "parts": [
+          [
+            "init",
+            "layers banao"
+          ],
+          [
+            "forward",
+            "data ko unme se guzaaro"
+          ],
+          [
+            "parameters()",
+            "saare knobs ki list"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Layers kahan banate hain?",
+      "options": [
+        "__init__ mein",
+        "forward mein",
+        "optimizer mein"
+      ],
+      "why": "forward har baar chalta hai; wahan banaoge toh har baar naye weights."
+    },
+    {
+      "text": "nn.Linear(3, 2) mein kitne parameters?",
+      "options": [
+        "8",
+        "6",
+        "5"
+      ],
+      "why": "3 x 2 = 6 weights, aur 2 bias.",
+      "check": "3 * 2 + 2"
+    },
+    {
+      "text": "ReLU(-7) kya dega?",
+      "options": [
+        "0",
+        "7",
+        "-7"
+      ],
+      "why": "Minus wale ko zero kar deta hai.",
+      "check": "max(0, -7)"
+    },
+    {
+      "text": "Bina activation ke 10 layers ka network?",
+      "options": [
+        "Sirf seedhi line seekh payega",
+        "Sabse tedhe pattern bhi seekh lega",
+        "Chalne se hi mana kar dega"
+      ],
+      "why": "Seedhi line ke upar seedhi line, phir bhi seedhi line."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Apna network",
+      "text": "4 nakli photos daalo, har ek ke 10 jawab.",
+      "code": "import torch\nimport torch.nn as nn\n\nclass SimpleNN(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.fc1 = nn.Linear(784, 128)\n        self.relu = nn.ReLU()\n        self.fc2 = nn.Linear(128, 10)\n\n    def forward(self, x):\n        x = self.relu(self.fc1(x))\n        return self.fc2(x)\n\nmodel = SimpleNN()\nout = model(torch.randn(4, 784))\nprint(model)\nprint(\"output shape:\", out.shape)\nprint(\"Parameters:\", sum(p.numel() for p in model.parameters()))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Ek layer jamao",
+      "text": "Ab sirf aakhri layer seekhegi.",
+      "code": "for p in model.fc1.parameters():\n    p.requires_grad = False\n\nseekhenge = sum(p.numel() for p in model.parameters() if p.requires_grad)\nprint(\"Ab sirf itne seekhenge:\", seekhenge)"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Ghar ki keemat ka chhota model: 5 inputs, beech mein 8 neurons aur ReLU, 1 jawab. nn.Sequential se banao aur kul parameters answer mein rakho.",
+    "code": "import torch.nn as nn\n\nmodel = nn.Sequential(nn.Linear(5, 1))\nanswer = sum(p.numel() for p in model.parameters())\nprint(answer)",
+    "watch": "answer",
+    "solution": "import torch.nn as nn\n\nmodel = nn.Sequential(nn.Linear(5, 8), nn.ReLU(), nn.Linear(8, 1))\nanswer = sum(p.numel() for p in model.parameters())\nprint(answer)",
+    "hints": [
+      "Abhi ek hi layer hai. Beech mein 8 neurons ki layer chahiye: pehli layer ka bahar, doosri ka andar.",
+      "Pehli Linear 5 se `___`, phir `nn.ReLU()`, phir doosri Linear `___` se 1. Teeno Sequential ke andar."
+    ],
+    "success": "5 x 8 + 8 = 48, aur 8 x 1 + 1 = 9. Kul 57.",
+    "tolerance": 0.5,
+    "answer": 57
+  }
+}

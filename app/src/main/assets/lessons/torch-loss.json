@@ -1,0 +1,356 @@
+{
+  "id": 456,
+  "title": "Loss: kitna galat?",
+  "cards": [
+    {
+      "title": "Teer aur nishana",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "target"
+            ],
+            "join": "",
+            "text": "Nishana: asli jawab"
+          },
+          {
+            "icons": [
+              "walk"
+            ],
+            "join": "",
+            "text": "Teer: model ka jawab"
+          },
+          {
+            "icons": [
+              "ruler"
+            ],
+            "join": "",
+            "text": "Doori: loss"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Ek hi number",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Model ka jawab",
+          "Sahi jawab se milao",
+          "Loss: ek number",
+          "Ise chhota karo"
+        ]
+      }
+    },
+    {
+      "title": "Loss aur cost",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Loss",
+            "icon": "person",
+            "lines": [
+              "ek example ki galti"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Cost",
+            "icon": "people",
+            "lines": [
+              "poore data ka ausat"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Bolchaal mein dono ko loss hi kehte hain."
+    },
+    {
+      "title": "Kaunsa loss kab?",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Kaam",
+          "Loss"
+        ],
+        "rows": [
+          [
+            "Number batana (daam)",
+            "MSELoss, L1Loss"
+          ],
+          [
+            "Haan ya naa (spam?)",
+            "BCEWithLogitsLoss"
+          ],
+          [
+            "Kai mein se ek (0-9)",
+            "CrossEntropyLoss"
+          ],
+          [
+            "Ek saath kai label",
+            "BCEWithLogitsLoss"
+          ],
+          [
+            "Kitne milte-julte",
+            "CosineEmbeddingLoss"
+          ]
+        ],
+        "mark": 1
+      }
+    },
+    {
+      "title": "MSE ya L1?",
+      "figure": {
+        "type": "lines",
+        "x": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "curves": [
+          {
+            "name": "MSE",
+            "y": [
+              0,
+              1,
+              4,
+              9,
+              16
+            ]
+          },
+          {
+            "name": "L1",
+            "y": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "xLabel": "galti",
+        "yLabel": "saza"
+      },
+      "caption": "MSE badi galti par bahut badi saza deta hai."
+    },
+    {
+      "title": "Ajeeb point aaye toh",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "MSE",
+            "icon": "warning",
+            "lines": [
+              "ek ajeeb point",
+              "sab kuch hila deta hai"
+            ],
+            "good": 0
+          },
+          {
+            "title": "L1",
+            "icon": "balance",
+            "lines": [
+              "ajeeb point se kam darta"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Logits: kacche score",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Logits: 2.0, 0.5, -1.0",
+          "softmax",
+          "0.79, 0.18, 0.04"
+        ]
+      },
+      "caption": "Softmax ke baad sab plus, aur jod 1 (gol karne se thoda idhar-udhar)."
+    },
+    {
+      "title": "Bharosa aur saza",
+      "figure": {
+        "type": "lines",
+        "x": [
+          0.05,
+          0.1,
+          0.2,
+          0.3,
+          0.5,
+          0.7,
+          0.9,
+          1
+        ],
+        "curves": [
+          {
+            "name": "CrossEntropy",
+            "y": [
+              3,
+              2.3,
+              1.61,
+              1.2,
+              0.69,
+              0.36,
+              0.11,
+              0
+            ]
+          }
+        ],
+        "xLabel": "sahi class ki probability",
+        "yLabel": "loss"
+      },
+      "caption": "Sahi jawab par bharosa jitna zyada, loss utna kam."
+    },
+    {
+      "title": "Do baar softmax mat lagao",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Galat",
+            "icon": "no",
+            "lines": [
+              "softmax khud lagaya",
+              "phir CrossEntropyLoss"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Sahi",
+            "icon": "yes",
+            "lines": [
+              "seedha logits do",
+              "softmax andar hai"
+            ],
+            "good": 1
+          }
+        ]
+      }
+    },
+    {
+      "title": "Target kaise dein",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "CrossEntropy",
+            "icon": "label",
+            "lines": [
+              "class ke number: 0, 2, 1",
+              "int type"
+            ],
+            "good": 0
+          },
+          {
+            "title": "BCEWithLogits",
+            "icon": "yes",
+            "lines": [
+              "0.0 ya 1.0",
+              "float type"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Loss chunna yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "target",
+        "say": "Number ho toh MSE, ek chunna ho toh Cross, haan-naa ho toh BCE!",
+        "parts": [
+          [
+            "MSE",
+            "keemat, taapmaan"
+          ],
+          [
+            "CrossEntropy",
+            "billi, kutta ya gaay"
+          ],
+          [
+            "BCE",
+            "spam hai ya nahi"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Makaan ka daam batana hai. Kaunsa loss?",
+      "options": [
+        "MSELoss",
+        "CrossEntropyLoss",
+        "BCEWithLogitsLoss"
+      ],
+      "why": "Jawab ek number hai, class nahi."
+    },
+    {
+      "text": "Galti 3 hai. MSE mein is ek point ki saza?",
+      "options": [
+        "9",
+        "3",
+        "6"
+      ],
+      "why": "Galti ka square.",
+      "check": "3 ** 2"
+    },
+    {
+      "text": "CrossEntropyLoss ko kya dena hai?",
+      "options": [
+        "Seedhe logits, bina softmax ke",
+        "Softmax ke baad wali probabilities",
+        "Sirf sabse bada wala number"
+      ],
+      "why": "Softmax uske andar pehle se hai."
+    },
+    {
+      "text": "Data mein kuch bahut ajeeb points hain. Kaunsa loss kam hilega?",
+      "options": [
+        "L1Loss",
+        "MSELoss",
+        "Dono barabar"
+      ],
+      "why": "L1 galti ka square nahi karta."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Number wale loss",
+      "text": "Wahi andaze, do alag saza.",
+      "code": "import torch\nimport torch.nn as nn\n\npred = torch.tensor([2.0, 3.0])\ntrue = torch.tensor([2.5, 2.5])\nprint(\"MSE:\", nn.MSELoss()(pred, true).item())\nprint(\"L1:\", nn.L1Loss()(pred, true).item())"
+    },
+    {
+      "id": "c2",
+      "title": "2. Class wale loss",
+      "text": "Pehla model sahi class par bharosa karta hai, doosra galat par.",
+      "code": "target = torch.tensor([0])\nsahi = torch.tensor([[3.0, 0.5, 0.1]])\ngalat = torch.tensor([[0.1, 0.5, 3.0]])\nce = nn.CrossEntropyLoss()\nprint(\"Sahi par bharosa:\", round(ce(sahi, target).item(), 3))\nprint(\"Galat par bharosa:\", round(ce(galat, target).item(), 3))\nspam = nn.BCEWithLogitsLoss()(torch.tensor([0.8, -0.5]), torch.tensor([1.0, 0.0]))\nprint(\"Haan/naa wala:\", round(spam.item(), 4))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Dukaan ke 4 din ki bikri: asli 100, 120, 90, 110. Model ne kaha 98, 125, 90, 101. Ausat seedhi galti (L1) answer mein rakho.",
+    "code": "import torch\nimport torch.nn as nn\n\nasli = torch.tensor([100.0, 120.0, 90.0, 110.0])\nandaza = torch.tensor([98.0, 125.0, 90.0, 101.0])\n\nanswer = nn.MSELoss()(andaza, asli).item()\nprint(answer)",
+    "watch": "answer",
+    "solution": "import torch\nimport torch.nn as nn\n\nasli = torch.tensor([100.0, 120.0, 90.0, 110.0])\nandaza = torch.tensor([98.0, 125.0, 90.0, 101.0])\n\nanswer = nn.L1Loss()(andaza, asli).item()\nprint(answer)",
+    "hints": [
+      "Abhi galti ka square lag raha hai. Seedhi galti wala loss doosra hai.",
+      "`nn.MSELoss()` ki jagah `nn.___Loss()`; baaki line waisi hi."
+    ],
+    "success": "(2 + 5 + 0 + 9) / 4 = 4 rupaye ki ausat galti.",
+    "tolerance": 0.05,
+    "answer": 4
+  }
+}

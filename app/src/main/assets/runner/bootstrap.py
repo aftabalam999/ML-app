@@ -84,7 +84,7 @@ def _watched(names):
         try:
             value = _globals[name]
             # A model's predict() gives an array; accept an array holding one number.
-            while hasattr(value, "__len__") and not isinstance(value, str) and len(value) == 1:
+            while hasattr(value, "__len__") and not isinstance(value, str) and getattr(value, "ndim", 1) and len(value) == 1:
                 value = value[0]
             if isinstance(value, str):  # "60" is text, not the number asked for
                 continue

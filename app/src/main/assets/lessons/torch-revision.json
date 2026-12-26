@@ -1,0 +1,414 @@
+{
+  "id": 468,
+  "title": "PyTorch: interview revision",
+  "cards": [
+    {
+      "title": "10 baatein, ek nazar",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Baat",
+          "Yaad"
+        ],
+        "rows": [
+          [
+            "1",
+            "Tensor: sab kuch numbers"
+          ],
+          [
+            "2",
+            "Autograd: gradient khud"
+          ],
+          [
+            "3",
+            "init mein layers, forward mein raasta"
+          ],
+          [
+            "4",
+            "Kaam ke hisaab se loss"
+          ],
+          [
+            "5",
+            "Adam, lr = 0.001 se shuru"
+          ],
+          [
+            "6",
+            "zero_grad, backward, step"
+          ],
+          [
+            "7",
+            "DataLoader, shuffle"
+          ],
+          [
+            "8",
+            "CNN photo, RNN line, Transformer dono"
+          ],
+          [
+            "9",
+            "Kam data: transfer learning"
+          ],
+          [
+            "10",
+            "Project banao"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Poora safar",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Data",
+          "DataLoader",
+          "Model",
+          "Loss",
+          "backward",
+          "step",
+          "eval",
+          "save"
+        ]
+      }
+    },
+    {
+      "title": "Sabse aam galtiyan",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Galti",
+            "icon": "no",
+            "lines": [
+              "zero_grad bhoola",
+              "eval() bhoola",
+              "softmax do baar",
+              "data CPU, model GPU"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Ilaaj",
+            "icon": "yes",
+            "lines": [
+              "har step se pehle",
+              "jaanch se pehle",
+              "seedha logits do",
+              "dono .to(device)"
+            ],
+            "good": 1
+          }
+        ]
+      }
+    },
+    {
+      "title": "Jodi wale sawaal 1",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Sawaal",
+          "Farak"
+        ],
+        "rows": [
+          [
+            "view / reshape",
+            "wahi memory / zaroorat par copy"
+          ],
+          [
+            "cat / stack",
+            "chipkao / naya dimension"
+          ],
+          [
+            "no_grad / detach",
+            "poora block / ek tensor"
+          ]
+        ],
+        "mark": 0
+      }
+    },
+    {
+      "title": "Jodi wale sawaal 2",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Sawaal",
+          "Farak"
+        ],
+        "rows": [
+          [
+            "MSE / L1",
+            "square / seedhi galti"
+          ],
+          [
+            "train / eval",
+            "Dropout chaalu / band"
+          ],
+          [
+            "MaxPool / AvgPool",
+            "sabse bada / ausat"
+          ],
+          [
+            "LSTM / GRU",
+            "do yaad / ek yaad"
+          ]
+        ],
+        "mark": 0
+      }
+    },
+    {
+      "title": "Teen formula",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Kya",
+          "Formula"
+        ],
+        "rows": [
+          [
+            "Conv output",
+            "(W - K + 2P) / S + 1"
+          ],
+          [
+            "Kadam",
+            "w - lr x gradient"
+          ],
+          [
+            "Attention",
+            "softmax(QK / √d) V"
+          ]
+        ],
+        "mark": 1
+      }
+    },
+    {
+      "title": "Kaunsa loss",
+      "figure": {
+        "type": "tree",
+        "root": {
+          "text": "Jawab ek number hai?",
+          "yes": {
+            "text": "MSELoss"
+          },
+          "no": {
+            "text": "Kai mein se ek class?",
+            "yes": {
+              "text": "CrossEntropyLoss"
+            },
+            "no": {
+              "text": "BCEWithLogitsLoss"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Kaunsa network",
+      "figure": {
+        "type": "tree",
+        "root": {
+          "text": "Photo hai?",
+          "yes": {
+            "text": "CNN"
+          },
+          "no": {
+            "text": "Line wala data?",
+            "yes": {
+              "text": "Transformer ya LSTM"
+            },
+            "no": {
+              "text": "Linear layers"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Interview mein kaise bolo",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "label"
+            ],
+            "join": "",
+            "text": "Ek line ki definition"
+          },
+          {
+            "icons": [
+              "bulb"
+            ],
+            "join": "",
+            "text": "Ek roz ka udaharan"
+          },
+          {
+            "icons": [
+              "code"
+            ],
+            "join": "",
+            "text": "Ek line ka code"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Ek aam galti"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Aage kahan se seekho",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Jagah",
+          "Kya milega"
+        ],
+        "rows": [
+          [
+            "pytorch.org/docs",
+            "poori jaankari"
+          ],
+          [
+            "pytorch.org/tutorials",
+            "haath se kaam"
+          ],
+          [
+            "huggingface.co",
+            "bane-banaye models"
+          ],
+          [
+            "kaggle.com",
+            "datasets, muqable"
+          ],
+          [
+            "arxiv.org",
+            "naye research paper"
+          ]
+        ],
+        "mark": 0
+      }
+    },
+    {
+      "title": "Agla project chuno",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "number"
+            ],
+            "join": "",
+            "text": "MNIST: ank pehchano"
+          },
+          {
+            "icons": [
+              "mail"
+            ],
+            "join": "",
+            "text": "Review achha ya bura"
+          },
+          {
+            "icons": [
+              "eye"
+            ],
+            "join": "",
+            "text": "Photo ka caption"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Sab yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "trophy",
+        "say": "Dabba, naksha, Lego, galti, kadam: PyTorch ke paanch padam!",
+        "parts": [
+          [
+            "dabba, naksha",
+            "tensor, autograd"
+          ],
+          [
+            "Lego",
+            "nn.Module"
+          ],
+          [
+            "galti, kadam",
+            "loss, optimizer"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "no_grad aur detach mein farak?",
+      "options": [
+        "Poora block band, ya ek tensor alag",
+        "Dono naam alag, par kaam bilkul ek hi",
+        "Ek GPU ke liye, doosra CPU ke liye"
+      ],
+      "why": "detach sirf ek tensor ko naksha se kaatta hai."
+    },
+    {
+      "text": "CrossEntropyLoss kya nikaalta hai?",
+      "options": [
+        "Sahi class ki probability ka -log",
+        "Sabhi galtiyon ke square ka jod",
+        "Sabse bade score wali class ka number"
+      ],
+      "why": "Bharosa zyada, loss kam."
+    },
+    {
+      "text": "Conv: W = 28, K = 3, P = 0, S = 1. Output?",
+      "options": [
+        "26",
+        "28",
+        "25"
+      ],
+      "why": "(28 - 3) / 1 + 1.",
+      "check": "(28 - 3 + 0) // 1 + 1"
+    },
+    {
+      "text": "Adam itna pasand kyun?",
+      "options": [
+        "Momentum aur har weight ka apna kadam",
+        "Learning rate ki zaroorat hi nahi hoti",
+        "Hamesha ek hi epoch mein kaam khatam"
+      ],
+      "why": "Isliye shuruaat ke liye achha chunaav."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Paanch padam, ek cell",
+      "text": "Tensor, autograd, module, loss, optimizer.",
+      "code": "import torch\nimport torch.nn as nn\n\ntorch.manual_seed(0)\nX = torch.randn(300, 2)\ny = (X[:, 0] * X[:, 1] > 0).long()\nmodel = nn.Sequential(nn.Linear(2, 16), nn.ReLU(), nn.Linear(16, 2))\nopt = torch.optim.Adam(model.parameters(), lr=0.03)\nfor epoch in range(200):\n    opt.zero_grad()\n    loss = nn.CrossEntropyLoss()(model(X[:240]), y[:240])\n    loss.backward()\n    opt.step()\nmodel.eval()\nwith torch.no_grad():\n    sahi = (model(X[240:]).argmax(dim=1) == y[240:]).float().mean().item()\nprint(\"Naye data par accuracy:\", round(sahi, 2))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Dropout: train aur eval",
+      "text": "Wahi input, do mode.",
+      "code": "drop = nn.Dropout(0.5)\nx = torch.ones(8)\ndrop.train()\nprint(\"train:\", drop(x))\ndrop.eval()\nprint(\"eval: \", drop(x))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Is training mein teen aam galtiyan hain: zero_grad nahi, softmax do baar, aur jaanch train mode mein. Theek karo. answer mein nayi photos par accuracy (0 se 1) rahegi.",
+    "code": "import torch\nimport torch.nn as nn\n\ntorch.manual_seed(5)\nX = torch.randn(300, 2)\ny = (X[:, 0] > X[:, 1]).long()\nmodel = nn.Sequential(nn.Linear(2, 16), nn.ReLU(), nn.Dropout(0.9), nn.Linear(16, 2), nn.Softmax(dim=1))\nopt = torch.optim.SGD(model.parameters(), lr=1.0)\nfor epoch in range(100):\n    loss = nn.CrossEntropyLoss()(model(X[:200]), y[:200])\n    loss.backward()\n    opt.step()\n\nanswer = (model(X[200:]).argmax(dim=1) == y[200:]).float().mean().item()\nprint(answer)",
+    "watch": "answer",
+    "solution": "import torch\nimport torch.nn as nn\n\ntorch.manual_seed(5)\nX = torch.randn(300, 2)\ny = (X[:, 0] > X[:, 1]).long()\nmodel = nn.Sequential(nn.Linear(2, 16), nn.ReLU(), nn.Dropout(0.9), nn.Linear(16, 2))\nopt = torch.optim.SGD(model.parameters(), lr=1.0)\nfor epoch in range(100):\n    opt.zero_grad()\n    loss = nn.CrossEntropyLoss()(model(X[:200]), y[:200])\n    loss.backward()\n    opt.step()\n\nmodel.eval()\nanswer = (model(X[200:]).argmax(dim=1) == y[200:]).float().mean().item()\nprint(answer)",
+    "hints": [
+      "Teeno galtiyan 'Sabse aam galtiyan' wale card mein hain. Ek line hataani hai, do jodni hain.",
+      "Model se `nn.Softmax(dim=1)` hatao. Loop ki pehli line `opt.___()`. Answer se theek pehle `model.___()`."
+    ],
+    "success": "Teeno galtiyan theek! Yahi sawaal interview mein bhi aate hain.",
+    "tolerance": 0.03,
+    "answer": 0.99
+  }
+}

@@ -94,6 +94,11 @@ def enable_grad():
 inference_mode = no_grad
 
 
+def _whole(d):
+    """PyTorch counts in int64; NumPy on a phone would use int32."""
+    return np.asarray(d, dtype=np.int64)
+
+
 def _array(x):
     return x.data if isinstance(x, Tensor) else np.asarray(x)
 
@@ -386,7 +391,7 @@ class Tensor:
 
     # many numbers to fewer
     def sum(self, dim=None, keepdim=False):
-        y = np.asarray(self.data.sum(axis=dim, keepdims=keepdim))
+        y = np.asarray(self.data.sum(axis=dim, keepdims=keepdim, dtype=np.int64 if self.data.dtype.kind in "ib" else None))
         return _op(y, (self,), lambda g: (np.broadcast_to(g if keepdim or dim is None else np.expand_dims(g, dim), self.data.shape),), "Sum")
 
     def mean(self, dim=None, keepdim=False):
@@ -416,7 +421,7 @@ class Tensor:
             return (full,)
         y = np.take_along_axis(self.data, at, dim)
         best = _op(y if keepdim else y.squeeze(dim), (self,), back, "Max")
-        return _Best((best, Tensor(at if keepdim else at.squeeze(dim))))
+        return _Best((best, Tensor(_whole(at if keepdim else at.squeeze(dim)))))
 
     def max(self, dim=None, keepdim=False):
         return self._best(dim, keepdim, np.argmax)
@@ -425,10 +430,10 @@ class Tensor:
         return self._best(dim, keepdim, np.argmin)
 
     def argmax(self, dim=None, keepdim=False):
-        return Tensor(np.asarray(self.data.argmax(axis=dim, keepdims=keepdim)))
+        return Tensor(_whole(self.data.argmax(axis=dim, keepdims=keepdim)))
 
     def argmin(self, dim=None, keepdim=False):
-        return Tensor(np.asarray(self.data.argmin(axis=dim, keepdims=keepdim)))
+        return Tensor(_whole(self.data.argmin(axis=dim, keepdims=keepdim)))
 
     def norm(self):
         return (self * self).sum() ** 0.5
@@ -565,6 +570,8 @@ def tensor(data, dtype=None, requires_grad=False, device=None):
         d = d.astype(dtype.np)
     elif d.dtype == np.float64 and not isinstance(data, np.ndarray):
         d = d.astype(np.float32)
+    elif d.dtype.kind == "i" and not isinstance(data, (np.ndarray, Tensor)):
+        d = _whole(d)
     if requires_grad and d.dtype.kind != "f":
         raise RuntimeError("Only Tensors of floating point and complex dtype can require gradients")
     return Tensor(d, requires_grad)
@@ -607,11 +614,11 @@ def randn_like(x):
 def randint(low, high=None, size=None):
     if size is None:
         low, high, size = 0, low, high
-    return Tensor(_rng.integers(low, high, size))
+    return Tensor(_rng.integers(low, high, size, dtype=np.int64))
 
 
 def randperm(n):
-    return Tensor(_rng.permutation(n))
+    return Tensor(_whole(_rng.permutation(n)))
 
 
 def arange(*a, dtype=None):
@@ -694,13 +701,13 @@ def equal(a, b):
 
 def topk(x, k):
     at = np.argsort(-x.data, axis=-1, kind="stable")[..., :k]
-    return _Best((Tensor(np.take_along_axis(x.data, at, -1)), Tensor(at)))
+    return _Best((Tensor(np.take_along_axis(x.data, at, -1)), Tensor(_whole(at))))
 
 
 def multinomial(p, num_samples, replacement=False):
     w = p.data.astype(np.float64)
     one = lambda row: _rng.choice(len(row), num_samples, replace=replacement, p=row / row.sum())
-    return Tensor(one(w) if w.ndim == 1 else np.stack([one(r) for r in w]))
+    return Tensor(_whole(one(w) if w.ndim == 1 else np.stack([one(r) for r in w])))
 
 
 def is_tensor(x):

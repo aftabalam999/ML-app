@@ -1,8 +1,8 @@
 {
-  "versionCode": 21,
-  "versionName": "0.21",
-  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v21/ML-Lab-0.21.apk",
-  "sha256": "4424c9af77171f5e6bd66354a180805a79916ed6bf35e13770ad7fd7c97ef2c5",
-  "size": 2988771,
-  "notes": "Teen naye track: PyTorch aur Deep Learning, AI Engineer, Software Engineer. Saath mein 126 interview sawaal aur 100 errors ke cards."
+  "versionCode": 22,
+  "versionName": "0.22",
+  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v22/ML-Lab-0.22.apk",
+  "sha256": "ea66cea6fdb3e359586cdb02a3251c860c018a6600392ec6926d63d723c5b1af",
+  "size": 2989599,
+  "notes": "Naya: Roz ka reminder! Apna time chuno, app roz yaad dilayega. Jis din quiz ya challenge kar liya, us din nahi aayega."
 }

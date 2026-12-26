@@ -92,8 +92,10 @@ class ReminderTest {
         assertEquals("never turned on", 0, notes.size())
         reminder.set(19 * 60, at(2, 10))
         app.getSharedPreferences("account", 0).edit().clear().commit()
-        reminder.ring(at(2, 19))
-        assertEquals("logged out", 0, notes.size())
+        if (BuildConfig.LOGIN) {
+            reminder.ring(at(2, 19))
+            assertEquals("logged out", 0, notes.size())
+        }
         app.getSharedPreferences("account", 0).edit().putString("name", "Asha").commit()
         notes.setNotificationsEnabled(false)
         reminder.ring(at(3, 19))
@@ -197,7 +199,7 @@ class ReminderCardTest {
 
     @Test fun offeredAfterTheFirstLessonAndChangedBelow() {
         shadowOf(RuntimeEnvironment.getApplication().getSystemService(NotificationManager::class.java)).setNotificationsEnabled(false)
-        rule.onNodeWithText("Bina login ke aage badho").performClick()
+        if (BuildConfig.LOGIN) rule.onNodeWithText("Bina login ke aage badho").performClick()
         rule.onNodeWithText("Bilkul nahi").performScrollTo().performClick()
         rule.onNodeWithText("Pehle app dekho").performScrollTo().performClick()
         assertEquals("not before they have begun", 0, rule.onAllNodesWithText("Roz yaad dila doon?").fetchSemanticsNodes().size)

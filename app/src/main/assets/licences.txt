@@ -1,0 +1,9 @@
+ML Lab includes or uses these open-source works, with thanks:
+
+Pyodide: Mozilla Public License 2.0. Source: https://github.com/pyodide/pyodide
+Python: PSF License. https://docs.python.org/3/license.html
+NumPy, SciPy, scikit-learn, joblib, threadpoolctl: BSD 3-Clause License. Each package carries its full licence text. Sources: https://github.com/numpy/numpy, https://github.com/scipy/scipy, https://github.com/scikit-learn/scikit-learn, https://github.com/joblib/joblib, https://github.com/joblib/threadpoolctl
+AndroidX, Jetpack Compose, Material icons, Kotlin: Apache License 2.0. https://www.apache.org/licenses/LICENSE-2.0
+Baloo 2 font: SIL Open Font License 1.1. https://openfontlicense.org
+
+PyTorch is a trademark of the PyTorch Foundation. The small "torch" in this app is our own, written for learning, and is not made or approved by them.

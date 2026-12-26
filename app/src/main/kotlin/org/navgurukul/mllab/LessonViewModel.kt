@@ -56,7 +56,7 @@ sealed interface Screen {
 class LessonViewModel(private val app: Application) : AndroidViewModel(app), RunnerEvents {
     val account = Account(app)
     val catalog = Catalog.parse(asset("courses.json"), ::asset)
-    val lab = CodeLab(asset("codelab.json"), app.noBackupFilesDir)
+    val lab = CodeLab(asset("codelab.json"), app.noBackupFilesDir, if (BuildConfig.PYTHON_INSIDE) { name -> app.assets.open("codelab/$name") } else null)
     private val saved = app.getSharedPreferences("cells", Context.MODE_PRIVATE)
     private val progress = app.getSharedPreferences("progress", Context.MODE_PRIVATE)
     val own = OwnModels(app.getSharedPreferences("own_model", Context.MODE_PRIVATE))
@@ -136,7 +136,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     }
 
     // Updates. The app looks for one only when the learner taps the button on the home screen.
-    private val updater = Updater(app)
+    private val updater by lazy { Updater(app) }
     /** What the last look found, or null before the first. */
     var updateCheck by mutableStateOf<Updater.Result?>(null)
         private set
@@ -150,6 +150,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
 
     /** Looks for a newer version and, if there is one, downloads it and opens Android's installer. */
     fun checkForUpdate() {
+        if (!BuildConfig.SELF_UPDATE) return // Play updates its version, and forbids any other way
         if (updating) return
         updating = true
         updateFailed = false

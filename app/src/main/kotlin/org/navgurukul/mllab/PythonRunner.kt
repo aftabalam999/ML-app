@@ -125,7 +125,7 @@ class PythonRunner(private val context: Context, private val lab: CodeLab, priva
             val body: InputStream? = when {
                 url.host != HOST -> null
                 url.path == "/runner/$name" -> runCatching { context.assets.open("runner/$name") }.getOrNull()
-                url.path == "/codelab/$name" -> lab.find(name)?.inputStream()
+                url.path == "/codelab/$name" -> lab.open(name)
                 else -> null
             }
             if (body == null) return WebResourceResponse("text/plain", "utf-8", 404, "Not Found", emptyMap(), ByteArrayInputStream(ByteArray(0)))

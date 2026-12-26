@@ -4,3 +4,7 @@ local.properties
 *.apk
 .kotlin/
 .DS_Store
+
+# Signing keys never go into the repo.
+*.keystore
+*.jks

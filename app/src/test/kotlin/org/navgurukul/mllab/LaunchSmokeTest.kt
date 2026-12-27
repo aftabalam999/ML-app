@@ -44,10 +44,7 @@ class LaunchSmokeTest {
     }
 
     @Test fun everyStepOpens() {
-        // No Google client id in a test build, so the login screen offers a way in.
-        rule.onNodeWithText("Google account se login karo").assertIsDisplayed()
-        shot("0-login")
-        rule.onNodeWithText("Bina login ke aage badho").performClick()
+        // Without a Google client id there is no login page: straight in.
         // A newcomer is asked where to start.
         rule.onNodeWithText("Tumhe Python kitna aata hai?").assertIsDisplayed()
         shot("start-1-ask")
@@ -64,8 +61,10 @@ class LaunchSmokeTest {
         rule.onNodeWithText("0 din ki streak").assertIsDisplayed()
         shot("0-home")
         // A test build has no update address, so the button says there is nothing newer.
-        rule.onNodeWithText("Update check karo").performScrollTo().performClick()
-        rule.waitUntil(5_000) { rule.onAllNodesWithText("Tumhare paas sabse naya version hai.").fetchSemanticsNodes().isNotEmpty() }
+        if (BuildConfig.SELF_UPDATE) {
+            rule.onNodeWithText("Update check karo").performScrollTo().performClick()
+            rule.waitUntil(5_000) { rule.onAllNodesWithText("Tumhare paas sabse naya version hai.").fetchSemanticsNodes().isNotEmpty() }
+        }
         assertEquals("badges are hidden until the first one", 0, rule.onAllNodesWithText("Tumhare badges").fetchSemanticsNodes().size)
         // The suggestion above names the track too; the tile comes last.
         rule.onAllNodesWithText("Python").let { it[it.fetchSemanticsNodes().size - 1] }.performScrollTo().performClick()
@@ -115,8 +114,10 @@ class LaunchSmokeTest {
         rule.onNodeWithTag("code-train").performTextInput("# mera code\n")
         shot("4-code")
         rule.onAllNodesWithText("Run").onFirst().performScrollTo().performClick()
-        rule.onNodeWithText("Python download karein?").assertIsDisplayed()
-        rule.onNodeWithText("Baad mein").performClick()
+        if (!BuildConfig.PYTHON_INSIDE) {
+            rule.onNodeWithText("Python download karein?").assertIsDisplayed()
+            rule.onNodeWithText("Baad mein").performClick()
+        }
         rule.onNodeWithText("Karo").performClick()
         rule.onNodeWithText("Ab tumhari baari").assertIsDisplayed()
         shot("5-khud-karo")
@@ -132,7 +133,7 @@ class LaunchSmokeTest {
         }
     }
 
-    private fun letIn() = listOf("Bina login ke aage badho", "Abhi nahi, pehle app dekhna hai").forEach { text ->
+    private fun letIn() = listOf("Abhi nahi, pehle app dekhna hai").forEach { text ->
         rule.onAllNodesWithText(text).let { if (it.fetchSemanticsNodes().isNotEmpty()) it.onFirst().performScrollTo().performClick() }
         rule.waitForIdle()
     }
@@ -152,9 +153,9 @@ class LaunchSmokeTest {
     @Test fun thePhoneLearnsToReadDigits() {
         // Another test may already have been let in.
         letIn()
-        rule.onNodeWithText("Apna model banao").performScrollTo()
+        rule.onNodeWithText("Apna model").performScrollTo()
         shot("own-0-home")
-        rule.onNodeWithText("Phone ko sikhao").performScrollTo().performClick()
+        rule.onNodeWithText("Apna model").performScrollTo().performClick()
         rule.onNodeWithText("Hindi akshar").assertIsDisplayed()
         shot("own-1-list")
         rule.onNodeWithText("Number").performClick()
@@ -216,14 +217,14 @@ class LaunchSmokeTest {
         rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         rule.onNodeWithText("billi, kutta").performScrollTo().assertIsDisplayed()
         rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
-        rule.onNodeWithText("2 model shuru kiye hain").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("2 model shuru").performScrollTo().assertIsDisplayed()
     }
 
     @Test fun repairingABugStartsFromItsBrokenCode() {
         letIn()
-        rule.onNodeWithText("Pehla bug dhoondho").performScrollTo()
+        rule.onNodeWithText("Bug pakdo").performScrollTo()
         shot("bug-0-home")
-        rule.onNodeWithText("Pehla bug dhoondho").performClick()
+        rule.onNodeWithText("Bug pakdo").performClick()
         rule.onNodeWithText("ML KI GALTIYAN").performScrollTo().assertIsDisplayed()
         shot("bug-1-list")
         rule.onNodeWithText("Bill ka total").performScrollTo().performClick()
@@ -236,8 +237,10 @@ class LaunchSmokeTest {
         rule.onNodeWithText("POORA JAWAB").performScrollTo().assertIsDisplayed()
         shot("bug-3-help")
         rule.onAllNodesWithText("Run").onFirst().performScrollTo().performClick()
-        rule.onNodeWithText("Python download karein?").assertIsDisplayed()
-        rule.onNodeWithText("Baad mein").performClick()
+        if (!BuildConfig.PYTHON_INSIDE) {
+            rule.onNodeWithText("Python download karein?").assertIsDisplayed()
+            rule.onNodeWithText("Baad mein").performClick()
+        }
         rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         rule.onNodeWithText("0 / 15").assertIsDisplayed()
     }

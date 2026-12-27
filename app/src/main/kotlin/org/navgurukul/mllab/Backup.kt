@@ -67,7 +67,7 @@ data class Backup(
             fun ints(name: String) = o.optJSONArray(name)?.let { a -> List(a.length()) { a.optInt(it, -1) } }.orEmpty().toSet()
             fun texts(name: String) = o.optJSONObject(name)?.let { m -> m.keys().asSequence().associateWith { m.optString(it) } }.orEmpty()
             val known = badgesFor(catalog).map { it.id }.toSet()
-            val reviewKeys = lessons.values.flatMap { l -> l.quiz.indices.map { "${l.id}/$it" } }.toSet()
+            val reviewKeys = lessons.values.flatMap { l -> l.quiz.indices.map { "${l.id}/$it" } }.toSet() + catalog.decks.flatMap { d -> d.cards.map { "$CARD_KEY${it.id}" } }
             val codeKeys = lessons.values.flatMap { l -> (l.cells + l.challenge.cell).map { "${l.id}/${it.id}" } }.toSet()
             Backup(
                 ints("done").filter { it in lessons }.toSet(),

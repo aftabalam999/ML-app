@@ -2,7 +2,6 @@
 
 An Android app to learn machine learning by seeing it, running it and changing it, in Hinglish.
 
-- **Login** with a Google account, then a choice of two tracks.
 - **A starting path:** before the first lesson the app asks how much Python the learner knows: none (starts with Python),
   some (four questions decide), or well (starts with supervised learning). They can skip it, and change it on the home screen.
 - **Python:** 7 short lessons from the very first line of code (variables, lists and loops, if/else, functions, dictionaries, NumPy).
@@ -21,7 +20,8 @@ An Android app to learn machine learning by seeing it, running it and changing i
 - **Software Engineer:** 16 lessons on turning a model into a product: APIs, databases, caching, Docker, scaling, testing,
   security, and a career map. The code is small Python simulations; the app does not teach JavaScript and says so.
 - **Cards to look up and remember:** 126 interview questions (Hinglish answer, everyday example, an English line to say)
-  and 100 errors (what, why, how to spot, how to fix), with search and a "Yaad hai" mark kept in the backup. They are in
+  and 100 errors (what, why, how to spot, how to fix), with search. A card marked "Yaad hai" comes back after 3, 7, 16
+  and 35 days, as quiz questions do, and five cards count as a day's work for the streak. They are in
   `assets/decks/`; a card's `id` never changes, and `lesson` links the lesson that teaches it (`Deck.kt`, `DeckScreens.kt`).
 - Every lesson has cards with pictures to read (**Padho**), a four-question
   **Quiz** to tap through, editable Python cells with real scikit-learn
@@ -55,8 +55,8 @@ of no login until a feature needs one, so it is written down here. Only the lear
 
 Google login needs a "Web application" OAuth client id from Google Cloud, and an "Android" client for the app's
 package name and signing key (SHA-1) in the same project. Put the web client id in `gradle.properties` as
-`googleClientId=...` (it is not a secret). While it is empty, the login screen says so and offers a way in without
-login, so the app can still be tested. Login with a real Google account has not been tested yet.
+`googleClientId=...` (it is not a secret). While it is empty there is no login page and the app opens straight away
+(`Account.NEEDED`). Login with a real Google account has not been tested yet.
 
 ## Lessons
 
@@ -143,7 +143,7 @@ app uses, and fails if a lesson breaks or an answer in a file is wrong (`--write
 
 ## Updates for installed apps
 
-The app is not on Play yet, so it updates itself. The home screen has one button, "Update check karo". It reads
+The `direct` version updates itself. The home screen has one button, "Update check karo". It reads
 `update.json` from this repo's `main` branch, or from a public mirror if a network blocks that address. If that names a
 newer version, the app downloads the APK from the GitHub release, checks its SHA-256 and that it is this app, and hands it to Android's
 installer, which asks the learner. Code and progress are kept. The app never looks by itself (the owner's choice,
@@ -162,8 +162,8 @@ The script ends by making the mirror show the new version. If it says the mirror
   keystore kept safely outside the repo before the app has many learners.
 - The first time, Android asks the learner to allow ML Lab to install apps.
 - A phone with a version from before 0.3 has no updater: install 0.3 by hand once.
-- **Remove this before a Play release** (`Updater.kt` and `REQUEST_INSTALL_PACKAGES`): Play updates apps itself and
-  does not allow apps to update themselves.
+- **The Play version has none of this** (see "Two versions"): Play updates apps itself and does not allow apps to
+  update themselves.
 
 ## Streak and badges
 
@@ -203,7 +203,7 @@ them after changing a lesson or a picture: the test catches crashes, not words t
 
 Needs JDK 21 and the Android SDK (platform 36).
 
-    ./gradlew testDebugUnitTest assembleRelease
+    ./gradlew testDirectDebugUnitTest assembleDirectRelease
 
 The Python runner is tested in Chromium with the app's own address, headers and file rules (needs Node and Playwright):
 
@@ -233,9 +233,30 @@ The Python runner is tested in Chromium with the app's own address, headers and 
 | `CodeLab.kt` | One-time download: goes on by itself when a weak network breaks, resumes, checks SHA-256 |
 | `LessonScreen.kt`, `HouseChart.kt`, `CodeCell.kt` | Screens |
 
-## Before a Play release
+## Before a release
 
-- Deliver Python through a Play on-demand asset pack instead of the CDN (`CodeLab.kt`).
-- Choose the final application id and a real signing key (the prototype uses the debug key).
+`tools/check_all.sh` runs every lesson, bug and the small PyTorch in the app's Python (about half a minute). `tools/release.sh`
+and `tools/play_build.sh` start with it and stop if anything fails. Once the app is on Play, run `tools/release.sh` with
+`PLAY_PAGE=<its address>`: phones with the GitHub version then show how to move without losing progress.
+
+## Two versions
+
+| | `direct` (from GitHub) | `play` (from Google Play) |
+|---|---|---|
+| Login | Google login, if a client id is set | none |
+| Updates | "Update check karo" (`Updater.kt`) | by Play |
+| Python | downloaded once (35 MB) | inside the app (`fetchPython` in `app/build.gradle.kts`) |
+| Internet permission | yes | **no** |
+| Signed with | this Mac's debug key; must never change | an upload key, then Google's |
+
+The differences are `BuildConfig.LOGIN`, `SELF_UPDATE` and `PYTHON_INSIDE`, and the folders `app/src/direct` and `app/src/play`.
+`PlayVersionTest` keeps the promises made on Play.
+
+    ./gradlew testDirectDebugUnitTest assembleDirectRelease
+    ./gradlew testPlayDebugUnitTest bundlePlayRelease
+
+`tools/play_build.sh` tests the Play version and builds the signed bundle to upload. The upload key stays outside the repo
+(`~/keys/ml-lab`) and its password in the Mac's Keychain. If it is lost, Google can replace it: Play Console, App signing,
+"Request upload key reset". The listing, pictures and form answers are in `store/`.
 
 Font: Baloo 2, SIL Open Font License (`docs/Baloo2-OFL.txt`).

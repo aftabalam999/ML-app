@@ -100,7 +100,7 @@ fun BadgesScreen(vm: LessonViewModel) {
         TopBar("Tumhare badges", { vm.back() })
         Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).navigationBarsPadding().padding(16.dp), Arrangement.spacedBy(16.dp)) {
             val stats = listOf(
-                "${work.done.size} / ${vm.catalog.lessons.size}" to "Lessons poore", "${work.fullQuizzes}" to "Quiz mein sab sahi",
+                "${vm.catalog.tracks.sumOf(vm::finished)} / ${vm.catalog.lessons.size}" to "Lessons poore", "${work.fullQuizzes}" to "Quiz mein sab sahi",
                 "${streak.best} din" to "Sabse lambi streak", "${mine.size}" to "Badges mile",
             )
             stats.chunked(2).forEach { pair ->
@@ -139,7 +139,7 @@ fun StreakCard(streak: Streak) =
                     when {
                         streak.doneToday -> "Aaj ka kaam ho gaya. Kal phir milte hain!"
                         streak.current > 0 -> "Aaj baaki hai: ek quiz, challenge ya revision karo, warna streak toot jaayegi."
-                        else -> "Aaj baaki hai: ek quiz ya challenge se streak shuru karo."
+                        else -> "Aaj baaki hai: ek quiz, challenge ya $CARDS_A_DAY cards se streak shuru karo."
                     },
                     color = Color.White, style = MaterialTheme.typography.bodyMedium,
                 )

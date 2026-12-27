@@ -29,19 +29,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** The way in, on the home screen. */
-@Composable
-fun BugCard(vm: LessonViewModel) {
-    val all = vm.catalog.bugs.sumOf { it.bugs.size }
-    Panel {
-        Label("Debugging", Ink.accent)
-        Text("Bug pakdo", style = MaterialTheme.typography.titleLarge)
-        Text("Code likha hua hai, par us mein ek galti chhupi hai. Dhoondho, theek karo, chalao.", color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
-        if (vm.bugsFixed > 0) Text("${vm.bugsFixed} / $all bug theek kiye", color = Ink.accent, style = MaterialTheme.typography.titleMedium)
-        SideButton(if (vm.bugsFixed == 0) "Pehla bug dhoondho" else "Aur bug dhoondho", onClick = vm::showBugs)
-    }
-}
-
 private fun kindOf(bug: Bug) = if (bug.wrong) "Chalta hai, jawab galat" else "Error aata hai"
 
 @Composable

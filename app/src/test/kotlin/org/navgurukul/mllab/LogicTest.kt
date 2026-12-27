@@ -229,8 +229,8 @@ class LogicTest {
         assertEquals(listOf("u/a" to 0L, "u/a" to 70_000L, "u/b" to 0L), asked)
         lab.download({}, { true })
         assertEquals(3, asked.size)
-        assertTrue(lab.find("a")!!.readBytes().contentEquals(a))
-        assertEquals(null, lab.find("../b"))
+        assertTrue(lab.open("a")!!.readBytes().contentEquals(a))
+        assertEquals(null, lab.open("../b"))
     }
 
     @Test fun aWeakNetworkNeedsNoSecondTap() {

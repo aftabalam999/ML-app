@@ -299,7 +299,7 @@
     {
       "id": "hello",
       "title": "1. Pehla code chalao",
-      "text": "Run dabao aur neeche Output dekho. Pehli baar app Python download karega: sirf ek baar, internet chahiye. Phir Asha ki jagah apna naam likh kar dobara Run karo.",
+      "text": "Run dabao aur neeche Output dekho. Phir Asha ki jagah apna naam likh kar dobara Run karo.",
       "code": "print(\"Namaste\")\nprint(\"Mera naam Asha hai\")"
     },
     {

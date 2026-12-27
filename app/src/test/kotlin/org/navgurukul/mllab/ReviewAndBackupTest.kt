@@ -62,6 +62,22 @@ class ReviewAndBackupTest {
         assertEquals(Screen.Home, later.screen)
     }
 
+    @Test fun yesterdaysMistakesAreNotLostBehindAPile() {
+        val vm = start()
+        vm.catalog.lessons.take(5).forEach { vm.open(it); play(vm, 4) }
+        now += 9 * dayMs
+        vm.refreshDay()
+        vm.open(vm.catalog.lessons[6])
+        play(vm, 2)
+        now += dayMs
+        vm.refreshDay()
+        assertTrue("a pile is waiting", vm.due.size > 2 * Review.SITTING)
+        vm.startRevision()
+        assertEquals(Review.SITTING, vm.revisionItems.size)
+        assertEquals("both mistakes, first", listOf(vm.lesson, vm.lesson), vm.revisionItems.take(2).map { it.lesson })
+        assertTrue("and the longest waiting after them", vm.revisionItems.drop(2).none { it.lesson == vm.lesson })
+    }
+
     @Test fun quizzesFromBeforeRevisionAreAskedToo() {
         app.getSharedPreferences("progress", 0).edit().putInt("quiz/1", 2).putInt("quiz/101", 4).putInt("quiz/102", 4).commit()
         val vm = LessonViewModel(app)

@@ -70,6 +70,26 @@ class RewardsTest {
         assertEquals("kept after a restart", vm.earned, LessonViewModel(app).earned)
     }
 
+    @Test fun whoNeverNeededTheFirstCodeStillGetsThePythonBadge() {
+        val vm0 = LessonViewModel(app)
+        val python = vm0.catalog.tracks[0]
+        val rest = python.lessons.filter { it.slug != "py-start" }
+        fun with(done: List<Lesson>) = prefs().edit().clear().putStringSet("done", done.map { "${it.id}" }.toSet()).commit().let { LessonViewModel(app) }
+        with(rest).let { vm ->
+            assertTrue("track-python" in vm.earned)
+            assertEquals("7 / 7", 7, vm.finished(python))
+        }
+        with(rest.drop(1)).let { vm ->
+            assertTrue("track-python" !in vm.earned)
+            assertEquals("really missing ones still show", 5, vm.finished(python))
+        }
+        assertEquals("only that lesson is forgiven", 6, with(python.lessons.dropLast(1)).finished(python))
+        with(vm0.catalog.lessons.filter { it.slug != "py-start" }).let { vm ->
+            assertNull(vm.suggested)
+            assertTrue("the champion too", "all" in vm.earned)
+        }
+    }
+
     @Test fun earlierWorkCountsAndSectionsGiveBadges() {
         val catalog = Catalog.parse(File("src/main/assets/courses.json").readText()) { File("src/main/assets/$it").readText() }
         val badges = badgesFor(catalog)

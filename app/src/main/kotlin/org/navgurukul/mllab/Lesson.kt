@@ -99,6 +99,15 @@ class Catalog(val tracks: List<Track>, val bugs: List<BugGroup> = emptyList(), v
     val solvable = lessons + bugs.flatMap { g -> g.bugs.map { it.lesson } }
     fun trackOf(lesson: Lesson) = tracks.first { lesson in it.lessons }
 
+    /**
+     * How many of [lessons] are behind a learner who has [done] these. "Pehla code" came later than the rest of its track:
+     * when it is the only one missing, a learner who can do the others does not need it.
+     */
+    fun finished(lessons: List<Lesson>, done: Set<Int>): Int {
+        val missing = lessons.filter { it.id !in done }
+        return lessons.size - if (missing.size == 1 && missing[0].slug == "py-start" && lessons.size > 1) 0 else missing.size
+    }
+
     /** The next lesson of the same track, or null after the last one. */
     fun after(lesson: Lesson): Lesson? = trackOf(lesson).lessons.let { it.getOrNull(it.indexOf(lesson) + 1) }
 

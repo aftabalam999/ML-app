@@ -123,7 +123,7 @@ fun LessonScreen(vm: LessonViewModel) {
                             vm.newStreak?.let { NewStreakCard(it) }
                             val next = vm.next
                             if (next != null) MainButton("Agla lesson: ${next.title}") { vm.open(next) }
-                            else if (!vm.trackDone) MainButton("Baaki lessons dekho") { vm.back() }
+                            else if (!vm.trackDone) MainButton("Baaki lessons dekho") { vm.show(vm.catalog.trackOf(vm.lesson)) }
                             else {
                                 Text("${vm.catalog.trackOf(vm.lesson).title} poora hua!", style = MaterialTheme.typography.titleLarge)
                                 val onwards = vm.suggested

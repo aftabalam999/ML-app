@@ -11,14 +11,14 @@ import java.security.MessageDigest
 data class LabFile(val name: String, val size: Long, val sha256: String)
 
 /**
- * Python + scikit-learn, downloaded once and kept on the phone.
- * The prototype fetches from Pyodide's public CDN; the Play version must use an on-demand asset pack (see README).
+ * Python + scikit-learn. The version from GitHub downloads it once from Pyodide's public CDN and keeps it on the phone;
+ * the Play version has it inside ([bundled] opens a file of it) and never downloads.
  */
 class CodeLab(
-    manifestJson: String, root: File,
+    manifestJson: String, root: File, private val bundled: ((name: String) -> InputStream)? = null,
     /** Waits so many milliseconds. Replaced in tests. */
     private val sleep: (Long) -> Unit = Thread::sleep,
-    private val open: (url: String, from: Long) -> Response = ::httpOpen,
+    private val connect: (url: String, from: Long) -> Response = ::httpOpen,
 ) {
     /** [resumed] is true when the server honoured the offset, false when it sends the file from the start. */
     class Response(val body: InputStream, val resumed: Boolean)
@@ -31,11 +31,11 @@ class CodeLab(
     private val dir = File(root, "codelab/${manifest.getString("version")}")
 
     val totalBytes = files.sumOf { it.size }
-    val downloadedBytes get() = files.sumOf { f -> file(f).takeIf { it.exists() }?.length() ?: part(f).length() }
-    val isReady get() = files.all { file(it).length() == it.size }
+    val downloadedBytes get() = if (bundled != null) totalBytes else files.sumOf { f -> file(f).takeIf { it.exists() }?.length() ?: part(f).length() }
+    val isReady get() = bundled != null || files.all { file(it).length() == it.size }
 
-    /** The file for a name in the manifest, or null: nothing else in the folder is ever served. */
-    fun find(name: String): File? = files.find { it.name == name }?.let(::file)?.takeIf { it.exists() }
+    /** Opens the file for a name in the manifest, or null: nothing else in the folder is ever served. */
+    fun open(name: String): InputStream? = files.find { it.name == name }?.let { f -> if (bundled != null) bundled.invoke(f.name) else file(f).takeIf { it.exists() }?.inputStream() }
 
     private fun file(f: LabFile) = File(dir, f.name)
     private fun part(f: LabFile) = File(dir, f.name + ".part")
@@ -82,7 +82,7 @@ class CodeLab(
     }
 
     private fun fetch(f: LabFile, part: File, onProgress: (Long) -> Unit, keepGoing: () -> Boolean) {
-        val response = open(baseUrl + f.name, part.length())
+        val response = connect(baseUrl + f.name, part.length())
         response.body.use { input ->
             java.io.FileOutputStream(part, response.resumed).use { out ->
                 val before = downloadedBytes

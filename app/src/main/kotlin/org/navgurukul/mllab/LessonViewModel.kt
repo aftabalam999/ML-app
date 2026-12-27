@@ -56,7 +56,7 @@ sealed interface Screen {
 class LessonViewModel(private val app: Application) : AndroidViewModel(app), RunnerEvents {
     val account = Account(app)
     val catalog = Catalog.parse(asset("courses.json"), ::asset)
-    val lab = CodeLab(asset("codelab.json"), app.noBackupFilesDir)
+    val lab = CodeLab(asset("codelab.json"), app.noBackupFilesDir, if (BuildConfig.PYTHON_INSIDE) { name -> app.assets.open("codelab/$name") } else null)
     private val saved = app.getSharedPreferences("cells", Context.MODE_PRIVATE)
     private val progress = app.getSharedPreferences("progress", Context.MODE_PRIVATE)
     val own = OwnModels(app.getSharedPreferences("own_model", Context.MODE_PRIVATE))
@@ -71,10 +71,29 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     /** Ids of lessons whose challenge was solved. */
     var done by mutableStateOf(progress.getStringSet("done", emptySet())!!.mapNotNull { it.toIntOrNull() }.toSet())
         private set
-    /** Ids of the deck cards the learner knows. */
+    fun finished(track: Track) = catalog.finished(track.lessons, done)
+    /** Ids of the deck cards the learner once knew. Like quiz questions they come back after some days: see [isKnown]. */
     var known by mutableStateOf(progress.getStringSet("known", emptySet())!!.mapNotNull { it.toIntOrNull() }.toSet())
         private set
-    fun know(card: DeckCard, yes: Boolean) = keepKnown(if (yes) known + card.id else known - card.id)
+    fun isKnown(card: DeckCard) = card.id in known && reviews[cardKey(card.id)]?.isDue(today) != true
+    /** Cards the learner knew that are waiting for another look. */
+    fun isAgain(card: DeckCard) = card.id in known && !isKnown(card)
+    fun again(deck: Deck) = deck.cards.count(::isAgain)
+
+    fun know(card: DeckCard, yes: Boolean) {
+        remember(cardKey(card.id), yes)
+        keepKnown(if (yes) known + card.id else known - card.id)
+        if (!yes) return
+        // A handful of cards is a day's work, like a quiz.
+        val before = progress.getString("cards", "")!!.split(' ').takeIf { it.first() == "$today" }?.drop(1).orEmpty().toSet()
+        val seen = before + "${card.id}"
+        progress.edit().putString("cards", (listOf("$today") + seen).joinToString(" ")).apply()
+        cardsToday = seen.size
+        if (seen.size == CARDS_A_DAY) countToday()
+    }
+    /** Different cards marked as known today. */
+    var cardsToday by mutableIntStateOf(progress.getString("cards", "")!!.split(' ').let { if (it.first() == "${dayOf(System.currentTimeMillis())}") it.size - 1 else 0 })
+        private set
     private fun keepKnown(ids: Set<Int>) {
         known = ids
         progress.edit().putStringSet("known", ids.map { it.toString() }.toSet()).apply()
@@ -136,7 +155,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     }
 
     // Updates. The app looks for one only when the learner taps the button on the home screen.
-    private val updater = Updater(app)
+    private val updater by lazy { Updater(app) }
     /** What the last look found, or null before the first. */
     var updateCheck by mutableStateOf<Updater.Result?>(null)
         private set
@@ -150,6 +169,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
 
     /** Looks for a newer version and, if there is one, downloads it and opens Android's installer. */
     fun checkForUpdate() {
+        if (!BuildConfig.SELF_UPDATE) return // Play updates its version, and forbids any other way
         if (updating) return
         updating = true
         updateFailed = false
@@ -205,7 +225,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     fun createTable(name: String, x: String, y: String, rows: List<Entry> = emptyList()) { tables.create(name, x, y, rows, clock())?.let { openTable(it.id) } }
     fun openSample(sample: OwnTable) = tables.copyOf(sample)?.let { openTable(it.id) } ?: createTable(sample.name, sample.xName, sample.yName, sample.rows)
     fun show(track: Track) { screen = Screen.Lessons(track) }
-    fun show(deck: Deck) { screen = Screen.Cards(deck) }
+    fun show(deck: Deck) { newStreak = null; screen = Screen.Cards(deck) }
 
     /** One step back. False on the first screen, where the phone's back button should close the app. */
     fun back(): Boolean {
@@ -226,7 +246,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     private var cardsBehind: Screen.Cards? = null
 
     fun open(lesson: Lesson) {
-        cardsBehind = screen as? Screen.Cards ?: cardsBehind.takeIf { screen == Screen.LessonOpen }
+        cardsBehind = screen as? Screen.Cards // going on to the next lesson leaves the cards behind
         if (runningCell != null) stop()
         finish()
         waiting = null
@@ -235,8 +255,11 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         this.lesson = lesson
         quiz = QuizRun(lesson.quiz)
         step = if (lesson.id in done) null else progress.getString("step/${lesson.id}", null)
-        last = lesson.id
-        progress.edit().putInt("last", lesson.id).apply()
+        // A lesson looked up from a card does not move the learner's place in their own track.
+        if (cardsBehind == null) {
+            last = lesson.id
+            progress.edit().putInt("last", lesson.id).apply()
+        }
         results.clear()
         newStreak = null
         challengeCorrect = null
@@ -347,8 +370,11 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     }
 
     fun startRevision() {
-        // The longest waiting first; those due on the same day in a new order each time.
-        revisionItems = due.shuffled().sortedBy { reviews.getValue(it.key).due }.take(Review.SITTING)
+        // What went wrong last time first, as promised for the next day, but it may fill only half the sitting. Then the
+        // longest waiting; those due on the same day in a new order each time.
+        val waiting = due.shuffled().sortedBy { reviews.getValue(it.key).due }
+        val wrong = waiting.filter { reviews.getValue(it.key).box == 0 }.sortedByDescending { reviews.getValue(it.key).due }.take(Review.SITTING / 2)
+        revisionItems = (wrong + (waiting - wrong.toSet())).take(Review.SITTING)
         if (revisionItems.isEmpty()) return
         revision = QuizRun(revisionItems.map { it.question })
         newStreak = null
@@ -404,6 +430,10 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
 
     /** Questions of quizzes finished before revision existed, or whose record is missing, wait from today. */
     private fun startReviews() {
+        // Cards marked before version 0.24, when none came back yet. Spread over two weeks, not all on one day.
+        val old = known.sorted().map(::cardKey).filter { it !in reviews }.withIndex().associate { (i, key) -> key to Review(1, today + Review.WAIT[1] + i % 14) }
+        if (old.isNotEmpty()) progress.edit().apply { old.forEach { (key, review) -> putString("review/$key", "$review") } }.apply()
+        reviews.putAll(old)
         val missing = catalog.tracks.flatMap { it.lessons }.filter { it.id in quizBest }.flatMap { l -> l.quiz.indices.map { "${l.id}/$it" } }.filter { it !in reviews }
         if (missing.isEmpty()) return
         progress.edit().apply { missing.forEach { putString("review/$it", Review(0, today).toString()) } }.apply()
@@ -437,7 +467,11 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     }
 
     /** Called when the app comes back to the screen: it may be another day by now. */
-    fun refreshDay() { today = dayOf(clock()) }
+    fun refreshDay() {
+        val now = dayOf(clock())
+        if (now != today) { cardsToday = 0; newStreak = null }
+        today = now
+    }
 
     // The daily reminder (Reminder.kt).
     val reminder = Reminder(app)
@@ -699,6 +733,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     private companion object {
         /** Lesson id and place in its quiz: **, index 0, == and return. School maths alone answers none of them. */
         val CHECK = listOf(1 to 1, 2 to 0, 3 to 0, 4 to 1)
+        fun cardKey(id: Int) = "$CARD_KEY$id"
         val START = Line(0.0, 10.0)
         val FIRST = Line(0.02, 20.0)
         val NO_POINTS = Points(listOf(0.0, 1.0), listOf(0.0, 1.0))

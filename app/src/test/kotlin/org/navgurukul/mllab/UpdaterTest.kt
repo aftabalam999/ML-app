@@ -36,7 +36,7 @@ class UpdaterTest {
         assertEquals("9.9", with { if (it == "a") throw IOException("blocked") else json(4) }.found()!!.versionName)
         assertEquals("9.9", with { if (it == "a") "<html>sign in to the Wi-Fi</html>" else json(4) }.found()!!.versionName)
         asked.clear()
-        assertEquals(Updater.Result.UpToDate, with { json(3) }.check())
+        assertEquals(Updater.Result.UpToDate(), with { json(3) }.check())
         assertEquals("the first answer is enough", listOf("a"), asked)
         assertEquals(Updater.Result.Unreachable, with { throw IOException("offline") }.check())
     }
@@ -55,6 +55,13 @@ class UpdaterTest {
         assertEquals("Naye lessons", updater(json(4)).found()!!.notes)
         assertNull(updater(json(3)).found())
         assertNull(updater(json(2)).found())
+    }
+
+    @Test fun tellsLearnersWhenTheAppIsOnPlay() {
+        fun with(play: String) = updater(json(3).dropLast(1) + ""","play":"$play"}""").check()
+        val page = "https://play.google.com/store/apps/details?id=org.navgurukul.mllab"
+        assertEquals(Updater.Result.UpToDate(page), with(page))
+        for (other in listOf("", "http://play.google.com/store/apps/details?id=x", "https://evil.example/store", "intent://x")) assertEquals(other, Updater.Result.UpToDate(), with(other))
     }
 
     @Test fun ignoresWhatItCannotTrust() {

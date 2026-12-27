@@ -25,6 +25,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -44,6 +45,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
@@ -62,7 +64,7 @@ fun LoginScreen(vm: LessonViewModel) {
         }
         Dotty(Modifier.fillMaxWidth().background(Ink.page).height(220.dp).padding(top = 12.dp))
         Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(24.dp), Arrangement.spacedBy(14.dp)) {
-            MainButton("Google account se login karo", vm.account.canSignIn && !busy, Ink.text) {
+            MainButton("Google account se login karo", !busy, Ink.text) {
                 busy = true
                 problem = null
                 scope.launch {
@@ -72,10 +74,6 @@ fun LoginScreen(vm: LessonViewModel) {
                 }
             }
             problem?.let { Text(it, Modifier.clip(RoundedCornerShape(16.dp)).background(Ink.missSoft).padding(12.dp), color = Ink.miss, style = MaterialTheme.typography.bodyLarge) }
-            if (!vm.account.canSignIn) {
-                Text("Is test build mein Google login abhi set nahi hua hai.", color = Color.White, style = MaterialTheme.typography.bodyLarge)
-                MainButton("Bina login ke aage badho", color = Ink.text) { vm.account.enterWithoutLogin(); vm.enter() }
-            }
             Text("Login sirf tumhara naam jaanne ke liye hai. Tumhara code aur jawab isi phone mein rehte hain.", color = Color.White, style = MaterialTheme.typography.bodyMedium)
         }
     }
@@ -111,23 +109,51 @@ fun HomeScreen(vm: LessonViewModel) {
             Text("Badhai ho! Saare lessons poore ho gaye.", style = MaterialTheme.typography.titleLarge)
         }
         RevisionCard(vm)
-        OwnModelCard(vm)
-        TablesCard(vm)
-        BugCard(vm)
+        Tools(vm)
         Text("Kya padhna hai?", style = MaterialTheme.typography.titleMedium)
         vm.catalog.tracks.chunked(if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.3f) 1 else 2).forEach { pair ->
             Row(Modifier.height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp)) { pair.forEach { TrackTile(vm, it, Modifier.weight(1f)) } }
         }
-        vm.catalog.decks.forEach { DeckPanel(vm, it) }
+        Text("Settings", style = MaterialTheme.typography.titleMedium)
         ReminderPanel(vm)
         BackupPanel(vm)
         UpdatePanel(vm)
         Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
             About()
-            if (BuildConfig.LOGIN) TextButton({ scope.launch { vm.account.signOut(context); vm.leave() } }) { Text("Logout") }
+            if (Account.NEEDED) TextButton({ scope.launch { vm.account.signOut(context); vm.leave() } }) { Text("Logout") }
         }
     }
 }
+
+/** Everything that is not a lesson, in small tiles: near the top, as below the tracks nobody would find it. */
+@Composable
+private fun Tools(vm: LessonViewModel) {
+    val decks = vm.catalog.decks.map { deck ->
+        val again = vm.again(deck)
+        Tool(deck.title, if (deck.id == "errors") "warning" else "parrot", if (again > 0) "$again dobara dekho" else "${deck.cards.count(vm::isKnown)} / ${deck.cards.size} yaad", if (deck.id == "errors") Ink.miss else Ink.violet) { vm.show(deck) }
+    }
+    val tables = vm.tables.all.size
+    val models = vm.own.all.values.count { it.examples.isNotEmpty() }
+    val tools = decks + listOf(
+        Tool("Apna data", "chart", if (tables == 0) "Apne numbers par model" else if (tables == 1) "1 table" else "$tables tables", Color(0xFF0F7F86), vm::showTables),
+        Tool("Apna model", "hammer", if (models == 0) "Likhkar phone ko sikhao" else "$models model shuru", Ink.brand, vm::showOwn),
+        Tool("Bug pakdo", "search", if (vm.bugsFixed == 0) "Toota code theek karo" else "${vm.bugsFixed} / ${vm.catalog.bugs.sumOf { it.bugs.size }} theek", Ink.accent, vm::showBugs),
+    )
+    Text("Khud karke seekho", style = MaterialTheme.typography.titleMedium)
+    tools.chunked(if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.3f) 1 else 2).forEach { pair ->
+        Row(Modifier.height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp)) { pair.forEach { ToolTile(it, Modifier.weight(1f)) } }
+    }
+}
+
+private class Tool(val title: String, val icon: String, val status: String, val color: Color, val open: () -> Unit)
+
+@Composable
+private fun ToolTile(tool: Tool, modifier: Modifier) =
+    Column(modifier.fillMaxHeight().raised(22.dp).clip(RoundedCornerShape(22.dp)).background(Ink.card).clickable(role = Role.Button, onClick = tool.open).padding(14.dp), Arrangement.spacedBy(4.dp)) {
+        PICTURES[tool.icon]?.let { Icon(it, null, Modifier.size(28.dp), tint = tool.color) }
+        Text(tool.title, style = MaterialTheme.typography.titleMedium)
+        Text(tool.status, color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
+    }
 
 private class Tile(val color: Color, val edge: Color, val mascot: Color)
 
@@ -147,7 +173,7 @@ private fun TrackTile(vm: LessonViewModel, track: Track, modifier: Modifier) {
         Column(Modifier.padding(start = 16.dp, end = 12.dp, top = 16.dp, bottom = 100.dp), Arrangement.spacedBy(8.dp)) {
             // "Reinforcement" has to fit half a small phone in one piece.
             Text(track.title, color = Color.White, style = MaterialTheme.typography.titleLarge.copy(fontSize = if (track.title.split(' ').any { it.length > 11 }) 18.sp else 22.sp))
-            Chip("${track.lessons.count { it.id in vm.done }} / ${track.lessons.size} lessons")
+            Chip("${vm.finished(track)} / ${track.lessons.size} lessons")
         }
     }
 }
@@ -173,14 +199,33 @@ private fun UpdatePanel(vm: LessonViewModel) = Panel(padding = 16.dp) {
         val message = when {
             vm.updateFailed -> "Update nahi ho paya. Internet check karke dobara dabao."
             found == Updater.Result.Unreachable -> "Check nahi ho paya. Internet check karke dobara dabao."
-            found == Updater.Result.UpToDate -> "Tumhare paas sabse naya version hai."
+            found is Updater.Result.UpToDate -> "Tumhare paas sabse naya version hai."
             newer != null -> "Phone pooche toh Update dabao. Tumhara code aur progress waise hi rahenge."
             else -> null
         }
         if (message != null) Text(message, color = if (failed) Ink.miss else Ink.soft, style = MaterialTheme.typography.bodyMedium)
     }
+    (found as? Updater.Result.UpToDate)?.play?.takeIf { it.isNotEmpty() }?.let { MoveToPlay(it) }
     OutlinedButton(vm::checkForUpdate, Modifier.fillMaxWidth().heightIn(min = 48.dp), enabled = !vm.updating, colors = ButtonDefaults.outlinedButtonColors(contentColor = Ink.brand)) {
         Text(if (vm.updating && newer == null) "Dekh raha hai..." else if (newer != null) "Update karo" else "Update check karo")
+    }
+}
+
+/**
+ * Google signs the Play version with its own key, so Android cannot put it over this one: the learner has to remove this
+ * app, and with it their work, unless they saved it first. Shown once update.json names the app's page on Play.
+ */
+@Composable
+private fun MoveToPlay(page: String) {
+    val context = LocalContext.current
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Ink.accentSoft).padding(14.dp), Arrangement.spacedBy(8.dp)) {
+        Text("ML Lab ab Play Store par hai", style = MaterialTheme.typography.titleMedium)
+        Text("App hatate hi yeh steps bhi chale jaayenge: pehle inka screenshot le lo.", style = MaterialTheme.typography.bodyLarge)
+        listOf(
+            "Upar \"File mein save karo\" dabao. Iske bina progress chali jaayegi.", "Yeh app phone se hatao.", "Play Store se ML Lab install karo aur kholo.",
+            "\"Abhi nahi, pehle app dekhna hai\" dabao, phir neeche Settings mein \"File se wapas laao\".",
+        ).forEachIndexed { i, step -> Text("${i + 1}. $step", style = MaterialTheme.typography.bodyLarge) }
+        SideButton("Play Store par dekho") { runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(page))) } }
     }
 }
 
@@ -188,11 +233,11 @@ private fun UpdatePanel(vm: LessonViewModel) = Panel(padding = 16.dp) {
 fun LessonsScreen(vm: LessonViewModel, track: Track) {
     val here = track.lessons.firstOrNull(vm::isOpen)
     Column(Modifier.fillMaxSize().background(Ink.page).statusBarsPadding()) {
-        TopBar(track.title, { vm.back() }) { Chip("${track.lessons.count { it.id in vm.done }} / ${track.lessons.size}") }
+        TopBar(track.title, { vm.back() }) { Chip("${vm.finished(track)} / ${track.lessons.size}") }
         Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).navigationBarsPadding().padding(16.dp), Arrangement.spacedBy(16.dp)) {
             Panel(color = Ink.brand, raised = false) {
                 Text(track.text, color = Color.White, style = MaterialTheme.typography.bodyLarge)
-                Progress(track.lessons.count { it.id in vm.done }.toFloat() / track.lessons.size, Color.White, Ink.brandDeep)
+                Progress(vm.finished(track).toFloat() / track.lessons.size, Color.White, Ink.brandDeep)
             }
             var number = 0
             track.sections.forEachIndexed { s, section ->

@@ -3,6 +3,11 @@ package org.navgurukul.mllab
 import org.json.JSONArray
 import org.json.JSONObject
 
+/** So many different cards marked as known make a day's work, as one quiz does. */
+const val CARDS_A_DAY = 5
+/** Before a card's id, where its next look is kept among the quiz questions' (Review.kt). */
+const val CARD_KEY = "card/"
+
 /** A question or an error to look up and remember. [id] never changes: what the learner knows is kept under it. */
 data class DeckCard(
     val id: Int, val title: String, val icon: String, val lines: List<Pair<String, String>>, val code: String?,

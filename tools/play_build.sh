@@ -11,6 +11,7 @@ export PLAY_KEYSTORE_PASSWORD="${PLAY_KEYSTORE_PASSWORD:-$(security find-generic
 export PLAY_KEY_PASSWORD="${PLAY_KEY_PASSWORD:-$PLAY_KEYSTORE_PASSWORD}"
 name=$(grep '^appVersionName=' gradle.properties | cut -d= -f2)
 
+tools/check_all.sh
 ./gradlew testPlayDebugUnitTest lintPlayRelease bundlePlayRelease --no-configuration-cache --console=plain -q
 aab="app/build/ML-Lab-$name-play.aab"
 cp app/build/outputs/bundle/playRelease/app-play-release.aab "$aab"

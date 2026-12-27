@@ -14,7 +14,7 @@ import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
 
 /** A newer version of the app, as described by update.json in the repo. */
-data class Update(val versionCode: Int, val versionName: String, val apk: String, val sha256: String, val size: Long, val notes: String)
+data class Update(val versionCode: Int, val versionName: String, val apk: String, val sha256: String, val size: Long, val notes: String, val play: String = "")
 
 /**
  * Updates for an app installed from an APK file, not from Play: when the phone is online the app reads update.json,
@@ -40,7 +40,8 @@ class Updater(
     /** What a look for updates found. */
     sealed interface Result {
         data class Newer(val update: Update) : Result
-        data object UpToDate : Result
+        /** [play] is the app's page on Google Play, once there is one and the learner should move there. */
+        data class UpToDate(val play: String = "") : Result
         /** No address gave a readable update.json: no internet, or the network blocks them. */
         data object Unreachable : Result
     }
@@ -68,10 +69,10 @@ class Updater(
 
     /** Blocking. Asks the first address, and the others if it fails or is slow. */
     fun check(): Result {
-        val update = ask() ?: return if (urls.isEmpty()) Result.UpToDate else Result.Unreachable
+        val update = ask() ?: return if (urls.isEmpty()) Result.UpToDate() else Result.Unreachable
         if (update.versionCode > current) return Result.Newer(update)
         file.delete() // an old download is of no use now
-        return Result.UpToDate
+        return Result.UpToDate(update.play)
     }
 
     /** Blocking. Downloads the APK and returns it only if its SHA-256 matches update.json and it is this app. */
@@ -114,7 +115,8 @@ class Updater(
         /** Null unless every field is there and the APK comes over https. */
         fun parse(json: String): Update? = runCatching {
             val o = JSONObject(json)
-            Update(o.getInt("versionCode"), o.getString("versionName"), o.getString("apk"), o.getString("sha256"), o.getLong("size"), o.optString("notes"))
+            Update(o.getInt("versionCode"), o.getString("versionName"), o.getString("apk"), o.getString("sha256"), o.getLong("size"), o.optString("notes"),
+                o.optString("play").takeIf { it.startsWith("https://play.google.com/store/apps/details?id=") }.orEmpty())
         }.getOrNull()?.takeIf { it.apk.startsWith("https://") && it.sha256.length == 64 && it.size > 0 }
 
         /** update.json is a few hundred bytes; whatever is far longer is something else. */

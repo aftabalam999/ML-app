@@ -19,6 +19,7 @@ name=$(grep '^appVersionName=' gradle.properties | cut -d= -f2)
 repo=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
 if gh release view "v$code" >/dev/null 2>&1; then echo "Version $code is already released. Raise appVersionCode."; exit 1; fi
 
+tools/check_all.sh
 ./gradlew testDirectDebugUnitTest assembleDirectRelease lintDirectRelease --console=plain -q
 apk="app/build/ML-Lab-$name.apk"
 cp app/build/outputs/apk/direct/release/app-direct-release.apk "$apk"
@@ -34,6 +35,9 @@ import hashlib, json, os, sys
 code, name, url, apk = sys.argv[1:]
 data = open(apk, "rb").read()
 update = {"versionCode": int(code), "versionName": name, "apk": url, "sha256": hashlib.sha256(data).hexdigest(), "size": len(data), "notes": os.environ["NOTES"]}
+# Set PLAY_PAGE to the app's address on Google Play once it is there: the app then tells learners how to move.
+play = os.environ.get("PLAY_PAGE") or json.load(open("update.json")).get("play")  # once set, it stays
+if play: update["play"] = play
 open("update.json", "w").write(json.dumps(update, indent=2, ensure_ascii=False) + "\n")
 PY
 git add update.json

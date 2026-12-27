@@ -64,17 +64,6 @@ import kotlin.math.pow
 
 private val teal = Color(0xFF0F7F86)
 
-/** The way in, on the home screen. */
-@Composable
-fun TablesCard(vm: LessonViewModel) = Panel {
-    val count = vm.tables.all.size
-    Label("Asli duniya", teal)
-    Text("Apna data", style = MaterialTheme.typography.titleLarge)
-    Text("Dukaan ki bikri, marks, kharcha: apne numbers likho, graph dekho, aur model se andaza lagwao.", color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
-    if (count > 0) Text(if (count == 1) "1 table bani hai" else "$count tables bani hain", color = teal, style = MaterialTheme.typography.titleMedium)
-    SideButton(if (count == 0) "Apni table banao" else "Meri tables kholo", onClick = vm::showTables)
-}
-
 @Composable
 private fun Page(title: String, vm: LessonViewModel, content: @Composable () -> Unit) = Column(Modifier.fillMaxSize().background(Ink.page).statusBarsPadding()) {
     TopBar(title, { vm.back() })

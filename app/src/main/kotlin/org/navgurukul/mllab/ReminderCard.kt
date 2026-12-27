@@ -69,7 +69,7 @@ fun ReminderOffer(vm: LessonViewModel) {
     }
 }
 
-private const val NOT_TODAY = "Jis din quiz ya challenge kar liya, us din nahi aayega."
+private const val NOT_TODAY = "Jis din quiz, challenge ya $CARDS_A_DAY cards kar liye, us din nahi aayega."
 
 /** Lower on the home screen, to change the time or turn it off. */
 @Composable

@@ -44,12 +44,7 @@ class LaunchSmokeTest {
     }
 
     @Test fun everyStepOpens() {
-        // No Google client id in a test build, so the login screen offers a way in. The Play version has no login at all.
-        if (BuildConfig.LOGIN) {
-            rule.onNodeWithText("Google account se login karo").assertIsDisplayed()
-            shot("0-login")
-            rule.onNodeWithText("Bina login ke aage badho").performClick()
-        }
+        // Without a Google client id there is no login page: straight in.
         // A newcomer is asked where to start.
         rule.onNodeWithText("Tumhe Python kitna aata hai?").assertIsDisplayed()
         shot("start-1-ask")
@@ -138,7 +133,7 @@ class LaunchSmokeTest {
         }
     }
 
-    private fun letIn() = listOf("Bina login ke aage badho", "Abhi nahi, pehle app dekhna hai").forEach { text ->
+    private fun letIn() = listOf("Abhi nahi, pehle app dekhna hai").forEach { text ->
         rule.onAllNodesWithText(text).let { if (it.fetchSemanticsNodes().isNotEmpty()) it.onFirst().performScrollTo().performClick() }
         rule.waitForIdle()
     }
@@ -158,9 +153,9 @@ class LaunchSmokeTest {
     @Test fun thePhoneLearnsToReadDigits() {
         // Another test may already have been let in.
         letIn()
-        rule.onNodeWithText("Apna model banao").performScrollTo()
+        rule.onNodeWithText("Apna model").performScrollTo()
         shot("own-0-home")
-        rule.onNodeWithText("Phone ko sikhao").performScrollTo().performClick()
+        rule.onNodeWithText("Apna model").performScrollTo().performClick()
         rule.onNodeWithText("Hindi akshar").assertIsDisplayed()
         shot("own-1-list")
         rule.onNodeWithText("Number").performClick()
@@ -222,14 +217,14 @@ class LaunchSmokeTest {
         rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         rule.onNodeWithText("billi, kutta").performScrollTo().assertIsDisplayed()
         rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
-        rule.onNodeWithText("2 model shuru kiye hain").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("2 model shuru").performScrollTo().assertIsDisplayed()
     }
 
     @Test fun repairingABugStartsFromItsBrokenCode() {
         letIn()
-        rule.onNodeWithText("Pehla bug dhoondho").performScrollTo()
+        rule.onNodeWithText("Bug pakdo").performScrollTo()
         shot("bug-0-home")
-        rule.onNodeWithText("Pehla bug dhoondho").performClick()
+        rule.onNodeWithText("Bug pakdo").performClick()
         rule.onNodeWithText("ML KI GALTIYAN").performScrollTo().assertIsDisplayed()
         shot("bug-1-list")
         rule.onNodeWithText("Bill ka total").performScrollTo().performClick()

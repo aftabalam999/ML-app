@@ -35,7 +35,7 @@ data class Badge(val id: String, val title: String, val text: String, val symbol
 /** Every badge. The learner sees only the ones already earned; the rest are a surprise. A new section or track gets its badge by itself. */
 fun badgesFor(catalog: Catalog): List<Badge> {
     fun part(id: String, title: String, text: String, symbol: String, color: Int, lessons: List<Lesson>) =
-        Badge(id, title, text, symbol, color, lessons.size) { work -> lessons.count { it.id in work.done } }
+        Badge(id, title, text, symbol, color, lessons.size) { work -> catalog.finished(lessons, work.done) }
     val all = catalog.tracks.flatMap { it.lessons }
     return buildList {
         add(Badge("first-lesson", "Pehla kadam", "Pehla lesson poora kiya", "1", 0, 1) { it.done.size })

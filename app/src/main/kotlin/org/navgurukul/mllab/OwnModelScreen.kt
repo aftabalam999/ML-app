@@ -74,19 +74,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
 
-/** The way in, on the home screen. */
-@Composable
-fun OwnModelCard(vm: LessonViewModel) {
-    val begun = vm.own.all.values.count { it.examples.isNotEmpty() }
-    Panel {
-        Label("Khud ka AI", Ink.violet)
-        Text("Apna model banao", style = MaterialTheme.typography.titleLarge)
-        Text("Number, aakaar, akshar ya apni koi cheez: ungli se banao, phone ko sikhao, phir uska quiz lo.", color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
-        if (begun > 0) Text(if (begun == 1) "1 model shuru kiya hai" else "$begun model shuru kiye hain", color = Ink.violet, style = MaterialTheme.typography.titleMedium)
-        SideButton(if (begun == 0) "Phone ko sikhao" else "Apne model kholo", onClick = vm::showOwn)
-    }
-}
-
 /** Every model the learner can teach, and the way to one of their own. */
 @Composable
 fun OwnModelsScreen(vm: LessonViewModel) = Column(Modifier.fillMaxSize().background(Ink.page).statusBarsPadding()) {

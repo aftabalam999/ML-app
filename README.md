@@ -2,7 +2,6 @@
 
 An Android app to learn machine learning by seeing it, running it and changing it, in Hinglish.
 
-- **Login** with a Google account, then a choice of two tracks.
 - **A starting path:** before the first lesson the app asks how much Python the learner knows: none (starts with Python),
   some (four questions decide), or well (starts with supervised learning). They can skip it, and change it on the home screen.
 - **Python:** 7 short lessons from the very first line of code (variables, lists and loops, if/else, functions, dictionaries, NumPy).
@@ -21,7 +20,8 @@ An Android app to learn machine learning by seeing it, running it and changing i
 - **Software Engineer:** 16 lessons on turning a model into a product: APIs, databases, caching, Docker, scaling, testing,
   security, and a career map. The code is small Python simulations; the app does not teach JavaScript and says so.
 - **Cards to look up and remember:** 126 interview questions (Hinglish answer, everyday example, an English line to say)
-  and 100 errors (what, why, how to spot, how to fix), with search and a "Yaad hai" mark kept in the backup. They are in
+  and 100 errors (what, why, how to spot, how to fix), with search. A card marked "Yaad hai" comes back after 3, 7, 16
+  and 35 days, as quiz questions do, and five cards count as a day's work for the streak. They are in
   `assets/decks/`; a card's `id` never changes, and `lesson` links the lesson that teaches it (`Deck.kt`, `DeckScreens.kt`).
 - Every lesson has cards with pictures to read (**Padho**), a four-question
   **Quiz** to tap through, editable Python cells with real scikit-learn
@@ -55,8 +55,8 @@ of no login until a feature needs one, so it is written down here. Only the lear
 
 Google login needs a "Web application" OAuth client id from Google Cloud, and an "Android" client for the app's
 package name and signing key (SHA-1) in the same project. Put the web client id in `gradle.properties` as
-`googleClientId=...` (it is not a secret). While it is empty, the login screen says so and offers a way in without
-login, so the app can still be tested. Login with a real Google account has not been tested yet.
+`googleClientId=...` (it is not a secret). While it is empty there is no login page and the app opens straight away
+(`Account.NEEDED`). Login with a real Google account has not been tested yet.
 
 ## Lessons
 
@@ -232,6 +232,12 @@ The Python runner is tested in Chromium with the app's own address, headers and 
 | `PythonRunner.kt` | Hidden WebView; serves only the runner and the downloaded files, never the internet |
 | `CodeLab.kt` | One-time download: goes on by itself when a weak network breaks, resumes, checks SHA-256 |
 | `LessonScreen.kt`, `HouseChart.kt`, `CodeCell.kt` | Screens |
+
+## Before a release
+
+`tools/check_all.sh` runs every lesson, bug and the small PyTorch in the app's Python (about half a minute). `tools/release.sh`
+and `tools/play_build.sh` start with it and stop if anything fails. Once the app is on Play, run `tools/release.sh` with
+`PLAY_PAGE=<its address>`: phones with the GitHub version then show how to move without losing progress.
 
 ## Two versions
 

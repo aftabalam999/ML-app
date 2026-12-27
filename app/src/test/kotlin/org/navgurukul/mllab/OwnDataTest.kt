@@ -198,9 +198,8 @@ class OwnDataScreenTest {
     }
 
     @Test fun fromAnEmptyTableToAPrediction() {
-        if (BuildConfig.LOGIN) rule.onNodeWithText("Bina login ke aage badho").performClick()
         rule.onNodeWithText("Abhi nahi, pehle app dekhna hai").performScrollTo().performClick()
-        rule.onNodeWithText("Apni table banao").performScrollTo().performClick()
+        rule.onNodeWithText("Apna data").performScrollTo().performClick()
         rule.onNodeWithText("Nayi table banao").performScrollTo().performClick()
         rule.onNodeWithTag("x-name").performTextInput("Ghante")
         rule.onNodeWithTag("y-name").performTextInput("Marks")

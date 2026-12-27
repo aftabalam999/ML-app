@@ -1,8 +1,8 @@
 {
-  "versionCode": 23,
-  "versionName": "0.23",
-  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v23/ML-Lab-0.23.apk",
-  "sha256": "e6c9837eb18d1a854b63d98cb28cd30175a6a543e49dd8ee1dbb5b28c25302f4",
-  "size": 3022575,
-  "notes": "Naya: Apna data! Dukaan, marks ya kharche ke apne numbers likho, graph dekho, model se andaza lagwao, aur jaano ki us par bharosa karein ya nahi."
+  "versionCode": 24,
+  "versionName": "0.24",
+  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v24/ML-Lab-0.24.apk",
+  "sha256": "2d782a58b9c0af36d59ef75f798fbceffea645cab9265fbf97f1e66c7feb5340",
+  "size": 3023100,
+  "notes": "Home screen ab saaf hai, app seedha khulta hai, 5 cards yaad karne par bhi streak banti hai, aur yaad kiye cards kuch din baad wapas aate hain."
 }

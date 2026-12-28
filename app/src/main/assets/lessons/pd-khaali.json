@@ -1,0 +1,404 @@
+{
+  "id": 706,
+  "title": "Khaali jagah aur duplicate rows",
+  "files": {
+    "bikri.csv": "bill,cheez,kitne\n1,chai,20\n2,samosa,12\n3,chai,\n4,samosa,14\n5,chai,150\n6,lassi,\n7,chai,22\n7,chai,22\n",
+    "doosra_din.csv": "bill,cheez,kitne\n1,chai,10\n2,samosa,14\n3,chai,\n4,lassi,16\n5,chai,90\n5,chai,90\n6,samosa,\n7,chai,18\n"
+  },
+  "cards": [
+    {
+      "title": "Copy mein likhna reh gaya",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "shop"
+            ],
+            "join": "",
+            "text": "Dukaan par bheed thi"
+          },
+          {
+            "icons": [
+              "note",
+              "empty"
+            ],
+            "join": "arrow",
+            "text": "Kuch bill mein kitne likhna reh gaya"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Ek bill do baar chadh gaya"
+          },
+          {
+            "icons": [
+              "clean"
+            ],
+            "join": "",
+            "text": "Hisaab se pehle safai"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Data namoona hai, par aisi gadbad asli data mein aam hai."
+    },
+    {
+      "title": "Bikri ki table",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "bill",
+          "cheez",
+          "kitne"
+        ],
+        "rows": [
+          [
+            "1",
+            "chai",
+            "20.0"
+          ],
+          [
+            "2",
+            "samosa",
+            "12.0"
+          ],
+          [
+            "3",
+            "chai",
+            "NaN"
+          ],
+          [
+            "4",
+            "samosa",
+            "14.0"
+          ],
+          [
+            "5",
+            "chai",
+            "150.0"
+          ],
+          [
+            "6",
+            "lassi",
+            "NaN"
+          ],
+          [
+            "7",
+            "chai",
+            "22.0"
+          ],
+          [
+            "7",
+            "chai",
+            "22.0"
+          ]
+        ],
+        "mark": 2
+      },
+      "caption": "NaN = khaali. Isi wajah se poore number bhi 20.0 jaise dikhte hain."
+    },
+    {
+      "title": "Kitni jagah khaali?",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "print(df.isna().sum())",
+            "har column mein kitne khaali"
+          ],
+          [
+            "print(df.duplicated().sum())",
+            "kitni rows dobara aayi"
+          ]
+        ]
+      },
+      "caption": "Yahan kitne column mein 2 khaali hain, aur 1 row dobara aayi hai."
+    },
+    {
+      "title": "Duplicate hatao",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Pehle",
+            "icon": "repeat",
+            "good": -1,
+            "lines": [
+              "bill 7 do baar",
+              "8 rows"
+            ]
+          },
+          {
+            "title": "drop_duplicates()",
+            "icon": "clean",
+            "good": 1,
+            "lines": [
+              "bill 7 ek baar",
+              "7 rows"
+            ]
+          }
+        ]
+      },
+      "caption": "Poori row same ho tab hi hatati hai. Bill number se pakka hua ki yeh wahi bill hai."
+    },
+    {
+      "title": "Same row hamesha galti nahi",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "tea",
+              "tea"
+            ],
+            "join": "plus",
+            "text": "Do grahak, dono ne 1 chai li"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Rows same, par bikri do alag!"
+          },
+          {
+            "icons": [
+              "label",
+              "yes"
+            ],
+            "join": "arrow",
+            "text": "Bill number ho toh farak dikhta hai"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Khaali ka kya karein?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "dropna()",
+            "icon": "scissors",
+            "good": 0,
+            "lines": [
+              "khaali wali row hatao",
+              "7 mein se 5 bachi"
+            ]
+          },
+          {
+            "title": "fillna()",
+            "icon": "hammer",
+            "good": 0,
+            "lines": [
+              "khaali jagah bharo",
+              "7 ki 7 rahi"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Hatao ya bharo?",
+      "figure": {
+        "type": "tree",
+        "root": {
+          "text": "Khaali rows bahut kam hain?",
+          "yes": {
+            "text": "Aksar hata sakte ho: dropna"
+          },
+          "no": {
+            "text": "Column kaam ka hai?",
+            "yes": {
+              "text": "Bharo"
+            },
+            "no": {
+              "text": "Hatao"
+            }
+          }
+        }
+      },
+      "caption": "Bharo: median ya mean se. Hatao: poora column. Yeh shuruaati niyam hai, pakka kanoon nahi. Pehle poocho: khaali kyun hai?"
+    },
+    {
+      "title": "Mean ya median?",
+      "text": "Kitne: 20, 12, 14, 150, 22",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "mean",
+          "median"
+        ],
+        "values": [
+          43.6,
+          20
+        ],
+        "highlight": 1
+      },
+      "caption": "150 ek badi party ka order hai. Usne mean ko 43.6 kar diya, median 20 hi raha."
+    },
+    {
+      "title": "Median se bhara",
+      "text": "Dono khaali jagah par 20.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "bill",
+          "cheez",
+          "kitne"
+        ],
+        "rows": [
+          [
+            "3",
+            "chai",
+            "20.0"
+          ],
+          [
+            "6",
+            "lassi",
+            "20.0"
+          ]
+        ],
+        "mark": 2
+      },
+      "caption": "Yeh andaza hai, asli bikri nahi. Kisi ko report do toh batao ki bhara hua hai."
+    },
+    {
+      "title": "Nateeja wapas rakho",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Bas chalaya",
+            "icon": "empty",
+            "good": -1,
+            "lines": [
+              "df[\"kitne\"].fillna(20)",
+              "df mein khaali hi raha"
+            ]
+          },
+          {
+            "title": "Wapas rakha",
+            "icon": "box",
+            "good": 1,
+            "lines": [
+              "df[\"kitne\"] = df[\"kitne\"].fillna(20)",
+              "ab bhar gaya"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Safai ka kram",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "isna, duplicated: gino",
+          "drop_duplicates",
+          "median nikalo",
+          "fillna ya dropna",
+          "isna: phir se gino"
+        ]
+      },
+      "caption": "Duplicate pehle hatao, warna wahi row median mein do baar ginegi."
+    },
+    {
+      "title": "Khaali jagah ka niyam",
+      "figure": {
+        "type": "trick",
+        "icon": "clean",
+        "say": "Gino, dobara wali hatao, khaali bharo!",
+        "parts": [
+          [
+            "isna",
+            "kahan khaali hai"
+          ],
+          [
+            "drop_duplicates",
+            "ek bill, ek baar"
+          ],
+          [
+            "fillna",
+            "median se bharo"
+          ],
+          [
+            "dropna",
+            "row hi hatao"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Har column mein kitni khaali jagah hain, kaise pata karein?",
+      "options": [
+        "df.isna().sum()",
+        "df.sum()",
+        "df.dropna().shape"
+      ],
+      "why": "isna khaali par True deta hai, sum un True ko ginta hai."
+    },
+    {
+      "text": "10, 12, 14, 200 aur ek khaali. Median se bharein toh kya aayega?",
+      "options": [
+        "13.0",
+        "59.0",
+        "12.0"
+      ],
+      "why": "Beech ke do 12 aur 14 hain, unka average 13.",
+      "check": "pd.Series([10, 12, None, 14, 200]).median()"
+    },
+    {
+      "text": "dropna() kya karta hai?",
+      "options": [
+        "Khaali wali rows hatata hai",
+        "Khaali jagah mein 0 bharta hai",
+        "Dobara aayi rows hatata hai"
+      ],
+      "why": "Row ki baaki values bhi saath chali jaati hain, isliye soch kar."
+    },
+    {
+      "text": "Do rows bilkul same hain. Hatane se pehle kya sochein?",
+      "options": [
+        "Kya yeh sach mein wahi bill hai?",
+        "Kya inka daam sabse zyada hai?",
+        "Kya yeh table mein sabse upar hain?"
+      ],
+      "why": "Do alag grahak bhi same cheez le sakte hain."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Gadbad gino",
+      "text": "Pehle dekho, phir haath lagao.",
+      "code": "import pandas as pd\n\ndf = pd.read_csv(\"bikri.csv\")\nprint(df)\nprint(df.isna().sum())\nprint(\"dobara:\", df.duplicated().sum())"
+    },
+    {
+      "id": "c2",
+      "title": "2. Hatao aur bharo",
+      "text": "Duplicate pehle, phir median.",
+      "code": "df = df.drop_duplicates()\nprint(\"rows:\", len(df))\nprint(\"dropna ke baad:\", len(df.dropna()))\n\nprint(\"mean:\", df[\"kitne\"].mean())\nbeech = df[\"kitne\"].median()\nprint(\"median:\", beech)\n\ndf[\"kitne\"] = df[\"kitne\"].fillna(beech)\nprint(df)"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Doosre din ki file mein bhi ek bill do baar hai aur kuch jagah khaali hain. Pehle duplicate hatao, phir khaali jagah median se bharo. kitne ka total answer mein rakho.",
+    "code": "import pandas as pd\n\ndf = pd.read_csv(\"doosra_din.csv\")\nprint(df)\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import pandas as pd\n\ndf = pd.read_csv(\"doosra_din.csv\")\nprint(df)\ndf = df.drop_duplicates()\ndf[\"kitne\"] = df[\"kitne\"].fillna(df[\"kitne\"].median())\nanswer = df[\"kitne\"].sum()\nprint(answer)",
+    "hints": [
+      "Kram yaad karo: `drop_duplicates`, phir `fillna` median ke saath, aakhir mein total.",
+      "`df = df.___()`, phir `df[\"kitne\"] = df[\"kitne\"].fillna(df[\"kitne\"].___())`, phir `kitne` ka `.sum()`."
+    ],
+    "success": "Total 180. Duplicate na hatate toh 90 wala bill do baar jud jaata.",
+    "tolerance": 0.5,
+    "answer": 180
+  }
+}

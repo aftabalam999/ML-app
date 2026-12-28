@@ -1,0 +1,467 @@
+{
+  "id": 707,
+  "title": "Do tables jodna: merge aur concat",
+  "cards": [
+    {
+      "title": "Daam doosri copy mein hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "note"
+            ],
+            "join": "",
+            "text": "Ek copy: kya kitna bika"
+          },
+          {
+            "icons": [
+              "rupee",
+              "note"
+            ],
+            "join": "",
+            "text": "Doosri copy: kiska kya daam"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Kamai ke liye dono chahiye"
+          },
+          {
+            "icons": [
+              "link",
+              "table"
+            ],
+            "join": "arrow",
+            "text": "merge ne jod diya"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Wahi chai ki dukaan, namoona data."
+    },
+    {
+      "title": "Table 1: bikri",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "cheez",
+          "kitne"
+        ],
+        "rows": [
+          [
+            "chai",
+            "20"
+          ],
+          [
+            "samosa",
+            "12"
+          ],
+          [
+            "chai",
+            "25"
+          ],
+          [
+            "lassi",
+            "6"
+          ],
+          [
+            "pakoda",
+            "9"
+          ]
+        ]
+      },
+      "caption": "Kya bika aur kitna. Daam yahan nahi hai."
+    },
+    {
+      "title": "Table 2: rate",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "cheez",
+          "daam"
+        ],
+        "rows": [
+          [
+            "chai",
+            "10"
+          ],
+          [
+            "samosa",
+            "15"
+          ],
+          [
+            "lassi",
+            "30"
+          ],
+          [
+            "biskut",
+            "5"
+          ]
+        ]
+      },
+      "caption": "Pakoda ka rate likhna reh gaya. Biskut ka rate hai, par bika nahi."
+    },
+    {
+      "title": "Common column = chaabi",
+      "text": "on=\"cheez\" batata hai ki kis column se milaana hai.",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "key"
+            ],
+            "join": "",
+            "text": "cheez dono tables mein hai"
+          },
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "bikri ki chai, rate ki chai se mili"
+          },
+          {
+            "icons": [
+              "link",
+              "yes"
+            ],
+            "join": "arrow",
+            "text": "daam 10 saath aa gaya"
+          }
+        ]
+      }
+    },
+    {
+      "title": "how=\"left\": baayin table poori",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "cheez",
+          "kitne",
+          "daam"
+        ],
+        "rows": [
+          [
+            "chai",
+            "20",
+            "10.0"
+          ],
+          [
+            "samosa",
+            "12",
+            "15.0"
+          ],
+          [
+            "chai",
+            "25",
+            "10.0"
+          ],
+          [
+            "lassi",
+            "6",
+            "30.0"
+          ],
+          [
+            "pakoda",
+            "9",
+            "NaN"
+          ]
+        ],
+        "mark": 2
+      },
+      "caption": "Bikri ki paanchon rows rahi. Pakoda ka daam nahi mila, isliye NaN."
+    },
+    {
+      "title": "how=\"inner\": jo dono mein ho",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "cheez",
+          "kitne",
+          "daam"
+        ],
+        "rows": [
+          [
+            "chai",
+            "20",
+            "10"
+          ],
+          [
+            "samosa",
+            "12",
+            "15"
+          ],
+          [
+            "chai",
+            "25",
+            "10"
+          ],
+          [
+            "lassi",
+            "6",
+            "30"
+          ]
+        ],
+        "mark": 2
+      },
+      "caption": "Pakoda chupchaap gayab: 5 se 4 rows. Koi error nahi aaya."
+    },
+    {
+      "title": "Kaunsa kab?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "left",
+            "icon": "box",
+            "good": 0,
+            "lines": [
+              "meri rows nahi khoni",
+              "jo na mile: NaN"
+            ]
+          },
+          {
+            "title": "inner",
+            "icon": "link",
+            "good": 0,
+            "lines": [
+              "bas mile hue chahiye",
+              "baaki rows gayab"
+            ]
+          }
+        ]
+      },
+      "caption": "how na likho toh merge inner karta hai."
+    },
+    {
+      "title": "Rows badh bhi sakti hain!",
+      "text": "Rate copy mein chai do baar likhi ho: 10 aur 12.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "cheez",
+          "kitne",
+          "daam"
+        ],
+        "rows": [
+          [
+            "chai",
+            "20",
+            "10.0"
+          ],
+          [
+            "chai",
+            "20",
+            "12.0"
+          ],
+          [
+            "samosa",
+            "12",
+            "15.0"
+          ],
+          [
+            "chai",
+            "25",
+            "10.0"
+          ],
+          [
+            "chai",
+            "25",
+            "12.0"
+          ]
+        ],
+        "mark": 2
+      },
+      "caption": "Har chai do baar aa gayi. 5 rows ki 7 ban gayi; upar pehli 5 hain. Kamai bhi galat ho jaati."
+    },
+    {
+      "title": "Pehle aur baad mein gino",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "print(rate[\"cheez\"].duplicated().sum())",
+            "rate mein koi cheez do baar?"
+          ],
+          [
+            "bill = bikri.merge(rate, on=\"cheez\", how=\"left\")",
+            "jodo"
+          ],
+          [
+            "print(len(bikri), len(bill))",
+            "left mein ginti same honi chahiye"
+          ],
+          [
+            "print(bill[\"daam\"].isna().sum())",
+            "kitno ka daam nahi mila"
+          ]
+        ]
+      },
+      "caption": "Rate mein har cheez ek hi baar ho, tab left merge mein rows utni hi rehti hain."
+    },
+    {
+      "title": "concat: neeche chipkao",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "note",
+              "note"
+            ],
+            "join": "plus",
+            "text": "Som ki copy aur Mangal ki copy"
+          },
+          {
+            "icons": [
+              "down",
+              "table"
+            ],
+            "join": "arrow",
+            "text": "Ek ke neeche doosri"
+          },
+          {
+            "icons": [
+              "table"
+            ],
+            "join": "",
+            "text": "Columns wahi, rows zyada"
+          }
+        ]
+      },
+      "caption": "pd.concat([som, mangal], ignore_index=True). ignore_index row number 0 se naye deta hai."
+    },
+    {
+      "title": "merge ya concat?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "merge",
+            "icon": "link",
+            "good": 0,
+            "lines": [
+              "bagal mein jodo",
+              "naye columns aaye",
+              "chaabi se milaan"
+            ]
+          },
+          {
+            "title": "concat",
+            "icon": "layers",
+            "good": 0,
+            "lines": [
+              "neeche jodo",
+              "nayi rows aayi",
+              "columns ke naam same"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Do copy, ek hisaab",
+      "figure": {
+        "type": "trick",
+        "icon": "key",
+        "say": "merge chaabi se, concat gond se!",
+        "parts": [
+          [
+            "on",
+            "chaabi: common column"
+          ],
+          [
+            "left",
+            "meri saari rows raho"
+          ],
+          [
+            "inner",
+            "dono mein ho tabhi"
+          ],
+          [
+            "len",
+            "pehle aur baad mein gino"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "left merge mein jis cheez ka daam nahi mila, uska kya hota hai?",
+      "options": [
+        "Daam NaN ho jaata hai",
+        "Woh row table se hat jaati hai",
+        "Daam 0 ho jaata hai"
+      ],
+      "why": "left baayin table ki har row rakhta hai, na mile toh khaali."
+    },
+    {
+      "text": "bikri mein a, b, c. rate mein b, c, d. Inner merge mein kitni rows?",
+      "options": [
+        "2",
+        "3",
+        "4"
+      ],
+      "why": "Dono mein sirf b aur c hain.",
+      "check": "len(pd.DataFrame({'k': list('abc')}).merge(pd.DataFrame({'k': list('bcd')}), on='k', how='inner'))"
+    },
+    {
+      "text": "left merge ke baad 5 rows ki 7 ho gayi. Sabse sambhav wajah?",
+      "options": [
+        "rate mein koi cheez do baar hai",
+        "bikri mein koi daam khaali tha",
+        "rate mein ek cheez kam hai"
+      ],
+      "why": "Har milaan ki ek row banti hai, isliye do rate se do rows."
+    },
+    {
+      "text": "Som aur Mangal ki bikri, columns same. Ek table kaise banegi?",
+      "options": [
+        "pd.concat([som, mangal])",
+        "som.merge(mangal, on=\"daam\")",
+        "som * mangal"
+      ],
+      "why": "Same columns ki rows neeche jodni hain: concat."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. left aur inner",
+      "text": "Rows ki ginti par nazar rakho.",
+      "code": "import pandas as pd\n\nbikri = pd.DataFrame({\n    \"cheez\": [\"chai\", \"samosa\", \"chai\", \"lassi\", \"pakoda\"],\n    \"kitne\": [20, 12, 25, 6, 9],\n})\nrate = pd.DataFrame({\n    \"cheez\": [\"chai\", \"samosa\", \"lassi\", \"biskut\"],\n    \"daam\": [10, 15, 30, 5],\n})\nbill = bikri.merge(rate, on=\"cheez\", how=\"left\")\nprint(bill)\nprint(\"left:\", len(bill), \"rows\")\n\ndono = bikri.merge(rate, on=\"cheez\", how=\"inner\")\nprint(\"inner:\", len(dono), \"rows\")"
+    },
+    {
+      "id": "c2",
+      "title": "2. Rows kyun badhi?",
+      "text": "Rate mein chai do baar hai.",
+      "code": "rate2 = pd.DataFrame({\n    \"cheez\": [\"chai\", \"chai\", \"samosa\", \"lassi\"],\n    \"daam\": [10, 12, 15, 30],\n})\nprint(\"do baar:\", rate2[\"cheez\"].duplicated().sum())\ngalat = bikri.merge(rate2, on=\"cheez\", how=\"left\")\nprint(galat)\nprint(len(bikri), \"se\", len(galat), \"rows\")"
+    },
+    {
+      "id": "c3",
+      "title": "3. concat",
+      "text": "Do din ki bikri, ek table.",
+      "code": "som = pd.DataFrame({\"cheez\": [\"chai\", \"samosa\"], \"kitne\": [20, 12]})\nmangal = pd.DataFrame({\"cheez\": [\"chai\", \"lassi\"], \"kitne\": [25, 6]})\nprint(pd.concat([som, mangal], ignore_index=True))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Do din ki bikri alag tables mein hai aur daam teesri mein. Dono din jodo, daam lao, aur kul kamai (kitne x daam ka total) answer mein rakho.",
+    "code": "import pandas as pd\n\nsom = pd.DataFrame({\"cheez\": [\"chai\", \"maggi\", \"bun\"], \"kitne\": [31, 8, 14]})\nmangal = pd.DataFrame({\"cheez\": [\"maggi\", \"chai\", \"coffee\"], \"kitne\": [11, 27, 9]})\nrate = pd.DataFrame({\n    \"cheez\": [\"bun\", \"chai\", \"coffee\", \"maggi\"],\n    \"daam\": [12, 10, 25, 40],\n})\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import pandas as pd\n\nsom = pd.DataFrame({\"cheez\": [\"chai\", \"maggi\", \"bun\"], \"kitne\": [31, 8, 14]})\nmangal = pd.DataFrame({\"cheez\": [\"maggi\", \"chai\", \"coffee\"], \"kitne\": [11, 27, 9]})\nrate = pd.DataFrame({\n    \"cheez\": [\"bun\", \"chai\", \"coffee\", \"maggi\"],\n    \"daam\": [12, 10, 25, 40],\n})\nsab = pd.concat([som, mangal], ignore_index=True)\nbill = sab.merge(rate, on=\"cheez\", how=\"left\")\nanswer = (bill[\"kitne\"] * bill[\"daam\"]).sum()\nprint(answer)",
+    "hints": [
+      "Do din neeche-neeche: `concat`. Daam bagal mein: `merge`. Phir guna karke total.",
+      "`sab = pd.concat([som, ___])`, phir `bill = sab.merge(rate, on=\"___\", how=\"left\")`, phir `kitne` aur `daam` ka guna aur `.sum()`."
+    ],
+    "success": "Do din ki kul kamai 1733 rupaye. Teen tables se ek jawab!",
+    "tolerance": 0.5,
+    "answer": 1733
+  }
+}

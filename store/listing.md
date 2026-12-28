@@ -18,9 +18,10 @@ HAR LESSON MEIN
 • Chalao: asli Python aur scikit-learn, phone par hi
 • Karo: ek challenge jise app khud check karta hai, hints ke saath
 
-143 LESSONS, 7 TRACKS
+161 LESSONS, 8 TRACKS
 • Python: bilkul pehli line se
 • Supervised Learning: regression, classification, decision tree, random forest
+• Data Science: pandas, statistics, aur Bharat ke asli data par projects
 • Unsupervised Learning: K-Means, DBSCAN, PCA aur aur bhi
 • Reinforcement Learning: Q-learning se policy gradient tak
 • Deep Learning, PyTorch jaisa code: tensor, CNN, LSTM, attention
@@ -28,16 +29,18 @@ HAR LESSON MEIN
 • Software Engineer: API, database, Docker, security
 
 KHUD KARKE SEEKHO
-• Apna data: apni dukaan, marks ya kharche ke numbers daalo, model banao, aur jaano ki us par bharosa karein ya nahi
+• Apna data: apni dukaan, marks ya kharche ke numbers daalo, model banao (number ya haan-nahi), aur jaano ki us par bharosa karein ya nahi
 • Apna model: ungli se likhkar phone ko apni likhai padhna sikhao
 • Khaali notebook: jo mann kare woh Python likho, chalao aur sambhal kar rakho
 • Bug pakdo: toota hua code theek karo
 
 INTERVIEW AUR ERRORS
 • 126 interview sawaal: Hinglish mein samjho, English mein bolna seekho
+• Mock interview: 10 sawaal, bolkar jawab do, khud ko jaancho
 • 100 aam errors: kya hai, kyun aata hai, kaise theek karein
 
 ROZ KI AADAT
+• Har track poora karne par certificate, share karne ke liye
 • Streak, badges, revision, aur chaaho toh roz ka reminder
 
 TUMHARA DATA TUMHARA

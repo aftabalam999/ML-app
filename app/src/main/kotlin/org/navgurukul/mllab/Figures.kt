@@ -82,6 +82,10 @@ fun FigureView(figure: Figure, description: String) {
         is Figure.Dbscan -> DbscanPlay(figure)
         is Figure.Dendrogram -> DendrogramPlay(figure)
         is Figure.Pca -> PcaPlay(figure)
+        is Figure.TreePlay -> TreePlayView(figure)
+        is Figure.Road -> RoadPlay(figure)
+        is Figure.Valley -> ValleyPlay(figure)
+        is Figure.Neuron -> NeuronPlay(figure)
         is Figure.Grid -> GridView(figure, Modifier.fillMaxWidth()) // describes itself, tile by tile
         is Figure.GridPlay -> GridPlayView(figure)
         is Figure.Bandit -> BanditPlay(figure)

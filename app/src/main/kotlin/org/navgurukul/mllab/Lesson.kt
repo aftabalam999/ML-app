@@ -48,8 +48,8 @@ data class Lesson(
                     challenge.getJSONArray("hints").let { a -> List(a.length()) { a.getString(it) } },
                     newLines(challenge.getString("code"), challenge.getString("solution")), challenge.optString("success"),
                 ),
-                // Python gets only the data, not the solution.
-                pythonJson = JSONObject().put("data", data).toString(),
+                // Python gets only the data and files, not the solution.
+                pythonJson = JSONObject().put("data", data).put("files", root.optJSONObject("files") ?: JSONObject()).toString(),
             )
         }
 

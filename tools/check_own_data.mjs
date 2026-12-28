@@ -14,10 +14,12 @@ for (const f of fs.readdirSync(cases).sort()) {
   const want = JSON.parse(fs.readFileSync(path.join(cases, f)));
   const scope = py.globals.get("dict")();
   py.runPython(want.code, { globals: scope });
-  const got = { slope: "model.coef_[0]", miss: "galti.mean()", answer: "model.predict([[naya]])[0]" };
+  const got = f.startsWith("wide-") ? { slope: "wazan[0]", miss: "galti", answer: "andaza" } : { slope: "model.coef_[0]", miss: "galti.mean()", answer: "model.predict([[naya]])[0]" };
+  // scikit-learn stops looking for the best yes/no model a little before it is there; the app goes on.
+  const near = want.loose ? 2e-3 : 1e-6;
   for (const [name, code] of Object.entries(got)) {
     const v = py.runPython(`float(${code})`, { globals: scope });
-    if (Math.abs(v - want[name]) > 1e-6 * Math.max(1, Math.abs(v))) { failed++; console.log(`${f}: ${name} is ${v} in Python, ${want[name]} in the app`); }
+    if (Math.abs(v - want[name]) > near * Math.max(1, Math.abs(v))) { failed++; console.log(`${f}: ${name} is ${v} in Python, ${want[name]} in the app`); }
   }
 }
 console.log(failed ? `${failed} differences` : `Python agrees with the app on ${fs.readdirSync(cases).length} tables`);

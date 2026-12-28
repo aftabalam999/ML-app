@@ -1,0 +1,646 @@
+{
+  "id": 711,
+  "title": "Asli data 1: khaad aur upaj",
+  "files": {
+    "fasal.csv": "saal,khaad,upaj\n1961,2.2,947\n1962,2.9,930\n1963,3.5,966\n1964,4.9,994\n1965,5.0,854\n1966,6.9,864\n1967,9.6,994\n1968,11.0,1037\n1969,12.4,1054\n1970,14.1,1135\n1971,16.6,1136\n1972,17.3,1108\n1973,17.6,1153\n1974,15.9,1074\n1975,21.6,1261\n1976,21.1,1199\n1977,26.5,1331\n1978,31.5,1370\n1979,32.3,1222\n1980,34.0,1350\n1981,37.4,1399\n1982,36.0,1346\n1983,40.8,1564\n1984,49.0,1564\n1985,53.0,1592\n1986,58.9,1585\n1987,51.1,1584\n1988,66.1,1776\n1989,69.2,1916\n1990,73.5,1891\n1991,77.9,1914\n1992,74.5,2035\n1993,76.1,2061\n1994,83.4,2128\n1995,85.6,2106\n1996,88.8,2047\n1997,100.1,2232\n1998,104.0,2190\n1999,111.8,2337\n2000,103.5,2287\n2001,107.8,2426\n2002,100.0,2226\n2003,104.7,2386\n2004,115.2,2337\n2005,127.7,2400\n2006,136.6,2449\n2007,143.0,2582\n2008,153.5,2644\n2009,167.6,2563\n2010,179.2,2666\n2011,180.6,2885\n2012,163.1,2998\n2013,156.5,2970\n2014,163.5,2991\n2015,170.2,2852\n2016,165.4,3013\n2017,169.7,3128\n2018,175.4,3301\n2019,186.2,3394\n2020,210.3,3391\n2021,193.0,3528\n2022,193.5,3564\n2023,198.8,3602\n2024,214.1,3632\n"
+  },
+  "cards": [
+    {
+      "title": "Kheton ka 64 saal ka hisaab",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "fruit"
+            ],
+            "join": "",
+            "text": "Khaad: ek hectare mein kitne kg"
+          },
+          {
+            "icons": [
+              "food"
+            ],
+            "join": "",
+            "text": "Upaj: ek hectare se kitna anaaj"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Khaad se upaj ka andaza lagega?"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Aur kya khaad hi wajah hai?"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Data kahan se aaya",
+      "text": "Yeh asli data hai, banaya hua nahi.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "baat",
+          "jawab"
+        ],
+        "rows": [
+          [
+            "kisne diya",
+            "World Bank, World Development Indicators"
+          ],
+          [
+            "unhe kahan se mila",
+            "FAO"
+          ],
+          [
+            "licence",
+            "CC BY 4.0: naam do, use karo"
+          ],
+          [
+            "humne kya badla",
+            "column ke naam, number round"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Pehle data dekho",
+      "text": "Poore India ka average. Har row ek saal.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "saal",
+          "khaad",
+          "upaj"
+        ],
+        "rows": [
+          [
+            "1961",
+            "2.2",
+            "947"
+          ],
+          [
+            "1981",
+            "37.4",
+            "1399"
+          ],
+          [
+            "2001",
+            "107.8",
+            "2426"
+          ],
+          [
+            "2024",
+            "214.1",
+            "3632"
+          ]
+        ]
+      },
+      "caption": "64 saal, koi khaali value nahi. Dono number kg per hectare mein hain."
+    },
+    {
+      "title": "Dono saath badhe",
+      "text": "Har dot ek saal hai.",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          2.2,
+          2.9,
+          3.5,
+          4.9,
+          5,
+          6.9,
+          9.6,
+          11,
+          12.4,
+          14.1,
+          16.6,
+          17.3,
+          17.6,
+          15.9,
+          21.6,
+          21.1,
+          26.5,
+          31.5,
+          32.3,
+          34,
+          37.4,
+          36,
+          40.8,
+          49,
+          53,
+          58.9,
+          51.1,
+          66.1,
+          69.2,
+          73.5,
+          77.9,
+          74.5,
+          76.1,
+          83.4,
+          85.6,
+          88.8,
+          100.1,
+          104,
+          111.8,
+          103.5,
+          107.8,
+          100,
+          104.7,
+          115.2,
+          127.7,
+          136.6,
+          143,
+          153.5,
+          167.6,
+          179.2,
+          180.6,
+          163.1,
+          156.5,
+          163.5,
+          170.2,
+          165.4,
+          169.7,
+          175.4,
+          186.2,
+          210.3,
+          193,
+          193.5,
+          198.8,
+          214.1
+        ],
+        "y": [
+          947,
+          930,
+          966,
+          994,
+          854,
+          864,
+          994,
+          1037,
+          1054,
+          1135,
+          1136,
+          1108,
+          1153,
+          1074,
+          1261,
+          1199,
+          1331,
+          1370,
+          1222,
+          1350,
+          1399,
+          1346,
+          1564,
+          1564,
+          1592,
+          1585,
+          1584,
+          1776,
+          1916,
+          1891,
+          1914,
+          2035,
+          2061,
+          2128,
+          2106,
+          2047,
+          2232,
+          2190,
+          2337,
+          2287,
+          2426,
+          2226,
+          2386,
+          2337,
+          2400,
+          2449,
+          2582,
+          2644,
+          2563,
+          2666,
+          2885,
+          2998,
+          2970,
+          2991,
+          2852,
+          3013,
+          3128,
+          3301,
+          3394,
+          3391,
+          3528,
+          3564,
+          3602,
+          3632
+        ],
+        "group": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "names": [
+          "train: 1961-2009",
+          "test: 2010-2024"
+        ],
+        "line": [
+          12.01,
+          952.6
+        ],
+        "xLabel": "khaad",
+        "yLabel": "upaj"
+      },
+      "caption": "Correlation 0.99, yaani lagbhag seedhi line. Line sirf 2009 tak ke saalon se seekhi hai."
+    },
+    {
+      "title": "Aakhri saal test mein",
+      "text": "Sawaal aage ka hai, isliye exam bhi aage ke saalon ka.",
+      "figure": {
+        "type": "split",
+        "rows": [
+          {
+            "label": "",
+            "parts": [
+              {
+                "size": 49,
+                "kind": "train",
+                "text": "1961-2009: 49"
+              },
+              {
+                "size": 15,
+                "kind": "test",
+                "text": "2010-2024: 15"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Model baseline se behtar?",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "2009 jaisa",
+          "sirf saal",
+          "sirf khaad"
+        ],
+        "values": [
+          631,
+          290,
+          185
+        ],
+        "highlight": 2
+      },
+      "caption": "Test galti (MAE), kg per hectare. Kam behtar. 'Sirf saal' bhi ek seedhi line hai: usse jeetna zaroori tha."
+    },
+    {
+      "title": "Random test meetha jhooth",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Random 15 saal",
+            "icon": "shuffle",
+            "good": -1,
+            "lines": [
+              "galti 127",
+              "test ke padosi saal",
+              "train mein the"
+            ]
+          },
+          {
+            "title": "Aakhri 15 saal",
+            "icon": "calendar",
+            "good": 1,
+            "lines": [
+              "galti 185",
+              "aage ka kuch nahi dekha",
+              "asli kaam jaisa"
+            ]
+          }
+        ]
+      },
+      "caption": "Random baantne par galti kam dikhi, par woh aasaan paper tha."
+    },
+    {
+      "title": "Kya khaad hi wajah hai?",
+      "text": "Saal ke saath bahut kuch badla.",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "clock"
+            ],
+            "join": "",
+            "text": "Saal beete"
+          },
+          {
+            "icons": [
+              "fruit"
+            ],
+            "join": "",
+            "text": "Khaad badhi"
+          },
+          {
+            "icons": [
+              "wave"
+            ],
+            "join": "",
+            "text": "Sinchai aur naye beej bhi aaye"
+          },
+          {
+            "icons": [
+              "up"
+            ],
+            "join": "",
+            "text": "Upaj badhi"
+          }
+        ]
+      },
+      "caption": "Sab saath badhe. Sirf is table se nahi pata ki kiska kitna haath hai."
+    },
+    {
+      "title": "Ek sakht jaanch",
+      "text": "Poori value nahi, har saal ka badlav dekho.",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "poori value",
+          "saal ka badlav"
+        ],
+        "values": [
+          0.99,
+          0.12
+        ],
+        "highlight": 1
+      },
+      "caption": "Correlation. Jis saal khaad zyada badhi, us saal upaj zyada badhe, aisa saaf nahi dikhta."
+    },
+    {
+      "title": "Khaad ghati, upaj badhi",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "saal",
+          "khaad",
+          "upaj"
+        ],
+        "rows": [
+          [
+            "2011",
+            "180.6",
+            "2885"
+          ],
+          [
+            "2012",
+            "163.1",
+            "2998"
+          ],
+          [
+            "2013",
+            "156.5",
+            "2970"
+          ]
+        ]
+      },
+      "caption": "2011 se 2013: khaad kam hui, phir bhi upaj zyada rahi. Yani aur wajah bhi hain."
+    },
+    {
+      "title": "Line ko door mat kheecho",
+      "text": "Model se poocha: khaad 400 ho toh?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "robot"
+            ],
+            "join": "",
+            "text": "Model bola: upaj 5756"
+          },
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "Data mein sabse zyada khaad: 214.1"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "400 kisi ne dekha hi nahi"
+          },
+          {
+            "icons": [
+              "no"
+            ],
+            "join": "",
+            "text": "Is jawab par bharosa nahi"
+          }
+        ]
+      },
+      "caption": "Dekhe hue data se bahar andaza lagana extrapolation kehlata hai."
+    },
+    {
+      "title": "Kya keh sakte ho, kya nahi",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Keh sakte ho",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "dono saath badhe",
+              "khaad pata ho toh upaj ka andaza baseline se behtar"
+            ]
+          },
+          {
+            "title": "Nahi keh sakte",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "khaad hi wajah hai",
+              "dugni khaad, dugni upaj",
+              "mere khet mein kya hoga"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Yaad rakhne ka tareeka",
+      "figure": {
+        "type": "trick",
+        "icon": "fruit",
+        "say": "Saath chalna, wajah hona nahi!",
+        "parts": [
+          [
+            "saath badhe",
+            "correlation"
+          ],
+          [
+            "wajah",
+            "alag se saabit karni padti hai"
+          ],
+          [
+            "aakhri saal",
+            "unhi par test"
+          ],
+          [
+            "door ka andaza",
+            "extrapolation: sambhal kar"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Khaad aur upaj ka correlation 0.99 hai. Iska kya matlab hai?",
+      "options": [
+        "Dono saath-saath badhe hain",
+        "Khaad hi upaj badhne ki wajah hai",
+        "Upaj 99% badhi hai"
+      ],
+      "why": "Correlation saath chalna batata hai, wajah nahi. Beej aur sinchai bhi badle."
+    },
+    {
+      "text": "Test ke liye aakhri 15 saal kyun rakhe, random kyun nahi?",
+      "options": [
+        "Asli kaam aage ke saal batana hai",
+        "Aakhri saalon mein galti hamesha kam hoti hai",
+        "Random mein data kam pad jaata"
+      ],
+      "why": "Random mein model padosi saal dekh leta hai, aur galti jhoothi kam dikhti hai."
+    },
+    {
+      "text": "Upaj = 952.6 + 12 x khaad. Khaad 100 ho toh andaza?",
+      "options": [
+        "2152.6",
+        "1064.6",
+        "9526.0"
+      ],
+      "why": "12 x 100 = 1200, aur 952.6 jodo.",
+      "check": "round(952.6 + 12 * 100, 1)"
+    },
+    {
+      "text": "Data mein khaad 214 tak hai. Model ka 400 wala jawab kaisa hai?",
+      "options": [
+        "Kaccha: itni khaad data mein nahi thi",
+        "Pakka: line har jagah seedhi hi rehti hai aur sahi bhi",
+        "Pakka: correlation 0.99 hai"
+      ],
+      "why": "Yeh extrapolation hai. Wahan line mud bhi sakti hai."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Data dekho aur baanto",
+      "text": "khaad: kg per hectare. upaj: anaaj, kg per hectare.",
+      "code": "import pandas as pd\n\nd = pd.read_csv(\"fasal.csv\")\nprint(d.iloc[[0, 20, 40, 63]].to_string(index=False))\nprint(\"Saal:\", len(d), \" Khaali:\", d.isna().sum().sum())\nprint(\"Correlation:\", round(d[\"khaad\"].corr(d[\"upaj\"]), 2))\n\ntrain = d[d[\"saal\"] <= 2009]\ntest = d[d[\"saal\"] >= 2010]\nprint(\"Train:\", len(train), \" Test:\", len(test))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Baseline aur model",
+      "text": "Galti (MAE) kg per hectare mein. Test: 2010 se 2024.",
+      "code": "from sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error\n\naakhri = [train[\"upaj\"].iloc[-1]] * len(test)\nprint(\"2009 jaisa hi:\", round(mean_absolute_error(test[\"upaj\"], aakhri)))\n\nfor col in [\"saal\", \"khaad\"]:\n    m = LinearRegression().fit(train[[col]], train[\"upaj\"])\n    p = m.predict(test[[col]])\n    print(\"Sirf\", col, \"->\", round(mean_absolute_error(test[\"upaj\"], p)))\nprint(\"1 kg khaad par upaj +\", round(m.coef_[0], 1))"
+    },
+    {
+      "id": "c3",
+      "title": "3. Teen shak",
+      "text": "Jo number achha lage, usi par sabse zyada sawaal karo.",
+      "code": "from sklearn.model_selection import train_test_split\n\na, b = train_test_split(d, test_size=15, random_state=0)\nr = LinearRegression().fit(a[[\"khaad\"]], a[\"upaj\"])\nprint(\"Random test ->\", round(mean_absolute_error(b[\"upaj\"], r.predict(b[[\"khaad\"]]))))\n\nbadlav = d[[\"khaad\", \"upaj\"]].diff()\nprint(\"Badlav ka correlation:\", round(badlav[\"khaad\"].corr(badlav[\"upaj\"]), 2))\n\ndoor = pd.DataFrame({\"khaad\": [400]})\nprint(\"Khaad 400 -> upaj\", round(m.predict(door)[0]))\nprint(\"Data mein sabse zyada khaad:\", d[\"khaad\"].max())"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Is baar model ko do column do: saal aur khaad. Train par fit karo, aur test ki galti (MAE) answer mein rakho. Socho: do column 185 se behtar honge?",
+    "code": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error\n\nd = pd.read_csv(\"fasal.csv\")\ntrain = d[d[\"saal\"] <= 2009]\ntest = d[d[\"saal\"] >= 2010]\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error\n\nd = pd.read_csv(\"fasal.csv\")\ntrain = d[d[\"saal\"] <= 2009]\ntest = d[d[\"saal\"] >= 2010]\n\ncols = [\"saal\", \"khaad\"]\nm = LinearRegression().fit(train[cols], train[\"upaj\"])\nanswer = mean_absolute_error(test[\"upaj\"], m.predict(test[cols]))\nprint(answer)",
+    "hints": [
+      "`LinearRegression` ko ek ki jagah do column de sakte ho. Fit sirf `train` par, galti sirf `test` par.",
+      "`cols = [\"saal\", \"khaad\"]`, phir `m = LinearRegression().fit(train[cols], ___)`. Aakhir mein `mean_absolute_error(test[\"upaj\"], ___)`."
+    ],
+    "success": "Galti 211 aayi, sirf khaad wale model ki 185 thi. Zyada column hamesha behtar nahi hote.",
+    "tolerance": 0.5,
+    "answer": 210.849791
+  }
+}

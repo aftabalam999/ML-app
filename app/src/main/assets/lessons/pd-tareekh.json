@@ -1,0 +1,419 @@
+{
+  "id": 708,
+  "title": "Tareekh, aur table se model tak",
+  "files": {
+    "chai.csv": "tareekh,taapmaan,cup\n05-01-2026,14,72\n11-01-2026,12,95\n20-01-2026,15,71\n01-02-2026,18,85\n10-02-2026,20,60\n22-02-2026,22,74\n03-03-2026,26,49\n15-03-2026,28,66\n",
+    "bikri.csv": "tareekh,kamai\n04-04-2026,520\n05-04-2026,810\n08-04-2026,430\n12-04-2026,765\n03-05-2026,690\n09-05-2026,555\n11-05-2026,470\n07-06-2026,640\n10-06-2026,385\n"
+  },
+  "cards": [
+    {
+      "title": "Ravivar ko bheed kyun?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "shop",
+              "people"
+            ],
+            "join": "arrow",
+            "text": "Malik ko lagta hai: Ravivar ko zyada chai bikti hai"
+          },
+          {
+            "icons": [
+              "calendar"
+            ],
+            "join": "",
+            "text": "Data mein bas tareekh likhi hai"
+          },
+          {
+            "icons": [
+              "table"
+            ],
+            "join": "",
+            "text": "Pandas tareekh se din nikaalta hai"
+          },
+          {
+            "icons": [
+              "robot"
+            ],
+            "join": "",
+            "text": "Phir table model ko do"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Chai ki dukaan ke 8 din, namoona data. Asli faisle ke liye bahut zyada din chahiye."
+    },
+    {
+      "title": "CSV mein tareekh text hoti hai",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "tareekh",
+          "taapmaan",
+          "cup"
+        ],
+        "rows": [
+          [
+            "05-01-2026",
+            "14",
+            "72"
+          ],
+          [
+            "11-01-2026",
+            "12",
+            "95"
+          ],
+          [
+            "20-01-2026",
+            "15",
+            "71"
+          ]
+        ]
+      },
+      "caption": "taapmaan = us din kitne degree. tareekh ka dtype str: abhi pandas ise calendar nahi maanta."
+    },
+    {
+      "title": "to_datetime: text se tareekh",
+      "text": "format batao: pehle din, phir mahina, phir saal.",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "%d",
+            "din: 05"
+          ],
+          [
+            "-",
+            ""
+          ],
+          [
+            "%m",
+            "mahina: 01"
+          ],
+          [
+            "-",
+            ""
+          ],
+          [
+            "%Y",
+            "saal: 2026"
+          ]
+        ]
+      },
+      "caption": "pd.to_datetime(df[\"tareekh\"], format=\"%d-%m-%Y\")"
+    },
+    {
+      "title": "format na batao toh?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Bina format",
+            "icon": "warning",
+            "good": -1,
+            "lines": [
+              "\"05-01-2026\"",
+              "1 May ban gaya",
+              "koi error nahi!"
+            ]
+          },
+          {
+            "title": "format ke saath",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "\"05-01-2026\"",
+              "5 January",
+              "sahi"
+            ]
+          }
+        ]
+      },
+      "caption": "India mein din pehle likhte hain. Pandas ne yahan mahina pehle maan liya. 20-01-2026 jaisi tareekh saath ho toh error aata hai."
+    },
+    {
+      "title": "Tareekh ke andar kya-kya",
+      "text": "5 January 2026 se:",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "code",
+          "mila"
+        ],
+        "rows": [
+          [
+            ".dt.day",
+            "5"
+          ],
+          [
+            ".dt.month",
+            "1"
+          ],
+          [
+            ".dt.year",
+            "2026"
+          ],
+          [
+            ".dt.day_name()",
+            "Monday"
+          ]
+        ],
+        "mark": 1
+      },
+      "caption": ".dt sirf tareekh wale column par chalta hai, text par nahi."
+    },
+    {
+      "title": "Naye columns",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "tareekh",
+          "mahina",
+          "din"
+        ],
+        "rows": [
+          [
+            "2026-01-05",
+            "1",
+            "Monday"
+          ],
+          [
+            "2026-01-11",
+            "1",
+            "Sunday"
+          ],
+          [
+            "2026-01-20",
+            "1",
+            "Tuesday"
+          ],
+          [
+            "2026-02-01",
+            "2",
+            "Sunday"
+          ]
+        ]
+      },
+      "caption": "Ab har row jaanti hai ki woh kis mahine aur kis din ki hai."
+    },
+    {
+      "title": "Har mahine ka total",
+      "text": "groupby(\"mahina\") ke baad sum.",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "Jan",
+          "Feb",
+          "Mar"
+        ],
+        "values": [
+          238,
+          219,
+          115
+        ],
+        "highlight": 0
+      },
+      "caption": "Kul cup. March ke data mein sirf 2 din hain, baaki mein 3, isliye March ko kam kehna jaldbaazi hai."
+    },
+    {
+      "title": "Ravivar ko 1, baaki ko 0",
+      "text": "Model ko naam nahi, number chahiye.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "din",
+          "ravivar"
+        ],
+        "rows": [
+          [
+            "Monday",
+            "0"
+          ],
+          [
+            "Sunday",
+            "1"
+          ],
+          [
+            "Tuesday",
+            "0"
+          ]
+        ],
+        "mark": 1
+      },
+      "caption": "(df[\"din\"] == \"Sunday\").astype(int): True 1 bana, False 0."
+    },
+    {
+      "title": "Table ke do hisse",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "X: sawaal",
+            "icon": "table",
+            "good": 0,
+            "lines": [
+              "df[[\"taapmaan\", \"ravivar\"]]",
+              "do bracket: table",
+              "8 rows, 2 columns"
+            ]
+          },
+          {
+            "title": "y: jawab",
+            "icon": "target",
+            "good": 0,
+            "lines": [
+              "df[\"cup\"]",
+              "ek bracket: column",
+              "8 values"
+            ]
+          }
+        ]
+      },
+      "caption": "X mein ek hi column ho tab bhi do bracket rakho: scikit-learn ko table chahiye."
+    },
+    {
+      "title": "Model ka code",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "X = df[[\"taapmaan\", \"ravivar\"]]",
+            "features"
+          ],
+          [
+            "y = df[\"cup\"]",
+            "label"
+          ],
+          [
+            "model = LinearRegression().fit(X, y)",
+            "seekho"
+          ],
+          [
+            "naya = pd.DataFrame({\"taapmaan\": [16], \"ravivar\": [1]})",
+            "naya din, wahi columns"
+          ],
+          [
+            "print(model.predict(naya))",
+            "andaza"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Poora raasta",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "read_csv",
+          "to_datetime",
+          "naye columns",
+          "X aur y",
+          "fit, predict"
+        ]
+      },
+      "caption": "Yahan bas raasta dikhaya hai. Asli project mein train aur test alag karna mat bhoolna."
+    },
+    {
+      "title": "Calendar se model tak",
+      "figure": {
+        "type": "trick",
+        "icon": "calendar",
+        "say": "Text ko tareekh, tareekh ko number, number ko model!",
+        "parts": [
+          [
+            "%d-%m-%Y",
+            "din, mahina, saal"
+          ],
+          [
+            ".dt",
+            "tareekh ki jeb: month, day_name"
+          ],
+          [
+            "[[ ]]",
+            "X: poori table"
+          ],
+          [
+            "[ ]",
+            "y: ek column"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "\"05-01-2026\" ka matlab 5 January hai. Kaunsa format doge?",
+      "options": [
+        "%d-%m-%Y",
+        "%m-%d-%Y",
+        "%Y-%m-%d"
+      ],
+      "why": "Pehle din %d, phir mahina %m, phir saal %Y."
+    },
+    {
+      "text": "CSV se aayi tareekh ka dtype str hai. .dt.month se pehle kya karein?",
+      "options": [
+        "pd.to_datetime lagao",
+        "Column ko sort karo",
+        "tareekh par .astype(int) lagao"
+      ],
+      "why": ".dt sirf asli tareekh par chalta hai, text par nahi."
+    },
+    {
+      "text": "15 February 2026 kaunsa din hai?",
+      "options": [
+        "Sunday",
+        "Monday",
+        "Saturday"
+      ],
+      "why": "day_name() calendar dekh kar bata deta hai.",
+      "check": "pd.Timestamp(2026, 2, 15).day_name()"
+    },
+    {
+      "text": "X = df[[\"taapmaan\"]] mein do bracket kyun?",
+      "options": [
+        "Taaki X ek table rahe",
+        "Taaki X mein do columns ho jaayein",
+        "Taaki code tez chale"
+      ],
+      "why": "scikit-learn X mein rows aur columns wali table maangta hai."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Text se tareekh",
+      "text": "Format batao, phir mahina aur din nikaalo.",
+      "code": "import pandas as pd\n\ndf = pd.read_csv(\"chai.csv\")\nprint(\"pehle:\", df[\"tareekh\"].dtype)\ndf[\"tareekh\"] = pd.to_datetime(df[\"tareekh\"], format=\"%d-%m-%Y\")\nprint(\"baad:\", df[\"tareekh\"].dtype)\n\ndf[\"mahina\"] = df[\"tareekh\"].dt.month\ndf[\"din\"] = df[\"tareekh\"].dt.day_name()\nprint(df[[\"tareekh\", \"mahina\", \"din\"]])"
+    },
+    {
+      "id": "c2",
+      "title": "2. Mahine ka hisaab",
+      "text": "Total aur kitne din ka data.",
+      "code": "print(df.groupby(\"mahina\")[\"cup\"].agg([\"sum\", \"count\"]))"
+    },
+    {
+      "id": "c3",
+      "title": "3. Table se model",
+      "text": "16 degree wale Ravivar ko kitne cup?",
+      "code": "from sklearn.linear_model import LinearRegression\n\ndf[\"ravivar\"] = (df[\"din\"] == \"Sunday\").astype(int)\nX = df[[\"taapmaan\", \"ravivar\"]]\ny = df[\"cup\"]\nprint(\"X:\", X.shape, \"y:\", y.shape)\n\nmodel = LinearRegression().fit(X, y)\nnaya = pd.DataFrame({\"taapmaan\": [16], \"ravivar\": [1]})\nprint(\"andaza:\", model.predict(naya).round(1))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "bikri.csv mein tareekh din-mahina-saal mein likhi hai. Sirf Ravivar (Sunday) ki kul kamai answer mein rakho.",
+    "code": "import pandas as pd\n\nb = pd.read_csv(\"bikri.csv\")\nprint(b.head(3))\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import pandas as pd\n\nb = pd.read_csv(\"bikri.csv\")\nprint(b.head(3))\nb[\"tareekh\"] = pd.to_datetime(b[\"tareekh\"], format=\"%d-%m-%Y\")\nravivar = b[b[\"tareekh\"].dt.day_name() == \"Sunday\"]\nanswer = ravivar[\"kamai\"].sum()\nprint(answer)",
+    "hints": [
+      "Pehle `pd.to_datetime` format ke saath, phir `.dt.day_name()` se Sunday wali rows chuno, phir total.",
+      "Format hai `\"%d-%m-___\"`. Rows: `b[b[\"tareekh\"].dt.day_name() == \"___\"]`, phir unke `kamai` ka `.sum()`."
+    ],
+    "success": "Chaar Ravivar ki kul kamai 2905 rupaye.",
+    "tolerance": 0.5,
+    "answer": 2905
+  }
+}

@@ -1,0 +1,468 @@
+{
+  "id": 127,
+  "title": "Jab ek group bahut kam ho",
+  "cards": [
+    {
+      "title": "Bhoose mein sui",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "phone",
+              "rupee"
+            ],
+            "join": "arrow",
+            "text": "5000 payment hue"
+          },
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "Unme sirf 100 fraud"
+          },
+          {
+            "icons": [
+              "robot",
+              "sleep"
+            ],
+            "join": "arrow",
+            "text": "Aalsi model: sab theek hai!"
+          },
+          {
+            "icons": [
+              "trophy",
+              "question"
+            ],
+            "join": "arrow",
+            "text": "98% accuracy. Inaam dein?"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "98% ka sach",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "aalsi model",
+          "test mein"
+        ],
+        "rows": [
+          [
+            "payment",
+            "1500"
+          ],
+          [
+            "fraud",
+            "30"
+          ],
+          [
+            "accuracy",
+            "0.98"
+          ],
+          [
+            "fraud pakde",
+            "0"
+          ]
+        ],
+        "mark": 1
+      },
+      "caption": "Accuracy sirf yeh bata rahi hai ki fraud kam hain. Model ne kuch nahi seekha."
+    },
+    {
+      "title": "Aisa data har jagah hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "rupee",
+              "warning"
+            ],
+            "join": "arrow",
+            "text": "Fraud: lakhon mein kuch"
+          },
+          {
+            "icons": [
+              "doctor",
+              "sick"
+            ],
+            "join": "arrow",
+            "text": "Rare beemari"
+          },
+          {
+            "icons": [
+              "machine",
+              "hammer"
+            ],
+            "join": "arrow",
+            "text": "Machine ka kharab hona"
+          },
+          {
+            "icons": [
+              "person",
+              "door"
+            ],
+            "join": "arrow",
+            "text": "Customer ka chhod jaana"
+          }
+        ]
+      },
+      "caption": "Jo cheez kam hai, aksar wahi dhoondni hoti hai. Ise imbalanced data kehte hain."
+    },
+    {
+      "title": "Pehla kaam: sahi baanto",
+      "text": "Kismat se test mein fraud aaye hi na, toh jaanchoge kya?",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "values": [
+          0,
+          1,
+          2,
+          4,
+          0,
+          2
+        ]
+      },
+      "caption": "Isi data se 100 payment ka test 6 baar nikala (random_state 0 se 5), bina stratify. Kabhi 4 fraud aaye, do baar ek bhi nahi!"
+    },
+    {
+      "title": "stratify=y",
+      "figure": {
+        "type": "split",
+        "rows": [
+          {
+            "label": "train",
+            "parts": [
+              {
+                "size": 98,
+                "kind": "train",
+                "text": "3430 theek"
+              },
+              {
+                "size": 14,
+                "kind": "test",
+                "text": "70"
+              }
+            ]
+          },
+          {
+            "label": "test",
+            "parts": [
+              {
+                "size": 98,
+                "kind": "train",
+                "text": "1470 theek"
+              },
+              {
+                "size": 14,
+                "kind": "test",
+                "text": "30"
+              }
+            ]
+          }
+        ]
+      },
+      "caption": "Dono taraf 2% fraud. Alag rang wala hissa fraud hai (dikhne ke liye bada banaya)."
+    },
+    {
+      "title": "Model fraud ko halka kyun leta hai",
+      "figure": {
+        "type": "crowd",
+        "icon": "rupee",
+        "groups": [
+          [
+            "49",
+            "theek payment"
+          ],
+          [
+            "1",
+            "fraud"
+          ]
+        ]
+      },
+      "caption": "Seekhte waqt 49 theek par 1 fraud. Fraud ki galti ka total par asar chhota rehta hai."
+    },
+    {
+      "title": "class_weight=\"balanced\"",
+      "text": "Kam wale group ki galti ko mehenga kar do.",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "1 fraud ki galti",
+            "ek"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "49",
+            "theek payment ki galtiyan"
+          ]
+        ]
+      },
+      "caption": "Ab dono group ka kul wazan barabar. Data wahi hai, bas galti ki saza badli."
+    },
+    {
+      "title": "Pehle aur baad",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "",
+          "aam",
+          "balanced"
+        ],
+        "rows": [
+          [
+            "fraud bola",
+            "18",
+            "129"
+          ],
+          [
+            "sach mein fraud",
+            "15",
+            "25"
+          ],
+          [
+            "precision",
+            "0.83",
+            "0.19"
+          ],
+          [
+            "recall",
+            "0.5",
+            "0.83"
+          ]
+        ],
+        "mark": 2
+      },
+      "caption": "30 mein se 25 fraud pakde, pehle 15 the. Par jhoothe alarm 3 se 104 ho gaye. Yeh sauda hai, jaadu nahi."
+    },
+    {
+      "title": "Doosra raasta: had khiskao",
+      "text": "Model dobara banane ki zaroorat bhi nahi.",
+      "figure": {
+        "type": "lines",
+        "x": [
+          0.05,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5
+        ],
+        "curves": [
+          {
+            "name": "precision",
+            "y": [
+              0.27,
+              0.39,
+              0.59,
+              0.74,
+              0.84,
+              0.83
+            ]
+          },
+          {
+            "name": "recall",
+            "y": [
+              0.77,
+              0.7,
+              0.67,
+              0.57,
+              0.53,
+              0.5
+            ]
+          }
+        ],
+        "xLabel": "had",
+        "yLabel": "",
+        "low": 0,
+        "high": 1
+      },
+      "caption": "Wahi aam model. Had 0.5 se 0.2 ki: recall 0.5 se 0.67, precision 0.83 se 0.59."
+    },
+    {
+      "title": "Had kaun chunega?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "rupee",
+              "scale"
+            ],
+            "join": "arrow",
+            "text": "Fraud chhoota toh kitna nuksaan?"
+          },
+          {
+            "icons": [
+              "phone",
+              "person"
+            ],
+            "join": "arrow",
+            "text": "Jhootha alarm: kitne log pareshan?"
+          },
+          {
+            "icons": [
+              "target"
+            ],
+            "join": "",
+            "text": "Dono tol kar had chuno"
+          },
+          {
+            "icons": [
+              "lock",
+              "exam"
+            ],
+            "join": "arrow",
+            "text": "Had train ke andar chuno, test aakhir mein"
+          }
+        ]
+      },
+      "caption": "Test par had chunoge toh paper leak ho jaayega. Cross-validation kaam aata hai."
+    },
+    {
+      "title": "Sach bolein toh",
+      "points": [
+        "class_weight hamesha madad nahi karta. Aksar recall badhta hai aur precision girta hai.",
+        "balanced model ka chance asli chance nahi hota: woh fraud ko badha kar batata hai.",
+        "Fraud ke 30 hi examples hain: 1 pakda ya chhoota toh recall 0.03 badal jaata hai."
+      ]
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "train_test_split(X, y, stratify=y)",
+            "dono taraf barabar hissa"
+          ],
+          [
+            "model = LogisticRegression(class_weight=\"balanced\")",
+            "kam wale ki galti mehengi"
+          ],
+          [
+            "guess = model.predict_proba(X_test)[:, 1] >= 0.2",
+            "had khud chuno"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Sui dhoondne ke niyam",
+      "figure": {
+        "type": "trick",
+        "icon": "search",
+        "say": "Bhoosa gin kar khush mat ho, sui gino!",
+        "parts": [
+          [
+            "accuracy",
+            "bhoosa ginti hai"
+          ],
+          [
+            "stratify",
+            "sui dono dher mein"
+          ],
+          [
+            "class_weight",
+            "sui ka wazan badhao"
+          ],
+          [
+            "had",
+            "kitne shak par rukna hai"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "1000 mein 10 beemar. Model sabko theek bole. Accuracy?",
+      "options": [
+        "0.99",
+        "0.90",
+        "0.01"
+      ],
+      "why": "990 sahi, par ek bhi beemar nahi pakda.",
+      "check": "990 / 1000"
+    },
+    {
+      "text": "stratify=y kya karta hai?",
+      "options": [
+        "Dono taraf group ka hissa barabar rakhta hai",
+        "Kam wale group ke naye examples khud bana deta hai",
+        "Kam wale ko sirf train mein rakhta hai"
+      ],
+      "why": "Data mein 2% fraud ho toh train mein bhi 2%, test mein bhi 2%."
+    },
+    {
+      "text": "class_weight=\"balanced\" lagane par aksar kya hota hai?",
+      "options": [
+        "Recall badhta hai, precision girti hai",
+        "Recall aur precision dono badh jaate hain",
+        "Accuracy badhti hai, recall girta hai"
+      ],
+      "why": "Model zyada ko fraud bolta hai: zyada pakde, par jhoothe alarm bhi zyada."
+    },
+    {
+      "text": "40 fraud the. Model ne 50 ko fraud bola, unme 30 sahi. Recall?",
+      "options": [
+        "0.75",
+        "0.60",
+        "0.80"
+      ],
+      "why": "Recall = 30 / 40. 30 / 50 toh precision hai.",
+      "check": "30 / 40"
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. 98% accuracy, kaam zero",
+      "text": "5000 payment, 100 fraud. Yeh model sabko 'theek' bolta hai.",
+      "code": "import numpy as np\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.dummy import DummyClassifier\n\nrng = np.random.default_rng(0)\ny = np.array([1] * 100 + [0] * 4900)   # 1 = fraud\nX = rng.normal(size=(5000, 2))\nX[:100] += 2                           # fraud thode alag dikhte hain\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.3, stratify=y, random_state=0)\nprint(\"Test:\", len(y_test), \"Fraud:\", y_test.sum())\n\naalsi = DummyClassifier(strategy=\"most_frequent\").fit(X_train, y_train)\nprint(\"Accuracy:\", aalsi.score(X_test, y_test))\nprint(\"Fraud pakde:\", aalsi.predict(X_test).sum())"
+    },
+    {
+      "id": "c2",
+      "title": "2. class_weight se pehle aur baad",
+      "text": "Recall badha, par precision ka kya hua?",
+      "code": "from sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import precision_score, recall_score\n\nfor w in [None, \"balanced\"]:\n    m = LogisticRegression(class_weight=w).fit(X_train, y_train)\n    guess = m.predict(X_test)\n    print(\"class_weight:\", w)\n    print(\"  fraud bola:\", guess.sum())\n    print(\"  precision:\", round(precision_score(y_test, guess), 2))\n    print(\"  recall:\", round(recall_score(y_test, guess), 2))"
+    },
+    {
+      "id": "c3",
+      "title": "3. Had khiska kar dekho",
+      "text": "Wahi aam model, bas faisle ki had alag.",
+      "code": "model = LogisticRegression().fit(X_train, y_train)\nchance = model.predict_proba(X_test)[:, 1]\nprint(\"had  precision  recall\")\nfor had in [0.05, 0.1, 0.2, 0.3, 0.4, 0.5]:\n    guess = chance >= had\n    p = precision_score(y_test, guess)\n    r = recall_score(y_test, guess)\n    print(had, \" \", round(p, 2), \" \", round(r, 2))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Is data mein 2000 mein se 60 fraud hain. Had 0.1 rakho (chance 0.1 ya zyada ho toh fraud) aur test ka recall answer mein rakho.",
+    "code": "import numpy as np\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import recall_score\nfrom sklearn.model_selection import train_test_split\n\nrng = np.random.default_rng(7)\ny = np.array([1] * 60 + [0] * 1940)   # 1 = fraud\nX = rng.normal(size=(2000, 2))\nX[:60] += 1.8\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.4, stratify=y, random_state=0)\nmodel = LogisticRegression().fit(X_train, y_train)\nchance = model.predict_proba(X_test)[:, 1]\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import recall_score\nfrom sklearn.model_selection import train_test_split\n\nrng = np.random.default_rng(7)\ny = np.array([1] * 60 + [0] * 1940)   # 1 = fraud\nX = rng.normal(size=(2000, 2))\nX[:60] += 1.8\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.4, stratify=y, random_state=0)\nmodel = LogisticRegression().fit(X_train, y_train)\nchance = model.predict_proba(X_test)[:, 1]\n\nguess = chance >= 0.1\nanswer = recall_score(y_test, guess)\nprint(answer)",
+    "hints": [
+      "`chance` mein har payment ka fraud hone ka chance hai. Use had se milao, phir `recall_score` lagao.",
+      "`guess = chance >= ___`, phir `recall_score` mein pehle asli jawab, phir `guess`."
+    ],
+    "success": "Recall 0.79: 24 mein se 19 fraud pakde. Had 0.5 par sirf 9 pakde jaate.",
+    "tolerance": 0.005,
+    "answer": 0.791667
+  }
+}

@@ -397,6 +397,37 @@
       }
     },
     {
+      "title": "Khud utro ghaati mein",
+      "text": "Rate chuno, phir ek-ek kadam lo.",
+      "figure": {
+        "type": "valley",
+        "x": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y": [
+          32,
+          41,
+          48,
+          62,
+          69,
+          81
+        ],
+        "rates": [
+          0.001,
+          0.005,
+          0.01,
+          0.03,
+          0.06,
+          0.07
+        ]
+      }
+    },
+    {
       "title": "Ek step ka formula",
       "figure": {
         "type": "formula",

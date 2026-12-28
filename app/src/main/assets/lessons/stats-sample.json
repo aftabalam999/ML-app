@@ -1,0 +1,421 @@
+{
+  "id": 710,
+  "title": "Chance aur sample",
+  "cards": [
+    {
+      "title": "Daal chakhne ke liye ek chammach",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "food"
+            ],
+            "join": "",
+            "text": "Patili mein daal pak rahi hai"
+          },
+          {
+            "icons": [
+              "scale"
+            ],
+            "join": "",
+            "text": "Ek chammach chakha"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Poori patili ka namak samajh aaya"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Par bina hilaye chakha toh dhokha!"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Poori patili = sab log. Chammach = sample."
+    },
+    {
+      "title": "Sab se poochna mumkin nahi",
+      "figure": {
+        "type": "crowd",
+        "icon": "student",
+        "groups": [
+          [
+            "80",
+            "jinse nahi pooch paaye"
+          ],
+          [
+            "20",
+            "sample: jinse poocha"
+          ]
+        ]
+      },
+      "caption": "Sample se hum sabke baare mein andaza lagate hain. Sawaal: andaza kitna pakka?"
+    },
+    {
+      "title": "Chance kya hai",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "1",
+            "head"
+          ],
+          [
+            "÷",
+            ""
+          ],
+          [
+            "2",
+            "head ya tail"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "0.5",
+            "chance"
+          ]
+        ]
+      },
+      "caption": "0 matlab kabhi nahi, 1 matlab hamesha. 0.5 ka matlab: bahut baar uchhalo toh lagbhag aadhe head."
+    },
+    {
+      "title": "Sirf 10 toss",
+      "text": "Chhota sample aasaani se dhokha de deta hai.",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "values": [
+          0.5,
+          0.4,
+          0.6,
+          0.3,
+          0.4
+        ]
+      },
+      "caption": "5 sample, har ek mein 10 toss: kitna hissa head. Sikka theek hai, phir bhi ek baar 0.3 aaya!"
+    },
+    {
+      "title": "Ab 1000 toss",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "values": [
+          0.49,
+          0.53,
+          0.5,
+          0.49,
+          0.48
+        ]
+      },
+      "caption": "Wahi sikka, 5 sample. Ab sab 0.48 se 0.53 ke beech hain."
+    },
+    {
+      "title": "Bada sample kam hilta hai",
+      "figure": {
+        "type": "lines",
+        "x": [
+          5,
+          20,
+          80,
+          320
+        ],
+        "curves": [
+          {
+            "name": "sample ka mean kitna hilta hai",
+            "y": [
+              6.86,
+              3.42,
+              1.71,
+              0.86
+            ]
+          }
+        ],
+        "xLabel": "sample mein kitne log",
+        "yLabel": "hilna (marks)",
+        "low": 0
+      },
+      "caption": "5 log: aam taur par 6.86 marks idhar-udhar. 320 log: sirf 0.86."
+    },
+    {
+      "title": "4 guna log, aadha hilna",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "log",
+          "hilna"
+        ],
+        "rows": [
+          [
+            "5",
+            "6.86"
+          ],
+          [
+            "20",
+            "3.42"
+          ],
+          [
+            "80",
+            "1.71"
+          ],
+          [
+            "320",
+            "0.86"
+          ]
+        ],
+        "mark": 1
+      },
+      "caption": "Hilna lagbhag std ÷ √n hota hai. Isliye do guna pakka hone ke liye 4 guna log chahiye."
+    },
+    {
+      "title": "Bada sample bhi galat ho sakta hai",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "10,000 log, sirf mall se",
+            "icon": "bag",
+            "good": -1,
+            "lines": [
+              "gaon wale chhoot gaye",
+              "bada, par ek tarfa"
+            ]
+          },
+          {
+            "title": "500 log, har jagah se",
+            "icon": "shuffle",
+            "good": 1,
+            "lines": [
+              "sabko barabar mauka",
+              "chhota, par sahi"
+            ]
+          }
+        ]
+      },
+      "caption": "Bada sample kismat ka asar ghatata hai, ek tarfa chunav ko theek nahi karta."
+    },
+    {
+      "title": "Correlation: kya dono saath chalte hain?",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "r",
+          "matlab"
+        ],
+        "rows": [
+          [
+            "+1 ke paas",
+            "ek badhe, doosra bhi badhe"
+          ],
+          [
+            "0 ke paas",
+            "seedha rishta nahi dikhta"
+          ],
+          [
+            "-1 ke paas",
+            "ek badhe, doosra ghate"
+          ]
+        ]
+      },
+      "caption": "r hamesha -1 se 1 ke beech hota hai. Yeh sirf seedhi line wala rishta naapta hai."
+    },
+    {
+      "title": "Ice cream se pankhe bikte hain?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "shop",
+              "up"
+            ],
+            "join": "arrow",
+            "text": "Ice cream zyada biki"
+          },
+          {
+            "icons": [
+              "wave",
+              "up"
+            ],
+            "join": "arrow",
+            "text": "Usi din pankhe bhi zyada"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Kya ice cream ne pankhe bikwaye?"
+          },
+          {
+            "icons": [
+              "bulb"
+            ],
+            "join": "",
+            "text": "Nahi! Dono ke peechhe garmi thi"
+          }
+        ]
+      },
+      "caption": "Hamare namoona data mein r = 0.74 hai, phir bhi ek doosre ki wajah nahi."
+    },
+    {
+      "title": "Garmi ek si rakho, rishta gayab",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "sab din",
+          "ek si garmi"
+        ],
+        "values": [
+          0.74,
+          0.12
+        ]
+      },
+      "caption": "Sirf 30 se 34 degree wale din liye toh r 0.74 se 0.12 reh gaya.",
+      "points": [
+        "Saath chalna wajah ka saboot nahi hai.",
+        "Poocho: koi teesri cheez toh dono ko nahi chala rahi?"
+      ]
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "rng = np.random.default_rng(0)",
+            "har baar wahi chance"
+          ],
+          [
+            "sample = rng.choice(marks, size=80)",
+            "80 log chuno"
+          ],
+          [
+            "r = np.corrcoef(ice, pankhe)[0, 1]",
+            "dono ka correlation"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Chammach yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "food",
+        "say": "Achhe se hilao, bada chammach lo, phir bolo!",
+        "parts": [
+          [
+            "hilao",
+            "sabko barabar mauka"
+          ],
+          [
+            "bada chammach",
+            "bada sample kam hilta hai"
+          ],
+          [
+            "4 guna log",
+            "hilna aadha"
+          ],
+          [
+            "r",
+            "saath chalna, wajah nahi"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "10 toss mein 7 head aaye. Kya sikka kharab hai?",
+      "options": [
+        "Itne kam toss se pata nahi chalta",
+        "Haan, theek sikka 5 hi head deta",
+        "Nahi, 7 head ka matlab theek sikka hai"
+      ],
+      "why": "10 toss mein 7 head theek sikke se bhi aa jaate hain. Aur toss karo."
+    },
+    {
+      "text": "Sample 100 se 400 log ka kiya. Mean ka hilna kitna reh jaayega?",
+      "options": [
+        "lagbhag aadha",
+        "chauthai",
+        "bilkul utna hi"
+      ],
+      "why": "Hilna √n se ghatta hai. 4 guna log, √4 = 2, yaani aadha."
+    },
+    {
+      "text": "Jin dino chhaate zyada bikte hain, jaam bhi zyada lagta hai. Sabse sahi baat?",
+      "options": [
+        "Baarish dono ki wajah ho sakti hai",
+        "Chhaate bikne se jaam lagta hai",
+        "Jaam lagne se log chhaate khareedte hain"
+      ],
+      "why": "Saath chalna wajah nahi hai. Yahan teesri cheez baarish hai."
+    },
+    {
+      "text": "Ek theek paase par 6 aane ka chance?",
+      "options": [
+        "0.17",
+        "0.60",
+        "0.06"
+      ],
+      "why": "6 mein se 1: 1 / 6 = 0.17.",
+      "check": "round(1 / 6, 2)"
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Sikka uchhalo",
+      "text": "1 = head, 0 = tail. Asli chance 0.5 hai. Har size ke 5 sample.",
+      "code": "import numpy as np\n\nrng = np.random.default_rng(1)\nfor n in [10, 1000]:\n    toss = rng.integers(0, 2, size=(5, n))\n    print(n, \"toss, head ka hissa:\")\n    print(\"  \", toss.mean(axis=1).round(2))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Sample ka mean kitna hilta hai",
+      "text": "10,000 students ke marks (namoona). Har size ke 1000 sample lo.",
+      "code": "rng = np.random.default_rng(0)\nmarks = rng.normal(60, 15, size=10000).clip(0, 100)\nprint(\"Sabka mean:\", round(marks.mean(), 1))\n\nfor n in [5, 20, 80, 320]:\n    means = rng.choice(marks, size=(1000, n)).mean(axis=1)\n    print(n, \"log -> hilna\", round(means.std(), 2))"
+    },
+    {
+      "id": "c3",
+      "title": "3. Saath chalna, wajah nahi",
+      "text": "Garmi badhe toh ice cream bhi bike, pankhe bhi. Namoona data.",
+      "code": "rng = np.random.default_rng(3)\ngarmi = rng.uniform(20, 44, size=300)\nice = 5 * garmi + rng.normal(scale=20, size=300)\npankhe = 8 * garmi + rng.normal(scale=30, size=300)\nprint(\"Sab din:\", round(np.corrcoef(ice, pankhe)[0, 1], 2))\n\nek_si = (garmi > 30) & (garmi < 34)   # lagbhag ek jaisi garmi\nr = np.corrcoef(ice[ek_si], pankhe[ek_si])[0, 1]\nprint(\"Ek si garmi:\", round(r, 2))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Isi tarah 1000 sample lo, har ek mein 25 log. Un 1000 mean ka std answer mein rakho.",
+    "code": "import numpy as np\n\nrng = np.random.default_rng(0)\nmarks = rng.normal(60, 15, size=10000).clip(0, 100)\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\n\nrng = np.random.default_rng(0)\nmarks = rng.normal(60, 15, size=10000).clip(0, 100)\nmeans = rng.choice(marks, size=(1000, 25)).mean(axis=1)\nanswer = means.std()\nprint(answer)",
+    "hints": [
+      "`rng.choice` se ek saath 1000 sample nikal sakte ho: 1000 rows, har row mein 25 log. Phir har row ka mean.",
+      "Bharo: `means = rng.choice(marks, size=(1000, ___)).mean(axis=1)`. Phir `means` ka `std()` lo."
+    ],
+    "success": "Lagbhag 3 marks ka hilna: 15 ÷ √25 = 3 bhi yahi kehta hai.",
+    "tolerance": 0.3,
+    "answer": 2.936377
+  }
+}

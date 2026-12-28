@@ -95,6 +95,14 @@ sealed interface Figure {
     data class Pca(val points: Points, val xLabel: String, val yLabel: String) : Figure
     /** Two groups of dots; the learner places a new one and picks K. [names] are the groups. */
     data class Knn(val points: Points, val group: List<Int>, val names: List<String>, val at: Pair<Double, Double>, val xLabel: String, val yLabel: String) : Figure
+    /** Two groups of dots; the learner picks how many questions deep the tree may go. */
+    data class TreePlay(val points: Points, val group: List<Int>, val names: List<String>, val xLabel: String, val yLabel: String) : Figure
+    /** Two groups, 0 below and 1 above; the learner tilts the road between them. [slopes] lists the choices. */
+    data class Road(val points: Points, val group: List<Int>, val names: List<String>, val slopes: List<Double>, val xLabel: String, val yLabel: String) : Figure
+    /** The valley of the error over the slope of a line through these points; the learner picks the learning rate and takes steps. */
+    data class Valley(val points: Points, val rates: List<Double>) : Figure
+    /** One neuron with two inputs; the learner turns its weights to tell the two groups apart. */
+    data class Neuron(val points: Points, val group: List<Int>, val names: List<String>, val xLabel: String, val yLabel: String) : Figure
     /** Train and test dots; the learner picks the degree of the curve. */
     data class Degree(val train: Points, val test: Points) : Figure
     /** A model's scores and the truth (0 or 1); the learner moves the threshold. */
@@ -153,11 +161,17 @@ sealed interface Figure {
             "dbscan" -> Dbscan(Points(o.getJSONArray("x").doubles(), o.getJSONArray("y").doubles()), o.getJSONArray("reach").doubles(), o.getInt("minSamples"))
             "dendrogram" -> Dendrogram(o.getJSONArray("leaves").strings(), o.getJSONArray("joins").rows().map { Triple(it[0].toInt(), it[1].toInt(), it[2]) })
             "pca" -> Pca(Points(o.getJSONArray("x").doubles(), o.getJSONArray("y").doubles()), o.optString("xLabel"), o.optString("yLabel"))
+            "treeplay" -> TreePlay(points(o), groups(o), o.getJSONArray("names").strings(), o.optString("xLabel"), o.optString("yLabel"))
+            "road" -> Road(points(o), groups(o), o.getJSONArray("names").strings(), o.getJSONArray("slopes").doubles(), o.optString("xLabel"), o.optString("yLabel"))
+            "valley" -> Valley(points(o), o.getJSONArray("rates").doubles())
+            "neuron" -> Neuron(points(o), groups(o), o.getJSONArray("names").strings(), o.optString("xLabel"), o.optString("yLabel"))
             "threshold" -> Threshold(o.getJSONArray("scores").doubles(), o.getJSONArray("actual").doubles().map { it.toInt() })
             else -> null
         }
 
         private fun node(o: JSONObject): Tree.Node = Tree.Node(o.getString("text"), o.optJSONObject("yes")?.let(::node), o.optJSONObject("no")?.let(::node))
+        private fun points(o: JSONObject) = Points(o.getJSONArray("x").doubles(), o.getJSONArray("y").doubles())
+        private fun groups(o: JSONObject) = o.getJSONArray("group").doubles().map { it.toInt() }
         private fun JSONArray.doubles() = List(length()) { getDouble(it) }
         private fun JSONArray.rows() = List(length()) { getJSONArray(it).doubles() }
         private fun JSONArray.pairs() = List(length()) { getJSONArray(it).let { p -> p.getString(0) to p.getString(1) } }

@@ -49,6 +49,8 @@ sealed interface Screen {
     data object Tables : Screen
     data object TableNew : Screen
     data class TableOpen(val id: String) : Screen
+    data object Interview : Screen
+    data class Certified(val track: Track) : Screen
     data object Notes : Screen
     data class NoteOpen(val id: String) : Screen
     data class Lessons(val track: Track) : Screen
@@ -225,8 +227,53 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     fun showTables() { screen = Screen.Tables }
     fun newTable() { screen = Screen.TableNew }
     fun openTable(id: String) { screen = Screen.TableOpen(id) }
-    fun createTable(name: String, x: String, y: String, rows: List<Entry> = emptyList()) { tables.create(name, x, y, rows, clock())?.let { openTable(it.id) } }
-    fun openSample(sample: OwnTable) = tables.copyOf(sample)?.let { openTable(it.id) } ?: createTable(sample.name, sample.xName, sample.yName, sample.rows)
+    fun createTable(name: String, x: String, y: String, rows: List<Entry> = emptyList(), more: List<String> = emptyList(), yesNo: Boolean = false) { tables.create(name, x, y, rows, clock(), more, yesNo)?.let { openTable(it.id) } }
+    fun openSample(sample: OwnTable) = tables.copyOf(sample)?.let { openTable(it.id) } ?: createTable(sample.name, sample.xName, sample.yName, sample.rows, sample.more, sample.yesNo)
+
+    // Mock interview (Interview.kt)
+    /** The interview under way or just finished, or null before the first. */
+    var interview by mutableStateOf<MockInterview?>(null)
+        private set
+    fun showInterview() {
+        if (interview?.finished == true) interview = null
+        newStreak = null
+        screen = Screen.Interview
+    }
+    fun startInterview() { newStreak = null; interview = MockInterview.from(catalog.decks.first { it.id == "interview" }, ::isKnown) }
+    /** A good answer marks the card as known, so it comes back later like any other; the others are to be learned again. */
+    fun markInterview(mark: Mark) {
+        val run = interview ?: return
+        val card = run.cards.getOrNull(run.index) ?: return
+        if (!run.mark(mark)) return
+        know(card, mark == Mark.WELL)
+        if (run.finished) countToday()
+    }
+    /** The card to show open when its deck opens. */
+    var cardToOpen = -1
+        private set
+    fun showCard(card: DeckCard) {
+        cardToOpen = card.id
+        show(catalog.decks.first { card in it.cards })
+        cardsFromInterview = true
+    }
+    fun cardOpened() { cardToOpen = -1 }
+    private var cardsFromInterview = false
+
+    // Certificate of a finished track (Certificate.kt)
+    /** The name on certificates. It stays on this phone and is not in the backup file. */
+    var certificateName by mutableStateOf(progress.getString("certificate-name", null))
+        private set
+    fun nameCertificate(name: String) {
+        certificateName = Certificate.tidyName(name).ifEmpty { return }
+        progress.edit().putString("certificate-name", certificateName).apply()
+    }
+    fun hasCertificate(track: Track) = finished(track) == track.lessons.size
+    /** The day a track was finished, or, for one finished before certificates existed, the day this was first asked. */
+    fun finishedOn(track: Track): Long {
+        val key = "finished/${track.id}"
+        return progress.getLong(key, 0).takeIf { it > 0 } ?: clock().also { progress.edit().putLong(key, it).apply() }
+    }
+    fun showCertificate(track: Track) { if (hasCertificate(track)) screen = Screen.Certified(track) }
 
     // Khaali notebook (Notebook.kt)
     fun showNotebooks() { screen = Screen.Notes }
@@ -263,15 +310,17 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     private val failed = mutableSetOf<String>()
 
     fun show(track: Track) { screen = Screen.Lessons(track) }
-    fun show(deck: Deck) { newStreak = null; screen = Screen.Cards(deck) }
+    fun show(deck: Deck) { newStreak = null; cardsFromInterview = false; screen = Screen.Cards(deck) }
 
     /** One step back. False on the first screen, where the phone's back button should close the app. */
     fun back(): Boolean {
-        screen = when (screen) {
+        screen = when (val now = screen) {
             Screen.LessonOpen -> cardsBehind ?: Screen.Lessons(catalog.trackOf(lesson))
             is Screen.Lessons, Screen.Badges, Screen.Revision, Screen.Own -> Screen.Home
             is Screen.OwnOpen, Screen.OwnNew -> Screen.Own
-            Screen.Bugs, is Screen.Cards, Screen.Tables, Screen.Notes -> Screen.Home
+            is Screen.Certified -> Screen.Lessons(now.track)
+            is Screen.Cards -> if (cardsFromInterview) Screen.Interview.also { cardsFromInterview = false } else Screen.Home
+            Screen.Bugs, Screen.Tables, Screen.Notes, Screen.Interview -> Screen.Home
             is Screen.TableOpen, Screen.TableNew -> Screen.Tables
             Screen.BugOpen -> Screen.Bugs
             is Screen.NoteOpen -> Screen.Notes
@@ -600,6 +649,12 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     fun run(cell: Cell) {
         if (runningCell != null) return
         problem = null
+        // Python from before pandas was added to it: the rest is asked for only when the code needs it.
+        if (lab.isReady && !lab.isComplete && (labState == LabState.Ready || labState == LabState.Off) && (before(cell) + cell).any { PANDAS.containsMatchIn(code(it)) }) {
+            waiting = cell
+            askDownload = true
+            return
+        }
         when (labState) {
             LabState.Ready -> runNow(cell)
             is LabState.NotDownloaded -> { waiting = cell; askDownload = true }
@@ -609,11 +664,13 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         }
     }
 
+    private fun before(cell: Cell) = lesson.cells.takeWhile { it.id != cell.id }.filter { cell in lesson.cells && it.id !in ran && it.id !in failed && code(it).isNotBlank() }
+
     /** Runs [cell], and before it any earlier cells whose variables Python does not have (after a restart, or skipped). */
     private fun runNow(cell: Cell) {
         target = cell
         queue.clear()
-        queue += lesson.cells.takeWhile { it.id != cell.id }.filter { cell in lesson.cells && it.id !in ran && it.id !in failed && code(it).isNotBlank() }
+        queue += before(cell)
         queue += cell
         runNext()
     }
@@ -650,6 +707,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         askDownload = false
         problem = null
         if (download?.isActive == true) return
+        if (labState == LabState.Ready) { runner.close(); ran.clear() } // it starts again with the new files
         labState = LabState.Downloading(lab.downloadedBytes)
         // A paused download may still be writing its last piece; never let two write the same file.
         download = viewModelScope.launch { downloading.withLock {
@@ -667,12 +725,12 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
                     )
                 }.exceptionOrNull()
             }
-            if (failure == null && lab.isReady) {
+            if (failure == null && lab.isComplete) {
                 measured["Download"] = "${mb(lab.totalBytes - had)} MB, ${(SystemClock.elapsedRealtime() - began) / 1000} s"
                 labState = LabState.Off
                 waiting?.let(::run)
             } else {
-                labState = LabState.NotDownloaded(lab.downloadedBytes)
+                labState = if (lab.isReady) LabState.Off else LabState.NotDownloaded(lab.downloadedBytes)
                 waiting = null
                 problem = if (failure is CodeLab.NoSpace) "Phone mein jagah kam hai. Kareeb ${mb(lab.totalBytes) + 20} MB khaali karo, phir dobara try karo."
                 else "Download ruk gaya. Internet check karke dobara try karo, jitna ho chuka hai wahin se aage badhega."
@@ -683,7 +741,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     fun pauseDownload() {
         download?.cancel()
         waiting = null
-        labState = LabState.NotDownloaded(lab.downloadedBytes)
+        labState = if (lab.isReady) LabState.Off else LabState.NotDownloaded(lab.downloadedBytes)
     }
 
     // From Python
@@ -722,6 +780,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
             if (correct && lesson.id !in done) {
                 done = done + lesson.id
                 progress.edit().putStringSet("done", done.map { it.toString() }.toSet()).apply()
+                catalog.tracks.find { lesson in it.lessons }?.takeIf(::hasCertificate)?.let(::finishedOn) // its certificate carries this day
             }
             if (correct) countToday()
         }
@@ -787,6 +846,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     override fun onCleared() = runner.close()
 
     private companion object {
+        val PANDAS = Regex("""(?m)^\s*(import|from)\s[^#\n]*\bpandas\b""")
         /** Lesson id and place in its quiz: **, index 0, == and return. School maths alone answers none of them. */
         val CHECK = listOf(1 to 1, 2 to 0, 3 to 0, 4 to 1)
         fun cardKey(id: Int) = "$CARD_KEY$id"

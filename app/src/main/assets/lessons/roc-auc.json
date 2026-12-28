@@ -1,0 +1,464 @@
+{
+  "id": 126,
+  "title": "ROC curve aur AUC",
+  "cards": [
+    {
+      "title": "Smoke alarm ki had",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "bolt",
+              "warning"
+            ],
+            "join": "arrow",
+            "text": "Had bahut neeche: roti bhuni, alarm baja"
+          },
+          {
+            "icons": [
+              "sleep",
+              "hidden"
+            ],
+            "join": "arrow",
+            "text": "Had bahut upar: aag lagi, alarm chup"
+          },
+          {
+            "icons": [
+              "settings",
+              "balance"
+            ],
+            "join": "arrow",
+            "text": "Kahin beech mein theek had"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Alag had par alarm kaisa? Sab ek saath dekhein"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Model score deta hai, faisla had",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Insaan",
+          "Model ka score: 0.7",
+          "Had: 0.5",
+          "0.7 zyada: beemar"
+        ]
+      },
+      "caption": "Precision aur recall ek hi had ke liye hote hain. Had badli toh dono badal gaye."
+    },
+    {
+      "title": "Khud khelo: had khiskao",
+      "text": "10 log: 5 beemar, 5 theek.",
+      "figure": {
+        "type": "threshold",
+        "scores": [
+          0.95,
+          0.85,
+          0.7,
+          0.45,
+          0.3,
+          0.8,
+          0.5,
+          0.35,
+          0.2,
+          0.1
+        ],
+        "actual": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "caption": "Had 0.5 par: 5 mein se 3 beemar pakde, 2 jhoothe alarm. Had 0.3 par sab pakde, par 3 jhoothe alarm."
+    },
+    {
+      "title": "Do naap, har had par",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "naap",
+          "sawaal",
+          "had 0.5 par"
+        ],
+        "rows": [
+          [
+            "recall (TPR)",
+            "beemaron mein se kitne pakde?",
+            "3 / 5 = 0.6"
+          ],
+          [
+            "jhootha alarm (FPR)",
+            "theek logon mein se kitnon par alarm?",
+            "2 / 5 = 0.4"
+          ]
+        ]
+      },
+      "caption": "Recall upar chahiye, jhootha alarm neeche."
+    },
+    {
+      "title": "Had neeche laate jao",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "had",
+          "jhootha alarm",
+          "recall"
+        ],
+        "rows": [
+          [
+            "0.95",
+            "0.0",
+            "0.2"
+          ],
+          [
+            "0.7",
+            "0.2",
+            "0.6"
+          ],
+          [
+            "0.45",
+            "0.4",
+            "0.8"
+          ],
+          [
+            "0.3",
+            "0.6",
+            "1.0"
+          ]
+        ]
+      },
+      "caption": "Recall badhta hai, par jhootha alarm bhi. Muft mein kuch nahi milta."
+    },
+    {
+      "title": "Yahi hai ROC curve",
+      "text": "Har had ka ek dot lagao aur jod do.",
+      "figure": {
+        "type": "lines",
+        "x": [
+          0,
+          0,
+          0,
+          0.2,
+          0.2,
+          0.4,
+          0.4,
+          0.6,
+          0.6,
+          1
+        ],
+        "curves": [
+          {
+            "name": "hamara model",
+            "y": [
+              0,
+              0.2,
+              0.4,
+              0.4,
+              0.6,
+              0.6,
+              0.8,
+              0.8,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "sikka uchhalna",
+            "y": [
+              0,
+              0,
+              0,
+              0.2,
+              0.2,
+              0.4,
+              0.4,
+              0.6,
+              0.6,
+              1
+            ]
+          }
+        ],
+        "xLabel": "jhootha alarm (FPR)",
+        "yLabel": "recall (TPR)",
+        "low": 0,
+        "high": 1
+      },
+      "caption": "Curve ka har kona ek had hai. Upar-baayein kona sabse achha: sab pakde, koi jhootha alarm nahi."
+    },
+    {
+      "title": "AUC: curve ke neeche ki jagah",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "AUC",
+          "matlab"
+        ],
+        "rows": [
+          [
+            "1.0",
+            "har beemar ka score har theek se upar"
+          ],
+          [
+            "0.76",
+            "hamara model"
+          ],
+          [
+            "0.5",
+            "sikka uchhalne jaisa"
+          ],
+          [
+            "0.5 se kam",
+            "ulta bol raha hai: labels jaancho"
+          ]
+        ]
+      },
+      "caption": "Ek hi number, bina koi had chune."
+    },
+    {
+      "title": "AUC ka asli matlab",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "sick",
+              "person"
+            ],
+            "join": "arrow",
+            "text": "Ek beemar uthao, koi bhi"
+          },
+          {
+            "icons": [
+              "well",
+              "person"
+            ],
+            "join": "arrow",
+            "text": "Ek theek insaan uthao, koi bhi"
+          },
+          {
+            "icons": [
+              "robot",
+              "question"
+            ],
+            "join": "arrow",
+            "text": "Kya beemar ka score bada hai?"
+          },
+          {
+            "icons": [
+              "target"
+            ],
+            "join": "",
+            "text": "Aisa hone ka chance = AUC"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Score barabar ho toh aadha gina jaata hai."
+    },
+    {
+      "title": "Gin kar dekho: 25 jode",
+      "text": "5 beemar x 5 theek = 25 jode.",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "0.95",
+          "0.85",
+          "0.7",
+          "0.45",
+          "0.3"
+        ],
+        "values": [
+          5,
+          5,
+          4,
+          3,
+          2
+        ]
+      },
+      "caption": "Har beemar ka score kitne theek logon se bada: 5 + 5 + 4 + 3 + 2 = 19. Aur 19 / 25 = 0.76."
+    },
+    {
+      "title": "AUC sirf line dekhta hai",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Score",
+            "icon": "list",
+            "good": 0,
+            "lines": [
+              "0.95, 0.85, 0.7...",
+              "AUC 0.76"
+            ]
+          },
+          {
+            "title": "Score ÷ 10",
+            "icon": "down",
+            "good": 0,
+            "lines": [
+              "0.095, 0.085, 0.07...",
+              "AUC 0.76"
+            ]
+          }
+        ]
+      },
+      "caption": "Kaun aage kaun peeche, bas yahi mayne rakhta hai. Isliye AUC nahi batata ki 0.7 sach mein 70% chance hai ya nahi."
+    },
+    {
+      "title": "Kab dhokha deta hai",
+      "text": "Beemar bahut kam hon toh AUC akela kaafi nahi. Precision bhi dekho.",
+      "figure": {
+        "type": "crowd",
+        "icon": "person",
+        "groups": [
+          [
+            "5",
+            "sach mein beemar"
+          ],
+          [
+            "95",
+            "jhootha alarm"
+          ]
+        ]
+      },
+      "caption": "10,000 log, 100 beemar. AUC 0.93, wah! Par had 1 par 1675 ko beemar bola aur sirf 85 the: precision 0.05. Tasveer: har 100 alarm mein lagbhag 5 sahi."
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "fpr, tpr, had = roc_curve(actual, score)",
+            "har had ka hisaab"
+          ],
+          [
+            "chance = model.predict_proba(X_test)[:, 1]",
+            "score lo, 0/1 nahi"
+          ],
+          [
+            "roc_auc_score(y_test, chance)",
+            "ek number"
+          ]
+        ]
+      },
+      "caption": "predict() ke 0/1 doge toh score ki line kho jaayegi, aur AUC galat aayega."
+    },
+    {
+      "title": "Alarm yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "warning",
+        "say": "ROC har had dikhaye, AUC sabka ek number bataye!",
+        "parts": [
+          [
+            "ROC",
+            "har had par recall aur jhootha alarm"
+          ],
+          [
+            "AUC",
+            "beemar ka score theek se upar hone ka chance"
+          ],
+          [
+            "0.5",
+            "sikka"
+          ],
+          [
+            "beemar kam",
+            "precision bhi dekho"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "AUC 0.5 ka matlab?",
+      "options": [
+        "Model sikka uchhalne jaisa hai",
+        "Model aadhe beemar pakad leta hai",
+        "Had ko 0.5 par rakhna chahiye"
+      ],
+      "why": "Aadhe jodon mein hi beemar ka score upar hai: yeh toh andaze se bhi ho jaata hai."
+    },
+    {
+      "text": "Had neeche laane par kya hota hai?",
+      "options": [
+        "Recall badhta hai ya wahi rehta hai",
+        "Jhoothe alarm hamesha kam ho jaate hain",
+        "Model ka AUC badal jaata hai"
+      ],
+      "why": "Zyada logon ko beemar bola, toh pakde hue kam nahi ho sakte. Jhoothe alarm bhi badh sakte hain."
+    },
+    {
+      "text": "3 beemar, 4 theek. 12 jodon mein 9 baar beemar ka score bada. AUC?",
+      "options": [
+        "0.75",
+        "0.90",
+        "0.33"
+      ],
+      "why": "9 / 12 = 0.75.",
+      "check": "9 / 12"
+    },
+    {
+      "text": "roc_auc_score ko model se kya dena chahiye?",
+      "options": [
+        "predict_proba() ke chance",
+        "predict() ke 0 aur 1 wale faisle",
+        "fit() wala model"
+      ],
+      "why": "AUC score ki line dekhta hai. 0/1 mein woh line kho jaati hai."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Har had par kya hota hai",
+      "text": "1 = beemar, 0 = theek. Score model ne diya.",
+      "code": "from sklearn.metrics import roc_curve, roc_auc_score\n\nactual = [1, 1, 1, 1, 1, 0, 0, 0, 0, 0]\nscore = [0.95, 0.85, 0.7, 0.45, 0.3, 0.8, 0.5, 0.35, 0.2, 0.1]\n\nfpr, tpr, had = roc_curve(actual, score)\nprint(\"had  jhootha-alarm  recall\")\nfor h, f, t in zip(had, fpr, tpr):\n    print(round(h, 2), \" \", round(f, 1), \" \", round(t, 1))"
+    },
+    {
+      "id": "c2",
+      "title": "2. AUC ka matlab gin kar dekho",
+      "text": "Har beemar ko har theek insaan se milao: kiska score bada?",
+      "code": "jeet = 0\nfor i in range(10):\n    for j in range(10):\n        if actual[i] == 1 and actual[j] == 0:\n            jeet += score[i] > score[j]\nprint(\"Jode jeete:\", jeet, \"of 25 =\", jeet / 25)\nprint(\"AUC:\", round(roc_auc_score(actual, score), 2))\n\nchhote = [s / 10 for s in score]   # sab score 10 guna chhote\nprint(\"Chhote score ka AUC:\", round(roc_auc_score(actual, chhote), 2))"
+    },
+    {
+      "id": "c3",
+      "title": "3. AUC achha, phir bhi dikkat",
+      "text": "10,000 logon mein sirf 100 beemar. Namoona data.",
+      "code": "import numpy as np\n\nrng = np.random.default_rng(0)\nsach = np.array([1] * 100 + [0] * 9900)\nnaap = np.concatenate([rng.normal(2, 1, 100), rng.normal(0, 1, 9900)])\nprint(\"AUC:\", round(roc_auc_score(sach, naap), 2))\n\nbola = naap >= 1\nsahi = sach[bola].sum()\nprint(\"Beemar bola:\", bola.sum())\nprint(\"Sach mein the:\", sahi)\nprint(\"Precision:\", round(sahi / bola.sum(), 2))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Model fit ho chuka hai. Test data par uska AUC nikalo aur answer mein rakho.",
+    "code": "import numpy as np\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import roc_auc_score\nfrom sklearn.model_selection import train_test_split\n\nrng = np.random.default_rng(4)\ny = rng.integers(0, 2, size=200)\nX = rng.normal(size=(200, 2)) + y[:, None] * 0.9\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.3, random_state=0)\nmodel = LogisticRegression().fit(X_train, y_train)\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import roc_auc_score\nfrom sklearn.model_selection import train_test_split\n\nrng = np.random.default_rng(4)\ny = rng.integers(0, 2, size=200)\nX = rng.normal(size=(200, 2)) + y[:, None] * 0.9\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.3, random_state=0)\nmodel = LogisticRegression().fit(X_train, y_train)\n\nchance = model.predict_proba(X_test)[:, 1]\nanswer = roc_auc_score(y_test, chance)\nprint(answer)",
+    "hints": [
+      "AUC ko 0/1 nahi, score chahiye. Isliye `predict` nahi, `predict_proba` use karo, aur uska doosra column lo.",
+      "`chance = model.predict_proba(X_test)[:, ___]`, phir `roc_auc_score` ko pehle asli jawab do, phir `chance`."
+    ],
+    "success": "AUC 0.84: 100 jodon mein lagbhag 84 baar group 1 wale ka score bada.",
+    "tolerance": 0.005,
+    "answer": 0.840402
+  }
+}

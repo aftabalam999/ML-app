@@ -5,8 +5,11 @@ An Android app to learn machine learning by seeing it, running it and changing i
 - **A starting path:** before the first lesson the app asks how much Python the learner knows: none (starts with Python),
   some (four questions decide), or well (starts with supervised learning). They can skip it, and change it on the home screen.
 - **Python:** 7 short lessons from the very first line of code (variables, lists and loops, if/else, functions, dictionaries, NumPy).
-- **Supervised Learning:** from the start, 25 lessons: regression, building a good model,
-  classification, trees and beyond, and two projects.
+- **Supervised Learning:** from the start, 29 lessons: regression, building a good model,
+  classification, trees and beyond, real-world questions (ROC-AUC, rare cases, text, time series), and two projects.
+- **Data Science:** 14 lessons: pandas, a little statistics, and four projects on real Indian data (fertiliser and crops,
+  Mumbai's rain, the price of tea, the climate of 30 cities). `tools/get_datasets.py` fetched the data and names its sources
+  and licence (CC BY 4.0); each project says where its data is from, and so does `assets/licences.txt`.
 - **Unsupervised Learning:** 33 lessons: clustering (K-Means to HDBSCAN, GMM, spectral), fewer dimensions (PCA to t-SNE,
   NMF, ICA, topics, autoencoder), odd-one-out detection, association rules, and two projects. Little maths, mostly
   pictures, and in each lesson how the algorithm solves the problem, step by step.
@@ -27,6 +30,10 @@ An Android app to learn machine learning by seeing it, running it and changing i
   **Quiz** to tap through, editable Python cells with real scikit-learn
   (**Chalao**) and a challenge the app checks (**Karo**). The linear regression lesson also has a graph to drag
   (**Dekho**) and gradient descent step by step (**Samjho**).
+- **Mock interview:** ten interview cards, each from another topic, those not known yet first. The learner answers aloud, looks
+  at the answer and marks themself; nothing is recorded. A good answer marks the card as known (`Interview.kt`).
+- **Certificate:** a picture with the learner's name for each finished track, to share or save (`Certificate.kt`). It says that
+  the lessons were done and that it is no supervised exam. The name stays on the phone and is not in the backup file.
 - **Apna model:** the learner draws with a finger and teaches the phone: numbers (up to 3, 5, 9, 20, 50 or 99), shapes,
   arrows, signs, English and Hindi letters, pictures, or a model of their own with the names they give. Each model has a
   ten-question quiz the app marks, free play, and the data to look at. From 20 up a number is split into its digits, so
@@ -37,6 +44,8 @@ An Android app to learn machine learning by seeing it, running it and changing i
   once, the miss is compared with always saying the average, and it speaks up about a slip of the finger, a bend, copied
   rows, too few rows, and predictions outside the data. Its limits were tried on thousands of made-up tables
   (`OwnDataTest.kt`); `tools/check_own_data.mjs` compares the Python with the app. All on the phone (`OwnData.kt`).
+  A table may also have up to four columns to look at, and yes or no as its answer (`OwnDataWide.kt`): ridge or logistic
+  regression, the same as scikit-learn's, judged the same way. `OwnDataWideTest` keeps chance from looking like a model.
 - **Khaali notebook:** blank pages for any Python the learner likes: cells to write, run and keep (`Notebook.kt`). Nothing is
   marked, and it counts for no streak or badge. A notebook is kept as a lesson with only cells, so running, Stop and errors
   work as in lessons. Before a cell runs, the ones above it run if Python does not have them yet, except empty ones and those
@@ -50,8 +59,10 @@ An Android app to learn machine learning by seeing it, running it and changing i
   Listed in `assets/bugs.json`, one file each in `assets/bugs/`; `tools/check_bugs.mjs` proves in real Python that the
   broken code fails the way its `kind` says and that the solution passes, and writes the answer.
 
-No server of ours. Python (Pyodide, about 35 MB) downloads once, the first time code is run, and then works offline.
+No server of ours. Python (Pyodide, about 40 MB with pandas) downloads once, the first time code is run, and then works offline.
 Code, answers and progress stay on the phone.
+pandas came later: files marked `extra` in `codelab.json`. A phone with the older 35 MB goes on working, and is asked for the
+remaining 5 MB only when code imports pandas.
 
 ## Login
 
@@ -78,6 +89,10 @@ too often.
 A lesson whose `data` has a `naksha` (such a `map`) also gets `chalo` (one step), `dikhao` (print the world), `kaam_sab`,
 `jagahein` and `shuru` from the `mllab` module. `bootstrap.py` and `Maze.kt` hold the same rules; a pit costs 10 unless
 `data` has a `gaddha`.
+
+A lesson's `files` (name and text) are there for its code to open, so `pd.read_csv("bikri.csv")` works as on a computer.
+
+Ids of lessons and bugs share one row of numbers: bugs have 401 to 415, the Data Science track 701 to 714.
 
 A cell may use variables from the cells above it: the app runs those first when Python does not have them yet. The
 challenge must stand on its own.
@@ -110,6 +125,10 @@ A lesson's `cards` are what Padho shows. A card has a `title` and any of `text`,
 | `bandit` | `chances` | Playable: which machine wins most? |
 | `discount` | `prize` | Playable: slide gamma |
 | `pca` | `x`, `y`, `xLabel`, `yLabel` | Playable: turn the line, see how much spread is kept |
+| `treeplay` | `x`, `y`, `group`, `names`, `xLabel`, `yLabel` | Playable: how many questions deep may the tree go? |
+| `road` | as `treeplay`, group 0 below and 1 above, and `slopes` (the choices) | Playable: tilt the SVM's road until it is widest |
+| `valley` | `x`, `y`, `rates` (the choices) | Playable: pick a learning rate, go down the error step by step |
+| `neuron` | as `treeplay` | Playable: turn the weights of one neuron |
 
 The playable ones are worked out in Kotlin (`PlayModels.kt`, `LinearModel.kt`); `LogicTest` compares them with numbers
 from scikit-learn.
@@ -144,7 +163,7 @@ Answers are worked out, never typed. This runs every cell and every challenge of
 app uses, and fails if a lesson breaks or an answer in a file is wrong (`--write` stores the answers):
 
     npm i pyodide@314.0.8        # once, in any folder
-    node <repo>/tools/check_lessons.mjs
+    node <repo>/tools/check_lessons.mjs          # --only=slug,slug for a few
 
 ## Updates for installed apps
 
@@ -234,6 +253,7 @@ The Python runner is tested in Chromium with the app's own address, headers and 
 | `BugScreens.kt` | "Bug pakdo": the list of bugs and the screen to repair one |
 | `OwnModel.kt`, `OwnProjects.kt`, `OwnModelScreen.kt` | "Apna model": drawings, the models that learn them, and their screens |
 | `Notebook.kt`, `NotebookScreen.kt` | "Khaali notebook": the learner's own pages of Python, and their screens |
+| `Interview.kt`, `Certificate.kt` | The mock interview, and the certificate of a finished track |
 | `Rewards.kt`, `StreakAndBadges.kt` | Streak and badges: the rules, and how they look |
 | `PythonRunner.kt` | Hidden WebView; serves only the runner and the downloaded files, never the internet |
 | `CodeLab.kt` | One-time download: goes on by itself when a weak network breaks, resumes, checks SHA-256 |
@@ -251,7 +271,7 @@ and `tools/play_build.sh` start with it and stop if anything fails. Once the app
 |---|---|---|
 | Login | Google login, if a client id is set | none |
 | Updates | "Update check karo" (`Updater.kt`) | by Play |
-| Python | downloaded once (35 MB) | inside the app (`fetchPython` in `app/build.gradle.kts`) |
+| Python | downloaded once (40 MB) | inside the app (`fetchPython` in `app/build.gradle.kts`) |
 | Internet permission | yes | **no** |
 | Signed with | this Mac's debug key; must never change | an upload key, then Google's |
 

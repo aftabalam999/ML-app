@@ -92,7 +92,7 @@ fun NotebookScreen(vm: LessonViewModel, id: String) {
         }
     }) {
         Download(vm)
-        if (note.blank) Text("numpy, scipy aur scikit-learn yahan chalte hain. Internet aur phone ki files nahi.", color = Ink.soft, style = MaterialTheme.typography.bodyLarge)
+        if (note.blank) Text("numpy, pandas, scipy aur scikit-learn yahan chalte hain. Internet aur phone ki files nahi.", color = Ink.soft, style = MaterialTheme.typography.bodyLarge)
         val cells = vm.lesson.cells
         cells.forEach { cell -> key(cell.id) { CodeCell(vm, cell, if (cells.size > 1) ({ vm.removeNotebookCell(cell) }) else null) } }
         if (cells.size < Notebook.MOST_CELLS) SideButton("Naya cell jodo", onClick = vm::addNotebookCell)

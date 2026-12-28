@@ -69,31 +69,40 @@ private val coloured = VisualTransformation { text ->
 @Composable
 fun CodeText(code: String) = Text(coloured.filter(AnnotatedString(code)).text, style = editor)
 
-/** One notebook cell: editable code, Run / Stop, and its output. */
+/** One notebook cell: editable code, Run / Stop, and its output. In the learner's own notebook a cell has no code to go back to; [onRemove], if given, takes it away. */
 @Composable
-fun CodeCell(vm: LessonViewModel, cell: Cell) {
+fun CodeCell(vm: LessonViewModel, cell: Cell, onRemove: (() -> Unit)? = null) {
+    val own = vm.lesson.id == Notebook.LESSON_ID
     var value by remember(vm.lesson.id, cell.id) { mutableStateOf(TextFieldValue(vm.code(cell))) }
     var focused by remember { mutableStateOf(false) }
-    val change = { new: TextFieldValue ->
+    var tooLong by remember { mutableStateOf(false) }
+    val change = change@{ new: TextFieldValue ->
+        // Refused as a whole: code that is cut somewhere would only look saved.
+        tooLong = own && new.text.length > Notebook.LONGEST_CODE && new.text.length > value.text.length
+        if (tooLong) return@change
         val edit = if (new.text == value.text) null else tidyTyping(value.text, new.text, new.selection.end)
         value = if (edit == null || edit == Edit(new.text, new.selection.end)) new else TextFieldValue(edit.text, TextRange(edit.cursor))
         if (edit != null) vm.saveCode(cell, value.text)
     }
     var askReset by remember { mutableStateOf(false) }
-    val reset = { askReset = false; vm.resetCode(cell); value = TextFieldValue(cell.code) }
+    val reset: () -> Unit = {
+        askReset = false
+        if (own) onRemove?.invoke()
+        else { vm.resetCode(cell); value = TextFieldValue(cell.code) }
+    }
     val running = vm.runningCell == cell.id
     val result = vm.results[cell.id]
 
     if (askReset) AlertDialog(
         onDismissRequest = { askReset = false },
-        title = { Text("Apna code hata dein?") },
-        text = { Text("Tumhara likha code hat jaayega aur shuru wala code wapas aayega.") },
+        title = { Text(if (own) "${cell.title} hata dein?" else "Apna code hata dein?") },
+        text = { Text(if (own) "Is cell ka code hamesha ke liye hat jaayega." else "Tumhara likha code hat jaayega aur shuru wala code wapas aayega.") },
         confirmButton = { Button(reset) { Text("Hata do") } },
         dismissButton = { TextButton({ askReset = false }) { Text("Rehne do") } },
     )
     Panel {
         Text(cell.title, style = MaterialTheme.typography.titleLarge)
-        Text(cell.text, style = MaterialTheme.typography.bodyLarge)
+        if (cell.text.isNotEmpty()) Text(cell.text, style = MaterialTheme.typography.bodyLarge)
         Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Ink.code).horizontalScroll(rememberScrollState()).padding(12.dp)) {
             BasicTextField(
                 value, change,
@@ -103,8 +112,10 @@ fun CodeCell(vm: LessonViewModel, cell: Cell) {
                 keyboardOptions = KeyboardOptions(KeyboardCapitalization.None, autoCorrectEnabled = false, keyboardType = KeyboardType.Ascii),
                 cursorBrush = SolidColor(Ink.codeNumber),
                 visualTransformation = coloured,
+                decorationBox = { field -> Box { if (own && value.text.isEmpty()) Text("Yahan Python likho", style = editor.copy(color = Ink.codeComment)); field() } },
             )
         }
+        if (tooLong) Text("Ek cell mein itna code nahi aata. Use do cells mein baanto.", color = Ink.miss, style = MaterialTheme.typography.bodyMedium)
         if (focused) Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             KEYS.forEach { (insert, label) ->
                 Box(
@@ -122,7 +133,8 @@ fun CodeCell(vm: LessonViewModel, cell: Cell) {
             } else {
                 Button({ vm.run(cell) }, enabled = vm.runningCell == null && vm.labState !is LabState.Downloading) { Text("Run") }
             }
-            TextButton({ if (value.text == cell.code) reset() else askReset = true }, enabled = !running) { Text("Reset") }
+            if (!own) TextButton({ if (value.text == cell.code) reset() else askReset = true }, enabled = !running) { Text("Reset") }
+            else if (onRemove != null) TextButton({ if (value.text.isBlank()) reset() else askReset = true }, enabled = vm.runningCell == null) { Text("Hatao") }
             val lab = vm.labState
             val note = when {
                 // Run is off meanwhile, and the progress bar may be scrolled away.

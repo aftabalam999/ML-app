@@ -15,6 +15,8 @@ data class Backup(
     val known: Set<Int> = emptySet(),
     /** The learner's own tables (OwnData.kt) by id. */
     val tables: Map<String, OwnTable> = emptyMap(),
+    /** The learner's own notebooks (Notebook.kt) by id. */
+    val notebooks: Map<String, Notebook> = emptyMap(),
 ) {
     fun toJson(): String = JSONObject()
         .put("app", APP).put("format", 1)
@@ -26,6 +28,7 @@ data class Backup(
         .put("drawings", JSONArray(models[Project.NUMBERS]?.examples.orEmpty().map { "${it.label}:${it.drawing.hex}" })).put("guessed", guessed)
         .put("known", JSONArray(known.sorted()))
         .put("tables", JSONObject(tables.mapValues { it.value.toJson() }))
+        .put("notebooks", JSONObject(notebooks.mapValues { it.value.toJson() }))
         .put("path", path).toString(1) // a null is left out
 
     /** This phone's work together with [other]'s: nothing done on either is lost. Where both have code, this phone's stays; of two records of a question, the later answer counts. */
@@ -38,6 +41,7 @@ data class Backup(
         path?.takeIf { it != LATER } ?: other.path ?: path,
         known + other.known,
         other.tables + tables, // all of them, even if more than can be made: nothing may be lost
+        other.notebooks + notebooks,
     )
 
     companion object {
@@ -52,9 +56,13 @@ data class Backup(
             return mapOf(Project.NUMBERS to Project.READY.first().copy(upTo = Project.RANGES.last { it <= most.coerceAtLeast(3) }, examples = Project.limit(digits)))
         }
 
+        /** What the learner made, each under the id the app gave it. */
+        private fun <T : Any> own(o: JSONObject, name: String, parse: (String, JSONObject) -> T?): List<T> =
+            o.optJSONObject(name)?.let { all -> all.keys().asSequence().filter { it.matches(Regex("\\d{15}")) }.mapNotNull { id -> all.optJSONObject(id)?.let { parse(id, it) } }.toList() }.orEmpty()
+
         const val LATER = "later"
         private const val APP = "ml-lab"
-        const val MAX_BYTES = 5_000_000
+        const val MAX_BYTES = 10_000_000
 
         /**
          * Null if [json] is not a backup of this app. The file may come from anywhere, so whatever does not fit this
@@ -86,7 +94,8 @@ data class Backup(
                 o.optInt("guessed").coerceAtLeast(0),
                 o.optString("path").takeIf { it in listOf("python", "ml", LATER) },
                 catalog.decks.flatMap { d -> d.cards.map { it.id } }.toSet().let { all -> ints("known").filter { it in all }.toSet() },
-                o.optJSONObject("tables")?.let { t -> t.keys().asSequence().filter { it.matches(Regex("\\d{15}")) }.mapNotNull { id -> t.optJSONObject(id)?.let { OwnTable.parse(id, it) } }.associateBy { it.id } }.orEmpty(),
+                own(o, "tables", OwnTable::parse).associateBy { it.id },
+                own(o, "notebooks", Notebook::parse).associateBy { it.id },
             )
         }.getOrNull()
     }

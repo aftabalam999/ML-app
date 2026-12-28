@@ -30,6 +30,7 @@ HAR LESSON MEIN
 KHUD KARKE SEEKHO
 • Apna data: apni dukaan, marks ya kharche ke numbers daalo, model banao, aur jaano ki us par bharosa karein ya nahi
 • Apna model: ungli se likhkar phone ko apni likhai padhna sikhao
+• Khaali notebook: jo mann kare woh Python likho, chalao aur sambhal kar rakho
 • Bug pakdo: toota hua code theek karo
 
 INTERVIEW AUR ERRORS

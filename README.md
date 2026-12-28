@@ -37,6 +37,11 @@ An Android app to learn machine learning by seeing it, running it and changing i
   once, the miss is compared with always saying the average, and it speaks up about a slip of the finger, a bend, copied
   rows, too few rows, and predictions outside the data. Its limits were tried on thousands of made-up tables
   (`OwnDataTest.kt`); `tools/check_own_data.mjs` compares the Python with the app. All on the phone (`OwnData.kt`).
+- **Khaali notebook:** blank pages for any Python the learner likes: cells to write, run and keep (`Notebook.kt`). Nothing is
+  marked, and it counts for no streak or badge. A notebook is kept as a lesson with only cells, so running, Stop and errors
+  work as in lessons. Before a cell runs, the ones above it run if Python does not have them yet, except empty ones and those
+  whose last run failed or was stopped: an endless loop must not come back by itself. At most 20 notebooks of 20 cells of
+  10,000 characters; longer code is refused, never cut. They are in the backup file.
 - **Roz ka reminder:** a notification once a day at a time the learner picks; off until they turn it on. None on a day a
   quiz or challenge is done, and once a week after a week away. All on the phone, no server (`Reminder.kt`). Android may
   bring it about ten minutes late, up to an hour if the phone is asleep: exact alarms would need a special permission.
@@ -228,6 +233,7 @@ The Python runner is tested in Chromium with the app's own address, headers and 
 | `Quiz.kt` | One go at a quiz |
 | `BugScreens.kt` | "Bug pakdo": the list of bugs and the screen to repair one |
 | `OwnModel.kt`, `OwnProjects.kt`, `OwnModelScreen.kt` | "Apna model": drawings, the models that learn them, and their screens |
+| `Notebook.kt`, `NotebookScreen.kt` | "Khaali notebook": the learner's own pages of Python, and their screens |
 | `Rewards.kt`, `StreakAndBadges.kt` | Streak and badges: the rules, and how they look |
 | `PythonRunner.kt` | Hidden WebView; serves only the runner and the downloaded files, never the internet |
 | `CodeLab.kt` | One-time download: goes on by itself when a weak network breaks, resumes, checks SHA-256 |

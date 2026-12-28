@@ -67,3 +67,46 @@ fun Points.kept(degrees: Double): Double {
     val along = x.indices.sumOf { val d = (x[it] - mx) * Math.cos(a) + (y[it] - my) * Math.sin(a); d * d }
     return along / x.indices.sumOf { (x[it] - mx) * (x[it] - mx) + (y[it] - my) * (y[it] - my) }
 }
+
+/** A decision tree on two numbers. [feature] 0 asks about x, 1 about y; at or below [at] goes to [low]. A leaf has no question. */
+data class TreeNode(val answer: Int, val feature: Int = -1, val at: Double = 0.0, val low: TreeNode? = null, val high: TreeNode? = null) {
+    fun answer(x: Double, y: Double): Int = if (low == null || high == null) answer else (if ((if (feature == 0) x else y) <= at) low else high).answer(x, y)
+    val questions: Int get() = if (low == null || high == null) 0 else 1 + low.questions + high.questions
+}
+
+/** The tree scikit-learn's DecisionTreeClassifier(max_depth = [depth]) grows: each time the question that leaves both sides least mixed (Gini). */
+fun Points.growTree(group: List<Int>, depth: Int, rows: List<Int> = x.indices.toList()): TreeNode {
+    val ones = rows.count { group[it] == 1 }
+    val leaf = TreeNode(if (ones * 2 > rows.size) 1 else 0)
+    if (depth == 0 || ones == 0 || ones == rows.size) return leaf
+    fun mixed(part: List<Int>) = part.count { group[it] == 1 }.toDouble().let { 2 * it * (part.size - it) / part.size }
+    var best: Pair<Double, Pair<Int, Double>>? = null
+    for (feature in 0..1) {
+        val values = if (feature == 0) x else y
+        rows.map { values[it] }.distinct().sorted().zipWithNext { a, b -> (a + b) / 2 }.forEach { at ->
+            val (low, high) = rows.partition { values[it] <= at }
+            val score = mixed(low) + mixed(high)
+            if (best.let { it == null || score < it.first - 1e-9 }) best = score to (feature to at)
+        }
+    }
+    val (feature, at) = best?.second ?: return leaf
+    val (low, high) = rows.partition { (if (feature == 0) x else y)[it] <= at }
+    return TreeNode(leaf.answer, feature, at, growTree(group, depth - 1, low), growTree(group, depth - 1, high))
+}
+
+/** The widest road of this [slope] with group 0 below and group 1 above: its middle line, and its height. Zero or less: no such road. */
+fun Points.road(group: List<Int>, slope: Double): Pair<Line, Double> {
+    fun rest(g: Int) = x.indices.filter { group[it] == g }.map { y[it] - slope * x[it] }
+    val below = rest(0).max()
+    val above = rest(1).min()
+    return Line(slope, (below + above) / 2) to above - below
+}
+
+/** Slopes tried by gradient descent on the mean squared error, from 1, with the intercept already right. */
+fun Points.slopeSteps(rate: Double, steps: Int): List<Double> {
+    val b = bestLine().intercept
+    return generateSequence(1.0) { w -> w - rate * 2 * x.indices.sumOf { (w * x[it] + b - y[it]) * x[it] } / x.size }.take(steps + 1).toList()
+}
+
+/** What one neuron sends on: from 0 to 1. */
+fun neuron(x1: Double, x2: Double, w1: Double, w2: Double, b: Double) = 1 / (1 + Math.exp(-(w1 * x1 + w2 * x2 + b)))

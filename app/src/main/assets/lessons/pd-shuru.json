@@ -1,0 +1,433 @@
+{
+  "id": 701,
+  "title": "Pandas: pehli table",
+  "cards": [
+    {
+      "title": "Dukaan ki copy, ab Python mein",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "shop",
+              "tea"
+            ],
+            "join": "",
+            "text": "Chai ki ek chhoti dukaan"
+          },
+          {
+            "icons": [
+              "note"
+            ],
+            "join": "",
+            "text": "Roz ki bikri copy mein likhi"
+          },
+          {
+            "icons": [
+              "note",
+              "table"
+            ],
+            "join": "arrow",
+            "text": "Pandas ne copy ko table banaya"
+          },
+          {
+            "icons": [
+              "calculator",
+              "yes"
+            ],
+            "join": "arrow",
+            "text": "Ab hisaab ek line mein"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Is dukaan ka data namoona hai, humne khud banaya hai."
+    },
+    {
+      "title": "Pandas kya hai?",
+      "text": "Data ke kaam mein log ise bahut istemal karte hain.",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "box",
+              "code"
+            ],
+            "join": "arrow",
+            "text": "Pandas ek library hai: bana-banaya code"
+          },
+          {
+            "icons": [
+              "table"
+            ],
+            "join": "",
+            "text": "Yeh tables ke kaam karti hai"
+          },
+          {
+            "icons": [
+              "search",
+              "calculator"
+            ],
+            "join": "plus",
+            "text": "Dhoondho, chuno, jodo, hisaab karo"
+          }
+        ]
+      }
+    },
+    {
+      "title": "DataFrame matlab table",
+      "text": "Pandas ki table ka naam DataFrame hai.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "",
+          "cheez",
+          "kitne",
+          "daam"
+        ],
+        "rows": [
+          [
+            "0",
+            "chai",
+            "20",
+            "10"
+          ],
+          [
+            "1",
+            "samosa",
+            "12",
+            "15"
+          ],
+          [
+            "2",
+            "biskut",
+            "8",
+            "5"
+          ],
+          [
+            "3",
+            "lassi",
+            "6",
+            "30"
+          ],
+          [
+            "4",
+            "pakoda",
+            "9",
+            "20"
+          ]
+        ]
+      },
+      "caption": "kitne = kitne bike, daam = ek ka daam rupaye mein. Sabse baayein 0, 1, 2 row ke number hain: index."
+    },
+    {
+      "title": "Row aur column",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Row",
+            "icon": "list",
+            "good": 0,
+            "lines": [
+              "aadi line",
+              "ek cheez ki saari baatein",
+              "chai, 20, 10"
+            ]
+          },
+          {
+            "title": "Column",
+            "icon": "bars",
+            "good": 0,
+            "lines": [
+              "khadi line",
+              "sab cheezon ki ek baat",
+              "20, 12, 8, 6, 9"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Dictionary se table",
+      "text": "Key column ka naam bani, list us column ki values.",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "\"cheez\"",
+            "cells": [
+              "chai",
+              "samosa",
+              "biskut"
+            ]
+          },
+          {
+            "name": "\"kitne\"",
+            "cells": [
+              "20",
+              "12",
+              "8"
+            ]
+          },
+          {
+            "name": "\"daam\"",
+            "cells": [
+              "10",
+              "15",
+              "5"
+            ]
+          }
+        ]
+      },
+      "caption": "Har list barabar lambi ho, warna ValueError aata hai."
+    },
+    {
+      "title": "Table banane ka code",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "import pandas as pd",
+            "pandas lao, chhota naam pd"
+          ],
+          [
+            "data = {\"cheez\": [\"chai\", \"samosa\"], \"kitne\": [20, 12]}",
+            "dictionary: naam aur list"
+          ],
+          [
+            "df = pd.DataFrame(data)",
+            "dictionary se table"
+          ],
+          [
+            "print(df)",
+            "table dekho"
+          ]
+        ]
+      },
+      "caption": "df bas ek naam hai, DataFrame ka chhota roop."
+    },
+    {
+      "title": "Pehli nazar: head",
+      "text": "Table badi ho toh poori mat chhaapo.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "",
+          "cheez",
+          "kitne",
+          "daam"
+        ],
+        "rows": [
+          [
+            "0",
+            "chai",
+            "20",
+            "10"
+          ],
+          [
+            "1",
+            "samosa",
+            "12",
+            "15"
+          ]
+        ]
+      },
+      "caption": "df.head(2) ne upar ki 2 rows di. Khaali df.head() 5 rows deta hai."
+    },
+    {
+      "title": "shape: kitni badi hai?",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "df.shape",
+            "table ka size"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "(5,",
+            "rows"
+          ],
+          [
+            "3)",
+            "columns"
+          ]
+        ]
+      },
+      "caption": "Pehle rows, phir columns. shape ke baad () nahi lagta."
+    },
+    {
+      "title": "dtypes: column mein kya hai?",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "column",
+          "dtype",
+          "matlab"
+        ],
+        "rows": [
+          [
+            "cheez",
+            "str",
+            "text"
+          ],
+          [
+            "kitne",
+            "int64",
+            "poora number"
+          ],
+          [
+            "daam",
+            "int64",
+            "poora number"
+          ]
+        ],
+        "mark": 1
+      },
+      "caption": "float64 bhi milega: point wala number, jaise 12.5."
+    },
+    {
+      "title": "Ek column uthao",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "table",
+              "label"
+            ],
+            "join": "arrow",
+            "text": "df[\"kitne\"]: ek column bahar aaya"
+          },
+          {
+            "icons": [
+              "bars",
+              "calculator"
+            ],
+            "join": "arrow",
+            "text": "df[\"kitne\"].sum(): sab jod do"
+          },
+          {
+            "icons": [
+              "result"
+            ],
+            "join": "",
+            "text": "55 cheezein biki"
+          }
+        ]
+      },
+      "caption": "20 + 12 + 8 + 6 + 9 = 55. Naam quotes mein, bilkul waisa hi jaisa table mein hai."
+    },
+    {
+      "title": "Naya data mile toh",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "head: dikhta kaisa hai?",
+          "shape: kitna bada?",
+          "columns: naam kya?",
+          "dtypes: number ya text?"
+        ]
+      }
+    },
+    {
+      "title": "Dukaan ki copy yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "note",
+        "say": "DataFrame = dukaan ki copy, jo khud hisaab karti hai!",
+        "parts": [
+          [
+            "head",
+            "pehla panna palto"
+          ],
+          [
+            "shape",
+            "kitni lines, kitne khaane"
+          ],
+          [
+            "columns",
+            "upar likhe naam"
+          ],
+          [
+            "dtypes",
+            "number hai ya text"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "df.shape ne (5, 3) diya. Iska matlab?",
+      "options": [
+        "5 rows, 3 columns",
+        "3 rows, 5 columns",
+        "5 columns, 3 khaali jagah"
+      ],
+      "why": "shape mein pehle rows aati hain, phir columns."
+    },
+    {
+      "text": "Table mein 8 rows hain. df.head(3) kitni rows dega?",
+      "options": [
+        "3",
+        "5",
+        "8"
+      ],
+      "why": "Bracket mein jo number do, upar ki utni rows milti hain.",
+      "check": "len(pd.DataFrame({'a': range(8)}).head(3))"
+    },
+    {
+      "text": "Dictionary se table banao toh keys kya banti hain?",
+      "options": [
+        "Columns ke naam",
+        "Rows ke number",
+        "Table ki pehli row ki values"
+      ],
+      "why": "Key column ka naam hai, uski list column ki values."
+    },
+    {
+      "text": "Kis column ka dtype str hoga?",
+      "options": [
+        "Cheezon ke naam",
+        "Kitne bike, poore number",
+        "Ek ka daam"
+      ],
+      "why": "str matlab text. Poore number int64 hote hain."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Dictionary se table",
+      "text": "Har key ek column hai.",
+      "code": "import pandas as pd\n\ndata = {\n    \"cheez\": [\"chai\", \"samosa\", \"biskut\", \"lassi\", \"pakoda\"],\n    \"kitne\": [20, 12, 8, 6, 9],\n    \"daam\": [10, 15, 5, 30, 20],\n}\ndf = pd.DataFrame(data)\nprint(df)"
+    },
+    {
+      "id": "c2",
+      "title": "2. Table ki jaanch",
+      "text": "dtypes ki aakhri line, dtype: object, us list ki apni hai. Use chhod do.",
+      "code": "print(df.head(2))\nprint(\"shape:\", df.shape)\nprint(\"columns:\", list(df.columns))\nprint(df.dtypes)\nprint(\"kul bike:\", df[\"kitne\"].sum())"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Doosri dukaan ka data dictionary mein hai. Usse table banao, aur kitne column ka total answer mein rakho.",
+    "code": "import pandas as pd\n\ndata = {\n    \"cheez\": [\"chai\", \"coffee\", \"toast\", \"maggi\", \"bun\", \"jalebi\", \"lassi\"],\n    \"kitne\": [34, 17, 28, 19, 23, 41, 16],\n}\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import pandas as pd\n\ndata = {\n    \"cheez\": [\"chai\", \"coffee\", \"toast\", \"maggi\", \"bun\", \"jalebi\", \"lassi\"],\n    \"kitne\": [34, 17, 28, 19, 23, 41, 16],\n}\ndf = pd.DataFrame(data)\nanswer = df[\"kitne\"].sum()\nprint(answer)",
+    "hints": [
+      "Do kaam hain: `pd.DataFrame` se table banao, phir ek column uthakar uska total lo.",
+      "Pehle `df = pd.DataFrame(___)`. Phir column ko naam se uthao, `df[\"___\"]`, aur peeche `.sum()` lagao."
+    ],
+    "success": "Dukaan mein kul 178 cheezein biki. Pehli table ban gayi!",
+    "tolerance": 0.5,
+    "answer": 178
+  }
+}

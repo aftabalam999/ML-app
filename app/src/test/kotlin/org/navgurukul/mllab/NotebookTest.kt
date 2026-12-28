@@ -1,7 +1,5 @@
 package org.navgurukul.mllab
 
-import android.graphics.Bitmap
-import android.graphics.Canvas
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextContains
@@ -172,15 +170,7 @@ class NotebookScreenTest {
     @get:Rule(order = 0) val clean = NewLearner()
     @get:Rule(order = 1) val rule = createAndroidComposeRule<MainActivity>()
 
-    private fun picture(name: String) {
-        rule.waitForIdle()
-        rule.runOnUiThread {
-            val view = rule.activity.window.decorView
-            val picture = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
-            view.draw(Canvas(picture))
-            File("build/screens/notebook").also { it.mkdirs() }.resolve("$name.png").outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 100, it) }
-        }
-    }
+    private fun picture(name: String) = rule.picture("notebook", name)
 
     @Test fun writeRenameAndDelete() {
         rule.onNodeWithText("Abhi nahi, pehle app dekhna hai").performScrollTo().performClick()

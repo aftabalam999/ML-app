@@ -1,6 +1,6 @@
 # ML Lab: privacy policy
 
-Last changed: 26 December 2026. This policy is for the app ML Lab (`org.navgurukul.mllab`), published by NavGurukul.
+Last changed: 28 December 2026. This policy is for the app ML Lab (`org.navgurukul.mllab`), published by NavGurukul.
 
 ## In short
 ML Lab collects nothing about you. What you do in the app stays on your phone.
@@ -9,6 +9,7 @@ ML Lab collects nothing about you. What you do in the app stays on your phone.
 - It has no login, no ads and no analytics, and it does not ask Android for internet access, so it cannot send anything anywhere.
 - Your code, quiz answers, progress, streak, drawings, tables, notebooks and reminder time are saved only in the app's own storage on your phone. Removing the app deletes them.
 - **Backup file:** if you choose "File mein save karo", the app writes your work to a file in the place you pick. That file is yours; what happens to it depends on where you keep it.
+- **Certificate:** if you make one, the name you type stays on your phone. The picture goes only where you choose to share it.
 - **Notifications:** only if you turn on the daily reminder. It is made on your phone, not sent to it.
 - Links, such as the one to this policy, open in your browser, which has its own privacy rules.
 - Google Play itself may collect information when you install or use apps from it. That is covered by Google's privacy policy.

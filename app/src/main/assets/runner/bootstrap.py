@@ -2,6 +2,7 @@
 import builtins
 import json
 import math
+import os
 import warnings
 import sys
 import types
@@ -13,6 +14,7 @@ from pyodide.code import eval_code
 warnings.filterwarnings("ignore", category=RuntimeWarning, module="threadpoolctl")
 
 _globals = {"__name__": "__main__"}
+_files = []
 
 
 def _number(value, name):
@@ -75,6 +77,14 @@ def setup(lesson_json):
     if hasattr(module, "naksha"):
         _maze(module, module.naksha)
     sys.modules["mllab"] = module
+    # The lesson's own files, such as a CSV for pandas. Written anew: the learner's code may have changed them.
+    while _files:
+        if os.path.exists(name := _files.pop()):
+            os.remove(name)
+    for name, text in (lesson.get("files") or {}).items():
+        with open(name, "w", encoding="utf-8") as file:
+            file.write(text)
+        _files.append(name)
     builtins.input = _no_input
 
 

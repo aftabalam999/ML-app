@@ -1,0 +1,400 @@
+{
+  "id": 704,
+  "title": "Naye columns, sort aur ginti",
+  "files": {
+    "dukaan.csv": "din,cheez,kitne,daam\nSom,chai,20,10\nSom,samosa,12,15\nSom,biskut,8,5\nMangal,chai,25,10\nMangal,samosa,10,15\nMangal,biskut,15,5\nBudh,chai,18,10\nBudh,samosa,20,15\nBudh,lassi,6,30\nGuru,chai,32,10\n"
+  },
+  "cards": [
+    {
+      "title": "Copy mein ek naya khaana",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "note"
+            ],
+            "join": "",
+            "text": "Copy mein likha hai: kitne aur daam"
+          },
+          {
+            "icons": [
+              "question",
+              "rupee"
+            ],
+            "join": "",
+            "text": "Malik: kamai kitni hui?"
+          },
+          {
+            "icons": [
+              "calculator"
+            ],
+            "join": "",
+            "text": "Har line mein kitne x daam"
+          },
+          {
+            "icons": [
+              "table",
+              "yes"
+            ],
+            "join": "arrow",
+            "text": "Naya column taiyaar"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Wahi chai ki dukaan, wahi namoona data."
+    },
+    {
+      "title": "Column se column",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "kamai",
+            "naya column"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "kitne",
+            "kitne bike"
+          ],
+          [
+            "x",
+            ""
+          ],
+          [
+            "daam",
+            "ek ka daam"
+          ]
+        ]
+      },
+      "caption": "Python mein x ki jagah * likhte hain."
+    },
+    {
+      "title": "Har row ka hisaab apne aap",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "cheez",
+          "kitne",
+          "daam",
+          "kamai"
+        ],
+        "rows": [
+          [
+            "chai",
+            "20",
+            "10",
+            "200"
+          ],
+          [
+            "samosa",
+            "12",
+            "15",
+            "180"
+          ],
+          [
+            "biskut",
+            "8",
+            "5",
+            "40"
+          ]
+        ],
+        "mark": 3
+      },
+      "caption": "Koi loop nahi. Pandas ne saari rows ek saath kar di."
+    },
+    {
+      "title": "Loop ya column?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Loop",
+            "icon": "tortoise",
+            "good": 0,
+            "lines": [
+              "ek ek row",
+              "zyada lines"
+            ]
+          },
+          {
+            "title": "Poora column",
+            "icon": "bolt",
+            "good": 1,
+            "lines": [
+              "df[\"kitne\"] * df[\"daam\"]",
+              "ek line"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "sort_values: line mein lagao",
+      "text": "Sabse badi kamai upar.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "din",
+          "cheez",
+          "kamai"
+        ],
+        "rows": [
+          [
+            "Guru",
+            "chai",
+            "320"
+          ],
+          [
+            "Budh",
+            "samosa",
+            "300"
+          ],
+          [
+            "Mangal",
+            "chai",
+            "250"
+          ]
+        ],
+        "mark": 2
+      },
+      "caption": "df.sort_values(\"kamai\", ascending=False). Bina ascending=False ke chhoti value upar aati hai."
+    },
+    {
+      "title": "ascending ka matlab",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "ascending=True",
+            "icon": "up",
+            "good": 0,
+            "lines": [
+              "chhote se bada",
+              "40, 75, 150, ..."
+            ]
+          },
+          {
+            "title": "ascending=False",
+            "icon": "down",
+            "good": 0,
+            "lines": [
+              "bade se chhota",
+              "320, 300, 250, ..."
+            ]
+          }
+        ]
+      },
+      "caption": "Kuch na likho toh True maana jaata hai."
+    },
+    {
+      "title": "value_counts: kaun kitni baar?",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "chai",
+          "samosa",
+          "biskut",
+          "lassi"
+        ],
+        "values": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "highlight": 0
+      },
+      "caption": "df[\"cheez\"].value_counts(): chai 4 rows mein, lassi 1 mein. Yeh rows ki ginti hai, bike hue piece ki nahi."
+    },
+    {
+      "title": "Nateeja sambhalo",
+      "text": "sort_values nayi table deta hai.",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Bas chalaya",
+            "icon": "empty",
+            "good": -1,
+            "lines": [
+              "df.sort_values(\"kamai\")",
+              "df waisa hi raha"
+            ]
+          },
+          {
+            "title": "Naam diya",
+            "icon": "box",
+            "good": 1,
+            "lines": [
+              "df2 = df.sort_values(\"kamai\")",
+              "df2 mein nayi table"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kuch rows badalni hon",
+      "text": "Lassi mehngi ho gayi: 30 se 35.",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "lassi = df[\"cheez\"] == \"lassi\"",
+            "kaunsi rows"
+          ],
+          [
+            "df.loc[lassi, \"daam\"] = 35",
+            "un rows ka daam badlo"
+          ]
+        ]
+      },
+      "caption": "loc mein do cheezein: pehle rows, phir column."
+    },
+    {
+      "title": "Yeh galti mat karna",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Do kadam mein",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "df[lassi][\"daam\"] = 35",
+              "daam 30 hi raha"
+            ]
+          },
+          {
+            "title": "loc se",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "df.loc[lassi, \"daam\"] = 35",
+              "daam 35 ho gaya"
+            ]
+          }
+        ]
+      },
+      "caption": "df[lassi] ek alag copy hai. Pandas 3 warning deta hai aur asli df nahi badalta."
+    },
+    {
+      "title": "Poora silsila",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Naya column banao",
+          "sort_values",
+          "head(3) dekho",
+          "value_counts"
+        ]
+      }
+    },
+    {
+      "title": "Naya khaana jodo",
+      "figure": {
+        "type": "trick",
+        "icon": "rupee",
+        "say": "Banao, lagao, gino!",
+        "parts": [
+          [
+            "Banao",
+            "df[\"naya\"] = hisaab"
+          ],
+          [
+            "Lagao",
+            "sort_values, bada upar: False"
+          ],
+          [
+            "Gino",
+            "value_counts: rows ki ginti"
+          ],
+          [
+            "Badlo",
+            "df.loc[rows, column] = value"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Naya column kamai kaise banega?",
+      "options": [
+        "df[\"kamai\"] = df[\"kitne\"] * df[\"daam\"]",
+        "df.kamai(\"kitne\", \"daam\")",
+        "df.new_column(\"kamai\") = df[\"kitne\"] * df[\"daam\"]"
+      ],
+      "why": "Naye naam par hisaab rakho, column jud jaata hai."
+    },
+    {
+      "text": "Sabse badi kamai upar chahiye. sort_values mein kya likhna hai?",
+      "options": [
+        "ascending=False",
+        "ascending=True",
+        "top=1"
+      ],
+      "why": "ascending matlab chhote se bada. Humein ulta chahiye."
+    },
+    {
+      "text": "chai, lassi, chai, chai: value_counts chai ke aage kya dega?",
+      "options": [
+        "3",
+        "4",
+        "1"
+      ],
+      "why": "chai teen rows mein hai.",
+      "check": "pd.Series(['chai', 'lassi', 'chai', 'chai']).value_counts()['chai']"
+    },
+    {
+      "text": "Sirf lassi ka daam badalna hai. Kya likhoge?",
+      "options": [
+        "df.loc[lassi, \"daam\"] = 35",
+        "df[lassi][\"daam\"] = 35",
+        "df.loc[\"daam\", lassi].replace(35)"
+      ],
+      "why": "Rows aur column ek hi loc mein do, tab asli df badalta hai."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Naya column",
+      "text": "Kamai = kitne x daam.",
+      "code": "import pandas as pd\n\ndf = pd.read_csv(\"dukaan.csv\")\ndf[\"kamai\"] = df[\"kitne\"] * df[\"daam\"]\nprint(df[[\"cheez\", \"kitne\", \"daam\", \"kamai\"]].head(3))\nprint(\"kul kamai:\", df[\"kamai\"].sum())"
+    },
+    {
+      "id": "c2",
+      "title": "2. Sort aur ginti",
+      "text": "Bada upar, phir har cheez ki ginti.",
+      "code": "upar = df.sort_values(\"kamai\", ascending=False)\nprint(upar[[\"din\", \"cheez\", \"kamai\"]].head(3))\nprint(df[\"cheez\"].value_counts())"
+    },
+    {
+      "id": "c3",
+      "title": "3. Kuch rows badlo",
+      "text": "Lassi ka naya daam.",
+      "code": "lassi = df[\"cheez\"] == \"lassi\"\nprint(\"pehle:\", df[lassi][\"daam\"].iloc[0])\ndf.loc[lassi, \"daam\"] = 35\ndf[\"kamai\"] = df[\"kitne\"] * df[\"daam\"]\nprint(\"baad:\", df[lassi][\"daam\"].iloc[0])\nprint(\"kul kamai:\", df[\"kamai\"].sum())"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "laagat matlab ek cheez banane ka kharcha. Munafa = (daam - laagat) x kitne. Naya column munafa banao aur sabse bada munafa answer mein rakho.",
+    "code": "import pandas as pd\n\nmaal = pd.DataFrame({\n    \"cheez\": [\"chai\", \"samosa\", \"lassi\", \"maggi\", \"pakoda\"],\n    \"kitne\": [95, 42, 18, 27, 33],\n    \"daam\": [10, 15, 30, 40, 20],\n    \"laagat\": [6, 8, 17, 24, 11],\n})\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import pandas as pd\n\nmaal = pd.DataFrame({\n    \"cheez\": [\"chai\", \"samosa\", \"lassi\", \"maggi\", \"pakoda\"],\n    \"kitne\": [95, 42, 18, 27, 33],\n    \"daam\": [10, 15, 30, 40, 20],\n    \"laagat\": [6, 8, 17, 24, 11],\n})\nmaal[\"munafa\"] = (maal[\"daam\"] - maal[\"laagat\"]) * maal[\"kitne\"]\nupar = maal.sort_values(\"munafa\", ascending=False)\nanswer = upar[\"munafa\"].iloc[0]\nprint(answer)",
+    "hints": [
+      "Pehle naya column banao, phir `sort_values` se bada munafa upar lao aur pehli row lo.",
+      "`maal[\"munafa\"] = (maal[\"daam\"] - ___) * maal[\"kitne\"]`. Sort karke `[\"munafa\"].iloc[0]` pehli value deta hai."
+    ],
+    "success": "Sabse bada munafa 432 rupaye, maggi ka. Chai zyada biki, par munafa maggi mein zyada.",
+    "tolerance": 0.5,
+    "answer": 432
+  }
+}

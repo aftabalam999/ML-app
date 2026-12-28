@@ -73,10 +73,55 @@
           ]
         },
         {
+          "title": "Asli duniya ke sawaal",
+          "lessons": [
+            "roc-auc",
+            "imbalance",
+            "text-tfidf",
+            "time-series"
+          ]
+        },
+        {
           "title": "Projects",
           "lessons": [
             "project-house-price",
             "project-pass-fail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Data Science",
+      "text": "Pandas se asli tables sambhalo, thodi statistics seekho, phir Bharat ke asli data par 4 projects karo.",
+      "sections": [
+        {
+          "title": "Pandas: table ka ustaad",
+          "lessons": [
+            "pd-shuru",
+            "pd-csv",
+            "pd-chuno",
+            "pd-naya-column",
+            "pd-groupby",
+            "pd-khaali",
+            "pd-jodo",
+            "pd-tareekh"
+          ]
+        },
+        {
+          "title": "Statistics ki neev",
+          "lessons": [
+            "stats-ausat",
+            "stats-sample"
+          ]
+        },
+        {
+          "title": "Asli data ke projects",
+          "lessons": [
+            "project-fasal",
+            "project-barish",
+            "project-chai",
+            "project-mausam"
           ]
         }
       ]

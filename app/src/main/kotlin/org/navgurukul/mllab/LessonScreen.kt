@@ -126,6 +126,8 @@ fun LessonScreen(vm: LessonViewModel) {
                             else if (!vm.trackDone) MainButton("Baaki lessons dekho") { vm.show(vm.catalog.trackOf(vm.lesson)) }
                             else {
                                 Text("${vm.catalog.trackOf(vm.lesson).title} poora hua!", style = MaterialTheme.typography.titleLarge)
+                                val track = vm.catalog.trackOf(vm.lesson)
+                                SideButton("Apna certificate lo") { vm.showCertificate(track) }
                                 val onwards = vm.suggested
                                 if (onwards != null) MainButton("Ab ${vm.catalog.trackOf(onwards).title}") { vm.open(onwards) } else MainButton("Home par jao") { vm.back(); vm.back() }
                             }
@@ -209,7 +211,7 @@ private fun withCode(text: String) = buildAnnotatedString {
 fun DownloadAsk(vm: LessonViewModel) {
     if (vm.askDownload) AlertDialog(
         onDismissRequest = vm::cancelAsk,
-        title = { Text("Python download karein?") },
+        title = { Text(if (vm.lab.isReady) "Pandas download karein?" else "Python download karein?") },
         text = { Text("${mb(vm.lab.totalBytes - vm.lab.downloadedBytes)} MB, sirf ek baar. Uske baad code bina internet ke bhi chalega.") },
         confirmButton = { Button(vm::startDownload) { Text("Download") } },
         dismissButton = { TextButton(vm::cancelAsk) { Text("Baad mein") } },
@@ -220,7 +222,7 @@ fun DownloadAsk(vm: LessonViewModel) {
 fun Download(vm: LessonViewModel) {
     val state = vm.labState
     if (state is LabState.Downloading) {
-        Text("Python download ho raha hai: ${mb(state.bytes)} / ${mb(vm.lab.totalBytes)} MB", style = MaterialTheme.typography.titleMedium)
+        Text("${if (vm.lab.isReady) "Pandas" else "Python"} download ho raha hai: ${mb(state.bytes)} / ${mb(vm.lab.totalBytes)} MB", style = MaterialTheme.typography.titleMedium)
         LinearProgressIndicator({ state.bytes.toFloat() / vm.lab.totalBytes }, Modifier.fillMaxWidth())
         TextButton(vm::pauseDownload) { Text("Roko") }
     }

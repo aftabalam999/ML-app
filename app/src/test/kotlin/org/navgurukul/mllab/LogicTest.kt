@@ -25,10 +25,11 @@ class LogicTest {
 
     @Test fun everyLessonLoads() {
         val all = catalog.tracks.flatMap { it.lessons }
-        assertEquals(listOf("python", "ml", "unsupervised", "reinforcement", "pytorch", "aiengineer", "software"), catalog.tracks.map { it.id })
-        assertEquals("supervised learning lessons", 25, catalog.tracks[1].lessons.size)
-        assertEquals("unsupervised learning lessons", 33, catalog.tracks[2].lessons.size)
-        assertEquals("reinforcement learning lessons", 29, catalog.tracks[3].lessons.size)
+        assertEquals(listOf("python", "ml", "data", "unsupervised", "reinforcement", "pytorch", "aiengineer", "software"), catalog.tracks.map { it.id })
+        assertEquals("supervised learning lessons", 29, catalog.tracks[1].lessons.size)
+        assertEquals("data science lessons", 14, catalog.tracks[2].lessons.size)
+        assertEquals("unsupervised learning lessons", 33, catalog.tracks[3].lessons.size)
+        assertEquals("reinforcement learning lessons", 29, catalog.tracks[4].lessons.size)
         assertEquals("ids are never reused", all.size, all.map { it.id }.toSet().size)
         assertEquals("every lesson file is in the catalog", File("src/main/assets/lessons").list()!!.size, all.size)
         all.forEach {
@@ -158,8 +159,50 @@ class LogicTest {
         assertTrue(pca.kept(45.0) > 0.98 && pca.kept(135.0) < 0.02)
     }
 
+    @Test fun treesRoadsValleysAndNeurons() {
+        fun <T : Figure> figure(slug: String, type: Class<T>) = catalog.lessons.first { it.slug == slug }.cards.firstNotNullOf { c -> c.figure.takeIf(type::isInstance)?.let(type::cast) }
+        // Right answers and questions per depth, printed by scikit-learn's DecisionTreeClassifier on the same dots.
+        val t = figure("decision-tree", Figure.TreePlay::class.java)
+        assertEquals(listOf(28 to 1, 28 to 3, 28 to 5, 30 to 7), (1..4).map { d -> t.points.growTree(t.group, d).let { tree -> t.group.indices.count { tree.answer(t.points.x[it], t.points.y[it]) == t.group[it] } to tree.questions } })
+        // The widest road is the one SVC(kernel="linear") finds: slope 0.05, 3.995 wide.
+        val r = figure("svm", Figure.Road::class.java)
+        fun wide(s: Double) = r.points.road(r.group, s).second / Math.sqrt(1 + s * s)
+        assertEquals(0.05, r.slopes.maxBy(::wide), 1e-9)
+        assertEquals(3.995, wide(0.05), 0.001)
+        assertTrue("some tilts leave no road", r.slopes.any { wide(it) <= 0 } && wide(r.slopes[0]) < wide(0.05))
+        val v = figure("gradient-descent", Figure.Valley::class.java)
+        fun far(rate: Double) = v.points.slopeSteps(rate, 100).last().let { Math.abs(it - v.points.bestLine().slope) }
+        assertTrue("small steps get there, the biggest leaps out", far(0.01) < 1e-6 && far(v.rates.last()) > 100 && far(v.rates[0]) > 0.01)
+        val n = figure("neural-network", Figure.Neuron::class.java)
+        fun right(w1: Int, w2: Int, b: Int) = n.group.indices.count { (neuron(n.points.x[it], n.points.y[it], w1.toDouble(), w2.toDouble(), b.toDouble()) > 0.5) == (n.group[it] == 1) }
+        val solved = (-3..3).flatMap { a -> (-3..3).flatMap { c -> (-6..6).map { b -> right(a, c, b) } } }.count { it == n.group.size }
+        assertTrue("it can be solved, but not by any turn of the knobs: $solved of 637", solved in 1..60 && right(0, 0, 0) == 8)
+    }
+
+    @Test fun lessonsBringTheirFiles() {
+        val lesson = catalog.lessons.first { it.slug == "project-fasal" }
+        val files = org.json.JSONObject(lesson.pythonJson).getJSONObject("files")
+        assertTrue(files.getString("fasal.csv").startsWith("saal,khaad,upaj\n1961,"))
+        // CC BY asks for the source where the data is used, and the licence.
+        for (slug in listOf("project-fasal", "project-barish", "project-chai", "project-mausam")) {
+            val card = catalog.lessons.first { it.slug == slug }.cards.first { it.title == "Data kahan se aaya" }.toString()
+            assertTrue(slug, ("World Bank" in card || "Open-Meteo" in card) && "CC BY 4.0" in card)
+        }
+        val licences = File("src/main/assets/licences.txt").readText()
+        assertTrue("World Bank" in licences && "Open-Meteo" in licences && "creativecommons.org/licenses/by/4.0" in licences)
+    }
+
+    @Test fun pythonFromBeforePandasStillCounts() {
+        val lab = CodeLab(manifest.replace("\"size\":5,", "\"size\":5,\"extra\":true,"), tmp.root, sleep = {}) { url, _ -> CodeLab.Response(ByteArrayInputStream(content(url)), false) }
+        File(tmp.root, "codelab/1").mkdirs()
+        File(tmp.root, "codelab/1/a").writeBytes(a)
+        assertTrue("it runs, and only the extra is missing", lab.isReady && !lab.isComplete && lab.totalBytes - lab.downloadedBytes == 5L)
+        lab.download({}, { true })
+        assertTrue(lab.isComplete)
+    }
+
     @Test fun theMazeMatchesTheOneInPython() {
-        val figures = catalog.tracks[3].lessons.flatMap { l -> l.cards.mapNotNull { it.figure } }
+        val figures = catalog.tracks[4].lessons.flatMap { l -> l.cards.mapNotNull { it.figure } }
         val maze = Maze(figures.filterIsInstance<Figure.GridPlay>().first().map)
         fun rows(sweeps: Int) = maze.values(sweeps).let { v -> maze.map.indices.map { r -> maze.map[r].indices.map { c -> v[r to c]?.let { Math.round(it * 10) / 10.0 } } } }
         // Printed by the value-iteration lesson's own code.
@@ -179,7 +222,7 @@ class LogicTest {
     }
 
     @Test fun theBestMachineShowsItselfSoon() {
-        val f = catalog.tracks[3].lessons.flatMap { l -> l.cards.mapNotNull { it.figure } }.filterIsInstance<Figure.Bandit>().single()
+        val f = catalog.tracks[4].lessons.flatMap { l -> l.cards.mapNotNull { it.figure } }.filterIsInstance<Figure.Bandit>().single()
         val runs = f.chances.indices.map { banditWins(('A' + it).toString().repeat(30), f.chances) }
         val near = runs.zip(f.chances).map { (run, chance) -> run.count { it } - 30 * chance }
         assertTrue("wins near the true chance in 30 plays: $near", near.all { it in -4.0..4.0 })

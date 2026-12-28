@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -29,6 +30,8 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -52,6 +55,7 @@ private fun colorOf(deck: Deck) = if (deck.id == "errors") Ink.miss else Ink.vio
 fun DeckScreen(vm: LessonViewModel, deck: Deck) = Column(Modifier.fillMaxSize().background(Ink.page).statusBarsPadding().imePadding()) {
     var query by rememberSaveable { mutableStateOf("") }
     var openId by rememberSaveable { mutableStateOf(-1) }
+    val list = rememberLazyListState()
     /** Which cards: all, those not known, or those to look at again. */
     var pick by rememberSaveable { mutableIntStateOf(0) }
     val color = colorOf(deck)
@@ -82,7 +86,19 @@ fun DeckScreen(vm: LessonViewModel, deck: Deck) = Column(Modifier.fillMaxSize().
         )
     }
     val groups = deck.groups.map { g -> g to g.cards.filter { it.matches(query.trim()) && (it.id == openId || pick == 0 || (if (pick == 1) !vm.isKnown(it) else vm.isAgain(it))) } }.filter { it.second.isNotEmpty() }
-    LazyColumn(Modifier.fillMaxWidth().weight(1f).navigationBarsPadding(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    // Sent here to look at one card: open it and bring it into view.
+    LaunchedEffect(Unit) {
+        val wanted = vm.cardToOpen.takeIf { it >= 0 } ?: return@LaunchedEffect
+        vm.cardOpened()
+        query = ""
+        pick = 0
+        openId = wanted
+        var row = 0
+        for (group in deck.groups) { val i = group.cards.indexOfFirst { it.id == wanted }; if (i >= 0) { row += i + 1; break } else row += group.cards.size + 1 }
+        withFrameNanos { } // the whole deck is listed again by now
+        list.scrollToItem(row)
+    }
+    LazyColumn(Modifier.fillMaxWidth().weight(1f).navigationBarsPadding(), list, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (groups.isEmpty()) item { Text(if (query.isBlank()) (if (pick == 2) "Abhi dobara dekhne ko kuch nahi." else "Saare cards yaad hain. Badhiya!") else "Is naam ka koi card nahi mila.", style = MaterialTheme.typography.bodyLarge) }
         groups.forEach { (group, cards) ->
             item(key = group.title) { Text(group.title, Modifier.padding(top = 8.dp), color = color, style = MaterialTheme.typography.titleMedium) }

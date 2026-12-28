@@ -1,0 +1,437 @@
+{
+  "id": 709,
+  "title": "Mean, median aur failaav",
+  "cards": [
+    {
+      "title": "Ameer aadmi chai ki dukaan par aaya",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "people",
+              "tea"
+            ],
+            "join": "arrow",
+            "text": "Dukaan par 6 aam log"
+          },
+          {
+            "icons": [
+              "person",
+              "rupee"
+            ],
+            "join": "arrow",
+            "text": "Ek crorepati andar aaya"
+          },
+          {
+            "icons": [
+              "calculator",
+              "up"
+            ],
+            "join": "arrow",
+            "text": "Average kamai aasmaan par"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Kya baaki 6 ameer ho gaye?"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Ek number poori kahani nahi batata. Isliye teen naap seekhenge."
+    },
+    {
+      "title": "Teen sawaal, teen naap",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "sawaal",
+          "naap"
+        ],
+        "rows": [
+          [
+            "sab barabar baantein toh?",
+            "mean (average)"
+          ],
+          [
+            "line mein beech wala kaun?",
+            "median"
+          ],
+          [
+            "log kitne door-door hain?",
+            "std aur IQR"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Mean: sab mein barabar baanto",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "110",
+            "saaton ki kamai"
+          ],
+          [
+            "÷",
+            ""
+          ],
+          [
+            "7",
+            "kitni dukaanein"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "15.7",
+            "mean"
+          ]
+        ]
+      },
+      "caption": "Kamai: 12, 14, 15, 15, 16, 18, 20 hazaar rupaye."
+    },
+    {
+      "title": "Median: line mein beech wala",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "chhote se bade",
+            "cells": [
+              "12",
+              "14",
+              "15",
+              "15",
+              "16",
+              "18",
+              "20"
+            ],
+            "mark": 3
+          }
+        ]
+      },
+      "caption": "Teen dukaanein is se pehle, teen iske baad. Median 15."
+    },
+    {
+      "title": "Ek dukaan ne 200 kama liye",
+      "text": "Baaki 6 dukaanein wahi hain. Sirf ek badli.",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "mean",
+          "naya mean",
+          "median",
+          "naya median"
+        ],
+        "values": [
+          15.7,
+          41.4,
+          15,
+          15
+        ]
+      },
+      "caption": "20 ki jagah 200 aaya. Mean 15.7 se 41.4 ho gaya, median 15 par hi raha."
+    },
+    {
+      "title": "Toh kab kaun sa?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Mean",
+            "icon": "balance",
+            "good": 0,
+            "lines": [
+              "values paas-paas hon",
+              "total bhi chahiye ho"
+            ]
+          },
+          {
+            "title": "Median",
+            "icon": "list",
+            "good": 0,
+            "lines": [
+              "ek-do bahut badi values",
+              "kamai, ghar ki keemat"
+            ]
+          }
+        ]
+      },
+      "caption": "Dono nikaalo. Bahut alag aayein toh data mein kuch bada chhupa hai."
+    },
+    {
+      "title": "Mean ek, khiladi do",
+      "text": "Sirf mean dekha toh dono ek jaise lagenge.",
+      "figure": {
+        "type": "lines",
+        "x": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "curves": [
+          {
+            "name": "Asha",
+            "y": [
+              48,
+              50,
+              52,
+              49,
+              51
+            ]
+          },
+          {
+            "name": "Ravi",
+            "y": [
+              10,
+              90,
+              50,
+              20,
+              80
+            ]
+          }
+        ],
+        "xLabel": "match",
+        "yLabel": "run",
+        "low": 0,
+        "high": 100
+      },
+      "caption": "Dono ka mean 50 hai. Par Asha har baar 50 ke paas, Ravi kabhi 10 kabhi 90."
+    },
+    {
+      "title": "Std: mean se aam doori",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "ruler"
+            ],
+            "join": "",
+            "text": "Har value mean se kitni door?"
+          },
+          {
+            "icons": [
+              "calculator"
+            ],
+            "join": "",
+            "text": "Har doori ka square lo"
+          },
+          {
+            "icons": [
+              "balance"
+            ],
+            "join": "",
+            "text": "Un sab ka mean"
+          },
+          {
+            "icons": [
+              "function"
+            ],
+            "join": "",
+            "text": "Square root: ho gaya std"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Asha ka std 1.4, Ravi ka 31.6. Bada std matlab zyada failaav."
+    },
+    {
+      "title": "Quartiles: line ke chaar hisse",
+      "figure": {
+        "type": "split",
+        "rows": [
+          {
+            "label": "",
+            "parts": [
+              {
+                "size": 1,
+                "kind": "rest",
+                "text": "18 - 22"
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": "22 - 25"
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": "25 - 30"
+              },
+              {
+                "size": 1,
+                "kind": "rest",
+                "text": "30 - 75"
+              }
+            ]
+          }
+        ]
+      },
+      "caption": "Khaana pahunchne ke minute. Q1 = 22, median = 25, Q3 = 30. Beech ka aadha data Q1 se Q3 ke beech hai."
+    },
+    {
+      "title": "IQR: beech ke aadhe ka failaav",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "30",
+            "Q3"
+          ],
+          [
+            "-",
+            ""
+          ],
+          [
+            "22",
+            "Q1"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "8",
+            "IQR"
+          ]
+        ]
+      },
+      "caption": "Ek order 75 minute mein aaya. Us se std 17.4 ho gaya, par IQR 8 hi hai. Q3 + 1.5 x IQR = 42 se upar ho toh dobara dekho."
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "time.median()",
+            "beech wali value"
+          ],
+          [
+            "time.std()",
+            "failaav, mean ke aas-paas"
+          ],
+          [
+            "time.quantile(0.75)",
+            "Q3: lagbhag 75% values isse neeche"
+          ],
+          [
+            "time.describe()",
+            "sab naap ek saath"
+          ]
+        ]
+      },
+      "caption": "Pandas ka .std() n-1 se bhaag karta hai, NumPy ka n se. Isliye dono mein thoda farak aata hai."
+    },
+    {
+      "title": "Teen dost",
+      "figure": {
+        "type": "trick",
+        "icon": "balance",
+        "say": "Mean jhukta hai, median tikta hai, std failaav ginta hai!",
+        "parts": [
+          [
+            "mean",
+            "sab mein barabar baanto"
+          ],
+          [
+            "median",
+            "line mein beech wala"
+          ],
+          [
+            "std",
+            "mean se aam doori"
+          ],
+          [
+            "IQR",
+            "beech ke aadhe ka failaav"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "10, 20, 30, 40, 400. Median kya hai?",
+      "options": [
+        "30",
+        "100",
+        "40"
+      ],
+      "why": "Line mein beech wala 30 hai. 400 ne mean ko 100 kar diya, median ko nahi chheda.",
+      "check": "sorted([10, 20, 30, 40, 400])[2]"
+    },
+    {
+      "text": "Mohalle mein ek crorepati rehne aaya. Kya sabse zyada badlega?",
+      "options": [
+        "Kamai ka mean",
+        "Kamai ka median",
+        "Kamai ka IQR"
+      ],
+      "why": "Mean mein har value judti hai, isliye ek badi value use kheench leti hai."
+    },
+    {
+      "text": "Do bus. Dono ka mean 10 minute late. A ka std 1, B ka std 12. Matlab?",
+      "options": [
+        "A ka time zyada pakka hai",
+        "B hamesha late aati hai",
+        "Dono par barabar bharosa hai"
+      ],
+      "why": "Chhota std: A lagbhag har baar 10 minute ke paas. B kabhi time par, kabhi bahut late."
+    },
+    {
+      "text": "Q1 = 40 aur Q3 = 65. IQR kitna?",
+      "options": [
+        "25",
+        "40",
+        "65"
+      ],
+      "why": "IQR = Q3 - Q1 = 65 - 40.",
+      "check": "65 - 40"
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Ausat aur median",
+      "text": "Saat dukaanon ki ek din ki kamai, hazaar rupaye mein.",
+      "code": "import numpy as np\n\nkamai = np.array([12, 14, 15, 15, 16, 18, 20])\nprint(\"Mean:\", round(kamai.mean(), 1))\nprint(\"Median:\", np.median(kamai))\n\nkamai[6] = 200   # ek dukaan ne bahut kamaya\nprint(\"Naya mean:\", round(kamai.mean(), 1))\nprint(\"Naya median:\", np.median(kamai))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Failaav naapo",
+      "text": "Do batsman, dono ka mean 50.",
+      "code": "asha = np.array([48, 50, 52, 49, 51])\nravi = np.array([10, 90, 50, 20, 80])\nfor name, runs in [(\"Asha\", asha), (\"Ravi\", ravi)]:\n    print(name, \"mean\", runs.mean(), \"std\", round(runs.std(), 1))"
+    },
+    {
+      "id": "c3",
+      "title": "3. Quartiles",
+      "text": "Khaana ghar pahunchne mein kitne minute lage.",
+      "code": "import pandas as pd\n\ntime = pd.Series([18, 20, 22, 24, 25, 27, 30, 34, 75])\nprint(time.describe().round(1))\niqr = time.quantile(0.75) - time.quantile(0.25)\nprint(\"IQR:\", iqr)\nprint(\"Upar ki had:\", time.quantile(0.75) + 1.5 * iqr)"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Yeh 12 orders ke minute hain. Upar ki had nikalo: Q3 + 1.5 x IQR. Use answer mein rakho.",
+    "code": "import pandas as pd\n\ntime = pd.Series([21, 35, 24, 28, 90, 26,\n                  31, 23, 29, 38, 27, 33])\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import pandas as pd\n\ntime = pd.Series([21, 35, 24, 28, 90, 26,\n                  31, 23, 29, 38, 27, 33])\nq1 = time.quantile(0.25)\nq3 = time.quantile(0.75)\nanswer = q3 + 1.5 * (q3 - q1)\nprint(answer)",
+    "hints": [
+      "Pehle `quantile` se Q1 aur Q3 nikalo. IQR in dono ka farak hai.",
+      "Q1: `time.quantile(0.25)`. Q3 mein 0.75 aayega. Phir: `answer = q3 + 1.5 * (___ - ___)`"
+    ],
+    "success": "Had 45.5 aayi. 90 minute wala order isse upar hai: use dobara dekhna chahiye.",
+    "tolerance": 0.05,
+    "answer": 45.5
+  }
+}

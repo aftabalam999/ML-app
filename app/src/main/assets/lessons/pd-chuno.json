@@ -1,0 +1,448 @@
+{
+  "id": 703,
+  "title": "Rows aur columns chunna",
+  "files": {
+    "dukaan.csv": "din,cheez,kitne,daam\nSom,chai,20,10\nSom,samosa,12,15\nSom,biskut,8,5\nMangal,chai,25,10\nMangal,samosa,10,15\nMangal,biskut,15,5\nBudh,chai,18,10\nBudh,samosa,20,15\nBudh,lassi,6,30\nGuru,chai,32,10\n"
+  },
+  "cards": [
+    {
+      "title": "Badi table, chhota sawaal",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "table"
+            ],
+            "join": "",
+            "text": "Table mein bahut kuch hai"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Sawaal: chai kab zyada biki?"
+          },
+          {
+            "icons": [
+              "search",
+              "table"
+            ],
+            "join": "arrow",
+            "text": "Bas kaam ki rows chuno"
+          },
+          {
+            "icons": [
+              "bulb"
+            ],
+            "join": "",
+            "text": "Jawab saamne!"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Wahi chai ki dukaan, wahi namoona data."
+    },
+    {
+      "title": "Ek ya kai columns",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Ek column",
+            "icon": "label",
+            "good": 0,
+            "lines": [
+              "df[\"kitne\"]",
+              "ek bracket",
+              "ek column (Series)"
+            ]
+          },
+          {
+            "title": "Kai columns",
+            "icon": "table",
+            "good": 0,
+            "lines": [
+              "df[[\"cheez\", \"kitne\"]]",
+              "do bracket",
+              "chhoti table"
+            ]
+          }
+        ]
+      },
+      "caption": "Andar wala bracket naamon ki list hai."
+    },
+    {
+      "title": "Sawaal poochho: haan ya na",
+      "text": "df[\"kitne\"] > 18 har row se alag poochhta hai.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "cheez",
+          "kitne",
+          "kitne > 18"
+        ],
+        "rows": [
+          [
+            "chai",
+            "20",
+            "True"
+          ],
+          [
+            "samosa",
+            "12",
+            "False"
+          ],
+          [
+            "biskut",
+            "8",
+            "False"
+          ],
+          [
+            "chai",
+            "25",
+            "True"
+          ]
+        ],
+        "mark": 2
+      },
+      "caption": "Har row ka jawab True ya False."
+    },
+    {
+      "title": "True wali rows rakho",
+      "text": "df[df[\"kitne\"] > 18]",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "",
+          "din",
+          "cheez",
+          "kitne"
+        ],
+        "rows": [
+          [
+            "0",
+            "Som",
+            "chai",
+            "20"
+          ],
+          [
+            "3",
+            "Mangal",
+            "chai",
+            "25"
+          ],
+          [
+            "7",
+            "Budh",
+            "samosa",
+            "20"
+          ],
+          [
+            "9",
+            "Guru",
+            "chai",
+            "32"
+          ]
+        ]
+      },
+      "caption": "10 mein se 4 rows bachi. Row ke purane number 0, 3, 7, 9 saath aaye."
+    },
+    {
+      "title": "Chhanni jaisa",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "table"
+            ],
+            "join": "",
+            "text": "Saari rows daalo"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Condition: kitne > 18"
+          },
+          {
+            "icons": [
+              "yes",
+              "no"
+            ],
+            "join": "",
+            "text": "True ruk gaya, False gir gaya"
+          },
+          {
+            "icons": [
+              "table"
+            ],
+            "join": "",
+            "text": "Chhani hui table"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Do sharten",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "nishaan",
+          "matlab",
+          "kab"
+        ],
+        "rows": [
+          [
+            "&",
+            "aur",
+            "dono sach hon"
+          ],
+          [
+            "|",
+            "ya",
+            "ek bhi sach ho"
+          ]
+        ]
+      },
+      "caption": "Pandas mein and, or nahi chalte: ValueError aata hai."
+    },
+    {
+      "title": "Har shart ka apna bracket",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "chai = df[\"cheez\"] == \"chai\"",
+            "pehli shart"
+          ],
+          [
+            "zyada = df[\"kitne\"] > 18",
+            "doosri shart"
+          ],
+          [
+            "print(df[chai & zyada])",
+            "dono sach"
+          ],
+          [
+            "print(df[(df[\"cheez\"] == \"chai\") & (df[\"kitne\"] > 18)])",
+            "wahi kaam ek line mein"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Bracket bhoole toh?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Bracket ke saath",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "(shart 1) & (shart 2)",
+              "sahi rows"
+            ]
+          },
+          {
+            "title": "Bina bracket",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "shart 1 & shart 2",
+              "error"
+            ]
+          }
+        ]
+      },
+      "caption": "Bina bracket Python & ko pehle jodne lagta hai, isliye error aata hai."
+    },
+    {
+      "title": "loc: naam se, iloc: ginti se",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "loc",
+            "icon": "label",
+            "good": 0,
+            "lines": [
+              "naam se",
+              "df.loc[2, \"cheez\"]",
+              "biskut"
+            ]
+          },
+          {
+            "title": "iloc",
+            "icon": "number",
+            "good": 0,
+            "lines": [
+              "jagah se",
+              "df.iloc[2, 1]",
+              "biskut"
+            ]
+          }
+        ]
+      },
+      "caption": "cheez doosra column hai. Ginti 0 se hoti hai, isliye iloc mein 1."
+    },
+    {
+      "title": "Aakhri row ka farak",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "df.loc[0:2]",
+            "icon": "label",
+            "good": 0,
+            "lines": [
+              "row 0, 1, 2",
+              "3 rows",
+              "2 bhi shaamil"
+            ]
+          },
+          {
+            "title": "df.iloc[0:2]",
+            "icon": "number",
+            "good": 0,
+            "lines": [
+              "row 0, 1",
+              "2 rows",
+              "2 shaamil nahi"
+            ]
+          }
+        ]
+      },
+      "caption": "iloc Python ki list jaisa hai. loc aakhri naam bhi deta hai."
+    },
+    {
+      "title": "Chhaanne ke baad",
+      "text": "Filter ke baad naam aur jagah alag ho jaate hain.",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "loc naam",
+            "cells": [
+              "0",
+              "3",
+              "7",
+              "9"
+            ],
+            "mark": 1
+          },
+          {
+            "name": "iloc jagah",
+            "cells": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "mark": 1
+          }
+        ]
+      },
+      "caption": "Doosri row ka naam 3 hai, par jagah 1. Yahan loc[1] KeyError deta hai."
+    },
+    {
+      "title": "Chhanni yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "search",
+        "say": "Bracket mein sawaal, table se jawab!",
+        "parts": [
+          [
+            "[[ ]]",
+            "kai columns"
+          ],
+          [
+            "& aur |",
+            "aur, ya: har shart bracket mein"
+          ],
+          [
+            "loc",
+            "l for label: naam"
+          ],
+          [
+            "iloc",
+            "i for integer: ginti"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "cheez aur kitne, dono columns chahiye. Kaunsa sahi hai?",
+      "options": [
+        "df[[\"cheez\", \"kitne\"]]",
+        "df[\"cheez\", \"kitne\"]",
+        "df[\"cheez\"] and df[\"kitne\"]"
+      ],
+      "why": "Kai columns ke liye andar naamon ki list deni padti hai."
+    },
+    {
+      "text": "a = [5, 20, 30] wale column par > 18 lagao. Kitni rows bachengi?",
+      "options": [
+        "2",
+        "1",
+        "3"
+      ],
+      "why": "20 aur 30, dono 18 se bade hain.",
+      "check": "len(pd.DataFrame({'a': [5, 20, 30]}).query('a > 18'))"
+    },
+    {
+      "text": "'Chai ho aur 18 se zyada biki ho': sharton ke beech kya lagega?",
+      "options": [
+        "&",
+        "|",
+        "="
+      ],
+      "why": "& matlab aur: dono sharten sach honi chahiye."
+    },
+    {
+      "text": "df.iloc[0:2] kitni rows deta hai?",
+      "options": [
+        "2",
+        "3",
+        "1"
+      ],
+      "why": "iloc mein aakhri number shaamil nahi hota: row 0 aur 1.",
+      "check": "len(df.iloc[0:2])"
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Columns aur filter",
+      "text": "Pehle columns, phir rows.",
+      "code": "import pandas as pd\n\ndf = pd.read_csv(\"dukaan.csv\")\nprint(df[[\"cheez\", \"kitne\"]].head(3))\n\nzyada = df[df[\"kitne\"] > 18]\nprint(zyada)\n\nchai = df[(df[\"cheez\"] == \"chai\") & (df[\"kitne\"] > 18)]\nprint(\"chai ki rows:\", len(chai))"
+    },
+    {
+      "id": "c2",
+      "title": "2. loc aur iloc",
+      "text": "loc naam se, iloc ginti se.",
+      "code": "print(df.loc[2, \"cheez\"], df.iloc[2, 1])\nprint(\"loc:\", len(df.loc[0:2]), \"rows\")\nprint(\"iloc:\", len(df.iloc[0:2]), \"rows\")\n\nprint(\"naam:\", list(zyada.index))\nprint(zyada.iloc[1])"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Woh rows chuno jinme daam 15 se kam ho aur kitne 14 se zyada ho. Un rows ke kitne ka total answer mein rakho.",
+    "code": "import pandas as pd\n\ndf = pd.read_csv(\"dukaan.csv\")\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import pandas as pd\n\ndf = pd.read_csv(\"dukaan.csv\")\nchune = df[(df[\"daam\"] < 15) & (df[\"kitne\"] > 14)]\nanswer = chune[\"kitne\"].sum()\nprint(answer)",
+    "hints": [
+      "Do sharten hain aur dono sach honi chahiye, toh beech mein `&`. Har shart apne bracket mein.",
+      "`chune = df[(df[\"daam\"] < ___) & (df[\"kitne\"] > ___)]`, phir `chune` ke `kitne` column ka `.sum()`."
+    ],
+    "success": "Chuni hui rows mein kitne ka total 110 hai.",
+    "tolerance": 0.5,
+    "answer": 110
+  }
+}

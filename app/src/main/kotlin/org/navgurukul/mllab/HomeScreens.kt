@@ -135,7 +135,8 @@ private fun Tools(vm: LessonViewModel) {
     val tables = vm.tables.all.size
     val models = vm.own.all.values.count { it.examples.isNotEmpty() }
     val notes = vm.notebooks.all.size
-    val tools = decks + listOf(
+    val talk = Tool("Mock interview", "teacher", "${MockInterview.QUESTIONS} sawaal, bolkar jawab", Ink.pink, vm::showInterview)
+    val tools = decks + talk + listOf(
         Tool("Apna data", "chart", if (tables == 0) "Apne numbers par model" else if (tables == 1) "1 table" else "$tables tables", Color(0xFF0F7F86), vm::showTables),
         Tool("Apna model", "hammer", if (models == 0) "Likhkar phone ko sikhao" else "$models model shuru", Ink.brand, vm::showOwn),
         Tool("Bug pakdo", "search", if (vm.bugsFixed == 0) "Toota code theek karo" else "${vm.bugsFixed} / ${vm.catalog.bugs.sumOf { it.bugs.size }} theek", Ink.accent, vm::showBugs),
@@ -168,6 +169,7 @@ private fun TrackTile(vm: LessonViewModel, track: Track, modifier: Modifier) {
         "pytorch" -> Tile(Ink.pink, Color(0xFF8E1549), Color(0xFFFFB3D1))
         "aiengineer" -> Tile(Ink.brand, Ink.brandDeep, Color(0xFFB9CDFF))
         "software" -> Tile(Color(0xFF4B5563), Color(0xFF2B323C), Color(0xFFCBD3DF))
+        "data" -> Tile(Color(0xFF8A5A00), Color(0xFF5F3E00), Color(0xFFF3D08A))
         else -> Tile(Color(0xFF0F7F86), Color(0xFF0A5A5F), Color(0xFF9ADFE3))
     }
     Box(modifier.fillMaxHeight().heightIn(min = 200.dp).raised(26.dp, look.edge).clip(RoundedCornerShape(26.dp)).background(look.color).clickable { vm.show(track) }) {
@@ -241,6 +243,7 @@ fun LessonsScreen(vm: LessonViewModel, track: Track) {
                 Text(track.text, color = Color.White, style = MaterialTheme.typography.bodyLarge)
                 Progress(vm.finished(track).toFloat() / track.lessons.size, Color.White, Ink.brandDeep)
             }
+            if (vm.hasCertificate(track)) MainButton("Apna certificate lo", color = Ink.good) { vm.showCertificate(track) }
             var number = 0
             track.sections.forEachIndexed { s, section ->
                 val color = Ink.sections[s % Ink.sections.size]

@@ -1,0 +1,431 @@
+{
+  "id": 702,
+  "title": "CSV file padhna",
+  "files": {
+    "dukaan.csv": "din,cheez,kitne,daam\nSom,chai,20,10\nSom,samosa,12,15\nSom,biskut,8,5\nMangal,chai,25,10\nMangal,samosa,10,15\nMangal,biskut,15,5\nBudh,chai,18,10\nBudh,samosa,20,15\nBudh,lassi,6,30\nGuru,chai,32,10\n",
+    "gadbad.csv": "cheez,kitne\nchai,20\nsamosa,12\nbiskut,pata nahi\nlassi,6\n",
+    "kharcha.csv": "mahina,kharcha\nJan,\"1,200\"\nFeb,950\nMar,\"2,050\"\nApr,\"1,475\"\nMay,890\nJun,\"1,630\"\nJul,\"1,145\"\nAug,\"2,210\"\nSep,980\nOct,\"1,765\"\nNov,\"3,420\"\nDec,\"1,390\"\n"
+  },
+  "cards": [
+    {
+      "title": "Copy se file tak",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "shop",
+              "note"
+            ],
+            "join": "arrow",
+            "text": "Dukaan ki bikri likhi gayi"
+          },
+          {
+            "icons": [
+              "screen"
+            ],
+            "join": "",
+            "text": "Kisi ne use dukaan.csv mein save kiya"
+          },
+          {
+            "icons": [
+              "code",
+              "table"
+            ],
+            "join": "arrow",
+            "text": "read_csv ne file ko table banaya"
+          },
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "Ab jaancho: sab theek hai?"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "dukaan.csv namoona data hai, is lesson ke andar hi rakha hai."
+    },
+    {
+      "title": "CSV andar se kaisi hai?",
+      "text": "Seedha text. Values ke beech comma.",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "line 1",
+            "cells": [
+              "din",
+              "cheez",
+              "kitne",
+              "daam"
+            ]
+          },
+          {
+            "name": "line 2",
+            "cells": [
+              "Som",
+              "chai",
+              "20",
+              "10"
+            ]
+          },
+          {
+            "name": "line 3",
+            "cells": [
+              "Som",
+              "samosa",
+              "12",
+              "15"
+            ]
+          }
+        ]
+      },
+      "caption": "CSV = comma separated values. Pehli line columns ke naam hai."
+    },
+    {
+      "title": "Ek line mein file khuli",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "import pandas as pd",
+            "pandas lao"
+          ],
+          [
+            "df = pd.read_csv(\"dukaan.csv\")",
+            "file padho, table banao"
+          ],
+          [
+            "print(df.head(3))",
+            "upar ki 3 rows dekho"
+          ],
+          [
+            "df.info()",
+            "columns ki report"
+          ],
+          [
+            "print(df.describe())",
+            "numbers ka saar"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "File nahi mili?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Sahi naam",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "\"dukaan.csv\"",
+              "table milti hai"
+            ]
+          },
+          {
+            "title": "Galat naam",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "\"dukan.csv\"",
+              "FileNotFoundError"
+            ]
+          }
+        ]
+      },
+      "caption": "Naam aur .csv dono dhyan se likho."
+    },
+    {
+      "title": "info: table ki report",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "column",
+          "non-null",
+          "dtype"
+        ],
+        "rows": [
+          [
+            "din",
+            "10",
+            "str"
+          ],
+          [
+            "cheez",
+            "10",
+            "str"
+          ],
+          [
+            "kitne",
+            "10",
+            "int64"
+          ],
+          [
+            "daam",
+            "10",
+            "int64"
+          ]
+        ]
+      },
+      "caption": "Non-null matlab bhari hui values. 10 rows mein 10 bhari: kuch khaali nahi."
+    },
+    {
+      "title": "describe: numbers ka saar",
+      "text": "Average, sabse chhota, beech wala, sabse bada.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "",
+          "kitne",
+          "daam"
+        ],
+        "rows": [
+          [
+            "mean",
+            "16.6",
+            "12.5"
+          ],
+          [
+            "min",
+            "6.0",
+            "5.0"
+          ],
+          [
+            "50%",
+            "16.5",
+            "10.0"
+          ],
+          [
+            "max",
+            "32.0",
+            "30.0"
+          ]
+        ]
+      },
+      "caption": "50% matlab median. describe ne din aur cheez chhod diye, kyunki woh text hain."
+    },
+    {
+      "title": "describe se galti pakdo",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "people",
+              "warning"
+            ],
+            "join": "arrow",
+            "text": "Umar ka max 250? Kuch gadbad hai"
+          },
+          {
+            "icons": [
+              "rupee",
+              "warning"
+            ],
+            "join": "arrow",
+            "text": "Daam ka min -10? Yeh bhi galat"
+          },
+          {
+            "icons": [
+              "eye"
+            ],
+            "join": "",
+            "text": "min aur max ek baar zaroor dekho"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Number text ban gaya!",
+      "text": "Ek shabd ne poora column text bana diya.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "cheez",
+          "kitne"
+        ],
+        "rows": [
+          [
+            "chai",
+            "20"
+          ],
+          [
+            "samosa",
+            "12"
+          ],
+          [
+            "biskut",
+            "pata nahi"
+          ],
+          [
+            "lassi",
+            "6"
+          ]
+        ],
+        "mark": 1
+      },
+      "caption": "Is column ka dtype str aaya, int64 nahi."
+    },
+    {
+      "title": "Text jodo toh kya hota hai?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "dtype int64",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "20 + 12 + 6",
+              "= 38"
+            ]
+          },
+          {
+            "title": "dtype str",
+            "icon": "warning",
+            "good": -1,
+            "lines": [
+              "sum() ne chipka diya",
+              "2012pata nahi6"
+            ]
+          }
+        ]
+      },
+      "caption": "Error bhi nahi aaya! Isliye dtypes pehle dekho."
+    },
+    {
+      "title": "Ilaaj",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "a = pd.to_numeric(g[\"kitne\"], errors=\"coerce\")",
+            "'pata nahi' jaise shabd ke liye"
+          ],
+          [
+            "b = k[\"kharcha\"].str.replace(\",\", \"\").astype(int)",
+            "'1,200' jaise comma ke liye"
+          ]
+        ]
+      },
+      "caption": "coerce: jo number nahi ban sakta, use NaN (khaali) bana do. Doosra: comma hatao, phir int banao."
+    },
+    {
+      "title": "File khulte hi",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "read_csv",
+          "head",
+          "info ya dtypes",
+          "describe",
+          "text number theek karo"
+        ]
+      }
+    },
+    {
+      "title": "File kholne ka tareeka",
+      "figure": {
+        "type": "trick",
+        "icon": "search",
+        "say": "Kholo, jhaanko, poochho, naapo!",
+        "parts": [
+          [
+            "Kholo",
+            "read_csv"
+          ],
+          [
+            "Jhaanko",
+            "head"
+          ],
+          [
+            "Poochho",
+            "info: type kya, khaali kahan"
+          ],
+          [
+            "Naapo",
+            "describe: min, max, mean"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "CSV ki pehli line mein aam taur par kya hota hai?",
+      "options": [
+        "Columns ke naam",
+        "Sabse bada number",
+        "Rows ki ginti"
+      ],
+      "why": "read_csv pehli line ko hi columns ke naam maanta hai."
+    },
+    {
+      "text": "Kis se pata chalega ki column mein kitni values bhari hain?",
+      "options": [
+        "df.info()",
+        "df.head(1)",
+        "df.columns"
+      ],
+      "why": "info mein Non-Null Count har column ki bhari hui values ginta hai."
+    },
+    {
+      "text": "kitne column mein ek jagah 'pata nahi' likha hai. dtype kya hoga?",
+      "options": [
+        "str",
+        "int64",
+        "bool"
+      ],
+      "why": "Ek bhi aisa shabd ho toh pandas poore column ko text rakhta hai.",
+      "check": "pd.read_csv('gadbad.csv')['kitne'].dtype"
+    },
+    {
+      "text": "errors=\"coerce\" kya karta hai?",
+      "options": [
+        "Galat value ko NaN banata hai",
+        "Galat value wali poori row hata deta hai",
+        "Galat value ko 0 banata hai"
+      ],
+      "why": "Jo number nahi ban sakta, uski jagah NaN aata hai. Row wahin rehti hai."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. File kholo",
+      "text": "head aur info: pehli nazar.",
+      "code": "import pandas as pd\n\ndf = pd.read_csv(\"dukaan.csv\")\nprint(df.head(3))\ndf.info()"
+    },
+    {
+      "id": "c2",
+      "title": "2. Numbers ka saar",
+      "text": "std batata hai ki values kitni phaili hain.",
+      "code": "print(df.describe().round(1))"
+    },
+    {
+      "id": "c3",
+      "title": "3. Text ko number banao",
+      "text": "Is file mein ek jagah 'pata nahi' likha hai.",
+      "code": "g = pd.read_csv(\"gadbad.csv\")\nprint(\"pehle:\", g[\"kitne\"].dtype)\nprint(\"sum:\", g[\"kitne\"].sum())\n\ng[\"kitne\"] = pd.to_numeric(g[\"kitne\"], errors=\"coerce\")\nprint(\"baad:\", g[\"kitne\"].dtype)\nprint(\"sum:\", g[\"kitne\"].sum())"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "kharcha.csv mein kharcha \"1,200\" jaise likha hai, isliye pandas ne use text maana. Comma hatao, number banao, aur saal ka total answer mein rakho.",
+    "code": "import pandas as pd\n\nk = pd.read_csv(\"kharcha.csv\")\nprint(k.head(3))\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import pandas as pd\n\nk = pd.read_csv(\"kharcha.csv\")\nprint(k.head(3))\nk[\"kharcha\"] = k[\"kharcha\"].str.replace(\",\", \"\").astype(int)\nanswer = k[\"kharcha\"].sum()\nprint(answer)",
+    "hints": [
+      "Do kaam: `.str.replace` se comma hatao aur `.astype(int)` se number banao. Phir total lo.",
+      "`k[\"kharcha\"].str.replace(\",\", \"___\").astype(___)` ko wapas `k[\"kharcha\"]` mein rakho. Phir usi column par `.sum()`."
+    ],
+    "success": "Saal ka kharcha 19105 rupaye. Text se number bana, tabhi jod sahi aaya.",
+    "tolerance": 0.5,
+    "answer": 19105
+  }
+}

@@ -196,6 +196,67 @@
       "caption": "Beech ki line faisla hai, hari patti sadak hai. Yeh isi lesson ke model se aayi hai. Kinare par teen phal hain."
     },
     {
+      "title": "Khud banao: sabse chaudi sadak",
+      "text": "Sadak ko jhukao. Sabse chaudi kahan banti hai?",
+      "figure": {
+        "type": "road",
+        "x": [
+          150,
+          170,
+          140,
+          160,
+          130,
+          120,
+          140,
+          110,
+          150,
+          130
+        ],
+        "y": [
+          2,
+          3,
+          1,
+          2,
+          3,
+          7,
+          8,
+          6,
+          9,
+          7
+        ],
+        "group": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "names": [
+          "seb",
+          "santra"
+        ],
+        "slopes": [
+          -0.1,
+          -0.075,
+          -0.05,
+          -0.025,
+          0,
+          0.025,
+          0.05,
+          0.075,
+          0.1,
+          0.125
+        ],
+        "xLabel": "wazan (gram)",
+        "yLabel": "khurdurapan"
+      }
+    },
+    {
       "title": "Support vectors",
       "text": "Sadak ke kinare khade examples. Line sirf inhi par tiki hai.",
       "figure": {

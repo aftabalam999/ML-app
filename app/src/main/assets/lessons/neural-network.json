@@ -135,6 +135,73 @@
       }
     },
     {
+      "title": "Khud banao: ek neuron",
+      "text": "Teen knobs ghumao, jab tak saare dots sahi rang mein na aa jaayein.",
+      "figure": {
+        "type": "neuron",
+        "x": [
+          2,
+          3,
+          3.5,
+          4,
+          4.5,
+          5,
+          5,
+          3,
+          1,
+          2,
+          3,
+          1.5,
+          4,
+          2.5,
+          0.5,
+          3.5
+        ],
+        "y": [
+          0.5,
+          1,
+          2,
+          1.5,
+          3,
+          1,
+          3.5,
+          0.3,
+          1,
+          2,
+          3.5,
+          3,
+          4.5,
+          4,
+          0.5,
+          3.2
+        ],
+        "group": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "names": [
+          "fail",
+          "pass"
+        ],
+        "xLabel": "padhai ke ghante",
+        "yLabel": "mobile ke ghante"
+      }
+    },
+    {
       "title": "Jahan seedhi line haar jaati hai",
       "text": "Ek group do kono mein, doosra baaki do mein. Ek seedhi line inhe alag nahi kar sakti.",
       "figure": {

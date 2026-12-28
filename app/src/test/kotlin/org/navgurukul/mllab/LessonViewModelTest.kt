@@ -37,7 +37,7 @@ class LessonViewModelTest {
         assertEquals(python[1], fresh.suggested)
         val ml = fresh.catalog.tracks[1].lessons
         RuntimeEnvironment.getApplication().getSharedPreferences("progress", 0).edit().putInt("last", ml.last().id).putStringSet("done", ml.map { it.id.toString() }.toSet()).commit()
-        assertEquals("after supervised comes unsupervised", "unsup-kya-hai", LessonViewModel(RuntimeEnvironment.getApplication()).suggested!!.slug)
+        assertEquals("after supervised comes data science", "pd-shuru", LessonViewModel(RuntimeEnvironment.getApplication()).suggested!!.slug)
         RuntimeEnvironment.getApplication().getSharedPreferences("progress", 0).edit().clear().putInt("last", python[1].id).commit()
         assertEquals("kept after a restart", python[1], LessonViewModel(RuntimeEnvironment.getApplication()).suggested)
     }
@@ -135,6 +135,24 @@ class LessonViewModelTest {
         // The challenge stands on its own.
         vm.run(vm.lesson.challenge.cell)
         assertEquals("challenge", vm.runningCell)
+    }
+
+    @Test fun pandasIsAskedForOnlyWhenTheCodeNeedsIt() {
+        if (BuildConfig.PYTHON_INSIDE) return // the Play version never downloads
+        val vm = readyToRun()
+        vm.lab.files.filter { it.extra }.forEach { File(RuntimeEnvironment.getApplication().noBackupFilesDir, "codelab/${JSONObject(File("src/main/assets/codelab.json").readText()).getString("version")}/${it.name}").delete() }
+        vm.open(vm.catalog.lessons.first { it.slug == "knn" })
+        vm.run(vm.lesson.cells[0])
+        assertTrue("old lessons go on without it", !vm.askDownload && vm.runningCell != null)
+        vm.onReady(10); vm.onDone(1, 5, 30, emptyMap())
+        vm.open(vm.catalog.lessons.first { it.slug == "pd-shuru" })
+        vm.run(vm.lesson.cells[0])
+        assertTrue(vm.askDownload)
+        assertNull(vm.runningCell)
+        vm.cancelAsk()
+        vm.saveCode(vm.lesson.cells[0], "# import pandas\nprint('import pandas')")
+        vm.run(vm.lesson.cells[0])
+        assertTrue("a comment needs nothing", !vm.askDownload && vm.runningCell != null)
     }
 
     @Test fun cellsDoNotReadWhatTheChallengeLeftBehind() {

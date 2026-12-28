@@ -33,6 +33,8 @@ class MainActivity : ComponentActivity() {
                     Screen.Bugs -> BugsScreen(vm)
                     Screen.BugOpen -> BugScreen(vm)
                     Screen.Tables -> TablesScreen(vm)
+                    Screen.Interview -> InterviewScreen(vm)
+                    is Screen.Certified -> CertificateScreen(vm, screen.track)
                     Screen.Notes -> NotebooksScreen(vm)
                     is Screen.NoteOpen -> androidx.compose.runtime.key(screen.id) { NotebookScreen(vm, screen.id) }
                     Screen.TableNew -> NewTableScreen(vm)

@@ -14,18 +14,32 @@ import kotlin.math.pow
 import kotlin.math.sqrt
 
 /** One line of a learner's table: what is known and what goes with it. */
-data class Entry(val x: Double, val y: Double)
+data class Entry(val x: Double, val y: Double, /** The values of the table's further columns. */ val more: List<Double> = emptyList()) {
+    val xs get() = listOf(x) + more
+}
 
 /** A small table of the learner's own: [xName] is what they know beforehand, [yName] what they want to predict. */
-data class OwnTable(val id: String, val name: String, val xName: String, val yName: String, val rows: List<Entry> = emptyList()) {
+data class OwnTable(
+    val id: String, val name: String, val xName: String, val yName: String, val rows: List<Entry> = emptyList(),
+    /** Further columns known beforehand (OwnDataWide.kt). */
+    val more: List<String> = emptyList(),
+    /** The answer is yes (1) or no (0), not a number. */
+    val yesNo: Boolean = false,
+) {
+    val xNames get() = listOf(xName) + more
+    /** One column and a number: a line says it all. */
+    val simple get() = more.isEmpty() && !yesNo
     val points get() = Points(rows.map { it.x }, rows.map { it.y })
 
     fun toJson(): JSONObject = JSONObject().put("name", name).put("x", xName).put("y", yName)
-        .put("rows", JSONArray(rows.map { JSONArray(listOf(it.x, it.y)) }))
+        .put("rows", JSONArray(rows.map { JSONArray(listOf(it.x, it.y) + it.more) }))
+        .apply { if (more.isNotEmpty()) put("more", JSONArray(more)); if (yesNo) put("yesNo", true) }
 
     companion object {
         const val MOST_ROWS = 200
         const val MOST_TABLES = 30
+        /** Columns to look at. More would need more rows than anyone types. */
+        const val MOST_COLUMNS = 4
         const val LONGEST = 24
         /** Beyond this a graph label or a sum of squares means nothing to anyone. */
         private const val BIGGEST = 1e9
@@ -48,11 +62,15 @@ data class OwnTable(val id: String, val name: String, val xName: String, val yNa
             val names = listOf("name", "x", "y").map { tidyName(o.optString(it)) }
             val rows = o.optJSONArray("rows") ?: return null
             if (names.any { it.isEmpty() }) return null
+            val more = o.optJSONArray("more")?.let { a -> List(minOf(a.length(), MOST_COLUMNS - 1)) { tidyName(a.optString(it)) } }.orEmpty()
+            if (more.any { it.isEmpty() }) return null
+            val yesNo = o.optBoolean("yesNo")
             return OwnTable(id, names[0], names[1], names[2], List(minOf(rows.length(), MOST_ROWS)) { rows.optJSONArray(it) }.mapNotNull { r ->
                 val x = r?.optDouble(0) ?: Double.NaN
                 val y = r?.optDouble(1) ?: Double.NaN
-                if (abs(x) <= BIGGEST && abs(y) <= BIGGEST) Entry(x, y) else null // NaN fails too
-            })
+                val rest = more.indices.map { r?.optDouble(it + 2) ?: Double.NaN }
+                if ((rest + x + y).all { abs(it) <= BIGGEST } && (!yesNo || y == 0.0 || y == 1.0)) Entry(x, y, rest) else null // NaN fails too
+            }, more, yesNo)
         }
 
         /** Made-up tables to try and to change. */
@@ -234,12 +252,12 @@ class OwnTables(private val prefs: SharedPreferences) {
     val full get() = all.size >= OwnTable.MOST_TABLES
 
     /** A new table, or null when a name is missing or there are too many. */
-    fun create(name: String, x: String, y: String, rows: List<Entry>, now: Long): OwnTable? {
-        val names = listOf(x, y).map(OwnTable::tidyName)
+    fun create(name: String, x: String, y: String, rows: List<Entry>, now: Long, more: List<String> = emptyList(), yesNo: Boolean = false): OwnTable? {
+        val names = (listOf(x, y) + more.take(OwnTable.MOST_COLUMNS - 1)).map(OwnTable::tidyName)
         if (full || names.any { it.isEmpty() }) return null
         // Ids sort by age.
         val id = generateSequence(now) { it + 1 }.map { it.toString().padStart(15, '0') }.first { it !in all }
-        return OwnTable(id, OwnTable.tidyName(name).ifEmpty { "Meri table" }, names[0], names[1], rows.take(OwnTable.MOST_ROWS)).also(::store)
+        return OwnTable(id, OwnTable.tidyName(name).ifEmpty { "Meri table" }, names[0], names[1], rows.take(OwnTable.MOST_ROWS), names.drop(2), yesNo).also(::store)
     }
 
     /** A copy of a sample to work with, or the untouched copy that is already there. */

@@ -1,0 +1,384 @@
+{
+  "id": 705,
+  "title": "Groupby: har cheez ka hisaab",
+  "files": {
+    "dukaan.csv": "din,cheez,kitne,daam\nSom,chai,20,10\nSom,samosa,12,15\nSom,biskut,8,5\nMangal,chai,25,10\nMangal,samosa,10,15\nMangal,biskut,15,5\nBudh,chai,18,10\nBudh,samosa,20,15\nBudh,lassi,6,30\nGuru,chai,32,10\n"
+  },
+  "cards": [
+    {
+      "title": "Sikke alag-alag dabbon mein",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "rupee"
+            ],
+            "join": "",
+            "text": "Din bhar ki saari kamai mili hui"
+          },
+          {
+            "icons": [
+              "box",
+              "box"
+            ],
+            "join": "",
+            "text": "Har cheez ka ek dabba"
+          },
+          {
+            "icons": [
+              "calculator"
+            ],
+            "join": "",
+            "text": "Har dabbe ka alag total"
+          },
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "",
+            "text": "Pata chala: chai sabse aage"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Wahi chai ki dukaan, wahi namoona data."
+    },
+    {
+      "title": "Sawaal mein 'har' ho toh groupby",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "tea",
+              "question"
+            ],
+            "join": "",
+            "text": "Har cheez ki kamai kitni?"
+          },
+          {
+            "icons": [
+              "calendar",
+              "question"
+            ],
+            "join": "",
+            "text": "Har din ki kamai kitni?"
+          },
+          {
+            "icons": [
+              "city",
+              "question"
+            ],
+            "join": "",
+            "text": "Har shehar ka average kitna?"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Teen kadam",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Baanto: ek cheez, ek dabba",
+          "Hisaab: har dabbe ka sum",
+          "Jodo: ek chhoti table"
+        ]
+      }
+    },
+    {
+      "title": "Dabbe andar se",
+      "text": "Har row ki kamai apne dabbe mein gayi.",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "chai",
+            "cells": [
+              "200",
+              "250",
+              "180",
+              "320"
+            ]
+          },
+          {
+            "name": "samosa",
+            "cells": [
+              "180",
+              "150",
+              "300"
+            ]
+          },
+          {
+            "name": "biskut",
+            "cells": [
+              "40",
+              "75"
+            ]
+          },
+          {
+            "name": "lassi",
+            "cells": [
+              "180"
+            ]
+          }
+        ]
+      },
+      "caption": "10 rows, 4 dabbe."
+    },
+    {
+      "title": "Har dabbe ka total",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "chai",
+          "samosa",
+          "lassi",
+          "biskut"
+        ],
+        "values": [
+          950,
+          630,
+          180,
+          115
+        ],
+        "highlight": 0
+      },
+      "caption": "Kamai rupaye mein, sum() se. Sab jodo toh 1875, yaani poori dukaan ki kamai."
+    },
+    {
+      "title": "Code ko tod kar padho",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "df",
+            "table"
+          ],
+          [
+            ".groupby(\"cheez\")",
+            "kiske dabbe?"
+          ],
+          [
+            "[\"kamai\"]",
+            "kis column ka?"
+          ],
+          [
+            ".sum()",
+            "kya hisaab?"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "sum, mean, count",
+      "text": "Ek hi dabba, alag alag sawaal.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "cheez",
+          "sum",
+          "mean",
+          "count"
+        ],
+        "rows": [
+          [
+            "chai",
+            "950",
+            "237.5",
+            "4"
+          ],
+          [
+            "samosa",
+            "630",
+            "210.0",
+            "3"
+          ],
+          [
+            "lassi",
+            "180",
+            "180.0",
+            "1"
+          ],
+          [
+            "biskut",
+            "115",
+            "57.5",
+            "2"
+          ]
+        ]
+      },
+      "caption": "count = kitni rows, mean = ek row ki average kamai."
+    },
+    {
+      "title": "Ek saath: agg",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "dabbe = df.groupby(\"cheez\")[\"kamai\"]",
+            "dabbe banao"
+          ],
+          [
+            "print(dabbe.agg([\"sum\", \"mean\", \"count\"]))",
+            "teeno hisaab ek table mein"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "count bhi dekho",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "chai: 237.5",
+            "icon": "people",
+            "good": 1,
+            "lines": [
+              "4 rows ka average",
+              "thoda bharosa"
+            ]
+          },
+          {
+            "title": "lassi: 180.0",
+            "icon": "person",
+            "good": 0,
+            "lines": [
+              "bas 1 row",
+              "ek din ka haal"
+            ]
+          }
+        ]
+      },
+      "caption": "Kam rows ke average par jaldi faisla mat lo."
+    },
+    {
+      "title": "Kaun sabse aage?",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "total = df.groupby(\"cheez\")[\"kamai\"].sum()",
+            "har cheez ka total"
+          ],
+          [
+            "print(total.sort_values(ascending=False))",
+            "bada upar"
+          ],
+          [
+            "print(total.max())",
+            "sabse bada total: 950"
+          ],
+          [
+            "print(total.idxmax())",
+            "kiska hai: chai"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Yaad rakho",
+      "points": [
+        "groupby akela kuch nahi ginta: peeche sum, mean ya count lagao.",
+        "Nateeje mein cheezein a, b, c ke kram mein aati hain, bade-chhote mein nahi.",
+        "total[\"chai\"] se ek dabbe ka jawab milta hai."
+      ]
+    },
+    {
+      "title": "Dabbe yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "box",
+        "say": "Baanto, gino, jodo!",
+        "parts": [
+          [
+            "groupby",
+            "kiske dabbe"
+          ],
+          [
+            "[\"kamai\"]",
+            "dabbe mein kya"
+          ],
+          [
+            "sum, mean",
+            "dabbe ka hisaab"
+          ],
+          [
+            "count",
+            "dabbe mein kitni rows"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "'Har shehar ki average kamai' ke liye dabbe kiske banenge?",
+      "options": [
+        "shehar ke",
+        "kamai ke",
+        "average ke"
+      ],
+      "why": "'Har' ke baad jo aata hai, usi ka groupby."
+    },
+    {
+      "text": "a, b, a, a: groupby ke baad kitne dabbe banenge?",
+      "options": [
+        "2",
+        "4",
+        "3"
+      ],
+      "why": "Alag naam do hi hain: a aur b.",
+      "check": "pd.Series(['a', 'b', 'a', 'a']).to_frame('k').groupby('k').ngroups"
+    },
+    {
+      "text": "Har dabbe mein kitni rows hain, yeh kaun batata hai?",
+      "options": [
+        "count()",
+        "sum()",
+        "sort_values()"
+      ],
+      "why": "count bhari hui rows ginta hai, sum values jodta hai."
+    },
+    {
+      "text": "Lassi ka mean 180 hai par count 1. Kya samjhein?",
+      "options": [
+        "Yeh bas ek row ka haal hai",
+        "Lassi roz 180 rupaye kamati hai",
+        "Lassi sabse aage hai"
+      ],
+      "why": "Ek row se roz ka andaza lagana jaldbaazi hai."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Har cheez ka total",
+      "text": "Pehle kamai, phir dabbe.",
+      "code": "import pandas as pd\n\ndf = pd.read_csv(\"dukaan.csv\")\ndf[\"kamai\"] = df[\"kitne\"] * df[\"daam\"]\n\ntotal = df.groupby(\"cheez\")[\"kamai\"].sum()\nprint(total.sort_values(ascending=False))\nprint(\"sabse aage:\", total.idxmax(), total.max())"
+    },
+    {
+      "id": "c2",
+      "title": "2. Teen hisaab ek saath",
+      "text": "agg mein hisaab ke naamon ki list.",
+      "code": "dabbe = df.groupby(\"cheez\")[\"kamai\"]\nprint(dabbe.agg([\"sum\", \"mean\", \"count\"]))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Is baar har din ka hisaab chahiye. Jis din sabse zyada kamai hui, us din ki kul kamai answer mein rakho.",
+    "code": "import pandas as pd\n\ndf = pd.read_csv(\"dukaan.csv\")\ndf[\"kamai\"] = df[\"kitne\"] * df[\"daam\"]\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import pandas as pd\n\ndf = pd.read_csv(\"dukaan.csv\")\ndf[\"kamai\"] = df[\"kitne\"] * df[\"daam\"]\ntotal = df.groupby(\"din\")[\"kamai\"].sum()\nanswer = total.max()\nprint(answer)",
+    "hints": [
+      "'Har din' matlab `groupby` din par. Phir har dabbe ka total, aur unme sabse bada.",
+      "`total = df.groupby(\"___\")[\"kamai\"].___()`, phir `total` par `.max()` lagao."
+    ],
+    "success": "Sabse achha din Budh tha: 660 rupaye.",
+    "tolerance": 0.5,
+    "answer": 660
+  }
+}

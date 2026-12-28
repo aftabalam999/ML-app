@@ -8,7 +8,8 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
 
-data class LabFile(val name: String, val size: Long, val sha256: String)
+/** [extra]: pandas and what it needs. Python runs without them; code that imports pandas does not. */
+data class LabFile(val name: String, val size: Long, val sha256: String, val extra: Boolean = false)
 
 /**
  * Python + scikit-learn. The version from GitHub downloads it once from Pyodide's public CDN and keeps it on the phone;
@@ -26,13 +27,15 @@ class CodeLab(
     private val manifest = JSONObject(manifestJson)
     private val baseUrl = manifest.getString("baseUrl")
     val files = manifest.getJSONArray("files").let { a ->
-        List(a.length()) { i -> a.getJSONObject(i).let { LabFile(it.getString("name"), it.getLong("size"), it.getString("sha256")) } }
+        List(a.length()) { i -> a.getJSONObject(i).let { LabFile(it.getString("name"), it.getLong("size"), it.getString("sha256"), it.optBoolean("extra")) } }
     }
     private val dir = File(root, "codelab/${manifest.getString("version")}")
 
     val totalBytes = files.sumOf { it.size }
     val downloadedBytes get() = if (bundled != null) totalBytes else files.sumOf { f -> file(f).takeIf { it.exists() }?.length() ?: part(f).length() }
-    val isReady get() = bundled != null || files.all { file(it).length() == it.size }
+    val isReady get() = bundled != null || files.all { it.extra || file(it).length() == it.size }
+    /** Python and the extras are all there. */
+    val isComplete get() = bundled != null || files.all { file(it).length() == it.size }
 
     /** Opens the file for a name in the manifest, or null: nothing else in the folder is ever served. */
     fun open(name: String): InputStream? = files.find { it.name == name }?.let { f -> if (bundled != null) bundled.invoke(f.name) else file(f).takeIf { it.exists() }?.inputStream() }

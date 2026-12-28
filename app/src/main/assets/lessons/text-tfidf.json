@@ -1,0 +1,459 @@
+{
+  "id": 128,
+  "title": "Text se number: TF-IDF",
+  "cards": [
+    {
+      "title": "Model padhta nahi, shabd ginta hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "text",
+              "question"
+            ],
+            "join": "arrow",
+            "text": "Model ko 'free inaam' samajh nahi aata"
+          },
+          {
+            "icons": [
+              "list"
+            ],
+            "join": "",
+            "text": "Har shabd ko ek column do"
+          },
+          {
+            "icons": [
+              "number"
+            ],
+            "join": "",
+            "text": "Kitni baar aaya, gin lo"
+          },
+          {
+            "icons": [
+              "robot",
+              "spam"
+            ],
+            "join": "arrow",
+            "text": "Ab model seekh sakta hai: spam ya nahi"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Message se spam tak",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Message",
+          "Shabd gino",
+          "Wazan do (TF-IDF)",
+          "Naive Bayes",
+          "Spam ka chance"
+        ]
+      }
+    },
+    {
+      "title": "Shabdon ki ginti",
+      "text": "Ise bag of words kehte hain: shabdon ka thaila.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "",
+          "hai",
+          "kal",
+          "match",
+          "free"
+        ],
+        "rows": [
+          [
+            "kal match hai",
+            "1",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "kal exam hai",
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "free inaam jeeto",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        ]
+      },
+      "caption": "Poori table mein 7 alag shabd hain, yahan 4 dikhaye. Ek akshar ke shabd chhoot jaate hain."
+    },
+    {
+      "title": "Har shabd barabar kaam ka nahi",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "'hai', 'kal'",
+            "icon": "people",
+            "good": -1,
+            "lines": [
+              "bahut messages mein",
+              "kuch khaas nahi batate"
+            ]
+          },
+          {
+            "title": "'inaam', 'exam'",
+            "icon": "target",
+            "good": 1,
+            "lines": [
+              "kam messages mein",
+              "baat ka pata dete hain"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "IDF: kam dikhe, zyada wazan",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "hai",
+          "kal",
+          "match",
+          "free",
+          "exam"
+        ],
+        "values": [
+          1.29,
+          1.29,
+          1.69,
+          1.69,
+          1.69
+        ]
+      },
+      "caption": "'hai' aur 'kal' 3 mein se 2 messages mein hain, wazan 1.29. Baaki sirf 1 mein, wazan 1.69."
+    },
+    {
+      "title": "TF-IDF ek line mein",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "TF",
+            "is message mein kitni baar"
+          ],
+          [
+            "x",
+            ""
+          ],
+          [
+            "IDF",
+            "sab messages mein kitna kam"
+          ],
+          [
+            "→",
+            ""
+          ],
+          [
+            "wazan",
+            "shabd kitna khaas"
+          ]
+        ]
+      },
+      "caption": "Phir har message ki row ko ek naap par laate hain, taaki lamba message sirf lambai se na jeete."
+    },
+    {
+      "title": "Namoona data",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "message",
+          "label"
+        ],
+        "rows": [
+          [
+            "free inaam jeeto abhi",
+            "spam"
+          ],
+          [
+            "loan turant bina paper offer",
+            "spam"
+          ],
+          [
+            "kal school kab khulega",
+            "aam"
+          ],
+          [
+            "ghar pahunch kar call karna",
+            "aam"
+          ]
+        ]
+      },
+      "caption": "8 spam aur 8 aam message, humne khud likhe. Asli kaam mein hazaaron chahiye."
+    },
+    {
+      "title": "Naye messages par jaanch",
+      "text": "Yeh 6 message model ne pehle nahi dekhe.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "naya message",
+          "chance"
+        ],
+        "rows": [
+          [
+            "free offer abhi link kholo",
+            "80%"
+          ],
+          [
+            "inaam jeeto free recharge",
+            "76%"
+          ],
+          [
+            "kal khaana kab bana",
+            "29%"
+          ],
+          [
+            "bus kitne baje hai",
+            "30%"
+          ],
+          [
+            "free ho toh call karna",
+            "48%"
+          ],
+          [
+            "ghar ka link bhejo",
+            "59%"
+          ]
+        ],
+        "mark": 1
+      },
+      "caption": "Spam hone ka chance. Pehle do spam hain, baaki chaar aam. 'ghar ka link bhejo' 59% par galti se spam ban gaya!"
+    },
+    {
+      "title": "Galti kyun hui?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "link",
+              "spam"
+            ],
+            "join": "arrow",
+            "text": "Train mein 'link' aur 'bhejo' sirf spam mein the"
+          },
+          {
+            "icons": [
+              "home",
+              "well"
+            ],
+            "join": "arrow",
+            "text": "'ghar' aam message mein tha"
+          },
+          {
+            "icons": [
+              "scale"
+            ],
+            "join": "",
+            "text": "Model ne wazan joda: spam bhaari"
+          },
+          {
+            "icons": [
+              "list",
+              "up"
+            ],
+            "join": "arrow",
+            "text": "Ilaaj: zyada aur alag-alag examples"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Thaila kya nahi dekh paata",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Achha review",
+            "icon": "well",
+            "good": 0,
+            "lines": [
+              "khaana achha tha",
+              "service kharab nahi"
+            ]
+          },
+          {
+            "title": "Bura review",
+            "icon": "sick",
+            "good": 0,
+            "lines": [
+              "khaana kharab tha",
+              "service achha nahi"
+            ]
+          }
+        ]
+      },
+      "caption": "Dono mein bilkul wahi 6 shabd! Ginti ek jaisi, toh model ke liye dono ek hi message hain."
+    },
+    {
+      "title": "Thodi madad: shabdon ki jodi",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "tareeka",
+          "kya dekhta hai",
+          "kami"
+        ],
+        "rows": [
+          [
+            "ek shabd",
+            "achha, nahi",
+            "kram kho gaya"
+          ],
+          [
+            "jodi (1, 2)",
+            "'achha nahi' bhi",
+            "columns bahut zyada"
+          ]
+        ]
+      },
+      "caption": "Aur 'achha', 'accha' uske liye do alag shabd hain. Naye shabd ko woh chhod deta hai.",
+      "points": [
+        "Matlab aur kram bade language model behtar samajhte hain.",
+        "Par chhote kaam ke liye TF-IDF tez aur aksar kaafi achha hai."
+      ]
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "model = make_pipeline(TfidfVectorizer(), MultinomialNB())",
+            "shabd se wazan, phir faisla"
+          ],
+          [
+            "model.fit(messages, labels)",
+            "seedha text do"
+          ],
+          [
+            "model.predict_proba([\"free inaam\"])",
+            "aam aur spam ka chance"
+          ],
+          [
+            "TfidfVectorizer(ngram_range=(1, 2))",
+            "shabdon ki jodi bhi gino"
+          ]
+        ]
+      },
+      "caption": "MultinomialNB ginti jaise numbers wala Naive Bayes hai. LogisticRegression bhi laga sakte ho."
+    },
+    {
+      "title": "Shabdon ka thaila",
+      "figure": {
+        "type": "trick",
+        "icon": "bag",
+        "say": "Thaile mein shabd daalo, kram bhool jao, khaas ko wazan do!",
+        "parts": [
+          [
+            "TF",
+            "yahan kitni baar"
+          ],
+          [
+            "IDF",
+            "baaki jagah kitna kam"
+          ],
+          [
+            "thaila",
+            "kram nahi dekhta"
+          ],
+          [
+            "jodi",
+            "'achha nahi' pakadti hai"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Kis shabd ka IDF sabse zyada hoga?",
+      "options": [
+        "Jo kam messages mein aaye",
+        "Jo har message mein aaye",
+        "Jismein sabse zyada akshar hon"
+      ],
+      "why": "Jo shabd kam messages mein mile, woh zyada khaas hai."
+    },
+    {
+      "text": "'kal exam hai' aur 'hai exam kal'. Ek-ek shabd ki ginti mein?",
+      "options": [
+        "Dono ki row ek jaisi",
+        "Doosre ki row khaali rahegi",
+        "Dono ki row ulti"
+      ],
+      "why": "Bag of words kram nahi dekhta, sirf ginti dekhta hai."
+    },
+    {
+      "text": "'achha nahi' ko ek saath dekhne ke liye?",
+      "options": [
+        "ngram_range=(1, 2)",
+        "strategy=\"median\"",
+        "class_weight=\"balanced\""
+      ],
+      "why": "Isse shabdon ki jodi bhi ek column ban jaati hai."
+    },
+    {
+      "text": "text = \"free free inaam\". Is mein 'free' ka TF (ginti)?",
+      "options": [
+        "2",
+        "1",
+        "3"
+      ],
+      "why": "'free' do baar aaya hai.",
+      "check": "\"free free inaam\".split().count(\"free\")"
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Shabd gino",
+      "text": "Har message ek row, har shabd ek column.",
+      "code": "from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer\n\nteen = [\"kal match hai\", \"kal exam hai\", \"free inaam jeeto\"]\nginti = CountVectorizer().fit(teen)\nprint(list(ginti.get_feature_names_out()))\nprint(ginti.transform(teen).toarray())\n\ntfidf = TfidfVectorizer().fit(teen)\nprint(\"Shabd ka wazan (idf):\")\nfor shabd, wazan in zip(tfidf.get_feature_names_out(), tfidf.idf_):\n    print(\" \", shabd, round(wazan, 2))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Spam pakdo",
+      "text": "16 message se seekho, 6 naye par jaancho. Sab messages namoona hain.",
+      "code": "from sklearn.naive_bayes import MultinomialNB\nfrom sklearn.pipeline import make_pipeline\n\nspam = [\"free inaam jeeto abhi\", \"lottery lagi hai link kholo\",\n        \"free recharge ke liye link dabao\", \"aap jeet gaye inaam lo\",\n        \"abhi call karo free offer\", \"loan turant bina paper offer\",\n        \"inaam ke liye otp bhejo\", \"khaata band hoga link dabao\"]\naam = [\"kal school kab khulega\", \"mummy ne khaana bana diya\",\n       \"kal match kitne baje hai\", \"bus late hai thoda ruko\",\n       \"ghar pahunch kar call karna\", \"homework bhej do please\",\n       \"aaj baarish ho rahi hai\", \"doctor ke paas jaana hai\"]\nmodel = make_pipeline(TfidfVectorizer(), MultinomialNB())\nmodel.fit(spam + aam, [1] * 8 + [0] * 8)   # 1 = spam\n\nnaye = [\"free offer abhi link kholo\", \"inaam jeeto free recharge\",\n        \"kal khaana kab bana\", \"bus kitne baje hai\",\n        \"free ho toh call karna\", \"ghar ka link bhejo\"]\nfor text, p in zip(naye, model.predict_proba(naye)[:, 1]):\n    print(round(p, 2), text)"
+    },
+    {
+      "id": "c3",
+      "title": "3. Jo ginti nahi dekh paati",
+      "text": "Do ulte review, par shabd wahi.",
+      "code": "do = [\"khaana achha tha service kharab nahi\",\n      \"khaana kharab tha service achha nahi\"]\nek = CountVectorizer().fit_transform(do).toarray()\nprint(\"Ek-ek shabd, dono same?\", (ek[0] == ek[1]).all())\n\njodi = CountVectorizer(ngram_range=(1, 2)).fit_transform(do).toarray()\nprint(\"Jodi ke saath, same?\", (jodi[0] == jodi[1]).all())"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Ab khaane ke review: 1 = shikayat, 0 = tareef. Pipeline banao, fit karo, aur naye review ke shikayat hone ka chance answer mein rakho.",
+    "code": "from sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.naive_bayes import MultinomialNB\nfrom sklearn.pipeline import make_pipeline\n\nreview = [\"khaana thanda tha\", \"order bahut late aaya\",\n          \"paisa waapas karo\", \"dabba toota hua mila\",\n          \"khaana bahut swaad tha\", \"order time par aaya\",\n          \"dil khush ho gaya\", \"packing mast thi\"]\nshikayat = [1, 1, 1, 1, 0, 0, 0, 0]\nnaya = [\"khaana late aaya aur thanda tha\"]\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "from sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.naive_bayes import MultinomialNB\nfrom sklearn.pipeline import make_pipeline\n\nreview = [\"khaana thanda tha\", \"order bahut late aaya\",\n          \"paisa waapas karo\", \"dabba toota hua mila\",\n          \"khaana bahut swaad tha\", \"order time par aaya\",\n          \"dil khush ho gaya\", \"packing mast thi\"]\nshikayat = [1, 1, 1, 1, 0, 0, 0, 0]\nnaya = [\"khaana late aaya aur thanda tha\"]\n\nmodel = make_pipeline(TfidfVectorizer(), MultinomialNB())\nmodel.fit(review, shikayat)\nanswer = model.predict_proba(naya)[0, 1]\nprint(answer)",
+    "hints": [
+      "Teen kadam: `make_pipeline` se vectorizer aur Naive Bayes jodo, `fit` karo, phir `predict_proba` lo.",
+      "`model = make_pipeline(TfidfVectorizer(), ___)`, phir `model.fit(review, shikayat)`. Chance pehli row ke doosre column mein hai: `[0, ___]`"
+    ],
+    "success": "Chance 0.63: model ko shikayat lagti hai. 'aaya' aur 'khaana' tareef mein bhi the, isliye poora pakka nahi.",
+    "tolerance": 0.005,
+    "answer": 0.628957
+  }
+}

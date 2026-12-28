@@ -1,0 +1,618 @@
+{
+  "id": 714,
+  "title": "Asli data 4: shehron ke mausam group",
+  "files": {
+    "mausam.csv": "shehar,may_garmi,jan_thand,barish_mm,nami\nMumbai,32.9,19.4,2434,72\nDelhi,38.5,7.8,845,62\nKolkata,34.7,14.1,1947,76\nChennai,35.1,22.5,1621,75\nBengaluru,30.8,16.1,1107,70\nHyderabad,35.8,17.1,963,63\nJaipur,39.1,8.2,696,55\nJodhpur,40.1,10.0,589,48\nJaisalmer,40.8,8.5,269,46\nAhmedabad,40.6,14.3,1076,55\nPune,35.4,16.0,1093,64\nNagpur,39.6,15.4,1533,59\nBhopal,38.6,11.5,1353,60\nLucknow,37.8,8.6,1020,65\nPatna,36.4,10.1,1253,70\nRanchi,34.8,10.9,1414,66\nBhubaneswar,35.8,16.2,1736,76\nGuwahati,31.3,12.5,2361,80\nShillong,23.5,5.7,1458,78\nKochi,29.6,23.6,3228,84\nMangaluru,30.4,22.1,3621,81\nGoa,31.9,21.1,3104,78\nShimla,23.3,-0.7,1281,68\nSrinagar,23.1,-6.3,1283,67\nLeh,12.9,-11.7,312,37\nDehradun,31.9,6.5,1135,70\nAmritsar,37.6,5.9,834,68\nRaipur,38.5,14.1,1551,63\nVisakhapatnam,34.6,18.9,1509,77\nMadurai,36.7,21.2,1369,66\n"
+  },
+  "cards": [
+    {
+      "title": "Kaunse shehar ek jaise?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "city"
+            ],
+            "join": "",
+            "text": "30 Indian shehar"
+          },
+          {
+            "icons": [
+              "table"
+            ],
+            "join": "",
+            "text": "Garmi, thand, barish, nami"
+          },
+          {
+            "icons": [
+              "group"
+            ],
+            "join": "",
+            "text": "Ek jaise shehar saath"
+          },
+          {
+            "icons": [
+              "label"
+            ],
+            "join": "",
+            "text": "Group ko naam tum doge"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Data kahan se aaya",
+      "text": "2021 se 2025 ka average.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "baat",
+          "jawab"
+        ],
+        "rows": [
+          [
+            "kisne diya",
+            "Open-Meteo.com, Historical Weather API"
+          ],
+          [
+            "licence",
+            "CC BY 4.0: naam do, use karo"
+          ],
+          [
+            "dhyan do",
+            "ilaake ka computer andaza: pahadi shehar ka thermometer alag bol sakta hai"
+          ],
+          [
+            "humne kya badla",
+            "roz ke number se average banaye"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Data dekho",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "shehar",
+          "may garmi",
+          "jan thand",
+          "barish mm",
+          "nami %"
+        ],
+        "rows": [
+          [
+            "Mumbai",
+            "32.9",
+            "19.4",
+            "2434",
+            "72"
+          ],
+          [
+            "Delhi",
+            "38.5",
+            "7.8",
+            "845",
+            "62"
+          ],
+          [
+            "Kochi",
+            "29.6",
+            "23.6",
+            "3228",
+            "84"
+          ],
+          [
+            "Leh",
+            "12.9",
+            "-11.7",
+            "312",
+            "37"
+          ]
+        ]
+      },
+      "caption": "Garmi: May ke din ka average max. Thand: January ki raat ka average min. Dono C mein."
+    },
+    {
+      "title": "Yahan sahi jawab nahi hai",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Ab tak (supervised)",
+            "icon": "exam",
+            "good": 0,
+            "lines": [
+              "har row ka label tha",
+              "test par galti naapi"
+            ]
+          },
+          {
+            "title": "Aaj (unsupervised)",
+            "icon": "group",
+            "good": 0,
+            "lines": [
+              "koi label nahi",
+              "group khud dhoondhne hain"
+            ]
+          }
+        ]
+      },
+      "caption": "Isliye baseline bhi alag: ek seedhi grouping, jaise bina scale ke."
+    },
+    {
+      "title": "Pehle scale karo",
+      "text": "Barish hazaaron mein hai. Bina scale ke sirf wahi sunai degi.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "column",
+          "kam",
+          "zyada"
+        ],
+        "rows": [
+          [
+            "may garmi",
+            "12.9",
+            "40.8"
+          ],
+          [
+            "jan thand",
+            "-11.7",
+            "23.6"
+          ],
+          [
+            "barish mm",
+            "269",
+            "3621"
+          ],
+          [
+            "nami",
+            "37",
+            "84"
+          ]
+        ],
+        "mark": 2
+      }
+    },
+    {
+      "title": "Bina scale: ajeeb group",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Bina scale",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "Leh, Delhi aur Jaisalmer saath",
+              "sirf barish kam thi"
+            ]
+          },
+          {
+            "title": "Scale ke baad",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "Leh akela",
+              "garmi aur thand bhi suni gayi"
+            ]
+          }
+        ]
+      },
+      "caption": "Seedhi grouping ne thande Leh ko tapte Jaisalmer se jod diya."
+    },
+    {
+      "title": "K-Means kya karta hai",
+      "text": "Poora hisaab Unsupervised track ke K-Means lesson mein hai.",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "target"
+            ],
+            "join": "",
+            "text": "K centre rakho"
+          },
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "Har shehar paas wale centre se jude"
+          },
+          {
+            "icons": [
+              "balance"
+            ],
+            "join": "",
+            "text": "Centre apne group ke beech jaaye"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Dohrao, jab tak kuch na badle"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Khud chalao: do column se",
+      "text": "Button dabao aur group bante dekho.",
+      "figure": {
+        "type": "kmeans",
+        "x": [
+          32.9,
+          38.5,
+          34.7,
+          35.1,
+          30.8,
+          35.8,
+          39.1,
+          40.1,
+          40.8,
+          40.6,
+          35.4,
+          39.6,
+          38.6,
+          37.8,
+          36.4,
+          34.8,
+          35.8,
+          31.3,
+          23.5,
+          29.6,
+          30.4,
+          31.9,
+          23.3,
+          23.1,
+          12.9,
+          31.9,
+          37.6,
+          38.5,
+          34.6,
+          36.7
+        ],
+        "y": [
+          19.4,
+          7.8,
+          14.1,
+          22.5,
+          16.1,
+          17.1,
+          8.2,
+          10,
+          8.5,
+          14.3,
+          16,
+          15.4,
+          11.5,
+          8.6,
+          10.1,
+          10.9,
+          16.2,
+          12.5,
+          5.7,
+          23.6,
+          22.1,
+          21.1,
+          -0.7,
+          -6.3,
+          -11.7,
+          6.5,
+          5.9,
+          14.1,
+          18.9,
+          21.2
+        ],
+        "xLabel": "may garmi",
+        "yLabel": "jan thand"
+      },
+      "caption": "30 shehar, sirf garmi aur thand, bina scale. Code charon column dekhta hai, isliye uske group alag ho sakte hain."
+    },
+    {
+      "title": "K kitna? Silhouette se poochho",
+      "text": "Score bada matlab group saaf alag hain.",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "K=2",
+          "K=3",
+          "K=4",
+          "K=5",
+          "K=6",
+          "K=7"
+        ],
+        "values": [
+          0.327,
+          0.421,
+          0.432,
+          0.384,
+          0.367,
+          0.371
+        ],
+        "highlight": 2
+      },
+      "caption": "K=4 sabse upar (0.432), par K=3 (0.421) bilkul paas hai. 1 se kaafi door: group saaf-saaf kate nahi hain."
+    },
+    {
+      "title": "Chaar group mile",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          32.9,
+          38.5,
+          34.7,
+          35.1,
+          30.8,
+          35.8,
+          39.1,
+          40.1,
+          40.8,
+          40.6,
+          35.4,
+          39.6,
+          38.6,
+          37.8,
+          36.4,
+          34.8,
+          35.8,
+          31.3,
+          23.5,
+          29.6,
+          30.4,
+          31.9,
+          23.3,
+          23.1,
+          12.9,
+          31.9,
+          37.6,
+          38.5,
+          34.6,
+          36.7
+        ],
+        "y": [
+          19.4,
+          7.8,
+          14.1,
+          22.5,
+          16.1,
+          17.1,
+          8.2,
+          10,
+          8.5,
+          14.3,
+          16,
+          15.4,
+          11.5,
+          8.6,
+          10.1,
+          10.9,
+          16.2,
+          12.5,
+          5.7,
+          23.6,
+          22.1,
+          21.1,
+          -0.7,
+          -6.3,
+          -11.7,
+          6.5,
+          5.9,
+          14.1,
+          18.9,
+          21.2
+        ],
+        "group": [
+          2,
+          1,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          0,
+          2,
+          2,
+          2,
+          0,
+          0,
+          3,
+          1,
+          1,
+          1,
+          2,
+          1
+        ],
+        "xLabel": "may garmi",
+        "yLabel": "jan thand"
+      },
+      "caption": "Sabse neeche baayen akela Leh. Uske upar teen pahadi shehar. Daayen do bade group: upar zyadatar garm-nam, neeche zyadatar garm-sookhe."
+    },
+    {
+      "title": "Ab naam do",
+      "text": "Har group ka average dekhkar naam humne diye, computer ne nahi.",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "naam (kitne)",
+          "May C",
+          "Jan C",
+          "barish mm"
+        ],
+        "rows": [
+          [
+            "Garm-nam (9)",
+            "32.9",
+            "18.9",
+            "2396"
+          ],
+          [
+            "Garm-sookha (17)",
+            "37.2",
+            "11.9",
+            "1065"
+          ],
+          [
+            "Pahadi (3)",
+            "23.3",
+            "-0.4",
+            "1341"
+          ],
+          [
+            "Leh (1)",
+            "12.9",
+            "-11.7",
+            "312"
+          ]
+        ],
+        "mark": 0
+      },
+      "caption": "Garm-nam: Mumbai, Kochi vagairah. Garm-sookha: Delhi, Jaipur vagairah. Pahadi: Shimla, Srinagar, Shillong."
+    },
+    {
+      "title": "Kya keh sakte ho, kya nahi",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Keh sakte ho",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "in chaar number par yeh shehar milte hain",
+              "Leh sabse alag hai"
+            ]
+          },
+          {
+            "title": "Nahi keh sakte",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "India mein theek 4 mausam hain",
+              "ek group ke shehar bilkul ek jaise hain"
+            ]
+          }
+        ]
+      },
+      "caption": "Bengaluru (May 30.8) aur Jaisalmer (40.8) bhi ek hi group mein aaye."
+    },
+    {
+      "title": "Yaad rakhne ka tareeka",
+      "figure": {
+        "type": "trick",
+        "icon": "group",
+        "say": "Scale karo, K chuno, dekho, phir naam do!",
+        "parts": [
+          [
+            "scale",
+            "har column ki awaaz barabar"
+          ],
+          [
+            "K chuno",
+            "silhouette, aur samajh"
+          ],
+          [
+            "dekho",
+            "kaun kiske saath aaya"
+          ],
+          [
+            "naam do",
+            "yeh kaam insaan ka hai"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Shehron ko group karne se pehle scaling kyun ki?",
+      "options": [
+        "Barish ke bade number baaki ko daba dete",
+        "Scaling ke bina KMeans chalta hi nahi, error deta hai",
+        "Isse shehar kam ho jaate"
+      ],
+      "why": "Barish 269 se 3621 tak hai, nami 37 se 84. Bina scale ke barish hi faisla karti."
+    },
+    {
+      "text": "Silhouette: K=3 par 0.421, K=4 par 0.432. Sahi baat?",
+      "options": [
+        "K=4 thoda aage, par K=3 bhi theek hai",
+        "K=4 hi sach hai, baaki sab K galat hain",
+        "K=3 behtar, kyunki score kam hai"
+      ],
+      "why": "Farak bahut chhota hai. Group dekhkar aur kaam sochkar bhi chuno."
+    },
+    {
+      "text": "Group ko 'Pahadi' naam kisne diya?",
+      "options": [
+        "Humne, average dekhkar",
+        "KMeans ne, fit karte waqt",
+        "Data ke ek column ne"
+      ],
+      "why": "KMeans sirf 0, 1, 2, 3 deta hai. Matlab insaan nikalta hai."
+    },
+    {
+      "text": "30 shehar: group 9, 17 aur 3 ke hain. Chauthe mein kitne?",
+      "options": [
+        "1",
+        "3",
+        "4"
+      ],
+      "why": "30 - 9 - 17 - 3 = 1. Woh akela Leh hai.",
+      "check": "30 - 9 - 17 - 3"
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Data dekho, scale karo",
+      "text": "30 shehar. Har column ka naap alag hai, isliye pehle scaling.",
+      "code": "import pandas as pd\nfrom sklearn.preprocessing import StandardScaler\n\nd = pd.read_csv(\"mausam.csv\")\ncols = [\"may_garmi\", \"jan_thand\", \"barish_mm\", \"nami\"]\nprint(\"Shehar:\", len(d), \" Khaali:\", d.isna().sum().sum())\nprint(d[cols].agg([\"min\", \"max\"]).T)\n\nX = StandardScaler().fit_transform(d[cols])\nprint(\"Leh, scale ke baad:\")\nprint(X[d[\"shehar\"] == \"Leh\"][0].round(1))"
+    },
+    {
+      "id": "c2",
+      "title": "2. K chuno",
+      "text": "Silhouette jitna bada, group utne saaf.",
+      "code": "from sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\nfor k in range(2, 8):\n    g = KMeans(n_clusters=k, n_init=10, random_state=0).fit_predict(X)\n    print(k, \"->\", round(silhouette_score(X, g), 3))"
+    },
+    {
+      "id": "c3",
+      "title": "3. Group dekho",
+      "text": "Computer sirf number deta hai. Naam tum doge.",
+      "code": "d[\"group\"] = KMeans(n_clusters=4, n_init=10, random_state=0).fit_predict(X)\nfor g, x in d.groupby(\"group\"):\n    print(\"Group\", g, \"-\", len(x), \"shehar\")\n    print(\" \", \", \".join(x[\"shehar\"].head(4)))\n    print(\" \", x[cols].mean().round(1).tolist())\n\nkaccha = KMeans(n_clusters=4, n_init=10, random_state=0).fit_predict(d[cols])\nsaath = d[\"shehar\"][kaccha == kaccha[d[\"shehar\"] == \"Leh\"][0]]\nprint(\"Bina scale, Leh ke saath:\")\nprint(\", \".join(saath))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Leh sabse alag hai. Use hatao, baaki 29 shehron ko dobara scale karo, K=3 se group banao, aur silhouette score answer mein rakho.",
+    "code": "import pandas as pd\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\nd = pd.read_csv(\"mausam.csv\")\ncols = [\"may_garmi\", \"jan_thand\", \"barish_mm\", \"nami\"]\n\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import pandas as pd\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\nd = pd.read_csv(\"mausam.csv\")\ncols = [\"may_garmi\", \"jan_thand\", \"barish_mm\", \"nami\"]\n\nd = d[d[\"shehar\"] != \"Leh\"]\nX = StandardScaler().fit_transform(d[cols])\ng = KMeans(n_clusters=3, n_init=10, random_state=0).fit_predict(X)\nanswer = silhouette_score(X, g)\nprint(answer)",
+    "hints": [
+      "Kadam wahi: pehle filter (`d[\"shehar\"] != \"Leh\"`), phir `StandardScaler`, `KMeans`, aur `silhouette_score`.",
+      "`X = StandardScaler().fit_transform(___)`, phir `g = KMeans(n_clusters=___, n_init=10, random_state=0).fit_predict(X)`, aur `silhouette_score(X, ___)`."
+    ],
+    "success": "Score 0.446 aaya. Leh ke bina baaki teen group wahi rahe: garm-nam, garm-sookha aur pahadi.",
+    "tolerance": 0.002,
+    "answer": 0.445914
+  }
+}

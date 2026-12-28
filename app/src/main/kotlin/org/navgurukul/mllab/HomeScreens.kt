@@ -134,10 +134,12 @@ private fun Tools(vm: LessonViewModel) {
     }
     val tables = vm.tables.all.size
     val models = vm.own.all.values.count { it.examples.isNotEmpty() }
+    val notes = vm.notebooks.all.size
     val tools = decks + listOf(
         Tool("Apna data", "chart", if (tables == 0) "Apne numbers par model" else if (tables == 1) "1 table" else "$tables tables", Color(0xFF0F7F86), vm::showTables),
         Tool("Apna model", "hammer", if (models == 0) "Likhkar phone ko sikhao" else "$models model shuru", Ink.brand, vm::showOwn),
         Tool("Bug pakdo", "search", if (vm.bugsFixed == 0) "Toota code theek karo" else "${vm.bugsFixed} / ${vm.catalog.bugs.sumOf { it.bugs.size }} theek", Ink.accent, vm::showBugs),
+        Tool("Khaali notebook", "code", if (notes == 0) "Apna Python likho" else if (notes == 1) "1 notebook" else "$notes notebooks", Ink.good, vm::showNotebooks),
     )
     Text("Khud karke seekho", style = MaterialTheme.typography.titleMedium)
     tools.chunked(if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.3f) 1 else 2).forEach { pair ->

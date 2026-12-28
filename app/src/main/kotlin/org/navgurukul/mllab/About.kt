@@ -34,7 +34,7 @@ fun About() {
         title = { Text("Privacy aur licences") },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), Arrangement.spacedBy(10.dp)) {
-                Text("Tumhara code, jawab, drawings, tables aur progress isi phone mein rehte hain. ML Lab inhe kahin nahi bhejta.", style = MaterialTheme.typography.bodyLarge)
+                Text("Tumhara code, jawab, drawings, tables, notebooks aur progress isi phone mein rehte hain. ML Lab inhe kahin nahi bhejta.", style = MaterialTheme.typography.bodyLarge)
                 TextButton({ runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY))) } }) { Text("Poori privacy policy") }
                 Text(remember { licences(context) }, style = MaterialTheme.typography.bodyMedium)
             }

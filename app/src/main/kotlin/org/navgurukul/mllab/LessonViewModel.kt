@@ -49,6 +49,8 @@ sealed interface Screen {
     data object Tables : Screen
     data object TableNew : Screen
     data class TableOpen(val id: String) : Screen
+    data object Notes : Screen
+    data class NoteOpen(val id: String) : Screen
     data class Lessons(val track: Track) : Screen
     data object LessonOpen : Screen
 }
@@ -61,6 +63,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     private val progress = app.getSharedPreferences("progress", Context.MODE_PRIVATE)
     val own = OwnModels(app.getSharedPreferences("own_model", Context.MODE_PRIVATE))
     val tables = OwnTables(app.getSharedPreferences("own_data", Context.MODE_PRIVATE))
+    val notebooks = Notebooks(app.getSharedPreferences("notebooks", Context.MODE_PRIVATE))
     private val runner = PythonRunner(app, lab, this)
 
     /** Set at the end of init, as it depends on what is saved. */
@@ -224,6 +227,41 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     fun openTable(id: String) { screen = Screen.TableOpen(id) }
     fun createTable(name: String, x: String, y: String, rows: List<Entry> = emptyList()) { tables.create(name, x, y, rows, clock())?.let { openTable(it.id) } }
     fun openSample(sample: OwnTable) = tables.copyOf(sample)?.let { openTable(it.id) } ?: createTable(sample.name, sample.xName, sample.yName, sample.rows)
+
+    // Khaali notebook (Notebook.kt)
+    fun showNotebooks() { screen = Screen.Notes }
+    fun newNotebook() { notebooks.create(clock())?.let { openNotebook(it.id) } }
+    /** Like a bug, a notebook is no lesson: the learner's place in the lessons stays as it is. */
+    fun openNotebook(id: String) {
+        load((notebooks.all[id] ?: return).asLesson())
+        screen = Screen.NoteOpen(id)
+    }
+    fun addNotebookCell() = changeCells { notebooks.addCell(it) }
+    fun removeNotebookCell(cell: Cell) {
+        if (runningCell != null) return // the button is off then, but a tap may be on its way
+        changeCells { notebooks.removeCell(it, cell.id) }
+        results.remove(cell.id)
+        ran -= cell.id
+        failed -= cell.id
+    }
+    private fun changeCells(how: (String) -> Unit) {
+        val id = notebook ?: return
+        how(id)
+        notebooks.all[id]?.let { lesson = it.asLesson() }
+    }
+    fun deleteNotebook(id: String) {
+        if (runningCell != null) stop()
+        notebooks.forget(id)
+        screen = Screen.Notes
+    }
+    /** Id of the open notebook, or null when a lesson or a bug is open. */
+    private val notebook get() = lesson.slug.takeIf { lesson.id == Notebook.LESSON_ID }
+    /**
+     * Cells of the open notebook that stopped with an error or were stopped, and not changed since. They do not run by
+     * themselves before a later cell: a loop without an end would come back each time.
+     */
+    private val failed = mutableSetOf<String>()
+
     fun show(track: Track) { screen = Screen.Lessons(track) }
     fun show(deck: Deck) { newStreak = null; screen = Screen.Cards(deck) }
 
@@ -233,9 +271,10 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
             Screen.LessonOpen -> cardsBehind ?: Screen.Lessons(catalog.trackOf(lesson))
             is Screen.Lessons, Screen.Badges, Screen.Revision, Screen.Own -> Screen.Home
             is Screen.OwnOpen, Screen.OwnNew -> Screen.Own
-            Screen.Bugs, is Screen.Cards, Screen.Tables -> Screen.Home
+            Screen.Bugs, is Screen.Cards, Screen.Tables, Screen.Notes -> Screen.Home
             is Screen.TableOpen, Screen.TableNew -> Screen.Tables
             Screen.BugOpen -> Screen.Bugs
+            is Screen.NoteOpen -> Screen.Notes
             Screen.Start -> if (check != null && !pathShown) { check = null; Screen.Start } else if (firstScreen == Screen.Home) Screen.Home else return false
             else -> return false
         }
@@ -247,19 +286,26 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
 
     fun open(lesson: Lesson) {
         cardsBehind = screen as? Screen.Cards // going on to the next lesson leaves the cards behind
-        if (runningCell != null) stop()
-        finish()
-        waiting = null
-        ran.clear()
-        places.clear()
-        this.lesson = lesson
-        quiz = QuizRun(lesson.quiz)
-        step = if (lesson.id in done) null else progress.getString("step/${lesson.id}", null)
+        load(lesson)
         // A lesson looked up from a card does not move the learner's place in their own track.
         if (cardsBehind == null) {
             last = lesson.id
             progress.edit().putInt("last", lesson.id).apply()
         }
+        screen = Screen.LessonOpen
+    }
+
+    /** Puts [lesson] on the table: nothing run yet, and a clean Python. */
+    private fun load(lesson: Lesson) {
+        if (runningCell != null) stop()
+        finish()
+        waiting = null
+        ran.clear()
+        failed.clear()
+        places.clear()
+        this.lesson = lesson
+        quiz = QuizRun(lesson.quiz)
+        step = if (lesson.id in done) null else progress.getString("step/${lesson.id}", null)
         results.clear()
         newStreak = null
         challengeCorrect = null
@@ -270,7 +316,6 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         errorBefore = null
         descentLine = START
         runner.setLesson(lesson.pythonJson)
-        screen = Screen.LessonOpen
     }
 
     /** Name of the open lesson's step, or null for its first. Saved, so an unfinished lesson opens where it was left. */
@@ -395,7 +440,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     }
 
     // Backup
-    private fun work() = Backup(done, days, earned, quizBest.toMap(), reviews.toMap(), saved.all.mapNotNull { (k, v) -> (v as? String)?.let { k to it } }.toMap(), last, own.all, own.right, path, known, tables.all)
+    private fun work() = Backup(done, days, earned, quizBest.toMap(), reviews.toMap(), saved.all.mapNotNull { (k, v) -> (v as? String)?.let { k to it } }.toMap(), last, own.all, own.right, path, known, tables.all, notebooks.all)
     fun backup(): String = work().toJson()
 
     /** Adds the work in a backup file to what is on this phone. False if [json] is not a backup of this app. */
@@ -406,6 +451,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         path = all.path
         keepKnown(all.known)
         tables.restore(all.tables)
+        notebooks.restore(all.notebooks)
         saved.edit().apply { all.code.forEach { (key, code) -> putString(key, code) } }.apply()
         progress.edit().apply {
             putStringSet("done", all.done.map { it.toString() }.toSet())
@@ -543,8 +589,12 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
 
     // Code
     private fun key(cell: Cell) = "${lesson.id}/${cell.id}"
-    fun code(cell: Cell) = saved.getString(key(cell), null) ?: cell.code
-    fun saveCode(cell: Cell, code: String) = saved.edit().putString(key(cell), code).apply()
+    fun code(cell: Cell) = notebook?.let { notebooks.code(it, cell.id) } ?: saved.getString(key(cell), null) ?: cell.code
+    fun saveCode(cell: Cell, code: String) {
+        val id = notebook ?: return saved.edit().putString(key(cell), code).apply()
+        failed -= cell.id
+        notebooks.setCode(id, cell.id, code)
+    }
     fun resetCode(cell: Cell) { saved.edit().remove(key(cell)).apply(); results.remove(cell.id); if (cell.watch != null) challengeCorrect = null }
 
     fun run(cell: Cell) {
@@ -563,7 +613,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     private fun runNow(cell: Cell) {
         target = cell
         queue.clear()
-        queue += lesson.cells.takeWhile { it.id != cell.id }.filter { cell in lesson.cells && it.id !in ran }
+        queue += lesson.cells.takeWhile { it.id != cell.id }.filter { cell in lesson.cells && it.id !in ran && it.id !in failed && code(it).isNotBlank() }
         queue += cell
         runNext()
     }
@@ -659,7 +709,9 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     override fun onDone(runId: Int, ms: Long, heapMb: Int, values: Map<String, Double>) {
         val cell = current(runId) ?: return
         results[cell] = (results[cell] ?: CellResult()).copy(ms = ms)
-        if (loadingPackage) measured["$cell (pehli baar)"] = "$ms ms" else measured[cell] = "$ms ms"
+        failed -= cell
+        val name = if (notebook != null) "Notebook" else cell
+        if (loadingPackage) measured["$name (pehli baar)"] = "$ms ms" else measured[name] = "$ms ms"
         measured["Python memory"] = "$heapMb MB"
         val challenge = lesson.challenge
         if (cell != challenge.cell.id) ran += cell
@@ -679,17 +731,20 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     override fun onError(runId: Int, name: String, message: String, line: Int) {
         val cell = current(runId) ?: return
         if (cell == lesson.challenge.cell.id) ran.clear() // it may have changed some before it failed
+        if (notebook != null) failed += cell
         val where = if (line > 0) "Line $line: " else ""
         results[cell] = (results[cell] ?: CellResult()).copy(error = "$where$name: $message", help = if (lesson.id in bugIds) null else errorHelp(name, message)) // a bug's help would give its answer away: it has hints
         target?.takeIf { it.id != cell }?.let {
             val number = lesson.cells.indexOfFirst { c -> c.id == cell } + 1
-            results[it.id] = CellResult(error = "Cell $number mein error hai.", help = "Yeh cell uske variables use karta hai. Pehle cell $number theek karo.")
+            results[it.id] = CellResult(error = "Cell $number mein error hai.", help = if (notebook != null) "Is cell se pehle upar wale cells chalte hain. Cell $number theek karo, ya dobara Run dabao: tab yeh cell uske bina chalega."
+            else "Yeh cell uske variables use karta hai. Pehle cell $number theek karo.")
         }
         finish()
     }
 
     override fun onStopped(runId: Int?, timedOut: Boolean) {
         runningCell?.let { cell ->
+            if (notebook != null) failed += cell
             results[cell] = (results[cell] ?: CellResult()).copy(
                 error = if (timedOut) "Bahut der chala, isliye rok diya." else "Rok diya.",
                 help = "Python naya shuru hua hai. Zaroorat padne par pehle wale cells apne aap chal jaayenge.",
@@ -707,6 +762,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         measured["Problem"] = if (outOfMemory) "out of memory" else message.take(300)
         // Android often closes an idle Python in the background. Nothing was running, so there is nothing to report.
         val cell = runningCell ?: return finish()
+        if (notebook != null) failed += cell
         val help = if (outOfMemory) "Phone ki memory kam pad gayi, isliye Android ne Python band kar diya. Doosre apps band karke dobara Run karo."
         else "Dobara Run karo. Phir bhi na chale toh Play Store se Chrome aur Android System WebView update karo."
         // Shown at the cell the learner is looking at, not at the top of the page.

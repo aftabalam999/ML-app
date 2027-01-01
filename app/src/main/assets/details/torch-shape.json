@@ -1,0 +1,141 @@
+{
+ "parts": [
+  {
+   "title": "Shape itni zaroori kyun",
+   "blocks": [
+    "Deep learning mein sabse zyada error shape ke aate hain. Har layer ek tay shape maangti hai: Linear layer ko numbers ki line chahiye, Conv2d ko photos ka packet, aur LSTM ko shabdon ki qataar. Numbers wahi rehte hain, bas unhe alag tray mein rakhna padta hai. Yeh lesson usi tray badalne ke baare mein hai.",
+    "Ek baat pehle samajh lo. Memory mein tensor hamesha ek lambi line mein rakha hota hai. Shape sirf yeh batati hai ki us line ko kitne-kitne par modkar padhna hai. (2, 3) mein 3 numbers ke baad nayi row, (3, 2) mein 2 ke baad."
+   ]
+  },
+  {
+   "title": "reshape: tray badlo",
+   "blocks": [
+    {
+     "formula": "t.reshape(a, b, ...)",
+     "where": [
+      [
+       "a x b x ...",
+       "kul numbers pehle jitne hi hone chahiye"
+      ],
+      [
+       "-1",
+       "PyTorch yeh size khud nikaal le; ek hi baar likh sakte ho"
+      ]
+     ]
+    },
+    {
+     "example": "t = 1 2 3 4 5 6, shape (2, 3)\nreshape(3, 2): 1 2 / 3 4 / 5 6\nreshape(-1, 2): PyTorch 6 / 2 = 3 nikaalta hai, toh (3, 2)\nreshape(4, 2): 8 jagah, par 6 hi numbers. Error."
+    },
+    "Numbers ka order nahi badalta: PyTorch unhe row by row padhta hai aur usi order mein nayi tray bharta hai. `-1` tab kaam aata hai jab pata na ho ki packet mein kitni photos hain. Kitni bhi photos hon, `x.reshape(-1, 784)` unhe 784 ki rows bana dega."
+   ]
+  },
+  {
+   "title": "view aur reshape mein farq",
+   "blocks": [
+    "`view` kabhi copy nahi banata. Woh usi memory ko nayi shape se dekhta hai, isliye tez hai. Iska matlab yeh bhi hai ki view mein number badla toh asli tensor mein bhi badal jaayega.",
+    {
+     "code": "import torch\n\nt = torch.arange(1, 7).reshape(2, 3)\nq = t.view(6)\nq[0] = 99\nprint(t[0])              # 99, 2, 3: asli bhi badla\n\nulta = t.T               # row aur column badle\nprint(ulta.is_contiguous())   # False\nprint(ulta.reshape(6))        # chalta hai, copy bani"
+    },
+    "`ulta.view(6)` error deta. Transpose ne numbers ko memory mein hilaya nahi, sirf padhne ka tareeka badla, toh ab woh padhne ke order mein lagataar nahi hain. Aise tensor ko non-contiguous kehte hain. `reshape` aise mein khud copy bana leta hai. Confusion ho toh `reshape` likho."
+   ]
+  },
+  {
+   "title": "flatten, squeeze, unsqueeze",
+   "blocks": [
+    {
+     "steps": [
+      "`flatten()` sab kuch ek line bana deta hai: (28, 28) se (784,).",
+      "`flatten(1)` pehla dimension chhod deta hai: (4, 3, 32, 32) se (4, 3072). Packet ke 4 photos alag rehte hain. CNN ke baad Linear layer se pehle yahi chahiye.",
+      "`unsqueeze(0)` aage size 1 ka naya dimension lagata hai: (3, 32, 32) se (1, 3, 32, 32).",
+      "`squeeze()` saare size 1 wale dimension hata deta hai: (1, 3, 1, 4) se (3, 4).",
+      "`squeeze(0)` sirf pehla hatata hai, agar woh 1 ho: (1, 3, 1, 4) se (3, 1, 4)."
+     ]
+    },
+    "Model hamesha packet maangta hai, chahe photo ek hi ho. Yeh waisa hai jaise dabbawala ek tiffin bhi crate mein hi bhejta hai. Isliye akeli photo par jawab chahiye toh pehle `unsqueeze(0)`, aur jawab aane par `squeeze(0)`."
+   ]
+  },
+  {
+   "title": "permute: reshape se alag cheez",
+   "blocks": [
+    "Kai baar numbers ki tray nahi, unka matlab badalna hota hai. Maan lo photo (height, width, rang) mein hai aur PyTorch ko (rang, height, width) chahiye. Yahan `permute(2, 0, 1)` lagta hai: purana dimension 2 ab pehla hai, phir 0, phir 1. (32, 32, 3) se (3, 32, 32) mil jaata hai.",
+    {
+     "example": "t = 1 2 3 / 4 5 6, shape (2, 3)\nt.T (transpose): 1 4 / 2 5 / 3 6\nt.reshape(3, 2): 1 2 / 3 4 / 5 6\nDono ki shape (3, 2) hai, par numbers alag jagah hain."
+    },
+    {
+     "mistake": "Photo ke rang ko aage laane ke liye `reshape(3, 32, 32)` lagana. Shape sahi dikhegi aur error bhi nahi aayega, par pixels ulat-palat ho jaayenge. Dimension ki jagah badalni ho toh `permute` ya `transpose`, sirf tray badalni ho toh `reshape`."
+    }
+   ]
+  },
+  {
+   "title": "Jodna: cat aur stack",
+   "blocks": [
+    "`cat` tensors ko ek maujood dimension par chipkata hai, aur `stack` naya dimension banakar unhe ek ke upar ek rakhta hai. Socho tumhare paas do mahine ki sales list hai. `cat` se ek lambi list banti hai, `stack` se do row ki table.",
+    {
+     "table": {
+      "headers": [
+       "Code",
+       "a, b dono (2, 3)",
+       "Kya hua"
+      ],
+      "rows": [
+       [
+        "cat([a, b], dim=0)",
+        "(4, 3)",
+        "rows badhi"
+       ],
+       [
+        "cat([a, b], dim=1)",
+        "(2, 6)",
+        "columns badhe"
+       ],
+       [
+        "stack([a, b])",
+        "(2, 2, 3)",
+        "naya dimension aage"
+       ],
+       [
+        "stack([a, b], dim=1)",
+        "(2, 2, 3)",
+        "naya dimension beech mein"
+       ]
+      ]
+     }
+    },
+    {
+     "points": [
+      "`cat` mein jodne wala dimension alag ho sakta hai, baaki sab barabar: (2, 3) aur (5, 3) ko dim 0 par jod sakte ho.",
+      "`stack` mein saari shapes bilkul same honi chahiye.",
+      "Alag-alag photos ko packet banana ho toh `stack`. Do packets ko ek bada packet banana ho toh `cat`."
+     ]
+    },
+    {
+     "code": "import torch\n\nphotos = [torch.zeros(3, 32, 32) for _ in range(8)]\npacket = torch.stack(photos)          # (8, 3, 32, 32)\nbada = torch.cat([packet, packet])    # (16, 3, 32, 32)\nlambi = bada.flatten(1)               # (16, 3072)\nprint(packet.shape, bada.shape, lambi.shape)"
+    },
+    "`DataLoader` andar se yahi `stack` karta hai. Isliye alag size ki photos ho toh packet nahi banta, aur pehle sabko ek size ka karna padta hai."
+   ]
+  },
+  {
+   "title": "Interview ke sawaal",
+   "blocks": [
+    {
+     "asked": [
+      "What is the difference between view and reshape?",
+      "`view` same memory par naya shape deta hai aur tabhi chalta hai jab numbers memory mein us shape ke liye theek order mein hon. `reshape` ho sake toh view hi deta hai, nahi toh naya copy banata hai. Isliye transpose ya permute ke baad `view` error de sakta hai, par `reshape` chal jaata hai. Copy hui ya nahi, is par code ko depend nahi karna chahiye."
+     ]
+    },
+    {
+     "asked": [
+      "When would you use cat and when stack?",
+      "Jab tensors pehle se usi tarah ke hon aur ek dimension ko lamba karna ho, tab `cat`, jaise do batches ko jodna. Jab alag-alag samples se naya batch dimension banana ho, tab `stack`. `stack` ka matlab har tensor par `unsqueeze` karke `cat` karna hi hai."
+     ]
+    },
+    {
+     "asked": [
+      "Why is reshape not the same as transpose?",
+      "`reshape` elements ka order same rakhta hai aur sirf yeh badalta hai ki kahan nayi row shuru ho. Transpose axes ko badalta hai, toh element (i, j) ab (j, i) par milta hai. Dono se same shape aa sakti hai, par values alag jagah hongi, aur yeh bug bina error ke nikal jaata hai."
+     ]
+    }
+   ]
+  }
+ ]
+}

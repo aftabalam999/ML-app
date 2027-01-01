@@ -1,0 +1,164 @@
+{
+ "parts": [
+  {
+   "title": "Pehchanna aur banana",
+   "blocks": [
+    "Ab tak ke models faisla dete the: photo mein billi hai ya nahi, review achha hai ya bura. Generative model ulta kaam karta hai. Woh data ka andaaz seekhta hai aur phir usi andaaz ki nayi cheez banata hai: nayi line, nayi photo, nayi awaaz.",
+    "Nayi cheez kahan se aati hai? Model har kadam par probability deta hai, aur hum unmein se ek chunte hain. Isi chunaav ki wajah se wahi sawaal do baar poochho toh jawab alag ho sakta hai."
+   ]
+  },
+  {
+   "title": "Chaar bade tareeke",
+   "blocks": [
+    {
+     "points": [
+      "Autoregressive (GPT): ek token likho, use jodo, phir agla. Text mein sabse zyada yahi chalta hai.",
+      "GAN: generator nakli banata hai, discriminator asli aur nakli mein farak karta hai. Dono saath seekhte hain. Nateeja saaf aata hai, par training aksar bigadti hai, aur kabhi generator ek hi tarah ki photo banane lagta hai (mode collapse).",
+      "VAE: encoder photo ko chhote code mein badalta hai, decoder code se photo banata hai. Naya code do toh nayi photo. Photo aksar thodi dhundhli aati hai.",
+      "Diffusion: training mein photo par thoda-thoda shor daalo aur model ko sikhao ki kaunsa shor pada. Phir poore shor se shuru karke kai kadam mein saaf photo nikaalo. Achhi photo, par kai kadam lagte hain."
+     ]
+    },
+    "Is lesson ka code pehle tareeke par hai, kyunki ChatGPT jaise models isi par chalte hain."
+   ]
+  },
+  {
+   "title": "Agla token: training ka data kahan se aata hai",
+   "blocks": [
+    "Yahan kisi ko label lagane nahi padte. Har line khud apne sawaal aur jawab deti hai: ab tak ke shabd sawaal hain, agla shabd jawab. Ise self-supervised learning kehte hain.",
+    {
+     "example": "Line: \"subah garam chai achhi lagti hai\"\nsubah → garam\nsubah garam → chai\nsubah garam chai → achhi\n... 6 shabd ki line se 5 sawaal."
+    },
+    "RNN ya LSTM se yeh karna ho toh chhoti lines ke AAGE padding lagate hain, taaki aakhri asli shabd wahin rahe jahan se agla shabd batana hai. Aur \"hai\", \"ka\", \"toh\" jaise chhote shabd yahan hataate nahi, kyunki model ko woh bhi likhne hain.",
+    {
+     "code": "line = \"subah garam chai achhi lagti hai\".split()\nids = {w: i + 1 for i, w in enumerate(line)}   # 0 padding\nn = len(line) - 1\nfor k in range(1, len(line)):\n    pehle = [ids[w] for w in line[:k]]\n    print([0] * (n - k) + pehle, \"->\", line[k])"
+    }
+   ]
+  },
+  {
+   "title": "Bigram ka hisaab",
+   "blocks": [
+    "Sabse chhota language model bigram hai: sirf ek pichhla akshar dekhta hai. \"hello world\" mein l ke baad l, o aur d ek-ek baar aaye, toh teeno ki chance 1/3. o ke baad khaali jagah aur r, dono 1/2. Baaki har akshar ke baad ek hi cheez aati hai.",
+    {
+     "formula": "loss = ausat( -log p(sahi agla) )",
+     "where": [
+      [
+       "p(sahi agla)",
+       "model ne sahi token ko kitni chance di"
+      ],
+      [
+       "log",
+       "natural log"
+      ]
+     ]
+    },
+    {
+     "example": "10 jode hain. l ke baad 3 jode: -log(1/3) = 1.10 har ek\no ke baad 2 jode: -log(1/2) = 0.69 har ek\nbaaki 5 jode: -log(1) = 0\n\nSabse kam loss = (3 x 1.10 + 2 x 0.69) / 10 = 0.47"
+    },
+    "Chalao mein bhi loss 0.47 par aakar rukta hai. Aur kitna bhi train karo, isse neeche nahi jaayega, kyunki l dekhkar koi nahi bata sakta ki kaunsa l hai. Loss ghatana ho toh zyada peeche dekhna hoga. GPT yahi karta hai: attention se hazaaron token peeche tak."
+   ]
+  },
+  {
+   "title": "Score se token tak: temperature, top-k, top-p",
+   "blocks": [
+    {
+     "formula": "p = softmax( score / T )",
+     "where": [
+      [
+       "score",
+       "model ke kachche numbers (logits)"
+      ],
+      [
+       "T",
+       "temperature, 0 se bada"
+      ]
+     ]
+    },
+    {
+     "example": "Score [2, 1, 0]:\nT = 0.5: 0.87, 0.12, 0.02\nT = 1:   0.67, 0.24, 0.09\nT = 2:   0.51, 0.31, 0.19"
+    },
+    "Kam temperature par bada score aur bada lagta hai, toh jawab pakka aur ek jaisa. Zyada par sab kareeb aa jaate hain, toh jawab naya par kabhi bekaar. Factual kaam ke liye kam rakho, kahani ke liye thoda zyada.",
+    "Top-k mein sirf upar ke k token rakhte hain. Top-p mein upar se jodte jaate hain jab tak jod p na ho jaaye. Chance 0.50, 0.20, 0.15, 0.10, 0.05 hon aur p = 0.8 ho, toh pehle teen rakhenge, kyunki unka jod 0.85 hai. Model pakka ho toh kam token bachte hain, uljhan mein ho toh zyada. Top-k yeh nahi kar sakta.",
+    {
+     "code": "import torch\nimport torch.nn.functional as F\nscore = torch.tensor([3.0, 2.0, 1.0, 0.0, -1.0])\nk, T = 3, 0.8\ntop, kaun = score.topk(k)            # upar ke 3\np = F.softmax(top / T, dim=-1)\nchuna = kaun[torch.multinomial(p, 1).item()]\nprint(p, chuna)"
+    }
+   ]
+  },
+  {
+   "title": "Likhne ka loop",
+   "blocks": [
+    {
+     "steps": [
+      "Ab tak ki line model ko do.",
+      "Sirf aakhri jagah ke score lo.",
+      "Temperature aur top-k ya top-p lagao, phir softmax.",
+      "Ek token chuno aur line mein jodo.",
+      "`<end>` aane tak, ya had tak, phir se."
+     ]
+    },
+    "Hamesha sabse bada token chunna greedy kehlaata hai. Har baar wahi line aati hai, aur woh kabhi ek hi phrase mein atak jaati hai: \"bahut achha bahut achha bahut...\". Isliye chat mein aksar `torch.multinomial` se chunte hain.",
+    "Model save karo toh tokenizer bhi save karo. Training mein \"chai\" ka number 7 tha aur baad mein 12 ho gaya, toh model kuch aur hi padhega."
+   ]
+  },
+  {
+   "title": "GPT mein kya badalta hai",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "Baat",
+       "Bigram",
+       "Chhota GPT"
+      ],
+      "rows": [
+       [
+        "Kitna peeche",
+        "1 akshar",
+        "saara context"
+       ],
+       [
+        "Andar",
+        "ek Linear layer",
+        "attention ke kai block"
+       ],
+       [
+        "Mask",
+        "zaroorat nahi",
+        "causal mask zaroori"
+       ]
+      ]
+     }
+    },
+    {
+     "mistake": "Causal mask bhoolna. Training loss jaldi bahut kam ho jaayega aur lagega kamaal ho gaya. Asal mein model agla token dekh kar copy kar raha hai, aur likhte waqt bakwaas dega."
+    },
+    {
+     "mistake": "Training accuracy dekhkar khush hona. Chhote data par language model poori lines rat leta hai. Alag rakhi lines par loss dekho."
+    },
+    "Yaad rakho: model wahi likhta hai jo sunne mein sahi lage. Sach hai ya nahi, yeh alag se jaanchna padta hai."
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "What is the difference between a discriminative and a generative model?",
+      "Discriminative model input se label ka faisla seekhta hai, yaani P(y|x). Generative model data ka distribution seekhta hai, taaki naye samples bana sake. Spam classifier discriminative hai, GPT aur diffusion generative. Generative model ko aam taur par zyada data aur compute chahiye."
+     ]
+    },
+    {
+     "asked": [
+      "How does temperature affect text generation?",
+      "Logits ko softmax se pehle temperature se divide karte hain. Temperature 1 se kam ho toh distribution sharp hota hai aur top token zyada baar chuna jaata hai. 1 se zyada ho toh distribution flat hota hai aur output mein variety aati hai. 0 ke paas yeh greedy decoding jaisa ho jaata hai. Temperature model ke weights nahi badalta."
+     ]
+    },
+    {
+     "asked": [
+      "What is the difference between top-k and top-p sampling?",
+      "Top-k hamesha k sabse probable tokens mein se sample karta hai. Top-p, yaani nucleus sampling, sabse chhota set leta hai jiski total probability p tak pahunche. Isliye top-p mein tokens ki ginti context ke hisaab se badalti hai. Dono ka maksad kam probability wale ajeeb tokens hataana hai."
+     ]
+    }
+   ]
+  }
+ ]
+}

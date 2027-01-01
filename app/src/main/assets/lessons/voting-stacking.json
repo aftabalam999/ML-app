@@ -1,0 +1,629 @@
+{
+  "id": 132,
+  "title": "Kai models ki panchayat: voting aur stacking",
+  "cards": [
+    {
+      "title": "Alag-alag nazar wale panch",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "people"
+            ],
+            "join": "",
+            "text": "Gaon ka ek mushkil faisla"
+          },
+          {
+            "icons": [
+              "teacher",
+              "doctor",
+              "shop"
+            ],
+            "join": "",
+            "text": "Teeno alag tarah sochte hain"
+          },
+          {
+            "icons": [
+              "vote"
+            ],
+            "join": "",
+            "text": "Sabki rai li"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Ek ki galti baaki do ne sambhal li"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Random forest mein sab panch ped the. Yahan panch hi alag kism ke models hain."
+    },
+    {
+      "title": "Teen models, ek sawaal",
+      "text": "Yeh grahak dobara aayega?",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "model",
+          "chance",
+          "vote"
+        ],
+        "rows": [
+          [
+            "line",
+            "0.90",
+            "haan"
+          ],
+          [
+            "padosi",
+            "0.40",
+            "nahi"
+          ],
+          [
+            "ped",
+            "0.45",
+            "nahi"
+          ]
+        ],
+        "mark": 2
+      },
+      "caption": "Chance 0.5 se zyada ho toh vote haan."
+    },
+    {
+      "title": "Hard vote ya soft vote?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Hard: haath ginno",
+            "icon": "vote",
+            "good": 0,
+            "lines": [
+              "haan 1, nahi 2",
+              "jawab: nahi"
+            ]
+          },
+          {
+            "title": "Soft: chance ka average",
+            "icon": "calculator",
+            "good": 0,
+            "lines": [
+              "(0.90 + 0.40 + 0.45) / 3 = 0.58",
+              "jawab: haan"
+            ]
+          }
+        ]
+      },
+      "caption": "Teeno models wahi, jawab ulta! Soft vote mein yeh bhi ginte hain ki kaun kitna pakka hai."
+    },
+    {
+      "title": "Wazan: kisi ki baat zyada suno",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "2 x 0.90",
+            "line par double bharosa"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "0.40",
+            "padosi"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "0.45",
+            "ped"
+          ],
+          [
+            "÷ 4",
+            ""
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "0.66",
+            "chance: haan"
+          ]
+        ]
+      },
+      "caption": "weights=[2, 1, 1]. Wazan ka jod 4 hai, isliye 4 se bhaag."
+    },
+    {
+      "title": "Alag hona zaroori hai",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Wahi ped, 3 baar",
+            "icon": "repeat",
+            "good": -1,
+            "lines": [
+              "ek ped: 0.782",
+              "teen ped: 0.782",
+              "ek galat toh teeno galat"
+            ]
+          },
+          {
+            "title": "3 alag models",
+            "icon": "people",
+            "good": 1,
+            "lines": [
+              "sabse achha akela: 0.827",
+              "hard vote: 0.833",
+              "galtiyan alag jagah"
+            ]
+          }
+        ]
+      },
+      "caption": "Test accuracy, isi lesson ke data par. Fayda hai, par chhota."
+    },
+    {
+      "title": "Stacking: ab ek sarpanch bhi",
+      "text": "Vote ginne ki jagah ek aur model seekhta hai ki kiski baat kab maanni hai.",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Data",
+          "3 panch: line, padosi, ped",
+          "3 chance",
+          "Sarpanch (meta model)",
+          "Jawab"
+        ]
+      }
+    },
+    {
+      "title": "Sarpanch kaise seekhta hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "scissors"
+            ],
+            "join": "",
+            "text": "Train data ke 5 hisse karo"
+          },
+          {
+            "icons": [
+              "brain"
+            ],
+            "join": "",
+            "text": "4 hisson par panch ko sikhao"
+          },
+          {
+            "icons": [
+              "hidden",
+              "question"
+            ],
+            "join": "arrow",
+            "text": "Chhoote hisse par unse chance poocho"
+          },
+          {
+            "icons": [
+              "repeat",
+              "table"
+            ],
+            "join": "arrow",
+            "text": "5 baar: har row ka anjaan chance mil gaya"
+          },
+          {
+            "icons": [
+              "teacher"
+            ],
+            "join": "",
+            "text": "Is table aur asli jawab se sarpanch seekhta hai"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Har row ek baar anjaan banti hai",
+      "figure": {
+        "type": "split",
+        "rows": [
+          {
+            "label": "Baari 1",
+            "parts": [
+              {
+                "size": 1,
+                "kind": "test",
+                "text": "test"
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              }
+            ]
+          },
+          {
+            "label": "Baari 2",
+            "parts": [
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "test",
+                "text": "test"
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              }
+            ]
+          },
+          {
+            "label": "Baari 3",
+            "parts": [
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "test",
+                "text": "test"
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              }
+            ]
+          },
+          {
+            "label": "Baari 4",
+            "parts": [
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "test",
+                "text": "test"
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              }
+            ]
+          },
+          {
+            "label": "Baari 5",
+            "parts": [
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "train",
+                "text": ""
+              },
+              {
+                "size": 1,
+                "kind": "test",
+                "text": "test"
+              }
+            ]
+          }
+        ]
+      },
+      "caption": "300 rows ho toh har baari 240 par seekho, 60 par jaancho. Aise chance ko out-of-fold kehte hain."
+    },
+    {
+      "title": "Dekhi hui copy ka dhokha",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Train par hi poocho",
+            "icon": "parrot",
+            "good": -1,
+            "lines": [
+              "rattu panch wahan 100% sahi dikhega",
+              "sarpanch rattu par bharosa karega"
+            ]
+          },
+          {
+            "title": "Anjaan rows par poocho",
+            "icon": "exam",
+            "good": 1,
+            "lines": [
+              "panch ki asli taaqat dikhi",
+              "bharosa sahi jagah"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kisne kitna paaya",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "ped",
+          "line",
+          "padosi",
+          "soft",
+          "hard",
+          "stack"
+        ],
+        "values": [
+          0.782,
+          0.812,
+          0.827,
+          0.83,
+          0.833,
+          0.843
+        ],
+        "highlight": 5
+      },
+      "caption": "Test accuracy, 1000 grahak. Stacking sabse aage, par sabse achhe akele model se sirf 1.6 point."
+    },
+    {
+      "title": "Chaar bhai, chaar tareeke",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "",
+          "panch",
+          "kaise judte hain"
+        ],
+        "rows": [
+          [
+            "bagging",
+            "ek kism, alag data",
+            "barabar vote"
+          ],
+          [
+            "boosting",
+            "ek kism, ek ke baad ek",
+            "galti sudhaar ka jod"
+          ],
+          [
+            "voting",
+            "alag kism",
+            "vote ya average"
+          ],
+          [
+            "stacking",
+            "alag kism",
+            "meta model seekhta hai"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Kab rehne do",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Lagao",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "models lagbhag barabar achhe",
+              "galtiyan alag-alag"
+            ]
+          },
+          {
+            "title": "Rehne do",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "ek model baaki sabse bahut aage",
+              "faisla samjhana zaroori",
+              "phone par jawab turant chahiye"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code ek nazar mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "panch = [(\"line\", LogisticRegression()), (\"padosi\", KNeighborsClassifier())]",
+            "naam aur model ki jodiyan"
+          ],
+          [
+            "VotingClassifier(panch, voting=\"soft\")",
+            "chance ka average"
+          ],
+          [
+            "StackingClassifier(panch, cv=5)",
+            "5 hisson se sarpanch ko sikhao"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Panch aur sarpanch",
+      "figure": {
+        "type": "trick",
+        "icon": "vote",
+        "say": "Hard mein haath gino, soft mein bharosa jodo, stacking mein sarpanch seekhe!",
+        "parts": [
+          [
+            "hard",
+            "zyada votes"
+          ],
+          [
+            "soft",
+            "chance ka average"
+          ],
+          [
+            "stacking",
+            "meta model ka faisla"
+          ],
+          [
+            "out-of-fold",
+            "anjaan rows par jaanch"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Teen models ke chance: 0.8, 0.4, 0.45. Soft vote ka average?",
+      "options": [
+        "0.55",
+        "0.45",
+        "0.33"
+      ],
+      "why": "Teeno jodo, 3 se bhaag. 0.5 se upar hai, toh haan. Hard vote mein 2 nahi the, jawab nahi aata.",
+      "check": "round((0.8 + 0.4 + 0.45) / 3, 2)"
+    },
+    {
+      "text": "Stacking mein meta model kya dekh kar seekhta hai?",
+      "options": [
+        "Baaki models ke diye hue chance",
+        "Sabse achhe model ki copy",
+        "Test data ke sahi jawab"
+      ],
+      "why": "Uske features baaki models ke andaze hain, aur target train ka asli jawab."
+    },
+    {
+      "text": "Ek hi ped, wahi setting, wahi data. Uski 3 copy se vote karao toh?",
+      "options": [
+        "Accuracy utni hi rahegi",
+        "Accuracy teen guna ho jaayegi",
+        "Accuracy badh jaayegi"
+      ],
+      "why": "Teeno ki galtiyan ek hi jagah hain, toh vote kuch theek nahi karta."
+    },
+    {
+      "text": "Out-of-fold chance kyun lete hain?",
+      "options": [
+        "Taaki panch ki asli taaqat dikhe",
+        "Taaki training jaldi khatam ho jaaye",
+        "Taaki kam models lagein"
+      ],
+      "why": "Dekhi hui rows par rattu model bhi 100% sahi lagta hai."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Teen panch, phir vote",
+      "text": "300 grahak se seekho, 1000 par jaancho.",
+      "code": "import numpy as np\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.ensemble import VotingClassifier\n\n# 1300 grahak, 4 baatein (scale ki hui). 1 = dobara aaya\nrng = np.random.default_rng(1)\nX = rng.normal(size=(1300, 4))\nscore = (1.2 * X[:, 0] + X[:, 1] + 1.5 * (X[:, 2] > 0.5)\n         - 1.2 * np.abs(X[:, 3]) + 0.3 + rng.normal(scale=0.7, size=1300))\ny = (score > 0).astype(int)\nX_train, X_test, y_train, y_test = train_test_split(X, y, train_size=300, random_state=0)\n\npanch = [(\"line\", LogisticRegression()),\n         (\"padosi\", KNeighborsClassifier()),\n         (\"ped\", DecisionTreeClassifier(max_depth=4, random_state=0))]\nfor naam, m in panch:\n    print(naam, round(m.fit(X_train, y_train).score(X_test, y_test), 3))\nfor tareeka in [\"hard\", \"soft\"]:\n    v = VotingClassifier(panch, voting=tareeka).fit(X_train, y_train)\n    print(tareeka, \"vote:\", round(v.score(X_test, y_test), 3))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Ek jaise panch ka vote",
+      "text": "Wahi ped teen baar. Kuch badla?",
+      "code": "ped3 = [(str(i), DecisionTreeClassifier(max_depth=4, random_state=0)) for i in range(3)]\nv = VotingClassifier(ped3, voting=\"hard\").fit(X_train, y_train)\nprint(\"Ek ped:       \", round(panch[2][1].score(X_test, y_test), 3))\nprint(\"Wahi ped x 3: \", round(v.score(X_test, y_test), 3))"
+    },
+    {
+      "id": "c3",
+      "title": "3. Stacking: sarpanch seekhta hai",
+      "text": "Bharosa meta model ke weights hain.",
+      "code": "from sklearn.ensemble import StackingClassifier\n\nstack = StackingClassifier(panch, final_estimator=LogisticRegression(), cv=5)\nstack.fit(X_train, y_train)\nprint(\"Stacking:\", round(stack.score(X_test, y_test), 3))\nfor (naam, _), w in zip(panch, stack.final_estimator_.coef_[0]):\n    print(\"sarpanch ka bharosa,\", naam, \"->\", round(w, 2))"
+    },
+    {
+      "id": "c4",
+      "title": "4. Stacking haath se",
+      "text": "Andar yahi hota hai: pehle anjaan rows ke chance, phir meta model.",
+      "code": "from sklearn.model_selection import cross_val_predict\n\n# har grahak ka chance us model se jisne use train mein nahi dekha\ntable = np.column_stack([cross_val_predict(m, X_train, y_train, cv=5, method=\"predict_proba\")[:, 1]\n                         for _, m in panch])\nprint(\"Sarpanch ki table:\", table.shape)\nprint(table[:3].round(2), \"asli:\", y_train[:3])\n\nsarpanch = LogisticRegression().fit(table, y_train)\nnaya = np.column_stack([m.fit(X_train, y_train).predict_proba(X_test)[:, 1] for _, m in panch])\nprint(\"Haath se stacking:\", round(sarpanch.score(naya, y_test), 3))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "8 grahakon ke liye 3 models ke chance diye hain. Hard vote aur soft vote kitne grahakon par alag jawab dete hain? Ginti answer mein rakho.",
+    "code": "import numpy as np\n\n# 3 models (rows), 8 grahak (columns): dobara aane ka chance\nP = np.array([[0.90, 0.20, 0.60, 0.55, 0.10, 0.80, 0.52, 0.95],\n              [0.40, 0.30, 0.70, 0.60, 0.45, 0.70, 0.55, 0.45],\n              [0.45, 0.60, 0.40, 0.10, 0.30, 0.90, 0.20, 0.35]])\n\nanswer = -1\nprint(answer)",
+    "watch": "answer",
+    "solution": "import numpy as np\n\n# 3 models (rows), 8 grahak (columns): dobara aane ka chance\nP = np.array([[0.90, 0.20, 0.60, 0.55, 0.10, 0.80, 0.52, 0.95],\n              [0.40, 0.30, 0.70, 0.60, 0.45, 0.70, 0.55, 0.45],\n              [0.45, 0.60, 0.40, 0.10, 0.30, 0.90, 0.20, 0.35]])\n\nhard = (P > 0.5).sum(axis=0) >= 2\nsoft = P.mean(axis=0) > 0.5\nanswer = (hard != soft).sum()\nprint(answer)",
+    "hints": [
+      "Har column ek grahak hai, isliye `axis=0` par kaam karo. Hard: kitne chance 0.5 se upar hain? Soft: column ka average.",
+      "`hard = (P > 0.5).sum(axis=0) >= ___` aur `soft = P.mean(axis=0) > ___`. Phir gino ki dono kahan alag hain."
+    ],
+    "success": "Sahi! 4 grahakon par jawab ulta hai: 2 par ek model bahut pakka tha, aur 2 par do models bas 0.5 ke paar the.",
+    "tolerance": 0.5,
+    "answer": 4
+  }
+}

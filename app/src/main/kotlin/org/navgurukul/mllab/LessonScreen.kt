@@ -58,13 +58,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 
-private enum class Step(val label: String) { SEE("Dekho"), UNDERSTAND("Samjho"), READ("Padho"), QUIZ("Quiz"), RUN("Chalao"), DO("Karo") }
+private enum class Step(val label: String) { SEE("Dekho"), UNDERSTAND("Samjho"), READ("Padho"), DETAIL("Detail"), QUIZ("Quiz"), RUN("Chalao"), DO("Karo") }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun LessonScreen(vm: LessonViewModel) {
     val points = vm.lesson.points
-    val steps = if (points != null) listOf(Step.READ, Step.SEE, Step.UNDERSTAND, Step.QUIZ, Step.RUN, Step.DO) else listOf(Step.READ, Step.QUIZ, Step.RUN, Step.DO)
+    val detail = vm.detail
+    val steps = listOfNotNull(Step.READ, Step.DETAIL.takeIf { detail != null }, Step.SEE.takeIf { points != null }, Step.UNDERSTAND.takeIf { points != null }, Step.QUIZ, Step.RUN, Step.DO)
     // Kept by the view model with its lesson: rememberSaveable would hand it to whatever lesson opens after Android closed the app.
     val step = steps.indexOfFirst { it.name == vm.step }.coerceAtLeast(0)
     fun go(to: Int) {
@@ -104,6 +105,14 @@ fun LessonScreen(vm: LessonViewModel) {
                     var ready by remember(vm.lesson.id) { mutableIntStateOf(if (scroll.value > 0) cards.size else 3) }
                     LaunchedEffect(vm.lesson.id) { while (ready < cards.size) withFrameNanos { ready++ } }
                     cards.take(ready).forEachIndexed { i, card -> CardView(card, Ink.tints[i % Ink.tints.size]) }
+                    MainButton(if (detail != null) "Ab detail mein samjho" else if (points != null) "Ab graph ke saath khelo" else "Ab chhota quiz") { go(step + 1) }
+                    if (detail != null) SideButton("Seedha quiz par jao") { go(steps.indexOf(Step.QUIZ)) }
+                }
+                Step.DETAIL -> {
+                    val parts = detail?.parts.orEmpty()
+                    var ready by remember(vm.lesson.id) { mutableIntStateOf(if (scroll.value > 0) parts.size else 2) }
+                    LaunchedEffect(vm.lesson.id) { while (ready < parts.size) withFrameNanos { ready++ } }
+                    parts.take(ready).forEachIndexed { i, part -> SelectionContainer { DetailPart(part, i + 1) } }
                     MainButton(if (points != null) "Ab graph ke saath khelo" else "Ab chhota quiz") { go(step + 1) }
                 }
                 Step.QUIZ -> QuizStep(vm) { go(step + 1) }
@@ -200,7 +209,7 @@ fun Help(vm: LessonViewModel) {
 }
 
 /** Shows what is between backticks as code. */
-private fun withCode(text: String) = buildAnnotatedString {
+internal fun withCode(text: String) = buildAnnotatedString {
     text.split('`').forEachIndexed { i, part ->
         if (i % 2 == 0) append(part) else withStyle(SpanStyle(Ink.brandDeep, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold)) { append(part) }
     }

@@ -1,0 +1,179 @@
+{
+ "parts": [
+  {
+   "title": "Score ki zaroorat kyun",
+   "blocks": [
+    "Classification mein ginna aasaan hai: kitne jawab sahi nikle. Regression mein aisa nahi chalta. Asli keemat 52 lakh ho aur model 51.8 bole, toh kya woh galat hai? Yahan sawaal sahi ya galat ka nahi, kitna door ka hai. Isliye humein doori naapne wale numbers chahiye.",
+    "Sab naap ek hi cheez se shuru hote hain: galti = asli minus andaza. Har ghar ki ek galti hai. Farq bas itna hai ki in galtiyon ko milakar ek number kaise banate hain. Aur yeh number hamesha test data par nikaalo, kyunki train data toh model pehle dekh chuka hai."
+   ]
+  },
+  {
+   "title": "MAE, MSE aur RMSE",
+   "blocks": [
+    {
+     "formula": "MAE = average( |y - andaza| )\nMSE = average( (y - andaza)^2 )\nRMSE = square root( MSE )",
+     "where": [
+      [
+       "| |",
+       "minus hata do, sirf doori rakho"
+      ],
+      [
+       "^2",
+       "galti ko khud se guna karo"
+      ],
+      [
+       "square root",
+       "square ka ulta, taaki naap wapas lakh mein aaye"
+      ]
+     ]
+    },
+    {
+     "example": "Asli: 30, 45, 52, 61, 80\nAndaza: 33, 44, 49, 66, 74\nGalti: -3, 1, 3, -5, 6\nMAE = (3 + 1 + 3 + 5 + 6) / 5 = 3.6 lakh\nMSE = (9 + 1 + 9 + 25 + 36) / 5 = 16\nRMSE = 4 lakh"
+    },
+    "MAE ko kisi ko bhi samjha sakte ho: \"andaza average 3.6 lakh idhar-udhar hai\". MSE 16 ka naap lakh ka square hai, jo bolne mein ajeeb hai. Isliye seekhte waqt model aksar MSE ghatata hai, par report mein hum RMSE likhte hain.",
+    "RMSE hamesha MAE ke barabar ya usse bada hota hai. Dono paas hon toh galtiyan lagbhag ek jaisi hain. RMSE kaafi bada ho toh samjho kuch andaze bahut zyada door gaye hain."
+   ]
+  },
+  {
+   "title": "Ek badi galti kya karti hai",
+   "blocks": [
+    {
+     "example": "Model P ki galtiyan: 4, 4, 4, 4, 4\nMAE = 4, RMSE = 4\n\nModel Q ki galtiyan: 1, 1, 1, 1, 16\nMAE = 20 / 5 = 4\nMSE = (1 + 1 + 1 + 1 + 256) / 5 = 52, RMSE = 7.2"
+    },
+    "MAE ke hisaab se dono barabar hain. RMSE kehta hai ki Q zyada khatarnaak hai. Kaun sahi hai, yeh kaam par depend karta hai. Ambulance kitni der mein pahunchegi, yeh batana ho toh 16 minute ki ek galti bhi bhaari hai, toh RMSE dekho. Data mein kuch ajeeb entries hon aur tum nahi chahte ki wahi score tay karein, toh MAE dekho.",
+    "Dono ke beech ka ek raasta Huber loss hai. Chhoti galti ka woh square leta hai aur badi galti ko seedha ginta hai. \"Badi\" kahan se shuru hoti hai, yeh tum tay karte ho."
+   ]
+  },
+  {
+   "title": "R2: aalsi model se muqabla",
+   "blocks": [
+    "MAE 3.6 achha hai ya bura? 50 lakh ke gharon mein achha hai, 5 lakh ke plots mein bura. R2 is uljhan ko kam karta hai, kyunki woh tumhare model ko ek aalsi model ke saamne rakhta hai, jo har ghar ke liye bas average keemat bolta hai.",
+    {
+     "formula": "R2 = 1 - SSres / SStot",
+     "where": [
+      [
+       "SSres",
+       "tumhare model ki galtiyon ke square ka total"
+      ],
+      [
+       "SStot",
+       "average bolne wale model ki galtiyon ke square ka total"
+      ]
+     ]
+    },
+    {
+     "example": "Asli keemat ka average = 268 / 5 = 53.6\nAverage se doori: -23.6, -8.6, -1.6, 7.4, 26.4\nSStot = 557.0 + 74.0 + 2.6 + 54.8 + 697.0 = 1385.2 (lagbhag)\nSSres = 9 + 1 + 9 + 25 + 36 = 80\nR2 = 1 - 80 / 1385.2 = 0.942"
+    },
+    "Matlab keemat ke utaar-chadhaav ka 94% hissa model ne samjha diya. Har andaza sahi ho toh R2 1 hai. Average bolne jitna ho toh 0. Aur usse bhi bura ho toh minus mein chala jaata hai: isi data par koi model 60, 60, 60, 60, 40 bole toh R2 -1.01 aata hai."
+   ]
+  },
+  {
+   "title": "Adjusted R2 aur MAPE",
+   "blocks": [
+    "Train data par naya feature jodne se R2 kabhi nahi girta, chahe feature ghar ke rang ka naam hi kyun na ho. Adjusted R2 har feature par thodi fees kaatta hai, isliye bekaar feature jodte hi woh gir sakta hai.",
+    {
+     "formula": "adj R2 = 1 - (1 - R2)*(n - 1)/(n - k - 1)",
+     "where": [
+      [
+       "n",
+       "rows kitni hain"
+      ],
+      [
+       "k",
+       "features kitne hain"
+      ]
+     ]
+    },
+    {
+     "example": "50 ghar, 3 features, R2 0.80: adjusted 0.787\n7 features aur jode, R2 0.81: adjusted 0.761\nR2 badha, adjusted gira: naye features ne apni fees nahi kamayi."
+    },
+    "MAPE galti ko percent mein batata hai: har galti ko asli value se divide karo aur average lo. Humare 5 gharon par yeh 6.7% hai. Sunne mein aasaan hai, par asli value 0 ho toh nikal hi nahi sakta, aur bahut chhoti values par bahut bada ho jaata hai."
+   ]
+  },
+  {
+   "title": "Kaunsa naap kab",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "Naap",
+       "Unit",
+       "Kab lo",
+       "Dhyan rakho"
+      ],
+      "rows": [
+       [
+        "MAE",
+        "label wali",
+        "kisi ko samjhana ho",
+        "badi galti chhup sakti hai"
+       ],
+       [
+        "RMSE",
+        "label wali",
+        "badi galti mehngi ho",
+        "outlier se bahut hilta hai"
+       ],
+       [
+        "R2",
+        "koi unit nahi",
+        "models compare karne hon",
+        "lakh mein kuch nahi batata"
+       ],
+       [
+        "MAPE",
+        "percent",
+        "alag size ki cheezein hon",
+        "0 ke paas toot jaata hai"
+       ]
+      ]
+     }
+    },
+    "Aam taur par MAE ya RMSE mein se ek, aur saath mein R2 dekho. Pehle tay karo ki kaam mein kitni galti chalegi. Score baad mein dekho, warna jo bhi number aaye wahi achha lagne lagta hai."
+   ]
+  },
+  {
+   "title": "Code mein",
+   "blocks": [
+    {
+     "code": "from sklearn.metrics import (mean_absolute_error,\n    mean_squared_error, r2_score,\n    mean_absolute_percentage_error)\n\nasli = [30, 45, 52, 61, 80]\nandaza = [33, 44, 49, 66, 74]\n\nmse = mean_squared_error(asli, andaza)\nr2 = r2_score(asli, andaza)   # pehle asli, phir andaza\nprint(\"MAE\", mean_absolute_error(asli, andaza))  # 3.6\nprint(\"RMSE\", mse ** 0.5)                        # 4.0\nprint(\"R2\", round(r2, 3))                        # 0.942\nprint(\"MAPE\",\n      mean_absolute_percentage_error(asli, andaza))\n\nn, k = 50, 3\nprint(round(1 - (1 - 0.80) * (n - 1) / (n - k - 1), 3))"
+    },
+    "`cross_val_score` mein `scoring=\"neg_mean_absolute_error\"` likhte hain aur score minus mein aata hai. Darro mat: scikit-learn maanta hai ki bada score behtar hota hai, isliye error ke aage minus laga deta hai. Minus hata do toh wahi MAE hai."
+   ]
+  },
+  {
+   "title": "Galtiyan",
+   "blocks": [
+    {
+     "mistake": "R2 ko accuracy bolna. R2 0.83 ka matlab \"83% jawab sahi\" nahi hai. Matlab hai ki label ke utaar-chadhaav ka 83% model ne samjhaya. Regression mein \"sahi jawab\" ki ginti hoti hi nahi."
+    },
+    {
+     "mistake": "`r2_score` mein andaza pehle aur asli baad mein dena. MAE aur MSE mein order badalne se kuch nahi bigadta, par R2 badal jaata hai, kyunki average asli values ka lena hota hai."
+    }
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "MAE or RMSE: which one would you choose?",
+      "Dono label ki unit mein hote hain. MAE har error ko uske size jitna ginta hai aur outliers se kam hilta hai, aur samjhana aasaan hai. RMSE mein pehle square hota hai, isliye large errors zyada bhaari padte hain. Jahan ek badi galti bahut mehngi ho wahan RMSE lo, aur jahan data mein outliers hon ya report simple chahiye wahan MAE lo. Dono saath dekhne se errors ke phailaav ka bhi pata chalta hai."
+     ]
+    },
+    {
+     "asked": [
+      "Can R2 be negative? What does it mean?",
+      "Haan. R2 = 1 - SSres / SStot hai, aur agar model ki squared error mean bolne wale baseline se bhi zyada ho, toh R2 negative ho jaata hai. Yeh aksar test data par hota hai jab model overfit ho ya galat shape ka ho. Training data par intercept wala ordinary linear regression 0 se neeche nahi jaata, kyunki woh kam se kam mean toh bol hi sakta hai."
+     ]
+    },
+    {
+     "asked": [
+      "What is the difference between R2 and adjusted R2?",
+      "R2 training data par har naye feature ke saath badhta hai ya wahi rehta hai, chahe feature useless ho. Adjusted R2 mein n aur k ke hisaab se penalty hoti hai, isliye woh tabhi badhta hai jab feature kaafi improvement laaye. Feature add karne ka faisla karna ho toh adjusted R2 ya cross-validation dekhte hain."
+     ]
+    }
+   ]
+  }
+ ]
+}

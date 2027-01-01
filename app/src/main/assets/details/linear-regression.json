@@ -1,0 +1,185 @@
+{
+ "parts": [
+  {
+   "title": "Yeh kis kaam ka hai",
+   "blocks": [
+    "Machine learning mein jab jawab ek number ho, jaise keemat, marks ya salary, toh us kaam ko regression kehte hain. Jab jawab ek group ho, jaise pass ya fail, toh woh classification hai. Linear regression sabse seedha regression model hai: woh data ke beech se ek seedhi line nikalta hai aur usi line se naya jawab padhta hai.",
+    "Asha ko 1400 sq ft ka ghar bechna hai, par bike hue 10 gharon mein 1400 wala koi hai hi nahi. Sirf list dekhkar jawab nahi milega. Line yeh khaali jagah bhar deti hai, kyunki woh har size ke liye ek keemat batati hai. Isliye kehte hain ki model ne data rata nahi, usse ek rule nikala.",
+    {
+     "table": {
+      "headers": [
+       "Naam",
+       "Matlab",
+       "Asha ke data mein"
+      ],
+      "rows": [
+       [
+        "x, feature",
+        "jo humein pata hai",
+        "ghar ka size"
+       ],
+       [
+        "y, label",
+        "jo nikalna hai",
+        "keemat (lakh)"
+       ],
+       [
+        "slope",
+        "x 1 badhe toh y kitna badle",
+        "0.0371"
+       ],
+       [
+        "intercept",
+        "x = 0 par line kahan hai",
+        "2.62"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Line ka formula, ek-ek hissa",
+   "blocks": [
+    {
+     "formula": "andaza = slope * x + intercept",
+     "where": [
+      [
+       "slope",
+       "line ki chadhai. Kitabon mein ise m, w ya theta1 bhi likhte hain"
+      ],
+      [
+       "x",
+       "naye ghar ka size"
+      ],
+      [
+       "intercept",
+       "line y axis ko kahan kaatti hai. Iske naam b, c ya theta0 bhi hain"
+      ]
+     ]
+    },
+    "Slope 0.0371 ka matlab hai ki size 1 sq ft badhne par andaza 0.0371 lakh, yaani lagbhag 3,710 rupaye badhta hai. 100 sq ft zyada ho toh kareeb 3.7 lakh. Slope minus mein ho toh x badhne par y ghatta hai, aur 0 ho toh x ka line par koi asar nahi.",
+    "Intercept 2.62 ko \"0 sq ft ke ghar ki keemat\" mat samjho. Aisa ghar hota hi nahi. Yeh number bas line ko sahi unchai par rakhta hai. Intercept ka asli matlab tabhi nikalta hai jab x = 0 sach mein ho sakta ho."
+   ]
+  },
+  {
+   "title": "Sabse achhi line kaunsi",
+   "blocks": [
+    "Dots ke beech se anginat lines kheench sakte hain, isliye chunne ka ek rule chahiye. Pehle har dot par line ki galti dekho: asli y minus line ka y. Is doori ko residual kehte hain. Phir har residual ka square karo aur sabka average lo. Yahi MSE hai, yaani mean squared error.",
+    {
+     "formula": "MSE = (1/n) * sum( (y - andaza)^2 )",
+     "where": [
+      [
+       "n",
+       "kitne dots hain"
+      ],
+      [
+       "y",
+       "asli value"
+      ],
+      [
+       "andaza",
+       "line ne jo bola"
+      ],
+      [
+       "sum",
+       "sab dots par jod do"
+      ]
+     ]
+    },
+    {
+     "points": [
+      "Square na karein toh +5 aur -5 milkar 0 ho jaate hain, aur kharab line bhi perfect dikhti hai.",
+      "Square badi galti ko zyada mehnga banata hai: 2 ki galti 4 banti hai, 10 ki galti 100.",
+      "Square wala error ek chikni katori jaisa hota hai, jiska sabse neecha point maths se aaram se mil jaata hai."
+     ]
+    },
+    "Kitabon mein yahi cheez cost function J ke naam se milti hai, aur wahan aage aksar 1/(2n) likha hota hai. Woh extra 2 sirf hisaab saaf karne ke liye hai: derivative lete waqt square se ek 2 nikalta hai aur dono kat jaate hain. Sabse achhi line wahi rehti hai."
+   ]
+  },
+  {
+   "title": "Haath se ek line nikalo",
+   "blocks": [
+    "Ek feature ho toh sabse achhi line ka seedha formula hai. Pehle slope nikalta hai, phir intercept.",
+    {
+     "formula": "slope = sum((x - mx) * (y - my))\n        / sum((x - mx)^2)\nintercept = my - slope * mx",
+     "where": [
+      [
+       "mx",
+       "saare x ka average"
+      ],
+      [
+       "my",
+       "saare y ka average"
+      ]
+     ]
+    },
+    {
+     "example": "3 students. Padhai 1, 2, 3 ghante. Marks 40, 50, 66.\nAverage: mx = 2, my = 52\nUpar ka hissa: (-1)(-12) + (0)(-2) + (1)(14) = 26\nNeeche ka hissa: 1 + 0 + 1 = 2\nslope = 26 / 2 = 13\nintercept = 52 - 13 * 2 = 26\nAndaze: 39, 52, 65. Galtiyan: 1, -2, 1\nMSE = (1 + 4 + 1) / 3 = 2"
+    },
+    "Ab andaze wali line lo: 10 * ghante + 30. Uski galtiyan 0, 0 aur 6 hain, yaani MSE 36 / 3 = 12. Dhyan do, yeh line do dots ko bilkul chhoo rahi hai, phir bhi haar gayi. Jeet us line ki hoti hai jiska total error kam ho, na ki uski jo zyada dots ko chhuye."
+   ]
+  },
+  {
+   "title": "Code mein",
+   "blocks": [
+    {
+     "code": "import numpy as np\nfrom sklearn.linear_model import LinearRegression\n\nsize = np.array([500, 700, 850, 1000, 1150,\n                 1300, 1500, 1700, 1900, 2100])\nkeemat = np.array([22, 27, 36, 38, 47,\n                   49, 60, 64, 75, 80])\n\nX = size.reshape(-1, 1)   # 10 rows, 1 column\nmodel = LinearRegression()\nmodel.fit(X, keemat)      # slope aur intercept seekho\n\nprint(model.coef_[0])     # 0.0371\nprint(model.intercept_)   # 2.62\nprint(model.predict([[1400]]))   # 54.6"
+    },
+    "`X` hamesha table hona chahiye, isliye ek hi feature ho tab bhi `reshape(-1, 1)` se usko column banate hain. `y` seedhi list reh sakti hai. `fit` seekhta hai aur `predict` naye x par line padhta hai. Yahi `fit` aur `predict` scikit-learn ke lagbhag har model mein milenge.",
+    "`LinearRegression` andar gradient descent nahi chalata. Woh least squares ka hisaab seedhe solve kar deta hai. Gradient descent se seekhne wala model `SGDRegressor` hai, jo bahut bade data mein kaam aata hai. Asli kaam mein data ko pehle train aur test mein baanto, taaki line ki jaanch un gharon par ho jo usne nahi dekhe."
+   ]
+  },
+  {
+   "title": "Kab chalega, kab nahi",
+   "blocks": [
+    {
+     "points": [
+      "Rishta lagbhag seedha ho. Data mude toh polynomial regression dekho.",
+      "Galtiyon mein koi pattern na ho. Beech mein sab plus aur kinaron par sab minus ho, toh line galat shape hai.",
+      "Galtiyon ka phailaav har jagah ek jaisa ho. Chhote ghar par 1 lakh aur bade ghar par 20 lakh ki galti ho, toh savdhan raho.",
+      "Ek row ka asar doosri par na ho. Roz ki sale jaise data mein aksar hota hai."
+     ]
+    },
+    {
+     "example": "Aakhri ghar 80 lakh ka tha, par kisi ne 8 likh diya.\nslope 0.0371 se gir kar 0.0133 ho gaya.\nAsha ke ghar ka andaza 54.6 se 44.3 lakh ho gaya.\nEk galat entry, 10 lakh ka farq."
+    },
+    "Fayda yeh hai ki model turant seekhta hai aur samjhana aasaan hai: \"har 100 sq ft par 3.7 lakh\". Isliye bade model se pehle ise zaroor chalao. Koi bhaari model isse behtar na nikle, toh uski zaroorat hi nahi."
+   ]
+  },
+  {
+   "title": "Galtiyan jo sab karte hain",
+   "blocks": [
+    {
+     "mistake": "Data ke bahar ka andaza sach maan lena. Humare ghar 500 se 2100 sq ft ke hain. 10,000 sq ft par line 374 lakh bol degi, par usne itna bada ghar kabhi dekha hi nahi. Andaza data ki range ke andar hi bharose ka hota hai."
+    },
+    {
+     "mistake": "Slope dekhkar \"isi wajah se\" bol dena. Ice cream ki sale ke saath pankhon ki sale bhi badhti hai, par ek doosre ki wajah nahi hai. Dono ke peeche garmi hai. Line saath-saath badalna dikhati hai, wajah saabit nahi karti."
+    }
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "What do the slope and intercept mean in linear regression?",
+      "Slope batata hai ki x ek unit badhne par prediction kitni badalti hai, aur intercept x = 0 par prediction hai. Example: marks = 13 * hours + 26 mein har extra ghanta 13 marks jodta hai. Intercept 26 tab ka andaza hai jab padhai 0 ghante ho. Agar x = 0 data ki range mein nahi hai, toh intercept ka alag se matlab nahi nikaalna chahiye."
+     ]
+    },
+    {
+     "asked": [
+      "Why do we square the errors instead of just adding them?",
+      "Seedha jodne par positive aur negative errors ek doosre ko cancel kar dete hain. Squaring se sab positive ho jaate hain aur large errors ko zyada penalty milti hai. Squared error smooth aur convex bhi hai, isliye uska ek hi sabse neecha level hota hai aur least squares se seedha solution mil jaata hai. Iska nuksaan yeh hai ki outliers line ko apni taraf kheench lete hain."
+     ]
+    },
+    {
+     "asked": [
+      "Does scikit-learn's LinearRegression use gradient descent?",
+      "Nahi. `LinearRegression` ordinary least squares ko directly solve karta hai, isliye usmein learning rate hota hi nahi. Gradient descent ke liye `SGDRegressor` hai. Woh tab kaam aata hai jab data bahut bada ho ya tukdon mein aata ho, aur uske liye features ko scale karna zaroori hota hai."
+     ]
+    }
+   ]
+  }
+ ]
+}

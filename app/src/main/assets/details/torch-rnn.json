@@ -1,0 +1,176 @@
+{
+ "parts": [
+  {
+   "title": "Order wala data alag kyun hai",
+   "blocks": [
+    "Ghar ke daam wali table mein \"area\" pehle likho ya \"kamre\", matlab wahi rehta hai. Par \"Asha ne Ravi ko bulaya\" aur \"Ravi ne Asha ko bulaya\" mein shabd wahi hain, baat ulat gayi. Jis data mein order hi matlab banata hai use sequential data kehte hain: text, awaaz, roz ka taapmaan.",
+    "Aam Linear network ko aisa data do toh chaar dikkatein aati hain.",
+    {
+     "points": [
+      "Lambai fix nahi: ek review 4 shabd ka, doosra 40 ka. Linear layer ke inputs fix hote hain.",
+      "Weights bahut: 10,000 shabdon ki list ho, aur har shabd one-hot (ek jagah 1, baaki 0) ho, toh 50 shabd ki line mein 5,00,000 inputs bante hain.",
+      "Nayi lambi line: 50 shabd tak banaya, aur test mein 80 shabd aa gaye toh kya karoge?",
+      "Seekh share nahi hoti: \"bekaar\" pehli jagah aaye ya paanchvi, network ke liye alag inputs hain. Use har jagah alag se seekhna padta hai."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ek shabd, phir agla: hidden state",
+   "blocks": [
+    "RNN (Recurrent Neural Network) poori line ek saath nahi leta. Har time step par ek shabd leta hai, aur saath mein apni purani yaad bhi. Dono ko mila kar nayi yaad banata hai. Isi yaad ko hidden state kehte hain.",
+    "Jaise phone par koi address bata raha ho: \"station se seedhe, phir doosra left...\" Tum har shabd alag se nahi rakhte, ab tak ki baat ka ek chhota sa naksha dimaag mein rakhte ho aur har naye shabd par use badalte ho.",
+    {
+     "formula": "h = tanh( W1 x + W2 h_purana + b )\ny = W3 h_aakhri + c",
+     "where": [
+      [
+       "x",
+       "is step ka shabd, numbers mein"
+      ],
+      [
+       "h_purana",
+       "pichhle step ki yaad; shuru mein sab 0"
+      ],
+      [
+       "W1, W2",
+       "naye shabd aur purani yaad ke weights"
+      ],
+      [
+       "tanh",
+       "nateeje ko -1 se 1 mein rakhta hai"
+      ],
+      [
+       "y",
+       "ant ka jawab, sirf aakhri yaad se"
+      ]
+     ]
+    },
+    "Sabse zaroori baat: W1 aur W2 har step par wahi rehte hain. Isliye line 5 shabd ki ho ya 500 ki, parameters nahi badalte."
+   ]
+  },
+  {
+   "title": "Haath se: yaad fade hoti hui",
+   "blocks": [
+    "Sabse chhota RNN lo: yaad ek hi number, W1 = 0.5, W2 = 0.8, b = 0. Pehla input 1 hai, uske baad sirf 0 aata hai. Dekho pehle input ki yaad kitni tikti hai.",
+    {
+     "example": "h1 = tanh(0.5 x 1 + 0.8 x 0)     = 0.462\nh2 = tanh(0.5 x 0 + 0.8 x 0.462) = 0.354\nh3 = tanh(0.5 x 0 + 0.8 x 0.354) = 0.276\nh4 = tanh(0.5 x 0 + 0.8 x 0.276) = 0.217"
+    },
+    "Naya kuch nahi aaya, phir bhi yaad ghatti gayi. Yahi RNN ki taakat bhi hai aur kamzori bhi."
+   ]
+  },
+  {
+   "title": "Shabd se number tak",
+   "blocks": [
+    {
+     "steps": [
+      "Line ko chhote akshar mein karo aur shabdon mein todo.",
+      "Har shabd ko ek ID do. 0 padding ke liye, 1 anjaan shabd ke liye rakh lo.",
+      "Ek batch ki saari lines barabar karni hoti hain, toh chhoti line mein 0 jodo. Ise padding kehte hain.",
+      "`nn.Embedding` har ID ko seekhe hue numbers mein badalta hai."
+     ]
+    },
+    "One-hot mein \"achha\" aur \"badhiya\" utne hi door hain jitne \"achha\" aur \"bus\". Embedding ke numbers training mein badalte hain, isliye milte-julte shabd paas aa sakte hain. 2,000 shabd aur 16 numbers ki embedding mein 2,000 x 16 = 32,000 parameters hote hain. Yeh shabdon ki list par depend karta hai, line ki lambai par nahi.",
+    {
+     "code": "ids = {\"<pad>\": 0, \"<anjaan>\": 1, \"chai\": 2, \"achhi\": 3,\n       \"thi\": 4, \"bahut\": 5}\nlines = [\"chai achhi thi\", \"samosa bahut achhi\"]\nx = [[ids.get(w, 1) for w in l.split()] for l in lines]\nlambi = max(len(r) for r in x) + 1\nx = [[0] * (lambi - len(r)) + r for r in x]   # aage padding\nprint(x)      # [[0, 2, 3, 4], [0, 1, 5, 3]]"
+    }
+   ]
+  },
+  {
+   "title": "PyTorch mein, shape ke saath",
+   "blocks": [
+    {
+     "code": "import torch\nimport torch.nn as nn\n\nclass Review(nn.Module):\n    def __init__(self, shabd):\n        super().__init__()\n        self.emb = nn.Embedding(shabd, 16)\n        self.rnn = nn.RNN(16, 8, batch_first=True)\n        self.fc = nn.Linear(8, 2)          # achha ya bura\n    def forward(self, x):\n        out, h_n = self.rnn(self.emb(x))\n        return self.fc(h_n[-1])            # aakhri yaad\n\nmodel = Review(6)\nprint(model(torch.tensor(x)).shape)        # (2, 2)"
+    },
+    {
+     "points": [
+      "`input_size` (16): har shabd kitne numbers ka.",
+      "`hidden_size` (8): yaad kitne numbers ki. Yeh tum chunte ho.",
+      "`batch_first=True`: shape (batch, line, size). Na do toh PyTorch (line, batch, size) samajhta hai.",
+      "`out`: har step ki yaad. `h_n`: sirf aakhri yaad."
+     ]
+    },
+    {
+     "example": "nn.RNN(10, 20) ke parameters:\nW1: 20 x 10 = 200\nW2: 20 x 20 = 400\nPyTorch do bias rakhta hai: 20 + 20 = 40\nKul 640\n\nKitaabon mein ek hi bias hota hai, toh wahan 620 milega. Dono sahi hain."
+    }
+   ]
+  },
+  {
+   "title": "Teen shape ke kaam",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "Andar, bahar",
+       "Example",
+       "Kya use karo"
+      ],
+      "rows": [
+       [
+        "kai → ek",
+        "review achha ya bura",
+        "`h_n`"
+       ],
+       [
+        "kai → kai, barabar",
+        "har shabd noun hai ya verb",
+        "`out`"
+       ],
+       [
+        "kai → kai, alag lambai",
+        "Hindi se English",
+        "encoder-decoder"
+       ]
+      ]
+     }
+    },
+    "Teesra wala sabse mushkil hai, kyunki bahar kitne shabd aayenge yeh pehle se pata nahi. Uske liye do RNN jodne padte hain, jo LSTM ke baad wale lesson mein hai."
+   ]
+  },
+  {
+   "title": "Kamzori: vanishing aur exploding gradient",
+   "blocks": [
+    "Training mein galti ant se shuru hokar har step se hote hue peeche jaati hai. Ise backpropagation through time kehte hain. Har step par gradient ek number se guna hota hai, jo W2 aur tanh ki dhalaan (slope) se banta hai. tanh ki dhalaan zyada se zyada 1 hoti hai, aksar usse kam.",
+    {
+     "example": "Har step par guna 0.9 ho: 30 step baad 0.9^30 = 0.04\nHar step par guna 0.5 ho: 10 step baad 0.5^10 = 0.001\nHar step par guna 1.5 ho: 20 step baad 1.5^20 = 3,325"
+    },
+    "Pehle do case vanishing gradient hain: shuru ke shabd ko sudhaar ka sandesh pahunchta hi nahi, isliye model door ki baat jodna nahi seekhta. Teesra exploding gradient hai: loss uchhalta hai ya `nan` ho jaata hai. Uska seedha ilaaj gradient clipping hai, yaani gradient ko ek had se bada na hone do.",
+    "Ek dikkat aur hai: shabd 5 ke liye shabd 4 ka kaam poora hona chahiye. Isliye GPU poori line ek saath nahi chala paata aur RNN dheema rehta hai."
+   ]
+  },
+  {
+   "title": "Kab use karo, aur galtiyan",
+   "blocks": [
+    "Chhoti sequences, sensor ke numbers ya chhote device par RNN parivaar aaj bhi chal jaata hai. Lambi line ho toh LSTM ya GRU lo. Text ke bade kaamon mein ab zyadatar Transformer hi chalta hai. Phir bhi RNN samajhna zaroori hai, kyunki LSTM aur attention isi ki kamiyon se nikle.",
+    {
+     "mistake": "Padding peeche lagakar `h_n` le lena. Tab aakhri yaad mein asli shabdon ke baad ke 0 bhi mil jaate hain. Padding aage lagao, ya asli aakhri shabd ki jagah se `out` uthao."
+    },
+    {
+     "mistake": "30 lines par train karke usi par 100% dekhna aur khush ho jaana. Itne kam data par yeh aksar ratta hota hai. Alag test lines rakho."
+    }
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "What makes an RNN recurrent?",
+      "RNN mein hidden layer ka output agle time step par usi layer mein wapas jaata hai. Is hidden state mein ab tak padhe shabdon ki jaankari hoti hai. Har time step par same weights use hote hain, jise parameter sharing kehte hain. Isliye RNN alag-alag lambai ki sequence le sakta hai."
+     ]
+    },
+    {
+     "asked": [
+      "What is the vanishing gradient problem in RNNs?",
+      "Backpropagation through time mein gradient har step par ek factor se multiply hota hai. Factors 1 se chhote hon toh lambi sequence mein gradient lagbhag 0 ho jaata hai. Isse shuru ke inputs ka asar weights tak nahi pahunchta aur long-range dependency nahi seekhi jaati. LSTM aur GRU gates ke zariye ise kam karte hain. Ulta case exploding gradient hai, jise gradient clipping se sambhaalte hain."
+     ]
+    },
+    {
+     "asked": [
+      "Why not use a feed-forward network for text?",
+      "Feed-forward network ka input size fixed hota hai, jabki sentences ki lambai badalti rehti hai. One-hot inputs ke saath weights bhi bahut badh jaate hain. Har position ke weights alag hote hain, isliye ek jagah seekha shabd doosri jagah kaam nahi aata. RNN har step par same weights lagata hai aur order ko hidden state mein sambhaalta hai."
+     ]
+    }
+   ]
+  }
+ ]
+}

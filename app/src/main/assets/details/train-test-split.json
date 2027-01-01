@@ -1,0 +1,151 @@
+{
+ "parts": [
+  {
+   "title": "Alag test kyun chahiye?",
+   "blocks": [
+    "Model banane ka maqsad purane gharon ki keemat batana nahi hai, woh toh pehle se pata hai. Maqsad naye ghar hain. Isliye asli sawaal yeh hai: jo data model ne kabhi nahi dekha, us par woh kaisa karega?",
+    "Agar jaanch usi data par karein jisse model ne seekha, toh woh leaked paper wala exam hai. Student ne jawab rat liye hon tab bhi 100 aayenge. Naye paper se hi pata chalta hai ki samajh aayi ya nahi. Isliye hum data ka ek hissa pehle hi alag chhupa dete hain."
+   ]
+  },
+  {
+   "title": "Ratne wala model kaisa dikhta hai",
+   "blocks": [
+    "Iska sabse saaf saboot aise data mein milta hai jisme seekhne ko kuch hai hi nahi. Humne 100 rows banayi jinke features aur label dono bilkul random the. Phir KNN ko K = 1 ke saath sikhaya. Yeh model har row ka jawab yaad rakhta hai aur sabse paas wali row ka jawab bol deta hai.",
+    {
+     "example": "Random data, K = 1 wala KNN\nTrain ke 70 rows par score: 1.00\nTest ke 30 rows par score: 0.53\n\nDo hi jawab hain, toh sikka uchhaal kar bhi lagbhag 0.50 aata. Train score ne kaha perfect, test score ne sach bataya: kuch nahi seekha."
+    },
+    "Training score kam ho toh model kamzor hai, itna toh pata chalta hai. Par training score zyada hona akela koi saboot nahi."
+   ]
+  },
+  {
+   "title": "Kadam dar kadam",
+   "blocks": [
+    {
+     "steps": [
+      "Data ko phento, taaki dono hisson mein har tarah ke examples aayein.",
+      "70 se 80% rows train mein, 20 se 30% test mein rakho.",
+      "Model ko sirf `X_train` aur `y_train` par `fit` karo.",
+      "`X_test` do aur `predict` karao. `y_test` model ko mat dikhao.",
+      "Andazon ko `y_test` ke asli jawab se milao aur score nikalo."
+     ]
+    },
+    "Phentna kyun? Maan lo file mein ghar size ke hisaab se lage hain. Bina phente aakhiri 25% kaatoge toh test mein sirf bade ghar honge, jo model ne train mein dekhe hi nahi. Yeh imtihaan galat ho gaya.",
+    "X aur y saath-saath phente jaate hain, isliye har ghar apni hi keemat ke saath rehta hai. Nateeje mein chaar hisse milte hain."
+   ]
+  },
+  {
+   "title": "Code aur har setting ka matlab",
+   "blocks": [
+    {
+     "code": "import numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import train_test_split\n\nrng = np.random.default_rng(0)\nsizes = rng.integers(500, 2200, size=20)\nX = sizes.reshape(-1, 1)\ny = 0.04 * sizes + 2 + rng.normal(scale=4, size=20)\n\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.25, random_state=0)\nmodel = LinearRegression().fit(X_train, y_train)\nprint(round(model.score(X_train, y_train), 3))  # 0.98\nprint(round(model.score(X_test, y_test), 3))    # 0.981"
+    },
+    {
+     "points": [
+      "`test_size=0.25`: chauthai rows test mein. 20 mein se 5.",
+      "`random_state=0`: phentne ka number tay kar deta hai, taaki har baar wahi batwara aaye. 0 ya 42 mein koi jaadu nahi.",
+      "`stratify=y`: classification mein har group ka hissa train aur test dono mein barabar rakho.",
+      "`shuffle=False`: mat phento. Time wale data mein kaam aata hai."
+     ]
+    },
+    {
+     "mistake": "Chaar naamon ka kram bhool jaana. Function hamesha `X_train, X_test, y_train, y_test` deta hai. `X_train, y_train` pehle likh diya toh `y_train` mein asal mein X ka test hissa aa jaayega."
+    }
+   ]
+  },
+  {
+   "title": "Ek batware ki kismat",
+   "blocks": [
+    "Upar wale 20 gharon ko humne 10 alag `random_state` se baanta. Model wahi, data wahi, sirf batwara alag.",
+    {
+     "example": "Test R2, random_state 0 se 9:\n0.981, 0.920, 0.968, 0.932, 0.995,\n0.951, 0.819, 0.956, 0.990, 0.957\n\nSabse kam 0.819, sabse zyada 0.995. Test mein sirf 5 ghar the, isliye ek ajeeb ghar bhi score hila deta hai."
+    },
+    "Isse do baatein nikalti hain. Ek, chhote data mein ek hi split ke score ko aakhiri sach mat maano; agle lessons mein cross-validation isi ka ilaaj hai. Do, alag-alag `random_state` chala kar sabse achha score dikhana bemaani hai. Model behtar nahi hua, bas aasaan paper mil gaya."
+   ]
+  },
+  {
+   "title": "Kam dikhne wale group: stratify",
+   "blocks": [
+    "Maan lo 100 logon mein se 10 ko bimari hai. 20 logon ka test banaya. Kismat kharab ho toh usme ek bhi bimaar nahi aayega, aur tab pata hi nahi chalega ki model bimari pakadta hai ya nahi.",
+    {
+     "example": "10 alag batware mein test ke andar bimaar log:\nbina stratify: 3, 0, 3, 2, 1, 0, 1, 0, 2, 2\nstratify=y ke saath: har baar 2\n\n100 mein 10 yaani 10%, aur 20 ka 10% = 2."
+    },
+    "Isliye classification mein `stratify=y` lagana achhi aadat hai, khaaskar jab koi group chhota ho."
+   ]
+  },
+  {
+   "title": "Jab phentna hi galat hai",
+   "blocks": [
+    {
+     "points": [
+      "Time wala data: kal ki bikri batani hai toh purane din train mein, naye din test mein. Phentoge toh model aane wale kal ko dekh kar beete kal ka jawab dega.",
+      "Ek hi insaan ki kai rows: ek mareez ki 5 photo hain toh paanchon ek hi taraf rakho, warna model bimari nahi, us mareez ko pehchaan lega. `GroupShuffleSplit` yahi karta hai.",
+      "Copy rows: ek hi row dono taraf aa gayi toh test ka jawab leak ho gaya. Duplicate pehle hatao."
+     ]
+    },
+    {
+     "mistake": "Pehle poore data par scaler ya khaali jagah ka average nikalna, phir baantna. Us average mein test ki rows bhi shaamil thi. Sahi kram: pehle baanto, phir train se seekho, aur wahi cheez test par lagao."
+    },
+    "Test ko kitni baar dekh sakte ho? Aakhir mein ek baar. Har baar test score dekh kar model badloge toh dheere-dheere model usi paper ke liye ban jaayega. Settings chunne ke liye train mein se alag validation hissa lo, ya cross-validation karo."
+   ]
+  },
+  {
+   "title": "Score kaise padhein",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "Train",
+       "Test",
+       "Matlab"
+      ],
+      "rows": [
+       [
+        "achha",
+        "achha",
+        "model ne pattern seekha"
+       ],
+       [
+        "achha",
+        "kharab",
+        "overfitting: rat liya"
+       ],
+       [
+        "kharab",
+        "kharab",
+        "underfitting: model ya features kamzor"
+       ],
+       [
+        "kharab",
+        "achha",
+        "aksar chhota test ya kismat, dobara dekho"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Interview mein kya poochhte hain",
+   "blocks": [
+    {
+     "asked": [
+      "Why do we split data into train and test sets?",
+      "Taaki model ki performance unseen data par naapi ja sake. Training data par score aksar optimistic hota hai, kyunki model usko memorise kar sakta hai. Test set production ke naye data ki nakal karta hai. Train aur test score ka bada gap overfitting ka ishaara hai. Common ratio 80/20 ya 75/25 hai, par bahut bade data mein test ka percent chhota bhi chalta hai."
+     ]
+    },
+    {
+     "asked": [
+      "What does random_state do?",
+      "Yeh random shuffle ka seed fix karta hai, taaki code dobara chalane par wahi split mile. Isse results reproducible hote hain aur do models ka comparison fair rehta hai. Yeh model ko behtar nahi banata. Best score ke liye random_state dhoondhna galat practice hai."
+     ]
+    },
+    {
+     "asked": [
+      "When should you not use a random split?",
+      "Time series mein, kyunki future ka data train mein aa jaayega. Wahan time ke hisaab se split karte hain. Jab ek hi person ya machine ki kai rows hon tab group-wise split chahiye. Imbalanced classes mein random split ko stratify karte hain. Teeno jagah goal ek hi hai: test waisa ho jaisa asli use hoga."
+     ]
+    }
+   ]
+  }
+ ]
+}

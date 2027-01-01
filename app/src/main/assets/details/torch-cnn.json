@@ -1,0 +1,176 @@
+{
+ "parts": [
+  {
+   "title": "Linear layer photo par kyun atakti hai",
+   "blocks": [
+    "Photo computer ke liye numbers ki table hai. Kaali-safed photo mein har pixel ek number hai, 0 (kaala) se 255 (safed) tak. Rangeen photo mein aisi teen table hoti hain: laal, hara aur neela. Inhi teen paraton ko channels kehte hain.",
+    "Linear layer ko ek lambi line chahiye, isliye photo ki saari rows ko ek ke peeche ek jodna padta hai. Yahin se teen dikkatein shuru hoti hain.",
+    {
+     "points": [
+      "Bahut zyada weights: 200 x 200 ki rangeen photo mein 1,20,000 numbers hote hain. Sirf 100 neurons ki pehli layer mein 1,20,00,000 weights lagenge.",
+      "Pados ki jaankari kho jaati hai: aankh ke paas naak hai, yeh baat 2D mein dikhti hai. Lambi line mein upar-neeche ke pixel door-door ja girte hain.",
+      "Overfitting: itne weights chhote dataset ka ratta laga lete hain, aur nayi photo par galti karte hain."
+     ]
+    },
+    "CNN in teeno ka ilaaj ek hi idea se karta hai: poori photo ek saath mat dekho. Ek chhoti khidki lo aur usi ko har jagah sarkao."
+   ]
+  },
+  {
+   "title": "Khidki kaise kaam karti hai",
+   "blocks": [
+    "Khidki ko filter ya kernel kehte hain. Yeh 3 x 3 jaisi chhoti table hoti hai, jiske andar ke numbers weights hain.",
+    {
+     "steps": [
+      "Filter ko photo ke upar-baayein kone par rakho.",
+      "Upar-neeche pade har jode ka guna karo.",
+      "Saare guna jod do. Ek number mila.",
+      "Filter ek khaana sarkao aur phir wahi karo, jab tak poori photo na ho jaaye."
+     ]
+    },
+    {
+     "formula": "out[i][j] = jod( photo[i+a][j+b] x filter[a][b] ) + bias",
+     "where": [
+      [
+       "i, j",
+       "output mein jagah"
+      ],
+      [
+       "a, b",
+       "filter ke andar ki jagah, 0 se K-1"
+      ],
+      [
+       "bias",
+       "har filter ka ek extra number, yeh bhi seekha jaata hai"
+      ]
+     ]
+    },
+    "Jo nayi table banti hai use feature map kehte hain. Jahan photo ka tukda filter ke pattern jaisa hai, wahan number bada aata hai. Yeh matrix multiplication nahi hai: bas jode ka guna aur phir jod."
+   ]
+  },
+  {
+   "title": "Haath se: leta hua kinara",
+   "blocks": [
+    "Maan lo photo mein upar andhera hai aur neeche roshni. Filter ki upar wali row -1 hai, beech wali 0, neeche wali 1. Matlab yeh poochh raha hai: neeche upar se kitna zyada chamakdaar hai?",
+    {
+     "example": "Photo 5 x 5: pehli 2 rows mein sab 10, baaki 3 rows mein sab 200.\nFilter: [-1 -1 -1], [0 0 0], [1 1 1]\n\nKhidki rows 1 se 3 par: 3 x 200 - 3 x 10 = 570\nKhidki rows 2 se 4 par: 3 x 200 - 3 x 10 = 570\nKhidki rows 3 se 5 par: 3 x 200 - 3 x 200 = 0\n\nFeature map: do rows 570 ki, ek row 0 ki."
+    },
+    "570 wali jagah par kinara hai. Jahan sab ek jaisa hai, wahan plus aur minus kat kar 0 ho jaate hain. Khade kinare wala filter isi photo par har jagah 0 dega, kyunki baayein se daayein kuch badalta hi nahi.",
+    "Aise filter pehle log haath se banate the. CNN mein shuru mein random numbers hote hain, aur training unhe khud sudhaarti hai. Pehli layer aksar kinare seekh leti hai, aage ki layers unse aakaar aur phir poori cheez banati hain."
+   ]
+  },
+  {
+   "title": "Rang, filters aur parameters ki ginti",
+   "blocks": [
+    "Rangeen photo par filter bhi teen parat ka hota hai. 3 x 3 x 3 yaani 27 guna hote hain, aur sab judkar ek hi number bante hain. Isliye ek filter se hamesha ek feature map milta hai, chahe andar kitne bhi channels hon. 32 filters lagao toh 32 map milenge.",
+    {
+     "formula": "parameters = (K x K x andar ke channels + 1) x filters",
+     "where": [
+      [
+       "K",
+       "filter ki side"
+      ],
+      [
+       "+ 1",
+       "har filter ka bias"
+      ]
+     ]
+    },
+    {
+     "example": "Conv2d(1, 32, 3): (3 x 3 x 1 + 1) x 32 = 320\nConv2d(32, 64, 3): (3 x 3 x 32 + 1) x 64 = 18,496\nLinear(64 x 7 x 7, 10): 3136 x 10 + 10 = 31,370\n\nDono conv layers milkar bhi ek chhoti Linear layer se halki hain."
+    },
+    "Ginti mein photo ka size kahin nahi aaya. Wahi filter har jagah kaam aata hai, isliye 28 ki photo ho ya 1000 ki, conv ke weights utne hi rehte hain."
+   ]
+  },
+  {
+   "title": "Padding, stride aur output ka size",
+   "blocks": [
+    "Bina padding ke do nuksaan hain. Pehla, 5 x 5 photo 3 x 3 filter ke baad 3 x 3 reh jaati hai, toh kai layers baad kuch bachta hi nahi. Doosra, kone ka pixel sirf 1 khidki mein aata hai jabki beech ka pixel 9 mein.",
+    "Padding photo ke chaaron taraf 0 ki ek patti laga deti hai. Ab size bacha rehta hai aur kone ka pixel 4 khidkiyon mein aata hai. Stride batata hai ki khidki ek baar mein kitna sarke: 2 rakho toh map lagbhag aadha ho jaata hai aur hisaab bhi kam.",
+    {
+     "formula": "side = (W - K + 2P) / S + 1",
+     "where": [
+      [
+       "W",
+       "photo ki side"
+      ],
+      [
+       "K",
+       "filter ki side"
+      ],
+      [
+       "P",
+       "ek taraf ki padding"
+      ],
+      [
+       "S",
+       "stride; bhaag poora na ho toh neeche wala poora number lo"
+      ]
+     ]
+    },
+    {
+     "example": "W = 28, K = 3, P = 0, S = 1: (28 - 3) / 1 + 1 = 26\nW = 28, K = 3, P = 1, S = 1: (28 - 3 + 2) / 1 + 1 = 28\nW = 5, K = 3, P = 0, S = 2: (5 - 3) / 2 + 1 = 2"
+    },
+    "Size wahi rakhna ho toh stride 1 ke saath P = (K - 1) / 2 lo: 3 ke filter par 1, 5 ke filter par 2."
+   ]
+  },
+  {
+   "title": "ReLU, pooling aur flatten",
+   "blocks": [
+    "Conv ke baad ReLU aata hai: minus number 0 ban jaata hai, plus waisa hi rehta hai. Iske bina kai conv layers milkar bhi ek hi seedhi layer jaisi hoti hain, tedhe pattern nahi pakad paati.",
+    "Pooling map ko chhota karta hai. MaxPool 2 x 2 tukde ka sabse bada number rakhta hai, yaani \"pattern yahan mila tha\". AvgPool ausat leta hai. Dono mein seekhne wala koi weight nahi hota. 2 x 2 pool 75% numbers hata deta hai, aur cheez ek-do pixel khisak jaaye toh bhi nateeja lagbhag wahi rehta hai.",
+    "Ant mein `Flatten` 64 x 7 x 7 ke dabbe ko 3136 numbers ki line banata hai, aur Linear layer usse har class ka score nikaalti hai."
+   ]
+  },
+  {
+   "title": "Code mein",
+   "blocks": [
+    {
+     "code": "import torch\nimport torch.nn as nn\n\ncnn = nn.Sequential(\n    nn.Conv2d(1, 32, 3, padding=1),   # 28 x 28 hi rahega\n    nn.ReLU(),\n    nn.MaxPool2d(2),                  # 14 x 14\n    nn.Conv2d(32, 64, 3, padding=1),\n    nn.ReLU(),\n    nn.MaxPool2d(2),                  # 7 x 7\n    nn.Flatten(),\n    nn.Linear(64 * 7 * 7, 10))        # 10 class ke score\nprint(cnn(torch.randn(4, 1, 28, 28)).shape)\nprint(sum(p.numel() for p in cnn.parameters()))   # 50186"
+    },
+    {
+     "points": [
+      "`in_channels`: andar kitni parat. Pehli layer mein 1 ya 3, aage pichhli layer ke filters jitna.",
+      "`out_channels`: kitne filter, yaani kitne pattern dhoondhne hain.",
+      "`kernel_size`, `stride`, `padding`: khidki kitni badi, kitna sarke, kitni patti."
+     ]
+    },
+    "Aakhri layer par softmax nahi lagaya, kyunki `CrossEntropyLoss` ko seedhe score chahiye."
+   ]
+  },
+  {
+   "title": "Kab, kab nahi, aur galtiyan",
+   "blocks": [
+    "CNN wahan achha hai jahan pados ki cheezein aapas mein judi hon: photo, X-ray, awaaz ka spectrogram. Umar, salary aur sheher jaisi table mein columns ka koi pados nahi hota, wahan tree wale model ya Linear layers behtar baithte hain.",
+    {
+     "mistake": "Filter ki ginti aur filter ka size ek samajh lena. `Conv2d(1, 32, 3)` mein 32 filter hain aur har filter 3 x 3 ka hai."
+    },
+    {
+     "mistake": "Channel wala number bhool jaana. (100, 28, 28) ki photos ko pehle `unsqueeze(1)` se (100, 1, 28, 28) banao. Aur pixels ko 255 se bhaag dekar 0 se 1 mein laao, warna training jhatke khaati hai."
+    }
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "Why do we use a CNN instead of a fully connected network for images?",
+      "Fully connected network mein photo ko flatten karna padta hai, jisse weights bahut badh jaate hain aur pixels ka pados kho jaata hai. CNN mein chhota filter poori photo par share hota hai, isliye parameters kam rehte hain. Isi weight sharing se ek pattern photo mein kahin bhi ho, pakda jaata hai. Kam parameters se overfitting ka khatra bhi kam hota hai."
+     ]
+    },
+    {
+     "asked": [
+      "What is the difference between padding and stride?",
+      "Padding photo ke kinaron par 0 jodti hai, taaki size bacha rahe aur kinare ke pixels bhi kai windows mein aayein. Stride batata hai ki filter ek baar mein kitna sarkega. Stride badhao toh feature map chhota hota hai aur computation ghatta hai, par thodi detail jaati hai. Output size (W - K + 2P) / S + 1 se nikalta hai."
+     ]
+    },
+    {
+     "asked": [
+      "Does a pooling layer have learnable parameters?",
+      "Nahi. Pooling har chhoti window ka bas max ya average leta hai. Isse feature map chhota hota hai, memory bachti hai aur chhote shift ka asar kam hota hai. Aajkal kai networks pooling ki jagah stride 2 wali convolution lagate hain, jisme weights hote hain."
+     ]
+    }
+   ]
+  }
+ ]
+}

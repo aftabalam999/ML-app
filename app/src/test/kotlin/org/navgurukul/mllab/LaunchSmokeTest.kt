@@ -105,7 +105,7 @@ class LaunchSmokeTest {
         shot("1-dekho")
         rule.onNodeWithText("Samjho").performClick()
         rule.onNodeWithText("Next").performClick()
-        rule.onNodeWithText("Step 1: ", substring = true).assertIsDisplayed()
+        rule.onNodeWithText("Step 1: ", substring = true).performScrollTo().assertIsDisplayed()
         rule.onNodeWithText("10 steps").performClick()
         shot("2-samjho")
         rule.onNodeWithText("Chalao").performClick()

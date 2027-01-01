@@ -1,0 +1,124 @@
+{
+ "parts": [
+  {
+   "title": "Kaam kya hai, aur mushkil kyun",
+   "blocks": [
+    "Photo classification ek label deta hai: \"kutta\". Captioning poori line maangta hai: \"ek kutta ghaas par baitha hai\". Iske liye model ko cheezein pehchanni hain, unka rishta samajhna hai (kutta ghaas PAR hai), aur sahi grammar mein likhna bhi hai.",
+    "Yeh ek encoder-decoder hi hai. Translation mein andar Hindi line hoti thi, yahan photo hai. Encoder photo ko features mein badalta hai, decoder un features ko dekhkar token dar token line likhta hai."
+   ]
+  },
+  {
+   "title": "Andar kya hota hai",
+   "blocks": [
+    {
+     "steps": [
+      "Processor photo ko model wale size mein laata hai, pixels ko normalize karta hai aur tensor banata hai.",
+      "Image encoder (BLIP mein Vision Transformer) photo ko chhote tukdon mein baant kar har tukde ka vector banata hai.",
+      "Text decoder `<start>` se shuru karta hai.",
+      "Har token par cross-attention: Query decoder se, Key aur Value photo ke tukdon se. \"kutta\" likhte waqt dhyaan kutte wale tukdon par ja sakta hai.",
+      "Softmax har token ki probability deta hai, search ek raasta chunta hai, `<end>` par line khatam."
+     ]
+    },
+    "Training mein lakhon photo aur unki captions di jaati hain, aur decoder teacher forcing se seekhta hai: agla input hamesha sahi caption ka shabd hota hai. Purane captioning models mein yahi kaam CNN encoder aur LSTM decoder karte the. Dhaancha wahi, purze naye."
+   ]
+  },
+  {
+   "title": "Ek line ki probability",
+   "blocks": [
+    "Decoder har shabd par probability deta hai, aur yeh pichhle shabdon par depend karti hai. Poori line ki probability sabka guna hai.",
+    {
+     "formula": "P(line) = p1 x p2 x p3 x ...\nlog P = log p1 + log p2 + log p3 + ...",
+     "where": [
+      [
+       "p2",
+       "doosre shabd ki chance, jab pehla likha ja chuka ho"
+      ],
+      [
+       "log P",
+       "wahi baat, guna ki jagah jod mein"
+      ]
+     ]
+    },
+    {
+     "example": "\"ek kutta hai\": 0.9 x 0.6 x 0.3 = 0.162,  log = -1.82\n\"ek billi soyi\": 0.9 x 0.4 x 0.9 = 0.324,  log = -1.13\n\nlog mein bhi badi line wahi: -1.13, -1.82 se bada hai."
+    },
+    "log kyun? 40 shabdon ki chance guna karo toh number itna chhota ho jaata hai ki computer use 0 maan sakta hai. log mein sirf jodna hota hai, aur kaun aage hai woh nahi badalta."
+   ]
+  },
+  {
+   "title": "Greedy kahan chookta hai",
+   "blocks": [
+    "Greedy har mod par sabse badi chance leta hai. \"ek\" ke baad \"kutta\" 0.6 tha, \"billi\" 0.4, toh usne kutta le liya. Par kutta ke baad koi shabd pakka nahi tha (0.3, 0.25, 0.25, 0.2), jabki billi ke baad \"soyi\" 0.9 tha.",
+    "Yeh waisa hai jaise chaurahe par sabse chaudi sadak le lo aur aage jam mil jaaye. Saari lines jaanchna bhi namumkin hai: 10,000 shabd ki vocabulary aur 5 shabd ki line ho, toh 10,000 ki power 5 raaste bante hain."
+   ]
+  },
+  {
+   "title": "Beam search",
+   "blocks": [
+    "Beam search beech ka raasta hai. Ek ki jagah k raaste saath rakho, k ko beam width kehte hain.",
+    {
+     "steps": [
+      "Shuru ke k sabse achhe shabd lo.",
+      "Har raaste ko har possible shabd se aage badhao.",
+      "Sab naye raaston ka score nikaalo.",
+      "Sirf upar ke k rakho, baaki kaat do.",
+      "Sab raaste `<end>` tak pahunchein toh sabse achha do."
+     ]
+    },
+    {
+     "code": "import math\nagla = {\"<s>\": {\"ek\": .9, \"do\": .1},\n        \"ek\": {\"kutta\": .6, \"billi\": .4},\n        \"do\": {\"bachche\": 1.0},\n        \"kutta\": {\"hai\": .3, \"daudta\": .25,\n                  \"sota\": .25, \"khaata\": .2},\n        \"billi\": {\"soyi\": .9, \"hai\": .1},\n        \"bachche\": {\"khelte\": 1.0}}\nbeam = [(0.0, [\"<s>\"])]\nfor _ in range(3):\n    naye = [(s + math.log(p), l + [w])\n            for s, l in beam for w, p in agla[l[-1]].items()]\n    beam = sorted(naye, reverse=True)[:2]      # k = 2\nprint(beam[0])      # (-1.127..., ek billi soyi)"
+    },
+    "k = 1 rakho toh yeh greedy ban jaata hai. k badhao toh hisaab aur memory badhte hain, aur ek had ke baad line behtar nahi hoti. Beam bhi sabse achhi line ki guarantee nahi deta, bas mauka badhata hai."
+   ]
+  },
+  {
+   "title": "Lambi line ke saath nainsaafi",
+   "blocks": [
+    "Har shabd par chance 1 se kam hoti hai, toh har naya shabd score ghatata hi hai. Isliye beam search chhoti lines ki taraf jhukta hai. Ilaaj: log score ko line ki lambai se bhaag do. Ise length normalization kehte hain.",
+    {
+     "example": "Har shabd ki chance 0.8:\n5 shabd: 0.8^5 = 0.328\n10 shabd: 0.8^10 = 0.107\n\nBhaag dene ke baad dono ka score log(0.8) = -0.22: barabar."
+    }
+   ]
+  },
+  {
+   "title": "Computer wale code ki settings",
+   "blocks": [
+    {
+     "points": [
+      "`num_beams=5`: 5 raaste saath.",
+      "`max_length=50`: 50 token se lambi line nahi.",
+      "`return_tensors='pt'`: processor PyTorch tensor de.",
+      "`skip_special_tokens=True`: `<start>` jaise nishaan text mein na dikhein."
+     ]
+    },
+    {
+     "mistake": "Photo ko khud 224 ya kisi aur size mein badal kar seedhe model ko de dena. Har model ki apni size aur normalization hoti hai. Usi model ka processor use karo, warna caption bekaar aayegi."
+    },
+    "Caption jaanchni ho toh insaan ki likhi lines se milate hain. BLEU aur CIDEr jaise score dekhte hain ki kitne shabd-tukde mile. Par sahi caption alag shabdon mein bhi ho sakti hai, isliye kuch lines khud padhna zaroori hai. Model kabhi aisi cheez bhi likh deta hai jo photo mein hai hi nahi. Kisi ko raasta batane jaise kaam mein us par akela bharosa mat karo."
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "How does an image captioning model work?",
+      "Image captioning ek encoder-decoder task hai. Vision encoder, jaise CNN ya Vision Transformer, image ko feature vectors mein badalta hai. Text decoder cross-attention se un features ko dekhta hai aur autoregressive tareeke se caption likhta hai. Training image-caption pairs par teacher forcing aur cross-entropy loss se hoti hai. Inference mein greedy ya beam search use hota hai."
+     ]
+    },
+    {
+     "asked": [
+      "Why is beam search often better than greedy search?",
+      "Greedy har step par sirf locally best token chunta hai, isliye globally achhi sentence chhoot sakti hai. Beam search k best partial sequences saath rakhta hai aur unhe total log probability se compare karta hai. Isse aksar zyada probable sentence milti hai. Par yeh optimal ki guarantee nahi deta, aur beam width badhane par computation badhta hai."
+     ]
+    },
+    {
+     "asked": [
+      "Why do we use log probabilities in beam search?",
+      "Bahut saari probabilities multiply karne par number itna chhota ho jaata hai ki floating point mein underflow ho sakta hai. Log lene se product sum ban jaata hai, jo stable hai. Log monotonic hai, isliye ranking nahi badalti. Lambi sequences ke saath fair rehne ke liye isse length se normalize bhi karte hain."
+     ]
+    }
+   ]
+  }
+ ]
+}

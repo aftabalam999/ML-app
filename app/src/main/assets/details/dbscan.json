@@ -1,0 +1,205 @@
+{
+ "parts": [
+  {
+   "title": "Jahan K-Means haar jaata hai",
+   "blocks": [
+    "K-Means har point ko sabse paas ke centre se jodta hai. Isliye uske group gol jhund jaise bante hain. Par sadak ke kinaare basa bazaar lamba hota hai, aur nadi ke saath basa sheher mudta hua. Lesson ke do chaand bhi aise hi the, aur K-Means ne dono ko beech se kaat diya.",
+    "Doosri dikkat: K-Means akele points ko bhi kisi na kisi group mein daal hi deta hai. DBSCAN dono ka ilaaj ek hi soch se karta hai. Woh centre nahi, bheed dekhta hai. Jahan points ghane hain wahan group hai, aur beech ki khaali jagah had hai.",
+    "Poora naam hai Density-Based Spatial Clustering of Applications with Noise. Density matlab kitni ghani bheed hai, aur noise matlab akele points. K batana nahi padta, par do settings deni padti hain."
+   ]
+  },
+  {
+   "title": "Do settings, teen tarah ke points",
+   "blocks": [
+    {
+     "points": [
+      "`eps`: haath ki lambai. Itni doori ke andar wale points padosi hain.",
+      "`min_samples`: bheed maanne ke liye eps ke andar kam se kam kitne points chahiye. scikit-learn mein point khud bhi ginti mein aata hai."
+     ]
+    },
+    "Inhi do settings se har point teen mein se ek tarah ka banta hai:",
+    {
+     "table": {
+      "headers": [
+       "point",
+       "kaise pehchaanein",
+       "kaam"
+      ],
+      "rows": [
+       [
+        "Core",
+        "eps mein min_samples ya zyada points",
+        "group ko aage badhata hai"
+       ],
+       [
+        "Border",
+        "khud core nahi, par kisi core ke eps mein",
+        "group mein hai, aage nahi badhata"
+       ],
+       [
+        "Noise",
+        "na core, na kisi core ke paas",
+        "kisi group mein nahi, label -1"
+       ]
+      ]
+     }
+    },
+    "Border ka 'aage nahi badhata' wala hissa zaroori hai. Kinaare ke point ka haath pakad kar koi bahar wala andar nahi aa sakta. Isi wajah se ek akela bhatka hua point aam taur par do alag jhund ko nahi jodta."
+   ]
+  },
+  {
+   "title": "Group kaise badhta hai",
+   "blocks": [
+    {
+     "steps": [
+      "Koi aisa point lo jise abhi tak dekha nahi.",
+      "eps ke andar kitne points hain, gino.",
+      "min_samples se kam hain toh abhi noise maan lo aur agla point lo.",
+      "Kaafi hain toh yeh core hai: naya group shuru karo aur sab padosiyon ko jodo.",
+      "Un padosiyon mein jo core hain, unke padosiyon ko bhi jodo. Zanjeer badhti jaati hai.",
+      "Jab koi naya point na jude, group poora hua. Kadam 1 par wapas jao."
+     ]
+    },
+    "Kadam 3 mein jise noise maana, woh baad mein kisi core ke paas nikla toh border ban kar group mein aa jaata hai. Groups kitne banenge, yeh kisi ne nahi bataya. Jitni alag bheed mili, utne group."
+   ]
+  },
+  {
+   "title": "Haath se: 8 dukaanein ek sadak par",
+   "blocks": [
+    {
+     "example": "Kilometre: 1, 2, 3, 4, 8, 9, 10, 20\neps = 1, min_samples = 3 (khud ko gin kar)\n\n1: paas mein {1, 2} = 2 -> core nahi\n2: {1, 2, 3} = 3 -> core\n3: {2, 3, 4} = 3 -> core\n4: {3, 4} = 2 -> core nahi, par 3 ke paas: border\n8 aur 10: 2-2 points, 9 ke paas: border\n9: {8, 9, 10} = 3 -> core\n20: akela -> noise\n\nGroup A = {1, 2, 3, 4}, Group B = {8, 9, 10}, 20 = -1"
+    },
+    "1 bhi border hai, kyunki woh core 2 ke paas hai. Ab eps = 4 kar do toh 4 aur 8 ek doosre ke padosi ban jaate hain, aur dono group jud kar ek ho jaate hain. eps = 0.5 karo toh kisi ka koi padosi nahi, sab noise. Ek hi setting se jawab poora badal gaya."
+   ]
+  },
+  {
+   "title": "eps aur min_samples kaise chunein",
+   "blocks": [
+    "Lesson ke chaand wale 63 points par min_samples = 4 rakh kar eps badla, toh yeh mila:",
+    {
+     "table": {
+      "headers": [
+       "eps",
+       "group",
+       "noise"
+      ],
+      "rows": [
+       [
+        "0.1",
+        "0",
+        "63"
+       ],
+       [
+        "0.18",
+        "7",
+        "28"
+       ],
+       [
+        "0.3",
+        "2",
+        "3"
+       ],
+       [
+        "0.5",
+        "1",
+        "3"
+       ],
+       [
+        "0.8",
+        "1",
+        "0"
+       ]
+      ]
+     }
+    },
+    {
+     "steps": [
+      "Columns ko pehle scale karo, warna eps ka koi ek matlab nahi rahega.",
+      "min_samples chuno. 2 columns par 4 ya 5 aam shuruaat hai. Columns ya shor zyada ho toh ise badhao.",
+      "min_samples = 4 hai toh har point se 4the point tak ki doori nikaalo (khud ko gin kar), aur sabko chhote se bade lagao.",
+      "Is k-distance graph mein jahan doori achaanak upar uthe, eps wahin ke aas-paas rakho."
+     ]
+    },
+    "Lesson ke data mein zyadatar points ki yeh doori 0.32 tak hai, phir achaanak 0.68, 0.90 aur 1.04 aati hai. Woh teen wahi akele points hain. Isliye 0.3 se 0.4 ka eps theek baith-ta hai."
+   ]
+  },
+  {
+   "title": "Code mein",
+   "blocks": [
+    {
+     "code": "import numpy as np\nfrom sklearn.cluster import DBSCAN\nfrom sklearn.datasets import make_moons\nfrom sklearn.neighbors import NearestNeighbors\nfrom sklearn.preprocessing import StandardScaler\n\nX, _ = make_moons(n_samples=250, noise=0.05, random_state=42)\nX = StandardScaler().fit_transform(X)\n\n# k-distance: 5ve point tak ki doori (khud ko gin kar)\nnear = NearestNeighbors(n_neighbors=5).fit(X)\ndoor = np.sort(near.kneighbors(X)[0][:, -1])\nprint(door[[0, 125, 240, 249]].round(2))\n\ndb = DBSCAN(eps=0.3, min_samples=5)\nlabels = db.fit_predict(X)\nprint(\"group:\", len(set(labels) - {-1}))\nprint(\"noise:\", (labels == -1).sum())\nprint(\"core:\", len(db.core_sample_indices_))"
+    },
+    "`labels` mein -1 ko group mat ginna, isliye `set` se usko hataya hai. `metric` se doori ka tareeka badal sakte ho. Naksha ke latitude aur longitude ke liye `haversine` hota hai, par uske liye values radians mein deni padti hain."
+   ]
+  },
+  {
+   "title": "Kab achha, kab nahi",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "",
+       "DBSCAN",
+       "K-Means"
+      ],
+      "rows": [
+       [
+        "K chahiye?",
+        "nahi",
+        "haan"
+       ],
+       [
+        "jhund ka aakaar",
+        "koi bhi",
+        "gol"
+       ],
+       [
+        "outlier",
+        "-1 bata deta hai",
+        "group mein daal deta hai"
+       ],
+       [
+        "alag-alag ghanapan",
+        "mushkil",
+        "kuch had tak theek"
+       ],
+       [
+        "naye point ka predict",
+        "nahi",
+        "haan"
+       ]
+      ]
+     }
+    },
+    "Sheher mein dukaanein 50 metre par hain aur gaon mein 2 km par. Ek hi eps dono ke liye sahi nahi ho sakta: chhota rakho toh gaon noise, bada rakho toh poora sheher ek group. HDBSCAN isi dikkat ka ilaaj hai, woh aage ke lesson mein hai.",
+    "Columns bahut zyada hon tab bhi DBSCAN phasta hai, kyunki wahan sab points ek doosre se lagbhag barabar door lagne lagte hain. Aise mein pehle PCA se columns kam karke dekho."
+   ]
+  },
+  {
+   "title": "Galti aur interview",
+   "blocks": [
+    {
+     "mistake": "DBSCAN ko bina setting wala model samajhna. K nahi dena padta, par `eps` aur `min_samples` dene padte hain. Default `eps=0.5` har data par sahi nahi hota. Scale karo, phir k-distance graph se chuno."
+    },
+    {
+     "asked": [
+      "Explain core, border and noise points in DBSCAN.",
+      "Core point ke eps radius mein kam se kam `min_samples` points hote hain, khud ko mila kar. Border point khud core nahi hota, par kisi core point ke eps ke andar hota hai, isliye cluster mein aata hai. Noise point dono nahi hota aur uska label -1 hota hai. Cluster sirf core points ke zariye badhta hai."
+     ]
+    },
+    {
+     "asked": [
+      "When would you choose DBSCAN over K-Means?",
+      "Jab clusters ki shape gol na ho, clusters ki ginti pata na ho, ya outliers alag nikaalne hon. K-Means har point ko kisi cluster mein daalta hai, DBSCAN noise alag karta hai. Agar clusters ki density bahut alag ho, ya features bahut zyada hon, toh DBSCAN mushkil mein padta hai. Naye points par predict karna ho toh K-Means aasaan hai."
+     ]
+    },
+    {
+     "asked": [
+      "What happens if eps is too small or too large?",
+      "Eps bahut chhota ho toh zyadatar points ke paas kaafi neighbours nahi hote. Unhe noise label milta hai ya clusters tukdon mein toot-te hain. Eps bahut bada ho toh alag clusters jud kar ek ban jaate hain. Sahi value ke liye k-distance plot ka knee dekhte hain."
+     ]
+    }
+   ]
+  }
+ ]
+}

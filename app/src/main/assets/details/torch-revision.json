@@ -1,0 +1,232 @@
+{
+ "parts": [
+  {
+   "title": "Is page ko kaise use karo",
+   "blocks": [
+    "Yeh poore track ka dohraav hai. Har hissa padhne se pehle ruko aur khud bol kar jawab do, phir milao. Interview mein chaar cheezein bolo: ek line ki definition, kyun chahiye, ek chhota example, aur ek aam galti. Ratta pakda jaata hai, \"kyun\" ka jawab nahi."
+   ]
+  },
+  {
+   "title": "Neev: tensor, autograd, training loop",
+   "blocks": [
+    "Tensor numbers ki table hai, jo GPU par chal sakti hai aur apna gradient rakh sakti hai. Autograd har hisaab ka naksha banata hai. `loss.backward()` us naksha par ulta chalkar har weight ko batata hai ki use thoda badhane par loss kitna badlega.",
+    {
+     "formula": "w_naya = w - lr x dL/dw",
+     "where": [
+      [
+       "lr",
+       "kadam kitna bada"
+      ],
+      [
+       "dL/dw",
+       "gradient: loss ki dhalaan"
+      ]
+     ]
+    },
+    {
+     "example": "w = 2, loss = (3w - 9)^2 = 9\ndL/dw = 2 x (3w - 9) x 3 = -18\nlr = 0.01: w_naya = 2 - 0.01 x (-18) = 2.18\nNaya loss = (6.54 - 9)^2 = 6.05: kam hua"
+    },
+    {
+     "code": "import torch\nimport torch.nn as nn\ntorch.manual_seed(0)\nX, y = torch.randn(64, 4), torch.randint(0, 3, (64,))\nmodel = nn.Sequential(nn.Linear(4, 16), nn.ReLU(), nn.Linear(16, 3))\nopt = torch.optim.Adam(model.parameters(), lr=0.001)\nloss_fn = nn.CrossEntropyLoss()\n\nmodel.train()\nopt.zero_grad()                 # purane gradient saaf\nloss = loss_fn(model(X), y)     # andaza aur galti\nloss.backward()                 # gradient\nopt.step()                      # weights badlo"
+    },
+    "zero_grad kyun? PyTorch naye gradient ko purane mein JODTA hai. Saaf na karo toh har kadam pichhle saare kadam ka bojh lekar chalega."
+   ]
+  },
+  {
+   "title": "Output layer aur loss ki jodi",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "Kaam",
+       "Aakhri layer",
+       "Loss"
+      ],
+      "rows": [
+       [
+        "ek number (daam)",
+        "1 output",
+        "`MSELoss`"
+       ],
+       [
+        "haan ya na",
+        "1 output",
+        "`BCEWithLogitsLoss`"
+       ],
+       [
+        "10 mein se 1 class",
+        "10 outputs",
+        "`CrossEntropyLoss`"
+       ]
+      ]
+     }
+    },
+    "Aakhri do loss ke andar sigmoid ya softmax pehle se hai, isliye model se kachche score (logits) hi do.",
+    {
+     "example": "10 class hain aur model ne abhi kuch nahi seekha:\nhar class ki chance 0.1, loss = -log(0.1) = 2.30\n\nPehle kadam par loss 2.30 ke aas-paas na ho toh data ya model mein kuch gadbad hai."
+    }
+   ]
+  },
+  {
+   "title": "Shape aur parameters, ek jagah",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "Layer",
+       "Input shape",
+       "Parameters"
+      ],
+      "rows": [
+       [
+        "`Linear(a, b)`",
+        "(batch, a)",
+        "a x b + b"
+       ],
+       [
+        "`Conv2d(a, b, K)`",
+        "(batch, a, H, W)",
+        "(K x K x a + 1) x b"
+       ],
+       [
+        "`RNN(a, h)`",
+        "(batch, line, a)*",
+        "h x (a + h + 2)"
+       ],
+       [
+        "`LSTM(a, h)`",
+        "(batch, line, a)*",
+        "RNN ke 4 guna"
+       ],
+       [
+        "`GRU(a, h)`",
+        "(batch, line, a)*",
+        "RNN ke 3 guna"
+       ],
+       [
+        "`Embedding(v, d)`",
+        "(batch, line) ID",
+        "v x d"
+       ]
+      ]
+     }
+    },
+    "* yeh tab jab `batch_first=True` ho. Pooling, ReLU, Flatten aur Dropout mein koi parameter nahi.",
+    {
+     "example": "Linear(784, 128): 784 x 128 + 128 = 1,00,480\nConv2d(3, 16, 5): (5 x 5 x 3 + 1) x 16 = 1,216\nLSTM(10, 20): 4 x 20 x (10 + 20 + 2) = 2,560\nConv output, W = 32, K = 5, P = 2, S = 1: (32 - 5 + 4) / 1 + 1 = 32"
+    }
+   ]
+  },
+  {
+   "title": "Kaunsa network, kyun",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "Network",
+       "Data",
+       "Khaas baat",
+       "Kami"
+      ],
+      "rows": [
+       [
+        "Linear (MLP)",
+        "table",
+        "seedha, tez",
+        "photo mein weights bahut"
+       ],
+       [
+        "CNN",
+        "photo",
+        "ek filter har jagah",
+        "door ka rishta der se"
+       ],
+       [
+        "LSTM, GRU",
+        "chhoti line",
+        "gates wali yaad",
+        "ek-ek step, dheema"
+       ],
+       [
+        "Transformer",
+        "text, ab photo bhi",
+        "sab ek saath",
+        "data aur memory zyada"
+       ]
+      ]
+     }
+    },
+    "Kahani bhi yaad rakho, interviewer isi par chalta hai. Linear network photo mein pados kho deta tha, toh CNN aaya. Order nahi samajhta tha, toh RNN aaya. RNN lambi baat bhoolta tha, toh LSTM aur GRU aaye. Ek context vector chhota pada, toh attention juda. RNN parallel nahi chalta tha, toh Transformer ne use hata hi diya."
+   ]
+  },
+  {
+   "title": "Model seekh nahi raha? Is order mein dekho",
+   "blocks": [
+    {
+     "steps": [
+      "Sirf 5 examples lo aur loss 0 ke paas laane ki koshish karo. Na aaye toh code mein bug hai.",
+      "Shapes print karo. Labels aur photos ek hi order mein hain?",
+      "Input ek scale par hai? Pixels 0 se 1 mein?",
+      "lr badal kar dekho: 0.01, 0.001, 0.0001. Loss uchhle toh kam karo, hile hi nahi toh badhao.",
+      "Train achha par validation kharab? Overfitting: data badhao, augmentation, dropout, early stopping.",
+      "Train bhi kharab? Underfitting: bada model, ya zyada der training."
+     ]
+    },
+    {
+     "mistake": "Validation se pehle `model.eval()` na likhna. Dropout chalu rehta hai aur score har baar badalta hai. `torch.no_grad()` iski jagah nahi le sakta: woh gradient ka hisaab band karta hai, Dropout nahi. Dono lagao."
+    },
+    {
+     "mistake": "Softmax lagakar phir `CrossEntropyLoss` dena. Softmax do baar lagta hai, loss kaafi neeche ja hi nahi paata, aur seekhna dheema ho jaata hai. Koi error bhi nahi aata."
+    }
+   ]
+  },
+  {
+   "title": "Chhote par pakke sawaal",
+   "blocks": [
+    {
+     "points": [
+      "`view` aur `reshape`: view wahi memory dikhata hai aur kabhi error deta hai; reshape zaroorat par copy bana leta hai.",
+      "`cat` aur `stack`: do (3, 4) tensor cat se (6, 4) bante hain, stack se (2, 3, 4).",
+      "`detach()`: ek tensor ko naksha se kaat do. `no_grad()`: poore block mein naksha mat banao.",
+      "`state_dict()`: sirf weights save karo. Model ki class code mein rehti hai.",
+      "Batch, epoch: batch ek kadam ka data, epoch poora data ek baar. 1,000 rows, batch 50: 20 kadam ka ek epoch."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Interview: training",
+   "blocks": [
+    {
+     "asked": [
+      "What is the difference between model.eval() and torch.no_grad()?",
+      "model.eval() layers ka behaviour badalta hai: Dropout band ho jaata hai aur BatchNorm apne saved mean aur variance use karta hai. torch.no_grad() autograd ko computation graph banane se rokta hai, jisse memory aur time bachta hai. Dono alag kaam karte hain, isliye inference mein dono lagate hain. Training par lautte waqt model.train() likhna zaroori hai."
+     ]
+    },
+    {
+     "asked": [
+      "Why is ReLU preferred over sigmoid in hidden layers?",
+      "Sigmoid ki slope zyada se zyada 0.25 hoti hai, isliye kai layers mein gradients multiply hokar bahut chhote ho jaate hain. ReLU ki slope positive inputs par 1 hai, toh gradient aasaani se peeche jaata hai. ReLU compute karna bhi sasta hai. Iska ek nuksaan dead ReLU hai, jahan neuron hamesha 0 deta hai; LeakyReLU usme madad karta hai."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Interview: architectures",
+   "blocks": [
+    {
+     "asked": [
+      "How would you choose between a CNN, an LSTM and a Transformer?",
+      "Pehle data dekhna chahiye. Images ke liye CNN ya pretrained Vision Transformer achha start hai. Chhoti sequences ya sensor data par, khaaskar jab device chhota ho, LSTM ya GRU kaafi ho sakta hai. Text ke liye zyadatar pretrained Transformer hi lete hain. Kam data ho toh transfer learning karo. Hamesha ek simple baseline se compare karke hi bada model chuno."
+     ]
+    },
+    {
+     "asked": [
+      "How do you detect and reduce overfitting?",
+      "Training loss girta rahe aur validation loss badhne lage, toh overfitting ho rahi hai. Ise kam karne ke liye zyada data, data augmentation, dropout, weight decay ya chhota model use karte hain. Early stopping mein best validation score wala checkpoint rakhte hain. Transfer learning bhi madad karta hai kyunki seekhne wale parameters kam ho jaate hain. Final score alag test set par dete hain."
+     ]
+    }
+   ]
+  }
+ ]
+}

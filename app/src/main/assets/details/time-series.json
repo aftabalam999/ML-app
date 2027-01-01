@@ -1,0 +1,181 @@
+{
+ "parts": [
+  {
+   "title": "Time series alag kyun hai",
+   "blocks": [
+    "Halwai har mahine ki sale likhta hai. Ghar ki keemat wale data mein rows ko upar-neeche kar do toh kuch nahi bigadta. Yahan kram hi sab kuch hai: November ki sale October ke baad aati hai aur usse judi hoti hai. Jo data time ke kram mein ho, jaise roz ka tapmaan, bijli ki khapat ya share ka daam, woh time series hai. Aage ki value batane ko forecasting kehte hain.",
+    "Aam model maanta hai ki har row apne aap mein alag hai. Time series mein kal ka asar aaj par hota hai. Yeh mushkil bhi hai aur mauka bhi: purani values hi sabse kaam ke features ban jaati hain."
+   ]
+  },
+  {
+   "title": "Ek line mein teen cheezein",
+   "blocks": [
+    {
+     "points": [
+      "Trend: lambe time ka rukh. Hamari sale har saal upar jaati hai.",
+      "Season: tay time par lautne wali lehar, jaise har tyohaar par uchhaal. Roz, hafte ya saal ki bhi ho sakti hai.",
+      "Shor: jo bach gaya, jiska pattern nahi hai."
+     ]
+    },
+    {
+     "formula": "sale = trend + season + shor",
+     "where": [
+      [
+       "trend",
+       "har mahine 2 hazaar badhna"
+      ],
+      [
+       "season",
+       "12 mahine mein ek poori lehar, 25 hazaar upar aur neeche"
+      ],
+      [
+       "shor",
+       "kabhi plus, kabhi minus"
+      ]
+     ]
+    },
+    {
+     "example": "Har saal ki average sale (hazaar rupaye):\n112.4, 135.1, 158.6, 180.4, 207.2, 230.2\nHar saal average 23.6 badhi.\nHumne 2 har mahine daala tha: 2 * 12 = 24. Trend pakda gaya!"
+    },
+    "Saal ka average lene se season gayab ho jaata hai, kyunki uska upar aur neeche wala hissa kat jaata hai. Kabhi lehar sale ke saath badi hoti jaati hai, jaise har Diwali par 20% zyada. Tab jodne ki jagah guna wala formula lagta hai: trend * season * shor."
+   ]
+  },
+  {
+   "title": "Kitna peechhe dekhein",
+   "blocks": [
+    "Lag matlab kitne kadam peechhe. Lag 1 pichhla mahina hai, lag 12 pichhle saal ka yahi mahina. Kaunsa lag kaam ka hai, yeh autocorrelation batata hai: series ko khud ke purane roop ke saath rakho aur correlation nikaalo.",
+    {
+     "table": {
+      "headers": [
+       "Lag",
+       "Seedhi sale",
+       "Mahine ka badlaav"
+      ],
+      "rows": [
+       [
+        "1",
+        "0.97",
+        "0.38"
+       ],
+       [
+        "6",
+        "0.60",
+        "-0.64"
+       ],
+       [
+        "12",
+        "0.98",
+        "0.62"
+       ]
+      ]
+     }
+    },
+    "Doosre column mein sab bada hai, kyunki trend sab ko upar le ja raha hai. Isliye trend hatakar bhi dekhte hain: har mahine mein se pichhla mahina ghatao. Ise differencing kehte hain. Ab lehar saaf dikhti hai: 6 mahine par ulta, 12 par wapas saath. Yeh saal wale season ki nishaani hai.",
+    "Trend aur season hat jaane ke baad average aur utaar-chadhaav time ke saath ek jaisa rahe, toh series ko stationary kehte hain. ARIMA jaise purane forecasting models ko lagbhag aisi hi series chahiye."
+   ]
+  },
+  {
+   "title": "Lag se supervised data",
+   "blocks": [
+    "Ab chaal yeh hai: purani sale ko columns bana do. Phir har row mein features aur label dono aa jaate hain, aur koi bhi regression model chal jaata hai. Shuru ke 12 mahine chhodne padte hain, kyunki unke liye pichhla saal hai hi nahi. 72 mein se 60 rows bachti hain.",
+    {
+     "example": "Lesson ke model ne seekha:\nandaza = 0.172 * pichhla mahina + 0.835 * pichhla saal + 18.9\n\nMahina 61: pichhla mahina 229, pichhle saal yahi 200\n0.172 * 229 = 39.3\n0.835 * 200 = 167.1\nTotal = 39.3 + 167.1 + 18.9 = 225.3\nAsli 220 thi. Galti 5.3 hazaar."
+    },
+    "Aur features bhi ban sakte hain: pichhle 3 mahine ka average, mahine ka naam, tyohaar hai ya nahi, chhutti kitni hain. Har feature par ek hi sawaal poochho: jis din andaza lagana hai, us din yeh pata hoga? Tyohaar ki date pehle se pata hoti hai. Us mahine ka mausam nahi."
+   ]
+  },
+  {
+   "title": "Code mein",
+   "blocks": [
+    {
+     "code": "import numpy as np\nimport pandas as pd\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error\n\nrng = np.random.default_rng(1)\nt = np.arange(72)\nshor = rng.normal(scale=6, size=72)\nsale = (100 + 2 * t + shor\n        + 25 * np.sin(2 * np.pi * (t - 6) / 12)).round()\n\ndf = pd.DataFrame({\"sale\": sale})\ndf[\"lag1\"] = df[\"sale\"].shift(1)\ndf[\"lag12\"] = df[\"sale\"].shift(12)\n# pehle shift, phir average: aaj ki sale andar na aaye\ndf[\"avg3\"] = df[\"sale\"].shift(1).rolling(3).mean()\ndf = df.dropna()\n\ncols = [\"lag1\", \"lag12\"]\ntrain, test = df.iloc[:-12], df.iloc[-12:]\nmodel = LinearRegression().fit(train[cols], train[\"sale\"])\nguess = model.predict(test[cols])\nprint(round(mean_absolute_error(test[\"sale\"], guess), 1))"
+    },
+    "`shift(1)` poore column ko ek row neeche khiska deta hai, isliye har row ke saamne pichhla mahina aa jaata hai. `rolling(3).mean()` teen rows ka average leta hai. Jawab 5.8 aata hai, wahi jo lesson mein tha. `avg3` ko `cols` mein jod kar khud dekho ki galti ghatti hai ya nahi."
+   ]
+  },
+  {
+   "title": "Jaanch aur aalsi andaze",
+   "blocks": [
+    "Data ko phent kar baantoge toh model December dekhkar November batayega. Isliye pehle ke mahine train mein, baad ke test mein. Ek se zyada baar jaanchna ho toh `TimeSeriesSplit(5)` lo. Humari 60 rows par train 10, 20, 30, 40, 50 rows ka hota hai aur har baar agli 10 rows test banti hain.",
+    {
+     "table": {
+      "headers": [
+       "Andaza",
+       "MAE, aakhri 12 mahine"
+      ],
+      "rows": [
+       [
+        "Pichhle saal yahi mahina",
+        "23.1"
+       ],
+       [
+        "Pichhla mahina",
+        "11.0"
+       ],
+       [
+        "Pichhla saal + saal bhar ki badhat",
+        "7.1"
+       ],
+       [
+        "Lag wala linear model",
+        "5.8"
+       ]
+      ]
+     }
+    },
+    "Teesri line par gaur karo: pichhle do saal ke average ka farq 26.75 tha, bas wahi jod diya, aur bina model ke 7.1 aa gaya. Model ki asli jeet 23 se nahi, 7.1 se naapo.",
+    "Random forest yahan 11.4 par atak gaya. Tree apne pattern mein train ki values ka average bolta hai, isliye train ki sabse badi sale, 239, se upar jaa hi nahi sakta. Test mein sale 269 tak gayi. Trend ho toh pehle trend hatao ya badlaav ka andaza lagao."
+   ]
+  },
+  {
+   "title": "Kai mahine aage",
+   "blocks": [
+    "Agle mahine ka andaza lagana aasaan hai, kyunki pichhla mahina haath mein hai. 3 mahine aage ke liye lag 1 abhi aaya hi nahi. Do raaste hain.",
+    {
+     "points": [
+      "Recursive: agle mahine ka andaza nikaalo, usko hi lag bana kar uske agle ka nikaalo, aur aage badhte jao. Galti aage judti jaa sakti hai.",
+      "Direct: har doori ke liye alag model, jaise ek model seedha 3 mahine aage ka bataye."
+     ]
+    },
+    {
+     "example": "Recursive se ek saath 12 mahine aage:\nMAE 5.7, ek-ek mahine wale 5.8 jaisa hi!\nKyun? Model ka zyada wazan lag 12 par hai,\naur 12 mahine tak pichhle saal ki asli sale paas hai.\n13th mahine se lag 12 khud bhi andaza ban jaata hai."
+    },
+    "Isliye jitna door jao, utna kam pakka bolo. Ek number ki jagah range do, jaise \"220 se 235 hazaar\". Nayi dukaan khul jaaye ya lockdown lag jaaye, toh purana pattern kaam nahi aata. Har mahine naya data jodo aur dobara train karo."
+   ]
+  },
+  {
+   "title": "Galtiyan",
+   "blocks": [
+    {
+     "mistake": "`rolling(3).mean()` bina `shift(1)` ke lagana. Us average mein aaj ki sale bhi hoti hai, yaani jawab ka ek tihaai hissa feature mein chala gaya. Test score kamaal ka dikhega aur asli mahine mein model fail hoga."
+    },
+    {
+     "mistake": "Sirf MAE batana, baseline nahi. \"Galti 5.8 hazaar\" sunkar koi nahi bata sakta ki model achha hai. \"Aasaan andaza 7.1, model 5.8\" bolo toh baat samajh aati hai."
+    }
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "Why can't we use a random train-test split for time series?",
+      "Random split mein future ki rows training mein aa jaati hain aur model past ko predict karta hai. Yeh data leakage hai, isliye score asli se behtar dikhta hai. Real life mein humare paas sirf past hota hai. Isliye chronological split ya `TimeSeriesSplit` lete hain, jahan test hamesha train ke baad aata hai."
+     ]
+    },
+    {
+     "asked": [
+      "What are trend, seasonality and noise?",
+      "Trend long-term direction hai, jaise har saal sale badhna. Seasonality fixed period par repeat hone wala pattern hai, jaise har saal Diwali par uchhaal. Noise woh random hissa hai jo dono hatane ke baad bachta hai. Additive model mein teeno jodte hain. Season ka size trend ke saath badhe toh multiplicative model lete hain."
+     ]
+    },
+    {
+     "asked": [
+      "What is a good baseline for forecasting?",
+      "Naive forecast, yaani last value ko hi agla andaza maanna, aur seasonal naive, yaani pichhle season ki same value. Trend ho toh seasonal naive mein average growth jod sakte hain. Koi bhi model tabhi rakhna chahiye jab woh same test period par in baselines se kam error de. Kai baar simple baseline ko harana sach mein mushkil hota hai."
+     ]
+    }
+   ]
+  }
+ ]
+}

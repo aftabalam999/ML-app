@@ -1,0 +1,192 @@
+{
+ "parts": [
+  {
+   "title": "Seedhi line kab haar jaati hai",
+   "blocks": [
+    "Gaadi ki speed double karo toh rukne ki doori double nahi hoti, usse kahin zyada badhti hai. Lesson ke data mein 20 km/h par 8 metre lagte hain aur 40 km/h par 26 metre. Seedhi line maanti hai ki har 10 km/h par doori barabar badhegi, isliye woh is data ko pakad hi nahi sakti.",
+    "Galti pakadne ka sabse achha tareeka residuals dekhna hai, yaani asli minus andaza. Achhe model ke residuals idhar-udhar bikhre hote hain. Unmein saaf pattern dikhe, toh model ki shape galat hai.",
+    {
+     "example": "Speed 10 se 80 tak, seedhi line ke residuals:\n9.8, 1.4, -4.0, -7.4, -6.8, -4.3, 1.3, 9.9\n\nKinaron par plus, beech mein minus: yeh katori ki shape hai.\n10 km/h par line -6.8 metre bolti hai. Doori minus mein hoti hi nahi."
+    },
+    "Ajeeb baat yeh hai ki is line ka R2 0.958 hai, jo sunne mein badhiya lagta hai. Isliye sirf score mat dekho, graph aur residuals bhi dekho."
+   ]
+  },
+  {
+   "title": "Idea: naya column banao",
+   "blocks": [
+    "Polynomial regression koi naya model nahi hai. Hum purane feature se naye columns banate hain, jaise speed ka square, aur phir wahi linear regression chala dete hain. Model ko lagta hai ki uske paas do features hain: speed aur speed ka square. Graph mein speed ke saamne dekho toh line mudi hui dikhti hai.",
+    {
+     "formula": "andaza = a + b*x + c*x^2",
+     "where": [
+      [
+       "a",
+       "intercept, yaani shuruaat"
+      ],
+      [
+       "b",
+       "seedhe hisse ka number"
+      ],
+      [
+       "c",
+       "modne wale hisse ka number. 0 ho toh line seedhi"
+      ],
+      [
+       "x^2",
+       "x guna x"
+      ]
+     ]
+    },
+    "Ise phir bhi \"linear\" isliye kehte hain ki a, b aur c formula mein seedhe guna hokar judte hain. Linear shabd in numbers ke baare mein hai, x ke baare mein nahi. Isi wajah se least squares ka wahi hisaab yahan bhi chal jaata hai.",
+    "Rukne ki doori mein square ka aana samajh bhi aata hai. Driver ke brake dabane tak gaadi speed ke hisaab se seedhi aage jaati hai, aur brake lagne ke baad ki doori speed ke square ke saath badhti hai. Jab pata ho ki cheez aisi kyun hai, toh feature chunna aasaan ho jaata hai."
+   ]
+  },
+  {
+   "title": "Haath se ek andaza",
+   "blocks": [
+    {
+     "example": "Model ne seekha: a = 0.911, b = 0.0720, c = 0.01411\nSpeed 40 par:\na = 0.911\nb * 40 = 2.88\nc * 1600 = 22.57\nTotal = 26.4 metre. Asli 26 tha.\n\n10 km/h par: 0.911 + 0.720 + 1.411 = 3.04. Asli 3 tha."
+    },
+    "Dekho, speed 40 par 26.4 mein se 22.57 sirf square wale hisse se aaya. Chhoti speed par square chhota hota hai, isliye wahan curve lagbhag seedha lagta hai. Speed badhte hi wahi hissa sab par bhaari pad jaata hai."
+   ]
+  },
+  {
+   "title": "Degree kaise chunein",
+   "blocks": [
+    "Degree matlab sabse badi power. Degree 1 seedhi line hai, degree 2 mein ek mod aata hai, degree 3 mein zyada se zyada do. Degree jitna badhega, train data par curve utna hi chipkega. Isliye train ka R2 dekhkar degree kabhi mat chuno: woh badhta hi rahega.",
+    "Chunne ke liye cross-validation karo. Humare paas sirf 8 dots hain, isliye har baar 1 dot chhupao, 7 se seekho aur chhupe dot par galti dekho. Phir 8 galtiyon ka average lo.",
+    {
+     "table": {
+      "headers": [
+       "Degree",
+       "Train R2",
+       "Chhupe dot par galti",
+       "120 km/h par"
+      ],
+      "rows": [
+       [
+        "1",
+        "0.9576",
+        "8.01 m",
+        "140.8 m"
+       ],
+       [
+        "2",
+        "0.99997",
+        "0.19 m",
+        "212.7 m"
+       ],
+       [
+        "3",
+        "0.99997",
+        "0.21 m",
+        "213.6 m"
+       ],
+       [
+        "5",
+        "0.99997",
+        "1.06 m",
+        "250.3 m"
+       ],
+       [
+        "6",
+        "0.99998",
+        "7.62 m",
+        "509.6 m"
+       ]
+      ]
+     }
+    },
+    "Degree 6 ka train score sabse upar hai, par chhupe dot par uski galti lagbhag seedhi line jitni hai. 120 km/h par toh woh aadha kilometre bol raha hai. Degree 2 sabse kam galti karta hai aur sabse seedha bhi hai, isliye wahi chuno. Do degrees lagbhag barabar hon, toh chhoti wali lo."
+   ]
+  },
+  {
+   "title": "Code mein",
+   "blocks": [
+    {
+     "code": "import numpy as np\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import (PolynomialFeatures,\n                                   StandardScaler)\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import (LeaveOneOut,\n                                     cross_val_score)\n\nX = np.arange(10, 90, 10).reshape(-1, 1)\ny = [3, 8, 16, 26, 40, 56, 75, 97]\n\nfor degree in [1, 2, 3]:\n    model = make_pipeline(\n        PolynomialFeatures(degree, include_bias=False),\n        StandardScaler(),\n        LinearRegression())\n    s = cross_val_score(model, X, y, cv=LeaveOneOut(),\n                        scoring=\"neg_mean_absolute_error\")\n    print(degree, round(-s.mean(), 2))  # 8.01, 0.19, 0.21"
+    },
+    {
+     "points": [
+      "`degree`: sabse badi power. 2 doge toh x aur x^2 dono banenge.",
+      "`include_bias=False`: 1 se bhara extra column mat banao, kyunki `LinearRegression` intercept khud seekhta hai.",
+      "`StandardScaler`: 80 ka cube 5,12,000 hota hai. Scaling se sab columns ek jaisi range mein aate hain aur hisaab bigadta nahi.",
+      "`make_pipeline`: naye data par bhi wahi square aur wahi scaling apne aap lagti hai."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kai features hon toh",
+   "blocks": [
+    "Do features a aur b par degree 2 lagao toh a, b, a^2, a*b aur b^2 bante hain. a*b wale column ko interaction kehte hain. Example: khet mein khaad ka fayda tabhi hai jab paani bhi mile. Alag-alag dono ka asar kam hai, saath mein zyada, aur yeh baat sirf guna wala column pakad sakta hai.",
+    {
+     "table": {
+      "headers": [
+       "Features",
+       "Degree 2 par columns",
+       "Degree 3 par"
+      ],
+      "rows": [
+       [
+        "1",
+        "2",
+        "3"
+       ],
+       [
+        "3",
+        "9",
+        "19"
+       ],
+       [
+        "10",
+        "65",
+        "285"
+       ]
+      ]
+     }
+    },
+    "Columns bahut tezi se badhte hain. 10 features aur degree 3 par 285 columns ban gaye, toh kuch sau rows par model aaram se rat lega. Aise mein degree 2 par ruko aur ridge ya lasso saath lagao, ya tree wale model dekho jo mod khud pakad lete hain.",
+    {
+     "points": [
+      "Lo jab: graph mein saaf ek-do mod ho, features kam hon, aur tumhe seedha formula chahiye.",
+      "Mat lo jab: data ke bahar ka andaza chahiye, features bahut hon, ya graph mein bahut saare mod hon."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Galtiyan",
+   "blocks": [
+    {
+     "mistake": "Naye x ko seedha `predict` mein de dena. Model ne x ke saath uska square bhi dekha tha, isliye naye x par bhi pehle `poly.transform` chalana padta hai. Yahan `fit_transform` nahi, sirf `transform` aata hai. Pipeline banao toh yeh galti ho hi nahi sakti."
+    },
+    {
+     "mistake": "Data ke bahar curve par bharosa karna. Seedhi line bahar jaakar dheere bigadti hai, par badi degree wala curve ekdum upar ya neeche bhaag jaata hai. Upar ki table mein 120 km/h wala column yahi dikhata hai: 80 tak ke data se 213 bhi aaya aur 510 bhi."
+    }
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "Why is polynomial regression still called a linear model?",
+      "Kyunki model apne coefficients mein linear hai. y = a + b*x + c*x^2 mein a, b aur c sirf guna hokar judte hain; x^2 ko hum bas ek naya feature maan lete hain. Isliye ordinary least squares waise ka waisa chal jaata hai. Curve humein x ke against plot karne par dikhta hai, lekin x aur x^2 ke space mein woh ek plane hai."
+     ]
+    },
+    {
+     "asked": [
+      "How do you choose the degree of the polynomial?",
+      "Training score se nahi, kyunki woh degree ke saath badhta hi jaata hai. Alag-alag degrees par cross-validation chalate hain aur sabse kam validation error wali degree lete hain. Do degrees kareeb hon toh simpler degree better hai. Residual plot bhi dekhna chahiye: usmein pattern bacha ho toh degree kam hai."
+     ]
+    },
+    {
+     "asked": [
+      "What are the risks of a high degree polynomial?",
+      "High degree curve noise ko bhi follow karne lagta hai, yaani overfitting: low bias aur high variance. Data ki range ke bahar uski predictions bahut tezi se bhaagti hain. Multiple features hon toh columns ki ginti bhi explode karti hai. Isse bachne ke liye low degree, zyada data ya ridge jaisi regularization lagate hain."
+     ]
+    }
+   ]
+  }
+ ]
+}

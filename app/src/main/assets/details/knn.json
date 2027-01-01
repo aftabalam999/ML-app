@@ -1,0 +1,175 @@
+{
+ "parts": [
+  {
+   "title": "Idea: paas walon se poocho",
+   "blocks": [
+    "Naye sheher mein achha dhaba dhoondna ho toh tum paas ke 3-4 logon se poochhte ho, aur jo naam zyada log lein wahan chale jaate ho. K-Nearest Neighbours yaani KNN bhi yahi karta hai. Nayi cheez aayi toh purane data mein uske sabse paas ke K examples dhoondho, aur jo group unmein zyada ho wahi jawab do.",
+    "Iske peeche ek hi baat maani gayi hai: jo cheezein features mein milti-julti hain, unka jawab bhi aksar milta-julta hota hai. Jahan yeh baat sach hai wahan KNN achha chalta hai.",
+    "Yeh supervised model hai, kyunki purane examples ke jawab pehle se pata hone chahiye. K-means se isko mat milana: woh bina jawab wale data mein khud groups banata hai."
+   ]
+  },
+  {
+   "title": "Kadam dar kadam",
+   "blocks": [
+    {
+     "steps": [
+      "K chuno, jaise 3 ya 5.",
+      "Naye point se har purane example ki doori naapo.",
+      "Doori ke hisaab se sabko chhote se bade lagao.",
+      "Sabse paas ke K examples lo.",
+      "Classification mein vote karao: jo group zyada, wahi jawab. Regression mein unke numbers ka average lo."
+     ]
+    },
+    {
+     "example": "Regression: tumhare ghar jaise 3 ghar ka kiraya 8000, 9000 aur 10000 hai.\nAndaza = (8000 + 9000 + 10000) / 3 = 9000"
+    },
+    "`fit` ke waqt KNN kuch nahi seekhta, bas data rakh leta hai. Saari mehnat `predict` ke waqt hoti hai, isliye isko lazy learner kehte hain. Exam se pehle kuch na padho aur har question par poori kitaab palto, kuch waisa hi."
+   ]
+  },
+  {
+   "title": "Doori kaise naapte hain",
+   "blocks": [
+    {
+     "formula": "Euclidean = sqrt((a1-b1)^2 + (a2-b2)^2 + ...)\nManhattan = |a1-b1| + |a2-b2| + ...",
+     "where": [
+      [
+       "a1, a2",
+       "naye point ke features"
+      ],
+      [
+       "b1, b2",
+       "purane example ke features"
+      ],
+      [
+       "| |",
+       "farq ko plus mein lo"
+      ]
+     ]
+    },
+    "Euclidean seedhi doori hai, jaise chidiya udti hai. Manhattan gali-gali chal kar jaane wali doori hai. Euclidean mein farq ka square hota hai, isliye kisi ek feature ka bada farq poori doori par haavi ho jaata hai. Manhattan mein uska asar thoda kam rehta hai.",
+    {
+     "example": "Naya phal: 135 gram, khurdurapan 5. Purana seb: 140 gram, khurdurapan 1.\nEuclidean = sqrt(5^2 + 4^2) = sqrt(41) = 6.4\nManhattan = 5 + 4 = 9"
+    }
+   ]
+  },
+  {
+   "title": "Scaling na ho toh jawab badal jaata hai",
+   "blocks": [
+    "Is lesson mein wazan 110 se 170 tak jaata hai, aur khurdurapan sirf 1 se 9 tak. Seedhe numbers se doori naapo toh 20 gram ka farq, khurdurapan ke 5 ke farq se kahin bada gina jaata hai. Scaling har feature ko ek jaise naap par le aati hai.",
+    {
+     "formula": "z = (x - mean) / std",
+     "where": [
+      [
+       "mean",
+       "train data mein us feature ka average"
+      ],
+      [
+       "std",
+       "us feature ka aam failaav"
+      ]
+     ]
+    },
+    {
+     "example": "Naya phal: 155 gram, khurdurapan 6. K = 3.\nBina scaling: santra (5.83), seb (6.4), seb (6.4). Jawab seb\nScaling ke baad: santra (1.13), santra (1.13), seb (1.39). Jawab santra\nPhal wahi, K wahi, bas naap badla aur jawab palat gaya."
+    },
+    "Yeh isliye zaroori hai ki KNN ke paas doori ke siwa kuch hai hi nahi. Tree jaise model ek baar mein ek hi feature dekhte hain, isliye unhe scaling nahi chahiye."
+   ]
+  },
+  {
+   "title": "K kitna rakhein",
+   "blocks": [
+    "K ek hyperparameter hai, yaani woh setting jo tum training se pehle chunte ho. K badalne se usi data par jawab palat sakta hai: upar wala phal K = 1 par santra hai aur K = 3 par seb.",
+    {
+     "table": {
+      "headers": [
+       "K",
+       "kya hota hai",
+       "khatra"
+      ],
+      "rows": [
+       [
+        "bahut chhota",
+        "ek-do padosi hi tay karte hain",
+        "shor bhi seekh leta hai: overfitting"
+       ],
+       [
+        "beech ka",
+        "kuch padosi ka vote",
+        "aksar theek"
+       ],
+       [
+        "bahut bada",
+        "door wale bhi vote dete hain",
+        "pattern dhul jaata hai: underfitting"
+       ]
+      ]
+     }
+    },
+    {
+     "points": [
+      "2 groups hon toh odd K rakho, taaki vote barabar na ho. 3 ya zyada groups mein odd K ke saath bhi tie ho sakta hai, jaise 1-1-1.",
+      "Sahi K andaze se nahi, cross-validation se chuno: train data ke alag-alag hisson par 1, 3, 5, 7... sab aazmao aur jiska average score achha ho woh lo."
+     ]
+    },
+    {
+     "mistake": "K ko test data par score dekh kar chunna. Phir test ka score asli se achha dikhta hai, kyunki tumne usi paper par tayyari kar li. K train ke andar chuno, test ek hi baar aakhir mein."
+    }
+   ]
+  },
+  {
+   "title": "Code mein",
+   "blocks": [
+    {
+     "code": "from sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.model_selection import GridSearchCV\n\npipe = make_pipeline(StandardScaler(), KNeighborsClassifier())\nks = {\"kneighborsclassifier__n_neighbors\": [1, 3, 5, 7, 9]}\nsearch = GridSearchCV(pipe, ks, cv=5)\nsearch.fit(X_train, y_train)   # har K ko 5 baar jaancha\nprint(search.best_params_)\nprint(search.score(X_test, y_test))"
+    },
+    {
+     "points": [
+      "`n_neighbors`: yahi K hai, default 5.",
+      "`weights=\"distance\"`: paas wale padosi ka vote zyada bhaari. Default `\"uniform\"` mein sabka vote barabar hai.",
+      "`metric`: doori ka tareeka, jaise `\"euclidean\"` ya `\"manhattan\"`.",
+      "`KNeighborsRegressor`: jab jawab number ho."
+     ]
+    },
+    "Pipeline ka fayda yeh hai ki scaler sirf train se mean aur std seekhta hai. Test par `fit_transform` lagaoge toh test apne alag naap par chala jaayega, isliye wahan sirf `transform` hota hai. Pipeline yeh khud sambhal leti hai."
+   ]
+  },
+  {
+   "title": "Kab use karein, kab nahi",
+   "blocks": [
+    {
+     "points": [
+      "Achha: data chhota ya beech ka ho, features kam hon, aur groups ki had tedhi-medhi ho. Naya data jodna bhi aasaan hai, bas list mein daal do.",
+      "Data bahut bada: har jawab ke liye bahut doori naapni padti hai, isliye jawab dheema aata hai aur memory bhi lagti hai.",
+      "Features bahut zyada: tab sab points ek doosre se lagbhag barabar door lagne lagte hain. Ise curse of dimensionality kehte hain.",
+      "Ek group bahut bada: 90 seb aur 10 santre hon toh padosiyon mein seb hi zyada milenge.",
+      "Ajeeb examples yaani outliers: unke paas gira naya point galat jawab pa sakta hai, khaas kar K chhota ho toh."
+     ]
+    },
+    "Logistic regression se farq yeh hai ki woh data se ek chhota formula bana kar data bhool sakta hai. KNN ko hamesha poora data saath rakhna padta hai."
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "Why is KNN called a lazy learner?",
+      "Kyunki training ke waqt woh koi weights ya rules nahi seekhta, bas training data store karta hai. Distance nikaalna aur vote lena prediction ke waqt hota hai. Isliye training tez hai par prediction bade data par slow hoti hai. Logistic regression iska ulta hai: wahan training mein mehnat hai aur prediction turant."
+     ]
+    },
+    {
+     "asked": [
+      "How do you choose K, and what happens if it is too small or too large?",
+      "K ko cross-validation se chunte hain: kai values aazmakar jiska average validation score achha ho woh lete hain. Chhota K low bias aur high variance deta hai, yaani noise par bhi chal padta hai. Bada K high bias deta hai, aur K poore data jitna ho jaaye toh hamesha majority class hi jawab hoti hai. Binary classification mein odd K tie se bachata hai."
+     ]
+    },
+    {
+     "asked": [
+      "Why is feature scaling essential for KNN?",
+      "KNN ka faisla distance par tika hai. Ek feature hazaaron mein ho, jaise salary, aur doosra 20 se 60 mein, jaise age, toh distance lagbhag poori salary se hi banegi. StandardScaler ya MinMaxScaler se dono ek jaise naap par aate hain. Scaler ko train par fit karke test par sirf transform karte hain, warna data leakage hota hai."
+     ]
+    }
+   ]
+  }
+ ]
+}

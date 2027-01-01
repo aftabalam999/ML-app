@@ -1,0 +1,219 @@
+{
+ "parts": [
+  {
+   "title": "Text ko number kyun banana padta hai",
+   "blocks": [
+    "Logistic regression ho ya Naive Bayes, model ke andar sirf numbers ka hisaab hota hai. 'chai' ko 0.5 se multiply nahi kar sakte. Isliye pehle har message ko numbers ki ek list yaani vector banate hain. Is kaam ko vectorization ya feature extraction kehte hain.",
+    "4 shabd pehle samajh lo.",
+    {
+     "points": [
+      "Document: text ka ek tukda, jaise ek message ya review.",
+      "Corpus: saare documents mil kar.",
+      "Token: text ka ek tukda, yahan ek shabd.",
+      "Vocabulary: corpus ke saare alag shabd. Har shabd ka ek column banta hai."
+     ]
+    },
+    "Neeche har tareeka inhi 3 documents par dekhenge. D1: chai garam hai. D2: chai thandi hai. D3: samosa garam garam hai. Vocabulary mein 5 shabd hain: chai, garam, hai, samosa, thandi."
+   ]
+  },
+  {
+   "title": "One-hot: har shabd ka apna switch",
+   "blocks": [
+    "One-hot mein har shabd ek vector hota hai jismein apni jagah 1 aur baaki sab 0. Document un vectors ki table ban jaata hai.",
+    {
+     "example": "chai = [1, 0, 0, 0, 0]\ngaram = [0, 1, 0, 0, 0]\nD1 mein 3 shabd: 3 x 5 ki table\nD3 mein 4 shabd: 4 x 5 ki table"
+    },
+    {
+     "points": [
+      "Size alag-alag hai, par model ko har row ek jaisi lambi chahiye.",
+      "Lagbhag sab 0 hai. Ise sparse kehte hain. 50,000 shabdon ki vocabulary mein ek shabd ke liye 49,999 zero.",
+      "Har 2 alag shabdon ki doori barabar hai, sqrt(2) = 1.41. Yaani chai aur kaafi utne hi door hain jitne chai aur bus."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bag of words: gin lo",
+   "blocks": [
+    "Shabdon ke alag vectors ki jagah poore document ka ek vector banao: har shabd kitni baar aaya. Ab har document 5 number ka hai, chahe 3 shabd ho ya 300.",
+    {
+     "example": "Kram: [chai, garam, hai, samosa, thandi]\nD1 = [1, 1, 1, 0, 0]\nD2 = [1, 0, 1, 0, 1]\nD3 = [0, 2, 1, 1, 0]"
+    },
+    "Naam thaila isliye ki kram kho jaata hai. Naya message 'coffee garam hai' aaye toh 'coffee' ka column hi nahi hai, isliye woh gayab ho jaata hai. Ise out-of-vocabulary yaani OOV kehte hain.",
+    "Ek dikkat aur hai: 'hai' har document mein hai aur kuch nahi batata, phir bhi usko 'samosa' jitna hi wazan mila."
+   ]
+  },
+  {
+   "title": "N-grams: thoda kram bachao",
+   "blocks": [
+    "N-gram matlab lagataar n shabd. 1 shabd unigram, 2 bigram, 3 trigram. Jodi ko bhi column bana do toh 'nahi' kiske saath aaya, yeh dikhne lagta hai.",
+    {
+     "example": "A: service bahut achhi hai\nB: service achhi nahi hai\nUnigram: 4 mein se 3 shabd same. Cosine similarity = 3/4 = 0.75\nBigram A: service bahut, bahut achhi, achhi hai\nBigram B: service achhi, achhi nahi, nahi hai\nEk bhi jodi same nahi. Similarity = 0"
+    },
+    "Cosine similarity batati hai ki 2 vectors ki disha kitni milti hai: 1 matlab bilkul same, 0 matlab kuch common nahi. Unigram ke liye tareef aur shikayat 75% same thi, bigram ne farq pakad liya.",
+    "Keemat yeh hai ki columns badhte jaate hain. Lesson ke 16 chhote messages mein unigram se 60 columns bante hain, (1, 2) se 120, aur (1, 3) se 166."
+   ]
+  },
+  {
+   "title": "TF-IDF: khaas shabd ko wazan",
+   "blocks": [
+    {
+     "formula": "TF = shabd kitni baar / document ke kul shabd\nIDF = ln(N / df)\nTF-IDF = TF * IDF",
+     "where": [
+      [
+       "N",
+       "kul documents"
+      ],
+      [
+       "df",
+       "kitne documents mein yeh shabd hai"
+      ],
+      [
+       "ln",
+       "natural log: bahut bade farq ko daba deta hai"
+      ]
+     ]
+    },
+    "TF poochhta hai: yahan kitna? IDF poochhta hai: baaki jagah kitna kam? Dono bade hon tabhi wazan bada hota hai. Har document mein milne wale shabd ka IDF ln(1) = 0 hai.",
+    {
+     "example": "D3 mein garam: TF = 2/4 = 0.5, IDF = ln(3/2) = 0.405\nTF-IDF = 0.5 x 0.405 = 0.203\nD3 mein samosa: TF = 1/4, IDF = ln(3/1) = 1.099\nTF-IDF = 0.25 x 1.099 = 0.275"
+    },
+    "'samosa' ek hi baar aaya, 'garam' 2 baar. Phir bhi 'samosa' ka wazan zyada hai, kyunki woh sirf isi document mein hai."
+   ]
+  },
+  {
+   "title": "scikit-learn ka formula alag hai",
+   "blocks": [
+    {
+     "formula": "TF = seedhi ginti\nIDF = ln((1 + N) / (1 + df)) + 1\nphir row ko uski lambai se divide karo",
+     "where": [
+      [
+       "1 +",
+       "df 0 ho toh bhi hisaab na toote"
+      ],
+      [
+       "+ 1 (ant mein)",
+       "aam shabd poora 0 na ho"
+      ],
+      [
+       "row ki lambai",
+       "sqrt(har number ke square ka jod); ise L2 normalization kehte hain"
+      ]
+     ]
+    },
+    {
+     "table": {
+      "headers": [
+       "D3 ka shabd",
+       "df",
+       "kitaab wala",
+       "scikit-learn"
+      ],
+      "rows": [
+       [
+        "garam",
+        "2",
+        "0.203",
+        "0.795"
+       ],
+       [
+        "hai",
+        "3",
+        "0",
+        "0.309"
+       ],
+       [
+        "samosa",
+        "1",
+        "0.275",
+        "0.523"
+       ]
+      ]
+     }
+    },
+    "Yahan 'garam' ka wazan 'samosa' se zyada ho gaya, kyunki scikit-learn seedhi ginti 2 leta hai aur uska IDF farq ko kam karta hai. 'hai' bhi 0 nahi hua. Koi formula galat nahi hai, par haath ka jawab code se na mile toh wajah yahi hai."
+   ]
+  },
+  {
+   "title": "Code mein",
+   "blocks": [
+    {
+     "code": "from sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import make_pipeline\n\nmodel = make_pipeline(\n    TfidfVectorizer(ngram_range=(1, 2), min_df=2,\n                    max_features=20000),\n    LogisticRegression(max_iter=1000))\nmodel.fit(text_train, y_train)     # seedha text ki list do\nprint(model.score(text_test, y_test))"
+    },
+    {
+     "points": [
+      "`ngram_range=(1, 2)`: shabd aur jodi dono. `(2, 2)` sirf jodi.",
+      "`min_df=2`: jo shabd 2 se kam documents mein ho, chhod do.",
+      "`max_features`: sirf sabse zyada aane wale itne shabd rakho.",
+      "`CountVectorizer(binary=True)`: ginti nahi, sirf hai ya nahi.",
+      "Dono vectorizer khud lowercase karte hain, aur ek akshar wale shabd chhod dete hain."
+     ]
+    },
+    {
+     "mistake": "Test text par `fit_transform` lagana. Isse nayi vocabulary banti hai aur columns ka matlab badal jaata hai, aksar error bhi aata hai. Train par `fit_transform`, test par sirf `transform`. Pipeline yeh khud sambhalti hai."
+    },
+    "Stop words yaani 'hai', 'the' jaise aam shabd hatate waqt bhi dhyan rakho. Kai lists mein 'not' bhi hota hai. 'not good' se 'not' hata toh shikayat tareef ban gayi."
+   ]
+  },
+  {
+   "title": "Kab use karein, kab nahi",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "tareeka",
+       "khoobi",
+       "kami"
+      ],
+      "rows": [
+       [
+        "one-hot",
+        "samajhna aasaan",
+        "size badalta hai, sparse"
+       ],
+       [
+        "bag of words",
+        "fixed size, tez",
+        "har shabd barabar"
+       ],
+       [
+        "n-grams",
+        "thoda kram",
+        "bahut columns"
+       ],
+       [
+        "TF-IDF",
+        "khaas shabd upar",
+        "matlab nahi samajhta"
+       ]
+      ]
+     }
+    },
+    "Spam, topic ya shikayat pehchanne jaise kaam mein TF-IDF ke saath LogisticRegression ya MultinomialNB tez aur aksar kaafi achha hota hai. Jab 'achha' aur 'badhiya' ka milta matlab samajhna ho, ya taana pakadna ho, tab embeddings aur bade language models dekho."
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "What is the difference between bag of words and TF-IDF?",
+      "Bag of words har word ka raw count leta hai, isliye bahut common words bhi bhaari ho jaate hain. TF-IDF us count ko IDF se multiply karta hai, jo batata hai ki word corpus mein kitna rare hai. Isse distinctive words ko zyada weight milta hai. Dono word order nahi dekhte aur dono ke vectors sparse hote hain."
+     ]
+    },
+    {
+     "asked": [
+      "What is the IDF of a word that appears in every document?",
+      "Textbook formula mein ln(N/N) = 0, yaani word ka koi weight nahi bachta. scikit-learn ke default smoothed formula mein ln((1+N)/(1+N)) + 1 = 1 aata hai, isliye word poori tarah gayab nahi hota. Uske baad row L2 normalize bhi hoti hai. Isi wajah se haath ka answer aur library ka answer alag aata hai."
+     ]
+    },
+    {
+     "asked": [
+      "Why use n-grams, and what is the cost?",
+      "Single words mein order kho jaata hai, isliye negation aur phrases nahi pakde jaate. Bigram 'not good' ko ek alag feature bana deta hai. Keemat yeh hai ki vocabulary bahut tezi se badhti hai, memory zyada lagti hai aur overfitting ho sakti hai. `min_df` ya `max_features` se isko kaabu mein rakhte hain."
+     ]
+    }
+   ]
+  }
+ ]
+}

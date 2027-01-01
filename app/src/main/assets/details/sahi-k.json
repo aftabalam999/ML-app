@@ -1,0 +1,158 @@
+{
+ "parts": [
+  {
+   "title": "K chunna mushkil kyun hai",
+   "blocks": [
+    "K-Means tumse K maangta hai, par data mein kahin nahi likha hota ki kitne group hain. Galat K doge toh bhi model chup-chaap groups bana dega. Koi error nahi aayega.",
+    "K kam ho toh do alag jhund ek mein mil jaate hain. Lesson mein K = 2 par kam aane wale aur roz aane wale grahak ek hi group ban gaye the. K zyada ho toh ek asli jhund bina wajah toot jaata hai. Hume beech ki woh ginti chahiye jahan groups saaf bhi hon aur kaam ke bhi.",
+    "Supervised mein hum test accuracy dekh kar K chun lete the. Yahan sahi jawab hai hi nahi, isliye groups ki shakal ko hi naapna padta hai. Iske do aam tareeke hain: elbow aur silhouette."
+   ]
+  },
+  {
+   "title": "Inertia: kitna bikhraav bacha",
+   "blocks": [
+    {
+     "formula": "inertia = d1^2 + d2^2 + ... + dn^2",
+     "where": [
+      [
+       "d1",
+       "pehle point ki apne centre se doori"
+      ],
+      [
+       "n",
+       "kul points"
+      ]
+     ]
+    },
+    "Ise WCSS bhi kehte hain: within-cluster sum of squares. K = 1 par sab points ka ek hi centre hota hai, toh inertia bada aata hai. K badhao toh har point ko paas ka centre milta hai aur inertia ghat-ta hai. K jab points ki ginti ke barabar ho jaaye, har point khud apna centre hota hai aur inertia 0.",
+    "Isliye sabse kam inertia wala K dhoondna bekaar hai. Woh hamesha sabse bada K hi bolega. Hume yeh dekhna hai ki ek aur group jodne se fayda kitna hua."
+   ]
+  },
+  {
+   "title": "Elbow: haath se dekho",
+   "blocks": [
+    {
+     "example": "Umar: 20, 25, 30, 60, 65, 70\n\nK = 1, centre 45:\n625 + 400 + 225 + 225 + 400 + 625 = 2500\n\nK = 2, centre 25 aur 65:\n(25 + 0 + 25) + (25 + 0 + 25) = 100\n\nK = 3: 62.5\nK = 4: 25\n\n1 se 2 par 2400 ghata, 2 se 3 par sirf 37.5.\nMod K = 2 par hai."
+    },
+    "Graph mein K neeche aur inertia khada rakhte hain. Line pehle tezi se girti hai, phir lagbhag seedhi ho jaati hai. Jahan mudti hai, woh jagah mudi hui kohni jaisi dikhti hai, isliye naam elbow pada. Lesson ke grahakon mein 1550, 550, 55, 40, 30, 24 aaya tha, toh kohni K = 3 par hai.",
+    "Dikkat yeh hai ki asli data mein line kai baar dheere-dheere mudti hai. Ek insaan 3 bolega, doosra 5. Tab silhouette kaam aata hai."
+   ]
+  },
+  {
+   "title": "Silhouette: apno ke paas, doosron se door",
+   "blocks": [
+    "Silhouette har point se do sawaal poochta hai: apne group ke log kitne paas hain, aur sabse paas wale doosre group ke log kitne door hain?",
+    {
+     "formula": "s = (b - a) / max(a, b)",
+     "where": [
+      [
+       "a",
+       "apne group ke baaki points se average doori"
+      ],
+      [
+       "b",
+       "sabse paas ke doosre group ke points se average doori"
+      ],
+      [
+       "s",
+       "-1 se 1 ke beech ka score"
+      ]
+     ]
+    },
+    {
+     "example": "Point 20, apna group {20, 25, 30}\na = (5 + 10) / 2 = 7.5\n\nDoosra group {60, 65, 70}\nb = (40 + 45 + 50) / 3 = 45\n\ns = (45 - 7.5) / 45 = 0.83"
+    },
+    {
+     "points": [
+      "1 ke paas: point apne group mein ekdum sahi jagah hai.",
+      "0 ke paas: point do groups ki had par khada hai.",
+      "0 se kam: shayad galat group mein hai, doosra group zyada paas hai."
+     ]
+    },
+    "Sab points ka average silhouette score kehlata hai. K = 1 par yeh nahi nikal sakta, kyunki doosra group hi nahi hota. Isliye K = 2 se shuru karte hain."
+   ]
+  },
+  {
+   "title": "Code: dono saath dekho",
+   "blocks": [
+    {
+     "code": "from sklearn.cluster import KMeans\nfrom sklearn.datasets import make_blobs\nfrom sklearn.metrics import silhouette_score\nfrom sklearn.preprocessing import StandardScaler\n\nX, _ = make_blobs(n_samples=500, centers=3,\n                  cluster_std=0.6, random_state=42)\nX = StandardScaler().fit_transform(X)\n\nfor k in range(1, 7):\n    m = KMeans(n_clusters=k, n_init=10, random_state=42)\n    groups = m.fit_predict(X)\n    s = silhouette_score(X, groups) if k > 1 else None\n    print(k, round(m.inertia_, 1), s)"
+    },
+    "Yahan data humne khud 3 centre se banaya hai, isliye jawab pata hai. Inertia 1000, 297.9 aur 11.6 aata hai, aur uske baad 9.7. Yaani kohni saaf K = 3 par hai. Asli data itna saaf kam hi milta hai.",
+    "Silhouette mein har point ki har doosre point se doori chahiye, isliye bade data par yeh dheema hota hai. Tab `silhouette_score(X, groups, sample_size=2000)` se sirf 2000 points par naap lo."
+   ]
+  },
+  {
+   "title": "Dono alag bolein toh",
+   "blocks": [
+    {
+     "steps": [
+      "Dono graph dekho aur 2 ya 3 mumkin K likh lo.",
+      "Har K ke groups ka average nikaalo. Kya har group ka alag matlab banta hai?",
+      "Group ka size dekho. 500 mein 3 log wala group shayad outlier hai.",
+      "Alag `random_state` se dobara chalao. Groups badal jaayein toh woh K kamzor hai.",
+      "Kaam dekho: dukaan 3 hi offer chala sakti hai toh K = 3 ya kam lo."
+     ]
+    },
+    {
+     "table": {
+      "headers": [
+       "",
+       "Elbow",
+       "Silhouette"
+      ],
+      "rows": [
+       [
+        "kya naapta hai",
+        "apne centre se bikhraav",
+        "apna group banaam doosra group"
+       ],
+       [
+        "kya dhoondein",
+        "mod",
+        "sabse bada score"
+       ],
+       [
+        "K = 1",
+        "nikal sakta hai",
+        "nahi nikalta"
+       ],
+       [
+        "kami",
+        "mod dhundhla ho sakta hai",
+        "bade data par dheema"
+       ]
+      ]
+     }
+    },
+    "Dono tareeke gol jhund ke liye achhe hain. Chaand jaise jhund par DBSCAN ka sahi jawab bhi kam silhouette la sakta hai. GMM jaise model mein K chunne ke liye BIC aur AIC naam ke score hote hain, jo aage aayenge."
+   ]
+  },
+  {
+   "title": "Galti aur interview",
+   "blocks": [
+    {
+     "mistake": "Sabse kam inertia wala K chun lena. K badhane se inertia ghat-ta hi jaata hai, toh is tarah hamesha sabse bada K jeetega. Mod dhoondo, sabse neeche wala point nahi."
+    },
+    {
+     "asked": [
+      "How do you choose K in K-Means?",
+      "K ki ek range par model chalate hain, jaise 1 se 10. Elbow method mein WCSS ya inertia ka graph banate hain aur woh K lete hain jahan girna dheema pad jaaye. Saath mein silhouette score dekhte hain aur sabse bade score wala K dhoondte hain. Aakhir mein business ki zaroorat aur clusters ka matlab dekh kar faisla karte hain."
+     ]
+    },
+    {
+     "asked": [
+      "What does the silhouette score tell you?",
+      "Yeh batata hai ki point apne cluster ke kitna paas hai aur sabse nazdeeki doosre cluster se kitna door. Formula (b - a) / max(a, b) hai aur range -1 se 1. 1 ke paas matlab clusters saaf alag hain, 0 ke paas matlab overlap, aur negative matlab point shayad galat cluster mein hai."
+     ]
+    },
+    {
+     "asked": [
+      "Why does inertia always decrease as K increases?",
+      "Ek extra centroid milne par points ke paas aur nazdeek ka centre hota hai, toh sabse achhi grouping ki total squared distance badh nahi sakti. K = n par har point apna centroid hota hai aur inertia 0. Isliye inertia akela K nahi chun sakta. Marginal fayda dekhna padta hai."
+     ]
+    }
+   ]
+  }
+ ]
+}

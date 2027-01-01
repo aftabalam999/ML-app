@@ -344,6 +344,11 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         screen = Screen.LessonOpen
     }
 
+    /** The long explanation of the open lesson, or null if it has none. Read when the lesson opens: all of them at once would slow the start. */
+    var detail by mutableStateOf<Detail?>(null)
+        private set
+    private val details = app.assets.list("details").orEmpty().toSet()
+
     /** Puts [lesson] on the table: nothing run yet, and a clean Python. */
     private fun load(lesson: Lesson) {
         if (runningCell != null) stop()
@@ -353,6 +358,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         failed.clear()
         places.clear()
         this.lesson = lesson
+        detail = if ("${lesson.slug}.json" in details) Detail.parse(asset("details/${lesson.slug}.json")) else null
         quiz = QuizRun(lesson.quiz)
         step = if (lesson.id in done) null else progress.getString("step/${lesson.id}", null)
         results.clear()

@@ -1,0 +1,166 @@
+{
+ "parts": [
+  {
+   "title": "Ek score par bharosa kyun nahi?",
+   "blocks": [
+    "Train/test split mein ek baar batwara hota hai aur ek score milta hai. Par woh score do cheezon se banta hai: model kitna achha hai, aur test mein kaunsi rows aa gayi. Doosri cheez sirf kismat hai. Chhote data mein kismat ka hissa kaafi bada ho sakta hai.",
+    "Ek over mein 20 run dekh kar tum kisi ko team mein nahi lete. Kai over dekhte ho, phir average lagate ho. Cross-validation model ke saath yahi karti hai. Dhyaan do, ek split se model kharab nahi banta; bas uske baare mein hamara andaza kachha reh jaata hai."
+   ]
+  },
+  {
+   "title": "K-fold kaise chalta hai",
+   "blocks": [
+    {
+     "steps": [
+      "Data ko k barabar hisson mein baanto. Har hisse ko fold kehte hain. Aam taur par k = 5.",
+      "Pehla fold test banao, baaki 4 par naya model sikhao, aur score likh lo.",
+      "Ab doosra fold test banao, baaki 4 se phir ek naya model sikhao.",
+      "Aise hi chalte raho jab tak har fold ek baar test na ban jaaye.",
+      "k score ka average lo. Saath mein dekho ki score kitne bikhre hain."
+     ]
+    },
+    "30 ghar aur k = 5 ho toh har baar 24 ghar train mein aur 6 test mein hote hain. Har ghar theek ek baar test hota hai aur 4 baar train. Isse poora data jaanch ke kaam aata hai, kuch barbaad nahi hota.",
+    "Yaad rakho, 5 alag model bante hain aur har ek khaali dimaag se shuru hota hai. Yeh paanchon sirf jaanch ke liye hain. Asli use ke liye aakhir mein ek model poore training data par dobara sikhate hain."
+   ]
+  },
+  {
+   "title": "Average aur bikhraav",
+   "blocks": [
+    {
+     "formula": "CV score = (s1 + s2 + ... + sk) / k",
+     "where": [
+      [
+       "s1 ... sk",
+       "har fold ka score"
+      ],
+      [
+       "k",
+       "kitne fold"
+      ]
+     ]
+    },
+    {
+     "example": "Lesson ke linear model ke 5 score (R2):\n0.975, 0.953, 0.895, 0.973, 0.894\n\nJod = 4.690\nAverage = 4.690 / 5 = 0.938\nStandard deviation = 0.036\n\nIsko aise likhte hain: 0.938 +/- 0.036\n\nAgar sirf pehla batwara karte toh 0.975 bolte, sirf aakhiri karte toh 0.894. Model dono baar wahi hai."
+    },
+    "Ab KNN (K = 3) ka average 0.917 aur bikhraav 0.052 hai. Linear thoda aage hai, aur thoda zyada tika hua bhi. Par 0.938 aur 0.917 ka farq bikhraav se chhota hai, toh itna hi kaho ki is data par linear behtar lagta hai. Yeh pakka saboot nahi."
+   ]
+  },
+  {
+   "title": "Code aur uski settings",
+   "blocks": [
+    {
+     "code": "import numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\n\nrng = np.random.default_rng(5)\nX = rng.uniform(500, 2200, size=(30, 1))\ny = 0.04 * X[:, 0] + 2 + rng.normal(scale=5, size=30)\n\nscores = cross_val_score(LinearRegression(), X, y, cv=5)\nprint(scores.round(3))\nprint(round(scores.mean(), 3), round(scores.std(), 3))\n\n# galti rupaye (lakh) mein, R2 ki jagah\nmae = -cross_val_score(LinearRegression(), X, y, cv=5,\n                       scoring=\"neg_mean_absolute_error\")\nprint(mae.round(2))"
+    },
+    {
+     "points": [
+      "`cv=5`: kitne fold. Yahan apna splitter bhi de sakte ho.",
+      "`scoring`: kis number se jaanchna hai, jaise `accuracy`, `f1`, `r2`. Kuch na do toh regression mein R2, classification mein accuracy.",
+      "`neg_mean_absolute_error`: scikit-learn mein bada score hamesha behtar hota hai, isliye galti ke aage minus laga dete hain. Hum minus laga kar wapas seedha karte hain."
+     ]
+    },
+    "`cross_val_score` ke baad tumhara model sikha hua nahi hota. Function andar copies banata hai. `predict` karna ho toh pehle `model.fit(X, y)` khud chalao."
+   ]
+  },
+  {
+   "title": "k kitna rakhein?",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "k",
+       "Train mein",
+       "Fayda",
+       "Nuksaan"
+      ],
+      "rows": [
+       [
+        "3",
+        "67%",
+        "jaldi",
+        "model ko kam data"
+       ],
+       [
+        "5",
+        "80%",
+        "achha beech",
+        "thoda time"
+       ],
+       [
+        "10",
+        "90%",
+        "zyada data se seekhna",
+        "10 model, chhota test"
+       ],
+       [
+        "n (har row)",
+        "n - 1 rows",
+        "ek hi row chhodte hain",
+        "n model, bahut dheema"
+       ]
+      ]
+     }
+    },
+    "Aakhiri wale ko leave-one-out kehte hain. Bahut chhote data mein kaam aata hai. Ek row par R2 nikal hi nahi sakta, isliye wahan galti (jaise absolute error) naapte hain.",
+    "Lesson ke 30 gharon par k = 10 karne se average 0.893 aur bikhraav 0.060 aaya, jo k = 5 se kharab dikhta hai. Model nahi badla. Har test mein sirf 3 ghar the, isliye har score khud zyada hilne laga. Zyada fold hamesha behtar nahi hote; 5 ya 10 se shuru karo."
+   ]
+  },
+  {
+   "title": "Kis data par kaunsa fold",
+   "blocks": [
+    {
+     "points": [
+      "`KFold`: regression mein aam. Apne aap nahi phentta, isliye data kisi kram mein laga ho toh `shuffle=True` do.",
+      "`StratifiedKFold`: classification ke liye. Har fold mein har class ka hissa barabar rakhta hai. Classifier ke saath `cv=5` likho toh scikit-learn yahi chunta hai.",
+      "`GroupKFold`: ek hi insaan ki saari rows ek hi fold mein rehti hain.",
+      "`TimeSeriesSplit`: hamesha purane din se seekho, uske baad wale din par jaancho."
+     ]
+    },
+    {
+     "example": "20 rows, pehle 10 fail (0), phir 10 pass (1).\n\nKFold, 4 fold, bina phente:\npehla test fold = 0, 0, 0, 0, 0\nIsme koi pass hai hi nahi.\n\nStratifiedKFold, 4 fold:\npehla test fold = 0, 0, 0, 1, 1\nDono class har fold mein hain."
+    }
+   ]
+  },
+  {
+   "title": "Scaling aur leakage",
+   "blocks": [
+    {
+     "mistake": "Pehle poore data par StandardScaler lagana, phir cross-validation karna. Har fold ka test hissa average mein pehle hi gina ja chuka hai. Sahi tareeka: scaler aur model ko pipeline mein baandho, aur pipeline ko cross_val_score mein do."
+    },
+    {
+     "code": "from sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.neighbors import KNeighborsRegressor\n\nmodel = make_pipeline(StandardScaler(),\n                      KNeighborsRegressor(n_neighbors=3))\n# har fold mein scaler sirf us fold ke train se seekhta hai\nprint(cross_val_score(model, X, y, cv=5).mean())"
+    },
+    "Yahi niyam khaali jagah bharne aur features chunne par bhi lagta hai. Jo kadam data se kuch seekhta hai, usko pipeline ke andar rakho."
+   ]
+  },
+  {
+   "title": "Kab karo, kab nahi",
+   "blocks": [
+    "Do models mein se ek chunna ho, settings chunni hon, ya data chhota ho toh cross-validation karo. Test set phir bhi alag rakho. CV dekh kar tumne sabse achha model chuna, toh uska CV score thoda khush-kismat wala ho sakta hai. Aakhiri number test se aata hai, aur woh ek hi baar dekhte hain.",
+    "Lakhon rows hon aur ek model sikhane mein ghante lagte hon, toh 5 guna time bhaari padta hai. Itne bade data mein ek achha validation hissa bhi kaafi tika hua score deta hai. Deep learning mein log aksar yahi karte hain."
+   ]
+  },
+  {
+   "title": "Interview mein kya poochhte hain",
+   "blocks": [
+    {
+     "asked": [
+      "What is k-fold cross-validation and why use it?",
+      "Data ko k folds mein baantte hain. Har round mein ek fold test hota hai aur baaki k-1 folds par model train hota hai. k scores ka average final estimate hai. Ek single split ka score is par depend karta hai ki test mein kaunsi rows aayi, isliye woh noisy hota hai. CV zyada stable estimate deta hai aur std se pata chalta hai ki score kitna hilta hai."
+     ]
+    },
+    {
+     "asked": [
+      "Does cross-validation prevent overfitting?",
+      "Seedhe taur par nahi. CV model ko nahi badalta, sirf uski performance ka behtar estimate deta hai. Par us estimate se overfitting pakad mein aati hai, aur hum simple model ya behtar hyperparameters chun sakte hain. Agar hazaaron settings CV par try karein toh CV score par bhi overfit ho sakte hain. Isliye ek untouched test set rakhte hain."
+     ]
+    },
+    {
+     "asked": [
+      "When would you use stratified k-fold?",
+      "Classification mein, khaaskar jab classes imbalanced hon. Normal KFold mein kisi fold mein rare class bilkul na aaye, aisa ho sakta hai, aur tab recall jaisa metric bemaani ho jaata hai. StratifiedKFold har fold mein class ratio lagbhag same rakhta hai. scikit-learn classifier ke liye integer cv dene par yahi default hai."
+     ]
+    }
+   ]
+  }
+ ]
+}

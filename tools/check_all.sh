@@ -14,6 +14,7 @@ cd "$home"
     npm i "pyodide@$version" --no-fund --no-audit --silent
 }
 python3 "$root/tools/test_torch.py"
+python3 "$root/tools/check_details.py"
 # Pyodide saves libraries in node_modules the first time. One process does that alone: five at once would read half-written files.
 [ -f libraries-ready-2 ] || {
     node -e 'require("pyodide").loadPyodide().then((py) => py.loadPackage(["numpy", "scipy", "scikit-learn", "pandas"], { messageCallback() {} })).then(() => process.exit(0), (e) => { console.error(e); process.exit(1); })' ||

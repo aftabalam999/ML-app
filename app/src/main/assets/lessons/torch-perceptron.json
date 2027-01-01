@@ -1,0 +1,495 @@
+{
+  "id": 469,
+  "title": "Perceptron se network tak: aage aur peeche",
+  "cards": [
+    {
+      "title": "Chai banegi ya nahi?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "food"
+            ],
+            "join": "",
+            "text": "Doodh hai? 1 ya 0"
+          },
+          {
+            "icons": [
+              "tea"
+            ],
+            "join": "",
+            "text": "Patti hai? 1 ya 0"
+          },
+          {
+            "icons": [
+              "balance"
+            ],
+            "join": "",
+            "text": "Dono ko tolo, jodo"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Faisla: 1 ya 0"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Itna sa kaam karne wala ek neuron hi perceptron hai."
+    },
+    {
+      "title": "Perceptron ka formula",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "x1 x w1",
+            "pehla input, uska weight"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "x2 x w2",
+            "doosra input, uska weight"
+          ],
+          [
+            "+",
+            ""
+          ],
+          [
+            "b",
+            "bias: pehle se jhukaav"
+          ],
+          [
+            "→",
+            ""
+          ],
+          [
+            "step",
+            "0 se bada toh 1, warna 0"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Weights 1 aur 1, bias -1.5",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Doodh",
+          "Patti",
+          "Total",
+          "Chai"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "-1.5",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "-0.5",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "-0.5",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "0.5",
+            "1"
+          ]
+        ],
+        "mark": 3
+      },
+      "caption": "Dono hon tabhi total 0 ke upar jaata hai. Ise AND kehte hain."
+    },
+    {
+      "title": "Ek perceptron, ek seedhi line",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "y": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "group": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "line": [
+          -1,
+          1.5
+        ],
+        "xLabel": "doodh",
+        "yLabel": "patti"
+      },
+      "caption": "Line ke ek taraf haan, doosri taraf naa."
+    },
+    {
+      "title": "Seedhiyon ki light",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "y": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "group": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "xLabel": "neeche ka switch",
+        "yLabel": "upar ka switch"
+      },
+      "caption": "Do switch, ek bulb: switch alag hon toh light on. Ise XOR kehte hain. Koi ek seedhi line in rangon ko alag nahi kar sakti."
+    },
+    {
+      "title": "Do neuron aur, kaam ho gaya",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Switch",
+          "OR",
+          "AND",
+          "Light"
+        ],
+        "rows": [
+          [
+            "0, 0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0, 1",
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "1, 0",
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "1, 1",
+            "1",
+            "1",
+            "0"
+          ]
+        ],
+        "mark": 3
+      },
+      "caption": "Light tab on hai jab OR haan kahe aur AND naa."
+    },
+    {
+      "title": "Beech ki layer: hidden",
+      "figure": {
+        "type": "network",
+        "layers": [
+          2,
+          2,
+          1
+        ],
+        "names": [
+          "inputs",
+          "hidden",
+          "output"
+        ]
+      },
+      "caption": "6 weights aur 3 bias: kul 9 numbers seekhne hain."
+    },
+    {
+      "title": "Aage: forward pass",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "x = 1 aur 2",
+          "hidden: 0.731 aur 0.5",
+          "jawab p = 0.558",
+          "sahi 1 tha: loss 0.584"
+        ]
+      },
+      "caption": "Yahan step ki jagah sigmoid hai, kyunki uski dhalaan nikal sakti hai."
+    },
+    {
+      "title": "Peeche: galti kiski?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Chai pheeki nikli"
+          },
+          {
+            "icons": [
+              "person"
+            ],
+            "join": "",
+            "text": "Banane wale ne kaha: patti kam thi"
+          },
+          {
+            "icons": [
+              "shop"
+            ],
+            "join": "",
+            "text": "Patti naapne wale tak baat pahunchi"
+          },
+          {
+            "icons": [
+              "settings"
+            ],
+            "join": "",
+            "text": "Sabne apna hissa sudhaara"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Galti ko output se peeche bhejna: backpropagation."
+    },
+    {
+      "title": "Chain rule se ek weight",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "-0.4425",
+            "output ki galti: p - 1"
+          ],
+          [
+            "x",
+            ""
+          ],
+          [
+            "1",
+            "h1 ka weight aage"
+          ],
+          [
+            "x",
+            ""
+          ],
+          [
+            "0.1966",
+            "h1 ki dhalaan"
+          ],
+          [
+            "x",
+            ""
+          ],
+          [
+            "1",
+            "input x1"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "-0.087",
+            "is weight ka gradient"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Ek kadam, lr = 0.5",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Weight",
+          "Pehle",
+          "Gradient",
+          "Baad"
+        ],
+        "rows": [
+          [
+            "x1 → h1",
+            "0.5",
+            "-0.0870",
+            "0.5435"
+          ],
+          [
+            "x2 → h1",
+            "0.25",
+            "-0.1740",
+            "0.3370"
+          ],
+          [
+            "h1 → output",
+            "1.0",
+            "-0.3235",
+            "1.1617"
+          ]
+        ],
+        "mark": 3
+      },
+      "caption": "naya = purana - 0.5 x gradient. Gradient minus hai, toh weight badha."
+    },
+    {
+      "title": "Ek kadam ka asar",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "pehle",
+          "baad"
+        ],
+        "values": [
+          0.5843,
+          0.3853
+        ],
+        "highlight": 1
+      },
+      "caption": "Loss ghat gaya. Training isi kadam ko hazaaron baar dohraati hai."
+    },
+    {
+      "title": "PyTorch mein",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "h = torch.sigmoid(W @ x + b)",
+            "hidden layer"
+          ],
+          [
+            "p = torch.sigmoid(v @ h + c)",
+            "jawab"
+          ],
+          [
+            "loss = -torch.log(p)",
+            "sahi jawab 1 ho tab"
+          ],
+          [
+            "loss.backward()",
+            "saare gradients ek saath"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Perceptron yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "repeat",
+        "say": "Aage jawab, peeche hisaab, phir kadam!",
+        "parts": [
+          [
+            "aage",
+            "tolo, jodo, activation: jawab aur loss"
+          ],
+          [
+            "peeche",
+            "chain rule: kis weight ki kitni galti"
+          ],
+          [
+            "kadam",
+            "weight - lr x gradient"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Akela perceptron kya nahi seekh sakta?",
+      "options": [
+        "Switch alag hon toh 1 (XOR)",
+        "Dono inputs 1 hon toh 1 (AND)",
+        "Koi ek input 1 ho toh 1 (OR)"
+      ],
+      "why": "XOR ke dots ek seedhi line se alag nahi hote."
+    },
+    {
+      "text": "x = 1 aur 1, weights 1 aur 1, bias -1.5. Total?",
+      "options": [
+        "0.5",
+        "2.0",
+        "-1.5"
+      ],
+      "why": "1 + 1 - 1.5.",
+      "check": "1*1 + 1*1 - 1.5"
+    },
+    {
+      "text": "Backpropagation kya nikaalta hai?",
+      "options": [
+        "Har weight ka gradient",
+        "Agle data ka sahi jawab",
+        "Hidden layers ki sahi ginti"
+      ],
+      "why": "Output se peeche chalte hue chain rule lagta hai. Weight badalna agla kadam hai."
+    },
+    {
+      "text": "w = 1.0, gradient = -0.5, lr = 0.5. Naya w?",
+      "options": [
+        "1.25",
+        "0.75",
+        "0.5"
+      ],
+      "why": "1.0 - 0.5 x (-0.5). Minus minus plus.",
+      "check": "1.0 - 0.5 * -0.5"
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Perceptron khud seekhe",
+      "text": "AND aur OR seekh jaata hai. XOR par 50 chakkar ke baad bhi galti bachi rehti hai.",
+      "code": "import numpy as np\n\nX = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])\n\ndef sikhao(y):\n    w, b = np.zeros(2), 0.0\n    for chakkar in range(50):\n        galti = 0\n        for x, sahi in zip(X, y):\n            jawab = int(w @ x + b > 0)\n            w = w + (sahi - jawab) * x\n            b = b + (sahi - jawab)\n            galti += jawab != sahi\n        if galti == 0:\n            break\n    return w, b, galti\n\nfor naam, y in [(\"AND\", [0, 0, 0, 1]), (\"OR\", [0, 1, 1, 1]), (\"XOR\", [0, 1, 1, 0])]:\n    w, b, galti = sikhao(y)\n    print(naam, \" w =\", w, \" b =\", b, \" aakhri chakkar ki galti:\", galti)"
+    },
+    {
+      "id": "c2",
+      "title": "2. Cards wala hisaab, torch se",
+      "text": "Forward, backward aur ek kadam. Cards ke numbers se milao.",
+      "code": "import torch\n\nx = torch.tensor([1.0, 2.0])\nW = torch.tensor([[0.5, 0.25], [-1.0, 0.5]], requires_grad=True)\nb = torch.tensor([0.0, 0.0], requires_grad=True)\nv = torch.tensor([1.0, -1.0], requires_grad=True)\nc = torch.tensor(0.0, requires_grad=True)\n\ndef aage():\n    h = torch.sigmoid(W @ x + b)\n    p = torch.sigmoid(v @ h + c)\n    return h, p, -torch.log(p)\n\nh, p, loss = aage()\nloss.backward()\nprint(\"hidden:\", h)\nprint(\"p =\", round(p.item(), 4), \" loss =\", round(loss.item(), 4))\nprint(\"W ka gradient:\", W.grad)\nprint(\"v ka gradient:\", v.grad)\n\nwith torch.no_grad():\n    for t in (W, b, v, c):\n        t -= 0.5 * t.grad\nh, p, loss = aage()\nprint(\"Ek kadam baad: p =\", round(p.item(), 4), \" loss =\", round(loss.item(), 4))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Ek neuron: x = 2, w = 0.5, b = -1, sahi jawab 1. Sigmoid lagta hai aur loss = -log(p). Backward karke lr = 0.5 ka ek kadam lo aur naya w answer mein rakho.",
+    "code": "import torch\n\nx = 2.0\nw = torch.tensor(0.5, requires_grad=True)\np = torch.sigmoid(w * x - 1)\nloss = -torch.log(p)\nanswer = w.item()\nprint(answer)",
+    "watch": "answer",
+    "solution": "import torch\n\nx = 2.0\nw = torch.tensor(0.5, requires_grad=True)\np = torch.sigmoid(w * x - 1)\nloss = -torch.log(p)\nloss.backward()\nanswer = w.item() - 0.5 * w.grad.item()\nprint(answer)",
+    "hints": [
+      "Pehle loss se peeche chalo, taaki w ka gradient mile. Phir gradient ke ulti taraf ek kadam lo.",
+      "Loss ke baad `loss.___()` chalao. Phir `answer = w.item() - 0.5 * w.___.item()`."
+    ],
+    "success": "Total 0, toh p = 0.5. Gradient (0.5 - 1) x 2 = -1, isliye w = 0.5 + 0.5 = 1.",
+    "tolerance": 0.01,
+    "answer": 1
+  }
+}

@@ -1,0 +1,503 @@
+{
+  "id": 470,
+  "title": "Activation functions: kaunsa kahan",
+  "cards": [
+    {
+      "title": "Line ke upar line, phir bhi line",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Layer 1: y = 2x + 1",
+          "Layer 2: z = 3y - 2",
+          "Milakar: z = 6x + 1"
+        ]
+      },
+      "caption": "Do layers ka kaam ek hi layer kar deti. Beech mein mod chahiye: wahi activation hai."
+    },
+    {
+      "title": "Mod lagte hi",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Bina activation",
+            "icon": "flat",
+            "lines": [
+              "100 layers bhi",
+              "ek seedhi line"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Activation ke saath",
+            "icon": "wave",
+            "lines": [
+              "har neuron ek mod",
+              "tedhe pattern bhi"
+            ],
+            "good": 1
+          }
+        ]
+      }
+    },
+    {
+      "title": "Step: purana switch",
+      "figure": {
+        "type": "lines",
+        "x": [
+          -4,
+          -0.01,
+          0.01,
+          4
+        ],
+        "curves": [
+          {
+            "name": "step",
+            "y": [
+              0,
+              0,
+              1,
+              1
+            ]
+          }
+        ],
+        "xLabel": "total z",
+        "yLabel": "bahar"
+      },
+      "caption": "0 ya 1. Dhalaan har jagah 0, isliye gradient descent isse nahi seekh sakta."
+    },
+    {
+      "title": "Sigmoid aur tanh",
+      "figure": {
+        "type": "lines",
+        "x": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "curves": [
+          {
+            "name": "Sigmoid",
+            "y": [
+              0.018,
+              0.047,
+              0.119,
+              0.269,
+              0.5,
+              0.731,
+              0.881,
+              0.953,
+              0.982
+            ]
+          },
+          {
+            "name": "Tanh",
+            "y": [
+              -0.999,
+              -0.995,
+              -0.964,
+              -0.762,
+              0,
+              0.762,
+              0.964,
+              0.995,
+              0.999
+            ]
+          }
+        ],
+        "xLabel": "total z",
+        "yLabel": "bahar"
+      },
+      "caption": "Sigmoid: 0 se 1, beech 0.5. Tanh: -1 se 1, beech 0. Dono kinaaron par flat."
+    },
+    {
+      "title": "ReLU aur Leaky ReLU",
+      "figure": {
+        "type": "lines",
+        "x": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "curves": [
+          {
+            "name": "ReLU",
+            "y": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "name": "Leaky (0.1)",
+            "y": [
+              -0.4,
+              -0.3,
+              -0.2,
+              -0.1,
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "xLabel": "total z",
+        "yLabel": "bahar"
+      },
+      "caption": "Plus waisa hi jaata hai. Minus par ReLU 0, Leaky thoda sa. Aam slope 0.01 hai; yahan dikhane ke liye 0.1."
+    },
+    {
+      "title": "Dhalaan: seekhne ka signal",
+      "figure": {
+        "type": "lines",
+        "x": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "curves": [
+          {
+            "name": "Sigmoid",
+            "y": [
+              0.018,
+              0.045,
+              0.105,
+              0.197,
+              0.25,
+              0.197,
+              0.105,
+              0.045,
+              0.018
+            ]
+          },
+          {
+            "name": "Tanh",
+            "y": [
+              0.001,
+              0.01,
+              0.071,
+              0.42,
+              1,
+              0.42,
+              0.071,
+              0.01,
+              0.001
+            ]
+          }
+        ],
+        "xLabel": "total z",
+        "yLabel": "dhalaan"
+      },
+      "caption": "Sigmoid ki sabse badi dhalaan 0.25, tanh ki 1. Kinaaron par dono almost 0. ReLU ki plus par hamesha 1."
+    },
+    {
+      "title": "Vanishing gradient",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "1 layer",
+          "2",
+          "3",
+          "4"
+        ],
+        "values": [
+          0.25,
+          0.0625,
+          0.0156,
+          0.0039
+        ],
+        "highlight": 3
+      },
+      "caption": "Sigmoid ki sabse achhi haalat (weights 1 maankar): har layer par x 0.25. Peeche tak signal bahut kam pahunchta hai."
+    },
+    {
+      "title": "Kaan mein baat",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "teacher"
+            ],
+            "join": "",
+            "text": "Output layer: saaf suna"
+          },
+          {
+            "icons": [
+              "person"
+            ],
+            "join": "",
+            "text": "Beech wali: aadha suna"
+          },
+          {
+            "icons": [
+              "person"
+            ],
+            "join": "",
+            "text": "Aur peeche: thoda sa"
+          },
+          {
+            "icons": [
+              "sleep"
+            ],
+            "join": "",
+            "text": "Pehli layer: kuch nahi suna"
+          }
+        ]
+      },
+      "caption": "Pehli layers sabse dheere seekhti hain."
+    },
+    {
+      "title": "Dying ReLU",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "down"
+            ],
+            "join": "",
+            "text": "Bias bahut minus ho gaya"
+          },
+          {
+            "icons": [
+              "empty"
+            ],
+            "join": "",
+            "text": "Har input par total minus"
+          },
+          {
+            "icons": [
+              "flat"
+            ],
+            "join": "",
+            "text": "Bahar 0, gradient bhi 0"
+          },
+          {
+            "icons": [
+              "sleep"
+            ],
+            "join": "",
+            "text": "Ab weight badalta hi nahi"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "z = -5 par kya hota hai",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "ReLU",
+            "icon": "sleep",
+            "lines": [
+              "bahar 0",
+              "dhalaan 0",
+              "atak gaya"
+            ],
+            "good": -1
+          },
+          {
+            "title": "Leaky ReLU",
+            "icon": "walk",
+            "lines": [
+              "bahar -0.05",
+              "dhalaan 0.01",
+              "dheere hi sahi, seekhega"
+            ],
+            "good": 1
+          }
+        ]
+      }
+    },
+    {
+      "title": "Softmax: sabka hissa",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Score: 3, 1, 0",
+          "e ki power: 20.09, 2.72, 1",
+          "Jod 23.8 se bhaag",
+          "0.84, 0.11, 0.04"
+        ]
+      },
+      "caption": "Kai class mein se ek chunni ho tab. Poora jod 1 hota hai (yahan gol kiya hai)."
+    },
+    {
+      "title": "Aakhri layer par kya",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Kaam",
+          "Activation",
+          "PyTorch loss"
+        ],
+        "rows": [
+          [
+            "Number (daam)",
+            "kuch nahi",
+            "MSELoss"
+          ],
+          [
+            "Haan ya naa",
+            "sigmoid",
+            "BCEWithLogitsLoss"
+          ],
+          [
+            "Kai mein se ek",
+            "softmax",
+            "CrossEntropyLoss"
+          ]
+        ],
+        "mark": 1
+      },
+      "caption": "Sigmoid aur softmax in dono loss ke andar hain. Model se seedhe score do."
+    },
+    {
+      "title": "Code mein kahan",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "model = nn.Sequential(",
+            "network shuru"
+          ],
+          [
+            "    nn.Linear(4, 16), nn.ReLU(),",
+            "hidden: ReLU"
+          ],
+          [
+            "    nn.Linear(16, 16), nn.ReLU(),",
+            "hidden: ReLU"
+          ],
+          [
+            "    nn.Linear(16, 3))",
+            "output: seedhe score"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Activation yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "wave",
+        "say": "Beech mein ReLU, aakhir mein kaam dekh kar!",
+        "parts": [
+          [
+            "hidden",
+            "ReLU; neuron marein toh Leaky ReLU"
+          ],
+          [
+            "haan-naa",
+            "sigmoid"
+          ],
+          [
+            "kai class",
+            "softmax"
+          ],
+          [
+            "number",
+            "kuch nahi"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Hidden layers mein pehle kya lagate hain?",
+      "options": [
+        "ReLU",
+        "Softmax",
+        "Kuch bhi nahi"
+      ],
+      "why": "Sasta hai, aur plus par dhalaan 1 rehti hai."
+    },
+    {
+      "text": "Sigmoid ki dhalaan zyada se zyada kitni?",
+      "options": [
+        "0.25",
+        "0.5",
+        "1.0"
+      ],
+      "why": "z = 0 par sigmoid 0.5 hai: 0.5 x (1 - 0.5).",
+      "check": "0.5 * (1 - 0.5)"
+    },
+    {
+      "text": "Dying ReLU mein kya hota hai?",
+      "options": [
+        "Neuron har input par 0 deta hai aur seekhna band",
+        "Neuron ka jawab har step par bada hota jaata hai",
+        "Neuron ka weight file mein save nahi ho paata"
+      ],
+      "why": "Bahar 0 ho toh gradient bhi 0, isliye weight wahin atak jaata hai."
+    },
+    {
+      "text": "Ghar ka daam batana hai. Aakhri layer par?",
+      "options": [
+        "Kuch nahi lagao",
+        "Sigmoid lagao",
+        "Softmax lagao"
+      ],
+      "why": "Daam 0 se 1 ke beech nahi hota, toh usko band mat karo."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Bahar kya, dhalaan kitni",
+      "text": "Har activation ka jawab, aur autograd se uski dhalaan.",
+      "code": "import torch\nimport torch.nn.functional as F\n\nkaam = {\"sigmoid\": torch.sigmoid, \"tanh\": torch.tanh, \"relu\": torch.relu, \"leaky\": F.leaky_relu}\nfor naam, f in kaam.items():\n    z = torch.tensor([-5.0, -1.0, 1.0, 5.0], requires_grad=True)\n    y = f(z)\n    y.sum().backward()\n    print(naam)\n    print(\"   bahar  :\", y.detach())\n    print(\"   dhalaan:\", z.grad)\n\nprint(\"softmax:\", torch.softmax(torch.tensor([3.0, 1.0, 0.0]), dim=0))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Gradient gayab hota dekho",
+      "text": "Ek hi number par activation baar-baar. Pehle number tak kitna signal pahuncha?",
+      "code": "for naam in (\"sigmoid\", \"tanh\", \"relu\"):\n    for layers in (1, 5, 10):\n        z = torch.tensor(1.0, requires_grad=True)\n        y = z\n        for i in range(layers):\n            y = kaam[naam](y)\n        y.backward()\n        print(naam, \" layers:\", layers, \" gradient:\", f\"{z.grad.item():.7f}\")"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Yeh neuron mar chuka hai: w ka gradient 0 aata hai. ReLU ki jagah Leaky ReLU (slope 0.01) lagao aur w ka naya gradient answer mein rakho.",
+    "code": "import torch\nimport torch.nn.functional as F\n\nx = 3.0\nw = torch.tensor(-2.0, requires_grad=True)\nbahar = F.relu(w * x + 1)\nloss = (bahar - 4) ** 2\nloss.backward()\nanswer = w.grad.item()\nprint(answer)",
+    "watch": "answer",
+    "solution": "import torch\nimport torch.nn.functional as F\n\nx = 3.0\nw = torch.tensor(-2.0, requires_grad=True)\nbahar = F.leaky_relu(w * x + 1)\nloss = (bahar - 4) ** 2\nloss.backward()\nanswer = w.grad.item()\nprint(answer)",
+    "hints": [
+      "Total -5 hai, isliye ReLU 0 deta hai aur gradient bhi 0. Minus par thodi dhalaan rakhne wala function lagao.",
+      "`F.relu(...)` ki jagah `F.___relu(...)`. Andar ka hisaab aur baaki lines waisi hi."
+    ],
+    "success": "Bahar -0.05. Gradient: 2 x (-0.05 - 4) x 0.01 x 3 = -0.243. Ab neuron hil sakta hai.",
+    "tolerance": 0.005,
+    "answer": -0.243
+  }
+}

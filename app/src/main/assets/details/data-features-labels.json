@@ -1,0 +1,183 @@
+{
+ "parts": [
+  {
+   "title": "Model ko data kis roop mein chahiye?",
+   "blocks": [
+    "Model na ghar dekh sakta hai, na broker ki baat sun sakta hai. Usko sirf table milti hai. Isliye har ML project ka pehla kaam yahi hai: sawaal ko aisi table mein badalna jisme saaf ho ki kya pata hai aur kya batana hai.",
+    "Dost se ghar ki keemat poochho toh woh pehle size, kamre aur ghar ki umar poochhta hai. Jo cheezein woh poochhta hai, woh features hain. Aakhir mein jo keemat bolta hai, woh label hai. Model bhi isi dost ki tarah kaam karta hai."
+   ]
+  },
+  {
+   "title": "Row, column, feature, label",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "size",
+       "kamre",
+       "umar",
+       "keemat"
+      ],
+      "rows": [
+       [
+        "800",
+        "2",
+        "10",
+        "30"
+       ],
+       [
+        "1200",
+        "3",
+        "5",
+        "52"
+       ],
+       [
+        "1500",
+        "3",
+        "2",
+        "66"
+       ],
+       [
+        "2000",
+        "4",
+        "8",
+        "80"
+       ]
+      ]
+     }
+    },
+    {
+     "points": [
+      "Row: ek example, yahan ek poora ghar. Isko sample ya record bhi kehte hain.",
+      "Column: ek hi baat, sab gharon ke liye. Size wala column sab ghar ka size hai.",
+      "Feature: woh column jisse andaza lagta hai. Yahan size, kamre aur umar.",
+      "Label ya target: woh column jiska andaza lagana hai. Yahan keemat, lakh rupaye mein."
+     ]
+    },
+    "Label kaunsa hai, yeh table nahi batati, tumhara sawaal batata hai. Isi table se agar poocho ki ghar kitna purana hai, toh umar label ban jaayegi aur keemat ek feature."
+   ]
+  },
+  {
+   "title": "X aur y: dono alag kyun?",
+   "blocks": [
+    "Features ki table ko `X` aur label ki list ko `y` likhte hain. Bada X isliye ki maths mein table ko bade letter se likhte hain, aur chhota y isliye ki woh ek hi line hai. Alag rakhna zaroori hai kyunki seekhte waqt model ko dono milte hain, par andaza lagate waqt sirf X.",
+    {
+     "formula": "y = f(X)",
+     "where": [
+      [
+       "X",
+       "features ki table, n rows aur d columns"
+      ],
+      [
+       "y",
+       "label, n values"
+      ],
+      [
+       "f",
+       "woh rule jo model seekhta hai"
+      ]
+     ]
+    },
+    {
+     "example": "4 ghar, 3 features.\nX ka shape (4, 3): 4 rows, 3 columns\ny ka shape (4,): 4 keematein\n\nHar row ka jawab usi number par hai: X ki row 2 (1200, 3, 5) ka jawab y ki value 2, yaani 52.\n\nFeatures ka average: size (800+1200+1500+2000) / 4 = 1375, kamre 3, umar 6.25."
+    },
+    "X aur y mein rows ki ginti barabar honi chahiye aur kram bhi same. Agar tumne sirf X ko sort kar diya toh har ghar ko kisi aur ghar ki keemat mil jaayegi. Koi error nahi aayega, bas model ulti-seedhi baat seekhega."
+   ]
+  },
+  {
+   "title": "Code mein",
+   "blocks": [
+    {
+     "code": "import pandas as pd\n\ndf = pd.DataFrame({          # haath se bani table\n    \"size\": [800, 1200, 1500, 2000],\n    \"kamre\": [2, 3, 3, 4],\n    \"umar\": [10, 5, 2, 8],\n    \"keemat\": [30, 52, 66, 80],\n})\nX = df.drop(\"keemat\", axis=1)   # label hata kar baaki sab\ny = df[\"keemat\"]                # sirf label\nprint(X.shape, y.shape)         # (4, 3) (4,)"
+    },
+    "`drop` ek column hata kar nayi table deta hai. `axis=1` ka matlab column hatana hai; `axis=0` hota toh row hatti. `df[\"keemat\"]` ek column nikaalta hai.",
+    "Ek ghar ke liye bhi `[[1000]]` likhte hain. Bahar wala bracket table hai, andar wala ek row. `[1000]` sirf ek list hai, aur model ko pata nahi chalta ki yeh ek row hai ya ek column, isliye scikit-learn error deta hai."
+   ]
+  },
+  {
+   "title": "Features ke type",
+   "blocks": [
+    "Type jaanna zaroori hai, kyunki isi se tay hota hai ki column ko model tak kaise pahunchana hai.",
+    {
+     "table": {
+      "headers": [
+       "Type",
+       "Example",
+       "Model ke liye"
+      ],
+      "rows": [
+       [
+        "Number, naap wala",
+        "size, kamai",
+        "seedha, kabhi scaling"
+       ],
+       [
+        "Number, ginti wala",
+        "kamre, bachche",
+        "seedha"
+       ],
+       [
+        "Naam, bina order",
+        "shehar, rang",
+        "one-hot: har ek ka column"
+       ],
+       [
+        "Naam, order wala",
+        "10th, 12th, graduate",
+        "0, 1, 2"
+       ],
+       [
+        "Haan ya na",
+        "parking hai?",
+        "1 ya 0"
+       ]
+      ]
+     }
+    },
+    "PIN code number dikhta hai, par woh naam hai: 302001 kisi se \"bada\" nahi hai. Poocho ki is number ka average nikalne ka koi matlab hai? Nahi hai toh usko naam ki tarah treat karo.",
+    "Label ka type problem ka naam tay karta hai. Label number hai toh regression, group hai toh classification. Aur agar label hai hi nahi, sirf X hai, toh woh unsupervised learning hai."
+   ]
+  },
+  {
+   "title": "Kaunsa feature rakhein?",
+   "blocks": [
+    "Pehla test seedha hai: kya is cheez ke badalne se jawab badal sakta hai? Size badhega toh keemat badhegi, isliye size kaam ka hai. Malik ke naam se keemat nahi badalti. Bekaar column shor badhata hai, aur chhote data mein model usme jhootha pattern dhoond leta hai.",
+    "Doosra test aur zaroori hai: jis waqt andaza lagana hai, kya yeh value us waqt pata hogi? Ghar bikne se pehle keemat batani hai, toh \"registry mein kitna tax laga\" feature nahi ho sakta, kyunki woh bikne ke baad pata chalta hai.",
+    {
+     "mistake": "Label ya uski parchhai ko features mein chhod dena. Keemat lakh mein label hai aur X mein \"keemat rupaye mein\" pada hai toh model bas usko copy karega. Score lagbhag 100% dikhega, aur asli duniya mein model kisi kaam ka nahi hoga. Isko data leakage kehte hain."
+    },
+    "Kitne features lein, iska koi pakka number nahi. Par features badhte jaayein toh unhe samajhne ke liye rows bhi zyada chahiye. 20 ghar aur 50 features ho toh model aasaani se rat lega."
+   ]
+  },
+  {
+   "title": "Independent ka galat matlab",
+   "blocks": [
+    "Features ko independent variables aur label ko dependent variable bhi kehte hain. Kai log samajhte hain ki independent ka matlab features ka aapas mein koi rishta nahi. Aisa nahi hai. Matlab bas itna hai ki yeh input hain, aur label inke hisaab se batana hai.",
+    "Asli data mein features aksar jude hote hain: bade ghar mein kamre bhi zyada hote hain. Aise rishte ko multicollinearity kehte hain. Linear regression mein isse yeh samajhna mushkil ho jaata hai ki keemat size se badhi ya kamron se, chahe andaza theek aa raha ho."
+   ]
+  },
+  {
+   "title": "Interview mein kya poochhte hain",
+   "blocks": [
+    {
+     "asked": [
+      "What is the difference between a feature and a label?",
+      "Feature ek input variable hai jisse model predict karta hai, aur label ya target woh output hai jise predict karna hai. Ghar ki keemat wale data mein size, bedrooms aur age features hain, price label hai. Training mein model ko dono milte hain, prediction ke waqt sirf features. Unsupervised learning mein label hota hi nahi."
+     ]
+    },
+    {
+     "asked": [
+      "Why does scikit-learn expect X to be two-dimensional?",
+      "X ek table hai jiska shape (n_samples, n_features) hota hai. Har row ek sample aur har column ek feature hai. Ek hi sample ho tab bhi shape (1, n_features) chahiye, isliye [[1000]] likhte hain. y aam taur par 1-D hota hai, kyunki har sample ka ek hi label hai. 1-D array ko `reshape(-1, 1)` se ek column wali table bana sakte hain."
+     ]
+    },
+    {
+     "asked": [
+      "How do you decide whether a column should be a feature?",
+      "Do cheezein dekhte hain: target se uska logical ya data mein dikhne wala rishta, aur prediction ke waqt uska available hona. ID aur naam jaise columns aam taur par hata dete hain. Jo column target ke baad banta hai woh leakage hai, chahe uska correlation bahut zyada ho. Phir cross-validation se check karte hain ki column rakhne se score sach mein badhta hai ya nahi."
+     ]
+    }
+   ]
+  }
+ ]
+}

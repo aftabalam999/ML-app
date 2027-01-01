@@ -1,0 +1,175 @@
+{
+ "parts": [
+  {
+   "title": "Kamzor models se tagda model",
+   "blocks": [
+    "Random forest gehre pedon ka average leta hai taaki ratna kam ho. Par kabhi dikkat ulti hoti hai: model itna seedha hota hai ki train data bhi theek se nahi seekh paata. Ise underfitting ya high bias kehte hain. Aise kamzor models ka vote lene se bahut kuch nahi badalta.",
+    "Boosting ka raasta alag hai. Yahan models ek ke baad ek bante hain, aur har naya model wahi sambhalta hai jo ab tak galat hai. Jaise copy jaanchne par teacher galtiyan ghuma deta hai aur agli baar tum unhi par mehnat karte ho. Chhote ped jo akele kamzor hain (weak learners), milkar tagda model (strong learner) ban jaate hain.",
+    {
+     "formula": "F(x) = a1*M1(x) + a2*M2(x) + ... + an*Mn(x)",
+     "where": [
+      [
+       "M1, M2",
+       "ek ke baad ek bane chhote models"
+      ],
+      [
+       "a1, a2",
+       "har model ki baat ka wazan"
+      ],
+      [
+       "F(x)",
+       "sabka jod, aakhri andaza"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "AdaBoost: galat rows ka wazan badhao",
+   "blocks": [
+    "AdaBoost boosting ka purana aur mashhoor tareeka hai. Yeh aksar stump lagata hai, yaani sirf ek sawaal aur do patton wala ped. Galti ki khabar agle stump tak rows ke wazan se pahunchti hai.",
+    {
+     "steps": [
+      "Har row ko barabar wazan do: n rows hon toh 1/n.",
+      "Sabse achha stump banao.",
+      "TE nikaalo: jo rows galat hui, unke wazan ka jod.",
+      "Us wazan se stump ki `say` nikaalo, yaani uski baat kitni maani jaayegi.",
+      "Galat rows ka wazan badhao, sahi rows ka ghatao, phir sabko aise baanto ki jod 1 ho.",
+      "Naye wazan par agla stump banao, aur yahi dohrao."
+     ]
+    },
+    {
+     "formula": "say = 0.5 * ln((1 - TE) / TE)\nsahi row: w * e^(-say)\ngalat row: w * e^(+say)",
+     "where": [
+      [
+       "TE",
+       "galat rows ke wazan ka jod, 0 se 1"
+      ],
+      [
+       "ln",
+       "natural log"
+      ],
+      [
+       "w",
+       "row ka purana wazan"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "AdaBoost haath se: 8 rows",
+   "blocks": [
+    {
+     "example": "Har row ka wazan = 1/8 = 0.125\nStump ne 1 row galat ki: TE = 0.125\nsay = 0.5 * ln(0.875 / 0.125) = 0.5 * ln(7) = 0.973\n\nSahi row: 0.125 * e^(-0.973) = 0.047\nGalat row: 0.125 * e^(0.973) = 0.331\nJod = 7*0.047 + 0.331 = 0.661\n\nJod se bhaag do:\nsahi row = 0.071, galat row = 0.5"
+    },
+    "Ek galat row ab akele aadha wazan rakhti hai, isliye agla stump usko theek karne ki poori koshish karega. TE 0.3 ho toh say 0.42 hoti hai. TE 0.5 ho toh say 0, kyunki woh stump sikka uchhalne jaisa hai.",
+    "Aakhri jawab seedhe haath gin kar nahi, `say` jod kar aata hai. Ek stump 0.97 ke saath haan bole aur do stump 0.42 ke saath nahi, toh haan jeetega: 0.97 banaam 0.84. scikit-learn ka formula thoda alag likha hai (0.5 nahi lagata), par normalise karne ke baad do group mein rows ke wazan wahi nikalte hain."
+   ]
+  },
+  {
+   "title": "Gradient boosting: bachi galti par ped",
+   "blocks": [
+    "Gradient boosting wazan nahi badalta. Har naya ped seedhe residual seekhta hai, yaani asli jawab minus ab tak ka andaza. Squared error mein residual hi woh disha hai jismein andaza badalne se error sabse tez ghat-ta hai. Yeh gradient descent wali hi soch hai, bas kadam ek poora ped hai. Naam isi se pada.",
+    {
+     "formula": "naya andaza = purana andaza + rate * ped(x)",
+     "where": [
+      [
+       "ped(x)",
+       "bachi galti ka andaza"
+      ],
+      [
+       "rate",
+       "learning_rate: sudhaar ka kitna hissa lein"
+      ]
+     ]
+    },
+    {
+     "example": "Kamre: 1, 2, 5, 6   Kiraya (sau mein): 20, 24, 40, 44\nShuru: sabka average = 32\nBachi galti: -12, -8, 8, 12   MSE = 104\n\nPed 1 (kamre <= 3.5?): -10 ya +10, rate 0.5\nAndaza: 27, 27, 37, 37\nBachi galti: -7, -3, 3, 7     MSE = 29\n\nPed 2: -5 ya +5\nAndaza: 24.5, 24.5, 39.5, 39.5\nBachi galti: -4.5, -0.5, 0.5, 4.5   MSE = 10.25"
+    },
+    "Classification mein bhi yahi hota hai. Wahan ped log loss ki bachi galti par bante hain, aur aakhri score sigmoid se chance ban jaata hai."
+   ]
+  },
+  {
+   "title": "Code aur knob",
+   "blocks": [
+    {
+     "code": "import numpy as np\nfrom sklearn.ensemble import AdaBoostClassifier\nfrom sklearn.ensemble import GradientBoostingRegressor\n\nrng = np.random.default_rng(4)\nX = rng.uniform(0, 6, size=(80, 1))\ny = np.sin(X[:, 0]) * 10 + rng.normal(scale=1.5, size=80)\n\nmodel = GradientBoostingRegressor(\n    n_estimators=1000,      # zyada se zyada itne ped\n    learning_rate=0.1,      # har ped ka 10% sudhaar\n    max_depth=2,            # chhote ped\n    n_iter_no_change=10,    # 10 ped tak fayda nahi? ruko\n    random_state=0)\nmodel.fit(X[:60], y[:60])\nprint(\"ped bane:\", model.n_estimators_)\n\nada = AdaBoostClassifier(n_estimators=50, random_state=0)\nada.fit(X[:60], y[:60] > 0)     # default: stump"
+    },
+    {
+     "points": [
+      "`n_estimators` aur `learning_rate` saath chalte hain: rate chhota karo toh ped badhao.",
+      "`max_depth`: aam taur par 2 se 5. Boosting ko gehre ped nahi chahiye.",
+      "`subsample`: 1 se kam rakho toh har ped rows ke random hisse par banta hai, jisse ratna kam ho sakta hai."
+     ]
+    },
+    "Lesson ke data par 60 ped ka test error 2.69 hai, par 300 ped par 4.07 ho jaata hai. Us waqt train error 0.81 se ghat kar 0.06 reh gaya hota hai. Yaani forest ke ulat, boosting mein zyada ped ratna shuru kara sakte hain."
+   ]
+  },
+  {
+   "title": "XGBoost, LightGBM aur baaki",
+   "blocks": [
+    "XGBoost (eXtreme Gradient Boosting) aur LightGBM gradient boosting hi hain, bas bahut tez aur zyada knob wale. XGBoost ped ki gehrai aur patton ki values par regularization bhi lagata hai. LightGBM values ko dabbon (histogram) mein baant kar had dhoondta hai, isliye bade data par tez chalta hai. Dono khaali values khud sambhal lete hain.",
+    "Dono scikit-learn ka hissa nahi hain. Is app ke Python mein woh nahi hain, toh unhe computer par alag install karna padega. scikit-learn mein isi soch ka `HistGradientBoostingClassifier` milta hai.",
+    {
+     "table": {
+      "headers": [
+       "",
+       "Random forest",
+       "Boosting"
+      ],
+      "rows": [
+       [
+        "ped",
+        "alag-alag, aksar gehre",
+        "ek ke baad ek, chhote"
+       ],
+       [
+        "zyadatar kya ghat-ta hai",
+        "variance",
+        "bias"
+       ],
+       [
+        "zyada ped",
+        "score tik jaata hai",
+        "ratna ho sakta hai"
+       ],
+       [
+        "tuning",
+        "kam",
+        "zyada"
+       ]
+      ]
+     }
+    },
+    "Table wale data par boosting aksar sabse achhe models mein hota hai. Par data chhota ho, labels mein galtiyan hon, ya tuning ka time na ho, toh pehle forest lagao. AdaBoost galat label wali row ka wazan badhata hi jaata hai, isliye gande labels usko zyada bigaadte hain."
+   ]
+  },
+  {
+   "title": "Galti aur interview",
+   "blocks": [
+    {
+     "mistake": "Test data ki galtiyan dekh kar agla ped banana. Boosting sirf train data ki galti se seekhta hai. Kitne ped kaafi hain, yeh validation data ya cross-validation se tay karo. Test set ko aakhri jaanch ke liye chhod do."
+    },
+    {
+     "asked": [
+      "What is the difference between bagging and boosting?",
+      "Bagging mein models alag-alag, random samples par bante hain aur ek saath ban sakte hain. Jawab vote ya average se aata hai, aur variance ghat-ta hai. Boosting mein models sequential hote hain: har model pichhle ki galti par dhyaan deta hai, aur jawab weighted jod hota hai. Yeh mainly bias ghatata hai. Random forest bagging hai, AdaBoost aur XGBoost boosting."
+     ]
+    },
+    {
+     "asked": [
+      "How do AdaBoost and gradient boosting differ?",
+      "AdaBoost galat rows ka weight badhata hai aur har weak learner ko uski weighted error se ek vote weight deta hai. Gradient boosting har naya ped loss ke negative gradient par fit karta hai. Squared error ke liye yeh seedhe residuals hote hain. Isliye gradient boosting alag-alag loss functions ke saath chal sakta hai."
+     ]
+    },
+    {
+     "asked": [
+      "What does the learning rate do in boosting?",
+      "Har ped ke sudhaar ko us number se guna karte hain, jaise 0.1. Chhota rate matlab chhote kadam: zyada ped chahiye, par model aksar naye data par behtar chalta hai. Bada rate jaldi seekhta hai aur jaldi overfit kar sakta hai. Isliye `learning_rate` aur `n_estimators` ko saath tune karte hain aur early stopping lagate hain."
+     ]
+    }
+   ]
+  }
+ ]
+}

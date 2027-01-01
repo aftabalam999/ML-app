@@ -1,0 +1,228 @@
+{
+ "parts": [
+  {
+   "title": "Activation ke bina kya hota hai",
+   "blocks": [
+    "Neuron ka pehla kaam sirf guna aur jod hai, aur guna-jod se hamesha seedhi line banti hai. Do aisi layers ek ke baad ek lagao toh lagta hai network gehra ho gaya, par asal mein line ke andar line daalne se phir ek line hi milti hai.",
+    {
+     "example": "Layer 1: y = 2x + 1\nLayer 2: z = 3y - 2\nMilakar: z = 3(2x + 1) - 2 = 6x + 1\n\nJo kaam do layers ne kiya, wahi ek layer weight 6 aur bias 1 se kar deti. 100 layers par bhi yahi hoga."
+    },
+    "Isliye har hidden layer ke baad ek non-linear function lagate hain, yaani jiska graph seedhi line nahi hai. Yahi activation function hai. Har neuron ek mod jodta hai, aur bahut saare mod milkar koi bhi tedha pattern bana sakte hain."
+   ]
+  },
+  {
+   "title": "Step, sigmoid aur tanh",
+   "blocks": [
+    "Step sabse purana hai: total 0 se upar ho toh 1, warna 0. Dikkat yeh hai ki uski dhalaan 0 hai. Network gradient se seekhta hai, aur gradient mein dhalaan guna hoti hai, isliye step ke saath kuch bhi nahi seekha jaata. Sigmoid ne isi switch ko gol karke S jaisa bana diya.",
+    {
+     "formula": "sigmoid(z) = 1 / (1 + e^(-z))\ndhalaan = s * (1 - s)",
+     "where": [
+      [
+       "z",
+       "neuron ka total"
+      ],
+      [
+       "s",
+       "sigmoid(z), 0 aur 1 ke beech"
+      ],
+      [
+       "e",
+       "2.718..."
+      ]
+     ]
+    },
+    {
+     "formula": "tanh(z) = (e^z - e^(-z)) / (e^z + e^(-z))\ndhalaan = 1 - tanh(z)^2",
+     "where": [
+      [
+       "tanh(z)",
+       "-1 aur 1 ke beech"
+      ]
+     ]
+    },
+    {
+     "example": "z = 0: sigmoid 0.5, dhalaan 0.5 x 0.5 = 0.25. tanh 0, dhalaan 1.\nz = 1: sigmoid 0.731, dhalaan 0.197. tanh 0.762, dhalaan 0.420.\nz = 5: sigmoid 0.993, dhalaan 0.0066. tanh 0.9999, dhalaan 0.0002."
+    },
+    "Sigmoid ka jawab 0 se 1 hai, isliye usko probability ki tarah padh sakte hain. Tanh ka beech 0 par hai, toh agli layer ko plus aur minus dono milte hain, aur seekhna aksar sigmoid se tez hota hai. Par dono ki ek kami same hai: z bahut bada ya bahut chhota ho toh graph flat ho jaata hai aur dhalaan almost 0. Ise saturation kehte hain."
+   ]
+  },
+  {
+   "title": "ReLU aur uske bhai",
+   "blocks": [
+    {
+     "formula": "ReLU(z) = max(0, z)\nLeaky ReLU(z) = z agar z > 0, warna 0.01*z",
+     "where": [
+      [
+       "dhalaan, z plus",
+       "dono mein 1"
+      ],
+      [
+       "dhalaan, z minus",
+       "ReLU mein 0, Leaky mein 0.01"
+      ]
+     ]
+    },
+    "ReLU mein e ki power nahi nikaalni padti, bas dekhna hai ki number plus hai ya nahi, isliye yeh bahut sasta hai. Plus wale hisse par dhalaan poori 1 rehti hai, toh gradient chhota nahi hota. Theek 0 par dhalaan define nahi hai; PyTorch wahan 0 maan leta hai, aur kaam chal jaata hai.",
+    {
+     "table": {
+      "headers": [
+       "Naam",
+       "Bahar",
+       "Sabse badi dhalaan",
+       "Kahan"
+      ],
+      "rows": [
+       [
+        "Sigmoid",
+        "0 se 1",
+        "0.25",
+        "haan-naa output"
+       ],
+       [
+        "Tanh",
+        "-1 se 1",
+        "1",
+        "kabhi hidden, RNN"
+       ],
+       [
+        "ReLU",
+        "0 se upar",
+        "1",
+        "hidden, pehli pasand"
+       ],
+       [
+        "Leaky ReLU",
+        "koi bhi number",
+        "1",
+        "neuron mar rahe hon"
+       ]
+      ]
+     }
+    },
+    {
+     "points": [
+      "PReLU: Leaky jaisa, par minus wali slope network khud seekhta hai. Thode parameters badh jaate hain.",
+      "Swish, jise PyTorch mein SiLU kehte hain: `z * sigmoid(z)`. ReLU jaisa par gol, aur 0 ke neeche halka sa jaata hai, lagbhag -0.28 tak.",
+      "GELU: Swish jaisa hi gol, transformers mein bahut milta hai. Yeh dono ReLU se thode mehnge hain aur har baar behtar nahi hote."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Vanishing gradient, numbers se",
+   "blocks": [
+    "Backpropagation mein gradient har layer ki dhalaan se guna hota hua peeche jaata hai. Har dhalaan 1 se chhoti ho toh guna karte-karte number 0 ke paas pahunch jaata hai. Tab shuru ki layers ke weights almost hilte hi nahi. Ise vanishing gradient kehte hain.",
+    {
+     "example": "Sigmoid ki sabse badi dhalaan 0.25 hai. Weights 1 maan lo:\n2 layers: 0.25 x 0.25 = 0.0625\n5 layers: lagbhag 0.001\n10 layers: lagbhag 0.000001\nYeh sabse achhi haalat thi. z 0 se door ho toh isse bhi kam bachega."
+    },
+    "Asli network mein har layer par weights bhi guna hote hain, toh asar unka bhi hota hai. Humne 10 Linear layers ka chhota network 20 alag random shuruaat se chalaya. Pehli layer ka gradient sigmoid ke saath lagbhag 0.0000000005 tha, ReLU ke saath lagbhag 0.000005, yaani hazaaron guna zyada.",
+    "Dhyan do ki ReLU ke saath bhi woh kam hua. ReLU madad karta hai, jaadu nahi. Bahut gehre network mein sahi initialisation, BatchNorm aur skip connections bhi lagte hain."
+   ]
+  },
+  {
+   "title": "Dying ReLU",
+   "blocks": [
+    "ReLU ki apni ek bimari hai. Maan lo ek bade kadam ne kisi neuron ka bias bahut minus kar diya. Ab har input par total minus aata hai, toh bahar 0 aur dhalaan bhi 0. Gradient 0 hai toh weight badlega nahi, aur neuron hamesha ke liye chup ho sakta hai.",
+    {
+     "example": "x = 2, w = -1, b = -1: z = -3\nReLU: bahar 0, dhalaan 0. w ka gradient = galti x 0 x 2 = 0\nLeaky ReLU: bahar -0.03, dhalaan 0.01. w ka gradient = galti x 0.01 x 2\nChhota hi sahi, par 0 nahi. Weight dheere-dheere wapas aa sakta hai."
+    },
+    {
+     "points": [
+      "Learning rate kam karo, taaki itna bada jhatka na lage.",
+      "Phir bhi bahut neurons 0 dein toh Leaky ReLU, PReLU ya GELU try karo.",
+      "Kuch inputs par 0 aana bimari nahi hai, woh toh ReLU ka kaam hai. Bimari tab hai jab har input par 0 aaye."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Output layer par kya lagayein",
+   "blocks": [
+    "Input layer par koi activation nahi lagta, woh sirf data deti hai. Hidden mein ReLU se shuru karo. Output par chunaav is baat se hota hai ki jawab kaisa chahiye, aur loss bhi usi ke saath juda hota hai.",
+    {
+     "formula": "softmax(z_i) = e^(z_i) / (sab e^(z_j) ka jod)",
+     "where": [
+      [
+       "z_i",
+       "i-th class ka score"
+      ],
+      [
+       "jod",
+       "saari classes par, isliye sab milkar 1"
+      ]
+     ]
+    },
+    {
+     "example": "Teen class ke score 3, 1, 0.\ne ki power: 20.09, 2.72, 1. Jod 23.80.\nHisse: 0.844, 0.114, 0.042. Pehli class jeeti.\nSoftmax pakka 1 aur 0 nahi deta, probabilities deta hai."
+    },
+    {
+     "table": {
+      "headers": [
+       "Kaam",
+       "Output",
+       "PyTorch loss"
+      ],
+      "rows": [
+       [
+        "Number, jaise daam",
+        "1 neuron, kuch nahi",
+        "MSELoss ya L1Loss"
+       ],
+       [
+        "Haan ya naa",
+        "1 neuron, sigmoid",
+        "BCEWithLogitsLoss"
+       ],
+       [
+        "Kai mein se ek",
+        "har class ka neuron, softmax",
+        "CrossEntropyLoss"
+       ],
+       [
+        "Ek saath kai label",
+        "har label par sigmoid",
+        "BCEWithLogitsLoss"
+       ]
+      ]
+     }
+    },
+    "Sigmoid hidden mein bura aur output par theek kyun? Kyunki output par woh ek hi baar guna hota hai, layer dar layer nahi. Upar se log loss ke saath uski dhalaan kat jaati hai aur sirf p - y bachta hai."
+   ]
+  },
+  {
+   "title": "PyTorch mein",
+   "blocks": [
+    {
+     "code": "import torch\nimport torch.nn as nn\n\nmodel = nn.Sequential(\n    nn.Linear(4, 16), nn.ReLU(),         # hidden\n    nn.Linear(16, 16), nn.LeakyReLU(0.01),\n    nn.Linear(16, 3))                    # output: score\n\nscore = model(torch.randn(2, 4))\nchance = torch.softmax(score, dim=1)     # sirf dekhne ke liye\nprint(chance.sum(dim=1))                 # har row ka jod 1"
+    },
+    "`dim=1` ka matlab hai ki har row ki classes ke beech hissa baanto. `dim=0` likh doge toh alag-alag photos aapas mein baantne lagenge, aur error bhi nahi aayega.",
+    {
+     "mistake": "Model ke aakhir mein softmax lagakar `CrossEntropyLoss` bhi dena, ya sigmoid lagakar `BCEWithLogitsLoss`. Yeh dono loss andar se khud lagate hain. Do baar lagne se gradient kamzor padta hai. Training mein score seedhe do, probability sirf dikhate waqt nikaalo."
+    }
+   ]
+  },
+  {
+   "title": "Interview ke sawaal",
+   "blocks": [
+    {
+     "asked": [
+      "Why do we need non-linear activation functions?",
+      "Linear layers ka composition bhi linear hota hai. Isliye bina non-linear activation ke kitni bhi deep network ek single linear layer ke barabar hai aur sirf linear pattern seekh sakti hai. Non-linearity aane se network curves aur complex boundaries bana paata hai."
+     ]
+    },
+    {
+     "asked": [
+      "What is the vanishing gradient problem and how do you reduce it?",
+      "Backpropagation mein early layers ka gradient kai layers ke derivatives aur weights ka product hota hai. Sigmoid ka derivative zyada se zyada 0.25 hai, toh product bahut jaldi 0 ke paas aa jaata hai aur early layers seekh nahi paati. Hidden layers mein ReLU jaise activation, achha weight initialisation, BatchNorm aur residual connections isse kam karte hain."
+     ]
+    },
+    {
+     "asked": [
+      "What is dying ReLU?",
+      "Agar kisi neuron ka weighted input har example par negative ho, toh ReLU ka output aur gradient dono 0 rehte hain. Weights update nahi hote, isliye neuron inactive hi reh jaata hai. Bada learning rate iski aam wajah hai. Learning rate kam karna ya Leaky ReLU lagana iska ilaaj hai, kyunki Leaky mein negative side par bhi 0.01 jaisi chhoti slope hoti hai."
+     ]
+    }
+   ]
+  }
+ ]
+}

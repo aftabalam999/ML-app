@@ -1,0 +1,206 @@
+{
+ "parts": [
+  {
+   "title": "Ek had par naapna kaafi kyun nahi",
+   "blocks": [
+    "Model aksar seedha haan ya na nahi bolta, ek score deta hai, jaise 0.7. Faisla had se hota hai: had 0.5 ho toh 0.7 wala beemar. Precision aur recall isi ek had ke liye nikalte hain. Had badli toh dono badal gaye.",
+    "Ab 2 models compare karne hain. Ek 0.5 par achha hai, doosra 0.3 par. Kaunsa behtar hai? ROC curve har had par model ko dekhta hai, aur AUC us poori tasveer ko ek number mein bata deta hai. Isse pata chalta hai ki model beemar aur theek ko alag karna kitna jaanta hai, had chahe jo ho."
+   ]
+  },
+  {
+   "title": "TPR aur FPR",
+   "blocks": [
+    {
+     "formula": "TPR = TP / (TP + FN)\nFPR = FP / (FP + TN)",
+     "where": [
+      [
+       "TPR",
+       "recall: beemaron mein se kitne pakde"
+      ],
+      [
+       "FPR",
+       "theek logon mein se kitnon par jhootha alarm baja"
+      ],
+      [
+       "TP + FN",
+       "saare asli beemar"
+      ],
+      [
+       "FP + TN",
+       "saare asli theek log"
+      ]
+     ]
+    },
+    "Dono ke neeche wale number data se aate hain, model se nahi. Beemar 5 hain toh 5 hi rahenge. Isliye had badalne par sirf upar wala number badalta hai.",
+    "Had neeche laao toh zyada log beemar bole jaate hain. TPR badhega ya wahi rahega, FPR bhi badhega ya wahi rahega. Dono kabhi ghat nahi sakte. Yahi sauda ROC curve dikhata hai."
+   ]
+  },
+  {
+   "title": "Curve haath se banao",
+   "blocks": [
+    {
+     "steps": [
+      "Sabko score ke hisaab se bade se chhote mein lagao.",
+      "(0, 0) se shuru karo: had itni upar ki koi beemar nahi bola gaya.",
+      "Ek-ek karke neeche aao. Insaan sach mein beemar hai toh upar jao, theek hai toh daayein jao.",
+      "Ant mein (1, 1) par pahunchoge: sabko beemar bol diya."
+     ]
+    },
+    "Lesson ke 10 logon mein 5 beemar aur 5 theek hain. Isliye har kadam 1/5 = 0.2 ka hai.",
+    {
+     "table": {
+      "headers": [
+       "had",
+       "asli",
+       "FPR",
+       "TPR"
+      ],
+      "rows": [
+       [
+        "0.95",
+        "beemar",
+        "0",
+        "0.2"
+       ],
+       [
+        "0.85",
+        "beemar",
+        "0",
+        "0.4"
+       ],
+       [
+        "0.8",
+        "theek",
+        "0.2",
+        "0.4"
+       ],
+       [
+        "0.7",
+        "beemar",
+        "0.2",
+        "0.6"
+       ],
+       [
+        "0.5",
+        "theek",
+        "0.4",
+        "0.6"
+       ],
+       [
+        "0.45",
+        "beemar",
+        "0.4",
+        "0.8"
+       ],
+       [
+        "0.35",
+        "theek",
+        "0.6",
+        "0.8"
+       ],
+       [
+        "0.3",
+        "beemar",
+        "0.6",
+        "1.0"
+       ]
+      ]
+     }
+    },
+    "Uske baad 0.2 aur 0.1 wale dono theek hain, toh curve seedha daayein chal kar (1, 1) par khatam hota hai. Achha model pehle upar chadhta hai, phir daayein jaata hai. Sikka uchhalne wala model beech ki tirchhi line ke aas-paas rehta hai."
+   ]
+  },
+  {
+   "title": "AUC: 2 tarah se nikaalo",
+   "blocks": [
+    "AUC yaani Area Under the Curve, curve ke neeche ki jagah. Poora dabba 1 x 1 ka hai, isliye AUC 0 se 1 ke beech hota hai.",
+    {
+     "example": "Jagah se: har baar daayein jaate waqt ek patti banti hai.\n0.2 x 0.4 + 0.2 x 0.6 + 0.2 x 0.8 + 0.4 x 1.0\n= 0.08 + 0.12 + 0.16 + 0.40 = 0.76\nJodon se: 5 x 5 = 25 jode, 19 mein beemar ka score bada\n19 / 25 = 0.76"
+    },
+    "Dono ka jawab ek hi hai, aur doosra tareeka AUC ka asli matlab batata hai. Koi bhi ek beemar aur ek theek insaan uthao: 76% chance hai ki model ne beemar ko zyada score diya. Score barabar ho toh aadha gino.",
+    "AUC 0.5 ka matlab model ki line andaze se behtar nahi. 1.0 ka matlab har beemar har theek insaan se upar hai. 0.5 se kaafi kam aaye toh model ulta bol raha hai, aksar labels ya column ki adla-badli ki wajah se."
+   ]
+  },
+  {
+   "title": "AUC kya nahi batata",
+   "blocks": [
+    {
+     "points": [
+      "Kaunsi had rakhni hai. Curve raaste dikhata hai, chunna tumhe hai.",
+      "Score sach mein chance hai ya nahi. Har score ko 10 se divide kar do toh bhi AUC wahi rehta hai, kyunki line mein kaun aage hai yeh nahi badla.",
+      "Alarm mein kitne sahi honge. FPR bade group par divide hota hai, isliye chhota dikh sakta hai."
+     ]
+    },
+    {
+     "example": "10,000 log, 100 beemar. AUC 0.93.\nHad 1 par FPR sirf 0.16 hai. Par 9900 ka 16% = 1590 jhoothe alarm.\nSahi pakde 85. precision = 85 / 1675 = 0.05"
+    },
+    "Aise data mein precision-recall curve saath mein dekho. Uska ek number average precision hai. Wahan bina kuch jaane wale model ka score 0.5 nahi, positive group ke hisse jitna hota hai, yahan 0.01. Isi model ka average precision 0.35 aata hai: andaze se bahut behtar, par 0.93 jitna chamakdaar nahi."
+   ]
+  },
+  {
+   "title": "Had kaise chunein",
+   "blocks": [
+    "Agar dono galtiyan barabar hon toh woh had lo jahan TPR - FPR sabse bada ho. Ise Youden's J kehte hain. Par hamare 10 logon mein yeh 0.85, 0.7, 0.45 aur 0.3, chaaron par 0.4 hai. Tab galti ka kharch hi faisla karta hai.",
+    {
+     "example": "Maan lo beemar chhoota toh nuksaan 10, jhootha alarm toh 1.\nHad 0.85: 3 chhoote, 0 jhoothe = 30\nHad 0.7: 2 chhoote, 1 jhootha = 21\nHad 0.45: 1 chhoota, 2 jhoothe = 12\nHad 0.3: 0 chhoote, 3 jhoothe = 3. Yahi sabse sasti."
+    },
+    "Had train ya validation data par chuno. Test data par chunoge toh score asli se achha dikhega."
+   ]
+  },
+  {
+   "title": "Code mein",
+   "blocks": [
+    {
+     "code": "from sklearn.metrics import (roc_curve, roc_auc_score,\n                             average_precision_score)\n\n# X_train, y_train par fit kiya hua model\nchance = model.predict_proba(X_test)[:, 1]\n\nfpr, tpr, had = roc_curve(y_test, chance)\nprint(\"AUC:\", roc_auc_score(y_test, chance))\nprint(\"AP:\", average_precision_score(y_test, chance))"
+    },
+    {
+     "points": [
+      "`[:, 1]`: group 1 ka chance. `[:, 0]` loge toh AUC ulta aa jaayega.",
+      "SVM jaisa model chance na de toh `decision_function` ka score do. Sirf kram chahiye, isliye chalega.",
+      "`roc_curve` ki pehli had `inf` hoti hai. Yeh (0, 0) wala point hai, jahan kisi ko beemar nahi bola.",
+      "3 ya zyada groups hon toh `roc_auc_score` ko poora `predict_proba` aur `multi_class=\"ovr\"` do."
+     ]
+    },
+    {
+     "mistake": "`predict()` ke 0/1 par AUC nikaalna. Lesson ke data par had 0.5 wale 0/1 dene se AUC 0.76 ki jagah 0.6 aata hai, kyunki 0.95 aur 0.7 ka farq hi mit gaya."
+    }
+   ]
+  },
+  {
+   "title": "Kab use karein, kab nahi",
+   "blocks": [
+    {
+     "points": [
+      "2 models ko bina had chune compare karna ho toh AUC achha hai.",
+      "Kaam line lagane ka ho, jaise kis customer ko pehle call karein, toh bhi AUC sahi naap hai.",
+      "Positive bahut kam hon toh precision-recall curve bhi dekho.",
+      "Had pehle se tay ho toh us had ki precision aur recall hi asli baat batati hai."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "What does an AUC of 0.8 mean?",
+      "Agar ek random positive aur ek random negative example lein, toh 80% chance hai ki model positive ko zyada score dega. Iska matlab 80% accuracy nahi hai. AUC threshold se independent hai aur sirf ranking ko naapta hai. 0.5 random guessing hai aur 1.0 perfect ranking."
+     ]
+    },
+    {
+     "asked": [
+      "When would you prefer a precision-recall curve over a ROC curve?",
+      "Jab positive class bahut kam ho aur humein usi ki parwah ho, jaise fraud. ROC ka FPR bahut saare true negatives par divide hota hai, isliye hazaaron false positives bhi chhote dikhte hain. Precision seedha batati hai ki alarm mein kitne sahi hain. PR curve ka baseline positive class ka hissa hota hai, 0.5 nahi."
+     ]
+    },
+    {
+     "asked": [
+      "Can two models have the same AUC but behave differently?",
+      "Haan. Do ROC curves ek doosre ko kaat sakte hain aur unka area phir bhi barabar ho sakta hai. Ek model low FPR par achha ho sakta hai, doosra high recall par. Isliye apne kaam ki threshold range mein curve dekhna chahiye, sirf ek number nahi."
+     ]
+    }
+   ]
+  }
+ ]
+}

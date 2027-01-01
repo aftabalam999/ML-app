@@ -1,0 +1,139 @@
+{
+ "parts": [
+  {
+   "title": "K-Means kahan atakta hai",
+   "blocks": [
+    "K-Means har baari inertia ghatata hai aur jab koi point nahi hilta, ruk jaata hai. Par rukna aur sabse achhi jagah par rukna alag baatein hain. Pahaad se utarte hue tum kisi chhote gaddhe mein bhi ruk sakte ho, jabki asli ghaati aage hai. Aisi jagah ko local minimum kehte hain.",
+    "Lesson mein yahi dikha: wahi data, wahi K = 5, par ek shuruaat se inertia 94 aaya aur ek se 639. Kharab wale mein ek jhund par do centre baithe the, aur do jhund milkar ek centre se kaam chala rahe the. Koi centre beech ka khaali maidan paar karke doosri taraf nahi ja saka.",
+    "K-Means ko behtar banane ke chaar tareeke hain: achhi shuruaat, kai shuruaat, sahi scaling, aur bade data ke liye chhote tukde."
+   ]
+  },
+  {
+   "title": "k-means++: shuruaat door-door se",
+   "blocks": [
+    {
+     "steps": [
+      "Pehla centre ek random point par rakho.",
+      "Har point ki sabse paas ke centre se doori D nikaalo.",
+      "Agla centre random chuno, par jis point ka D^2 bada hai uska chance utna zyada.",
+      "K centre hone tak yahi dohrao, phir aam K-Means chalao."
+     ]
+    },
+    {
+     "formula": "chance(point) = D^2 / (sab points ke D^2 ka jod)",
+     "where": [
+      [
+       "D",
+       "point ki sabse paas wale centre se doori"
+      ]
+     ]
+    },
+    {
+     "example": "Umar: 20, 25, 30, 60, 65, 70. Pehla centre 20.\nD^2: 0, 25, 100, 1600, 2025, 2500. Jod 6250.\n\n25 ka chance = 25/6250 = 0.4%\n30 ka chance = 1.6%\n60, 65, 70 ka chance = 25.6%, 32.4%, 40%\n\nYaani 98% chance hai ki doosra centre doosre jhund mein girega."
+    },
+    "Hamesha sabse door wala point kyun nahi lete? Kyunki sabse door wala point aksar outlier hota hai. Chance se chunne par jhund wale points ko bhi mauka milta hai. scikit-learn mein `init=\"k-means++\"` default hai."
+   ]
+  },
+  {
+   "title": "n_init: kai baar khelo",
+   "blocks": [
+    "Achhi shuruaat se bhi kabhi-kabhi kharab nateeja aa sakta hai. Isliye poora K-Means kai baar chalate hain, har baar alag shuruaat se, aur sabse kam inertia wala rakhte hain. Lesson mein random shuruaat ki 6 koshish mein se 1 kharab thi.",
+    {
+     "example": "Maano ek koshish kharab hone ka chance 1/6 hai.\nDo baar chalao: dono kharab = 1/6 * 1/6 = 1/36, yaani 3%\nDas baar chalao: (1/6)^10, yaani lagbhag 0"
+    },
+    "scikit-learn mein `n_init=\"auto\"` default hai. Iska matlab k-means++ ke saath sirf 1 koshish aur random shuruaat ke saath 10. Data chhota ho toh khud `n_init=10` likh do, time zyada nahi lagta. Inertia sirf tabhi compare karo jab data, scaling aur K teeno wahi hon."
+   ]
+  },
+  {
+   "title": "Scaling: sabko barabar mauka",
+   "blocks": [
+    "K-Means doori par chalta hai, aur doori mein bada number jeet-ta hai. Size sq ft mein hazaaron mein ho aur kamre 1 se 6, toh kamron ki baat dab jaati hai. `StandardScaler` har column se uska average ghatata hai aur standard deviation se bhaag deta hai.",
+    {
+     "example": "Ghar A: 1000 sq ft, 1 kamra\nGhar B: 1100 sq ft, 1 kamra\nGhar C: 1050 sq ft, 6 kamre\n\nBina scaling: A se B = 100, A se C = 50.2\nYaani 6 kamre wala ghar A ka zyada apna lagta hai!\n\nChallenge ke 10 gharon par scaling ke baad:\nA se B = 0.73, A se C = 2.07. Ab baat sahi hai."
+    },
+    "Scaling bhi ek faisla hai. Isse tum keh rahe ho ki sab columns barabar zaroori hain. Agar saare columns pehle se ek hi naap mein hain, jaise photo ke pixels, toh scaling ke bina bhi kaam chal sakta hai."
+   ]
+  },
+  {
+   "title": "MiniBatch: bahut bada data",
+   "blocks": [
+    "Lakhon rows hon toh har baari mein sabki doori naapna bhaari padta hai. MiniBatch K-Means har kadam par thodi random rows uthata hai, unhe paas ke centre se jodta hai, aur centre ko thoda sa khiska deta hai.",
+    "Jis centre ne ab tak bahut points dekhe hain, woh kam hilta hai, jaise 100 match ke baad batsman ka average ek match se zyada nahi badalta. Nateeja aksar poore K-Means ke bahut paas hota hai. Lesson mein 5000 points par inertia 6239 aur 6240 aaya.",
+    {
+     "code": "from sklearn.cluster import KMeans, MiniBatchKMeans\nfrom sklearn.datasets import make_blobs\nfrom sklearn.preprocessing import StandardScaler\n\nX, _ = make_blobs(n_samples=5000, centers=3, random_state=0)\nX = StandardScaler().fit_transform(X)   # pehle sabko barabar\n\nfull = KMeans(n_clusters=3,\n              init=\"k-means++\",   # door-door shuruaat\n              n_init=10,          # 10 koshish\n              random_state=0).fit(X)\n\nmini = MiniBatchKMeans(\n    n_clusters=3, batch_size=200,  # ek kadam mein 200 rows\n    n_init=3, random_state=0)\nfor i in range(0, 5000, 1000):\n    mini.partial_fit(X[i:i + 1000])  # data tukdon mein aaye toh\nprint(round(full.inertia_))\nprint(mini.cluster_centers_)"
+    }
+   ]
+  },
+  {
+   "title": "K-Means ke bhai: kab kaun",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "naam",
+       "centre kya hai",
+       "kab"
+      ],
+      "rows": [
+       [
+        "K-Means",
+        "average",
+        "gol jhund, number wale columns"
+       ],
+       [
+        "K-Medians",
+        "har column ki beech wali value",
+        "kuch outlier hon"
+       ],
+       [
+        "K-Medoids",
+        "ek asli point",
+        "outlier, ya koi aur doori chahiye"
+       ],
+       [
+        "K-Modes",
+        "sabse aam value",
+        "text wale columns"
+       ],
+       [
+        "Bisecting",
+        "baar-baar 2 mein kaato",
+        "zyada K, barabar se group"
+       ]
+      ]
+     }
+    },
+    {
+     "example": "Umar: 20, 25, 30, 35, 390 (aakhri galti se likha)\nAverage = 500/5 = 100: kisi ke paas nahi\nBeech wali value (median) = 30: theek jagah"
+    },
+    "Inmein se scikit-learn mein `KMeans`, `MiniBatchKMeans` aur `BisectingKMeans` milte hain. Baaki ke liye alag package chahiye. Aur yaad rakho: achhi shuruaat se K-Means ka aakaar wala niyam nahi badalta. Chaand jaise jhund par 100 shuruaat bhi madad nahi karengi, wahan DBSCAN lo."
+   ]
+  },
+  {
+   "title": "Galti aur interview",
+   "blocks": [
+    {
+     "mistake": "Alag K ya alag scaling wale do model ka inertia compare karna. Scaling badalte hi doori ki naap badal jaati hai, aur K badhane se inertia waise hi ghat-ta hai. Aise mein silhouette dekho."
+    },
+    {
+     "asked": [
+      "What is k-means++ and why is it used?",
+      "Yeh centroids ki smart initialisation hai. Pehla centroid random hota hai, aur har agla centroid distance ke square ke hisaab se chance dekar chunte hain. Isse shuru ke centroids aam taur par door-door hote hain, kharab local minimum ka chance kam hota hai aur algorithm aksar jaldi converge karta hai. Yeh scikit-learn ka default hai."
+     ]
+    },
+    {
+     "asked": [
+      "When would you use MiniBatchKMeans?",
+      "Jab data itna bada ho ki har iteration mein poora data dekhna mehnga pade, ya data stream mein aa raha ho. Har step mein chhota random batch lekar centroids update hote hain. Yeh tez hai aur memory kam leta hai. Badle mein inertia thoda zyada aa sakta hai. Chhote data par aam K-Means hi theek hai."
+     ]
+    },
+    {
+     "asked": [
+      "How do you make K-Means robust to outliers?",
+      "Pehle outliers dhoondh kar dekho ki woh galti hain ya asli, aur zaroorat ho toh hatao. `RobustScaler` se scaling par unka asar kam hota hai. K-Medoids ya K-Medians le sakte ho, kyunki mean ki tarah unka centre ek extreme value se nahi bhaagta. DBSCAN bhi option hai, jo akele points ko noise bata deta hai."
+     ]
+    }
+   ]
+  }
+ ]
+}

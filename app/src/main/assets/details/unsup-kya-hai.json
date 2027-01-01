@@ -1,0 +1,141 @@
+{
+ "parts": [
+  {
+   "title": "Jab kisi ne jawab likha hi nahi",
+   "blocks": [
+    "Ab tak har data ke saath sahi jawab tha: ghar ki keemat, pass ya fail, spam ya nahi. Isi jawab ko label ya `y` kehte hain. Par asli duniya mein zyadatar data aise nahi aata. Dukaan ke paas hazaaron bill hote hain, par kisi bill par yeh nahi likha hota ki yeh kis tarah ka grahak hai.",
+    "Har row par label lagwane mein time aur paisa lagta hai. Kai baar toh kisi ko pata hi nahi hota ki label kya hona chahiye. Unsupervised learning isi jagah kaam aata hai: sirf `X` do, aur algorithm usmein chhupe pattern khud dhoondta hai.",
+    {
+     "example": "Ghar mein purane button ka dabba hai. Kisi ne nahi bataya ki kitne tarah ke hain.\nPhir bhi tum unhe alag kar loge: bade ek taraf, chhote ek taraf, chamakne wale alag.\nTumne size aur rang dekh kar khud pattern pakda. Unsupervised model bhi yahi karta hai."
+    }
+   ]
+  },
+  {
+   "title": "Supervised se farq",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "",
+       "Supervised",
+       "Unsupervised"
+      ],
+      "rows": [
+       [
+        "data",
+        "X aur sahi jawab y",
+        "sirf X"
+       ],
+       [
+        "kaam",
+        "naye data ka jawab batana",
+        "chhupa pattern dhoondna"
+       ],
+       [
+        "misaal",
+        "regression, classification",
+        "clustering, PCA, ajeeb cheez pakadna"
+       ],
+       [
+        "jaanch",
+        "accuracy, MSE",
+        "score, aankh aur samajh"
+       ]
+      ]
+     }
+    },
+    "Code mein bhi farq dikhta hai. Supervised mein `model.fit(X, y)` likhte hain, unsupervised mein `model.fit(X)`. Seekhna yahan bhi hota hai, bas koi yeh nahi batata ki jawab sahi tha ya galat. Model ek andar ka target lekar chalta hai, jaise K-Means ka target hai ki har point apne group ke centre ke paas ho.",
+    "Kabhi dono saath lagte hain. Jaise pehle unsupervised se 64 columns ko 20 banao, phir unhi 20 par supervised model chalao."
+   ]
+  },
+  {
+   "title": "Chaar bade kaam",
+   "blocks": [
+    {
+     "points": [
+      "Clustering: ek jaise points ke group banana. Jaise grahak, students ya gaon.",
+      "Dimension kam karna: bahut saare columns ko thode columns mein samet lena, jitni ho sake utni jaankari bacha kar.",
+      "Ajeeb cheez pakadna (anomaly detection): jo row baaki sabse alag dikhe, jaise chori wala payment.",
+      "Rishte dhoondna (association): kaun si cheezein aksar saath kharidi jaati hain."
+     ]
+    },
+    {
+     "example": "Clustering: 18 grahak -> 3 group (isi lesson mein)\nDimension: ek photo ke 64 pixel -> 2 number, taaki graph bana sakein\nAjeeb: roz 500 se 5000 rupaye bhejne wale account se achanak 15 lakh\n\nRishta: 100 bill, chai 40 mein, biscuit 30 mein, dono 20 mein\nChai wale bills mein biscuit = 20/40 = 50%\nSab bills mein biscuit = 30/100 = 30%\n50 / 30 = 1.67, yaani chai ke saath biscuit ka chance 1.67 guna"
+    },
+    "Har kaam ke apne algorithm hain aur is track mein sab aage aayenge. Pehle yeh socho ki tumhara sawaal kaun sa hai, phir algorithm chuno."
+   ]
+  },
+  {
+   "title": "Poora raasta, kadam dar kadam",
+   "blocks": [
+    {
+     "steps": [
+      "Sawaal likho: group chahiye, chhota data chahiye, ya ajeeb rows?",
+      "Kaam ke columns chuno. ID aur phone number jaisi cheezein hata do.",
+      "Khaali values sambhalo aur numbers ko scale karo, kyunki zyadatar tareeke doori naapte hain.",
+      "Algorithm chalao, aur ek se zyada settings aazmao.",
+      "Har group ka average dekho aur usko naam do.",
+      "Parkho ki nateeja kaam ka hai ya nahi: kya isse koi faisla badlega?"
+     ]
+    },
+    "Scaling yahan bahut asar karti hai. Maano umar 20 se 60 ke beech hai aur kamaai 10,000 se 50,000 ke beech. Doori mein kamaai ka 1,000 ka farq umar ke 40 saal par bhaari pad jaayega, aur groups sirf kamaai se banenge."
+   ]
+  },
+  {
+   "title": "Code mein",
+   "blocks": [
+    {
+     "code": "import numpy as np\nfrom sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler\n\n# umar, mahine ki kamaai\nX = np.array([[22, 15000], [25, 18000], [23, 16000],\n              [48, 45000], [52, 50000], [50, 47000]])\n\nX_scaled = StandardScaler().fit_transform(X)\nmodel = KMeans(n_clusters=2, n_init=10, random_state=0)\ngroups = model.fit_predict(X_scaled)   # y kahin nahi diya\n\nfor g in range(2):\n    print(g, X[groups == g].mean(axis=0))   # average se samjho"
+    },
+    "Group 0 aur 1 sirf number hain, koi rank nahi. Dobara chalane par number aapas mein badal sakte hain, par saath wale log wahi reh sakte hain. Isliye average nikaal kar naam hum dete hain, jaise lesson mein 15.8 baar aane wale group ko 'roz aane wale' kaha."
+   ]
+  },
+  {
+   "title": "Sahi hai ya nahi, kaise pata chale",
+   "blocks": [
+    "Sahi jawab nahi hai, toh accuracy bhi nahi nikal sakti. Phir bhi aankh band karke maanna zaroori nahi. Teen tarah se parakhte hain.",
+    {
+     "points": [
+      "Andar ka score: silhouette jaisa number, jo batata hai ki groups kitne saaf alag hain.",
+      "Tikaau hai ya nahi: data ka thoda hissa hata kar ya alag shuruaat se dobara chalao. Groups bilkul badal jaayein toh bharosa mat karo.",
+      "Kaam ka hai ya nahi: dukaandaar ko dikhao. Agar har group ke liye alag offer soch paaye, toh groups kaam ke hain."
+     ]
+    },
+    "Ek baat yaad rakho: K-Means ko bilkul bikhra hua data doge, tab bhi woh 3 group bana dega. Group ban jaana is baat ka proof nahi ki asli mein group the."
+   ]
+  },
+  {
+   "title": "Kahan kaam aata hai, kahan nahi",
+   "blocks": [
+    "Dukaan grahakon ke group banati hai, bank ajeeb payment dhoondta hai, news app ek jaisi khabrein saath rakhta hai, aur doctor mareezon mein milte-julte pattern dekhte hain. Supervised model se pehle bhi yeh kaam aata hai: columns kam karna, outlier dhoondna, ya data ko pehli baar samajhna.",
+    "Par agar tumhare paas achhe labels hain aur sawaal seedha hai, jaise 'yeh grahak loan chukayega ya nahi', toh supervised hi lo. Clustering tumhare man ka sawaal nahi jaanti. Woh group umar se bhi bana sakti hai, jabki tumhe loan se matlab tha."
+   ]
+  },
+  {
+   "title": "Galti aur interview",
+   "blocks": [
+    {
+     "mistake": "Cluster ke number ko sahi jawab samajh lena, jaise 'cluster 1 matlab achha grahak'. Number ka apna koi matlab nahi. Har group ka average aur kuch asli rows dekho, tab naam do."
+    },
+    {
+     "asked": [
+      "What is the difference between supervised and unsupervised learning?",
+      "Supervised learning mein input ke saath labelled output hota hai, aur model naye input ka output predict karna seekhta hai. Classification aur regression isi mein aate hain. Unsupervised learning mein sirf input hota hai, aur model structure dhoondta hai. Clustering, dimensionality reduction, anomaly detection aur association isi mein aate hain. Supervised ko accuracy jaise metric se jaanchte hain, unsupervised ko silhouette jaise score aur domain ki samajh se."
+     ]
+    },
+    {
+     "asked": [
+      "How do you evaluate a clustering model without labels?",
+      "Internal metrics dekhte hain, jaise silhouette score ya inertia ka elbow. Phir stability dekhte hain: alag random state ya data ke alag hisse par groups milte-julte hain ya nahi. Uske baad har cluster ka profile banate hain aur domain expert se poochte hain ki woh kaam ka hai ya nahi. Agar kuch rows ke labels mil jaayein, toh adjusted Rand index se bhi compare kar sakte hain."
+     ]
+    },
+    {
+     "asked": [
+      "Give two ways unsupervised learning helps supervised learning.",
+      "Pehla, PCA jaise tareeke columns kam kar dete hain, jisse training tez hoti hai aur KNN jaise distance-based models ko madad mil sakti hai. Doosra, anomaly detection se ajeeb ya galat rows mil jaati hain. Cluster ka number ek naye feature ki tarah bhi de sakte hain. Yeh sab sirf train data par fit karna chahiye."
+     ]
+    }
+   ]
+  }
+ ]
+}

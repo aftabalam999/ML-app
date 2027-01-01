@@ -1,0 +1,240 @@
+{
+ "parts": [
+  {
+   "title": "Naye column kyun banayein?",
+   "blocks": [
+    "Model ko duniya ki samajh nahi hoti. Usko EMI 20,000 aur kamai 35,000 dikhte hain, par yeh nahi pata ki 20,000 is insaan ke liye bhaari hai. Yeh baat tum jaante ho. Feature engineering ka matlab hai apni samajh ko ek column mein likh dena, taaki model usko seedha dekh sake.",
+    "Feature selection iska doosra hissa hai: jo columns kaam ke hain unhe rakhna, baaki hatana. Ek mein jodte ho, doosre mein ghatate ho. Dono mein pehle se pata nahi hota ki kya chalega, isliye banao, jaancho, phir rakho ya hatao.",
+    "Is lesson ka data 60 logon ka namoona hai, jo humne banaya hai: umar, kamai, emi, tareekh, kaam, padhai, call aur label `der` (1 matlab EMI late hui). Humne isko aise banaya ki der zyadatar EMI ke bojh se ho."
+   ]
+  },
+  {
+   "title": "Ratio: do column se ek kaam ki baat",
+   "blocks": [
+    {
+     "formula": "bojh = emi / kamai",
+     "where": [
+      [
+       "emi",
+       "har mahine kitna chukana hai"
+      ],
+      [
+       "kamai",
+       "har mahine ki kamai"
+      ],
+      [
+       "bojh",
+       "kamai ka kitna hissa EMI mein jaata hai"
+      ]
+     ]
+    },
+    {
+     "example": "Pehla insaan: 20,000 / 58,000 = 0.34, time par diya\nChhatha insaan: 20,000 / 35,000 = 0.57, der hui\nEMI dono ki same, bojh alag.\n\nLabel der ke saath correlation (60 log):\nkamai -0.01, emi 0.52, bojh 0.74"
+    },
+    "Kamai ka correlation lagbhag 0 hai. Akele dekhte toh usko hata dete! Par bojh mein wahi kamai kaam aayi. Isliye koi column akela kamzor dikhe toh turant mat phenko, pehle socho ki kisi aur ke saath milkar kuch kehta hai kya.",
+    "Aise hi aur: kul kharch ÷ kitni baar aaye = ek baar ka kharch, aur wazan ÷ height ka square = BMI. Bhaag dete waqt dekh lo ki neeche 0 na ho."
+   ]
+  },
+  {
+   "title": "Group aur tareekh",
+   "blocks": [
+    "Umar ko group mein daalne ko binning kehte hain. Yeh tab kaam aata hai jab asar seedhi line mein nahi badhta. Jaise bus ka ticket bachchon aur bujurgon dono ke liye sasta ho, toh \"umar badhi, daam badha\" wali line galat hai, par group sahi pakad lete hain.",
+    "Tareekh ko model text samajhta hai. Usme se mahina, hafte ka din, ya \"kitne din pehle\" nikalo. Tyohaar ke mahine mein bikri alag hoti hai, aur Sunday ko clinic band rehta hai. Yeh pattern poori tareekh mein chhupa hota hai, tukdon mein dikh jaata hai.",
+    {
+     "code": "import pandas as pd\n\ndf = pd.read_csv(\"udhaar.csv\")       # file se table\ndf[\"bojh\"] = df[\"emi\"] / df[\"kamai\"] # har row ka hisaab\n\n# 20 se upar 30 tak jawan, 30 se upar 45 tak beech, ...\ndf[\"group\"] = pd.cut(df[\"umar\"], bins=[20, 30, 45, 62],\n                     labels=[\"jawan\", \"beech\", \"bade\"])\n\ndf[\"tareekh\"] = pd.to_datetime(df[\"tareekh\"])\ndf[\"mahina\"] = df[\"tareekh\"].dt.month       # 1 se 12\ndf[\"din\"] = df[\"tareekh\"].dt.dayofweek      # Monday = 0\nprint(df[[\"umar\", \"group\", \"bojh\", \"mahina\", \"din\"]].head(3))"
+    },
+    "`pd.cut` mein 4 kinaare dene se 3 group bante hain. Har group mein daayin taraf wala kinaara shaamil hota hai, isliye 30 saal wala jawan mein aata hai. Binning mein jaankari kam bhi hoti hai: 31 aur 45 ab ek hain. Is data mein teeno group mein der ka hissa 50%, 53% aur 56% nikla, yaani yahan umar ke group se khaas fayda nahi."
+   ]
+  },
+  {
+   "title": "Text ko number: do tareeke",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "",
+       "Label encoding",
+       "One-hot encoding"
+      ],
+      "rows": [
+       [
+        "Kya karta hai",
+        "har naam ko ek number",
+        "har naam ka 0/1 column"
+       ],
+       [
+        "Kab",
+        "order ho: 10th, 12th, graduate",
+        "order na ho: kheti, dukaan, naukri"
+       ],
+       [
+        "Columns",
+        "1 hi rehta hai",
+        "jitne naam, utne"
+       ],
+       [
+        "Khatra",
+        "jhootha order",
+        "bahut naam ho toh bahut columns"
+       ]
+      ]
+     }
+    },
+    "Linear model aur KNN number ko number ki tarah hi lete hain. Kheti 0, dukaan 1, naukri 2 diya toh unke liye naukri dukaan se utni hi aage hai jitni dukaan kheti se. Yeh humne kabhi nahi kaha. Tree models aise number se kaam chala lete hain, par unme bhi order jhootha hi hota hai.",
+    {
+     "code": "order = {\"10th\": 0, \"12th\": 1, \"graduate\": 2}\ndf[\"padhai_no\"] = df[\"padhai\"].map(order)  # naam -> number\n\nX = pd.get_dummies(\n    df[[\"umar\", \"kamai\", \"emi\", \"bojh\", \"mahina\", \"kaam\"]],\n    columns=[\"kaam\"], drop_first=True, dtype=int)\nprint(list(X.columns))"
+    },
+    "`map` har naam ko dictionary wale number se badalta hai. Spelling match na ho toh NaN aa jaata hai, isliye baad mein `isna().sum()` dekho. `dtype=int` se True/False ki jagah 1/0 aata hai.",
+    "`drop_first=True` pehla naam (yahan dukaan) hata deta hai. `kaam_kheti` aur `kaam_naukri` dono 0 hon toh matlab dukaan, toh teesra column koi nayi baat nahi batata. Linear regression mein yeh faltu column coefficients ko uljha deta hai, isko dummy variable trap kehte hain. Trees mein iski zaroorat nahi hoti.",
+    {
+     "mistake": "Poori table par `.astype(int)` laga dena taaki True/False 1/0 ban jaaye. Isse 0.57 wala bojh bhi 0 ho jaata hai! Sirf dummies ko int banao, `dtype=int` se."
+    }
+   ]
+  },
+  {
+   "title": "Selection: kam, par kaam ke",
+   "blocks": [
+    "Zyada columns ka matlab zyada shor, aur chhote data mein model shor ko bhi pattern samajh leta hai. Kam features se model jaldi seekhta hai, samajhna aasaan hota hai, aur app mein user se kam cheezein poochhni padti hain.",
+    {
+     "table": {
+      "headers": [
+       "Parivaar",
+       "Kaise",
+       "Example"
+      ],
+      "rows": [
+       [
+        "Filter",
+        "model se pehle, ginti se",
+        "correlation, chi-square, SelectKBest"
+       ],
+       [
+        "Wrapper",
+        "model ko baar-baar chala kar",
+        "RFE: sabse kamzor hatate jao"
+       ],
+       [
+        "Embedded",
+        "model seekhte hue khud",
+        "Lasso, tree importance"
+       ]
+      ]
+     }
+    },
+    "Correlation se chunte waqt minus hata kar dekho: -0.7 utna hi kaam ka hai jitna 0.7. Do features aapas mein bahut jude hon toh aksar ek kaafi hota hai.",
+    "Jab feature aur label dono group hon, chi-square test lagta hai. Woh poochhta hai: agar dono ka koi rishta na hota toh har khaane mein kitne log hote, aur asli ginti usse kitni door hai?",
+    {
+     "formula": "chi2 = jod( (O - E)^2 / E )\nE = row total * column total / N",
+     "where": [
+      [
+       "O",
+       "asli ginti"
+      ],
+      [
+       "E",
+       "rishta na hota toh kitni hoti"
+      ],
+      [
+       "N",
+       "kul log"
+      ]
+     ]
+    },
+    {
+     "example": "Bojh 0.4 se zyada? aur der hui?\n\nkam bojh: 25 time par, 7 der (kul 32)\nzyada bojh: 3 time par, 25 der (kul 28)\n\nKam bojh, time par: E = 32 x 28 / 60 = 14.93\n(25 - 14.93)^2 / 14.93 = 6.79\nChaaron khaane jodo: 6.79 + 5.94 + 7.76 + 6.79 = lagbhag 27.27\n\nBada number, p-value 0.05 se bahut kam: rishta hai.\nKaam aur der: p = 0.21, saboot nahi mila."
+    },
+    "p-value batati hai ki rishta na hota tab bhi itna farq sirf kismat se dikhne ka chance kitna tha. p zyada ho toh yeh saabit nahi hota ki rishta nahi hai, bas saboot kam hai. (scipy 2x2 table par ek chhota sudhaar lagata hai, isliye wahan 24.62 dikhega.)"
+   ]
+  },
+  {
+   "title": "SelectKBest aur model ki raay",
+   "blocks": [
+    "`SelectKBest` har feature ko ek test se number deta hai aur upar ke k rakhta hai. `f_classif` number wale feature aur group wale label ke liye hai. Regression mein `f_regression` lo.",
+    {
+     "code": "from sklearn.ensemble import RandomForestClassifier\nfrom sklearn.feature_selection import SelectKBest, f_classif\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\ny = df[\"der\"]\nfor k in [1, 3, 7]:          # kitne features rakhein\n    model = make_pipeline(StandardScaler(),\n                          SelectKBest(f_classif, k=k),\n                          LogisticRegression())\n    print(k, round(cross_val_score(model, X, y, cv=5).mean(), 3))\n\nforest = RandomForestClassifier(n_estimators=200,\n                                random_state=0).fit(X, y)\nprint(dict(zip(X.columns, forest.feature_importances_.round(2))))"
+    },
+    "Nateeja: 1 feature par 0.90, 3 par 0.85, aur saare 7 par 0.767. Is data mein ek achha column 7 mile-jule columns se behtar nikla. Random forest ne bhi bojh ko sabse upar rakha: 0.48, phir emi 0.21 aur kamai 0.13.",
+    "Importance ko aakhiri sach mat maano. Do features ek jaisi baat kehte hon toh number dono mein bant jaata hai. Aur bahut alag-alag values wale column ko trees thoda zyada number de dete hain."
+   ]
+  },
+  {
+   "title": "Leakage: sabse meetha dhokha",
+   "blocks": [
+    "Leakage tab hota hai jab model ko aisi jaankari mil jaaye jo asli faisle ke waqt nahi hogi. Iske do aam raaste hain.",
+    {
+     "points": [
+      "Column mein jawab chhupa ho: `call` yaani vasooli ke phone der hone ke baad jaate hain. Umar, kamai aur emi ke saath isko joda toh score 1.00 aa gaya. Naye insaan ke liye yeh column khaali hoga.",
+      "Chunne mein jawab dikh jaaye: baantne se pehle poore data par features chunna."
+     ]
+    },
+    {
+     "example": "Doosra raasta kitna bura hai? Humne 60 rows aur 1,000 columns bilkul random banaye. Label bhi random. Sahi score lagbhag 0.50 hona chahiye.\n\nPehle poore data par best 10 chune, phir cv: 0.87\nPipeline ke andar chune, phir cv: 0.37\n\n0.87 poora jhooth hai. 1,000 mein se kuch columns kismat se label jaise dikh gaye, aur test rows bhi us chunne mein shaamil thi. 0.37 bhi 0.50 ke aas-paas ki kismat hi hai, rows kam hain."
+    },
+    {
+     "mistake": "Score 99% dekh kar khush ho jaana. Itna achha score aaye toh pehle sabse taakatwar column ko dekho aur poocho: faisla lete waqt yeh mujhe pata hoga? Label se bana hua koi bhi column feature nahi ho sakta."
+    }
+   ]
+  },
+  {
+   "title": "Selection ya extraction?",
+   "blocks": [
+    "Selection purane columns mein se kuch chunta hai, unka naam aur matlab wahi rehta hai. Extraction kai columns ko mila kar naye banata hai, jaise PCA, jo aage ke course mein hai. Ghar ki lambai aur chaudai se milkar ek \"bada-pan\" wala number ban jaaye, kuch aisa.",
+    {
+     "table": {
+      "headers": [
+       "",
+       "Selection",
+       "Extraction"
+      ],
+      "rows": [
+       [
+        "Columns",
+        "purane, kam",
+        "naye, mile hue"
+       ],
+       [
+        "Samajhna",
+        "aasaan",
+        "mushkil"
+       ],
+       [
+        "Poochhna kya padega",
+        "sirf chune hue",
+        "saare purane"
+       ],
+       [
+        "Kab",
+        "kuch columns bekaar hon",
+        "bahut columns aapas mein jude hon"
+       ]
+      ]
+     }
+    },
+    "Kitne features rakhein, iska pakka number nahi hota. Ek seedha model banao, uska cv score likho, ek badlaav karo, phir score dekho. Farq bahut chhota ho toh kam columns wala rakho. Aur bahut saare k aazma kar sabse achha chuna ho toh aakhiri score alag rakhe test se lo."
+   ]
+  },
+  {
+   "title": "Interview mein kya poochhte hain",
+   "blocks": [
+    {
+     "asked": [
+      "What is the difference between feature engineering, selection and extraction?",
+      "Feature engineering mein domain knowledge se naye useful columns banate ya badalte hain, jaise EMI-to-income ratio ya date se month. Feature selection mein existing columns ka ek subset rakhte hain. Feature extraction mein columns ko combine karke naye components banate hain, jaise PCA. Selection mein matlab saaf rehta hai, extraction mein interpretability kam ho jaati hai."
+     ]
+    },
+    {
+     "asked": [
+      "When would you use label encoding instead of one-hot encoding?",
+      "Jab categories mein asli order ho, jaise small, medium, large, tab unhe order ke hisaab se integers dete hain. Nominal categories jaise city ya occupation mein one-hot use karte hain, warna linear aur distance-based models jhootha order seekh lete hain. Two categories ho toh 0/1 kaafi hai. Bahut zyada categories hon toh one-hot bahut columns banata hai, tab rare categories ko group karna ya doosri encoding sochni padti hai."
+     ]
+    },
+    {
+     "asked": [
+      "What is data leakage? Give an example.",
+      "Jab training mein aisi information aa jaaye jo prediction ke waqt available nahi hogi, usko data leakage kehte hain. Example: loan default predict karte waqt number of recovery calls feature mein rakhna, kyunki calls default ke baad hoti hain. Doosra example: split se pehle poore data par scaler ya feature selector fit karna. Offline score bahut achha dikhta hai par production mein model fail ho jaata hai. Bachne ke liye pehle split karte hain aur saare steps Pipeline mein rakhte hain."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -20,6 +20,10 @@
        "Phone ka camera chehra dhoondh kar focus karta hai, map raasta sujhata hai."
       ],
       [
+       "Detail mein samjho",
+       "AI ek bada umbrella hai, jiske andar machine se samajhdaari wala kaam karwane ke saare tareeke aate hain. Iski zaroorat wahan padti hai jahan kaam sirf jod-ghatav ka nahi hota. Koi awaaz pehchanni ho, kisi sentence ka matlab nikalna ho, ya kai options mein se ek chunna ho, toh seedha calculator kaafi nahi hai.\n\nAI banane ke do bade raaste hain. Pehla, insaan khud rules likhe, jaise purane chess programs mein hota tha. Doosra, machine data se khud pattern seekhe, jise Machine Learning kehte hain. Deep Learning is doosre raaste ka hi ek hissa hai. Yaani AI sabse bada circle hai, uske andar ML, aur ML ke andar DL.\n\nAaj ka zyadatar AI \"narrow\" hai, matlab ek hi tarah ke kaam mein achha. Spam pakadne wala model tumhe raasta nahi bata sakta.\n\nInterviewer aksar poochhta hai: kya har AI, ML hota hai? Jawab hai nahi. Fixed rules se chalne wala chess program AI hai, par usne data se kuch nahi seekha. Ulta sach hai: har ML system AI ke andar aata hai."
+      ],
+      [
        "English mein bolo",
        "Artificial Intelligence is the field of building systems that do tasks which normally need human intelligence, such as understanding language or images."
       ]
@@ -38,6 +42,10 @@
       [
        "Roz ka udaharan",
        "Bachcha bahut saare aam dekh kar aam pehchanta hai, rule ratkar nahi."
+      ],
+      [
+       "Detail mein samjho",
+       "Normal program mein hum rules aur data dete hain, aur computer result deta hai. Machine Learning mein hum data aur sahi results dete hain, aur computer rules khud nikaalta hai. Nikle hue yeh rules hi model hain. Iski zaroorat tab padti hai jab rules itne zyada ya itne uljhe hue hon ki haath se likhna mushkil ho jaaye, jaise spam ya handwriting pehchanna.\n\nKaam ke steps yeh hain: problem tay karo, data jama karo, data saaf karo, train aur test mein baanto, model train karo, test par jaancho, phir app mein lagao aur nazar rakho. Zyadatar mehnat data wale hisse mein lagti hai, model ka code aksar chhota hota hai.\n\nSeekhne ke teen main tareeke hain. Supervised mein sahi answer saath hota hai. Unsupervised mein sirf input hota hai aur groups dhoondhne hote hain. Reinforcement mein agent reward se seekhta hai.\n\nFollow-up question: ML kab use nahi karna chahiye? Jab rule simple aur pakka ho, jaise 18% GST nikaalna. Wahan ek line ka formula sasta, tez aur hamesha sahi hai. Data bahut kam ya kharab ho, tab bhi ML se umeed mat rakho."
       ],
       [
        "English mein bolo",
@@ -60,6 +68,10 @@
        "Chehra: pehli layers lakeerein pakadti hain, beech wali aankh-naak, aakhri poora chehra."
       ],
       [
+       "Detail mein samjho",
+       "Purane ML mein features insaan sochkar banata hai, jaise spam ke liye mail ki lambai ya links ki ginti. Photo ya awaaz mein aise features haath se banana bahut mushkil hai. Deep Learning yeh kaam khud karta hai: raw pixels ya sound do, network apne kaam ke features training mein seekh leta hai.\n\n\"Deep\" ka matlab hai ki input aur output ke beech kai hidden layers hain. Har layer pichhli layer ka output leti hai aur usse thoda bada pattern banati hai. Training mein network prediction karta hai, loss nikalta hai, backpropagation har weight ka gradient deta hai aur optimizer weights badalta hai.\n\nYeh lagbhag 2010 ke baad tezi se badha, kyunki data bahut ho gaya, GPU se hisaab tez hua, aur CNN aur transformer jaise naye designs aaye. Iski keemat bhi hai: zyada data, zyada compute, aur yeh samajhna mushkil ki model ne faisla kyun liya.\n\nInterviewer poochhega: kya DL hamesha ML se behtar hai? Nahi. Kuch hazaar rows ki table par random forest ya gradient boosting aksar barabar ya behtar chalte hain, aur unhe train karna sasta hota hai."
+      ],
+      [
        "English mein bolo",
        "Deep Learning is a part of Machine Learning that uses neural networks with many layers to learn features directly from raw data."
       ]
@@ -78,6 +90,10 @@
       [
        "Roz ka udaharan",
        "Ghar ki keemat batani ho toh size, kamre aur mohalla features hain."
+      ],
+      [
+       "Detail mein samjho",
+       "Model duniya ko sirf un numbers se jaanta hai jo tum usko dete ho, aur wahi numbers features hain. Isliye model kitna achha banega, yeh bahut had tak features par depend karta hai. Agar tum second-hand bike ki price batana chahte ho par model ko yeh nahi dete ki bike kitni chali hai, toh achha algorithm bhi andhere mein teer chalayega.\n\nFeatures alag-alag type ke hote hain. Numeric, jaise 32,000 km. Categorical, jaise company ka naam, jise one-hot encoding se 0 aur 1 wale columns mein badalte hain. Date ya text se bhi features nikaal sakte ho. Poori feature table ko aksar X likhte hain aur jo batana hai usko y. 1000 bikes aur 6 features hon toh X ka shape (1000, 6) hoga.\n\nZyada features hamesha achhe nahi hote. Bekaar columns noise laate hain, overfitting badha sakte hain aur training dheemi karte hain.\n\nTrap yeh hai ki log features ko \"independent variables\" sunkar maan lete hain ki woh aapas mein jude nahi hote. Yeh galat hai. Ghar ka size aur kamre saath-saath badhte hain, jise multicollinearity kehte hain. \"Independent\" ka matlab yahan sirf input hai."
       ],
       [
        "English mein bolo",
@@ -100,6 +116,10 @@
        "Mail par laga \"spam\" ya \"spam nahi\", ya purane ghar ki asli keemat."
       ],
       [
+       "Detail mein samjho",
+       "Supervised learning mein model apne answer ko kisi sahi answer se milata hai, aur wahi sahi answer label hai. Iske bina loss nahi nikal sakta, aur loss ke bina weights kis taraf badalne hain, yeh pata nahi chalta.\n\nLabel do tarah ka ho sakta hai. Category ho, jaise \"pass\" ya \"fail\", toh kaam classification hai. Number ho, jaise 45 lakh, toh kaam regression hai. Kabhi ek hi example par kai labels lagte hain, jaise ek film \"comedy\" bhi ho aur \"family\" bhi. Isko multi-label kehte hain. Training aur test, dono ke paas labels hote hain, par test ke labels model ko nahi dikhate. Unse sirf uska score nikaalte hain.\n\nLabels aksar mehnge hote hain, kyunki X-ray par sahi label lagane ke liye doctor ka time chahiye. Isiliye kabhi-kabhi unsupervised ya transfer learning ka sahara lete hain.\n\nFollow-up: feature aur label mein farq kya hai? Feature woh hai jo prediction ke waqt tumhare paas hota hai. Label woh hai jo us waqt pata nahi hota. Agar label ya uski copy galti se features mein chali gayi, toh score jhootha perfect aayega. Yahi data leakage hai."
+      ],
+      [
        "English mein bolo",
        "A label is the correct answer attached to a training example; it is the value the model learns to predict."
       ]
@@ -118,6 +138,10 @@
       [
        "Roz ka udaharan",
        "Sadak ki photo mein log har auto ke charon taraf dabba banakar \"auto\" likhte hain."
+      ],
+      [
+       "Detail mein samjho",
+       "Internet par photos aur text toh bahut hain, par unke saath sahi answer nahi likha hota. Supervised model ko woh answer chahiye, isliye pehle log data par nishaan lagate hain. Yeh kaam kai baar poore project ka sabse lamba aur mehnga hissa hota hai.\n\nKaam ke hisaab se annotation badalta hai. Photo par ek label lagana, cheez ke charon taraf box banana, ya har pixel ko class dena. Text mein review ko positive ya negative kehna, ya naam aur jagah par nishaan lagana. Audio mein sunkar likhna.\n\nSteps aise chalte hain: pehle saaf guidelines likho, thode examples par practice karwao, phir ek hi cheez 2 ya 3 logon se label karwao aur dekho kitni baar unka answer same hai. Maan lo 100 photos mein se 88 par dono log ek baat kehte hain, toh agreement 88% hai. Kam agreement ka matlab aksar yeh hota hai ki guidelines saaf nahi hain.\n\nInterviewer poochh sakta hai: labels kam hon toh kya karoge? Transfer learning, data augmentation, ya active learning, jismein model sirf woh examples maangta hai jin par usko sabse zyada doubt hai."
       ],
       [
        "English mein bolo",
@@ -140,6 +164,10 @@
        "Mail spam hai ya nahi, photo mein aam hai, kela ya seb."
       ],
       [
+       "Detail mein samjho",
+       "Jab tumhe number nahi balki ek naam ya class chahiye, tab classification lagta hai. Binary mein do classes hoti hain, jaise loan pass ya reject. Multi-class mein teen ya zyada, par har example ki ek hi class, jaise traffic light ka rang. Multi-label mein ek example par kai classes ek saath lag sakti hain.\n\nZyadatar models seedha class nahi bolte, pehle har class ka score ya probability dete hain. Phir ek threshold se faisla hota hai. Maan lo model ne kaha 0.62 chance hai ki mail spam hai. Threshold 0.5 hai toh answer \"spam\" hoga, aur 0.7 kar do toh \"spam nahi\". Yeh threshold tum badal sakte ho, kaam ke nuksaan ko dekhkar.\n\nIske liye logistic regression, KNN, decision tree, random forest, SVM, Naive Bayes aur neural network chalte hain. Jaanchne ke liye confusion matrix, precision, recall aur F1 dekhte hain.\n\nCommon trap: logistic regression naam se regression lagta hai, par kaam classification ka karta hai. Doosra follow-up hai, sirf accuracy kyun nahi? Kyunki ek class bahut badi ho toh har baar wahi class bolkar bhi accuracy achhi dikhti hai."
+      ],
+      [
        "English mein bolo",
        "Classification is a supervised learning task in which the model predicts a category, such as spam or not spam."
       ]
@@ -160,6 +188,10 @@
        "Kal kitne cup chai bikegi, ya ghar kitne lakh ka hai."
       ],
       [
+       "Detail mein samjho",
+       "Jab answer aisa number ho jo kam-zyada ho sakta hai, tab regression ka kaam hota hai. Ismein model input aur number ke beech ka rishta seekhta hai, jaise garmi ek degree badhi toh kitni zyada lassi bikegi.\n\nTraining mein model prediction karta hai, asli number se farq nikaalta hai aur us farq ko kam karta hai. Maan lo asli bikri 50 glass thi aur model ne 46 bola, toh error 4 hai aur squared error 16. Model jaanchne ke liye teen naap aam hain. MAE average galti batata hai, usi unit mein. RMSE badi galti ko zyada mehnga maanta hai. R2 batata hai ki model ne answer ke utaar-chadhaav ka kitna hissa samjhaya. R2 = 1 ka matlab perfect, aur 0 ka matlab sirf average bol dene jaisa.\n\nLinear regression, ridge, lasso, decision tree, random forest aur neural network, sab yeh kaam kar sakte hain.\n\nTrap: R2 = 0.85 ko \"85% accuracy\" mat bolo. Accuracy classification ka naap hai. Doosra follow-up hai ki kya R2 minus mein ja sakta hai? Haan, test data par model agar average bolne se bhi kharab ho, toh R2 zero se neeche chala jaata hai."
+      ],
+      [
        "English mein bolo",
        "Regression is a supervised learning task in which the model predicts a continuous number, such as a price."
       ]
@@ -178,6 +210,10 @@
       [
        "Roz ka udaharan",
        "Dosa: ghol, tawa, masala, plate. Har baar wahi kram."
+      ],
+      [
+       "Detail mein samjho",
+       "Model akela kaam nahi karta. Usse pehle khaali values bharni hoti hain, numbers scale karne hote hain aur text ko number banana hota hai. Agar yeh steps training mein ek tarah se hue aur asli use mein doosri tarah se, toh model ko galat input milega aur prediction bigad jaayegi. Pipeline is gadbad se bachati hai.\n\nscikit-learn mein steps ki list dete ho: pehle imputer, phir scaler, phir model. Jab tum fit karte ho, har step training data se apni cheez seekhta hai, jaise scaler mean aur std. Jab predict karte ho, wahi seekhe hue numbers naye data par lagte hain, dobara nahi seekhe jaate.\n\nSabse bada fayda cross-validation mein dikhta hai. Pipeline ko poora andar daal do, toh har fold mein scaler sirf us fold ke training hisse se seekhega. Isse test hisse ki jaankari leak nahi hoti.\n\nInterviewer poochhega: scaler ko split se pehle poore data par fit karne mein dikkat kya hai? Dikkat yeh hai ki test data ka mean aur std training mein pahunch gaya, isliye score thoda jhootha achha aa sakta hai. Save karte waqt bhi sirf model nahi, poori pipeline save karo."
       ],
       [
        "English mein bolo",
@@ -205,6 +241,10 @@
        "Sabzi pakane se pehle dhona, chheelna aur kaatna."
       ],
       [
+       "Detail mein samjho",
+       "Asli data shayad hi kabhi saaf milta hai. Kahin age khaali hai, kahin \"Delhi\" aur \"delhi\" do alag spelling hain, kahin BP 0 likha hai. Zyadatar models khaali jagah ya text par error dete hain, aur galat values se galat pattern seekhte hain. Isliye model se pehle yeh safai hoti hai.\n\nAam steps yeh hain. Pehle data dekho: shape, types, missing values. Duplicate rows hatao. Khaali numbers mein median ya mean bharo, aur category mein sabse aam value. Categories ko one-hot encoding se number banao. Zaroorat ho toh scaling karo. Maan lo ages 20, 22, 24 aur 70 hain. Mean 34 aata hai par median 23, isliye ajeeb values hon toh median aksar behtar rehta hai.\n\nOrder bhi zaroori hai. Pehle train aur test alag karo, phir median, scaler aur encoder sirf train par fit karo, aur test par sirf transform.\n\nInterview ka trap: kisi column mein null nahi hai toh kya data saaf hai? Zaroori nahi. Kai baar missing value ki jagah 0 ya 999 likha hota hai. Cholesterol 0 kisi zinda insaan ka nahi ho sakta, isliye value ka matlab bhi sochna padta hai."
+      ],
+      [
        "English mein bolo",
        "Data preprocessing means cleaning and converting raw data into a form the model can use, such as filling missing values and encoding text."
       ]
@@ -223,6 +263,10 @@
       [
        "Roz ka udaharan",
        "50 mein se 40 aur 200 mein se 160: dono ko 0.8 likho, ab tulna aasaan hai."
+      ],
+      [
+       "Detail mein samjho",
+       "Jab features alag range mein hon, toh bade numbers wala feature hisaab par haavi ho jaata hai. Min-max normalization har column ko uski apni sabse chhoti aur sabse badi value ke hisaab se dabata hai.\n\nFormula hai: x_new = (x - min) / (max - min). Maan lo ek column mein heights 150, 160 aur 170 cm hain. 150 banega 0, 160 banega 0.5, aur 170 banega 1. Standardization ka formula alag hai: z = (x - mean) / std. Yahi heights usmein lagbhag -1.22, 0 aur 1.22 banti hain. Yaani standardized values minus mein ho sakti hain aur kisi fixed range mein band nahi hoti.\n\nMin-max ki kamzori outlier hai. Agar ek galat entry 1700 cm aa gayi, toh baaki sab values 0 ke paas chipak jaayengi. Aise mein standardization ya median par chalne wala RobustScaler aksar behtar rehta hai.\n\nFollow-up: naye data ki value 1 se upar aa sakti hai kya? Haan. Min aur max training data se aate hain. Test mein 180 cm aaya toh answer 1.5 hoga, aur yeh koi bug nahi hai."
       ],
       [
        "English mein bolo",
@@ -245,6 +289,10 @@
        "Kamre 3 hain aur size 1200 sq ft: bina scaling ke doori sirf size se tay hogi."
       ],
       [
+       "Detail mein samjho",
+       "Kuch models do points ke beech ki distance naapte hain, aur kuch gradient descent se seekhte hain. Dono mein feature ki unit ka asar padta hai, jabki unit ka asli matlab se koi lena-dena nahi. Scaling is nakli asar ko hatati hai.\n\nDo logon ko lo: age 25 aur 30, salary 30,000 aur 32,000. Distance = sqrt(5^2 + 2000^2), jo lagbhag 2000.006 hai. Yaani age ka farq gayab ho gaya. Scaling ke baad dono features barabari se bolte hain. Gradient descent mein bhi fayda hai: loss ka bowl lamba-patla hone ke bajay gol jaisa ho jaata hai, toh seedhe raaste se neeche pahunchte hain.\n\nDo aam tareeke hain: min-max, jo training data ko 0 se 1 mein laata hai, aur standardization, jo mean 0 aur std 1 karta hai. KNN, K-means, SVM, PCA, ridge, lasso aur neural network mein scaling karo. Decision tree aur random forest mein aam taur par zaroorat nahi, kyunki woh ek time par ek hi feature par cut lagate hain.\n\nInterviewer ka favourite sawaal: test data par fit_transform ya transform? Sirf transform. Scaler ke numbers training se aane chahiye, warna test ki jaankari leak hoti hai."
+      ],
+      [
        "English mein bolo",
        "Feature scaling brings all features to a similar range. It helps distance-based and gradient-based models such as KNN, SVM and neural networks."
       ]
@@ -263,6 +311,10 @@
       [
        "Roz ka udaharan",
        "Order ki tareekh se \"Sunday hai ya nahi\" nikaalna, kyunki Sunday ko bikri alag hoti hai."
+      ],
+      [
+       "Detail mein samjho",
+       "Model ko tumhare kaam ki samajh nahi hoti. Usko date sirf ek number dikhti hai, par tum jaante ho ki salary wale din bikri badhti hai. Yeh samajh naye column ke roop mein dena hi feature engineering hai. Table wale data mein kai baar isse utna fayda milta hai jitna model badalne se nahi milta.\n\nAam tareeke yeh hain. Date se month, din aur \"tyohaar hai ya nahi\" nikaalna. Do columns ko jodna, jaise loan ki EMI ko salary se divide karna. 12,000 ki EMI aur 40,000 ki salary ho toh ratio 0.3 hai, jo akele EMI se zyada batata hai. Age ko groups mein baantna. Bahut tedhe column ka log lena. Customer ke pichhle 30 din ke orders ginna.\n\nHar naya feature try karke cross-validation par dekho. Score nahi badha toh hata do, kyunki bekaar features noise badhate hain.\n\nSabse bada trap leakage hai. Agar tum \"customer ne app chhoda ya nahi\" bata rahe ho aur feature hai \"account band karne ki date\", toh answer hi andar chala gaya. Follow-up: feature selection se farq? Engineering naye features banati hai, selection maujood features mein se kaam ke chunta hai."
       ],
       [
        "English mein bolo",
@@ -285,6 +337,10 @@
        "100 log, 5 beemar: \"koi beemar nahi\" bolo toh bhi 95% accuracy, par ek bhi beemar nahi mila."
       ],
       [
+       "Detail mein samjho",
+       "Fraud, bimari ya machine ka kharab hona, aise kaamon mein zaroori class hi sabse kam milti hai. Model loss kam karne ke liye aasaan raasta pakad leta hai: badi class bolte raho. Isliye chhoti class chhoot jaati hai, jabki humein usi ki zaroorat thi.\n\nTheek karne ke kai tareeke hain. Pehla, naap badlo: precision, recall, F1 ya precision-recall curve dekho. Doosra, class weights do taaki chhoti class ki galti mehngi ho. scikit-learn ka \"balanced\" formula hai n / (classes x us class ki ginti). 1000 rows mein 950 normal aur 50 fraud hon, toh fraud ka weight 1000 / (2 x 50) = 10 aur normal ka lagbhag 0.53 hoga. Teesra, resampling: chhoti class ke examples badhao, jaise SMOTE, ya badi class ke kam karo. Chautha, prediction ka threshold 0.5 se neeche lao.\n\nTrain aur test baantte waqt stratify karo, taaki dono mein fraud ka hissa barabar rahe.\n\nInterview ka trap: oversampling split se pehle karna. Tab ek hi example ki copy train aur test dono mein aa jaati hai aur score jhootha achha lagta hai. Resampling hamesha sirf training hisse par karo."
+      ],
+      [
        "English mein bolo",
        "Imbalanced data means one class has far more examples than another. I would check precision and recall, and try class weights or resampling."
       ]
@@ -303,6 +359,10 @@
       [
        "Roz ka udaharan",
        "Billi ki photo palto ya thoda ghumao: woh ab bhi billi hai."
+      ],
+      [
+       "Detail mein samjho",
+       "Bade network ko bahut examples chahiye, par har photo jama karna aur us par label lagana mehnga hai. Augmentation se wahi photo thode alag roop mein dikhti hai. Isse model yeh seekhta hai ki cheez ka matlab uski jagah, roshni ya angle se nahi badalta, aur ratna mushkil ho jaata hai.\n\nPhoto mein aam tareeke hain: left-right palatna, thoda ghumana, crop karna, brightness badalna. Audio mein halka shor milana, text mein kuch shabd unke milte-julte shabdon se badalna. Yeh zyadatar training ke dauraan random hota hai. Yaani 1000 photos file mein 1000 hi rehti hain, par har epoch mein unka roop thoda alag hota hai.\n\nDhyan rakho ki label sahi rahe. Billi ko palatna theek hai, par digit 6 ko ulta kar do toh woh 9 ban jaata hai. X-ray palatne par dil doosri taraf chala jaayega, isliye domain samajhna zaroori hai.\n\nFollow-up: validation aur test par kyun nahi lagate? Kyunki wahan hum asli duniya jaisa naap chahte hain. Augmentation naye tarah ka data nahi laata: sirf din ki photos hon toh raat phir bhi naya lagega."
       ],
       [
        "English mein bolo",
@@ -325,6 +385,10 @@
        "Exam ka paper pehle hi mil gaya: number achhe aaye, par seekha kuch nahi."
       ],
       [
+       "Detail mein samjho",
+       "Model ka test isliye hota hai ki pata chale woh asli duniya mein kaisa karega. Agar training mein aisi baat ghus gayi jo wahan milegi hi nahi, toh test ka number jhooth bolta hai aur model lagne ke baad fail hota hai.\n\nYeh aam taur par teen raaston se aata hai. Pehla, target ki copy features mein: \"loan default hua ya nahi\" batana hai aur column hai \"recovery agent ko diya gaya\". Doosra, preprocessing leak: scaler, imputer ya feature selection poore data par fit kar diya, split baad mein kiya. Teesra, split ki galti: ek hi patient ki photos train aur test dono mein, ya time series mein aane wale kal ka data training mein.\n\nBachne ke liye pehle split karo, phir sab kuch sirf train par fit karo. Pipeline use karo. Har feature ke liye poochho: kya prediction ke waqt yeh mere paas hoga?\n\nInterviewer poochhega: leakage pakdoge kaise? Score umeed se bahut achha ho, jaise R2 = 1.0, toh khush hone se pehle shak karo. Dekho kaun sa feature sabse zyada asar daal raha hai. Aksar chor wahi hota hai."
+      ],
+      [
        "English mein bolo",
        "Data leakage happens when the model gets information in training that would not be available at prediction time, such as test data or future values."
       ]
@@ -343,6 +407,10 @@
       [
        "Roz ka udaharan",
        "Cricket ki net practice: ball khelo, galti dekho, agli ball par sudhaaro."
+      ],
+      [
+       "Detail mein samjho",
+       "Shuru mein model ke weights aksar random hote hain, isliye uske answers bhi bekaar hote hain. Training un weights ko dheere-dheere aise numbers tak le jaati hai jahan galti kam ho.\n\nNeural network mein ek step aisa chalta hai. Ek batch ka input andar jaata hai aur prediction nikalti hai. Loss function galti ka number deta hai. Backpropagation har weight ka gradient nikaalta hai. Optimizer weight ko thoda badalta hai: new w = old w - learning rate x gradient. Maan lo w = 2, gradient = -24 aur learning rate 0.01 hai, toh naya w = 2.24. Yahi kaam hazaaron baar hota hai. Har model aise nahi seekhta: decision tree best cut dhoondhta hai, aur KNN bas data yaad rakhta hai.\n\nTraining ke dauraan train loss aur validation loss dono dekho. Dono girein toh theek hai. Sirf train loss gire aur validation badhne lage, toh model ratna shuru kar chuka hai.\n\nTrap: training loss zero ho gaya toh kya model best hai? Nahi. Ho sakta hai usne sab rat liya ho. Asli sawaal yeh hai ki naye data par kaisa chalta hai."
       ],
       [
        "English mein bolo",
@@ -365,6 +433,10 @@
        "Board exam se pehle ka pre-board: usse pata chalta hai ki taiyari kaise badalni hai."
       ],
       [
+       "Detail mein samjho",
+       "Maan lo tumne KNN mein K = 3, 5 aur 7 try kiye. Inmein se best kaise chunoge? Training score par nahi, kyunki wahan ratne wala model jeetega. Test par bhi nahi, kyunki phir test tumhare faislon mein shaamil ho jaayega. Is beech ke kaam ke liye validation data hota hai.\n\nAam split 70% train, 15% validation, 15% test jaisa hota hai. 10,000 rows mein 7000, 1500 aur 1500. Data bahut bada ho toh validation aur test ka hissa 1 ya 2% bhi kaafi ho sakta hai. Har setting ke saath model train par seekhta hai, validation par score milta hai, aur best setting chunte ho. Early stopping bhi validation loss dekhkar hi rukta hai. Ant mein test ek baar chalta hai.\n\nData kam ho toh alag validation set chhota aur kismat par tika hota hai. Tab k-fold cross-validation behtar hai.\n\nFollow-up: kya validation par bhi overfit ho sakte hain? Haan. Model weights wahan se nahi seekhta, par tum 500 settings try karke wahi chunte ho jo us data par lucky nikli. Isiliye validation score thoda zyada achha dikhta hai aur alag test set ki zaroorat bani rehti hai."
+      ],
+      [
        "English mein bolo",
        "Validation data is held-out data used during development to tune hyperparameters and compare models. The model does not update its weights on it."
       ]
@@ -385,6 +457,10 @@
        "Asli board exam: ek baar hota hai aur sawaal pehle nahi dikhte."
       ],
       [
+       "Detail mein samjho",
+       "Model banane wala apne model ke baare mein khud ko aasaani se dhokha de sakta hai. Testing us dhokhe se bachati hai: aisa data jo na weights ne dekha, na tumne settings chunte waqt dekha.\n\nSteps simple hain. Shuru mein hi lagbhag 15 ya 20% data alag karke rakh do. Poora kaam train aur validation par karo. Jab model final ho jaaye, tab test par ek baar chalao. Classification mein accuracy ke saath precision, recall aur confusion matrix dekho, regression mein MAE ya RMSE.\n\nTest ka size bhi matter karta hai. 30 rows ke test mein ek galti ka matlab 3.3% accuracy hai, isliye 93% aur 97% mein sirf ek row ka farq ho sakta hai. Itne se farq par model ko behtar mat bolo.\n\nCommon trap: test score kharab aaya, toh settings badalkar phir test chalana. Do-chaar baar aisa kiya toh test set bhi validation ban gaya, aur ab saaf score ke liye naya data chahiye. Follow-up: test achha tha par production mein model kharab kyun? Aksar isliye ki asli data badal gaya, jise data drift kehte hain."
+      ],
+      [
        "English mein bolo",
        "Testing measures the final model on unseen data to estimate how it will do in the real world. Validation is for choices, testing is for the final check."
       ]
@@ -403,6 +479,10 @@
       [
        "Roz ka udaharan",
        "Ek match se nahi, 5 match ke ausat se batsman ko parkhna."
+      ],
+      [
+       "Detail mein samjho",
+       "Ek hi train-test split ka score kismat par tika hota hai. Aasaan rows test mein chali gayi toh score achha, mushkil rows gayi toh kharab. Cross-validation har row ko ek baar test banne ka mauka deta hai, isliye anumaan zyada bharose ka hota hai.\n\n5-fold mein data ke 5 hisse karte hain. Pehle round mein hissa 1 par jaanch aur baaki 4 par training, phir hissa 2 par, aur aise 5 round. Maan lo scores aaye 78, 84, 81, 87 aur 80. Average 82 hai aur spread (std) lagbhag 3.2. Zyada spread ka matlab hai ki score data badalne se bahut hilta hai.\n\nClassification mein stratified k-fold lo, taaki har fold mein classes ka hissa barabar rahe. Time series mein normal k-fold mat lagao, wahan hamesha purane data se train karke aage wale par jaancho.\n\nKeemat yeh hai ki model 5 baar train hota hai, isliye bade neural networks mein kam karte hain. Follow-up: kya CV ke baad test set ki zaroorat hai? Agar CV se settings chuni hain, toh haan. Aur final model kaunsa? Best setting lekar poore training data par dobara train karo."
       ],
       [
        "English mein bolo",
@@ -430,6 +510,10 @@
        "20 sawaalon mein 18 sahi: accuracy 90%."
       ],
       [
+       "Detail mein samjho",
+       "Accuracy sabse seedha naap hai: 100 mein se kitni baar model sahi tha. Confusion matrix ke chaar dabbon se formula banta hai: accuracy = (TP + TN) / (TP + TN + FP + FN). TP matlab \"haan\" bola aur sach mein haan, TN matlab \"na\" bola aur sach mein na. FP aur FN dono galtiyan hain.\n\nExample: 200 mails mein TP = 30, TN = 140, FP = 10, FN = 20. Accuracy = 170 / 200 = 0.85, yaani 85%. Par 50 spam mails mein se 20 chhoot gaye, aur yeh baat accuracy nahi batati.\n\nAccuracy tab theek hai jab classes lagbhag barabar hon aur dono galtiyon ka nuksaan ek jaisa ho. Warna precision, recall aur F1 saath mein dekho. Aur score ko baseline se compare karo. Is example mein har mail ko \"spam nahi\" bolne par bhi 150 / 200 = 75% milte hain, toh model ki asli badhat 10 point ki hai.\n\nInterviewer poochhega: 99% accuracy wala model kab bekaar hai? Jab 1000 transactions mein 10 hi fraud hon aur model sabko normal bol de. Accuracy 99%, par fraud ka recall 0."
+      ],
+      [
        "English mein bolo",
        "Accuracy is the number of correct predictions divided by all predictions. It can mislead when the classes are imbalanced."
       ]
@@ -448,6 +532,10 @@
       [
        "Roz ka udaharan",
        "Spam folder kholo: usmein 10 mail hain, 8 sach mein spam. Precision 80%."
+      ],
+      [
+       "Detail mein samjho",
+       "Precision yeh poochhta hai ki model ke \"haan\" par kitna bharosa kar sakte ho. Jab galat alarm mehnga ho, tab yeh sabse kaam ka naap hai. Spam filter tumhara interview call wala mail spam mein daal de, toh nuksaan bada hai.\n\nFormula: precision = TP / (TP + FP). Maan lo model ne 40 mails ko spam bola, unmein se 30 sach mein spam the aur 10 normal. Precision = 30 / 40 = 0.75. Dhyan do ki neeche sirf woh mails hain jinhe model ne spam bola. Kitne spam chhoot gaye, yeh precision nahi batata, uske liye recall hai.\n\nPrecision badhane ka aam tareeka threshold upar karna hai, jaise 0.5 se 0.8. Model tab hi \"haan\" bolega jab usko kaafi bharosa ho. Galat alarm aksar kam ho jaate hain, par kuch asli cases bhi chhoot sakte hain.\n\nTrap yahi hai: sirf precision dekhna. Jo model poore din mein ek hi mail ko spam bole aur woh sahi nikle, uska precision 100% hai, phir bhi woh kisi kaam ka nahi. Follow-up mein FP ka doosra naam poocha jaata hai: Type I error."
       ],
       [
        "English mein bolo",
@@ -470,6 +558,10 @@
        "10 log beemar the, jaanch ne 7 pakde. Recall 70%, 3 chhoot gaye."
       ],
       [
+       "Detail mein samjho",
+       "Recall yeh poochhta hai ki jo dhoondhna tha, usmein se kitna mila. Jab kisi asli case ka chhoot jaana khatarnaak ho, tab ispar nazar rakho. Cancer ki pehli jaanch ya bank fraud iske achhe example hain: ek extra check karna sasta hai, case chhoot jaana mehnga.\n\nFormula: recall = TP / (TP + FN). Maan lo 50 mails sach mein spam the, model ne 30 pakde aur 20 chhod diye. Recall = 30 / 50 = 0.6. Neeche saare asli positives hain, chahe model ne unhe kuch bhi bola ho. Isko sensitivity ya true positive rate bhi kehte hain.\n\nRecall badhane ke liye threshold neeche karo, jaise 0.5 se 0.3, ya chhoti class ko zyada weight do. Model zyada cases ko \"haan\" bolega, toh kam chhootenge, par galat alarm aksar badh jaate hain. Precision aur recall ki is kheenchtaan ko trade-off kehte hain.\n\nInterviewer ka trap: recall 100% chahiye toh kya karoge? Sabko \"haan\" bol do, recall 100% ho jaayega, par precision gir jaayega. Isliye akela recall bhi kaafi nahi. Chhoote hue case ko FN ya Type II error kehte hain."
+      ],
+      [
        "English mein bolo",
        "Recall is true positives divided by all actual positives. It matters when missing a real case is costly, such as in disease screening."
       ]
@@ -488,6 +580,10 @@
       [
        "Roz ka udaharan",
        "Do pahiye wali cycle: ek puncture ho toh doosra achha hone se kaam nahi chalta."
+      ],
+      [
+       "Detail mein samjho",
+       "Do models hain: ek ka precision achha, doosre ka recall. Kaunsa behtar hai? F1 dono ko ek number mein laata hai, taaki tulna aasaan ho. Yeh khaaskar tab kaam aata hai jab data imbalanced ho aur accuracy par bharosa na ho.\n\nFormula: F1 = 2 x P x R / (P + R). Maan lo P = 0.75 aur R = 0.6. F1 = 0.9 / 1.35 = 0.667. Ab ek kharab model lo: P = 1.0 par R = 0.1. Seedha average 0.55 hota, jo theek-thaak lagta hai. F1 sirf 0.18 aata hai, kyunki harmonic mean chhote number ki taraf jhukta hai. Isiliye yahan normal average nahi lete.\n\nKai classes hon toh har class ka F1 nikaal kar jodte hain. Macro F1 har class ko barabar maanta hai, weighted F1 class ke size ke hisaab se chalta hai. Chhoti class zaroori ho toh macro dekho.\n\nLimit yeh hai ki F1 precision aur recall ko barabar importance deta hai, aur TN ko dekhta hi nahi. Follow-up: recall zyada zaroori ho toh? Tab F-beta score lo, jaise F2, jo recall ko zyada wazan deta hai."
       ],
       [
        "English mein bolo",
@@ -510,6 +606,10 @@
        "Pichhle saal ka paper ratne wala bachcha naye sawaal par atak jaata hai."
       ],
       [
+       "Detail mein samjho",
+       "Training data mein asli pattern ke saath thoda noise bhi hota hai, jaise galat entry ya ittefaaq. Bahut lachila model dono ko yaad kar leta hai. Noise naye data mein dobara nahi aata, isliye wahan model gir jaata hai. Isko low bias, high variance kehte hain.\n\nPehchaan train aur validation ke gap se hoti hai. Train 98% aur validation 74% ho, toh 24 point ka gap saaf overfitting hai. Sirf 98% dekhkar mat bolo ki overfit hai: validation bhi 97% ho toh model achha hai.\n\nTheek karne ke tareeke: zyada data lao ya augmentation karo. Model chhota karo, jaise tree ki depth kam. L1 ya L2 regularization, dropout aur early stopping lagao. Bekaar features hatao. Random forest jaisa ensemble bhi variance kam karta hai. Ek time par ek cheez badlo, taaki pata chale kisse fayda hua.\n\nInterviewer poochhega: zyada epochs se overfitting kyun badhti hai? Shuru mein network bade pattern pakadta hai, baad mein bache hue noise ko bhi fit karne lagta hai. Doosra trap: regularization har problem ka ilaaj hai? Nahi, model underfit ho raha ho toh regularization usko aur kharab karega."
+      ],
+      [
        "English mein bolo",
        "Overfitting is when a model fits the training data too closely, including its noise, and does not generalize to new data."
       ]
@@ -528,6 +628,10 @@
       [
        "Roz ka udaharan",
        "Exam se pehle sirf chapter ke naam padhe: purane aur naye, dono sawaal galat."
+      ],
+      [
+       "Detail mein samjho",
+       "Jab rishta tedha ho aur tum seedhi line lagao, toh kitna bhi train karo, galti bani rahegi. Model ne jo maan liya, woh sach se bahut simple hai. Isko high bias, low variance kehte hain: data badal do, tab bhi model lagbhag wahi kharab answer dega.\n\nPehchaan yeh hai ki train aur validation dono score kharab aur paas-paas hote hain, jaise train 64% aur validation 62%. Gap chhota hai, par dono neeche hain. Regression mein residual plot mein saaf pattern bacha dikhega.\n\nIlaaj overfitting ka ulta hai. Zyada lachila model lo, jaise line ki jagah polynomial ya tree. Kaam ke naye features banao. Regularization kam karo. Neural network ho toh zyada neurons, zyada epochs ya behtar learning rate try karo. Boosting bhi bias kam karne mein aksar madad karta hai.\n\nCommon trap: zyada data laane se underfitting theek hogi? Zyadatar nahi. Jo model pattern pakad hi nahi sakta, usko 10 guna data do tab bhi woh nahi pakdega. Doosri galti hai underfitting ko \"high variance\" bolna. Yaad rakho: underfit matlab high bias, overfit matlab high variance, aur humein dono ke beech ka point chahiye."
       ],
       [
        "English mein bolo",
@@ -550,6 +654,10 @@
        "Bag par wazan ki had ho toh tum sirf kaam ki cheezein rakhte ho."
       ],
       [
+       "Detail mein samjho",
+       "Overfit model ke weights aksar bahut bade ho jaate hain, kyunki woh har chhote utaar-chadhaav ke peeche bhaagta hai. Regularization loss mein ek extra kharcha jod deta hai, toh model ko bada weight tabhi rakhna hai jab usse sach mein fayda ho.\n\nL2 (ridge) mein: loss + alpha x (weights ke square ka jod). L1 (lasso) mein: loss + alpha x (weights ki absolute values ka jod). Maan lo loss 10 hai, weights 3 aur -4, alpha 0.1. L2 ka total = 10 + 0.1 x 25 = 12.5. L1 ka total = 10 + 0.1 x 7 = 10.7. Bahut bada alpha matlab underfitting. Sahi alpha cross-validation se chunte hain.\n\nL2 saare weights chhote karta hai par aam taur par zero nahi. L1 kuch weights ko bilkul zero kar sakta hai, isliye feature selection bhi ho jaata hai. Elastic net dono ko milata hai.\n\nFollow-up: L1 zero tak kyun pahunchta hai? Uska khinchaav chhote weight par bhi utna hi rehta hai, jabki L2 ka khinchaav weight ke saath kam hota jaata hai. Scaling karna mat bhoolo, warna penalty har feature par barabar nahi padti."
+      ],
+      [
        "English mein bolo",
        "Regularization reduces overfitting by limiting complexity, for example by adding a penalty on large weights as in L1 and L2."
       ]
@@ -568,6 +676,10 @@
       [
        "Roz ka udaharan",
        "Chai mein aanch aur samay tum tay karte ho: waise hi learning rate, KNN ka K, tree ki gehrai."
+      ],
+      [
+       "Detail mein samjho",
+       "Model mein do tarah ke numbers hote hain. Parameters, jaise weights aur bias, training data se seekhe jaate hain. Hyperparameters seekhne ke tareeke ko control karte hain, aur normal training unhe nahi badalti. Isliye tumhe ya kisi search tool ko unhe chunna padta hai.\n\nKuch examples: KNN ka K, tree ki max_depth, random forest mein trees ki ginti, ridge ka alpha, SVM ka C aur gamma, neural network ka learning rate, batch size aur layers ki ginti. Inka asar bada hota hai. Ek point ke 3 sabse paas wale padosi 2 \"haan\" aur 1 \"na\" hain, toh answer \"haan\". K = 5 kiya aur do aur \"na\" aa gaye, toh answer \"na\" ho gaya. Data wahi, answer alag.\n\nChunne ka tareeka: kuch values lo, har ek ke saath train karo, validation score dekho aur best rakho.\n\nInterviewer ka trap: kya tree ke split ka point, jaise \"age > 30\", hyperparameter hai? Nahi, woh data se seekha gaya hai, isliye parameter hai. max_depth hyperparameter hai. Learning rate schedule se training ke beech badal sakta hai, par schedule ke rules phir bhi tum tay karte ho."
       ],
       [
        "English mein bolo",
@@ -590,6 +702,10 @@
        "Radio ka knob ghumana jab tak awaaz saaf na aaye."
       ],
       [
+       "Detail mein samjho",
+       "Library ki default settings har data ke liye best nahi hoti. Tuning ka matlab hai settings ko soch-samajhkar badalna taaki naye data par score sudhre, sirf training par nahi.\n\nSteps aise rakho. Pehle default model ka baseline score likho. Phir 2 ya 3 sabse asar wali settings chuno, jaise boosting mein learning rate, trees ki ginti aur depth. Unki range tay karo. Grid search, random search ya Bayesian search chalao, jahan har combination ko cross-validation se score milta hai. Best setting se poore training data par model dobara banao, aur aakhir mein test set par ek baar jaancho.\n\nRandom search tab kaam aata hai jab options bahut hon. 10 x 20 x 10 = 2000 combinations mein se 60 random try karna aksar achhi setting dhoondh leta hai, par best milne ki guarantee nahi hoti.\n\nTrap: test set par tuning karna. Tab final score par bharosa nahi reh jaata. Follow-up: tuning se pehle kya dekhoge? Data ki quality aur features. Kharab data par ghanton tuning karne se zyadatar chhota hi fayda milta hai. \"Fine-tuning\" alag cheez hai, usmein trained model ke weights aage seekhte hain."
+      ],
+      [
        "English mein bolo",
        "Model tuning means searching for the hyperparameters that give the best validation score, without using the test set."
       ]
@@ -610,6 +726,10 @@
        "3 aanch aur 4 samay: 12 tarah ki chai banao aur sabse achhi chuno."
       ],
       [
+       "Detail mein samjho",
+       "Settings haath se badal-badal kar dekhna thaka deta hai. Grid search poora hisaab rakhta hai: har setting ki list do, woh har combination banata hai aur cross-validation se score deta hai.\n\nMaan lo SVM ke liye C = 1, 10, 100 aur gamma = 0.001, 0.01, 0.1, 1 diye. Combinations = 3 x 4 = 12. 5-fold CV ke saath 12 x 5 = 60 baar training hogi. scikit-learn mein GridSearchCV ke baad best_params_ mein best setting aur best_score_ mein uska average CV score milta hai.\n\nKamzori yeh hai ki ek aur setting jodte hi kaam kai guna ho jaata hai. Aur grid sirf wahi values dekhta hai jo tumne likhi: best value 30 ho aur list mein 10 aur 100 ho, toh woh chhoot jaayegi.\n\nFollow-up: grid ya random search? Do-teen settings aur thodi values hon toh grid theek hai. Settings zyada hon toh random search utne hi time mein zyada alag values dekhta hai. Trap: best_score_ thoda zyada achha hota hai, kyunki usi se chuna gaya. Sachche number ke liye test set alag rakho."
+      ],
+      [
        "English mein bolo",
        "Grid search tries every combination from a fixed list of hyperparameter values and keeps the best. It is thorough but slow when there are many settings."
       ]
@@ -628,6 +748,10 @@
       [
        "Roz ka udaharan",
        "Roti phool gayi toh utaar lo: tawe par chhodoge toh jal jaayegi."
+      ],
+      [
+       "Detail mein samjho",
+       "Neural network ko kitne epochs chahiye, yeh pehle se nahi pata hota. Kam rakho toh underfit, zyada rakho toh ratna shuru. Early stopping yeh faisla validation score par chhod deta hai.\n\nKaam ka tareeka: har epoch ke baad validation loss naapo. Ab tak ka sabse achha loss aur us waqt ke weights save rakho. Agar kuch epochs tak, jise patience kehte hain, koi sudhaar na ho, toh ruk jao aur save kiye hue weights wapas lao. Example: validation loss 0.60, 0.48, 0.41, 0.43, 0.44, 0.46 aaya aur patience 3 hai. Best teesra epoch tha, teen baar sudhaar nahi hua, toh chhathe epoch ke baad ruko aur teesre wale weights lo.\n\nPatience bahut kam rakhoge toh ek chhote uchhaal par hi training ruk jaayegi. Bahut zyada rakhoge toh time barbaad hoga. Isse compute bhi bachta hai, aur yeh regularization ka kaam bhi karta hai.\n\nCommon galti: rukne ke baad aakhri epoch ka model use karna, best wala nahi. Keras mein iske liye restore_best_weights hota hai, PyTorch mein khud save karna padta hai. Follow-up: kya test loss dekhkar ruk sakte hain? Nahi, tab test data tumhare faisle mein shaamil ho jaata hai."
       ],
       [
        "English mein bolo",
@@ -655,6 +779,10 @@
        "Auto ka kiraya: shuru ka fixed paisa, phir har km ka paisa."
       ],
       [
+       "Detail mein samjho",
+       "Jab lage ki ek cheez badhne se doosri lagbhag ek hi rate se badhti hai, tab yeh sabse pehla model hai jo try karna chahiye. Har weight batata hai ki ek unit badhne par answer kitna badlega, baaki features same rahein toh.\n\nFormula: y = w*x + b, aur kai features hon toh y = w1*x1 + w2*x2 + ... + b. Maan lo 2, 4 aur 6 ghante padhne par marks 54, 80 aur 100 aaye. Best line nikalti hai w = 11.5 aur b = 32. 5 ghante par prediction = 57.5 + 32 = 89.5. \"Best\" ka matlab hai ki points aur line ke farq ke squares ka jod sabse kam ho. Square isliye ki plus aur minus galtiyan ek doosre ko kaat na dein.\n\nYeh maanta hai ki rishta seedha hai. Outliers line ko kheench lete hain, aur bahut jude hue features weights ko hila dete hain.\n\nFollow-up: kya yeh gradient descent se hi seekhta hai? Zaroori nahi. scikit-learn ka LinearRegression least squares seedha solve karta hai. Doosra trap: 15 ghante par line 204.5 marks bolegi, isliye data ki range ke bahar bharosa mat karo."
+      ],
+      [
        "English mein bolo",
        "Linear regression predicts a continuous value as a weighted sum of the inputs plus a bias, usually by minimizing squared error."
       ]
@@ -673,6 +801,10 @@
       [
        "Roz ka udaharan",
        "Padhai ke ghante dekh kar batana ki pass hone ka chance kitna hai."
+      ],
+      [
+       "Detail mein samjho",
+       "Haan-na wale kaam mein seedhi line dikkat karti hai, kyunki woh 1.7 ya -0.4 jaisa number bhi de sakti hai, jo probability nahi ho sakta. Logistic regression pehle line wala score nikaalta hai, phir usko sigmoid se 0 aur 1 ke beech laata hai.\n\nSteps: z = w*x + b, phir p = 1 / (1 + e^(-z)). Maan lo z = 0.8 x ghante - 4. 3 ghante par z = -1.6 aur p lagbhag 0.17. 5 ghante par z = 0 aur p = 0.5. 7 ghante par p lagbhag 0.83. p agar 0.5 ya zyada ho toh \"pass\" bolte hain, aur yeh threshold zaroorat ke hisaab se badal sakta hai.\n\nTraining log loss se hoti hai, jo bharose ke saath galat bolne par bada nuksaan deta hai. Weight ka sign batata hai ki feature chance badhata hai ya ghatata. Boundary seedhi hoti hai, isliye tedhe pattern ke liye naye features ya doosra model chahiye.\n\nInterview ka pakka sawaal: squared error kyun nahi? Sigmoid ke saath woh non-convex ho jaata hai, yaani gradient descent galat gaddhe mein atak sakta hai. Log loss yahan convex hai."
       ],
       [
        "English mein bolo",
@@ -695,6 +827,10 @@
        "Loan: kamaai kaafi hai? Purana loan baaki hai? Har jawab par raasta badalta hai."
       ],
       [
+       "Detail mein samjho",
+       "Tree if-else ki tarah sochta hai, isliye boss ya customer ko dikhana aasaan hai ki faisla kaise hua. Sabse upar root node, beech mein sawaal, aur neeche leaf, jahan answer milta hai.\n\nAsli kaam yeh tay karna hai ki pehle kaun sa sawaal poochein. Tree har feature aur har cut try karta hai aur woh chunta hai jisse groups sabse saaf banein. Saafi Gini ya entropy se naapte hain. Gini = 1 - (har class ke hisse ke square ka jod). 10 loans mein 5 pass aur 5 reject hon toh Gini 0.5. \"Salary > 30,000\" se do group bane: 4 pass 1 reject, aur 1 pass 4 reject. Dono ka Gini 0.32, yaani sawaal kaam ka tha. Yahi har group mein dohrate hain. Regression mein leaf average deta hai.\n\nIsko scaling ki zaroorat nahi. Par bina rok ke tree tab tak badhta hai jab tak har leaf saaf na ho, yaani data rat leta hai. max_depth, min_samples_leaf aur pruning se rokte hain.\n\nFollow-up: tree ki doosri kamzori? Data thoda badla toh poora tree badal sakta hai, yaani high variance. Isi wajah se random forest bana."
+      ],
+      [
        "English mein bolo",
        "A decision tree splits the data with a series of simple conditions and predicts at the leaf. It is easy to explain but can overfit."
       ]
@@ -713,6 +849,10 @@
       [
        "Roz ka udaharan",
        "Ek dost se nahi, 100 doston se poochkar film chunna."
+      ],
+      [
+       "Detail mein samjho",
+       "Akela gehra tree training data rat leta hai. Par alag-alag trees alag galtiyan karte hain, toh unka vote lene par bahut si galtiyan kat jaati hain. Random forest isi soch par bana hai.\n\nSteps: har tree ke liye training rows mein se random rows uthao, wapas rakhkar, yaani ek row do baar bhi aa sakti hai. Isko bootstrap kehte hain. Phir har split par sirf kuch random features mein se best chuno, jaise 16 mein se 4. Aise 100 ya zyada trees banao. Classification mein vote, regression mein average. scikit-learn classification mein trees ki probabilities ka average leta hai.\n\nHar bootstrap sample mein lagbhag 63% alag rows aati hain. Baaki 37% us tree ne nahi dekhi, toh unse muft mein jaanch ho jaati hai, jise out-of-bag score kehte hain.\n\nLimit: bahut trees hon toh prediction dheema aur model bhaari, aur ek tree jaisa saaf samjhana mushkil. Trap: trees badhane se overfitting badhti hai? Aam taur par nahi, score ek jagah ruk jaata hai. Follow-up boosting ka farq hai: forest ke trees alag-alag bante hain, boosting mein ek ke baad ek, pichhli galti dekhkar."
       ],
       [
        "English mein bolo",
@@ -735,6 +875,10 @@
        "Naye mohalle mein kiraya jaanna ho toh 5 padosiyon se poocho."
       ],
       [
+       "Detail mein samjho",
+       "KNN ka vichaar hai ki paas wale log aksar ek jaise hote hain. Yeh training mein koi formula nahi seekhta, bas data yaad rakhta hai. Isiliye isko lazy learner kehte hain. Saara kaam prediction ke waqt hota hai.\n\nSteps: K chuno. Naye point se har purane point ki distance nikaalo, aksar Euclidean: sqrt((x1-x2)^2 + (y1-y2)^2). (1, 2) aur (4, 6) ke beech yeh 5 hai. Sabse paas ke K points lo. Classification mein jis class ke zyada hon woh answer, regression mein average. 5 padosiyon ka kiraya 8, 9, 10, 9 aur 14 hazaar ho, toh answer 10 hazaar.\n\nK chhota ho toh model ek galat point se bhi hil jaata hai, yaani overfit. K bahut bada ho toh har jagah badi class jeetne lagti hai, yaani underfit. K cross-validation se chuno. Do classes mein odd K lene se tie nahi hota.\n\nZaroori baatein: features scale karo, warna bada number wala feature distance par haavi ho jaata hai. Bade data par prediction dheema hota hai. Trap: KNN aur K-means ko mat milao. KNN ko labels chahiye, K-means bina label ke groups banata hai."
+      ],
+      [
        "English mein bolo",
        "K-Nearest Neighbours predicts from the K closest training points, by majority vote for classification or by average for regression."
       ]
@@ -753,6 +897,10 @@
       [
        "Roz ka udaharan",
        "Do mohallon ke beech sabse chaudi sadak nikaalna."
+      ],
+      [
+       "Detail mein samjho",
+       "Do groups ke beech kai lines khinch sakti hain. SVM woh line chunta hai jiske dono taraf sabse zyada khaali jagah ho, kyunki naya point thoda idhar-udhar ho tab bhi sahi taraf rehne ka chance badhta hai. Yahi margin hai. Kinaare par baithe points support vectors hain, aur boundary unhi se tay hoti hai.\n\nFaisla: f(x) = w . x + b. Plus ho toh ek class, minus ho toh doosri. Margin ki chaudai = 2 / ||w||. w = (3, 4) ho toh ||w|| = 5 aur chaudai 0.4. C tay karta hai ki galat taraf wale points par kitni saza ho: bada C kam galti sehta hai aur overfit kar sakta hai, chhota C chaudi margin rakhta hai.\n\nGroups gol-gol hon toh kernel lagta hai. RBF kernel aisa hisaab karta hai jaise data kisi oonchi dimension mein ho jahan seedhi deewar kaam kar jaaye. gamma batata hai ki ek point ka asar kitni door tak jaaye.\n\nFeatures scale karna zaroori hai. Lakhon rows par kernel SVM bahut dheema ho jaata hai. Follow-up: door wale points hata dein toh? Boundary nahi badlegi, kyunki woh support vectors nahi hain."
       ],
       [
        "English mein bolo",
@@ -775,6 +923,10 @@
        "Mail mein \"free\" aur \"inaam\" dikhe: har shabd spam ka chance alag se badhata hai."
       ],
       [
+       "Detail mein samjho",
+       "Yeh ulta sochkar chalta hai: agar mail spam hota, toh yeh shabd dikhne ka chance kitna tha? Phir Bayes ka rule us baat ko palat kar batata hai ki yeh shabd dekhkar spam hone ka chance kitna hai.\n\nFormula: P(class | features) proportional hai P(class) x P(x1 | class) x P(x2 | class) x ... 100 mails lo, 30 spam. \"inaam\" 18 spam mails mein hai aur 70 normal mein se 7 mein. Spam ka score = 0.3 x 0.6 = 0.18. Normal ka = 0.7 x 0.1 = 0.07. Spam ka chance = 0.18 / 0.25 = 0.72. Sab probabilities bas ginti se nikalti hain, isliye training bahut tez hai.\n\nNumbers ke liye GaussianNB, shabdon ki ginti ke liye MultinomialNB, haan-na features ke liye BernoulliNB.\n\n\"Naive\" isliye ki class pata hone par features ko azaad maanna aksar sach nahi hota: \"credit\" aur \"card\" saath aate hain. Phir bhi class aksar sahi nikalti hai, par probability par poora bharosa mat karo. Pakka follow-up: koi shabd spam mein kabhi nahi dikha toh? Poora product zero ho jaayega, isliye har ginti mein 1 jodte hain, jise Laplace smoothing kehte hain."
+      ],
+      [
        "English mein bolo",
        "Naive Bayes is a probabilistic classifier based on Bayes' theorem. It assumes the features are independent given the class."
       ]
@@ -793,6 +945,10 @@
       [
        "Roz ka udaharan",
        "Teen umpire milkar faisla dein toh ek ki chook dab jaati hai."
+      ],
+      [
+       "Detail mein samjho",
+       "Ek model ki kamzori doosra dhak sakta hai. Hisaab dekho: 3 models hain, har ek 80% sahi, aur unki galtiyan ek doosre se judi nahi hain. Majority vote tab sahi hoga jab kam se kam 2 sahi hon: 0.512 + 0.384 = 0.896. Yaani 80 se lagbhag 90%. Asli models ki galtiyan kuch judi hoti hain, isliye fayda isse kam milta hai.\n\nTeen main tareeke hain. Bagging: ek hi algorithm ko alag random samples par alag-alag train karo, phir vote lo. Isse zyadatar variance kam hota hai, random forest iska example hai. Boosting: models ek ke baad ek bante hain aur har naya pichhle ki galti par dhyan deta hai. Isse zyadatar bias kam hota hai, jaise AdaBoost aur XGBoost. Stacking: alag models ke answers ek aur model ko do, jo unhe milana seekhta hai.\n\nKeemat yeh hai ki model bhaari, dheema aur samjhane mein mushkil ho jaata hai.\n\nTrap: same data par wahi model 5 baar chalakar vote lena. Sab ek hi galti karenge, toh fayda nahi. Follow-up: boosting overfit karta hai? Kar sakta hai, khaaskar zyada rounds ya bade learning rate par, isliye early stopping lagate hain."
       ],
       [
        "English mein bolo",
@@ -820,6 +976,10 @@
        "Dukaandaar dekhta hai: kuch grahak roz thoda lete hain, kuch mahine mein ek baar bahut."
       ],
       [
+       "Detail mein samjho",
+       "Kai baar data toh hota hai par koi sahi answer likha nahi hota. Dukaan ke 5000 customers hain, aur kisi ne nahi bataya ki kaun kis type ka hai. Clustering us data mein khud groups dhoondhta hai, taaki har group ke liye alag plan ban sake.\n\nPehle yeh tay karte hain ki \"milta-julta\" ka matlab kya hai, aksar distance se. Isliye features ko scale karna zaroori hai. Teen aam tareeke hain. K-means har group ka centre dhoondhta hai. Hierarchical clustering paas wale points ko jodte-jodte ek tree banata hai. DBSCAN ghani jagah ko group maanta hai aur akele points ko noise bolta hai, toh tedhe shape bhi pakad leta hai.\n\nGroups ka naam algorithm nahi deta. Cluster 2 ka matlab \"mahine ka bada order dene wale\" hai, yeh tum data dekhkar samajhte ho.\n\nInterviewer poochhega: label nahi hain toh kaise pata ki groups achhe hain? Silhouette score dekho, jo -1 se 1 ke beech hota hai aur 1 ke paas achha maana jaata hai. Saath mein yeh bhi dekho ki group kaam ke hain ya nahi. Classification se farq: wahan classes pehle se pata hoti hain."
+      ],
+      [
        "English mein bolo",
        "Clustering is an unsupervised technique that groups similar data points without using labels."
       ]
@@ -838,6 +998,10 @@
       [
        "Roz ka udaharan",
        "Mohalle mein 3 paani ki tanki: har ghar paas wali se jude, phir tanki beech mein khiske."
+      ],
+      [
+       "Detail mein samjho",
+       "K-means tab kaam aata hai jab data kuch gol, alag jhund mein ho. K-means har jhund ko ek centre se pehchanta hai, jo us group ke points ka average hota hai.\n\nChhota example dekho: points 2, 4, 20 aur 22, K = 2, shuru ke centre 2 aur 4. Pehle round mein 2 akela pehle group mein jaata hai, aur 4, 20, 22 doosre mein. Naye centre 2 aur 15.33 bante hain. Ab 4 pehle centre ke zyada paas hai, toh groups {2, 4} aur {20, 22} ho jaate hain, centre 3 aur 21. Ab kuch nahi badalta, toh ruko.\n\nK chunne ke liye elbow method hai. Har K par points ki apne centre se squared distance ka jod (inertia) nikaalo. K badhne par yeh ghatta rehta hai, par jahan se girna dheema ho jaaye, wahi mod aksar achha K hai.\n\nLimits: outlier centre ko kheench leta hai, lambe ya chand jaise shape galat kat jaate hain, aur shuru ke centre badalne se result badal sakta hai. Isliye k-means++ aur kai baar chalana aam hai. Trap: sabse kam inertia wala K mat lo, warna har point apna group ban jaayega."
       ],
       [
        "English mein bolo",
@@ -860,6 +1024,10 @@
        "Cheez ki aisi kone se photo lena jahan se sabse zyada dikhe."
       ],
       [
+       "Detail mein samjho",
+       "50 features hon toh data ko dekhna aur us par model chalana mushkil ho jaata hai. Aksar un features mein bahut si baat dohraayi hui hoti hai, jaise height aur pair ki lambai. PCA us dohraav ko kam columns mein sametta hai.\n\nSteps: features ko standardize karo. Covariance matrix banao, jo batati hai ki kaun se features saath badalte hain. Uske eigenvectors directions dete hain aur eigenvalues batati hain ki us direction mein kitna phailaav hai. Sabse badi values wali directions rakho aur data ko unpar project karo. Do standardized features ka correlation 0.8 ho, toh eigenvalues 1.8 aur 0.2 hain. Sirf PC1 rakhne par 1.8 / 2 = 90% variance bach jaata hai.\n\nKitne components rakhein? Aksar itne ki 90 ya 95% variance bache. explained_variance_ratio_ yahi batata hai.\n\nNuksaan: thodi jaankari jaati hai, aur naye column ka seedha matlab nahi hota, kyunki woh sabka mix hai. Trap: PCA feature selection hai? Nahi, yeh extraction hai, naye columns banata hai. Woh label ko dekhta bhi nahi, isliye kam variance wali par kaam ki direction chhoot sakti hai. Scaling bhool gaye toh bade number wala feature PC1 par haavi ho jaayega."
+      ],
+      [
        "English mein bolo",
        "PCA is a dimensionality reduction method. It projects data onto new axes, called principal components, that keep the most variance."
       ]
@@ -878,6 +1046,10 @@
       [
        "Roz ka udaharan",
        "Cycle chalana seekhna: girne se pata chalta hai ki kya nahi karna."
+      ],
+      [
+       "Detail mein samjho",
+       "Kuch kaamon mein har step ka sahi answer koi nahi bata sakta. Chess mein 15vi chaal sahi thi ya nahi, yeh aksar match ke ant mein pata chalta hai. Aise kaam ke liye reinforcement learning hai, jahan agent khud try karke seekhta hai.\n\nYeh ek loop hai. Agent state dekhta hai, ek action leta hai, environment reward aur nayi state deta hai, aur agent apni policy sudhaarta hai. Maqsad aaj ka reward nahi, aage tak ka kul reward hai. Door ke reward ko gamma (0 se 1) se thoda chhota karke jodte hain. Rewards 1, 0, 10 hon aur gamma 0.9, toh return = 1 + 0 + 0.81 x 10 = 9.1.\n\nYeh games, robot control aur language models ko insaani pasand ke hisaab se sudhaarne mein lagta hai.\n\nMushkilein: bahut saare tries chahiye, asli duniya mein galti mehngi hai, isliye aksar simulator mein seekhte hain. Follow-up hai exploration vs exploitation: agent naya raasta try kare ya jo achha pata hai wahi le? Epsilon-greedy mein 10% baar random action lete hain, baaki time best. Supervised se farq: yahan sahi answer nahi milta, sirf reward milta hai."
       ],
       [
        "English mein bolo",
@@ -900,6 +1072,10 @@
        "Ludo ka board aur uske niyam environment hain, khelne wala agent hai."
       ],
       [
+       "Detail mein samjho",
+       "Agent ka control sirf apne action par hota hai. Uske baad jo kuch hota hai, woh environment tay karta hai. Robot ke liye kamra, farsh aur deewarein environment hain.\n\nHar step par environment do cheezein lautata hai: nayi state aur reward. Episode wala kaam ho, jaise ek game, toh yeh bhi batata hai ki khel khatam hua ya nahi. Code mein yeh kaam aam taur par step(action) jaisa function karta hai, aur reset() nayi shuruaat deta hai.\n\nEnvironment alag-alag type ke hote hain. Deterministic mein ek action ka result hamesha same hota hai. Stochastic mein nahi, jaise fisalte farsh par 80% baar aage jaana aur 20% baar side mein. Fully observable mein agent sab dekhta hai, jaise chess. Partially observable mein nahi, jaise taash, jahan doosre ke patte chhupe hote hain.\n\nInterviewer poochh sakta hai: simulator mein seekha agent asli duniya mein kyun fail hota hai? Kyunki simulator asli friction, shor aur roshni poori tarah nahi dikhata. Isko sim-to-real gap kehte hain. Ilaaj yeh hai ki simulator mein in cheezon ko random badalte raho. Trap: reward ka rule environment ka hissa hai, agent usko badal nahi sakta."
+      ],
+      [
        "English mein bolo",
        "The environment is everything the agent interacts with. It receives an action and returns the next state and a reward."
       ]
@@ -918,6 +1094,10 @@
       [
        "Roz ka udaharan",
        "Shatranj mein abhi board par kaun si goti kahan hai."
+      ],
+      [
+       "Detail mein samjho",
+       "State woh jaankari hai jiske dum par agle action ka faisla hota hai. Kam jaankari di toh agent andhere mein chunega, aur bahut zyada di toh seekhna dheema ho jaayega. Isliye state kya rakhein, yeh RL ka ek bada design faisla hai.\n\nLift control karne wale agent ke liye state ho sakti hai: lift kis floor par hai, kis taraf ja rahi hai, aur kahan button dabe hain. 10 floor, 3 directions (upar, neeche, ruki) aur 10 buttons ke on-off milao, toh 10 x 3 x 1024 = 30,720 states banti hain. Camera ki photo state ho toh ginti itni badi ho jaati hai ki table nahi, neural network chahiye.\n\nAchhi state mein Markov property hoti hai: aage kya hoga, yeh jaanne ke liye sirf abhi ki state aur action kaafi hain, purani kahani nahi chahiye. Ball ki ek photo se uski speed nahi dikhti, isliye kai games mein pichhle 4 frames jodkar state banate hain.\n\nFollow-up: state aur observation mein farq? State poori sachchi haalat hai, observation woh hissa jo agent ko dikhta hai. Chess mein dono lagbhag same hain, taash mein nahi."
       ],
       [
        "English mein bolo",
@@ -940,6 +1120,10 @@
        "Godaam ke robot ke liye: aage, peeche, daayein, baayein."
       ],
       [
+       "Detail mein samjho",
+       "Action agent ka akela tareeka hai jisse woh environment par asar daal sakta hai. Saare possible actions milakar action space banta hai, aur uska type tay karta hai ki kaunsa algorithm chalega.\n\nDiscrete action space mein gine-chune options hote hain, jaise game mein 4 directions. Yahan Q-learning ya DQN achha baithta hai, kyunki har action ka number nikaal kar sabse bada chun sakte hain. Continuous mein koi bhi number ho sakta hai, jaise steering ko -30 se +30 degree ke beech ghumana. Wahan aksar policy gradient, PPO ya SAC jaise tareeke lete hain. Continuous ko tukdon mein bhi baant sakte ho: 60 degree ko 5-5 degree mein kaato toh 13 actions bante hain, par control thoda mota ho jaata hai.\n\nAction ka asar sirf abhi ke reward par nahi, agli state par bhi hota hai. Chess mein goti ki qurbani abhi nuksaan hai, par 5 chaal baad jeet dila sakti hai.\n\nInterviewer poochhega: agent hamesha best lagne wala action kyun nahi leta? Kyunki shuru mein uska anumaan galat hota hai. Isliye kabhi-kabhi random action, yaani exploration, zaroori hai."
+      ],
+      [
        "English mein bolo",
        "An action is one of the choices the agent can make in a state, and it can change the environment."
       ]
@@ -958,6 +1142,10 @@
       [
        "Roz ka udaharan",
        "Video game mein sikka mila +1, gaddhe mein gire -10."
+      ],
+      [
+       "Detail mein samjho",
+       "Agent ko koi nahi batata ki kya karna hai, sirf yeh batata hai ki jo hua woh kitna achha tha. Isi number se uska poora maqsad tay hota hai, isliye reward soch-samajhkar banana RL ka sabse naazuk kaam hai.\n\nAgent kul reward badhata hai, yaani return: G = r1 + gamma x r2 + gamma^2 x r3 + ... gamma 0.9 ho aur rewards -1, -1, 20 hon, toh G = -1 - 0.9 + 16.2 = 14.3. Yaani do chhote nuksaan sehkar bada fayda lena sahi hai. gamma 0 ho toh agent sirf abhi dekhta hai, aur 1 ke paas ho toh door tak.\n\nReward sparse ho sakta hai, jaise sirf jeetne par +1. Tab seekhna dheema hota hai. Beech-beech mein chhote rewards dene ko reward shaping kehte hain.\n\nSabse mashhoor trap reward hacking hai. Safai wale robot ko har kachra uthane par +1 do, toh woh kachra gira kar dobara utha sakta hai. Reward badha, par kaam nahi hua. Ilaaj: reward usi cheez par do jo chahiye, jaise saaf farsh. Follow-up: reward aur value mein farq? Reward abhi mila, value aage ke kul reward ka anumaan hai."
       ],
       [
        "English mein bolo",
@@ -980,6 +1168,10 @@
        "Driver ka niyam: laal batti par ruko, hari par chalo."
       ],
       [
+       "Detail mein samjho",
+       "Seekhne ke baad agent ke paas jo cheez bachti hai, woh policy hai, aur asli use mein yahi chalti hai.\n\nPolicy do tarah ki hoti hai. Deterministic mein ek state ka ek hi action, jaise battery 10% se kam toh charger par jao. Stochastic mein har action ka chance hota hai, jaise left 0.7 aur right 0.3. Doosri wali exploration mein kaam aati hai, aur rock-paper-scissors jaise khel mein bhi, kyunki hamesha ek hi chaal chaloge toh saamne wala pakad lega.\n\nPolicy nikaalne ke do raaste hain. Value-based: pehle har action ki value seekho, phir sabse badi chuno, jaise Q-learning. Policy-based: seedha policy ke network ko sudhaaro, jaise REINFORCE. Actor-critic dono milata hai: actor action chunta hai, critic batata hai ki woh umeed se kitna achha raha.\n\nInterviewer ka follow-up: on-policy aur off-policy kya hai? On-policy usi policy ke data se seekhta hai jise woh chala raha hai, jaise SARSA ya PPO. Off-policy doosri policy ya purane data se bhi seekh sakta hai, jaise Q-learning. Trap: value function policy nahi hai. Value batati hai jagah kitni achhi hai, policy batati hai karna kya hai."
+      ],
+      [
        "English mein bolo",
        "A policy maps each state to an action, or to probabilities over actions. The goal is to find the policy with the highest expected return."
       ]
@@ -998,6 +1190,10 @@
       [
        "Roz ka udaharan",
        "Roz office jaate hue yaad rakhna ki kis mod par kaun sa raasta aage chalkar tez nikla."
+      ],
+      [
+       "Detail mein samjho",
+       "Agar pata ho ki har jagah har action ka aage chalkar kitna fayda hai, toh faisla aasaan hai: sabse bada number chuno. Q-learning yahi numbers try karte-karte seekhta hai. Isko environment ke rules pehle se jaanne ki zaroorat nahi, isliye ise model-free kehte hain.\n\nHar step par update: Q(s,a) = Q(s,a) + alpha x (r + gamma x max Q(s', a') - Q(s,a)). Bracket ke andar \"jo mila plus aage ki best umeed\" aur purane anumaan ka farq hai. Maan lo Q = 2, r = 1, gamma = 0.9, agli state ki best Q = 4, alpha = 0.5. Naya Q = 2 + 0.5 x (1 + 3.6 - 2) = 3.3. Shuru mein poori table aksar 0 hoti hai, aur agent epsilon-greedy se kabhi-kabhi random action leta hai.\n\nChhoti problem mein table chalti hai. States bahut zyada hon toh Deep Q-Network (DQN) table ki jagah neural network lagata hai, saath mein replay buffer aur target network taaki training sambhli rahe.\n\nFollow-up: SARSA se farq? SARSA update mein woh action leta hai jo sach mein liya, Q-learning best wala. Isliye Q-learning off-policy hai."
       ],
       [
        "English mein bolo",
@@ -1025,6 +1221,10 @@
        "Team mein kaam baantna: koi kona dekhe, koi rang, aakhri banda bole \"billi\"."
       ],
       [
+       "Detail mein samjho",
+       "Kai rishte seedhi line mein nahi aate, jaise photo ke pixels se \"billi\" tak. Neural network chhote hisaabon ko jodkar aise tedhe rishte pakad sakta hai.\n\nEk neuron do kaam karta hai: z = w1*x1 + w2*x2 + b, phir activation(z). Maan lo x = (2, 3), w = (0.5, -0.4), b = 0.1. z = 1 - 1.2 + 0.1 = -0.1, aur ReLU ke baad output 0. Aise kai neurons ek layer banate hain. 3 inputs, 4 hidden neurons aur 1 output wale network mein (3 x 4 + 4) + (4 + 1) = 21 parameters hote hain.\n\nTraining mein chaar kadam dohrate hain: forward pass se prediction, loss, backpropagation se gradients, aur optimizer se weights ka update.\n\nOutput layer kaam ke hisaab se badalti hai: number ke liye linear, haan-na ke liye sigmoid, kai classes ke liye softmax. Interviewer poochhega: bina hidden layer ke kya hoga? Sigmoid ke saath woh logistic regression ban jaata hai, jo XOR jaisa pattern nahi pakad sakta. Trap: \"dimaag jaisa\" sirf ek dheeli misaal hai, asli dimaag isse bahut alag hai."
+      ],
+      [
        "English mein bolo",
        "A neural network is a model made of layers of connected units. Each unit takes a weighted sum of its inputs and applies an activation function."
       ]
@@ -1043,6 +1243,10 @@
       [
        "Roz ka udaharan",
        "Mixer ke knob: gaane mein awaaz zyada, dhol kam."
+      ],
+      [
+       "Detail mein samjho",
+       "Network ne jo bhi seekha, woh weights mein rakha hota hai. Jab log bolte hain ki model ke 7 billion parameters hain, toh unmein se zyadatar weights hi hote hain.\n\nHar connection ka apna weight hota hai. Neuron output = activation(w1*x1 + w2*x2 + ... + b). Flat ki price mein size ka weight +0.05 aur metro se doori ka -2 ho, toh doori badhne par price ghatti hai. 100 inputs aur 50 neurons ki layer mein 100 x 50 = 5000 weights aur 50 bias hote hain.\n\nShuru mein weights chhote random numbers hote hain. Training mein har step par: new w = old w - learning rate x gradient. Galti kam hone par dheere-dheere yeh ek jagah tik jaate hain.\n\nInterviewer ka favourite sawaal: saare weights 0 se shuru karo toh? Tab ek layer ke sab neurons ek jaisa output aur ek jaisa gradient paate hain, toh woh hamesha ek jaise rehte hain aur alag cheezein nahi seekh paate. Isliye random shuruaat karte hain, jaise Xavier ya ReLU ke liye He initialization. Trap: bada weight matlab zaroori feature? Sirf tab, jab features ek scale par hon."
       ],
       [
        "English mein bolo",
@@ -1065,6 +1269,10 @@
        "Auto ka shuru ka kiraya: 0 km par bhi kuch paisa lagta hai."
       ],
       [
+       "Detail mein samjho",
+       "Weighted sum ki ek kamzori hai: saare inputs 0 hon toh answer bhi 0 par atak jaata hai. Bias is rok ko hatata hai. Line ki bhasha mein y = w*x + b ka b wahi hai, jo line ko upar-neeche le jaata hai. Weight dhalaan badalta hai, bias jagah.\n\nActivation ke saath iska matlab aur saaf hota hai. ReLU neuron tab jaagta hai jab w*x + b zero se bada ho. w = 1 aur b = -5 ho, toh neuron tab hi kuch dega jab x 5 se zyada ho. Yaani bias ek tarah ka threshold hai. Har neuron ka apna ek bias hota hai, isliye 50 neurons ki layer mein 50 bias hote hain.\n\nKabhi-kabhi bias hata bhi dete hain. Layer ke turant baad BatchNorm ho toh uska apna shift hota hai, isliye PyTorch mein bias=False likhna aam hai.\n\nInterview mein yahan teen alag \"bias\" mat milao. Neuron ka bias ek seekha hua number hai. Bias-variance wala bias model ka zyada simple hona hai. AI bias kisi group ke saath galat bartaav hai. Follow-up: bias par regularization lagta hai? Aam taur par nahi."
+      ],
+      [
        "English mein bolo",
        "Here, bias is a learned constant added to the weighted sum, so the output need not be zero when inputs are zero. It is not the same as unfair bias in AI."
       ]
@@ -1083,6 +1291,10 @@
       [
        "Roz ka udaharan",
        "Seedhi patti se gol raasta nahi banta, modne wali patti chahiye."
+      ],
+      [
+       "Detail mein samjho",
+       "Maan lo do layers hain: pehli x ko 2 se guna karti hai, doosri 3 se. Dono milkar bas 6 se guna karti hain, yaani ek hi layer kaafi thi. 100 linear layers bhi aakhir mein ek linear layer hi hoti hain. Beech mein mod dene wala function lagao, tab har layer kuch naya jod paati hai.\n\nYeh neuron ke weighted sum ke baad lagta hai. Hidden layers mein ReLU sabse aam shuruaat hai. Leaky ReLU, GELU aur tanh bhi chalte hain. Output layer ka chunaav kaam se hota hai: number ke liye koi activation nahi (linear), haan-na ke liye sigmoid, ek class chunne ke liye softmax.\n\nAchhe activation ki pehchaan: tedha ho, hisaab sasta ho, aur uski slope training mein gradient ko bahut chhota na kare. Sigmoid ki slope zyada se zyada 0.25 hai. 10 layers mein 0.25^10 lagbhag 0.00000095 ho jaata hai. Isliye hidden layers mein sigmoid kam dikhta hai.\n\nInterviewer poochhega: activation input layer par lagta hai? Nahi, woh bas data leti hai. Trap: galat jodi banana, jaise regression ke output par ReLU lagana jab answer minus mein bhi ho sakta hai."
       ],
       [
        "English mein bolo",
@@ -1105,6 +1317,10 @@
        "Dukaan ka gate jo sirf ek taraf khulta hai: plus andar, minus bahar."
       ],
       [
+       "Detail mein samjho",
+       "ReLU ka poora naam Rectified Linear Unit hai. Gehre network mein sigmoid aur tanh ka gradient bahut chhota ho jaata tha. ReLU ne yeh dikkat kaafi kam ki aur hisaab bhi tez kar diya.\n\nInputs 3, 0.5 aur -4 hon toh outputs 3, 0.5 aur 0. Slope plus side par 1 hai aur minus side par 0. Plus side par slope 1 hone se gradient peeche jaate hue activation ki wajah se chhota nahi hota. Kai neurons 0 dete hain, toh output sparse hota hai. Do seedhe tukde hone ke baad bhi yeh non-linear hai, aur aise kai tukde jodkar tedhi shape ban jaati hai.\n\nKamzori dying ReLU hai. Koi neuron har input par minus sum dene lage, toh output 0, gradient 0, aur woh seekhna band kar deta hai. Bada learning rate iski aam wajah hai. Ilaaj: learning rate kam karo ya Leaky ReLU lo, jo minus par 0.01*x deta hai.\n\nFollow-up: zero par derivative kya hai? Wahan define nahi hai, libraries aam taur par 0 le leti hain. Trap: ReLU ka output 0 aur 1 ke beech nahi hota. Upar koi limit nahi hai."
+      ],
+      [
        "English mein bolo",
        "ReLU returns x when x is positive and 0 otherwise. It is cheap to compute and is a common choice for hidden layers."
       ]
@@ -1123,6 +1339,10 @@
       [
        "Roz ka udaharan",
        "Fan ka regulator: kitna bhi ghumao, band aur full ke beech hi rahega."
+      ],
+      [
+       "Detail mein samjho",
+       "Model ka score kuch bhi ho sakta hai, -8 ya 15. Par chance 0 aur 1 ke beech hota hai. Sigmoid yeh badlaav aaram se karta hai: bada score, bada chance, aur order wahi rehta hai.\n\nFormula: sigmoid(z) = 1 / (1 + e^(-z)). z = 0 par 0.5, z = 2 par lagbhag 0.88, z = -2 par 0.12, aur z = 5 par 0.993. Curve beech mein tez aur kinaaron par lagbhag flat hai.\n\nYeh logistic regression aur binary output layer mein lagta hai. Multi-label mein bhi, jahan har label ka apna haan-na hota hai. LSTM ke gates bhi sigmoid lete hain, kyunki 0 matlab band aur 1 matlab poora khula.\n\nHidden layers mein isse bachte hain. Slope = s x (1 - s), jo zyada se zyada 0.25 hai, aur z = 5 par sirf 0.0066. Kai layers mein gradient gayab hone lagta hai. Follow-up: sigmoid ya softmax? Ek class chunni ho toh softmax, har class ka alag faisla ho toh sigmoid. Trap: 0.9 output ka matlab hamesha asli 90% chance nahi, model kabhi-kabhi zyada confident hota hai. Uske liye calibration karte hain."
       ],
       [
        "English mein bolo",
@@ -1145,6 +1365,10 @@
        "Aam 0.7, seb 0.2, kela 0.1: ek ka chance badhe toh baaki ka ghatega."
       ],
       [
+       "Detail mein samjho",
+       "Teen classes ke scores 2, 1 aur 0 aaye. Inhe logits kehte hain. Inse yeh toh pata hai ki pehli class aage hai, par kitni aage, yeh chance ke roop mein nahi. Softmax yeh kaam karta hai.\n\nFormula: p_i = e^(z_i) / (saare e^(z_j) ka jod). e^2 = 7.39, e^1 = 2.72, e^0 = 1. Jod 11.11. Chances: 0.665, 0.245 aur 0.090, aur inka jod 1. e ki power lene se minus scores bhi plus ban jaate hain, aur bade score ko zyada hissa milta hai. Prediction sabse bade chance wali class hai.\n\nYeh multi-class output layer mein cross-entropy loss ke saath lagta hai. Transformer mein attention ke weights bhi isi se bante hain, aur language model agla token chunne ke liye isko poori vocabulary par lagata hai. Temperature se divide karke ise tez ya narm kar sakte hain: kam temperature, zyada pakka answer.\n\nTrap: PyTorch mein CrossEntropyLoss ke saath alag se softmax mat lagao, woh andar hai. Follow-up: model ko aisi photo do jo kisi class ki nahi, toh? Softmax phir bhi 1 ka jod banayega aur kisi class ko chunega. Woh \"mujhe nahi pata\" khud nahi bolta."
+      ],
+      [
        "English mein bolo",
        "Softmax turns a list of scores into probabilities that add up to 1. It is used for multi-class classification."
       ]
@@ -1163,6 +1387,10 @@
       [
        "Roz ka udaharan",
        "Factory ki line: aata andar, har station par ek kaam, ant mein biscuit."
+      ],
+      [
+       "Detail mein samjho",
+       "Prediction nikaalne ka matlab hai input ko har layer ke hisaab se guzaarna. Training mein yeh pehla kadam hai, aur asli use mein toh bas yahi chalta hai.\n\nHar layer par do kaam: weighted sum plus bias, phir activation. Chhota network lo, inputs 1 aur 2. Pehla hidden neuron: 1 x 0.5 + 2 x 0.25 + 0 = 1, ReLU ke baad 1. Doosra: 1 x -1 + 2 x 0.2 + 0.1 = -0.5, ReLU ke baad 0. Output: 1 x 1.5 + 0 x 2 - 0.5 = 1. Sigmoid(1) lagbhag 0.73. Yaani \"haan\" ka chance 73%.\n\nCode mein poora batch ek saath matrix multiply se jaata hai. 32 examples aur 10 features ho, toh (32, 10) ko (10, 4) se guna karke (32, 4) milta hai. Training mein beech ke outputs yaad rakhe jaate hain, kyunki backward pass ko unki zaroorat padti hai.\n\nInterviewer poochhega: forward aur backward mein farq? Forward answer aur loss nikaalta hai, backward har weight ka gradient. Weights optimizer badalta hai. Trap: PyTorch mein sirf prediction chahiye toh eval() aur no_grad() lagao, warna dropout chalu rahega aur bekaar memory lagegi."
       ],
       [
        "English mein bolo",
@@ -1185,6 +1413,10 @@
        "Asli 100, bola 90: absolute error 10 hai, par squared error 100."
       ],
       [
+       "Detail mein samjho",
+       "Model ko sudhaarne ke liye usko ek number chahiye jo bataye ki woh kitna galat hai. Loss function wahi number deta hai, aur gradient bhi usi se nikalta hai. Isliye model wahi seekhta hai jo loss maangta hai. Galat loss chuna toh achha network bhi galat cheez seekhega.\n\nRegression mein MSE, MAE ya Huber lete hain. Errors 1, 1, 1 aur 9 hon toh MAE = 12 / 4 = 3, par MSE = 84 / 4 = 21, kyunki 9 ka square 81 hai. Classification mein cross-entropy lete hain, yaani sahi class ke chance ka -ln. Sahi class ko 0.9 diya toh loss 0.105, 0.1 diya toh 2.303. Bharose ke saath galat bolna mehnga padta hai.\n\nAchha loss aisa hona chahiye jiska gradient nikal sake, taaki pata chale weights kis taraf badalne hain.\n\nFollow-up: loss aur metric mein farq? Loss se model seekhta hai, metric hum samajhne ke liye dekhte hain, jaise accuracy. Accuracy se seedha train kyun nahi karte? Weight thoda badalne par accuracy aksar badalti hi nahi, toh gradient zero milta hai. Trap: do alag loss functions ke numbers compare mat karo."
+      ],
+      [
        "English mein bolo",
        "A loss function measures how wrong a prediction is. Training tries to minimize it, for example with MSE or cross-entropy."
       ]
@@ -1203,6 +1435,10 @@
       [
        "Roz ka udaharan",
        "Ek ball par chook = loss. Poore over ki ausat chook = cost."
+      ],
+      [
+       "Detail mein samjho",
+       "Dono naam ek hi sawaal ka answer dete hain: model kitna galat hai? Farq sirf itna hai ki kitne examples ki baat ho rahi hai. Gradient descent poore group wala number kam karta hai.\n\nChaar examples ke squared losses lo: 4, 1, 9 aur 2. Har number ek loss hai. Cost = (4 + 1 + 9 + 2) / 4 = 4. L2 regularization ho toh cost = 4 + penalty. Formula: J = (1/n) x (saare losses ka jod) + penalty. Mini-batch training mein har step par sirf us batch ka average nikalta hai, jo poore data ke cost ka ek andaza hai.\n\nEk teesra shabd \"objective function\" bhi sunoge. Woh sabse bada naam hai: jise bhi kam ya zyada karna ho, jaise RL mein reward badhana.\n\nInterviewer yahan dekhta hai ki tum shabdon par atakte ho ya baat samajhte ho. Bolo ki books mein farq hai, par roz ke kaam mein log mila dete hain. PyTorch mein reduction=\"mean\" average deta hai aur \"none\" har example ka alag loss. Trap: linear regression mein 1/(2n) ka 2 sirf derivative saaf karta hai, minimum ki jagah nahi badalta."
       ],
       [
        "English mein bolo",
@@ -1230,6 +1466,10 @@
        "Match haarne ke baad peeche jaakar dekhna ki kis over ne kitna nuksaan kiya."
       ],
       [
+       "Detail mein samjho",
+       "Network mein lakhon weights hote hain. Har weight ko alag-alag hilaakar dekhna ki loss kitna badla, bahut dheema hoga. Backpropagation ek hi ulte chakkar mein sab weights ka gradient nikaal deta hai.\n\nIska aadhaar chain rule hai: raaste ke saare derivatives ko guna karo. Chhota example: prediction = w*x, w = 2, x = 3, asli y = 10. Prediction 6, loss = (6 - 10)^2 = 16. Loss ka slope prediction par 2 x (-4) = -8, prediction ka slope w par 3. Gradient = -8 x 3 = -24. Learning rate 0.01 se naya w = 2.24, prediction 6.72 aur loss lagbhag 10.76. Loss kam hua. Gehre network mein yahi guna aakhri layer se pehli layer tak chalta hai.\n\nDikkat bhi yahin se aati hai. Kai chhote numbers guna hon toh gradient gayab ho jaata hai, bade hon toh phat jaata hai. ReLU, residual connection aur gradient clipping ismein madad karte hain.\n\nInterviewer ka trap: backpropagation weights badalta hai? Nahi, woh sirf gradient deta hai. Follow-up: gradient kaun yaad rakhta hai? Forward pass ke beech ke outputs memory mein rehte hain, isliye training mein memory zyada lagti hai."
+      ],
+      [
        "English mein bolo",
        "Backpropagation uses the chain rule to compute the gradient of the loss for every weight. The optimizer then uses these gradients to update the weights."
       ]
@@ -1248,6 +1488,10 @@
       [
        "Roz ka udaharan",
        "Andhere mein pahaad par pair se dhalaan mehsoos karna."
+      ],
+      [
+       "Detail mein samjho",
+       "Weight badalna hai, par kis taraf aur kitna? Gradient isi ka answer hai. Ek weight ho toh yeh bas slope hai. Kai weights hon toh har weight ka slope ek list mein aata hai, aur wahi list gradient vector hai.\n\nExample: loss = (w - 5)^2. Slope = 2 x (w - 5). w = 0 par slope -10 hai. Minus ka matlab hai ki w badhao toh loss ghatega. w = 8 par slope +6 hai, yaani w ghatao. w = 5 par slope 0, yahi sabse neeche ka point hai. Size bhi kaam ka hai: door ho toh bada, paas aao toh chhota.\n\nHum gradient ki ulti taraf chalte hain, kyunki gradient khud sabse tez chadhai dikhata hai. Neural network mein yeh list backpropagation se nikalti hai.\n\nTrap: gradient 0 matlab best jagah? Zaroori nahi. Woh local minimum, maximum ya saddle point bhi ho sakta hai, jahan ek taraf chadhai aur doosri taraf dhalaan hoti hai. Follow-up: vanishing aur exploding gradient? Gehre network mein gradient bahut chhota ya bahut bada ho jaana. Bade gradient ko clipping se rokte hain."
       ],
       [
        "English mein bolo",
@@ -1270,6 +1514,10 @@
        "Kohre mein pahaad se utarna: har kadam wahan jahan dhalaan neeche jaaye."
       ],
       [
+       "Detail mein samjho",
+       "Zyadatar models mein best weights seedhe formula se nahi nikalte. Isliye kahin se shuru karke thoda-thoda behtar hona padta hai. Gradient descent yahi karta hai.\n\nSteps: weights ki koi shuruaat lo. Loss ka gradient nikaalo. Update karo: w = w - learning rate x gradient. Tab tak dohrao jab tak loss girna band na ho. Example: loss = (w - 5)^2, w = 0, learning rate 0.1. Pehla gradient -10, naya w = 1. Phir gradient -8, w = 1.8. Phir w = 2.44. Har kadam pichhle se chhota hai, aur w dheere-dheere 5 ke paas jaata hai.\n\nTeen type hain. Batch mein har update ke liye poora data, jo smooth par bhaari hai. Stochastic mein ek example, jo sasta par hilta-dulta hai. Mini-batch mein 32 ya 64 jaise groups, aur yahi sabse aam hai.\n\nInterviewer poochhega: kya yeh hamesha sabse best point tak pahunchta hai? Linear regression jaise bowl-shape loss mein haan, agar learning rate theek ho. Neural network ka loss ubad-khabad hota hai, toh guarantee nahi, par jo point milta hai woh aksar kaafi achha hota hai. Features scale karne se yeh jaldi pahunchta hai."
+      ],
+      [
        "English mein bolo",
        "Gradient descent is an optimization method that repeatedly moves the parameters a small step against the gradient to reduce the loss."
       ]
@@ -1288,6 +1536,10 @@
       [
        "Roz ka udaharan",
        "Nal se geyser ka paani set karna: zor se ghumao toh kabhi bahut garam, kabhi thanda."
+      ],
+      [
+       "Detail mein samjho",
+       "Gradient batata hai kis taraf jaana hai. Kitna jaana hai, yeh learning rate tay karta hai. Aksar yeh training ki sabse asar wali setting hoti hai, isliye tuning isi se shuru karte hain.\n\nLoss = (w - 5)^2 par w = 0 se dekho. Learning rate 0.1 par w 1, 1.8, 2.44 hokar 5 ki taraf jaata hai. Learning rate 1.1 par w pehle 11, phir -2.2, phir 13.64. Har baar aur door! Isko diverge karna kehte hain. 0.0001 rakho toh pehla kadam sirf 0.001 hai, toh hazaaron steps lagenge.\n\nChunne ke liye 0.1, 0.01, 0.001, 0.0001 jaise values try karo aur loss ka graph dekho. Loss uchhal raha ho ya NaN aaye toh kam karo. Bahut dheere gire toh badhao. Adam ke liye 0.001 aam shuruaat hai.\n\nAksar learning rate ko beech mein badalte bhi hain. Shuru mein warmup se dheere badhate hain, phir ant ki taraf ghatate hain taaki model aaram se tik jaaye. Follow-up: batch size badhaya toh? Gradient kam hilta hai, toh aksar learning rate bhi badha sakte hain. Trap: Adam apne kadam khud set karta hai, par learning rate phir bhi chunna padta hai."
       ],
       [
        "English mein bolo",
@@ -1310,6 +1562,10 @@
        "Gradient naksha hai, optimizer woh driver jo gaadi modta hai."
       ],
       [
+       "Detail mein samjho",
+       "Backpropagation gradient de deta hai, par gradient se sabse achha kadam kaise banega? Har optimizer iska alag answer hai. Achha optimizer kam steps mein aur kam uchhal-kood ke saath loss ghatata hai.\n\nSeedhi line: SGD bas w = w - lr x gradient karta hai. Momentum pichhle kadmon ki speed jodta hai. lr 0.1, momentum 0.9 aur gradient lagataar 1 ho toh kadam 0.1, 0.19, 0.271 hote hain, yaani speed badhti hai. Aur gradient baar-baar taraf badle toh kadam ek doosre ko kaatte hain. AdaGrad har weight ka alag kadam rakhta hai, par woh ghatte-ghatte bahut chhota ho sakta hai. RMSProp purane gradients ko dheere bhoolkar yeh theek karta hai. Adam momentum aur RMSProp, dono ke ideas milata hai.\n\nChunaav: shuruaat ke liye Adam ya AdamW achha hai. Photo wale kaam mein SGD with momentum kabhi-kabhi naye data par behtar nikalta hai, par uski tuning zyada karni padti hai.\n\nInterviewer poochhega: loss function aur optimizer mein farq? Loss batata hai kitni galti hai, optimizer us galti ko kam karne ke liye weights badalta hai. Trap: ReLU optimizer nahi hai, woh activation hai."
+      ],
+      [
        "English mein bolo",
        "An optimizer updates the model's weights using the gradients in order to reduce the loss. Examples are SGD and Adam."
       ]
@@ -1328,6 +1584,10 @@
       [
        "Roz ka udaharan",
        "Poori daal nahi, ek chammach chakh kar namak theek karna."
+      ],
+      [
+       "Detail mein samjho",
+       "Maan lo 1 lakh rows hain. Poora data dekhkar ek update karna sahi direction deta hai, par ek hi kadam mein bahut hisaab lagta hai. SGD kehta hai ki thode se data se andaza lo aur turant chal do. Andaza thoda galat hoga, par kadam bahut saare honge.\n\nSteps: data shuffle karo. Ek batch lo, jaise 100 rows. Uska gradient nikaalo aur weights badlo. Phir agla batch. 1 lakh rows par batch gradient descent ek epoch mein 1 update karta hai, batch 100 wala 1000, aur ek-ek row wala 1 lakh. Asli matlab mein SGD ek row leta hai, par aaj log mini-batch ko bhi SGD hi bolte hain.\n\nShor ke do asar hain. Loss seedha nahi, hilte hue girta hai. Par yahi hilna kabhi-kabhi kharab jagah se bahar nikaal deta hai. Ant mein tikne ke liye learning rate ghatate hain.\n\nFollow-up: momentum kyun jodte hain? Hilna kam karne aur ek hi direction mein speed badhane ke liye, aam value 0.9. Trap: PyTorch ka optim.SGD khud random rows nahi chunta. Woh bas diye hue gradient se update karta hai. Random batch DataLoader banata hai."
       ],
       [
        "English mein bolo",
@@ -1350,6 +1610,10 @@
        "Dhalaan par lurhakti ball, jo ubad-khabad jagah par chhote kadam leti hai."
       ],
       [
+       "Detail mein samjho",
+       "Saare weights ko ek hi size ka kadam dena aksar theek nahi hota. Kisi weight ko bade gradient milte hain, kisi ko kabhi-kabhi chhote. Adam do averages rakhta hai aur har weight ke liye alag kadam nikaalta hai.\n\nSteps: m = gradient ka chalta average (beta1 = 0.9), yahi momentum hai. v = gradient ke square ka chalta average (beta2 = 0.999). Dono 0 se shuru hote hain, isliye shuru mein chhote dikhte hain aur unhe theek karte hain, jise bias correction kehte hain. Phir w = w - lr x m_hat / (sqrt(v_hat) + epsilon). Pehla gradient 4 ho: m = 0.4, v = 0.016. Theek karne par 4 aur 16. Kadam = lr x 4 / 4 = lr. Gradient 400 hota tab bhi pehla kadam lagbhag lr hi hota.\n\nAam shuruaat lr = 0.001 hai. Limits: har weight ke liye do extra numbers rakhne se memory zyada lagti hai, aur kuch kaamon mein SGD with momentum naye data par behtar nikalta hai. Follow-up: AdamW kya hai? Weight decay ko gradient se alag lagata hai, jo transformers mein aam hai."
+      ],
+      [
        "English mein bolo",
        "Adam combines momentum with a separate adaptive step size for each parameter. It is a good default, but we still need to choose a learning rate."
       ]
@@ -1368,6 +1632,10 @@
       [
        "Roz ka udaharan",
        "Idli ka saancha: ek baar mein 16 banti hain, poora ghol nahi."
+      ],
+      [
+       "Detail mein samjho",
+       "Poora data ek saath GPU mein aksar nahi aata, aur ek-ek example se training hilti hai aur GPU khaali baitha rehta hai. Batch size dono ke beech ka faisla hai.\n\n1000 examples aur batch 32 ho toh 1000 / 32 = 31.25, yaani 32 updates, aur aakhri batch mein sirf 8 examples. Batch 100 karo toh 10 updates. 32, 64, 128 jaise numbers aam hain. 2 ki power hona zaroori nahi, bas aadat aur hardware ki suvidha hai.\n\nChhota batch: gradient mein shor, updates zyada, memory kam. Bada batch: gradient smooth, GPU ka achha use, par memory zyada. Bahut bada batch kabhi-kabhi naye data par thoda kamzor model deta hai, khaaskar jab learning rate saath mein na badla ho. Batch badhate waqt aksar learning rate bhi badhate hain.\n\nInterviewer poochhega: \"out of memory\" aaye toh? Batch size aadha karo. Phir bhi bade batch jaisa asar chahiye toh gradient accumulation karo: 4 chhote batch ke gradients jodo, phir ek baar update. Trap: BatchNorm wale model mein batch 2 ya 4 rakhna. Itne kam examples ka mean bahut hilta hai, wahan LayerNorm ya GroupNorm behtar ho sakta hai."
       ],
       [
        "English mein bolo",
@@ -1390,6 +1658,10 @@
        "1000 photo, batch 100: 10 iterations mein ek epoch."
       ],
       [
+       "Detail mein samjho",
+       "Training ki progress naapne ke liye epoch kai baar bahut bada number hota hai. Bade data mein ek epoch ghanton chal sakta hai. Iteration chhota number hai: weights ek baar badle, toh ek iteration hui. Isko step bhi kehte hain.\n\nHar iteration mein paanch kaam hote hain: batch lo, forward pass, loss, backward pass, optimizer ka update. 50,000 photos aur batch 64 ho toh 50,000 / 64 = 781.25. Aakhri chhota batch bhi chalao toh 782 iterations, aur PyTorch mein drop_last=True rakho toh 781. 10 epochs mein 7820 iterations.\n\nBade language models mein log epochs nahi, steps ginte hain, kyunki data itna bada hai ki kai baar ek epoch bhi poora nahi hota. Learning rate schedule, log likhna aur model save karna bhi aksar steps par chalta hai, jaise har 1000 steps par save.\n\nInterviewer teen shabdon ka farq poochhta hai: batch size ek baar mein kitne examples, iteration ek update, epoch poora data ek baar. Trap: batch size double karne par epochs wahi rakhe toh updates aadhe ho jaate hain, isliye model kam seekha hua lag sakta hai."
+      ],
+      [
        "English mein bolo",
        "An iteration is one weight update on one batch. With 1000 examples and a batch size of 100, one epoch has 10 iterations."
       ]
@@ -1408,6 +1680,10 @@
       [
        "Roz ka udaharan",
        "Poori kitaab ek baar padh li = 1 epoch. Dobara padhi = 2."
+      ],
+      [
+       "Detail mein samjho",
+       "Ek baar data dekhkar weights thode hi badalte hain. Isliye wahi data kai baar dikhate hain, aur har chakkar mein model pichhle se thoda behtar shuru karta hai.\n\nExample: 2000 rows, batch 50, 10 epochs. Ek epoch mein 2000 / 50 = 40 updates, total 400 updates. Har row 10 baar dekhi gayi. Har epoch ke shuru mein data shuffle karte hain taaki batches naye banein. Har epoch ke ant mein validation score dekhte hain.\n\nKitne epochs? Koi fixed number nahi hai. Kam ho toh underfit, zyada ho toh ratna shuru. Chhota model zero se ho toh 20 se 100 epochs aam hain, aur pretrained model ko fine-tune karna ho toh aksar 2 se 5 kaafi hote hain. Validation loss badhne lage toh early stopping se ruk jao.\n\nCommon trap: log kehte hain ek epoch matlab ek forward aur ek backward pass. Yeh tabhi sach hai jab poora data ek hi batch mein ho. Mini-batch mein ek epoch ke andar bahut saare forward-backward hote hain. Follow-up: epochs badhane se accuracy hamesha badhegi? Training wali aksar haan, validation wali ek jagah ruk jaati hai ya girne lagti hai."
       ],
       [
        "English mein bolo",
@@ -1430,6 +1706,10 @@
        "Practice mein har din alag khiladi bahar baithe: poori team mazboot banti hai."
       ],
       [
+       "Detail mein samjho",
+       "Bada network kabhi-kabhi ek-do neurons par zyada tik jaata hai, aur baaki bas unki galti theek karte hain. Training data par yeh chal jaata hai, naye data par nahi. Dropout har neuron ko apne dum par kaam ka banne par majboor karta hai.\n\nKaam ka tareeka: p = 0.5 ho toh training ke har step par har neuron 50% chance se 0 ho jaata hai. Har step par alag neurons. Jo bache unke output ko 1 / (1 - p), yaani 2 se guna karte hain, taaki total ka size lagbhag same rahe. Neuron ka output 0.8 tha aur bach gaya toh 1.6 jaayega. Prediction ke waqt koi band nahi hota aur guna bhi nahi.\n\np aksar 0.1 se 0.5 ke beech hota hai. Bade dense layers mein zyada kaam aata hai. CNN ki conv layers mein kam lagate hain.\n\nLimits: training thodi dheemi hoti hai, aur model underfit ho raha ho toh dropout usko aur kharab karega. Interviewer ka trap: PyTorch mein prediction se pehle model.eval() bhool gaye toh? Dropout chalu rahega aur ek hi input par har baar alag answer aayega."
+      ],
+      [
        "English mein bolo",
        "Dropout randomly turns off some neurons during training to reduce overfitting. At test time all neurons are active."
       ]
@@ -1448,6 +1728,10 @@
       [
        "Roz ka udaharan",
        "Relay race mein har runner baton ek hi oonchai par pakdaye, toh agla aaram se daude."
+      ],
+      [
+       "Detail mein samjho",
+       "Gehre network mein ek layer ke weights badalte hain toh agli layer ko milne wale numbers ki range bhi badal jaati hai. Agli layer ko baar-baar adjust karna padta hai. BatchNorm in numbers ko har step par ek aam scale par le aata hai, toh aksar bada learning rate bhi chal jaata hai.\n\nSteps: ek feature ke liye batch ka mean aur variance nikaalo. x_hat = (x - mean) / sqrt(variance + epsilon). Values 2, 4, 6 hon toh mean 4, std 1.63, aur result lagbhag -1.22, 0, 1.22. Phir y = gamma x x_hat + beta. gamma aur beta seekhe jaate hain, taaki network chahe toh scale wapas badal sake.\n\nPrediction ke waqt ek hi example ho sakta hai, toh batch ka mean nahi milta. Isliye training mein chalta average save karte hain aur eval() mein wahi lagta hai.\n\nLimit: batch bahut chhota ho toh mean hilta hai. Follow-up: LayerNorm se farq? BatchNorm ek feature ko poore batch par dekhta hai, LayerNorm ek example ke saare features par. Isliye transformers mein LayerNorm aam hai, batch size se usko farq nahi padta."
       ],
       [
        "English mein bolo",
@@ -1475,6 +1759,10 @@
        "Toll par camera gaadi ka number padh leta hai."
       ],
       [
+       "Detail mein samjho",
+       "Computer ke liye photo bas numbers ka grid hai. 200 x 300 ki rangeen photo mein 200 x 300 x 3 = 1,80,000 numbers hote hain. Computer Vision in numbers se matlab nikaalta hai: kya hai, kahan hai, kya ho raha hai.\n\nAam kaam yeh hain. Classification: poori photo ka ek label. Object detection: har cheez ke charon taraf box aur naam. Segmentation: har pixel ki class, jaise sadak ya footpath. OCR: likha hua padhna.\n\nEk project aisa chalta hai: photos jama karo, label lagao, size aur pixels ek jaise karo, augmentation karo, pretrained CNN ya Vision Transformer ko apne data par fine-tune karo, phir alag photos par jaancho. Detection mein accuracy ki jagah mAP aur IoU dekhte hain. IoU batata hai ki tumhara box asli box se kitna milta hai: common area / dono ka kul area.\n\nMushkil kahan aati hai? Kam roshni, alag angle, aadhi chhupi cheez, aur training se alag camera. Interviewer poochhega: model office mein chala, gaon ki sadak par fail kyun? Training photos waisi thi hi nahi. Ilaaj wahan ki photos jodna hai."
+      ],
+      [
        "English mein bolo",
        "Computer Vision is the field of AI that lets computers get information from images and video, such as detecting faces or objects."
       ]
@@ -1493,6 +1781,10 @@
       [
        "Roz ka udaharan",
        "Torch lekar andheri deewar ka har hissa baari-baari dekhna."
+      ],
+      [
+       "Detail mein samjho",
+       "224 x 224 ki rangeen photo mein 1,50,528 numbers hain. Seedha 100 neurons ki dense layer lagao toh 1.5 crore se zyada weights ban jaate hain, aur paas wale pixels ka rishta bhi model ko pata nahi hota. CNN dono dikkat kam karta hai.\n\nEk 3 x 3 filter photo ke har hisse par wahi weights lagata hai. Isko parameter sharing kehte hain. 3 channel wali photo par aise 16 filters ke (3 x 3 x 3 + 1) x 16 = 448 parameters hain. Har filter ek feature map deta hai. Phir ReLU, phir pooling jo map chhota karta hai. Yeh kai baar dohrate hain, phir flatten ya global average, aur ant mein dense layer softmax ke saath.\n\nFilter ke numbers hum nahi likhte, woh training mein seekhe jaate hain. Shuru ki layers aksar kinaare aur rang pakadti hain, gehri layers poori cheezein.\n\nYeh photo ke alawa sound ke spectrogram par bhi chalta hai. Follow-up: cheez photo mein thodi khisak jaaye toh? Filter har jagah chalta hai, aur pooling chhote khiskaav ko seh leta hai. Par bahut ghumi hui ya bahut chhoti cheez ke liye augmentation chahiye."
       ],
       [
        "English mein bolo",
@@ -1515,6 +1807,10 @@
        "Kirane ke bill ki photo se total ko copy karne layak number banana."
       ],
       [
+       "Detail mein samjho",
+       "Bahut si jaankari kaagaz ya photo mein band hai: bill, form, purani kitaab. Us par search ya jod nahi kar sakte, jab tak woh text na ban jaaye. OCR yahi darwaza kholta hai.\n\nSteps aam taur par aise hote hain. Photo saaf karo: seedha karna, contrast badhana. Phir detection, yaani text kahan hai. Phir recognition, yaani har line mein kya likha hai. Iske liye aksar CNN photo ke features leta hai aur RNN ya transformer unse akshar banata hai. Ant mein galti sudhaar, jaise \"1O0\" ko \"100\" karna, kyunki bill mein number hona chahiye.\n\nJaanch CER se hoti hai: character error rate = galat, chhoote aur extra akshar / kul asli akshar. 200 akshar mein 6 galtiyan hon toh CER 3%. Bill mein ek digit ki galti bhi badi hai, isliye total ko items ke jod se milana achhi aadat hai.\n\nLimits: haath ki likhawat, mudi hui photo, kam roshni, aur kai bhashaon ka mix. Devanagari mein upar ki line aksharon ko jodti hai, isliye English wala tool seedha achha nahi chalta. Follow-up: OCR text ka matlab samajhta hai? Nahi, woh sirf padhta hai."
+      ],
+      [
        "English mein bolo",
        "OCR converts text in images or scanned pages into machine-readable text, for example to read a bill."
       ]
@@ -1533,6 +1829,10 @@
       [
        "Roz ka udaharan",
        "Cycle aati hai toh scooter jaldi seekh jaate ho."
+      ],
+      [
+       "Detail mein samjho",
+       "Zero se bada network train karne ke liye lakhon examples aur kaafi GPU chahiye. Zyadatar projects ke paas dono nahi hote. Par jo model lakhon photos dekh chuka hai, woh kinaare, texture aur shape pehchanna jaanta hai, aur yeh samajh tumhare kaam mein bhi chalti hai.\n\nSteps: milte-julte data par trained model lo. Aakhri layer hatao aur apni classes wali lagao. Pehle purani layers freeze karke sirf nayi layer train karo, isko feature extraction kehte hain. Phir zaroorat ho toh upar ki kuch layers kholo aur chhote learning rate se aage train karo, yeh fine-tuning hai. Input ko waise hi taiyaar karo jaise us model ki training mein hua tha.\n\nKitna kholna hai, yeh data par hai. Data kam aur kaam milta-julta ho toh sirf aakhri layer. Data zyada ho ya kaam alag ho toh zyada layers.\n\nLimit: kaam bahut alag ho, jaise normal photos se satellite radar, toh fayda kam ho sakta hai. Kabhi nuksaan bhi hota hai, jise negative transfer kehte hain. Interviewer poochhega: fine-tuning mein learning rate chhota kyun? Bada kadam purani seekhi hui cheez mita sakta hai."
       ],
       [
        "English mein bolo",
@@ -1555,6 +1855,10 @@
        "Lambi film ko teen line ki kahani mein likhna."
       ],
       [
+       "Detail mein samjho",
+       "Kachcha input model ke aage ke kaam ke liye seedha theek nahi hota. Encoder usmein se kaam ki baat nikaal kar numbers mein rakhta hai, jinhe representation kehte hain.\n\nEncoder kai design mein milta hai. CNN photo ko feature vector banata hai. RNN encoder sentence ko ek-ek shabd padhkar aakhri hidden state mein sametta hai. Transformer encoder har token ke liye ek vector deta hai, jismein baaki tokens ka asar bhi hota hai. 6 tokens aur 512 size ho toh output 6 x 512 hai, yaani yahan data chhota nahi hua. Autoencoder mein 784 pixels 32 numbers ban sakte hain, wahan chhota hona hi maqsad hai.\n\nBERT sirf encoder wala model hai. Classification, search aur naam dhoondhne jaise kaam mein achha hai, kyunki woh token ke aage aur peeche dono taraf dekhta hai.\n\nFollow-up: purane encoder-decoder mein kya dikkat thi? Poora sentence ek fixed vector mein thoonsna padta tha, jise bottleneck kehte hain. Lambe sentence mein baat chhoot jaati thi. Attention ne decoder ko sab encoder states dekhne diye. Trap: LabelEncoder ya one-hot encoder alag cheez hai, woh bas category ko number banata hai."
+      ],
+      [
        "English mein bolo",
        "An encoder converts the input into a representation that keeps the useful information. In an autoencoder this representation is smaller than the input."
       ]
@@ -1573,6 +1877,10 @@
       [
        "Roz ka udaharan",
        "Teen line ki kahani sunkar poora drama wapas khelna."
+      ],
+      [
+       "Detail mein samjho",
+       "Encoder ne baat samajh li, ab usse kuch banana hai: translate kiya hua sentence, saaf photo ya awaaz. Yeh kaam decoder ka hai.\n\nText mein decoder ek-ek token banata hai. start token se shuru, har step par pichhle tokens aur encoder ki jaankari dekhkar softmax se agla token chunta hai, aur end token aane par rukta hai. Training mein pichhla token sahi answer se dete hain, model ki prediction se nahi. Isko teacher forcing kehte hain. Asli use mein uska apna output hi wapas jaata hai, isliye ek galti aage failti hai.\n\nTransformer decoder mein mask lagta hai, taaki training mein koi token aage wale tokens na dekh le, warna woh answer ki nakal karega. Phir cross-attention mein query decoder se aati hai, key aur value encoder se.\n\nGPT jaise models sirf decoder wale hain. Unmein alag encoder nahi, prompt bhi usi mein jaata hai. Interviewer poochhega: decoder training mein parallel aur prediction mein ek-ek karke kyun? Training mein poora sahi sentence pehle se maujood hai, mask ke saath sab positions ek saath chalti hain. Prediction mein agla token abhi bana hi nahi."
       ],
       [
        "English mein bolo",
@@ -1595,6 +1903,10 @@
        "Kapde vacuum bag mein dabao, phir kholo: kam jagah mein kitna bacha?"
       ],
       [
+       "Detail mein samjho",
+       "Labels ke bina bhi network ko ek kaam de sakte ho: jo andar diya, wahi bahar nikaalo. Aasaan lagta hai, par beech mein ek patli jagah rakh do, toh network ko chunna padta hai ki kaun si baat sabse zaroori hai.\n\nExample: 28 x 28 photo, yaani 784 numbers. Encoder isko 32 numbers mein laata hai, jo 24.5 guna chhota hai. Decoder 32 se wapas 784 banata hai. Loss = input aur output ka farq, jaise MSE. Yahan target khud input hai, isliye isko self-supervised bhi kehte hain.\n\nKaam: photo se shor hatana, jahan andar shor wali photo aur target saaf photo hoti hai. Anomaly pakadna: sirf normal machine ki awaaz par train karo, kharab machine ki awaaz wapas theek nahi banegi aur error bada aayega. Dimensions kam karna bhi, jahan yeh PCA ka tedha rishta samajhne wala roop jaisa hai.\n\nLimit: normal autoencoder naya data banane mein kamzor hai, kyunki latent space mein khaali jagah hoti hai. Variational autoencoder (VAE) usko smooth banata hai. Trap: beech ki layer bahut badi aur koi rok nahi, toh network bas copy karna seekh lega aur kuch kaam ka nahi nikaalega."
+      ],
+      [
        "English mein bolo",
        "An autoencoder is a neural network trained to compress its input and reconstruct it. It is used for compression, denoising and anomaly detection."
       ]
@@ -1615,6 +1927,10 @@
        "Library ka naksha: ek jaisi kitaabein paas ki almariyon mein."
       ],
       [
+       "Detail mein samjho",
+       "Raw data mein paas-door ka matlab aksar bekaar hota hai. Billi ki do photos ke pixels bilkul alag ho sakte hain, phir bhi cheez ek hi hai. Model andar jo representation banata hai, wahan yeh do photos paas aa sakti hain. Us andar ki jagah ko latent space kehte hain, aur \"latent\" ka matlab hi chhupa hua hai.\n\nHar input is jagah mein ek point hai, jaise 64 numbers ki list. Kisi direction mein chalne se ek baat badal sakti hai, jaise chehre ki photo mein muskaan. Do points ke beech ka point decode karo, toh kabhi-kabhi dono ka mix milta hai.\n\nVAE is jagah ko smooth rakhne ke liye loss mein ek extra hissa (KL divergence) jodta hai, taaki random point se bhi theek photo bane. Stable Diffusion jaise models bhi poore pixels ki jagah chhoti latent space mein kaam karte hain, jisse hisaab kam hota hai.\n\nFollow-up: latent space ke har number ka matlab hota hai? Zyadatar nahi, baat kai numbers mein bikhri hoti hai. Trap: isko PCA ya t-SNE se 2D mein dekho toh kuch doori galat dikh sakti hai."
+      ],
+      [
        "English mein bolo",
        "Latent space is the space of internal representations a model learns, usually with fewer dimensions than the input. Similar items tend to be close together."
       ]
@@ -1633,6 +1949,10 @@
       [
        "Roz ka udaharan",
        "Nakli note banane wala aur use pakadne wali police."
+      ],
+      [
+       "Detail mein samjho",
+       "Nayi photo banane mein ek mushkil hai: kis loss se batayein ki photo \"asli lagti\" hai? Pixel ka average farq lo toh dhundhli photo banti hai. GAN yeh kaam ek doosre network ko de deta hai, jo khud seekhta hai ki nakli kaise pehchanein.\n\nSteps: generator ko random numbers do, woh ek photo banaye. Discriminator ko asli aur nakli dono do, woh har ek ke asli hone ka chance bole. Pehle discriminator ke weights sudhaaro. Phir generator ke, taaki discriminator uski photo ko asli samjhe. Dono ko baari-baari chalao. Theory mein ant mein discriminator 0.5 par aa jaata hai, yaani usko farq pata nahi chalta. Training ke baad sirf generator rakhte hain.\n\nDikkatein: training aksar hilti hai, kyunki dono ka level barabar rehna chahiye. Mode collapse bhi hota hai, jahan generator ek-do tarah ki photos hi baar-baar banata hai. Wasserstein loss jaise tareeke madad karte hain.\n\nFollow-up: aaj kya zyada chalta hai? Photo banane mein diffusion models aage hain, kyunki unki training zyada stable hai, par GAN ek hi baar mein output deta hai toh tez hai. Deepfake jaise galat use ka sawaal bhi aa sakta hai."
       ],
       [
        "English mein bolo",
@@ -1660,6 +1980,10 @@
        "Hindi message ko English mein badalna, ya review khush hai ya naraaz yeh batana."
       ],
       [
+       "Detail mein samjho",
+       "Zyadatar jaankari tables mein nahi, text mein hai: messages, reviews, news. Par bhasha computer ke liye mushkil hai. Ek shabd ke kai matlab hote hain, order badalne se baat badal jaati hai, aur log taana bhi maarte hain. \"Wah, phir se late!\" mein \"wah\" tareef nahi hai.\n\nNLP ke teen daur rahe hain. Rules wala, jahan if-else likhte the. Machine learning wala, jahan text ko TF-IDF se number banakar Naive Bayes ya logistic regression chalate the. Aur deep learning wala, pehle RNN aur LSTM, ab transformers. Purane tareeke aaj bhi chhote data aur simple kaam mein achhe aur saste hain.\n\nClassical pipeline: text jama karo, saaf karo (lowercase, links hatana), tokens banao, numbers mein badlo, model chalao, jaancho. Aam kaam hain sentiment, translation, summary, naam dhoondhna, sawaal-jawab.\n\nInterviewer poochhega: kya stop words hamesha hatane chahiye? Nahi. \"not\" aksar stop word list mein hota hai. Usko hataya toh \"not good\" sirf \"good\" reh jaata hai aur sentiment ulta ho jaata hai. Transformers mein stop words aur punctuation aam taur par rakhte hain. Hinglish mein ek aur dikkat hai: ek hi shabd ki kai spellings, jaise \"nahi\" aur \"nhi\"."
+      ],
+      [
        "English mein bolo",
        "Natural Language Processing is the field of AI that lets computers understand, process and generate human language."
       ]
@@ -1678,6 +2002,10 @@
       [
        "Roz ka udaharan",
        "\"unhappy\" aise toot sakta hai: \"un\" aur \"happy\". Asli tukde tokenizer par depend karte hain."
+      ],
+      [
+       "Detail mein samjho",
+       "Model text nahi, numbers padhta hai. Pehla kadam text ko tukdon mein kaatna hai, taaki har tukde ko ek ID mil sake. Kitne bade tukde lein, isi mein saara khel hai.\n\nPoore shabd lo toh vocabulary bahut badi hoti hai, aur naya shabd aaye toh model ke paas uski ID nahi hoti. Sirf akshar lo toh vocabulary chhoti, par sentence bahut lamba. Subword beech ka raasta hai: aam shabd poore rehte hain, kam dikhne wale tukdon mein toot jaate hain. BPE aisa karta hai: aksharon se shuru karo aur jo jodi sabse zyada saath aaye usko ek token bana do, yeh baar-baar karo.\n\nChhota farq dekho: \"Chai ready hai!\" ko space par todo toh 3 tukde, \"hai!\" ek saath. Punctuation alag karne wala tokenizer 4 deta hai. Uske baad har token ID banta hai, aur ID se embedding.\n\nDhyan rakho: training aur prediction mein wahi tokenizer chahiye, warna IDs ka matlab badal jaayega. Follow-up: Hindi text mein tokens zyada kyun bante hain? Jin tokenizers ki training zyadatar English par hui, woh Hindi ko chhote tukdon mein todte hain, isliye kharch badhta hai. Trap: 1 token hamesha 1 shabd nahi hota."
       ],
       [
        "English mein bolo",
@@ -1700,6 +2028,10 @@
        "\"studies\" se \"studi\" ban jaata hai, jo dictionary mein nahi milta."
       ],
       [
+       "Detail mein samjho",
+       "\"play\", \"playing\" aur \"played\" search karne wale ke liye lagbhag ek hi baat hain, par computer ke liye teen alag shabd. Stemming inhe ek tukde par laata hai, toh vocabulary chhoti hoti hai aur search mein zyada results milte hain.\n\nKaam rules se hota hai: \"ing\" hatao, \"ed\" hatao, \"ies\" ko \"i\" karo. Porter stemmer English ke liye sabse jaana-maana hai, aur Snowball uska sudhra roop hai. Yeh dictionary nahi dekhta, sentence bhi nahi dekhta. Isiliye tez hai.\n\nGaltiyan do tarah ki hoti hain. Over-stemming: alag matlab wale shabd ek ho jaate hain. Porter mein \"university\" aur \"universe\" dono \"univers\" bante hain. Under-stemming: jo ek hone chahiye the woh alag rehte hain. \"ran\" se \"run\" nahi banta, kyunki koi ending kaatne se yeh nahi milta.\n\nKab lein? Search, spam ya TF-IDF wale bade data mein, jahan speed chahiye aur user ko stem dikhana nahi hai. Chatbot ke answer mein mat lo, tukde ajeeb lagenge. Follow-up: BERT jaise model se pehle stemming karni chahiye? Nahi. Uska tokenizer normal text par bana hai, aur shabd ka roop bhi matlab deta hai, jaise kaam ho gaya ya ho raha hai."
+      ],
+      [
        "English mein bolo",
        "Stemming cuts word endings with simple rules to get a common stem. It is fast, but the stem may not be a real word."
       ]
@@ -1718,6 +2050,10 @@
       [
        "Roz ka udaharan",
        "\"studies\" se \"study\", aur \"better\" (adjective) se \"good\"."
+      ],
+      [
+       "Detail mein samjho",
+       "Stemming ka tukda kabhi-kabhi kisi kaam ka shabd nahi hota. Jahan saaf shabd chahiye, jaise report mein ya matlab samajhne mein, wahan lemmatization lete hain. Jo roop milta hai usko lemma kehte hain.\n\nYeh do cheezein dekhta hai: dictionary (jaise WordNet) aur part of speech. Steps: sentence ko tokens mein todo, har token noun hai ya verb yeh pata karo, phir us roop ka lemma dhoondho. Farq dekho: \"I saw him\" mein \"saw\" verb hai, lemma \"see\". \"The saw is sharp\" mein \"saw\" noun hai, lemma \"saw\" hi rahega. \"ran\" bhi \"run\" ban jaata hai, jo stemming nahi kar paata.\n\nKeemat hai time aur bhasha ke tools. Hindi ya Marathi ke liye achhi dictionary aur tagger dhoondhna English se mushkil hai.\n\nCommon galti NLTK mein hoti hai: lemmatize(\"running\") likho toh \"running\" hi wapas aata hai, kyunki woh default mein noun maanta hai. pos=\"v\" do toh \"run\" milta hai. spaCy yeh part of speech khud nikaal leta hai. Follow-up: dono mein se kya chunoge? Speed chahiye toh stemming, saaf shabd chahiye toh lemmatization, aur transformer model ho toh aam taur par dono nahi."
       ],
       [
        "English mein bolo",
@@ -1740,6 +2076,10 @@
        "Ek ghar = [1200, 3, 2]: size, kamre, bathroom."
       ],
       [
+       "Detail mein samjho",
+       "Model ke liye har cheez, chahe ghar ho, photo ho ya shabd, aakhir mein numbers ki list banti hai. Vector wahi list hai. Isko space mein ek point ya teer ki tarah soch sakte ho.\n\nKaam ke chaar hisaab yaad rakho. Jodna: (1, 2) + (3, 4) = (4, 6). Kisi number se guna: 2 x (1, 2) = (2, 4). Lambai: (3, 4) ki sqrt(9 + 16) = 5. Dot product: (3, 4) . (4, 3) = 12 + 12 = 24. Neuron ka weighted sum bhi inputs aur weights ka dot product hi hai.\n\nDo vectors kitne ek jaise hain, yeh cosine similarity batati hai: dot product / dono ki lambai ka guna. Yahan 24 / 25 = 0.96, yaani direction lagbhag same. 1 matlab ek hi direction, 0 matlab 90 degree, -1 matlab ulti.\n\nOrder badalna mana hai: [1200, 3, 2] aur [3, 1200, 2] alag ghar hain. Follow-up: vector, matrix aur tensor mein farq? Vector ek line, matrix rows aur columns ki table, tensor inka aam naam, kitne bhi dimensions ho sakte hain."
+      ],
+      [
        "English mein bolo",
        "A vector is an ordered list of numbers. In Machine Learning we use vectors to represent data points, features and embeddings."
       ]
@@ -1758,6 +2098,10 @@
       [
        "Roz ka udaharan",
        "\"chai\" aur \"coffee\" paas, \"chai\" aur \"tractor\" door."
+      ],
+      [
+       "Detail mein samjho",
+       "One-hot mein har shabd ka apna column hota hai. 50,000 shabdon ki vocabulary mein ek shabd matlab 49,999 zero aur ek 1. Upar se har do shabd barabar door lagte hain, chahe matlab kitna bhi milta ho. Embedding chhota, bhara hua vector deta hai, jaise 300 numbers, aur matlab ko doori mein badal deta hai.\n\nKaise seekhta hai? Ek badi table hoti hai, har shabd ki ek row. Shuru mein random numbers. Word2vec aas-paas ke shabd batane ki koshish karta hai, aur galti se rows sudharti hain. Jo shabd ek jaisi jagah aate hain unke vectors paas aa jaate hain. Chhota example: chai (0.9, 0.1), coffee (0.8, 0.2), tractor (0.1, 0.9). Chai-coffee ki cosine similarity lagbhag 0.99 hai, chai-tractor ki 0.22.\n\nSearch, recommendation aur RAG mein yahi use hota hai: sawaal ka vector banao aur sabse paas ke documents nikaalo.\n\nFollow-up: word2vec aur BERT ke embedding mein farq? Word2vec mein \"bank\" ka ek hi vector hai. BERT sentence dekhkar badalta hai, nadi ka bank alag, paise wala alag. Trap: embedding insaani text se seekhta hai, isliye uske bhedbhav bhi seekh sakta hai."
       ],
       [
        "English mein bolo",
@@ -1780,6 +2124,10 @@
        "Kahani sunte waqt pichhli baat yaad rakhna, tabhi agli samajh aati hai."
       ],
       [
+       "Detail mein samjho",
+       "Sentence ki lambai badalti rehti hai aur order se matlab banta hai. Normal dense network fixed size ka input leta hai, aur har position ko alag feature maanta hai. RNN ek hi chhote network ko har shabd par chalata hai aur pichhla nichod aage deta hai.\n\nFormula: h_t = tanh(Wx*x_t + Wh*h_(t-1) + b). Shuru mein h_0 = 0. Ek number wala example: Wx = 1, Wh = 0.8, b = 0. x1 = 0.5 par h1 = tanh(0.5) = 0.462. x2 = 0.2 par h2 = tanh(0.2 + 0.8 x 0.462) = 0.515. Yaani doosre kadam mein pehle ki yaad hai. Weights har kadam par wahi rehte hain, isliye lamba sentence naye weights nahi maangta.\n\nSentiment ke liye sirf aakhri h lete hain, aur har shabd par tag lagana ho toh har kadam ka output.\n\nBada nuksaan: lambi baat bhool jaata hai. Training mein gradient har kadam par guna hota hai. 20 kadam tak 0.5 se guna karo toh lagbhag 0.00000095 bachta hai. Isiliye LSTM aur GRU bane. Follow-up: aaj transformer kyun aage hai? RNN shabd ek-ek karke leta hai, toh GPU ka poora fayda nahi milta."
+      ],
+      [
        "English mein bolo",
        "A Recurrent Neural Network processes a sequence step by step and carries a hidden state that summarizes what came before."
       ]
@@ -1798,6 +2146,10 @@
       [
        "Roz ka udaharan",
        "Diary: zaroori baat likho, purani kaat do, zaroorat par padho."
+      ],
+      [
+       "Detail mein samjho",
+       "Normal RNN mein har naya shabd puri yaad ke upar likh deta hai. 50 shabd baad pehli baat bachti hi nahi. LSTM ek alag raasta jodta hai, cell state C, jo lambi yaad hai. Hidden state h chhoti yaad hai.\n\nHar kadam par teen gates, sab sigmoid, yaani 0 (band) se 1 (khula). Forget gate f: purani yaad ka kitna hissa rakhna hai. Input gate i: nayi baat kitni likhni hai. Output gate o: abhi bahar kitna dikhana hai. Nayi yaad: C = f x purana C + i x nayi baat, aur h = o x tanh(C). Example: purana C = 0.5, f = 0.9, nayi baat 0.8, i = 0.2. C = 0.45 + 0.16 = 0.61.\n\nFayda is jod mein hai. Jab f 1 ke paas ho, toh gradient C ke raaste door tak bina zyada ghate jaata hai. Isse vanishing gradient kam hota hai, poora khatam nahi.\n\nLimits: RNN se chaar guna ke kareeb weights, aur kaam ab bhi ek-ek kadam, isliye dheema. Interviewer aksar poochhta hai: lambi yaad kaunsi hai, h ya C? C. Log isko ulta bol dete hain."
       ],
       [
        "English mein bolo",
@@ -1820,6 +2172,10 @@
        "\"Ravi ne chai pi kyunki use thand lagi\": \"use\" samajhne ke liye \"Ravi\" ko dekhna."
       ],
       [
+       "Detail mein samjho",
+       "Purane translation model poore sentence ko ek hi vector mein dabate the, toh lambe sentence ki baat kho jaati thi. Attention kehta hai: sab shabdon ke vectors rakho, aur har kadam par jo kaam ke hain unhe zyada dekho.\n\nSteps: abhi ke token ka har doosre token se score nikaalo, aksar dot product se. Softmax lagao taaki weights ka jod 1 ho. Phir un weights se vectors ka weighted sum lo. Scores 2, 1, 0 hon toh weights lagbhag 0.665, 0.245, 0.090. Values 10, 20, 30 hon toh result lagbhag 14.25, yaani pehle wale ki taraf jhuka hua.\n\nSelf-attention mein ek hi sentence ke shabd ek doosre ko dekhte hain. Cross-attention mein ek sequence doosri ko dekhti hai, jaise Hindi output English input ko. Multi-head mein yeh kaam kai baar alag weights se saath-saath hota hai, taaki alag tarah ke rishte pakad mein aayein.\n\nKeemat: har token har token ko dekhta hai. 1000 tokens par 10 lakh scores, 2000 par 40 lakh. Trap: attention weight seekha hua parameter nahi hai, har input par naya banta hai. Seekhi jaati hain woh matrices jo Q, K, V banati hain."
+      ],
+      [
        "English mein bolo",
        "Attention computes how relevant each part of the input is to the current part, and takes a weighted sum using those scores."
       ]
@@ -1838,6 +2194,10 @@
       [
        "Roz ka udaharan",
        "RNN qataar mein ek-ek se milta hai, transformer poori class ko ek saath dekhta hai."
+      ],
+      [
+       "Detail mein samjho",
+       "RNN mein 100va shabd tab tak ruka rehta hai jab tak pehle 99 na ho jaayein. 2017 ke paper \"Attention Is All You Need\" ne recurrence hata di. Har token seedha har token ko dekh sakta hai, isliye training GPU par saath-saath chalti hai aur door ke shabd bhi seedhe jud jaate hain.\n\nEk layer ke andar: multi-head self-attention, jahan tokens aapas mein baat karte hain. Phir feed-forward network, jo har token par alag chalta hai. Dono ke saath residual connection aur LayerNorm. Shuru mein token embedding mein position ki jaankari jodte hain, kyunki attention ko order nahi pata. Aisi kai layers ek ke upar ek.\n\nTeen parivaar hain. Encoder-only, jaise BERT, samajhne ke kaam ke liye. Decoder-only, jaise GPT, text banane ke liye. Encoder-decoder, jaise T5, translation jaise kaam ke liye.\n\nLimits: lambe text par attention ka kharch tezi se badhta hai, aur zero se train karne ko bahut data chahiye. Trap: text banate waqt bhi sab parallel hai? Nahi. Naya token ek-ek karke banta hai, kyunki har token pichhle par tika hai. Parallel fayda training aur input padhne mein hai."
       ],
       [
        "English mein bolo",
@@ -1865,6 +2225,10 @@
        "Ghar ki recipe ko dhaba ke menu mein laana: ab roz, sabke liye, same swaad."
       ],
       [
+       "Detail mein samjho",
+       "Notebook mein 92% wala model kisi ke kaam ka nahi, jab tak koi usko use na kar sake. Deployment model ko asli logon tak laata hai, aur yahin asli dikkatein dikhti hain: speed, kharch, galat input.\n\nSteps: model aur preprocessing dono save karo, versions ke saath. Ek function ya API banao jo input check kare, wahi preprocessing lagaye aur prediction lautaye. Docker mein band karo taaki har machine par same chale. Pehle thode users par chalao, jaise 5%, phir badhao. Gadbad ho toh purane version par lautne ka raasta rakho.\n\nChalane ke teen tareeke hain. Batch: raat ko sabke predictions ek saath. Online: request aayi, turant answer. On-device: phone par hi. Kaam yahan khatam nahi hota. Nazar rakho: kitna time lag raha hai, kitne errors, aur input pehle jaisa hai ya nahi. Input badal jaaye toh data drift, input aur answer ka rishta badal jaaye toh concept drift. Dono mein dobara training lag sakti hai.\n\nInterviewer poochhega: training aur production ka score alag kyun aata hai? Aam wajah training-serving skew hai, yaani dono jagah preprocessing thodi alag. Isiliye poori pipeline ek saath save karte hain."
+      ],
+      [
        "English mein bolo",
        "Deployment means making a trained model available in a real product, for example behind an API or inside an app, and then monitoring it."
       ]
@@ -1883,6 +2247,10 @@
       [
        "Roz ka udaharan",
        "Padhai khatam, ab exam mein jawab likhna."
+      ],
+      [
+       "Detail mein samjho",
+       "Model ek baar train hota hai, par inference lakhon baar. Isliye bade product mein kul kharch ka bada hissa aksar yahin jaata hai. User ko bhi yahi speed dikhti hai.\n\nSteps: naya input lo, training jaisi preprocessing karo, forward pass chalao, output ko kaam ke roop mein badlo, jaise probability ko \"spam\". Gradient nahi chahiye, toh PyTorch mein model.eval() aur torch.no_grad() lagao. Memory bachti hai aur dropout band rehta hai.\n\nDo naap yaad rakho. Latency: ek request ko kitna time laga. Throughput: ek second mein kitni requests. 8 photos ka batch 40 ms mein ho toh throughput 200 photos per second hai, par har photo ko 40 ms rukna pada. Batch badhane se throughput badhta hai, latency bhi.\n\nTez karne ke tareeke: quantization, yaani 32-bit weights ko 8-bit karna, jisse size lagbhag chauthai ho jaata hai. Pruning, chhota model jo bade se seekhe (distillation), aur common answers ko cache karna. Follow-up: average latency kaafi hai? Nahi, p95 ya p99 bhi dekho. Statistics mein \"inference\" ka matlab alag hai: thode logon ke data se sabke baare mein nateeja nikaalna."
       ],
       [
        "English mein bolo",
@@ -1905,6 +2273,10 @@
        "Restaurant ka waiter: tum menu se order do, kitchen andar dekhne ki zaroorat nahi."
       ],
       [
+       "Detail mein samjho",
+       "App banane wale ko yeh jaanne ki zaroorat nahi ki model PyTorch mein hai ya kisi aur mein. Usko bas itna pata ho ki kya bhejna hai aur kya milega. API yahi vaada hai. Model andar se badal do, format same rakho, toh app nahi tootegi.\n\nWeb par yeh aise chalta hai. App POST request bhejti hai /predict par, JSON mein {\"size\": 1200, \"kamre\": 3}. Server input check karta hai, preprocessing aur model chalata hai, aur {\"price_lakh\": 54} lautata hai. Saath mein status code aata hai: 200 matlab theek, 400 matlab tumhara input galat, 500 matlab server mein gadbad. Python mein iske liye FastAPI ya Flask aam hain.\n\nAchhi API mein yeh baatein hoti hain: input ki jaanch, API key se pehchaan, requests ki limit, version jaise /v1/, aur saaf error message.\n\nCommon galti: har request par model dobara load karna. Model ek baar server shuru hote waqt load karo, warna har answer mein kuch second jud jaayenge. Follow-up: API key app ke andar rakh sakte hain? Nahi, koi bhi app kholkar nikaal sakta hai. Usko apne server par rakho."
+      ],
+      [
        "English mein bolo",
        "An API is a defined way for one program to use another. A model can be served through an API that takes input and returns a prediction."
       ]
@@ -1923,6 +2295,10 @@
       [
        "Roz ka udaharan",
        "UPI payment hote hi fraud ki jaanch: jawab kal mila toh bekaar."
+      ],
+      [
+       "Detail mein samjho",
+       "Kuch answers ki keemat time ke saath khatam ho jaati hai. Gaadi ke saamne koi aa gaya aur brake ka faisla 2 second baad aaya, toh sahi hokar bhi bekaar hai. Real-time AI mein accuracy ke saath deadline bhi shart hai.\n\nTime ka budget banao. Maan lo kul 100 ms hain: network 30, features lana 20, model 35, baaki kaam 10. Jod 95, yaani sirf 5 ms bacha. Model ko 60 ms lag jaaye toh deadline toot gayi, chahe woh 1% zyada sahi ho. Isliye kai baar chhota model behtar faisla hai.\n\nDeadline do tarah ki hoti hai. Hard, jahan chook khatarnaak hai, jaise brake. Soft, jahan thodi deri chalti hai, jaise live captions. Tareeke: chhota ya quantized model, pehle se nikaale hue features, model ko user ke paas chalana (edge), aur plan B. Time par answer na aaye toh simple rule chalao.\n\nInterviewer poochhega: kya har jagah real-time chahiye? Nahi. Kal ke liye stock ka andaza raat ko batch mein nikaalna sasta aur aasaan hai. Trap: tez matlab real-time nahi. Real-time ka matlab hai tay time ke andar, har baar. Isliye average nahi, sabse dheeme 1% requests bhi naapo."
       ],
       [
        "English mein bolo",
@@ -1945,6 +2321,10 @@
        "Bade kitchen se khaana mangwana: variety zyada, par raasta khula hona chahiye."
       ],
       [
+       "Detail mein samjho",
+       "Bade models ko kai GB memory aur mehnge GPU chahiye, jo zyadatar phones mein nahi hote. Cloud AI mein yeh bojh server uthata hai. Tumhara sasta phone bhi bahut bade model ka answer dikha sakta hai.\n\nKaam ka tareeka: phone data ko encrypt karke bhejta hai, server model chalata hai, answer wapas aata hai. Traffic badhe toh aur machines jud jaati hain, isko scaling kehte hain. Model update karna bhi aasaan hai: server par ek baar badlo, sab users ko naya mil gaya, koi app update nahi.\n\nKharch ka hisaab rakho. Ek request 0.10 rupaye ki ho aur din mein 50,000 requests aayein, toh din ka 5000 aur 30 din ka 1.5 lakh rupaye. Yeh number sirf example hai, par users badhne se kharch badhta hai, jabki phone par chalne wale model mein aisa kam hota hai.\n\nKamzoriyan: internet na ho toh band, aane-jaane mein deri, aur private data bahar jaata hai. Isliye utna hi data bhejo jitna chahiye. Follow-up: cloud ya edge? Dono bhi le sakte ho. Wake word jaisa chhota kaam phone par, mushkil sawaal cloud par. Isko hybrid kehte hain."
+      ],
+      [
        "English mein bolo",
        "Cloud AI runs on remote servers. It can use large models, but it needs a network connection and sends data off the device."
       ]
@@ -1963,6 +2343,10 @@
       [
        "Roz ka udaharan",
        "Ghar ka tiffin: menu chhota, par bina internet turant haazir."
+      ],
+      [
+       "Detail mein samjho",
+       "Har data ko server bhejna hamesha theek nahi: network kamzor ho sakta hai, deri ho sakti hai, aur camera ki video private hoti hai. Edge AI model ko wahin le jaata hai jahan data ban raha hai.\n\nSteps: bada model aam taur par computer ya cloud par train karo. Phir usko chhota karo. Quantization mein 32-bit weights 8-bit bante hain: 100 MB ka model lagbhag 25 MB. Pruning bekaar weights hatata hai. Distillation mein chhota model bade se seekhta hai. Phir ONNX ya TFLite (LiteRT) jaise format mein badalkar device par daalo, aur usi device par speed, battery aur accuracy naapo.\n\nExample: keyboard ka agla shabd, phone ka face unlock, khet mein patte ki bimari pehchanna jahan signal nahi hai. Limits: kam memory, battery aur garmi. Model update karne ke liye har device tak pahunchna padta hai.\n\nTrap: edge matlab data 100% private? Zaroori nahi. App baad mein results ya logs bhej sakti hai, isliye dekho ki kya bahar jaata hai. Follow-up: device par training hoti hai? Kabhi-kabhi. Federated learning mein phone par thodi training hoti hai aur sirf weights ke badlaav bheje jaate hain, data nahi."
       ],
       [
        "English mein bolo",
@@ -1985,6 +2369,10 @@
        "Sirf ek ilaake ki boli par seekha voice app doosre ilaake walon ko kam samajhta hai."
       ],
       [
+       "Detail mein samjho",
+       "Model duniya ko data ke chashme se dekhta hai. Data mein kisi group ke log kam hon ya purane faisle hi bhedbhav wale hon, toh model wahi dohra deta hai, aur bade scale par. Isliye yeh sirf technical nahi, logon ki zindagi ka sawaal hai.\n\nYeh kahan se aata hai? Sampling: ek group ki photos kam. Historical: purani hiring mein zyadatar ladke chune gaye, model ne wahi \"achha\" maan liya. Label: label lagane wale ki apni soch. Naap: bimari ki jagah ilaaj ka kharch label bana liya, toh gareeb log kam beemar dikhenge.\n\nPakadne ke liye score group ke hisaab se todo. Kul accuracy 92% hai, par group A mein 95% aur group B mein 78%. Average ne dikkat chhupa di thi. Kam karne ke liye data sahi karo, weights badlo, har group par jaancho, aur launch ke baad bhi nazar rakho.\n\nInterviewer ka favourite trap: gender ya jaati ka column hata diya toh bias khatam? Nahi. Pincode, school ya naam jaise columns wahi baat chhupe roop mein bata dete hain. Inhe proxy kehte hain. Upar se woh column hata diya toh bias naapna bhi mushkil ho jaata hai."
+      ],
+      [
        "English mein bolo",
        "Bias in AI means systematic errors that disadvantage some groups. It can come from data, labels, design or use, and is different from the bias parameter."
       ]
@@ -2003,6 +2391,10 @@
       [
        "Roz ka udaharan",
        "Loan model mein dekho: sach mein loan chukane wale har group se barabar pass ho rahe hain?"
+      ],
+      [
+       "Detail mein samjho",
+       "Model ek average par achha ho sakta hai aur phir bhi kuch logon ke saath naainsaafi kare. Loan, naukri ya ilaaj mein iska asar seedha zindagi par padta hai. Isliye pehle tay karo ki is kaam mein \"barabar\" ka matlab kya hai.\n\nTeen aam naap hain. Demographic parity: har group mein pass hone ka rate barabar. Equal opportunity: jo sach mein layak hain, unmein se har group ke barabar log pass hon. Equalized odds: iske saath galat pass hone ka rate bhi barabar. Example: group A ke 100 loan chukane wale logon mein 80 pass hue, group B ke 100 mein 60. Equal opportunity mein 20 point ka gap hai.\n\nSudhaar teen jagah ho sakta hai: data mein (weights ya sampling), training mein (fairness ki shart jodkar), ya output mein (threshold badalkar).\n\nFollow-up: sab naap ek saath kyun nahi? Agar groups mein asli rate alag ho aur model perfect na ho, toh kuch naap math se hi ek saath poore nahi ho sakte. Chunna padta hai, aur yeh faisla sirf engineer ka nahi, asar jhelne wale logon ka bhi hona chahiye."
       ],
       [
        "English mein bolo",
@@ -2025,6 +2417,10 @@
        "\"Loan nahi mila\" ke saath wajah: kamaai ke mukable purana karz zyada."
       ],
       [
+       "Detail mein samjho",
+       "Doctor ya bank officer sirf \"haan\" ya \"na\" par bharosa nahi karega. Usko wajah chahiye. Developer ko bhi chahiye, taaki pata chale ki model sahi cheez dekh raha hai ya koi shortcut. Ek model kutte aur bhediye mein farq peeche ki barf dekhkar bhi kar sakta hai.\n\nDo raaste hain. Pehla, aisa model lo jo khud samajh aaye: linear regression ke weights ya chhota decision tree. Doosra, mushkil model ke upar tool lagao. Feature importance poore model ki baat batata hai. SHAP ek prediction ko features mein baantta hai: average chance 0.30, kam salary se -0.12, purana loan -0.08, achhi history +0.05, total 0.15. LIME us ek point ke paas ek simple model banata hai. Photo mein heatmap dikhata hai ki model kahan dekh raha tha.\n\nPoore model ki samajh ko global, ek faisle ki samajh ko local explanation kehte hain.\n\nLimits: yeh explanation khud ek andaza ho sakta hai, aur aapas mein jude features mein asar galat bant sakta hai. Trap: SHAP ne bola salary zaroori hai, toh salary badhne se loan milna pakka? Nahi. Yeh model ka vyavhaar batata hai, asli duniya ka cause nahi."
+      ],
+      [
        "English mein bolo",
        "Explainability is the ability to describe why a model made a prediction, for example with feature importance or SHAP values."
       ]
@@ -2045,6 +2441,10 @@
        "Class CCTV lagane se pehle poochna: zaroorat hai? Kaun dekhega? Bachchon ko bataya?"
       ],
       [
+       "Detail mein samjho",
+       "Jo cheez ban sakti hai, woh banani chahiye ya nahi, yeh alag sawaal hai. AI ke faisle lakhon logon par ek saath asar daalte hain, isliye chhoti galti bhi badi ho jaati hai. Ethics yeh sawaal pehle poochhne ki aadat hai.\n\nUsoolon ko kaam mein badalna zaroori hai. Fairness: har group par score alag se dekho. Privacy: kam data lo aur poochkar lo. Safety: galat hone par kya hoga, yeh pehle socho. Transparency: user ko batao ki woh AI se baat kar raha hai. Accountability: galti ka zimmedaar ek insaan ho, \"algorithm ne kiya\" jawab nahi hai.\n\nExample: exam mein nakal pakadne wala AI 2% galat ilzaam lagata hai. 10,000 imaandaar students par yeh 200 bachche hain. Isliye AI sirf shak bataye, faisla insaan kare, aur student ko apni baat kehne ka raasta mile.\n\nInterviewer aksar ek situation deta hai: boss kehta hai bina consent ke data use karo, toh? Saaf bolo ki pehle risk samjhaoge, doosra raasta doge, aur zaroorat padi toh mana karke upar baat karoge. Trap: kanoon ke andar hona aur ethical hona ek hi baat nahi. Kanoon aksar technology se peeche chalta hai."
+      ],
+      [
        "English mein bolo",
        "AI ethics is the set of principles for building and using AI responsibly, including fairness, privacy, safety, transparency and accountability."
       ]
@@ -2063,6 +2463,10 @@
       [
        "Roz ka udaharan",
        "Doctor tumhari report padosi ko nahi dikhata."
+      ],
+      [
+       "Detail mein samjho",
+       "Model ko data chahiye, par us data ke peeche insaan hain. Phone number, location ya medical report bahar chali jaaye toh nuksaan wapas nahi hota. Password badal sakte ho, apni bimari ki history nahi.\n\nAchhi aadatein: sirf zaroori data lo. Saaf bhasha mein batao kis kaam ke liye, aur haan lo. Encrypt karo, access kam logon ko do, kaam khatam toh delete karo. India mein Digital Personal Data Protection Act 2023 aur Europe mein GDPR jaise kanoon iske rules dete hain.\n\nNaam hatana kaafi nahi hota. Pincode, janm ki date aur gender milakar kai baar ek hi insaan bachta hai, aur doosri list se milao toh naam bhi mil jaata hai. Isliye exact age ki jagah 20-30 jaisa group rakhna ya differential privacy lagana behtar hai, jismein results mein soch-samajhkar thoda noise jodte hain.\n\nFollow-up: privacy aur security mein farq? Security data ko chor se bachati hai. Privacy yeh tay karti hai ki jiske paas access hai, woh bhi kya kar sakta hai. Trap: trained model bhi training data ke tukde yaad rakh kar ugal sakta hai, isliye private data par training soch kar karo."
       ],
       [
        "English mein bolo",
@@ -2090,6 +2494,10 @@
        "Rangeen photo = 3 dimension: rang, height, width."
       ],
       [
+       "Detail mein samjho",
+       "PyTorch mein input, weights, output aur gradient, sab tensor hote hain. NumPy array jaisa hi dikhta hai, par do cheezein extra hain: GPU par tez hisaab, aur autograd ke saath apne aap gradient.\n\nNaam dimensions se badalta hai. 0-D ek number, jaise loss. 1-D list, 2-D table. 32 rangeen photos ka batch 4-D hai: (32, 3, 224, 224), yaani batch, channel, height, width. Har tensor ki teen baatein dekho: shape, dtype (aksar float32, class labels ke liye int64) aur device (cpu ya cuda). Zyadatar errors inhi teen ke na milne se aate hain.\n\nBanane ke tareeke: torch.tensor([1., 2.]), torch.zeros(2, 3), torch.randn(2, 3). NumPy se torch.from_numpy(a) lo toh memory saanjhi rehti hai: a badloge toh tensor bhi badlega. torch.tensor(a) copy banata hai.\n\nInterviewer poochhega: * aur @ mein farq? * har jagah ke numbers ko alag-alag guna karta hai, @ matrix multiply karta hai. (2, 3) @ (3, 4) ka shape (2, 4) hoga. Trap: model GPU par aur data CPU par ho toh error aata hai. Dono ko .to(device) se ek jagah lao. Ek aur baat: gradient sirf float tensors par chalta hai, integer par nahi."
+      ],
+      [
        "English mein bolo",
        "A tensor is a multi-dimensional array that can run on a GPU. With requires_grad=True, autograd tracks its operations."
       ]
@@ -2108,6 +2516,10 @@
       [
        "Roz ka udaharan",
        "12 ande wahi hain: 3 x 4 tray mein dekho ya 2 x 6 mein."
+      ],
+      [
+       "Detail mein samjho",
+       "Dense layer ko (32, 784) chahiye aur photo ka batch (32, 1, 28, 28) hai. Numbers wahi hain, bas unhe dekhne ka tareeka badalna hai. Yahin view aur reshape kaam aate hain. Kul numbers barabar hone chahiye: 1 x 28 x 28 = 784.\n\nAndar ki baat: tensor memory mein ek lambi line hai, aur shape batata hai ki isko kaise padhein. view sirf yeh padhne ka tareeka badalta hai, isliye bahut sasta hai. transpose ya permute ke baad padhne ka order memory ke order se alag ho jaata hai, aise tensor ko non-contiguous kehte hain. Us par view aksar error deta hai. Wahan reshape lo, ya x.contiguous().view(...).\n\n-1 likho toh PyTorch woh size khud nikaalta hai: x.view(32, -1) se (32, 784) milega. Memory saanjhi hone ka asar yaad rakho. y = x.view(...) ke baad y[0] badla toh x bhi badlega. reshape mein kabhi aisa hoga, kabhi nahi, isliye us par depend mat karo. Alag copy chahiye toh clone() lo.\n\nTrap: (2, 3) ko (3, 2) karne ke liye reshape aur transpose ek nahi hain. [[1,2,3],[4,5,6]] ka reshape [[1,2],[3,4],[5,6]] hai, transpose [[1,4],[2,5],[3,6]]."
       ],
       [
        "English mein bolo",
@@ -2130,6 +2542,10 @@
        "cat = do qataar ko ek lambi qataar banana. stack = do page ko upar-neeche rakhna."
       ],
       [
+       "Detail mein samjho",
+       "Kai tensors ko ek banana roz ka kaam hai: batch banana, do features jodna, ya predictions jama karna. Sawaal bas itna hai ki judne ke baad naya dimension chahiye ya purana lamba karna hai.\n\nShape se samjho. a aur b dono (2, 3) hain. torch.cat([a, b], dim=0) ka shape (4, 3), aur dim=1 par (2, 6). torch.stack([a, b], dim=0) ka shape (2, 2, 3), dim=1 par (2, 2, 3) hi dikhega par andar order alag hoga, aur dim=2 par (2, 3, 2). cat mein sirf jodne wala dimension alag ho sakta hai, baaki sab same: (2, 3) aur (5, 3) dim=0 par judkar (7, 3) bante hain.\n\nKab kya: 32 alag photos, har ek (3, 224, 224), ko batch banana ho toh stack, result (32, 3, 224, 224). Do batches ke predictions (32, 10) jodne hon toh cat, result (64, 10).\n\nInterviewer poochh sakta hai: stack ko cat se kaise banaoge? Har tensor par unsqueeze(0) karke phir cat(dim=0). Trap: loop ke andar baar-baar cat karna dheema hai, kyunki har baar poori copy banti hai. Pehle list mein append karo, ant mein ek baar cat karo."
+      ],
+      [
        "English mein bolo",
        "torch.cat joins tensors along an existing dimension, while torch.stack joins same-shaped tensors along a new dimension."
       ]
@@ -2148,6 +2564,10 @@
       [
        "Roz ka udaharan",
        "Kharche ki diary: ant mein peeche jaakar pata chalta hai kis cheez ne kitna asar daala."
+      ],
+      [
+       "Detail mein samjho",
+       "Gradient haath se nikaalna chhote model mein bhi thaka deta hai, aur ek galti se poori training bigad jaati hai. Autograd yeh kaam khud karta hai: tum bas forward pass likho, backward uski zimmedaari hai.\n\nSteps: weight par requires_grad=True hota hai. Us par jo bhi hisaab karo, PyTorch graph mein likhta jaata hai. Loss par backward() bulao toh graph ulta chalta hai aur gradients .grad mein aa jaate hain. Example: w = 3, y = w^2 + 2*w. y = 15. backward() ke baad w.grad = 2 x 3 + 2 = 8.\n\nGraph har forward pass mein naya banta hai, isliye tum code mein normal if aur for laga sakte ho. backward() ke baad graph aam taur par hat jaata hai, toh usi par dobara backward() error deta hai. backward() seedha tab chalta hai jab output ek number ho, jaise loss.\n\nInterviewer ka trap: autograd weights badalta hai? Nahi, woh optimizer.step() ka kaam hai. Follow-up: .grad None kyun aata hai? Ya requires_grad False tha, ya woh leaf tensor nahi tha, ya backward() chala hi nahi, ya loss us tensor se juda nahi tha."
       ],
       [
        "English mein bolo",
@@ -2170,6 +2590,10 @@
        "no_grad = poore kamre ka CCTV band. detach = ek aadmi ka naam list se hatao."
       ],
       [
+       "Detail mein samjho",
+       "Gradient track karna muft nahi hai: beech ke outputs memory mein rakhne padte hain. Jahan seekhna nahi hai, wahan yeh band kar do. no_grad aur detach dono yahi karte hain, par alag jagah par. torch.no_grad() validation aur prediction mein lagta hai. with torch.no_grad(): ke andar jo bhi hisaab hoga, uske result ka requires_grad False hoga. Isse memory bachti hai aur kaam thoda tez hota hai.\n\ndetach() tab chahiye jab baaki training chal rahi ho, par ek value ko constant maanna ho. GAN mein discriminator train karte waqt generator ki photo ko detach karte hain, taaki us step mein generator tak gradient na jaaye. Plot banane ya NumPy mein badalne ke liye bhi x.detach().cpu().numpy() likhte hain.\n\nDhyan rakho: detach copy nahi banata. Us tensor mein kuch badla toh asli bhi badlega. Alag copy chahiye toh detach().clone().\n\nCommon galti: total_loss += loss likhna. Isse har batch ka graph judta rehta hai aur memory bharti hai. loss.item() jodo. Follow-up: no_grad aur eval() ek hi hain? Nahi. eval() dropout aur BatchNorm ka vyavhaar badalta hai, no_grad gradient band karta hai. Validation mein aam taur par dono lagao."
+      ],
+      [
        "English mein bolo",
        "torch.no_grad() disables gradient tracking for a block of code. detach() returns a tensor that shares the data but is cut off from the graph."
       ]
@@ -2188,6 +2612,10 @@
       [
        "Roz ka udaharan",
        "Auto ka bill: km guna rate (weight), plus shuru ka kiraya (bias)."
+      ],
+      [
+       "Detail mein samjho",
+       "nn.Linear sabse basic layer hai: andar aaye numbers ka weighted mix banakar bahar dena. Weight batata hai ki kis input ko kitna sunna hai, bias batata hai ki sab 0 ho tab bhi kitna dena hai.\n\nFormula: y = x @ W.T + b. nn.Linear(4, 3) mein weight ka shape (3, 4) hota hai, yaani (output, input), aur bias ka (3). Kul parameters 4 x 3 + 3 = 15. Batch (32, 4) do toh output (32, 3). Ek neuron ka hisaab: inputs (1, 2), weights (0.5, -1), bias 3. Output = 0.5 - 2 + 3 = 1.5.\n\nYeh nn.Parameter hote hain, isliye requires_grad apne aap True hota hai aur model.parameters() se optimizer ko mil jaate hain. Shuru mein PyTorch inhe chhote random numbers deta hai. nn.Linear apne aap koi activation nahi lagata. Do Linear ke beech ReLU khud lagana hai, warna dono milkar ek hi Linear jaise hain.\n\nFollow-up: bias=False kab? Jab turant baad BatchNorm ho, kyunki uska apna shift hota hai. Trap: weight ko list mein rakh diya, nn.ModuleList mein nahi, toh PyTorch usko dekhega hi nahi aur woh train nahi hoga."
       ],
       [
        "English mein bolo",
@@ -2210,6 +2638,10 @@
        "Sahi jawab par poora bharosa = chhota loss. Galat jawab par poora bharosa = bada loss."
       ],
       [
+       "Detail mein samjho",
+       "Kai classes mein se ek chunni ho, jaise digit 0 se 9, toh yeh loss lagta hai. Yeh dekhta hai ki sahi class ko kitna chance mila, aur kam mila toh bada number deta hai.\n\nSteps: logits par softmax, phir sahi class ke chance ka -ln. Logits 2, 1, 0 hon toh chances 0.665, 0.245, 0.090. Sahi class pehli ho toh loss 0.408, teesri ho toh 2.408. Batch mein in sabka average milta hai.\n\nShapes sabse zyada pareshan karte hain. Logits (32, 10), yaani batch aur classes. Target (32), jismein class ka number hota hai, 0 se 9, aur dtype int64 (long). One-hot banane ki zaroorat nahi. Extra options: weight se chhoti class ki galti mehngi karo, ignore_index se padding chhodo, label_smoothing se zyada bharosa kam karo.\n\nCommon galti: model ke ant mein softmax lagakar yeh loss dena. Error nahi aata, par softmax do baar lagta hai aur seekhna dheema pad jaata hai. Prediction ke waqt class chahiye toh logits.argmax(dim=1) kaafi hai. Follow-up: shuru mein loss kitna hona chahiye? 10 classes mein random model ka lagbhag ln(10) = 2.30. Isse bahut zyada ho toh kuch gadbad hai."
+      ],
+      [
        "English mein bolo",
        "nn.CrossEntropyLoss is used for multi-class classification. It takes raw logits, because it applies log-softmax internally."
       ]
@@ -2228,6 +2660,10 @@
       [
        "Roz ka udaharan",
        "Mail spam hai? Haan ya na. Alag se sigmoid lagaya toh do baar lag jaayega."
+      ],
+      [
+       "Detail mein samjho",
+       "Yahan har answer ek alag haan-na hai. Spam hai ya nahi, toh ek output. Ek gaane par \"romantic\", \"purana\" aur \"slow\" teeno tag lag sakte hain, toh teen output, aur har ek ka apna sigmoid. Classes ek doosre se ladti nahi, isliye softmax yahan galat hai.\n\nFormula: p = sigmoid(z), loss = -(y x ln(p) + (1 - y) x ln(1 - p)). z = 2 par p = 0.88. Sahi answer haan ho toh loss 0.127, na ho toh 2.127. Sigmoid andar kyun? Bahut bade ya chhote z par p computer mein poora 0 ya 1 ban jaata hai, aur ln(0) infinity hai. Dono ko ek formula mein jodne se yeh dikkat nahi aati. Isliye BCELoss + alag sigmoid se yeh behtar hai.\n\nTarget float hona chahiye aur logits jaisa hi shape, jaise (32, 3). Positive examples kam hon toh pos_weight do. 900 negative aur 100 positive par pos_weight = 9 ek achhi shuruaat hai.\n\nPrediction ke waqt torch.sigmoid(z) > 0.5 likho, jo z > 0 ke barabar hai. Trap: (32, 1) logits aur (32) target dena. PyTorch shape ki galti batata hai, squeeze ya unsqueeze se theek karo."
       ],
       [
        "English mein bolo",
@@ -2250,6 +2686,10 @@
        "Galti 2 aur 10: L1 mein 2 aur 10, MSE mein 4 aur 100."
       ],
       [
+       "Detail mein samjho",
+       "Dono regression ke loss hain aur dono \"asli minus predicted\" se shuru hote hain. Farq yeh hai ki badi galti ko kitna bada maanein, aur yahi tay karta hai ki model kis taraf jhukega.\n\nErrors 1, 1, 1 aur 9 lo. L1 = 12 / 4 = 3. MSE = (1 + 1 + 1 + 81) / 4 = 21. MSE mein akeli 9 wali galti total ka 96% hai, toh model usi ko theek karne mein lag jaata hai. Sirf ek number se sabko predict karna ho, toh MSE mean chunta hai aur L1 median.\n\nGradient bhi alag hai. MSE ka gradient galti ke saath chhota hota hai, toh ant mein kadam narm ho jaate hain. L1 ka gradient hamesha ek size ka hota hai, isliye answer ke paas hilta reh sakta hai.\n\nKab kya: badi galti sach mein khatarnaak ho toh MSE. Data mein ajeeb values hon, jaise galat entry, toh L1. Beech ka raasta Huber ya SmoothL1Loss hai: chhoti galti par square, badi par seedha. Trap: MSE ki unit square mein hoti hai, rupaye ka square. Isliye samjhane ke liye RMSE batao."
+      ],
+      [
        "English mein bolo",
        "MSE averages squared errors, so it punishes large errors more. L1 averages absolute errors, so it is more robust to outliers."
       ]
@@ -2268,6 +2708,10 @@
       [
        "Roz ka udaharan",
        "Pehle 500 billi phir 500 kutte dikhao toh model pehle sirf billi bolna seekhega."
+      ],
+      [
+       "Detail mein samjho",
+       "Model har batch se ek chhota sabak leta hai. Agar data kisi order mein rakha hai, jaise pehle saari sasti cheezein phir saari mehngi, toh har batch poore data ki galat tasveer dikhata hai. Gradient kabhi ek taraf kheenchta hai, kabhi doosri taraf, aur pichhli baat bhoolne lagti hai.\n\nShuffle karne se har batch mein lagbhag wahi mix aata hai jo poore data mein hai. 70% haan aur 30% na ho, toh 100 ke batch mein lagbhag 70 aur 30 milenge, thoda upar-neeche. Har epoch mein naya order bhi milta hai, toh batch kabhi same nahi hote.\n\nPyTorch mein DataLoader(train_data, batch_size=32, shuffle=True). Validation aur test mein shuffle=False theek hai, kyunki wahan weights nahi badalte aur score order se nahi badalta. Features aur labels ko saath shuffle karo, alag-alag kiya toh jodi toot jaayegi. Dataset ise ek saath rakhta hai.\n\nTrap time series ka hai. Pehle time ke hisaab se split karo: purana train, naya test. Random split mein kal ka data training mein chala jaayega. Follow-up: shuffle se overfitting khatam? Nahi, sirf batches behtar hote hain, aur thodi madad milti hai."
       ],
       [
        "English mein bolo",
@@ -2290,6 +2734,10 @@
        "Calculator mein naya hisaab shuru karne se pehle C dabana."
       ],
       [
+       "Detail mein samjho",
+       "backward() gradient ko .grad mein likhta nahi, jodta hai. Yeh design jaan-boojhkar hai, kyunki kabhi-kabhi kai losses ya kai batches ke gradient jodne hote hain. Normal training mein iska matlab hai ki har step se pehle safai tumhari zimmedaari hai.\n\nExample: y = 3*w. Pehle backward() par w.grad = 3. Bina safai doosra backward() toh 6, teesra toh 9. Asli gradient har baar 3 hi tha. Yaani kadam har baar bada hota jaayega, aur loss uchhalne lagega.\n\nSahi order: optimizer.zero_grad(), prediction, loss, loss.backward(), optimizer.step(). zero_grad backward se pehle kahin bhi ho sakta hai, par backward aur step ke beech nahi, warna gradient mit jaayega aur kuch seekhega nahi.\n\nIska fayda bhi utha sakte ho. GPU mein batch 64 nahi aata toh 16 ke 4 batches par backward() karo, har loss ko 4 se divide karke, phir ek baar step() aur zero_grad(). Isko gradient accumulation kehte hain. Interview ka trap: bhool gaye toh error aayega? Nahi, aur yahi khatarnaak hai. Code chalta rehta hai, bas training kharab hoti hai. Loss ajeeb ho toh yeh line sabse pehle dekho."
+      ],
+      [
        "English mein bolo",
        "PyTorch accumulates gradients in .grad, so we clear them with optimizer.zero_grad() before the next backward pass."
       ]
@@ -2308,6 +2756,10 @@
       [
        "Roz ka udaharan",
        "Pahaad se utarna: dhalaan dekho, ulti taraf chhota kadam lo. Naya weight = purana weight minus learning rate guna gradient."
+      ],
+      [
+       "Detail mein samjho",
+       "backward() ke baad har weight ke paas uska gradient hai, par weight abhi wahi purana hai. Badlaav optimizer karta hai. Usko banate waqt weights ki list aur learning rate dete ho: torch.optim.SGD(model.parameters(), lr=0.01).\n\nstep() har weight par apna formula chalata hai. Plain SGD mein w = 2, gradient = -24, lr = 0.01 ho toh naya w = 2 + 0.24 = 2.24. Minus gradient ka matlab tha ki w badhane se loss ghatega. Adam har weight ke purane gradients ka hisaab bhi rakhta hai, isliye uske andar apni state hoti hai.\n\nAlag layers ko alag learning rate bhi de sakte ho. Fine-tuning mein purani layers ko 0.00001 aur nayi layer ko 0.001 dena aam hai. Isko parameter groups kehte hain. weight_decay bhi yahin dete hain.\n\nTraining beech mein rokni ho toh optimizer.state_dict() bhi save karo, sirf model nahi. Warna Adam ki yaad khatam, aur dobara shuru karne par loss uchhal sakta hai. Follow-up: step() loss ko dekhta hai? Nahi, sirf .grad ko. Trap: optimizer banane ke baad model mein nayi layer lagai, toh woh list mein nahi hai aur train nahi hogi. Optimizer dobara banao."
       ],
       [
        "English mein bolo",
@@ -2330,6 +2782,10 @@
        "Nayi gaadi ka auto gear: khud adjust karta hai, par speed ab bhi tum chunte ho."
       ],
       [
+       "Detail mein samjho",
+       "Har weight ka kaam alag hai: kisi ko har batch mein bada gradient milta hai, kisi ko kabhi-kabhi. Ek hi learning rate sabke liye theek baithana mushkil hai. Adam har weight ka kadam uske apne gradients ke hisaab se set karta hai, isliye pehli koshish mein hi training aksar chal padti hai.\n\nDo weights lo, ek ka gradient 100 aur doosre ka 0.01. SGD mein lr 0.001 par kadam 0.1 aur 0.00001 honge, yaani 10,000 guna farq. Adam ke pehle step mein dono ka kadam lagbhag 0.001 hota hai. Momentum se shor bhi kam hota hai, kyunki ulte-seedhe gradients ek doosre ko kaat dete hain.\n\nCode: torch.optim.Adam(model.parameters(), lr=1e-3). Transformers fine-tune karte waqt AdamW aur chhota lr, jaise 2e-5, aam hai. Limits: har weight ke do extra numbers, toh optimizer ki memory weights se lagbhag double.\n\nInterviewer poochhega: Adam aur AdamW mein farq? Adam mein L2 penalty gradient mein judti hai aur phir scale ho jaati hai, toh asar barabar nahi rehta. AdamW weight ko alag se ghatata hai. Trap: Adam hamesha best hai? Nahi, best shuruaat kehna zyada sahi hai."
+      ],
+      [
        "English mein bolo",
        "Adam uses momentum and per-parameter adaptive learning rates, so it often works well with little tuning. For transformers, AdamW is common."
       ]
@@ -2350,6 +2806,10 @@
        "Practice mein kuch khiladi bahar baithte hain, match mein poori team khelti hai."
       ],
       [
+       "Detail mein samjho",
+       "Kuch layers ka kaam seekhte waqt aur jawab dete waqt alag hota hai. PyTorch ko khud pata nahi chalta ki tum abhi kya kar rahe ho, isliye usko batana padta hai. train() aur eval() bas ek switch hain, na training chalate hain na jaanch.\n\nAsar dekho. Dropout p = 0.5: train mode mein aadhe ke kareeb outputs 0, baaki 2 guna. eval mode mein sab jaise ke taise. BatchNorm: train mode mein us batch ka mean leta hai aur apna chalta average update karta hai. eval mode mein wahi saved average leta hai aur usko nahi badalta.\n\nSahi loop: epoch shuru, model.train(), training. Phir model.eval(), with torch.no_grad():, validation. Agle epoch se pehle phir model.train(). Yeh aakhri wala log aksar bhool jaate hain, aur baaki training bina dropout ke chalti hai.\n\nCommon galti: eval() ke bina prediction karna. Dropout ki wajah se ek hi photo par har baar alag answer aata hai, aur ek photo ke batch par BatchNorm gadbad kar sakta hai. Follow-up: freeze kiya hua BatchNorm fine-tuning mein? requires_grad=False se uska chalta average nahi rukta. Usko rokna ho toh us layer par eval() bhi lagao."
+      ],
+      [
        "English mein bolo",
        "model.train() and model.eval() switch layers such as dropout and BatchNorm. eval() does not turn off gradients; for that we use torch.no_grad()."
       ]
@@ -2368,6 +2828,10 @@
       [
        "Roz ka udaharan",
        "Ghar ke practice paper mein 95, pre-board mein 55."
+      ],
+      [
+       "Detail mein samjho",
+       "Training ke dauraan loss ke do graph saath banao: train aur validation. Inka rishta hi asli kahani batata hai. Akela train loss hamesha achhi khabar deta hai, chahe model rat raha ho.\n\nExample: epoch 1 par train 0.90, validation 0.95. Epoch 5 par 0.40 aur 0.48. Epoch 10 par 0.15 aur 0.62. Epoch 5 ke aas-paas tak dono gir rahe the, uske baad validation badhne laga. Model wahin ka lo. Ant tak dono upar hi rehte toh underfitting hoti. Ilaaj is order mein try karo: zyada data ya augmentation, dropout ya weight_decay, early stopping, chhota model. Har badlaav ke baad graph phir dekho.\n\nDhokhe se bacho. Ek epoch mein validation loss thoda uchhla toh ghabrao mat, 3 ya 5 epochs ka trend dekho. Validation set bahut chhota ho toh graph waise hi hilta hai. Kabhi validation loss train se kam bhi dikhta hai, kyunki train mein dropout chalu tha.\n\nInterviewer poochhega: validation loss badh raha hai par accuracy bhi badh rahi hai, kaise? Model zyada sahi bol raha hai, par jahan galat hai wahan bahut bharose se galat hai. Cross-entropy us par badi saza deta hai."
       ],
       [
        "English mein bolo",
@@ -2395,6 +2859,10 @@
        "Ek design ko photo ke har hisse par rakh kar milaana: jahan mel khaaye, wahan bada number."
       ],
       [
+       "Detail mein samjho",
+       "Photo mein kinaara ya kona kahin bhi ho sakta hai. Har jagah ke liye alag weights seekhna bekaar hai. Convolution ek hi chhota filter poori photo par chalata hai, isliye ek jagah seekha hua pattern har jagah kaam aata hai.\n\nSteps: filter ko upar-left kone par rakho, saamne ke numbers se guna karo, sabka jod likho, ek kadam khisko. Example: 3 x 3 filter jiski har row [-1, 0, 1] hai, khada kinaara pakadta hai. Patch ki har row [10, 10, 50] ho toh ek row = -10 + 50 = 40, teen rows ka jod 120. Sab pixels 10 hon toh jod 0, yaani kinaara nahi.\n\nRangeen photo mein filter bhi 3 channel ka hota hai, aur teeno ka jod ek hi number deta hai. Filter ke numbers training mein seekhe jaate hain. PyTorch mein nn.Conv2d(3, 16, kernel_size=3) ke weight ka shape (16, 3, 3, 3) hai, yaani 16 filters aur 16 feature maps.\n\nTrap: maths ke asli convolution mein filter palatte hain. Deep learning mein nahi palatte, sakht naam cross-correlation hai, par weights seekhe jaate hain toh farq nahi padta."
+      ],
+      [
        "English mein bolo",
        "Convolution slides a small filter over the input and computes a weighted sum at each position. The result is called a feature map."
       ]
@@ -2413,6 +2881,10 @@
       [
        "Roz ka udaharan",
        "W=28, K=3, P=1, S=1: (28 - 3 + 2) / 1 + 1 = 28. Size wahi raha."
+      ],
+      [
+       "Detail mein samjho",
+       "Har conv layer photo ka size badal sakti hai. Aage wali layer ko sahi numbers na milein toh code error deta hai, isliye yeh hisaab pehle kar lo.\n\nFormula ko aise samjho: W + 2P padding ke baad ki chaudai hai. Usmein se K ghatao toh pata chalta hai filter kitna khisak sakta hai. S se divide karo toh kadam, aur 1 pehli jagah ke liye. Example: W = 32, K = 5, P = 0, S = 2. (32 - 5) / 2 = 13.5, point hatao toh 13, plus 1 = 14. Yahi formula pooling par bhi lagta hai: 28 par 2 x 2 pooling, stride 2, toh (28 - 2) / 2 + 1 = 14.\n\nHeight aur width ka hisaab alag-alag karo. Output ke channels is formula se nahi aate, woh filters ki ginti hai.\n\nSize same rakhna ho, stride 1 aur K odd ho, toh P = (K - 1) / 2. K = 3 par 1, K = 5 par 2. Follow-up: dilation ho toh? K ki jagah D x (K - 1) + 1 rakho."
       ],
       [
        "English mein bolo",
@@ -2435,6 +2907,10 @@
        "Class ka topper dekhna (max) ya class ka ausat dekhna (average)."
       ],
       [
+       "Detail mein samjho",
+       "Conv layer ke baad feature maps bade hote hain aur unmein bahut si baat dohraayi hoti hai. Pooling har chhoti khidki se ek number rakhta hai. Isse aage ka hisaab kam hota hai, aur cheez 1-2 pixel khisak jaaye tab bhi answer aksar same rehta hai.\n\nExample: 2 x 2 khidki mein 1, 3, 2, 8. Max pooling 8 deta hai, average pooling 14 / 4 = 3.5. Stride 2 ho toh 28 x 28 ka map 14 x 14 banta hai, yaani 75% numbers kam. Channels ki ginti nahi badalti, aur pooling mein koi weight nahi seekhna padta.\n\nMax poochhta hai \"yeh pattern kahin dikha kya?\", isliye kinaare aur texture ke liye aam hai. Average poore hisse ka aam haal batata hai. Network ke ant mein global average pooling bahut chalta hai: 512 x 7 x 7 ka map 512 numbers ban jaata hai, aur badi dense layer ki zaroorat nahi rehti.\n\nFollow-up: pooling ke bina chal sakta hai? Haan, stride 2 wali conv bhi size chhota karti hai aur seekhti bhi hai. Trap: segmentation mein zyada pooling nuksaan karti hai, kyunki exact jagah kho jaati hai."
+      ],
+      [
        "English mein bolo",
        "Max pooling keeps the strongest value in each window, while average pooling keeps the mean. Both usually reduce the feature map size."
       ]
@@ -2453,6 +2929,10 @@
       [
        "Roz ka udaharan",
        "Cricket ka scoreboard: har ball nahi likhi, par ab tak ka haal dikhta hai."
+      ],
+      [
+       "Detail mein samjho",
+       "Ek-ek shabd padhte hue network ko yaad rakhna hai ki pehle kya aaya tha. Saare purane shabd saath rakhna bhaari hai, isliye RNN unka nichod ek fixed size ke vector mein rakhta hai, jaise 128 numbers.\n\nHar kadam par: h_t = tanh(Wx*x_t + Wh*h_(t-1) + b). Pehla hissa naye input se, doosra purani yaad se. Shuru mein h_0 sab zero hota hai. Sentence 5 shabd ka ho ya 50 ka, h ka size wahi rehta hai.\n\nPyTorch mein nn.RNN(16, 8, batch_first=True) ko (4, 10, 16) do, yaani 4 sentences, 10 shabd, 16 features. output ka shape (4, 10, 8) hai, har kadam ka h. h_n ka shape (1, 4, 8) hai, sirf aakhri kadam ka. Size ek hyperparameter hai.\n\nTrap: hidden state weight nahi hai. Weights training ke baad fixed rehte hain, hidden state har naye sentence par naya banta hai. Do alag sentences ke beech isko reset karna chahiye. Follow-up: kamzori? Purani baat par har kadam naya likha jaata hai, isliye door ki baat dhundhli hoti hai. LSTM ka cell state yahi sudharta hai."
       ],
       [
        "English mein bolo",
@@ -2475,6 +2955,10 @@
        "LSTM = diary aur parchi dono. GRU = sirf ek parchi."
       ],
       [
+       "Detail mein samjho",
+       "Dono ka maqsad ek hai: normal RNN se zyada der tak yaad rakhna. Dono gates lagate hain, jo 0 se 1 ke beech ke number se tay karte hain ki kitna rakhna hai.\n\nLSTM: forget gate purani yaad ghatata hai, input gate nayi jodta hai, output gate bahar dikhata hai. GRU: reset gate batata hai ki nayi baat banate waqt past kitna dekhna hai, update gate batata hai ki purana kitna rakhein aur naya kitna lein. Example, PyTorch wale tareeke se: h = z x purana + (1 - z) x naya. Purana 0.6, naya 0.2, z = 0.9 par 0.56. z = 0.1 par 0.24.\n\nSize dekho: input 16, hidden 8 par PyTorch mein LSTM ke 832 parameters hain aur GRU ke 624, yaani teen-chauthai. Kaunsa lein? Data kam ho ya speed chahiye toh GRU se shuru karo. Bahut lambi sequence aur kaafi data ho toh LSTM bhi try karo.\n\nTrap: kuch books mein z ka matlab ulta likha hota hai, isliye formula ka convention bata do. PyTorch mein LSTM output, (h, c) deta hai aur GRU output, h."
+      ],
+      [
        "English mein bolo",
        "An LSTM has three gates and a separate cell state. A GRU has two gates and only a hidden state, so it has fewer parameters and is often faster."
       ]
@@ -2493,6 +2977,10 @@
       [
        "Roz ka udaharan",
        "Doston ki rai lena: jiska sawaal se mel zyada, uski baat ka wazan zyada."
+      ],
+      [
+       "Detail mein samjho",
+       "Interviewer har hisse ki wajah sunna chahta hai, isliye chaar steps mein bolo.\n\nPehla, Q K^T: har query ka har key se dot product, yaani kaun kisse kitna juda hai. Doosra, sqrt(d_k) se divide. Teesra, har row par softmax, taaki weights ka jod 1 ho. Chautha, V se guna, yaani weights ke hisaab se jaankari ka mix. Chhota example: ek query ke scores 2 aur 0, d_k = 4. 2 se divide kiya toh 1 aur 0. Softmax 0.73 aur 0.27. Values 10 aur 20 hon toh answer lagbhag 12.7.\n\nDivide kyun? q aur k ke numbers ka mean 0 aur variance 1 ho, toh dot product ka variance d_k hota hai. d_k = 64 par std 8. Itne bade scores par softmax ek jagah lagbhag 1 aur baaki 0 de deta hai, gradient bahut chhota ho jaata hai, aur seekhna ruk jaata hai.\n\nShapes: n tokens ho toh Q K^T ka size n x n, aur output n rows ka. Follow-up: mask kahan lagta hai? Softmax se pehle, chhupane wali jagah -infinity jodkar, taaki uska weight 0 ho aur baaki ka jod 1 rahe."
       ],
       [
        "English mein bolo",
@@ -2515,6 +3003,10 @@
        "Library: tumhara sawaal (Q), kitaab ki peeth par naam (K), andar ka content (V)."
       ],
       [
+       "Detail mein samjho",
+       "Ek hi shabd doosron se kuch poochhta bhi hai aur kuch batata bhi hai. Isliye har token ke teen roop banate hain, har ek apne kaam ke liye.\n\nKaise: token ka vector x lo. Q = x @ W_Q, K = x @ W_K, V = x @ W_V. Teeno W matrices training mein seekhi jaati hain. Phir Q ko sab K se milao, softmax se weights lo, aur V ka weighted sum nikaalo. \"Meena ne bag rakha kyunki woh bhaari tha\" mein \"woh\" ki query \"bag\" ki key se zyada mel kha sakti hai, toh \"bag\" ki value \"woh\" ke naye vector mein zyada aati hai.\n\nSize ka example: 512 ka embedding aur 8 heads hon toh har head mein Q, K, V 64 ke. Har head ki apni matrices, ant mein sab jodkar phir 512. Self-attention mein teeno ek hi sequence se aate hain. Cross-attention mein Q decoder se, K aur V encoder se.\n\nFollow-up: Q aur K ek hi kyun nahi rakhte? Tab score dono taraf barabar ho jaata: \"woh\" ka \"bag\" ko dekhna aur \"bag\" ka \"woh\" ko dekhna ek jaisa."
+      ],
+      [
        "English mein bolo",
        "Query, Key and Value are learned projections of the input. Queries are compared with keys, and the scores weight the values."
       ]
@@ -2533,6 +3025,10 @@
       [
        "Roz ka udaharan",
        "\"Ravi ne Sita ko bulaya\" aur \"Sita ne Ravi ko bulaya\": shabd wahi, matlab ulta."
+      ],
+      [
+       "Detail mein samjho",
+       "RNN shabd ek-ek karke padhta hai, toh order khud mil jaata hai. Transformer sab tokens ek saath leta hai. Position na batao toh tokens ko idhar-udhar karne par har token ka output wahi rehta hai, bas uski jagah badalti hai.\n\nKaise jodte hain: har position ka ek vector banao, embedding ke size ka, aur dono ko jod do. Transformer paper mein sin aur cos lete hain: PE(pos, 2i) = sin(pos / 10000^(2i/d)), aur odd jagah cos. Position 0 par pehle do numbers 0 aur 1, position 1 par 0.84 aur 0.54. Alag positions ke vectors alag hote hain, aur values -1 se 1 ke beech rehti hain.\n\nDoosre tareeke: learned positions, jahan har position ka vector training se aata hai, jaise BERT mein. RoPE, jo Q aur K ko position ke hisaab se ghumata hai aur aaj ke kai LLM mein hai.\n\nLimit: learned wale mein 512 positions par train kiya toh 513vi ka vector hai hi nahi. Trap: position ka number 1, 2, 3 seedha kyun nahi jodte? 1000vi position ka number embedding par haavi ho jaayega. Follow-up: CNN ko chahiye? Aam taur par alag se nahi."
       ],
       [
        "English mein bolo",
@@ -2555,6 +3051,10 @@
        "Bana-banaya dosa ghol lo, apni pasand ka masala khud banao."
       ],
       [
+       "Detail mein samjho",
+       "Tumhare paas 500 photos hain aur 4 classes. Zero se CNN train karoge toh rat lega. ImageNet par trained ResNet lekar uske features use karna bahut behtar shuruaat hai.\n\nSteps: model = resnet18(weights=\"DEFAULT\"). Phir har parameter par requires_grad = False. Phir aakhri layer badlo: model.fc = nn.Linear(512, 4). Nayi layer ka requires_grad apne aap True hota hai, toh sirf 512 x 4 + 4 = 2052 numbers seekhne hain. Optimizer ko model.fc.parameters() do aur CrossEntropyLoss se train karo. Validation score ruk jaaye toh layer4 bhi kholo aur chhota learning rate lo, jaise 0.0001.\n\nPhoto ko waise hi taiyaar karo jaise model ki training mein hui thi: wahi size, wahi mean aur std. weights ke saath milne wale transforms yeh kaam kar dete hain. Order dhyan se rakho: pehle freeze, phir nayi layer. Ulta kiya toh nayi layer bhi freeze ho jaayegi.\n\nTrap: requires_grad=False se BatchNorm ka chalta average nahi rukta. Poora freeze chahiye toh un layers par eval() rakho. Follow-up: kitni layers kholein? Data kam aur kaam milta-julta ho toh sirf aakhri. Data zyada ya kaam alag ho toh zyada. Validation score se tay karo."
+      ],
+      [
        "English mein bolo",
        "I load a pre-trained model, freeze its layers with requires_grad=False, replace the last layer and train it. Then I may fine-tune more layers."
       ]
@@ -2573,6 +3073,10 @@
       [
        "Roz ka udaharan",
        "Ghar pahunchne ke 3 achhe raaste saath sochna, pehle mod par ek par atakna nahi."
+      ],
+      [
+       "Detail mein samjho",
+       "Language model har kadam par agle token ke chances deta hai. Greedy search har baar sabse bada chance leta hai. Par jo shabd abhi best lage, woh aage kamzor sentence tak le ja sakta hai. Saare raaste dekhna namumkin hai, toh beam search beech ka raasta hai.\n\nExample, beam size 2. Pehla kadam: \"A\" 0.6, \"B\" 0.4. Greedy A par ruk jaata hai, aur A ke baad best token 0.4 ka hai, kul 0.6 x 0.4 = 0.24. Beam ne B bhi rakha, B ke baad best token 0.9 ka hai, kul 0.36. B wala sentence jeeta.\n\nCode mein chances guna nahi karte, unke log jodte hain, warna number bahut chhota ho jaata hai. Har naya token score ghatata hai, isliye chhote sentence jeetne lagte hain. Length normalization, yaani score ko lambai se divide karna, isko theek karta hai.\n\nKab lein: translation, speech-to-text, jahan sahi answer lagbhag tay hai. Kahani ya chat mein output boring aur dohraav wala ho sakta hai, wahan top-k, top-p sampling aur temperature aam hain. Follow-up: k = 1 matlab? Greedy. Trap: k badhane se quality hamesha badhti hai? Nahi, aur time toh badhta hi hai."
       ],
       [
        "English mein bolo",

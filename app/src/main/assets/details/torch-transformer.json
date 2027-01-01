@@ -1,0 +1,200 @@
+{
+ "parts": [
+  {
+   "title": "Attention se aage kya",
+   "blocks": [
+    "Pichhle lesson mein self-attention dekha. Par akela attention poora model nahi hai: woh order nahi jaanta, aur sirf jaankari milata hai, us par alag se sochta nahi. Asli Transformer mein kuch aur purze hain. Is lesson mein hum \"Asha chai peeti\" ko shuru se ant tak le jaayenge.",
+    "2017 ke paper wale Transformer ke do hisse the. Encoder andar wali line samajhta hai, decoder nayi line likhta hai. Dono mein ek jaise 6 block ek ke upar ek rakhe the. Block ka dhaancha wahi rehta hai, par har block ke weights apne hote hain."
+   ]
+  },
+  {
+   "title": "Embedding aur positional encoding",
+   "blocks": [
+    "Har token pehle embedding banta hai, paper mein 512 numbers ki. Ab dikkat yeh ki saare token ek saath andar jaate hain, toh model ko pata hi nahi kaun pehle hai. Isliye har jagah ka ek nishaan banate hain aur embedding mein jod dete hain.",
+    {
+     "formula": "PE(pos, 2i) = sin( pos / 10000^(2i/d) )\nPE(pos, 2i+1) = cos( pos / 10000^(2i/d) )\ninput = embedding + PE",
+     "where": [
+      [
+       "pos",
+       "shabd ki jagah: 0, 1, 2..."
+      ],
+      [
+       "i",
+       "sin-cos ka kaunsa jodha"
+      ],
+      [
+       "d",
+       "embedding ki lambai"
+      ]
+     ]
+    },
+    {
+     "example": "d = 4:\njagah 0: [0, 1, 0, 1]\njagah 1: [0.84, 0.54, 0.01, 1.00]\njagah 2: [0.91, -0.42, 0.02, 1.00]"
+    },
+    "Ghadi ki tarah socho: pehla jodha second ki sui jaisa tez ghoomta hai, aakhri jodha ghante ki sui jaisa dheere. Milkar har jagah ka alag nishaan banta hai. Kai naye models yeh nishaan seekhte hain, ya doosra tareeka lagate hain, par zaroorat wahi hai."
+   ]
+  },
+  {
+   "title": "Self-attention, haath se",
+   "blocks": [
+    "Ab chhote numbers. Har shabd 2 numbers ka: Asha [1, 0], chai [0, 1], peeti [1, -1]. W_Q = [[1, 1], [-1, 0]], W_K = [[1, 0], [0, 1]], W_V = [[1, 2], [2, 0]]. Asli model mein yeh training se aate hain.",
+    {
+     "example": "Query = x W_Q: Asha [1, 1], chai [-1, 0], peeti [2, 1]\nKey = x W_K: Asha [1, 0], chai [0, 1], peeti [1, -1]\nValue = x W_V: Asha [1, 2], chai [2, 0], peeti [-1, 2]\n\n\"peeti\" ke score (uski Query, sabki Key):\nAsha: 2x1 + 1x0 = 2\nchai: 2x0 + 1x1 = 1\npeeti: 2x1 + 1x(-1) = 1\n\n√2 se bhaag: 1.41, 0.71, 0.71\ne^score: 4.11, 2.03, 2.03   jod 8.17\nDhyaan: 0.50, 0.25, 0.25\n\nNaya \"peeti\" = 0.50 x [1,2] + 0.25 x [2,0] + 0.25 x [-1,2]\n             = [0.75, 1.50]"
+    },
+    "\"peeti\" ne aadha dhyaan Asha par diya, yaani peene wale par. Bina √2 ke Asha ka hissa 0.58 hota. Yahan farak chhota hai kyunki d sirf 2 hai. d = 64 par score 8, 0, -8 aa jaayein toh bina bhaag ke dhyaan 1.00, 0.00, 0.00 ho jaata hai; 8 se bhaag dekar 0.67, 0.24, 0.09."
+   ]
+  },
+  {
+   "title": "Multi-head, phir jodo + normalize",
+   "blocks": [
+    "Upar wala hisaab ek head ka tha. Paper mein 8 heads hain, har ek 512 / 8 = 64 numbers par. Aathon ke nateeje jodkar phir 512 bante hain, aur W_O matrix unhe milata hai.",
+    {
+     "formula": "MultiHead = jodo(head_1, ..., head_8) W_O\nx = LayerNorm( x + Attention(x) )\nx = LayerNorm( x + FFN(x) )",
+     "where": [
+      [
+       "x + ...",
+       "residual: purana x bhi saath jodo"
+      ],
+      [
+       "LayerNorm",
+       "har token ke numbers ka mean 0 aur phailaav 1, phir seekha hua scale"
+      ]
+     ]
+    },
+    "Residual se do fayde hain. Attention kuch kaam ka na nikaale toh bhi asli baat bachi rehti hai, aur gradient ko neeche tak seedha raasta milta hai. LayerNorm numbers ko bahut bada ya chhota hone se rokta hai, warna 6 block ke baad sab bikhar jaata.",
+    {
+     "mistake": "Yeh kehna ki residual connection position yaad rakhne ke liye hai. Position ka nishaan shuru mein ek baar judta hai. Residual gradient aur asli jaankari bachane ke liye hai."
+    }
+   ]
+  },
+  {
+   "title": "Feed-forward: har shabd akela sochta hai",
+   "blocks": [
+    {
+     "formula": "FFN(x) = ReLU( x W1 + b1 ) W2 + b2",
+     "where": [
+      [
+       "W1",
+       "512 se 2048"
+      ],
+      [
+       "W2",
+       "wapas 2048 se 512"
+      ]
+     ]
+    },
+    "Attention mein shabd aapas mein baat karte hain. FFN mein har shabd alag guzarta hai, par weights sabke liye wahi. Class mein pehle group discussion, phir sab apni copy mein likhte hain: kuch waisa hi.",
+    {
+     "example": "Ek encoder block ke parameters (512, 8 heads, 2048):\nAttention: 4 x (512 x 512 + 512) = 10,50,624\nFFN: (512 x 2048 + 2048) + (2048 x 512 + 512) = 20,99,712\n2 LayerNorm: 2 x 1024 = 2,048\nKul: 31,52,384\n\nYaani lagbhag 67% weights FFN mein hain, attention mein nahi."
+    }
+   ]
+  },
+  {
+   "title": "Decoder: mask aur cross-attention",
+   "blocks": [
+    "Decoder block mein teen hisse hain. Pehla hai masked self-attention. Training mein poori sahi line ek saath andar jaati hai, toh \"Asha\" ke baad ka shabd batate waqt model \"drinks\" ko dekh sakta hai. Yeh nakal hai: training mein score achha, likhte waqt fail.",
+    "Ilaaj: softmax se PEHLE aage wale shabdon ke score ko minus infinity bana do. e ki power minus infinity 0 hoti hai, toh unka dhyaan 0 aur row ka jod phir bhi 1.",
+    {
+     "example": "\"chai\" ke score (√2 ke baad): -0.71, 0, -0.71\nMask ke baad: -0.71, 0, -inf\nDhyaan: 0.33, 0.67, 0"
+    },
+    "Doosra hissa cross-attention hai. Yahan Query decoder se aati hai, Key aur Value encoder ke nateeje se. Yaani likhne wala poochhta hai: asli line mein mere kaam ka kaunsa shabd hai? Yahan future mask nahi lagta, kyunki andar wali line poori pata hai. Table chaukor hona zaroori nahi: 3 naye shabd aur 4 purane, toh 3 x 4. Teesra hissa FFN hai.",
+    {
+     "code": "import torch\nimport torch.nn.functional as F\nscore = torch.tensor([[1., 1, 0], [-1, 0, -1], [2, 1, 1]])\nmask = torch.triu(torch.ones(3, 3), 1).bool()\ns = (score / 2 ** 0.5).masked_fill(mask, float(\"-inf\"))\nprint(F.softmax(s, dim=-1))      # aage sab 0"
+    }
+   ]
+  },
+  {
+   "title": "Aakhri softmax, training aur likhna",
+   "blocks": [
+    "Decoder ke upar ek Linear layer har token ko vocabulary jitne score mein badalti hai, phir softmax unhe probability banata hai.",
+    {
+     "table": {
+      "headers": [
+       "Baat",
+       "Training",
+       "Likhte waqt"
+      ],
+      "rows": [
+       [
+        "Decoder ka input",
+        "sahi line, ek kadam khiski",
+        "apna likha hua"
+       ],
+       [
+        "Kitne chakkar",
+        "1, sab jagah ek saath",
+        "har token par ek"
+       ],
+       [
+        "Galat shabd",
+        "agle input mein nahi jaata",
+        "aage bhi asar karta hai"
+       ]
+      ]
+     }
+    },
+    {
+     "example": "Input:  <start>  Asha    drinks  tea\nJawab:  Asha     drinks  tea     <end>\n\nMask ki wajah se yeh 4 sawaal ek hi baar mein hal hote hain."
+    },
+    "Isliye kehte hain ki Transformer decoder training mein parallel hai, aur inference mein autoregressive, yaani apne hi pichhle token se agla banata hai."
+   ]
+  },
+  {
+   "title": "Teen parivaar, aur kya kab",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "Type",
+       "Mask",
+       "Kaam"
+      ],
+      "rows": [
+       [
+        "Encoder-only (BERT)",
+        "nahi, dono taraf dekhe",
+        "classification, search"
+       ],
+       [
+        "Decoder-only (GPT)",
+        "haan, sirf peeche",
+        "likhna, chat"
+       ],
+       [
+        "Dono (T5)",
+        "sirf decoder mein",
+        "translation, summary"
+       ]
+      ]
+     }
+    },
+    "Aaj ke zyadatar chat models decoder-only hain: sawaal aur jawab ek hi line maan kar aage likhte hain.",
+    "Shuru se Transformer train karne ko bahut data aur GPU chahiye. Apne kaam ke liye aksar trained model lekar fine-tune karna hi samajhdaari hai. Chhoti table ya kuch sau lines par purane, chhote model aksar behtar rehte hain.",
+    "PyTorch mein `nn.TransformerEncoderLayer` bana-banaya hai. Decoder block Chalao mein khud banaya hai; computer wale PyTorch mein `nn.TransformerDecoderLayer` bhi milta hai."
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "Why does the Transformer decoder need a causal mask?",
+      "Training mein decoder ko poora target sequence ek saath milta hai. Bina mask ke har position future tokens dekh legi, jo data leakage hai. Causal mask future positions ke scores ko softmax se pehle minus infinity karta hai, isliye unka weight 0 hota hai. Isse training parallel rehti hai aur inference jaisi condition bhi bani rehti hai."
+     ]
+    },
+    {
+     "asked": [
+      "What is the difference between self-attention and cross-attention?",
+      "Self-attention mein Q, K aur V teeno ek hi sequence se aate hain. Cross-attention mein Query decoder se aati hai, jabki Key aur Value encoder output se. Isse decoder har step par source sentence ke relevant tokens dekh pata hai. Attention matrix ka size target length x source length hota hai. Isme causal mask nahi lagta."
+     ]
+    },
+    {
+     "asked": [
+      "What is the role of the feed-forward network in a Transformer block?",
+      "Attention tokens ke beech information mix karta hai, par Values ka sirf weighted sum hi deta hai. FFN har token par alag se non-linear transformation lagata hai. Dimension pehle badhta hai, jaise 512 se 2048, phir wapas 512 hota hai. Weights saari positions par share hote hain. Block ke zyadatar parameters yahin hote hain."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "parts": [
+  {
+   "title": "PyTorch kis dard ki dawa hai",
+   "blocks": [
+    "Neural network do kaam baar-baar karta hai: bahut saara guna-jod, aur phir yeh hisaab ki har weight ko kitna badlein. NumPy se pehla kaam ho jaata hai, par doosra kaam tumhe khud karna padta hai. Har layer ka derivative kaagaz par nikaalo, phir code likho, aur ek nishaan galat hua toh model chupchaap galat seekhta hai.",
+    "PyTorch Python ki free library hai jo yeh dono bojh utha leti hai. Ise Meta (Facebook) ne 2016 mein shuru kiya tha. Research mein yeh bahut chalti hai, aur bade language models bhi aksar isi par bante hain."
+   ]
+  },
+  {
+   "title": "Farq apni aankhon se dekho",
+   "blocks": [
+    "Ek weight ka model lo: loss = (w * x + b) ka square. w = 3, x = 2, b = 1. Hum jaanna chahte hain ki w thoda badhe toh loss kitna badlega. Neeche wahi kaam pehle haath se aur phir PyTorch se hai.",
+    {
+     "code": "import torch\n\n# haath se: derivative khud nikaalna pada\nw, x, b = 3.0, 2.0, 1.0\nprint(2 * (w * x + b) * x)      # 28.0\n\n# PyTorch se: sirf aage ka hisaab likho\nw = torch.tensor(3.0, requires_grad=True)\nloss = (w * x + b) ** 2\nloss.backward()\nprint(w.grad)                   # tensor(28.)"
+    },
+    "Ek weight mein dono aasaan lagte hain. Par 784 inputs, 128 neurons aur 10 jawab wale chhote network mein hi 101770 numbers seekhne hote hain. Wahan haath se derivative likhna koi nahi chahta, aur PyTorch ka code phir bhi utna hi rehta hai: `loss.backward()`."
+   ]
+  },
+  {
+   "title": "Superpower 1: autograd",
+   "blocks": [
+    "Jab tum tensor par hisaab karte ho, PyTorch chupchaap likhta jaata hai ki kaunsa number kisse bana. Isi nakshe ko computational graph kehte hain. `backward()` bolte hi woh naksha ulta chalta hai aur har weight ka gradient nikaal deta hai. Gradient batata hai ki weight ko kis taraf aur kitna hilane se galti badlegi.",
+    "PyTorch ka naksha dynamic hai, yaani code chalne ke saath banta hai. Isliye model ke beech mein normal Python ka `if`, `for` aur `print` chalta hai, aur galti usi line par dikhti hai jahan hui. Purane TensorFlow mein pehle poora naksha banta tha, phir chalta tha, isliye galti dhoondhna mushkil tha. Naya TensorFlow bhi ab line by line chal sakta hai."
+   ]
+  },
+  {
+   "title": "Superpower 2: GPU",
+   "blocks": [
+    "CPU mein kuch hi tez core hote hain, jo mushkil kaam ek ke baad ek nipta dete hain. GPU mein hazaaron chhote core hote hain. Neural network ka zyadatar kaam bade tables ka guna hai, jahan har guna baaki se alag hota hai, isliye sab ek saath ho sakte hain.",
+    {
+     "example": "Ek photo mein 784 pixels aur pehli layer mein 128 neurons.\nEk photo ke guna: 784 x 128 = 100352\n64 photos ka packet: 64 x 100352 = 6422528\nYaani ek layer ke ek kadam mein 64 lakh se zyada guna. Inhe ek saath karna hi GPU ka fayda hai."
+    },
+    {
+     "code": "import torch\n\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\nx = torch.ones(3).to(device)    # data wahan bhejo\nprint(x.device)"
+    },
+    "`cuda` NVIDIA ke GPU ka naam hai. Chhote kaam mein GPU dheema bhi pad sakta hai, kyunki data wahan bhejne mein bhi time lagta hai. Is app ke lessons CPU par aaram se chal jaate hain."
+   ]
+  },
+  {
+   "title": "Andar kaun kya karta hai",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "Hissa",
+       "Kaam",
+       "Kab milega"
+      ],
+      "rows": [
+       [
+        "torch",
+        "tensor aur unka hisaab",
+        "agla lesson"
+       ],
+       [
+        "autograd",
+        "gradients",
+        "aage isi section mein"
+       ],
+       [
+        "torch.nn",
+        "layers aur loss",
+        "model banate waqt"
+       ],
+       [
+        "torch.optim",
+        "weights badalna",
+        "training mein"
+       ],
+       [
+        "torch.utils.data",
+        "data packet mein dena",
+        "DataLoader mein"
+       ],
+       [
+        "torchvision",
+        "photo ke datasets, models",
+        "computer par"
+       ]
+      ]
+     }
+    },
+    {
+     "steps": [
+      "Data ko tensor banao.",
+      "`torch.nn` ki layers jodkar model banao.",
+      "Model se jawab lo aur loss function se galti naapo.",
+      "`loss.backward()` se gradients nikaalo.",
+      "Optimizer ka `step()` weights sudhaarta hai. Yahi baar-baar chalta hai.",
+      "Naye data par jaanch karo, achha lage toh save karo."
+     ]
+    },
+    "Aage ke saare PyTorch lessons inhi 6 kadmon ko ek-ek karke kholte hain."
+   ]
+  },
+  {
+   "title": "PyTorch, Keras ya scikit-learn?",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "Library",
+       "Kiske liye",
+       "Khaas baat"
+      ],
+      "rows": [
+       [
+        "scikit-learn",
+        "tables, classic ML",
+        "2 line mein model, GPU nahi"
+       ],
+       [
+        "Keras",
+        "jaldi network banana",
+        "fit() training khud chalata hai"
+       ],
+       [
+        "PyTorch",
+        "network par poora control",
+        "training loop khud likhte ho"
+       ]
+      ]
+     }
+    },
+    "Keras ek aasaan steering wheel jaisa hai jo TensorFlow ke upar chalta hai; naye Keras ke neeche PyTorch bhi lag sakta hai. PyTorch mein loop khud likhna padta hai. Shuru mein yeh zyada kaam lagta hai, par tumhe dikhta hai ki andar kya ho raha hai, aur jo chaho badal sakte ho.",
+    {
+     "points": [
+      "PyTorch lo: photo, text ya awaaz ho, ya network ka design khud badalna ho.",
+      "Mat lo: chhoti Excel jaisi table ho. Wahan scikit-learn kam code mein aksar utna hi achha jawab deta hai."
+     ]
+    },
+    "Is phone par humara banaya chhota PyTorch chalta hai. Naam aur code wahi hain, par GPU nahi hai aur kuch kam use hone wale hisse nahi hain. Keras aur TensorFlow yahan nahi chalte, unke liye computer chahiye.",
+    {
+     "mistake": "`pip install pytorch` likhna, ya code mein `import pytorch`. Library ka naam PyTorch hai, par install aur import dono mein `torch` likhte hain."
+    }
+   ]
+  },
+  {
+   "title": "Interview ke sawaal",
+   "blocks": [
+    {
+     "asked": [
+      "What is PyTorch and why is it popular?",
+      "PyTorch ek open-source deep learning library hai jo tensors, automatic differentiation aur GPU support deti hai. Iska code normal Python jaisa lagta hai aur graph run-time par banta hai, isliye debug karna aur naye ideas try karna aasaan hai. Saath mein torchvision aur Hugging Face jaisa bada ecosystem milta hai."
+     ]
+    },
+    {
+     "asked": [
+      "What is a dynamic computational graph?",
+      "Graph batata hai ki output kin operations se bana. PyTorch ise har forward pass mein naya banata hai, jaise-jaise code chalta hai, isliye har input par alag raasta bhi ho sakta hai, jaise `if` ya alag lambai ki sentence. Static graph mein structure pehle define hota hai aur baad mein run hota hai. Usme optimisation aasaan hai, par flexibility kam."
+     ]
+    },
+    {
+     "asked": [
+      "When would a GPU not help?",
+      "Jab model ya batch bahut chhota ho, tab data GPU tak bhejne ka time hisaab ke time se zyada ho sakta hai. Jab data padhna hi dheema ho, tab bhi GPU khaali baitha rehta hai. GPU ka fayda bade matrix multiplication mein hai jo parallel chal sakein."
+     ]
+    }
+   ]
+  }
+ ]
+}

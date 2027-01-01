@@ -1,0 +1,203 @@
+{
+ "parts": [
+  {
+   "title": "Gradient mil gaya, ab kya",
+   "blocks": [
+    "Autograd ne bata diya ki kis weight ko kis taraf hilana hai. Ab asli kadam lena baaki hai: kitna bada, aur pichhle kadmon ka kuch dhyan rakhein ya nahi. Yeh faisla optimizer karta hai. Kohre mein pahaad se utarne wala insaan socho. Usko door ka kuch nahi dikhta, bas pair ke neeche ki dhalaan pata hai.",
+    {
+     "formula": "naya w = purana w - lr * gradient",
+     "where": [
+      [
+       "lr",
+       "learning rate: kadam kitna bada"
+      ],
+      [
+       "gradient",
+       "dhalaan: w badhne se loss kitna badhega"
+      ],
+      [
+       "minus",
+       "hum dhalaan ke ulti taraf chalte hain"
+      ]
+     ]
+    },
+    {
+     "example": "loss = (w - 3) ka square, w = 0 se shuru, lr = 0.1\nGradient = 2 x (0 - 3) = -6\nNaya w = 0 - 0.1 x (-6) = 0.6\nAgla: gradient 2 x (0.6 - 3) = -4.8, w = 1.08\nAgla: w = 1.464. Har kadam chhota hota gaya, kyunki dhalaan kam hoti gayi."
+    },
+    "Minus ka nishaan hi disha sambhal leta hai. w minimum ke baayein ho toh gradient minus hai aur w badhta hai. Daayein ho toh gradient plus hai aur w ghatta hai."
+   ]
+  },
+  {
+   "title": "Learning rate: sabse zaroori setting",
+   "blocks": [
+    {
+     "example": "Ek weight: loss = (3w - 10) ka square, sahi w = 3.33, shuru w = 2\nlr 0.01: 2.24, 2.44, 2.60, 2.73. Dheere par sahi taraf.\nlr 0.1: 4.4, 2.48, 4.02, 2.79. Idhar-udhar koodta hai, phir bhi paas aata hai.\nlr 0.2: 6.8, -5.7, 26.8, -57.6. Har kadam aur door."
+    },
+    {
+     "points": [
+      "Loss bahut dheere gire: lr 3 se 10 guna badhakar dekho.",
+      "Loss upar-neeche koode, ya `nan` aa jaaye: lr 10 guna chhota karo.",
+      "Adam ke liye 0.001 achhi shuruaat hai. SGD ko aksar 0.01 se 0.1 chahiye hota hai."
+     ]
+    },
+    "Shuru mein bade aur baad mein chhote kadam bhi le sakte ho. `torch.optim.lr_scheduler.StepLR(opt, step_size=10, gamma=0.1)` har 10 epoch par lr ko 10 guna chhota kar deta hai. Har epoch ke aakhir mein `scheduler.step()` bolna padta hai."
+   ]
+  },
+  {
+   "title": "Ek kadam kitne data par",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "Tareeka",
+       "Ek kadam par",
+       "60000 photos, 10 epochs"
+      ],
+      "rows": [
+       [
+        "Batch",
+        "saara data",
+        "10 kadam"
+       ],
+       [
+        "Stochastic (SGD)",
+        "1 photo",
+        "6 lakh kadam"
+       ],
+       [
+        "Mini-batch",
+        "jaise 100 photos",
+        "6000 kadam"
+       ]
+      ]
+     }
+    },
+    "Saara data ek saath lo toh raasta seedha rehta hai, par har kadam mehnga hai aur memory bhar jaati hai. Ek-ek photo lo toh kadam turant milta hai, par ek photo poore data ki baat nahi batati, isliye raasta hilta-dulta hai. Mini-batch beech ka raasta hai, aur aaj lagbhag sab yahi karte hain.",
+    "Naam se confuse mat ho: `torch.optim.SGD` teeno kar sakta hai. Woh bas mila hua gradient use karta hai. Ek kadam par kitna data hoga, yeh `DataLoader` ka `batch_size` tay karta hai. Ek kadam ko iteration, aur poora data ek baar dekhne ko epoch kehte hain."
+   ]
+  },
+  {
+   "title": "Momentum: pichhla josh",
+   "blocks": [
+    {
+     "formula": "v = beta * v + gradient\nw = w - lr * v",
+     "where": [
+      [
+       "v",
+       "velocity, pichhle gradients ka jama josh"
+      ],
+      [
+       "beta",
+       "kitna josh bachega, aksar 0.9"
+      ]
+     ]
+    },
+    {
+     "example": "lr = 0.1, beta = 0.9, gradient har baar 1\nKadam: 0.1, phir 0.19, phir 0.271\nEk hi taraf dhalaan ho toh speed badhti hai. Gradient kabhi plus kabhi minus ho toh woh aapas mein kat jaate hain aur hilna kam hota hai."
+    },
+    "Ludhakti gend ki tarah yeh chhote gaddhe se nikal bhi sakta hai, par pakka waada nahi hai. Kabhi gend minimum se aage bhi nikal jaati hai aur phir laut kar aati hai."
+   ]
+  },
+  {
+   "title": "Har weight ka apna kadam: Adagrad se Adam",
+   "blocks": [
+    "Kisi weight ke gradient hamesha bade aate hain, kisi ke bahut chhote. Sabko ek hi lr dena theek nahi baithta. Adagrad har weight ke gradients ka square jodta jaata hai aur kadam ko uske root se bhaag deta hai.",
+    {
+     "example": "Adagrad, lr = 0.1, gradient har baar 4\nKadam 1: 0.1 x 4 / root(16) = 0.1\nKadam 2: 0.1 x 4 / root(32) = 0.071\nKadam 3: 0.1 x 4 / root(48) = 0.058"
+    },
+    "Jod kabhi kam nahi hota, isliye Adagrad ke kadam chhote hote-hote ruk se jaate hain. RMSprop poora jod nahi, haal ke gradients ka ausat rakhta hai, toh kadam marte nahi. Adam isme momentum bhi mila deta hai.",
+    {
+     "formula": "m = 0.9*m + 0.1*g\nv = 0.999*v + 0.001*g^2\nw = w - lr * m' / (root(v') + chhota number)",
+     "where": [
+      [
+       "g",
+       "abhi ka gradient"
+      ],
+      [
+       "m",
+       "gradient ka chalta ausat, yaani momentum"
+      ],
+      [
+       "v",
+       "gradient ke square ka chalta ausat"
+      ],
+      [
+       "m', v'",
+       "shuru ke kadmon mein sudhaare hue m aur v, kyunki dono 0 se shuru hote hain"
+      ]
+     ]
+    },
+    {
+     "example": "g = -6, lr = 0.1, pehla kadam\nm = -0.6, sudhaar kar m' = -6\nv = 0.036, sudhaar kar v' = 36, root 6\nKadam = 0.1 x 6 / 6 = 0.1\nGradient -6 ho ya -600, pehla kadam lagbhag lr jitna hi hota hai."
+    }
+   ]
+  },
+  {
+   "title": "Code, aur weight decay",
+   "blocks": [
+    {
+     "code": "import torch\nimport torch.nn as nn\n\nmodel = nn.Linear(3, 1)\nopt = torch.optim.AdamW(\n    model.parameters(),      # kinhe sudhaarna hai\n    lr=1e-3,                 # kadam\n    weight_decay=1e-2)       # weights ko 0 ki taraf\n\nX, y = torch.randn(8, 3), torch.randn(8, 1)\nopt.zero_grad()              # purana saaf\nloss = nn.MSELoss()(model(X), y)\nloss.backward()              # naya gradient\nopt.step()                   # kadam"
+    },
+    "`weight_decay` har kadam mein weight ko thoda sa 0 ki taraf kheenchta hai. Bahut bade weights aksar ratne ki nishaani hote hain, isliye isse overfitting kam ho sakti hai. AdamW yeh kaam gradient se alag karta hai, aur Adam ke saath decay chahiye toh wahi lo."
+   ]
+  },
+  {
+   "title": "Kaunsa chunein",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "Optimizer",
+       "Kab"
+      ],
+      "rows": [
+       [
+        "Adam / AdamW",
+        "pehli koshish, zyadatar kaam"
+       ],
+       [
+        "SGD + momentum",
+        "photo ke network, jab lr dhoondhne ka time ho"
+       ],
+       [
+        "SGD",
+        "samajhne ke liye, chhote model"
+       ],
+       [
+        "RMSprop, Adagrad",
+        "purane ya khaas kaam"
+       ]
+      ]
+     }
+    },
+    "Adam jaldi achhe jagah pahuncha deta hai, par hamesha sabse achha nahi hota. Kai photo wale models mein theek se set kiya hua SGD + momentum naye data par barabar ya behtar nikalta hai.",
+    {
+     "mistake": "Model badalne ke baad purana optimizer chalate rehna. Optimizer ko wahi weights pata hain jo banate waqt diye the. Naya layer lagaya toh naya optimizer banao, warna woh layer kabhi nahi seekhegi aur koi error bhi nahi aayega."
+    }
+   ]
+  },
+  {
+   "title": "Interview ke sawaal",
+   "blocks": [
+    {
+     "asked": [
+      "How does Adam work?",
+      "Adam har parameter ke liye do moving averages rakhta hai: gradient ka (momentum) aur squared gradient ka. Update pehle ko doosre ke square root se divide karke banta hai, isliye har parameter ka apna effective learning rate hota hai. Dono averages 0 se shuru hote hain, isliye bias correction lagta hai. Default values lr 0.001, beta1 0.9 aur beta2 0.999 hain."
+     ]
+    },
+    {
+     "asked": [
+      "What happens if the learning rate is too high or too low?",
+      "Bahut high ho toh updates minimum ke upar se kood jaate hain, loss oscillate ya diverge karta hai aur NaN bhi aa sakta hai. Bahut low ho toh training bahut slow hoti hai aur beech mein hi ruki si lagti hai. Aam tareeka hai kuch values ko 10 guna ke farq par try karna aur baad mein scheduler se lr ghatana."
+     ]
+    },
+    {
+     "asked": [
+      "What is the difference between batch, stochastic and mini-batch gradient descent?",
+      "Farq yeh hai ki ek update ke liye kitne examples ka gradient lete hain. Batch poora dataset leta hai: stable par slow aur memory-heavy. Stochastic ek example leta hai: fast updates par noisy. Mini-batch, jaise 32 ya 128, dono ka balance hai aur GPU ka achha use karta hai, isliye practice mein wahi chalta hai."
+     ]
+    }
+   ]
+  }
+ ]
+}

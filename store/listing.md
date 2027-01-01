@@ -13,12 +13,13 @@ Machine learning aur Python Hinglish mein. Pictures dekho, phone par code chalao
 Machine learning seekhna hai, par English ki moti kitaabein samajh nahi aati? ML Lab mein sab kuch aasaan Hinglish mein hai: pictures se samjho, quiz khelo, aur asli Python code apne phone par chalao. Computer ki zaroorat nahi, internet ki bhi nahi.
 
 HAR LESSON MEIN
-• Padho: chhote cards aur pictures, lambe paragraph nahi
+• Padho: chhote cards aur pictures
+• Detail: zyadatar ML aur deep learning lessons mein poori baat, step by step, hisaab aur interview sawaalon ke saath
 • Quiz: 4 sawaal, turant jawab
 • Chalao: asli Python aur scikit-learn, phone par hi
 • Karo: ek challenge jise app khud check karta hai, hints ke saath
 
-161 LESSONS, 8 TRACKS
+168 LESSONS, 8 TRACKS
 • Python: bilkul pehli line se
 • Supervised Learning: regression, classification, decision tree, random forest
 • Data Science: pandas, statistics, aur Bharat ke asli data par projects

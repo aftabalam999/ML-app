@@ -1,0 +1,190 @@
+{
+ "parts": [
+  {
+   "title": "Iski zaroorat kyun padi",
+   "blocks": [
+    "Model seekhta hai, iska matlab hai ki woh aise numbers dhoondhta hai jinse error sabse kam ho. Ek seedhi line mein do hi numbers hain, slope aur intercept, aur unka seedha formula bhi hai. Par neural network mein lakhon numbers hote hain aur wahan aisa koi formula nahi milta. Sab combinations try karna bhi mumkin nahi.",
+    "Gradient descent iska jugaad hai. Kahin se bhi shuru karo, dekho ki kis taraf jaane se error ghatega, us taraf chhota kadam lo, aur yahi dohrao. Poori ghaati ka map nahi chahiye, bas pair ke neeche ki dhalaan chahiye.",
+    "Linear regression mein MSE ki ghaati ek saaf katori jaisi hoti hai. Usmein ek hi sabse neecha level hai, jise global minimum kehte hain. Isliye kadam ka size sahi ho toh shuruaat kahin se bhi karo, pahunchoge wahin."
+   ]
+  },
+  {
+   "title": "Formula, ek-ek nishaan",
+   "blocks": [
+    {
+     "formula": "w = w - rate * dw\nb = b - rate * db",
+     "where": [
+      [
+       "w, b",
+       "slope aur intercept, jo seekhne hain"
+      ],
+      [
+       "dw, db",
+       "gradient: w ya b zara badhe toh error kitna badlega"
+      ],
+      [
+       "rate",
+       "learning rate, yaani kadam kitna bada"
+      ],
+      [
+       "-",
+       "gradient upar ki taraf batata hai, humein neeche jaana hai"
+      ]
+     ]
+    },
+    "Gradient plus hai toh w badhane se error badhega, isliye minus karke w ghatate hain. Gradient minus hai toh minus aur minus milkar plus ban jaate hain aur w badhta hai. Dono case mein ek hi formula sahi taraf le jaata hai.",
+    {
+     "formula": "dw = 2 * average( miss * x )\ndb = 2 * average( miss )",
+     "where": [
+      [
+       "miss",
+       "w*x + b - y, yaani andaza minus asli"
+      ],
+      [
+       "2",
+       "square ka derivative lene se aata hai"
+      ],
+      [
+       "x",
+       "w hamesha x se guna hota hai, isliye uska asar x jitna hai"
+      ]
+     ]
+    },
+    "Kai kitabon mein error 1/(2n) se likha hota hai. Tab yeh 2 kat jaata hai aur gradient mein sirf average bachta hai. Dono sahi hain, bas learning rate ka matlab aadha ya double ho jaata hai."
+   ]
+  },
+  {
+   "title": "Do step haath se",
+   "blocks": [
+    "Lesson wala data: padhai 1 se 6 ghante, marks 32, 41, 48, 62, 69, 81. Rate 0.02 hai aur shuruaat w = 0, b = 0 se.",
+    {
+     "example": "Step 1: saare andaze 0 hain, toh miss = -32, -41, -48, -62, -69, -81\nMSE = 3362.5\ndb = 2 * (-333 / 6) = -111\ndw = 2 * (-1337 / 6) = -445.67\nw = 0 + 0.02 * 445.67 = 8.91\nb = 0 + 0.02 * 111 = 2.22\n\nStep 2: ab MSE 492.1 hai\ndw = -159.76, db = -44.17\nw = 8.91 + 3.20 = 12.11\nb = 2.22 + 0.88 = 3.10\nAb MSE 118.0"
+    },
+    "Rate dono baar 0.02 hi tha, phir bhi w pehle 8.91 badha aur phir sirf 3.20. Ghaati ke neeche dhalaan halki hoti jaati hai, toh gradient chhota hota hai aur kadam apne aap chhote ho jaate hain. Dhyan do ki `dw` aur `db` dono purane w aur b se nikaalne hain, phir dono ko ek saath badalna hai.",
+    "Aakhri jawab w = 9.8 aur b = 21.2 hai, jahan MSE 2.13 hai. w shuru mein 12 ke paar chala gaya tha, kyunki b abhi bahut chhota tha. b dheere-dheere badhta hai aur w wapas aata hai."
+   ]
+  },
+  {
+   "title": "Learning rate aur rukna",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "Rate",
+       "Kya hota hai",
+       "Kaise pehchano"
+      ],
+      "rows": [
+       [
+        "bahut chhota",
+        "pahunchega, par bahut der se",
+        "error dheere girta hai"
+       ],
+       [
+        "theek",
+        "pehle tez, phir aaram se",
+        "error gir kar samtal ho jaata hai"
+       ],
+       [
+        "bahut bada",
+        "ghaati ke paar kood jaata hai",
+        "error badhta hai ya nan aata hai"
+       ]
+      ]
+     }
+    },
+    "Is data par rate 0.0626 se upar jaate hi error badhne lagta hai. Yeh seema har data ki alag hoti hai, isliye koi ek jaadui number nahi hai. Aam tareeka hai 0.1, 0.01, 0.001 try karna aur error ka graph dekhna.",
+    "Kab rukna hai? Ya toh steps ki ginti pehle se tay karo, ya tab ruk jao jab error ka girna na ke barabar ho. Is rukne ko convergence kehte hain: aur kadam lene se ab kuch khaas nahi badal raha."
+   ]
+  },
+  {
+   "title": "Scaling se raasta chhota",
+   "blocks": [
+    "Ek feature 1 se 5 tak ho aur doosra 500 se 2500 tak, toh ghaati gol katori nahi rehti, lambi patli khaai ban jaati hai. Ek taraf dhalaan bahut tez hai aur doosri taraf bahut halki. Tez taraf ke darr se rate chhota rakhna padta hai, aur halki taraf ka safar lamba ho jaata hai.",
+    {
+     "example": "Yahi data, x ko scale kiye bina, rate 0.02:\n50 steps ke baad MSE 31.88\n\nx ko scale karke (average 0, std 1), rate 0.1:\n30 steps ke baad MSE 2.14\nSabse kam mumkin MSE 2.13 hai."
+    },
+    "Isliye gradient descent se pehle `StandardScaler` lagana aam aadat bana lo. Yahan ek hi feature tha, tab bhi itna farq pada."
+   ]
+  },
+  {
+   "title": "Ek step mein kitna data",
+   "blocks": [
+    "Ab tak har step mein saari rows dekhi. Rows crore mein hon toh ek kadam lene mein hi bahut time lagega. Isliye teen tareeke hain. Poora data ek baar dekh lena ek epoch kehlata hai.",
+    {
+     "table": {
+      "headers": [
+       "Naam",
+       "Ek step mein",
+       "Kaisa chalta hai"
+      ],
+      "rows": [
+       [
+        "Batch",
+        "saari rows",
+        "seedha raasta, par har kadam bhaari"
+       ],
+       [
+        "Stochastic (SGD)",
+        "1 row",
+        "bahut tez kadam, par ladkhadata hua"
+       ],
+       [
+        "Mini-batch",
+        "aksar 32 se 256 rows",
+        "dono ke beech, sabse zyada chalta hai"
+       ]
+      ]
+     }
+    },
+    {
+     "example": "60,000 rows, 1 epoch:\nBatch: 1 update\nMini-batch 32: 60,000 / 32 = 1,875 updates\nSGD: 60,000 updates"
+    },
+    "Mini-batch ke kadam thode tedhe-medhe hote hain, kyunki har baar data ka chhota hissa dikhta hai. Usko smooth karne ke liye momentum hai: pichhle kadmon ki raftaar ka kuch hissa saath rakho, jaise ludhakti ball. Adam momentum ke saath har number ka kadam bhi alag-alag set karta hai, isliye neural networks mein aksar wahi pehli pasand hota hai."
+   ]
+  },
+  {
+   "title": "Code mein",
+   "blocks": [
+    {
+     "code": "import numpy as np\nx = np.array([1, 2, 3, 4, 5, 6])\ny = np.array([32, 41, 48, 62, 69, 81])\n\nxs = (x - x.mean()) / x.std()   # scaling\nw, b, rate = 0.0, 0.0, 0.1\nfor step in range(50):\n    miss = w * xs + b - y\n    dw = 2 * (miss * xs).mean()\n    db = 2 * miss.mean()\n    w, b = w - rate * dw, b - rate * db\n    if step % 10 == 0:\n        print(step, round((miss ** 2).mean(), 2))"
+    },
+    "scikit-learn mein `LinearRegression` yeh loop nahi chalata, woh seedha hisaab kar leta hai. Gradient descent wala version `SGDRegressor` hai. Uske kaam ke parameters hain `eta0` (shuru ka learning rate), `learning_rate` (rate time ke saath kaise badle), `max_iter` (zyada se zyada kitne epochs) aur `tol` (sudhaar isse kam ho toh ruk jao)."
+   ]
+  },
+  {
+   "title": "Galtiyan",
+   "blocks": [
+    {
+     "mistake": "Error badh raha ho tab bhi steps badhate jaana. Rate bada hai toh zyada steps se haalat aur bigdegi. Pehle rate ko 10 se divide karo, phir dobara chalao."
+    },
+    {
+     "mistake": "Pehle w badalna, phir usi naye w se b ka gradient nikaalna. Sahi tareeka hai dono gradients purane numbers se nikaalo aur phir saath mein update karo. Code mein `miss` ek hi baar nikaalne se yeh apne aap theek rehta hai."
+    }
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "What is gradient descent?",
+      "Gradient descent ek iterative optimisation algorithm hai jo loss ko kam karta hai. Har step mein loss ka gradient har parameter ke liye nikaalte hain aur parameter ko gradient ki opposite direction mein thoda badalte hain: w = w - rate * dw. Yeh tab tak chalta hai jab tak loss girna band na ho jaaye, jise convergence kehte hain. Linear regression ka MSE convex hai, isliye sahi learning rate ke saath yeh global minimum tak pahunch jaata hai. Neural networks mein aisi guarantee nahi hoti."
+     ]
+    },
+    {
+     "asked": [
+      "What happens if the learning rate is too high or too low?",
+      "Too high ho toh steps minimum ke paar kood jaate hain, loss upar-neeche hota hai ya badhta hi jaata hai, yaani diverge karta hai. Too low ho toh loss sahi taraf jaata hai par bahut slow, aur training adhoori reh sakti hai. Isliye loss curve plot karke rate chunte hain. Aksar 0.1, 0.01, 0.001 jaise values try karte hain."
+     ]
+    },
+    {
+     "asked": [
+      "What is the difference between batch, stochastic and mini-batch gradient descent?",
+      "Farq yeh hai ki ek update ke liye kitni rows dekhte hain. Batch poora dataset dekhta hai: path smooth hai par har update slow aur memory zyada. Stochastic ek row dekhta hai: updates fast par noisy. Mini-batch 32 ya 64 jaisi chhoti batch leta hai, jo speed aur stability ka balance deta hai aur GPU par bhi achha chalta hai. Deep learning mein wahi common hai."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,203 @@
+{
+ "parts": [
+  {
+   "title": "RNN mein kya kami thi",
+   "blocks": [
+    "RNN ke paas ek hi yaad hai, aur har naya shabd usi ko badal deta hai. Lambi line mein shuru ki baat itni baar badalti hai ki mit jaati hai. Socho kisi ne lamba message bheja: pehli line mein \"meri train Patna se hai\", phir bees line shaadi ki baatein, aur ant mein \"toh main kahan se chadhunga?\" RNN tab tak Patna bhool chuka hota hai.",
+    "LSTM (Long Short-Term Memory) ek doosri yaad jodta hai, jise hum diary keh rahe hain. Diary mein har shabd par sab kuch dobara nahi likhte. Thoda mitaate hain, thoda jodte hain, baaki waisa hi rehta hai.",
+    {
+     "table": {
+      "headers": [
+       "Yaad",
+       "Naam",
+       "Kaam"
+      ],
+      "rows": [
+       [
+        "c",
+        "cell state",
+        "lambi yaad, diary"
+       ],
+       [
+        "h",
+        "hidden state",
+        "abhi ke kaam ki yaad"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Gate kya hai",
+   "blocks": [
+    "Gate ek chhoti Linear layer hai jiske baad sigmoid lagta hai. Woh pichhli yaad aur naye shabd ko jodkar dekhta hai, aur har number ke liye 0 se 1 ke beech ek jawab deta hai. 0 matlab kuch mat jaane do, 1 matlab sab jaane do, 0.3 matlab 30%.",
+    {
+     "formula": "gate = sigmoid( W [h_purana, x] + b )",
+     "where": [
+      [
+       "[h_purana, x]",
+       "dono vector ek ke peeche ek jode hue"
+      ],
+      [
+       "W, b",
+       "is gate ke apne weights, training se seekhe"
+      ],
+      [
+       "sigmoid",
+       "kisi bhi number ko 0 se 1 mein laata hai"
+      ]
+     ]
+    },
+    "Gate ka jawab ek vector hai, utna hi lamba jitni yaad. Isliye diary ke ek number ko mitaya ja sakta hai aur doosre ko chhua bhi nahi jaata. Yahan guna ek-ek jode ka hota hai: pehla pehle se, doosra doosre se."
+   ]
+  },
+  {
+   "title": "LSTM ka ek step",
+   "blocks": [
+    {
+     "steps": [
+      "Forget gate `f`: purani diary ka kitna hissa rakhna hai?",
+      "Nayi baat `g`: is shabd se diary mein kya likha ja sakta hai? tanh se -1 se 1 mein.",
+      "Input gate `i`: us nayi baat ka kitna hissa sach mein likhna hai?",
+      "Diary badlo: purani ka bacha hissa + nayi baat ka chuna hissa.",
+      "Output gate `o`: diary mein se abhi kya batana hai? Wahi nayi `h` banti hai."
+     ]
+    },
+    {
+     "formula": "f = sigmoid(W_f [h, x] + b_f)\ni = sigmoid(W_i [h, x] + b_i)\ng = tanh(W_g [h, x] + b_g)\no = sigmoid(W_o [h, x] + b_o)\n\nc_naya = f x c + i x g\nh_naya = o x tanh(c_naya)",
+     "where": [
+      [
+       "f, i, o",
+       "teen gate, 0 se 1"
+      ],
+      [
+       "g",
+       "nayi baat (candidate), -1 se 1"
+      ],
+      [
+       "c, h",
+       "pichhli diary aur pichhli yaad"
+      ]
+     ]
+    },
+    "tanh batata hai KYA likhna hai, sigmoid batata hai KITNA. Interview mein log yahi do ulta bol dete hain."
+   ]
+  },
+  {
+   "title": "Haath se: Patna ki jagah Gaya",
+   "blocks": [
+    "Maan lo diary ka ek number sheher yaad rakhta hai. Purani baat thi \"Patna\", aur ab line aayi \"ab main Gaya mein rehta hoon\". Yeh bas samajhne ke liye hai: asli model mein kaunsa number kya rakhega, yeh training tay karti hai.",
+    {
+     "example": "Purani diary c = 0.9\nForget gate f = 0.1  (purana sheher lagbhag mitao)\nNayi baat g = -0.7\nInput gate i = 0.8  (nayi baat zaroori hai)\n\nc_naya = 0.1 x 0.9 + 0.8 x (-0.7) = 0.09 - 0.56 = -0.47\n\nOutput gate o = 0.6\nh_naya = 0.6 x tanh(-0.47) = 0.6 x (-0.438) = -0.263"
+    },
+    "Agle shabdon mein sheher ki baat na ho toh f 1 ke paas aur i 0 ke paas reh sakta hai. Tab diary bina badle aage chalti hai."
+   ]
+  },
+  {
+   "title": "Lambi yaad tikti kyun hai",
+   "blocks": [
+    "RNN mein yaad har step par weights aur tanh se guzarti hai. LSTM ki diary sirf f se guna hoti hai aur usme kuch jud jaata hai. Gradient bhi isi raaste se peeche aata hai, aur har step par lagbhag f se hi guna hota hai.",
+    {
+     "example": "f = 0.99 ho: 50 step baad 0.99^50 = 0.61 bacha\nf = 0.90 ho: 50 step baad 0.90^50 = 0.005 bacha"
+    },
+    "Yaani yaad tikti tabhi hai jab forget gate khula rehna seekh le. Vanishing gradient kam hota hai, jad se khatam nahi hota. Exploding gradient phir bhi aa sakta hai, aur LSTM bhi ek-ek shabd hi padhta hai, isliye dheema hai."
+   ]
+  },
+  {
+   "title": "GRU: do gate, ek yaad",
+   "blocks": [
+    "GRU (Gated Recurrent Unit, 2014) ne LSTM ko halka kiya. Alag diary hata di, ek hi yaad `h` rakhi. Reset gate `r` batata hai ki nayi baat banate waqt purani yaad ka kitna hissa dekhna hai. Update gate `z` batata hai ki purani yaad aur nayi baat ko kis hisaab se milana hai.",
+    {
+     "formula": "r = sigmoid(W_r [h, x] + b_r)\nz = sigmoid(W_z [h, x] + b_z)\nn = tanh(W_n x + U_n (r x h) + b_n)\nh_naya = z x h + (1 - z) x n",
+     "where": [
+      [
+       "z",
+       "1 ke paas: purani yaad rakho; 0 ke paas: nayi baat lo"
+      ],
+      [
+       "n",
+       "nayi baat"
+      ],
+      [
+       "r",
+       "0 ke paas: purani yaad bhool kar naya socho"
+      ]
+     ]
+    },
+    {
+     "example": "Purani yaad h = 0.9, nayi baat n = -0.7\nz = 0.9: 0.9 x 0.9 + 0.1 x (-0.7) = 0.74   (purani bachi)\nz = 0.2: 0.2 x 0.9 + 0.8 x (-0.7) = -0.38  (nayi aa gayi)"
+    },
+    {
+     "mistake": "z ka matlab ratna. PyTorch mein bada z purani yaad RAKHTA hai. Kai blogs mein formula ulta likha hota hai, h = (1 - z) x h + z x n, aur wahan bada z nayi baat LAATA hai. Dono chalte hain; jawab dete waqt apna formula bata do."
+    }
+   ]
+  },
+  {
+   "title": "Kaunsa chuno",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "Baat",
+       "LSTM",
+       "GRU"
+      ],
+      "rows": [
+       [
+        "Gates",
+        "3: forget, input, output",
+        "2: reset, update"
+       ],
+       [
+        "Yaad",
+        "2: c aur h",
+        "1: h"
+       ],
+       [
+        "Parameters",
+        "RNN ke 4 guna",
+        "RNN ke 3 guna"
+       ],
+       [
+        "Speed",
+        "bhaari",
+        "aksar tez"
+       ]
+      ]
+     }
+    },
+    {
+     "code": "import torch\nimport torch.nn as nn\nx = torch.randn(4, 30, 64)          # 4 line, 30 shabd\nfor naam, layer in [(\"LSTM\", nn.LSTM(64, 128, batch_first=True)),\n                    (\"GRU\", nn.GRU(64, 128, batch_first=True))]:\n    out, yaad = layer(x)\n    print(naam, sum(p.numel() for p in layer.parameters()))\n# LSTM 99328, GRU 74496"
+    },
+    "Accuracy mein dono aksar paas-paas rehte hain, koi hamesha nahi jeetta. Kam data ya chhota device ho toh GRU se shuru karo, phir LSTM bhi aazma lo. Bidirectional version line ko dono taraf se padhta hai: poori line haath mein ho toh achha, live typing mein nahi.",
+    {
+     "mistake": "`out, h_n = lstm(x)` likh kar `h_n[-1]` ko yaad samajhna. LSTM `(h_n, c_n)` ka jodha deta hai, isliye `h_n[-1]` asal mein c_n hoga. Likho `out, (h_n, c_n) = lstm(x)`."
+    }
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "Explain the gates of an LSTM.",
+      "LSTM mein teen gates hote hain. Forget gate tay karta hai ki purani cell state ka kitna hissa rakhna hai. Input gate tay karta hai ki naye candidate values mein se kitna cell state mein jodna hai. Output gate cell state se naya hidden state banata hai. Teeno gates sigmoid use karte hain, aur candidate tanh se banta hai. Yeh sab har time step par hota hai."
+     ]
+    },
+    {
+     "asked": [
+      "How does an LSTM reduce the vanishing gradient problem?",
+      "LSTM ki cell state additive tareeke se update hoti hai: c_new = f*c + i*g. Gradient is raaste par mainly forget gate se multiply hota hai, baar-baar weight matrix aur tanh se nahi. Jab forget gate 1 ke paas ho, gradient kai steps peeche tak pahunch jaata hai. Problem kam hoti hai, poori khatam nahi. Exploding gradient ke liye clipping phir bhi lagani pad sakti hai."
+     ]
+    },
+    {
+     "asked": [
+      "LSTM vs GRU: what is the difference?",
+      "LSTM mein 3 gates aur do states hain, cell state aur hidden state. GRU mein 2 gates, reset aur update, aur ek hi hidden state hai. GRU mein parameters kam hote hain, isliye training aksar tez hoti hai. Performance zyadatar tasks par similar rehti hai. Isliye dono ko validation data par compare karke chunna sahi hai."
+     ]
+    }
+   ]
+  }
+ ]
+}

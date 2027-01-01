@@ -1,0 +1,173 @@
+{
+ "parts": [
+  {
+   "title": "Seedha poora data kyun nahi",
+   "blocks": [
+    "Chhote lessons mein hum saara X ek baar mein model ko de dete hain. Asli data mein yeh nahi chalta. Photos lakhon ho sakti hain aur memory mein aati hi nahi, aur ek kadam ke liye sab dekhna time ki barbaadi bhi hai.",
+    {
+     "example": "60000 chhoti photos, har ek 28 x 28 = 784 numbers, float32 mein 4 byte\n60000 x 784 x 4 = 188160000 byte, lagbhag 188 MB. Yeh chal jaata hai.\n10 lakh rangeen photos 224 x 224: 1000000 x 3 x 224 x 224 x 4 byte, lagbhag 602 GB. Yeh kisi aam computer mein nahi aayega."
+    },
+    "Isliye PyTorch kaam ko do hisson mein baantta hai. `Dataset` jaanta hai ki ek example kahan hai aur kaise laana hai. `DataLoader` unhe packet mein jodta hai, order badalta hai aur model tak pahunchata hai. Shaadi ki tarah: ek rasoi, ek parosne wala."
+   ]
+  },
+  {
+   "title": "Apna Dataset likhna",
+   "blocks": [
+    {
+     "code": "import torch\nfrom torch.utils.data import Dataset\n\nclass ChaiDataset(Dataset):\n    def __init__(self, taapmaan, cups):\n        # ek baar: file padho, ya sirf naam yaad rakho\n        self.X = torch.tensor(taapmaan).unsqueeze(1)\n        self.y = torch.tensor(cups).unsqueeze(1)\n\n    def __len__(self):\n        return len(self.X)            # kul kitne\n\n    def __getitem__(self, i):\n        return self.X[i], self.y[i]   # i-th example\n\ndata = ChaiDataset([12.0, 20.0, 35.0], [90.0, 60.0, 25.0])\nprint(len(data), data[0])"
+    },
+    {
+     "steps": [
+      "`__init__` ek baar chalta hai. Photos ho toh yahan sirf file ke naam rakho, photos nahi.",
+      "`__len__` se DataLoader ko pata chalta hai ki kitne packets banenge.",
+      "`__getitem__` ek number leta hai aur wahi example deta hai. Photo ki file yahin kholo, size badlo aur tensor banao."
+     ]
+    },
+    "Is tarah memory mein ek waqt par sirf utni hi photos aati hain jitni chahiye. Data pehle se tensor mein ho toh apni class ki zaroorat nahi: `TensorDataset(X, y)` yahi kaam kar deta hai."
+   ]
+  },
+  {
+   "title": "DataLoader packet kaise banata hai",
+   "blocks": [
+    {
+     "steps": [
+      "0 se N - 1 tak ke numbers ki list banti hai.",
+      "`shuffle=True` ho toh list ko mila diya jaata hai. Har epoch mein naya order.",
+      "List ko `batch_size` ke tukdon mein kaatte hain.",
+      "Har number ke liye `dataset[i]` chalta hai.",
+      "Saare X ko `stack` karke ek tensor, saare y ko doosra tensor. Is kadam ko collate kehte hain."
+     ]
+    },
+    {
+     "example": "5 rows, har row mein 2 numbers, batch_size = 2\nPacket 1: X (2, 2), y (2,)\nPacket 2: X (2, 2), y (2,)\nPacket 3: X (1, 2), y (1,), bacha hua\n`drop_last=True` lagao toh sirf 2 packets, aakhri chhod diya."
+    },
+    {
+     "formula": "packets = N / batch_size, upar gol",
+     "where": [
+      [
+       "N",
+       "kul examples"
+      ],
+      [
+       "upar gol",
+       "100 / 32 = 3.125, toh 4 packets"
+      ]
+     ]
+    },
+    "`drop_last` tab kaam aata hai jab aakhri packet bahut chhota ho. BatchNorm ko training mein ek akela example mile toh error aata hai. Shuffle on ho toh har epoch mein alag examples chhoot jaate hain, isliye nuksaan kam hota hai."
+   ]
+  },
+  {
+   "title": "Shuffle kab, kab nahi",
+   "blocks": [
+    "Data aksar tarteeb se rakha hota hai: pehle saari billi, phir saare kutte. Bina shuffle ke ek packet mein sirf billi hogi, aur us kadam par model bas billi bolna seekhega. Agle packets usko kutte ki taraf kheenchenge. Shuffle se har packet poore data ka chhota namoona ban jaata hai.",
+    {
+     "table": {
+      "headers": [
+       "Data",
+       "shuffle",
+       "Wajah"
+      ],
+      "rows": [
+       [
+        "Train",
+        "True",
+        "packet poore data jaisa ho"
+       ],
+       [
+        "Validation, test",
+        "False",
+        "ausat par asar nahi, order yaad rehta hai"
+       ],
+       [
+        "Time wala data",
+        "soch kar",
+        "ek sequence ke andar ka order mat todo"
+       ]
+      ]
+     }
+    },
+    "Shuffle sirf order badalta hai. X aur y saath hi chalte hain, kyunki dono ek hi `dataset[i]` se aate hain. Train aur validation mein baantna alag kaam hai: `random_split(data, [0.8, 0.2])` yeh karta hai, aur 10 examples mein se 8 aur 2 deta hai."
+   ]
+  },
+  {
+   "title": "Batch size kaise chunein",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "",
+       "Chhota, jaise 16",
+       "Bada, jaise 512"
+      ],
+      "rows": [
+       [
+        "Memory",
+        "kam",
+        "zyada"
+       ],
+       [
+        "Ek epoch ke kadam",
+        "zyada",
+        "kam"
+       ],
+       [
+        "Gradient",
+        "hilta-dulta",
+        "stable"
+       ],
+       [
+        "GPU par speed",
+        "aksar dheema",
+        "aksar tez"
+       ]
+      ]
+     }
+    },
+    "32 ya 64 se shuru karo. GPU ki memory bachi ho toh badhao, `out of memory` aaye toh aadha karo. Batch size badalne par learning rate bhi dobara dekhna padta hai: bade packet ka gradient zyada stable hota hai, toh aksar thoda bada lr chal jaata hai. Hilta-dulta gradient hamesha bura nahi hai, kai baar usse model naye data par behtar chalta hai."
+   ]
+  },
+  {
+   "title": "Training mein lagana",
+   "blocks": [
+    {
+     "code": "import torch\nimport torch.nn as nn\nfrom torch.utils.data import DataLoader, TensorDataset, random_split\n\ntorch.manual_seed(0)\nX = torch.rand(100, 1)\ny = 5 * X + 1\ntrain, val = random_split(TensorDataset(X, y), [0.8, 0.2])\ntrain_loader = DataLoader(train, batch_size=16, shuffle=True)\nval_loader = DataLoader(val, batch_size=16)\n\nmodel = nn.Linear(1, 1)\nopt = torch.optim.SGD(model.parameters(), lr=0.1)\nfor epoch in range(50):\n    for xb, yb in train_loader:       # 80 / 16 = 5 packets\n        opt.zero_grad()\n        nn.MSELoss()(model(xb), yb).backward()\n        opt.step()\nprint(len(train_loader), len(val_loader))     # 5 2\nprint(model.weight.item(), model.bias.item())"
+    },
+    "`num_workers=4` matlab 4 helper process agla packet pehle se taiyaar rakhte hain, taaki GPU khaali na baithe. Zyada helper hamesha tez nahi hote, unhe bhi memory chahiye. `pin_memory=True` CPU se GPU tak data jaldi bhejne mein madad karta hai. Is phone ke chhote torch mein yeh dono likh sakte ho, par kuch badalta nahi.",
+    "Windows aur Mac par `num_workers` lagao toh script ka code `if __name__ == \"__main__\":` ke andar rakho, warna error aa sakta hai. Kuch ajeeb ho toh pehle `num_workers=0` karke dekho, tab asli error saaf dikhta hai."
+   ]
+  },
+  {
+   "title": "Galtiyan aur interview",
+   "blocks": [
+    {
+     "mistake": "`__getitem__` mein alag-alag size ki photos lautana. `stack` ko saari shapes barabar chahiye, isliye packet bante waqt error aata hai. Pehle sabko ek size mein lao. Text mein chhote sentences ke peeche khaali jagah bharte hain, jise padding kehte hain, aur yeh kaam apne `collate_fn` mein kar sakte ho."
+    },
+    {
+     "points": [
+      "Scaling ke numbers poore data se nikaalna. Pehle baanto, phir sirf train se nikaalo.",
+      "`len(loader)` ko examples ki ginti samajhna. Woh packets ki ginti hai. Examples chahiye toh `len(loader.dataset)`."
+     ]
+    },
+    {
+     "asked": [
+      "What is the difference between Dataset and DataLoader?",
+      "Dataset batata hai ki data mein kitne samples hain aur i-th sample kaise milega, `__len__` aur `__getitem__` ke through. DataLoader us Dataset ke upar chalne wala iterator hai jo batching, shuffling, parallel loading aur collate sambhalta hai. Dono alag hone se ek hi Dataset ko alag batch size ya shuffle ke saath use kar sakte hain."
+     ]
+    },
+    {
+     "asked": [
+      "Why do we shuffle training data but not validation data?",
+      "Training mein har batch poore distribution jaisa hona chahiye, warna gradient ek class ki taraf jhukta hai aur model order par depend karne lagta hai. Har epoch ka naya order batches ko alag banata hai, jo generalisation mein madad karta hai. Validation mein weights update nahi hote, toh order se metric nahi badalta, aur same order rehne se galat predictions ko dhoondhna aasaan hota hai."
+     ]
+    },
+    {
+     "asked": [
+      "GPU utilisation is low during training. What would you check?",
+      "Pehle dekhna chahiye ki data loading bottleneck toh nahi hai. `num_workers` badhana, `pin_memory=True` lagana aur bhaari preprocessing pehle se kar lena madad karta hai. Batch size bahut chhota ho toh bhi GPU khaali rehta hai. Ek hi batch ko baar-baar chalakar dekho: speed badh jaaye toh dikkat data pipeline mein hai."
+     ]
+    }
+   ]
+  }
+ ]
+}

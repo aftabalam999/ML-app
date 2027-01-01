@@ -1,0 +1,176 @@
+{
+ "parts": [
+  {
+   "title": "Ek ped par bharosa kyun nahi",
+   "blocks": [
+    "Pichhle lesson ka gehra ped train data ko rat leta hai. Uski doosri kami yeh hai ki woh bahut jaldi badal jaata hai. 10 students hata do ya naye jod do, toh root ka sawaal tak badal sakta hai. Aise model ko high variance wala kehte hain.",
+    "Ilaaj wahi hai jo mushkil bimari mein hum karte hain: ek ki jagah kai doctoron se poochho. Har doctor kabhi-kabhi galat hoga, par sab ek hi jagah galat hon, yeh kam hota hai. Kai models ko jod kar ek jawab lene ko ensemble kehte hain. Random forest pedon ka ensemble hai."
+   ]
+  },
+  {
+   "title": "Bagging: har ped ka apna data",
+   "blocks": [
+    "Same data aur same settings se 100 ped banaoge toh lagbhag ek hi ped 100 baar milega. Isliye har ped ko thoda alag data dete hain. Is tareeke ka naam bagging hai, yaani bootstrap aggregating: bootstrap matlab rows ka random sample, aggregating matlab jawab jodna.",
+    "Sample with replacement liya jaata hai: ek parchi nikaali, naam likha, parchi wapas daal di, phir agli nikaali. Isliye ek row ek hi sample mein do-teen baar aa sakti hai, aur koi row chhoot bhi sakti hai.",
+    {
+     "example": "10 students hain, 10 baar parchi nikaalo.\nKisi ek student ka ek baar mein na aana = 9/10\nDason baar na aana = 0.9^10 = 0.35\n\nYaani har ped se lagbhag 35% students chhoot jaate hain.\nBade data mein yeh hissa 37% ke paas rehta hai."
+    },
+    "Jo rows kisi ped ne nahi dekhi, unhe out-of-bag (OOB) kehte hain. Us ped ke liye woh muft ka test data hain. Har row par sirf un pedon se poochho jinhone woh row nahi dekhi, toh bina alag validation set ke score ka andaza mil jaata hai."
+   ]
+  },
+  {
+   "title": "Doosra random: har sawaal par thode features",
+   "blocks": [
+    "Sirf rows badalna kaafi nahi hota. Agar `hours` sabse tagda feature hai, toh zyadatar ped usi ko root par rakh denge aur ek jaise ban jaayenge. Isliye random forest har split par features ka ek naya random chhota hissa dikhata hai, aur ped usi mein se sabse achha chunta hai.",
+    {
+     "steps": [
+      "Train data se with replacement ek sample nikaalo.",
+      "Us par ek ped ugao. Har split par kuch random features lo aur unhi mein se sabse achha sawaal chuno.",
+      "Ped ko aam taur par gehra badhne do.",
+      "Kadam 1 se 3 ko `n_estimators` baar karo. Ped ek doosre par tike nahi hain, isliye ek saath ban sakte hain.",
+      "Naya data aaye toh sab pedon se poochho. Group ke liye vote lo, number ke liye average."
+     ]
+    },
+    "scikit-learn classification mein haath nahi ginta. Woh har ped ke chance (probability) ka average leta hai aur sabse bade average wala group batata hai. Ise soft vote kehte hain. Pedon ke patte pure hon toh dono tareeke ek hi jawab dete hain."
+   ]
+  },
+  {
+   "title": "Vote se fayda kitna: hisaab",
+   "blocks": [
+    "Maano har ped 70% baar sahi hai, aur sabki galtiyan ek doosre se bilkul alag hain. Tab zyada pedon ka vote kitni baar sahi hoga?",
+    {
+     "table": {
+      "headers": [
+       "ped",
+       "vote sahi hone ka chance"
+      ],
+      "rows": [
+       [
+        "1",
+        "70%"
+       ],
+       [
+        "5",
+        "84%"
+       ],
+       [
+        "11",
+        "92%"
+       ]
+      ]
+     }
+    },
+    "Asli pedon ki galtiyan itni alag nahi hoti, kyunki sab ek hi data se nikle hain. Isliye asli fayda isse kam hota hai. Average ka variance is formula se dikhta hai:",
+    {
+     "formula": "variance = r*s2 + (1 - r)*s2 / B",
+     "where": [
+      [
+       "s2",
+       "ek ped ka variance"
+      ],
+      [
+       "r",
+       "do pedon ka aapas mein correlation, 0 se 1"
+      ],
+      [
+       "B",
+       "kitne ped"
+      ]
+     ]
+    },
+    {
+     "example": "s2 = 1, B = 100\nr = 0.5 -> 0.5 + 0.5/100 = 0.505\nr = 0.2 -> 0.2 + 0.8/100 = 0.208\n\nPed 100 hi hain, par kam milte-julte ped kahin zyada fayda dete hain."
+    },
+    "Isse do baatein samajh aati hain. Ped badhane se doosra hissa chhota hota hai, par pehla nahi. Aur random features isliye zaroori hain kyunki woh `r` ko ghatate hain."
+   ]
+  },
+  {
+   "title": "Code aur har setting ka kaam",
+   "blocks": [
+    {
+     "code": "from sklearn.datasets import load_iris\nfrom sklearn.ensemble import RandomForestClassifier\n\nX, y = load_iris(return_X_y=True)\nforest = RandomForestClassifier(\n    n_estimators=200,      # kitne ped\n    max_features=\"sqrt\",   # har split par kitne features\n    min_samples_leaf=1,    # patta kitna chhota ho sakta hai\n    oob_score=True,        # chhooti rows par score\n    random_state=0)\nforest.fit(X, y)\nprint(round(forest.oob_score_, 2))\nprint(forest.feature_importances_.round(2))"
+    },
+    {
+     "points": [
+      "`n_estimators`: zyada ped se nateeja tik jaata hai. Ek had ke baad score wahi rehta hai, sirf time badhta hai.",
+      "`max_features`: `\"sqrt\"` matlab 16 features mein se har split par 4. Kam rakho toh ped zyada alag bante hain, par har ped thoda kamzor. `RandomForestRegressor` default mein saare features dekhta hai, toh wahan ise khud kam karke aazmao.",
+      "`max_depth` aur `min_samples_leaf`: pedon ko chhota rakhne ke liye, jab data mein shor zyada ho.",
+      "`bootstrap=True`: rows with replacement. `max_samples` se sample ka size badal sakte ho.",
+      "`n_jobs=-1`: computer ke saare cores lagao."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kaun sa feature kaam ka tha",
+   "blocks": [
+    "`feature_importances_` batata hai ki har feature ne sab pedon mein milakar mila-julapan kitna ghataya. Sabka jod 1 hota hai. Lesson mein hours 0.59, attendance 0.22 aur sleep 0.19 nikla tha.",
+    "Ise sambhal kar padho. Jin columns mein bahut saari alag values hoti hain, jaise ID ya phone number, unka number bina wajah bada aa sakta hai. Do features ek hi baat kehte hon, toh importance dono mein bant jaati hai. Aur importance wajah nahi batati, sirf itna ki model ne kis par bharosa kiya. Pakka dekhna ho toh test data par `permutation_importance` nikaalo: ek column ko mila do aur dekho score kitna gira."
+   ]
+  },
+  {
+   "title": "Kab lagao, kab nahi",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "",
+       "Ek ped",
+       "Random forest"
+      ],
+      "rows": [
+       [
+        "variance",
+        "zyada",
+        "kam"
+       ],
+       [
+        "faisla padhna",
+        "aasaan",
+        "mushkil"
+       ],
+       [
+        "time aur memory",
+        "kam",
+        "zyada"
+       ],
+       [
+        "scaling",
+        "nahi chahiye",
+        "nahi chahiye"
+       ]
+      ]
+     }
+    },
+    "Table wale data par random forest bahut achhi pehli koshish hai: kam tuning mein theek chal jaata hai. Par yeh har baar nahi jeet-ta. Lesson ke 18 test students par ek ped 0.78 aur forest 0.83 laaya, yaani sirf ek student ka farq. Poore 60 par 5-fold cross-validation karo toh 0.77 aur 0.78 milta hai, lagbhag barabar.",
+    "Rishta seedhi line jaisa ho toh linear model kam mehnat mein barabar ya behtar ho sakta hai. Regression mein forest bhi train data ki values ke bahar ka andaza nahi deta, kyunki average kabhi sabse badi value se aage nahi jaata."
+   ]
+  },
+  {
+   "title": "Galti aur interview",
+   "blocks": [
+    {
+     "mistake": "Yeh sochna ki zyada ped lagane se forest ratne lagega. Pedon ki ginti badhane se aam taur par overfitting nahi badhti, bas score tik jaata hai. Ratna rokna ho toh pedon ko chhota karo, ginti ko nahi."
+    },
+    {
+     "asked": [
+      "How is random forest different from plain bagging of trees?",
+      "Dono mein har ped bootstrap sample par banta hai aur jawab vote ya average se aata hai. Random forest mein ek kadam aur hai: har split par features ka random subset hi dekha jaata hai. Isse tagda feature har ped ke root par nahi baith-ta aur pedon ka correlation ghat-ta hai. Correlation kam ho toh averaging se variance zyada ghat-ta hai."
+     ]
+    },
+    {
+     "asked": [
+      "What is the out-of-bag score?",
+      "Bootstrap sample mein lagbhag 37% rows nahi aati. Har row ke liye sirf un pedon ka vote lete hain jinhone woh row train mein nahi dekhi. Isse nikla score OOB score hai. Yeh unseen data par score ka achha andaza deta hai aur alag validation set nahi lagta. `oob_score=True` se milta hai."
+     ]
+    },
+    {
+     "asked": [
+      "Does random forest reduce bias or variance?",
+      "Mainly variance. Gehre ped low bias aur high variance wale hote hain, aur unka average variance ghatata hai. Bias lagbhag ek ped jitna hi rehta hai. Bias ghatana ho, yaani model underfit kar raha ho, toh boosting behtar raasta hai."
+     ]
+    }
+   ]
+  }
+ ]
+}

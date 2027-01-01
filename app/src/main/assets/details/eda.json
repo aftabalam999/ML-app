@@ -1,0 +1,214 @@
+{
+ "parts": [
+  {
+   "title": "Model se pehle dekhna kyun?",
+   "blocks": [
+    "EDA ka full form hai Exploratory Data Analysis, yaani data ko chhaan kar samajhna. Kiraye ka ghar lene se pehle tum nal khol kar dekhte ho, padosi se poochhte ho. EDA data ke saath wahi kaam hai: model banane ya kuch badalne se pehle dekho ki haath mein kya hai.",
+    "Iske teen fayde hain. Galtiyan pakad mein aati hain, jaise 0 sq ft ka ghar. Pata chalta hai ki safai mein kya karna hai. Aur samajh aata hai ki label kis cheez se judta hai, jisse achhe features ka idea milta hai. Jo data dekha hi nahi, usko saaf karna andhere mein jhaadu lagana hai.",
+    "Is lesson mein 16 kiraye ke gharon ka namoona data hai, jo humne banaya hai. Columns hain: ilaaka, size, kamre, umar (ghar kitne saal purana) aur kiraya. Label kiraya hai."
+   ]
+  },
+  {
+   "title": "Kadam 1: naap aur type",
+   "blocks": [
+    "Yahan hum pandas use karte hain. Pandas table ka kaam karne wali library hai, aur uski table ko DataFrame kehte hain. `df` bas us table ka naam hai.",
+    {
+     "code": "import pandas as pd\n\ndf = pd.read_csv(\"kiraya.csv\")   # file se table\nprint(df.shape)         # (16, 6): rows, columns\nprint(df.head())        # pehli 5 rows\nprint(df.dtypes)        # har column ka type\nprint(df.isna().sum())  # har column mein kitne khaali"
+    },
+    "`shape` ke baad bracket nahi lagta, kyunki woh kaam nahi, ek jaankari hai. `head()` kaam karta hai, isliye bracket lagta hai. `isna()` har khaane mein poochhta hai ki khaali hai kya, aur `sum()` un haan ko ginta hai.",
+    "Type dhyaan se padho. `int64` poora number, `float64` point wala number, `str` text (purane pandas mein `object` likha aata hai). Hamare data mein umar `str` nikli, jabki number honi chahiye thi. Ek row mein \"naya\" likha tha aur ek hi text ne poore column ko text bana diya. Kamre `float64` isliye hai ki usme ek jagah khaali hai."
+   ]
+  },
+  {
+   "title": "Kadam 2: har column ka hisaab",
+   "blocks": [
+    "`df.describe()` har number wale column ki ginti, average aur failaav ek saath deta hai.",
+    {
+     "table": {
+      "headers": [
+       "",
+       "size",
+       "kiraya",
+       "Matlab"
+      ],
+      "rows": [
+       [
+        "count",
+        "16",
+        "16",
+        "kitni values hain"
+       ],
+       [
+        "mean",
+        "787.5",
+        "11562.5",
+        "average"
+       ],
+       [
+        "std",
+        "499.8",
+        "10104.2",
+        "failaav"
+       ],
+       [
+        "min",
+        "0",
+        "4500",
+        "sabse chhoti"
+       ],
+       [
+        "25%",
+        "587.5",
+        "7375",
+        "chauthai isse neeche"
+       ],
+       [
+        "50%",
+        "700",
+        "9000",
+        "median"
+       ],
+       [
+        "75%",
+        "900",
+        "11125",
+        "teen chauthai isse neeche"
+       ],
+       [
+        "max",
+        "2400",
+        "48000",
+        "sabse badi"
+       ]
+      ]
+     }
+    },
+    "Ab jaasoos bano. Size ka min 0 hai, jo ho nahi sakta. Yeh khaali value hai jo 0 pehan kar baithi hai. Kiraye ka max 48,000 hai jabki 75% ghar 11,125 se neeche hain. Dono jagah ruk kar row dekhni hai: `df[df[\"size\"] == 0]` sirf woh rows dikhata hai jinme size 0 hai.",
+    "Text columns ke liye `df[\"ilaaka\"].value_counts()` chalao, jo har naam ki ginti deta hai. Yahan Station 5 baar aur station 1 baar aaya: ek hi jagah, do spelling. `df[\"ilaaka\"].str.capitalize()` dono ko Station bana deta hai.",
+    {
+     "mistake": "`isna().sum()` mein 0 dekh kar maan lena ki data saaf hai. Woh sirf asli khaali jagah ginta hai. 0, -1, 999, \"naya\" ya alag spelling usko nahi dikhti. min, max aur value_counts bhi dekho."
+    }
+   ]
+  },
+  {
+   "title": "Kadam 3: values kaise phaili hain?",
+   "blocks": [
+    "Values ko barabar dabbon mein baant kar ginne se jo bars bante hain, usko histogram kehte hain. Isse data ki shakal dikhti hai. Hamare 15 ghar ka kiraya 15,000 tak hai, aur ek ghar 48,000 par akela khada hai.",
+    "Jab ek taraf lambi poonch ho toh data skewed hai. Poonch upar ki taraf ho toh right-skewed: kamai, keemat aur kharch aksar aise hote hain. Pehchaan: mean median se upar chala jaata hai. Yahan mean 11,562.5 aur median 9,000 hai. `df[\"kiraya\"].skew()` 3.5 deta hai; 0 ke paas ho toh dono taraf barabar.",
+    {
+     "example": "Kya 48,000 outlier hai?\nQ1 = 7375, Q3 = 11125\nIQR = 11125 - 7375 = 3750\nupar ki had = 11125 + 1.5 x 3750 = 16750\n48,000 had se bahut upar hai, toh haan.\n\nPar row dekho: 2400 sq ft, 5 kamre, 3 saal purana.\nBada naya ghar hai, kiraya sach lagta hai. Isko hatana nahi, yaad rakhna hai."
+    },
+    "Graph ke liye computer par seaborn library aam hai: `sns.histplot` histogram banata hai aur `sns.boxplot` outliers ko alag dot bana kar dikhata hai. Ginti wale chhote columns, jaise kamre, ke liye count ka bar chart behtar hai."
+   ]
+  },
+  {
+   "title": "Kadam 4: label se rishta",
+   "blocks": [
+    "Correlation (r) batata hai ki do number wale columns kitni seedhi line mein saath chalte hain. Yeh -1 se 1 ke beech hota hai. 1 ke paas: dono saath badhte hain. -1 ke paas: ek badhta hai toh doosra ghatta hai. 0 ke paas: seedhi line wala rishta nahi.",
+    {
+     "formula": "r = jod(dx * dy) / sqrt(jod(dx^2) * jod(dy^2))",
+     "where": [
+      [
+       "dx",
+       "x ki value minus x ka average"
+      ],
+      [
+       "dy",
+       "y ki value minus y ka average"
+      ],
+      [
+       "jod",
+       "sab rows ka total"
+      ]
+     ]
+    },
+    {
+     "example": "3 ghar. Size (sau sq ft): 5, 6, 7. Kiraya (hazaar): 6, 7, 9\naverage: 6 aur 7.33\ndx: -1, 0, 1\ndy: -1.33, -0.33, 1.67\ndx * dy ka jod = 1.33 + 0 + 1.67 = 3.00\ndx^2 ka jod = 2, dy^2 ka jod = 4.67\nr = 3.00 / sqrt(2 x 4.67) = 3.00 / 3.06 = 0.98"
+    },
+    "Ab asli table. Size aur kiraye ka r 0.87 aaya. 0 size wali row hatayi toh 0.94 ho gaya. Ek galat value ne rishta chhupa diya tha.",
+    {
+     "code": "saaf = df[df[\"size\"] > 0]    # 0 wali row hata kar\nprint(round(df[\"size\"].corr(df[\"kiraya\"]), 2))      # 0.87\nprint(round(saaf[\"size\"].corr(saaf[\"kiraya\"]), 2))  # 0.94"
+    },
+    {
+     "mistake": "r = 0.3 ko \"30% rishta\" kehna. r koi percent nahi hai, aur sirf seedhi line wala rishta naapta hai. Kam r dekh kar column turant mat hatao, rishta mudi hui line ka ho sakta hai. Aur r zyada ho toh bhi yeh saboot nahi ki ek cheez doosri ki wajah hai."
+    }
+   ]
+  },
+  {
+   "title": "Kadam 5: group bana kar dekho",
+   "blocks": [
+    "Ilaaka text hai, uska correlation nahi nikalta. Wahan group banate hain. `groupby(\"ilaaka\")` rows ko ilaake ke hisaab se alag karta hai, phir har group ka hisaab nikalta hai.",
+    {
+     "code": "saaf = saaf.assign(ilaaka=saaf[\"ilaaka\"].str.capitalize())\nprint(saaf.groupby(\"ilaaka\")[\"kiraya\"].median())\n# Bazaar 9500, Gaon 6500, Station 11500"
+    },
+    "Ab ek mazedaar baat. Bade 48,000 wale ghar ko bhi alag rakh kar dekho toh size aur kiraye ka r sirf 0.54 rehta hai, yaani rishta kamzor lagta hai. Par har ilaake ke andar alag se dekho toh Gaon mein 0.99, Bazaar mein 0.99 aur Station mein 0.96 hai!",
+    "Matlab size bahut kaam ka hai, bas har ilaake ka apna bhaav hai. Sab ko ek saath milane se yeh baat dab gayi thi. EDA ne model ke liye seedha ishaara de diya: size aur ilaaka dono chahiye.",
+    "Label group ho, jaise pass/fail, toh ulta dekho: har group mein features ka average ya median kitna alag hai. Saath mein `value_counts()` se dekho ki dono group kitne bade hain. 95% pass hon toh \"sab pass\" bolne wala model bhi 95% accuracy le aayega."
+   ]
+  },
+  {
+   "title": "Aakhir mein: likho aur aage badho",
+   "blocks": [
+    "EDA ka nateeja graph nahi, faisle hain. Har cheez ke saamne likho ki kya mila aur kya karoge.",
+    {
+     "table": {
+      "headers": [
+       "Kya mila",
+       "Kya karenge"
+      ],
+      "rows": [
+       [
+        "size mein 0",
+        "khaali maano, phir median se bharo"
+       ],
+       [
+        "umar mein \"naya\"",
+        "0 saal karo, number banao"
+       ],
+       [
+        "Station, station",
+        "ek spelling"
+       ],
+       [
+        "kamre 1 khaali",
+        "median se bharo"
+       ],
+       [
+        "48,000 ka kiraya",
+        "rakho, asli lagta hai"
+       ],
+       [
+        "har ilaake ka alag bhaav",
+        "ilaake ko one-hot karke feature banao"
+       ]
+      ]
+     }
+    },
+    "EDA aur safai aage-peeche chalte rehte hain: kuch dekha, theek kiya, phir dobara dekha. Ek savdhaani rakho. Shuru mein hi test rows alag kar do aur baareek dekhna sirf train par karo, warna test ke pattern tumhare faislon mein ghus jaayenge. Galat type jaisi cheezein poore data par dekhna theek hai."
+   ]
+  },
+  {
+   "title": "Interview mein kya poochhte hain",
+   "blocks": [
+    {
+     "asked": [
+      "What is EDA and why do you do it before modelling?",
+      "EDA yaani Exploratory Data Analysis mein hum data ka structure, quality aur patterns samajhte hain. Shape, data types, summary statistics, missing values, distributions, outliers aur target ke saath relationship dekhte hain. Isse cleaning aur feature engineering ke faisle nikalte hain. Bina EDA ke model chal toh jaayega, par galat data par seekh sakta hai aur hume pata bhi nahi chalega."
+     ]
+    },
+    {
+     "asked": [
+      "The mean of a column is much higher than its median. What does that tell you?",
+      "Aksar iska matlab data right-skewed hai ya upar ki taraf kuch bade outliers hain. Mean har value se hilta hai, median sirf beech ki position se. Aise mein typical value batane ke liye median behtar hai, aur missing values bhi median se bharna safe rehta hai. Zaroorat ho toh log transformation try karte hain. Pehle check karna chahiye ki badi values error toh nahi."
+     ]
+    },
+    {
+     "asked": [
+      "Two variables have a correlation of zero. Are they unrelated?",
+      "Zaroori nahi. Pearson correlation sirf linear relationship naapta hai. y = x squared jaisa U-shape rishta bahut strong hai, par x zero ke dono taraf barabar phaila ho toh correlation zero aata hai. Isliye scatter plot bhi dekhte hain. Aur correlation high ho tab bhi usse causation saabit nahi hota."
+     ]
+    }
+   ]
+  }
+ ]
+}

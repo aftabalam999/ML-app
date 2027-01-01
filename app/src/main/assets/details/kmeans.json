@@ -1,0 +1,183 @@
+{
+ "parts": [
+  {
+   "title": "K-Means kis kaam ka hai",
+   "blocks": [
+    "Tumhare paas 500 grahakon ki list hai aur har ek ke liye alag offer banana mumkin nahi. Agar woh 3 ya 4 ek jaise groups mein bant jaayein, toh har group ke liye ek offer kaafi hai. Yahi kaam clustering karti hai, aur K-Means uska sabse mashhoor tareeka hai.",
+    "Do columns hon toh groups aankh se dikh jaate hain. Teen columns mein mushkil hoti hai, aur 50 columns ka toh graph hi nahi bana sakte. Isliye aisa tareeka chahiye jo sirf doori ke hisaab se kaam kare.",
+    {
+     "points": [
+      "K: kitne group chahiye. Yeh tum batate ho.",
+      "Cluster: ek group, yaani aas-paas ke points ka jhund.",
+      "Centroid: group ka centre, yaani uske sab points ka average. Means matlab yahi average."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Do kadam, baar-baar",
+   "blocks": [
+    {
+     "steps": [
+      "K chuno, jaise 3.",
+      "K centre kahin rakho, jaise K asli points par hi.",
+      "Har point ki har centre se doori naapo aur usko sabse paas wale centre se jodo.",
+      "Har centre ko apne points ke average par le jao.",
+      "Kadam 3 aur 4 dohrao. Jab koi point group na badle, ruk jao."
+     ]
+    },
+    "Yeh kabhi na kabhi rukta zaroor hai. Kadam 3 mein har point paas wala centre chunta hai, toh total doori badh nahi sakti. Kadam 4 mein average woh jagah hai jahan se squared doori ka jod sabse kam hota hai, toh wahan bhi total badh nahi sakta. Har baar ghatne wali cheez ek din ruk hi jaati hai. Par jahan ruki, woh sabse achhi jagah ho, yeh zaroori nahi."
+   ]
+  },
+  {
+   "title": "Formula, ek-ek nishaan",
+   "blocks": [
+    {
+     "formula": "doori = sqrt((x1 - c1)^2 + (x2 - c2)^2)",
+     "where": [
+      [
+       "x1, x2",
+       "point ke do feature"
+      ],
+      [
+       "c1, c2",
+       "centre ke wahi do feature"
+      ]
+     ]
+    },
+    {
+     "formula": "naya centre = (group ke points ka jod) / n",
+     "where": [
+      [
+       "n",
+       "group mein kitne points"
+      ]
+     ]
+    },
+    {
+     "formula": "inertia = sum( doori(point, apna centre)^2 )",
+     "where": [
+      [
+       "inertia",
+       "kul bikhraav; ise WCSS bhi kehte hain"
+      ],
+      [
+       "sum",
+       "sab points par jod"
+      ]
+     ]
+    },
+    "Pehla formula wahi Euclidean doori hai jo scale se naapte hain. Zyada features hon toh usmein aur hisse judte jaate hain. Teesra formula K-Means ka asli target hai: poora khel inertia ko kam karne ka hai. Doori ka square lene se door wale points ka asar bahut bada ho jaata hai. Yeh baat aage outlier mein kaam aayegi."
+   ]
+  },
+  {
+   "title": "Haath se: 6 logon ki umar",
+   "blocks": [
+    {
+     "example": "Umar: 20, 25, 30, 60, 65, 70   K = 2\nShuru ke centre: 20 aur 25\n\nBaari 1: paas wale se judo\n{20} aur {25, 30, 60, 65, 70}\nNaye centre: 20 aur 250/5 = 50   inertia 1750\n\nBaari 2: 25 aur 30 ab 20 ke zyada paas hain\n{20, 25, 30} aur {60, 65, 70}\nNaye centre: 25 aur 65   inertia 100\n\nBaari 3: koi nahi hila. Kaam khatam."
+    },
+    "Dono shuru ke centre ek hi kone mein the, phir bhi do baari mein groups theek ho gaye. Inertia 100 aise aaya: har group mein doori 5, 0 aur 5 hai, toh 25 + 0 + 25 = 50, aur do group milakar 100."
+   ]
+  },
+  {
+   "title": "Code aur uske hisse",
+   "blocks": [
+    {
+     "code": "import numpy as np\nfrom sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.pipeline import make_pipeline\n\numar = np.array([[20], [25], [30], [60], [65], [70]])\nmodel = KMeans(n_clusters=2, n_init=10, random_state=0)\nmodel.fit(umar)\nprint(model.labels_)            # har row ka group\nprint(model.cluster_centers_)   # 25 aur 65, kisi bhi order mein\nprint(model.inertia_)           # 100.0\nprint(model.predict([[35]]))    # naya insaan kis group mein\n\n# kai alag naap wale columns hon toh pehle scale karo\npipe = make_pipeline(StandardScaler(), model)"
+    },
+    {
+     "points": [
+      "`n_clusters`: yahi K hai.",
+      "`n_init`: kitni alag shuruaat aazmani hain. Sabse kam inertia wali rakhi jaati hai.",
+      "`max_iter`: ek shuruaat mein zyada se zyada kitni baari, default 300.",
+      "`random_state`: isse har baar wahi nateeja milta hai."
+     ]
+    },
+    "Naya grahak aaye toh groups dobara banane ki zaroorat nahi. `predict` bas har centre se doori naapta hai. Lesson ke grahak (15 baar, kharcha 5) ki doori 1.3, 17.7 aur 12.1 hai, isliye woh roz aane walon mein gaya."
+   ]
+  },
+  {
+   "title": "Kab theek nahi chalta",
+   "blocks": [
+    {
+     "points": [
+      "K pehle se batana padta hai. Agla lesson isi par hai.",
+      "Outlier centre ko kheench leta hai. Umar 20, 25, 30, 35, 40 ka average 30 hai. Galti se 40 ki jagah 390 likh diya toh average 100 ho jaata hai.",
+      "Shuruaat kharab ho toh kharab groups mein atak sakta hai.",
+      "Yeh gol aur lagbhag barabar phaile jhund maan kar chalta hai. Chaand ya ghere jaise jhund ko beech se kaat deta hai.",
+      "Features ki naap alag ho toh badi naap wala column hi faisla karta hai."
+     ]
+    },
+    {
+     "table": {
+      "headers": [
+       "",
+       "K-Means",
+       "DBSCAN",
+       "Hierarchical"
+      ],
+      "rows": [
+       [
+        "K chahiye?",
+        "haan",
+        "nahi",
+        "baad mein chuno"
+       ],
+       [
+        "bada data",
+        "bahut tez",
+        "theek",
+        "dheema"
+       ],
+       [
+        "jhund ka aakaar",
+        "gol",
+        "koi bhi",
+        "linkage par tika hai"
+       ],
+       [
+        "akele points",
+        "kisi group mein daal deta hai",
+        "alag nikaalta hai",
+        "alag nahi batata"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "KNN se confuse mat hona",
+   "blocks": [
+    "Dono ke naam mein K hai aur dono doori naapte hain, par kaam alag hai. KNN supervised hai: usmein K matlab kitne padosiyon se poochna hai, aur labels pehle se hote hain. K-Means unsupervised hai: usmein K matlab kitne group banane hain, aur labels hote hi nahi.",
+    "Text wale columns (jaise sheher ka naam) par bhi K-Means seedha nahi chalta, kyunki Delhi aur Pune ka average kuch nahi hota. Uske liye K-Modes jaisa tareeka hai."
+   ]
+  },
+  {
+   "title": "Galti aur interview",
+   "blocks": [
+    {
+     "mistake": "Bina scaling ke K-Means chala dena. Kamaai hazaaron mein ho aur umar 20 se 60 mein, toh groups lagbhag sirf kamaai se banenge. Pehle `StandardScaler` lagao, aur centre padhne ke liye values ko wapas asli naap mein badlo."
+    },
+    {
+     "asked": [
+      "Explain the K-Means algorithm step by step.",
+      "Pehle K chunte hain aur K centroids initialise karte hain. Phir har point ko Euclidean distance se sabse paas ke centroid se jodte hain. Uske baad har centroid ko apne points ke mean par le jaate hain. Yeh dono steps tab tak chalte hain jab tak assignments badalna band na ho jaayein. Isse within-cluster sum of squares kam hota jaata hai, par global minimum ki guarantee nahi hai."
+     ]
+    },
+    {
+     "asked": [
+      "What are the limitations of K-Means?",
+      "K pehle se dena padta hai aur result initial centroids par tika hota hai. Mean use hone se outliers centroid ko kheench lete hain. Yeh spherical aur milte-julte size ke clusters maan kar chalta hai, isliye moon jaise shapes par galat kaat-ta hai. Feature scaling bhi zaroori hai. Inke ilaaj hain elbow ya silhouette, k-means++ aur `n_init`, outlier hatana, ya DBSCAN lena."
+     ]
+    },
+    {
+     "asked": [
+      "Is the K-Means result always the same?",
+      "Nahi. Alag initial centroids se alag local minimum mil sakta hai, aur cluster ke number bhi badal sakte hain. Isliye `n_init` se kai baar chala kar sabse kam inertia wala rakhte hain. `random_state` fix karne se wahi result dobara milta hai."
+     ]
+    }
+   ]
+  }
+ ]
+}

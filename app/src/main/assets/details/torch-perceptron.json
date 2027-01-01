@@ -1,0 +1,180 @@
+{
+ "parts": [
+  {
+   "title": "Perceptron: sabse chhota network",
+   "blocks": [
+    "1958 mein Frank Rosenblatt ne perceptron banaya. Yeh ek hi neuron hai: inputs ko weights se tolta hai, jodta hai, aur total 0 se upar ho toh 1, warna 0 bolta hai. Aaj ke bade network isi tukde ko hazaaron baar jodkar bante hain, isliye pehle isko theek se samajhna zaroori hai.",
+    {
+     "formula": "z = x1*w1 + x2*w2 + b\njawab = 1 agar z > 0, warna 0",
+     "where": [
+      [
+       "w1, w2",
+       "har input kitna zaroori"
+      ],
+      [
+       "b",
+       "bias: faisla kitni aasaani se haan hoga"
+      ],
+      [
+       "z",
+       "total"
+      ],
+      [
+       "0 par badalna",
+       "step function: seedha switch"
+      ]
+     ]
+    },
+    {
+     "example": "Chai tabhi banegi jab doodh aur patti dono hon. Weights 1 aur 1, bias -1.5.\nDono hain: 1 + 1 - 1.5 = 0.5, jawab 1.\nSirf doodh: 1 + 0 - 1.5 = -0.5, jawab 0.\nBias na hota toh sirf doodh hone par bhi total 1 aata, aur jawab galat ho jaata."
+    }
+   ]
+  },
+  {
+   "title": "Perceptron kaise seekhta hai",
+   "blocks": [
+    "Step function ki dhalaan har jagah 0 hai, toh gradient descent ko koi ishaara nahi milta. Isliye purane perceptron ka apna niyam hai: jawab sahi ho toh kuch mat badlo, galat ho toh weights ko sahi jawab ki taraf khiskao.",
+    {
+     "formula": "w = w + (sahi - jawab) * x\nb = b + (sahi - jawab)",
+     "where": [
+      [
+       "sahi - jawab",
+       "0, +1 ya -1"
+      ],
+      [
+       "x",
+       "jo input on tha, usi ka weight badlega"
+      ]
+     ]
+    },
+    "Is niyam se AND 6 chakkar mein seekha gaya: aakhri numbers w = (2, 1) aur b = -2. OR 4 chakkar mein ho gaya. Jahan ek seedhi line se kaam ban sakta ho, wahan yeh niyam hamesha kahin na kahin sahi line tak pahunch jaata hai."
+   ]
+  },
+  {
+   "title": "Jahan perceptron haar jaata hai",
+   "blocks": [
+    "Seedhiyon ki light socho, jiske do switch hain. Dono switch ek jaise hon toh light band, alag hon toh on. Ise XOR kehte hain. Perceptron sirf ek seedhi line kheenchta hai, aur yahan on wale dono dots aamne-saamne ke konon mein hain.",
+    {
+     "steps": [
+      "Dono switch 0: jawab 0 chahiye, toh b 0 ya usse kam.",
+      "Sirf ek switch 1: jawab 1 chahiye, toh w1 + b aur w2 + b dono 0 se zyada.",
+      "Dono ko jodo: w1 + w2 + 2b bhi 0 se zyada. b plus nahi hai, toh w1 + w2 + b bhi 0 se zyada hi hoga.",
+      "Par dono switch 1 hone par w1 + w2 + b ko 0 ya kam hona tha. Yeh ek saath ho hi nahi sakta."
+     ]
+    },
+    "Ilaaj hai beech mein do neurons aur. Ek OR sunta hai, doosra AND, aur output kehta hai: OR haan ho aur AND naa, tab on. Beech ki isi layer ko hidden layer kehte hain, aur aise network ko ANN, yaani artificial neural network."
+   ]
+  },
+  {
+   "title": "Forward pass haath se",
+   "blocks": [
+    "Ab ek chhota network lete hain: 2 inputs, 2 hidden neurons, 1 output. Step ki jagah sigmoid lagate hain, kyunki uski har jagah thodi dhalaan hoti hai, aur seekhne ke liye wahi chahiye. Saare bias abhi 0 hain.",
+    {
+     "example": "x1 = 1, x2 = 2, sahi jawab y = 1\nh1 ke weights 0.5 aur 0.25: z1 = 0.5 + 0.5 = 1.0, h1 = sigmoid(1.0) = 0.7311\nh2 ke weights -1 aur 0.5: z2 = -1 + 1 = 0, h2 = sigmoid(0) = 0.5\nOutput ke weights 1 aur -1: z = 0.7311 - 0.5 = 0.2311\np = sigmoid(0.2311) = 0.5575"
+    },
+    {
+     "formula": "loss = -[ y*ln(p) + (1 - y)*ln(1 - p) ]",
+     "where": [
+      [
+       "y",
+       "sahi jawab, 0 ya 1"
+      ],
+      [
+       "p",
+       "network ka jawab, 0 se 1"
+      ],
+      [
+       "ln",
+       "natural log"
+      ]
+     ]
+    },
+    "Yeh binary cross-entropy hai, wahi log loss jo logistic regression mein tha. Yahan y = 1 hai, toh sirf pehla hissa bachta hai: loss = -ln(0.5575) = 0.5843. p jitna 1 ke paas jaayega, loss utna 0 ke paas."
+   ]
+  },
+  {
+   "title": "Backpropagation haath se",
+   "blocks": [
+    "Ab sawaal hai ki kaunsa weight kitna zimmedaar hai. Weight seedha loss ko nahi chhoota: weight se z1 badalta hai, z1 se h1, h1 se z, aur z se loss. Is raaste ki har dhalaan ko guna kar do, toh weight ka poora asar mil jaata hai. Yahi chain rule hai.",
+    {
+     "formula": "dL/dw = dL/dz * dz/dh1 * dh1/dz1 * dz1/dw",
+     "where": [
+      [
+       "dL/dz",
+       "output ki galti. Sigmoid aur log loss saath hon toh bas p - y"
+      ],
+      [
+       "dz/dh1",
+       "h1 ka weight output tak, yahan 1"
+      ],
+      [
+       "dh1/dz1",
+       "sigmoid ki dhalaan: h1*(1 - h1)"
+      ],
+      [
+       "dz1/dw",
+       "us weight ka apna input"
+      ]
+     ]
+    },
+    {
+     "example": "Output par: p - y = 0.5575 - 1 = -0.4425\nh1 → output ka gradient: -0.4425 x 0.7311 = -0.3235\nh2 → output ka gradient: -0.4425 x 0.5 = -0.2212\n\nh1 tak pahunchi galti: -0.4425 x 1 x 0.7311 x 0.2689 = -0.0870\nx1 → h1: -0.0870 x 1 = -0.0870\nx2 → h1: -0.0870 x 2 = -0.1740\n\nh2 tak pahunchi galti: -0.4425 x (-1) x 0.5 x 0.5 = 0.1106\nx1 → h2: 0.1106, x2 → h2: 0.2212"
+    },
+    "Dekho ki output ki galti -0.4425 ek hi baar nikaali aur sab jagah kaam aayi. Isi wajah se peeche se chalte hain: har layer apne aage wali layer ka hisaab dobara use karti hai, aur lakhon weights ke gradient bhi ek hi baar mein mil jaate hain."
+   ]
+  },
+  {
+   "title": "Ek kadam, aur asar",
+   "blocks": [
+    {
+     "formula": "naya w = purana w - lr * gradient",
+     "where": [
+      [
+       "lr",
+       "learning rate, kadam kitna bada. Yahan 0.5"
+      ]
+     ]
+    },
+    {
+     "example": "x1 → h1: 0.5 - 0.5 x (-0.0870) = 0.5435\nh1 → output: 1 - 0.5 x (-0.3235) = 1.1617\nx1 → h2: -1 - 0.5 x 0.1106 = -1.0553\nBaaki weights aur bias bhi aise hi badle.\nDobara forward: p 0.5575 se 0.6802, loss 0.5843 se 0.3853."
+    },
+    "Ek hi kadam mein jawab 1 ke kaafi paas aa gaya. Asli training mein yahi forward, backward aur kadam hazaaron baar chalta hai, aur har baar alag examples ke saath."
+   ]
+  },
+  {
+   "title": "Wahi numbers torch se",
+   "blocks": [
+    {
+     "code": "import torch\n\nx = torch.tensor([1.0, 2.0])\nW = torch.tensor([[0.5, 0.25], [-1.0, 0.5]],\n                 requires_grad=True)   # row 0: h1\nv = torch.tensor([1.0, -1.0], requires_grad=True)\n\nh = torch.sigmoid(W @ x)         # hidden layer\np = torch.sigmoid(v @ h)         # jawab\nloss = -torch.log(p)             # y = 1 ke liye\nloss.backward()                  # poora peeche ka hisaab\n\nprint(W.grad)   # -0.0870 -0.1740 / 0.1106 0.2212\nprint(v.grad)   # -0.3235 -0.2212"
+    },
+    "`W @ x` dono hidden neurons ka total ek saath nikaal deta hai. `backward()` ne wahi kiya jo humne kaagaz par kiya. Bias yahan chhod diye hain, kyunki woh 0 the; lesson ke Chalao mein woh bhi hain.",
+    {
+     "mistake": "Yeh sochna ki backpropagation weights badalti hai. Woh sirf gradients nikaalti hai. Weights optimizer ka kadam badalta hai, aur saare gradients pehle nikal jaate hain, phir sab weights ek saath badalte hain."
+    }
+   ]
+  },
+  {
+   "title": "Interview ke sawaal",
+   "blocks": [
+    {
+     "asked": [
+      "What is a perceptron and what is its main limitation?",
+      "Perceptron ek single neuron hai jo inputs ka weighted sum aur bias nikaalkar step function lagata hai, toh output 0 ya 1 aata hai. Uski decision boundary hamesha linear hoti hai, isliye woh XOR jaisa data alag nahi kar sakta. Hidden layer aur non-linear activation jodne se yeh limitation door hoti hai."
+     ]
+    },
+    {
+     "asked": [
+      "Explain forward propagation and backpropagation.",
+      "Forward propagation mein input layer by layer aage jaata hai: weighted sum, bias, activation, aur aakhir mein prediction aur loss. Backpropagation loss se shuru hokar chain rule se har weight ka gradient nikaalti hai, output layer se pehli layer tak. Phir optimizer weight = weight - learning rate x gradient se update karta hai. Backpropagation gradient nikaalti hai, gradient descent unse weights badalta hai."
+     ]
+    },
+    {
+     "asked": [
+      "Why can't we train a step-function perceptron with gradient descent?",
+      "Step function ka derivative har jagah 0 hai, aur 0 par defined nahi hai. Chain rule mein 0 se guna hote hi saare gradients 0 ho jaate hain, toh weights hilte hi nahi. Isliye purana perceptron apna alag learning rule use karta hai, aur aaj ke networks sigmoid ya ReLU jaise activation lete hain jinki dhalaan kaam aati hai."
+     ]
+    }
+   ]
+  }
+ ]
+}

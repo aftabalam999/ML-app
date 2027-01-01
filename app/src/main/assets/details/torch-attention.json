@@ -1,0 +1,164 @@
+{
+ "parts": [
+  {
+   "title": "RNN hata do, dhyaan rakho",
+   "blocks": [
+    "Encoder-decoder mein attention ek madadgaar tha, asli kaam RNN hi karta tha. Aur RNN ki ek purani dikkat bani rahi: shabd 10 tak pahunchne ke liye pehle 9 shabd padhne hi padte hain. GPU hazaaron hisaab ek saath kar sakta hai, par yahan khaali baitha rehta hai.",
+    "2017 mein \"Attention Is All You Need\" paper ne poochha: RNN chahiye hi kyun? Har shabd ko seedhe har doosre shabd se jod do. Isi se Transformer bana, jo aaj ke lagbhag saare bade language models ki neev hai."
+   ]
+  },
+  {
+   "title": "Self-attention: line khud ko dekhti hai",
+   "blocks": [
+    "Pehle decoder encoder ko dekhta tha. Self-attention mein ek hi line ke shabd ek doosre ko dekhte hain. \"Meena ne Farah ko chhaata diya kyunki woh bheeg rahi thi\" mein \"woh\" Farah hai. Yeh samajhne ke liye \"woh\" ko \"Farah\" aur \"bheeg\" dono par dhyaan dena padega.",
+    "Embedding mein \"sona\" ka ek hi vector hota hai, chahe neend ki baat ho ya gehne ki. Self-attention ke baad har shabd ke vector mein pados ki baat mil jaati hai. \"Sona mehnga hai\" wala sona ab \"sona chahiye, neend aa rahi hai\" wale se alag dikhta hai. Ise contextual embedding kehte hain."
+   ]
+  },
+  {
+   "title": "Query, Key, Value",
+   "blocks": [
+    "Library mein tum ek sawaal lekar jaate ho. Har kitaab ki chippi se sawaal milate ho, aur jo mile uske andar ka maal padhte ho. Yahan har shabd ke teen roop hote hain.",
+    {
+     "points": [
+      "Query (Q): main kya dhoondh raha hoon?",
+      "Key (K): mere paas kya hai, taaki doosre mujhe dhoondh sakein.",
+      "Value (V): agar main chuna gaya toh yeh jaankari dunga."
+     ]
+    },
+    "Teeno roop usi embedding se bante hain, teen alag matrix W_Q, W_K aur W_V se guna karke. Training inhi matrix ko seekhti hai. Alag roop isliye chahiye ki \"main kya dhoondh raha hoon\" aur \"mere paas kya hai\" do alag baatein hain. Verb karne wale ko dhoondhta hai, par khud karne wala nahi hai."
+   ]
+  },
+  {
+   "title": "Chaar kadam aur formula",
+   "blocks": [
+    {
+     "steps": [
+      "Score: har Query ka har Key se dot product. Jode guna karo aur jod do. Zyada milaan, bada score.",
+      "Scale: har score ko √d se bhaag do, jahan d Key ki lambai hai.",
+      "Softmax: har row ke scores ko dhyaan banao. Sab plus, jod 1.",
+      "Milaan: dhyaan ke hisaab se saari Values jod do. Yahi shabd ka naya vector hai."
+     ]
+    },
+    {
+     "formula": "Attention(Q, K, V) = softmax( Q K^T / √d ) V",
+     "where": [
+      [
+       "Q K^T",
+       "table: row poochhne wala, column jise dekha"
+      ],
+      [
+       "√d",
+       "bade score ko sambhaalne ke liye"
+      ],
+      [
+       "softmax",
+       "har row ka jod 1"
+      ],
+      [
+       "V",
+       "jo jaankari aage jaati hai"
+      ]
+     ]
+    },
+    "√d kyun? Vector lamba ho toh dot product mein zyada guna judte hain, aur score bade ho jaate hain. Bade score par softmax lagbhag poora dhyaan ek hi shabd ko de deta hai. Wahan gradient lagbhag 0 hota hai aur seekhna ruk jaata hai."
+   ]
+  },
+  {
+   "title": "Haath se: lesson wala example",
+   "blocks": [
+    "Do shabd, Q = K = [[1, 0], [0, 1]], aur V = [[10, 0], [0, 20]]. Yahan d = 2, toh √d = 1.414.",
+    {
+     "example": "Shabd 1 ke score: [1, 0]\n√2 se bhaag: [0.71, 0]\ne^score: 2.03 aur 1.00, jod 3.03\nDhyaan: 0.67 aur 0.33\n\nNaya vector = 0.67 x [10, 0] + 0.33 x [0, 20]\n            = [6.7, 6.6]"
+    },
+    "Shabd 1 ki apni Value [10, 0] thi. Ab usme shabd 2 ki baat bhi aa gayi. Aakhri kadam dot product nahi hai: poore vector ko ek number se guna karke jodte hain.",
+    {
+     "code": "import torch\nimport torch.nn.functional as F\nQ = K = torch.tensor([[1., 0.], [0., 1.]])\nV = torch.tensor([[10., 0.], [0., 20.]])\ndhyaan = F.softmax(Q @ K.T / K.shape[-1] ** 0.5, dim=-1)\nprint(dhyaan @ V)        # [[6.7, 6.6], [3.3, 13.4]]"
+    }
+   ]
+  },
+  {
+   "title": "Multi-head aur position",
+   "blocks": [
+    "Ek line mein kai rishte hote hain: kaun kiska hai, kab hua, kis cheez ki baat hai. Ek hi dhyaan sab nahi pakad sakta. Isliye kai heads saath chalte hain, har ek ke apne W_Q, W_K, W_V. Ant mein sab jodkar ek aur matrix W_O se guzaarte hain. Kaunsa head kya dekhega, yeh koi likh kar nahi deta, training se aata hai.",
+    {
+     "example": "Model 512 ka, heads 8: har head 512 / 8 = 64 numbers par\n8 heads x 64 = 512, toh bahar bhi 512"
+    },
+    "Sab shabd ek saath padhne ka ek nuksaan bhi hai: order kho jaata hai. \"Kutte ne billi ko bhagaya\" aur \"billi ne kutte ko bhagaya\" ek jaise lagenge. Isliye embedding mein har jagah ka apna nishaan jodte hain, jise positional encoding kehte hain.",
+    {
+     "code": "import torch.nn as nn\nblock = nn.TransformerEncoderLayer(d_model=16, nhead=4,\n            dim_feedforward=32, batch_first=True)\nx = torch.randn(2, 6, 16)      # 2 line, 6 shabd\nprint(block(x).shape)          # shape wahi rehti hai"
+    },
+    {
+     "points": [
+      "`d_model`: har shabd kitne numbers ka. Yeh `nhead` se poora bhaag hona chahiye.",
+      "`dim_feedforward`: andar ki Linear layer kitni chaudi.",
+      "`batch_first=True`: shape (batch, line, size)."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kab use karo, aur kharcha",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "Baat",
+       "RNN, LSTM",
+       "Attention"
+      ],
+      "rows": [
+       [
+        "Training",
+        "ek-ek shabd",
+        "sab ek saath"
+       ],
+       [
+        "Door ka shabd",
+        "kai kadam door",
+        "seedha ek kadam"
+       ],
+       [
+        "Hisaab",
+        "line ke saath seedha",
+        "line ka square"
+       ]
+      ]
+     }
+    },
+    {
+     "example": "100 shabd ki line: 100 x 100 = 10,000 score\n1,000 shabd ki line: 1000 x 1000 = 10,00,000 score\nLine 10 guna, hisaab 100 guna."
+    },
+    "Bahut kam data ho toh Transformer shuru se train karna aksar bekaar jaata hai. Pehle se trained model lo, ya chhota LSTM aazmao.",
+    {
+     "mistake": "Attention ke weights ko model ke parameters samajhna. Parameters W_Q, W_K, W_V aur W_O hain. Dhyaan ke numbers har nayi line par naye bante hain."
+    },
+    {
+     "mistake": "Softmax galat taraf lagana. `dim=-1` chahiye, taaki har row (ek Query) ka jod 1 ho. `dim=0` par columns ka jod 1 hoga aur matlab badal jaayega."
+    }
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "What are Query, Key and Value in self-attention?",
+      "Har token ke embedding se teen vectors bante hain, learned matrices W_Q, W_K aur W_V se. Query batati hai ki token kya dhoondh raha hai, Key batati hai ki token ke paas kya hai. Query aur Keys ke dot product se attention weights bante hain. Un weights se Values ka weighted sum token ka naya contextual representation hai."
+     ]
+    },
+    {
+     "asked": [
+      "Why do we divide by the square root of d_k?",
+      "d_k badhne par dot product ki variance bhi badhti hai, toh scores bade ho jaate hain. Bade scores par softmax saturate ho jaata hai: ek weight 1 ke paas, baaki 0 ke paas. Us region mein gradients bahut chhote hote hain aur training dheemi padti hai. sqrt(d_k) se divide karne par scores ka scale lagbhag same rehta hai."
+     ]
+    },
+    {
+     "asked": [
+      "Why do we use multi-head attention instead of a single head?",
+      "Ek head har token ke liye ek hi attention pattern banata hai. Alag heads alag projections mein kaam karte hain, isliye alag tarah ke relations pakad sakte hain. Unke outputs concatenate hokar W_O se project hote hain. Har head ka dimension d_model / heads hota hai, isliye kul computation ek bade head ke lagbhag barabar hi rehta hai."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,542 @@
+{
+  "id": 130,
+  "title": "Data ko pehle dekho: EDA",
+  "files": {
+    "kiraya.csv": "ghar,ilaaka,size,kamre,umar,kiraya\n1,Station,450,1,12,7000\n2,Gaon,600,2,20,5500\n3,Station,700,2,8,10500\n4,Bazaar,550,1,15,8000\n5,Gaon,900,3,25,7500\n6,Bazaar,800,2,10,11000\n7,station,650,2,naya,11500\n8,Station,0,2,5,10000\n9,Gaon,500,1,18,4500\n10,Bazaar,1000,3,6,14500\n11,Station,900,3,9,14000\n12,Gaon,750,,22,6500\n13,Bazaar,600,2,14,8500\n14,Station,2400,5,3,48000\n15,Gaon,1100,3,30,8500\n16,Bazaar,700,2,11,9500\n",
+    "doosra_sheher.csv": "ghar,size,kiraya\n1,500,6000\n2,650,7000\n3,0,12000\n4,800,9500\n5,900,9000\n6,1000,12500\n7,1200,13000\n8,1400,16500\n"
+  },
+  "cards": [
+    {
+      "title": "Kiraye ka ghar bina dekhe loge?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "home",
+              "question"
+            ],
+            "join": "",
+            "text": "Broker: ghar badhiya hai, paise do"
+          },
+          {
+            "icons": [
+              "eye",
+              "home"
+            ],
+            "join": "arrow",
+            "text": "Tum pehle andar jaakar dekhte ho"
+          },
+          {
+            "icons": [
+              "search",
+              "warning"
+            ],
+            "join": "",
+            "text": "Nal tapakta hai, khidki tooti hai"
+          },
+          {
+            "icons": [
+              "yes"
+            ],
+            "join": "",
+            "text": "Ab pata hai kya theek karna hai"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Data ke saath bhi yahi karo. Is kaam ka naam hai EDA: Exploratory Data Analysis."
+    },
+    {
+      "title": "Model se pehle 6 sawaal",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "table"
+            ],
+            "join": "",
+            "text": "Kitni rows, kitne columns?"
+          },
+          {
+            "icons": [
+              "text",
+              "number"
+            ],
+            "join": "",
+            "text": "Number hai ya text?"
+          },
+          {
+            "icons": [
+              "empty"
+            ],
+            "join": "",
+            "text": "Kahan khaali hai?"
+          },
+          {
+            "icons": [
+              "bars"
+            ],
+            "join": "",
+            "text": "Values kaise phaili hain?"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Kya ajeeb hai?"
+          },
+          {
+            "icons": [
+              "target"
+            ],
+            "join": "",
+            "text": "Label kis cheez se judta hai?"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Hamara data: 16 kiraye ke ghar",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "ilaaka",
+          "size",
+          "kamre",
+          "umar",
+          "kiraya"
+        ],
+        "rows": [
+          [
+            "Station",
+            "450",
+            "1",
+            "12",
+            "7000"
+          ],
+          [
+            "Gaon",
+            "600",
+            "2",
+            "20",
+            "5500"
+          ],
+          [
+            "Station",
+            "700",
+            "2",
+            "8",
+            "10500"
+          ],
+          [
+            "Bazaar",
+            "550",
+            "1",
+            "15",
+            "8000"
+          ]
+        ],
+        "mark": 4
+      },
+      "caption": "Pehli 4 rows. Yeh data namoona hai, humne banaya hai. Label kiraya hai, umar yaani ghar kitne saal purana."
+    },
+    {
+      "title": "Table kholo",
+      "figure": {
+        "type": "code",
+        "rows": [
+          [
+            "import pandas as pd",
+            "pandas: table ka kaam karne wali library"
+          ],
+          [
+            "df = pd.read_csv(\"kiraya.csv\")",
+            "file padho, df naam ki table bano"
+          ],
+          [
+            "df.shape",
+            "(16, 6): 16 rows, 6 columns"
+          ],
+          [
+            "df.head()",
+            "pehli 5 rows dikhao"
+          ]
+        ]
+      },
+      "caption": "CSV ek text file hai jisme har line ek row hoti hai."
+    },
+    {
+      "title": "Type ne pol khol di",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "column",
+          "type"
+        ],
+        "rows": [
+          [
+            "size",
+            "int64 (number)"
+          ],
+          [
+            "kamre",
+            "float64 (number)"
+          ],
+          [
+            "umar",
+            "str (text!)"
+          ],
+          [
+            "ilaaka",
+            "str (text)"
+          ]
+        ],
+        "mark": 1
+      },
+      "caption": "df.dtypes. Umar number honi chahiye thi. Ek row mein \"naya\" likha tha, isliye poora column text ban gaya."
+    },
+    {
+      "title": "describe: ek nazar mein hisaab",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "",
+          "size",
+          "kiraya"
+        ],
+        "rows": [
+          [
+            "mean",
+            "787.5",
+            "11562.5"
+          ],
+          [
+            "min",
+            "0",
+            "4500"
+          ],
+          [
+            "50%",
+            "700",
+            "9000"
+          ],
+          [
+            "max",
+            "2400",
+            "48000"
+          ]
+        ]
+      },
+      "caption": "50% wali line median hai. Dekho: size ka min 0! 0 sq ft ka ghar hota hi nahi."
+    },
+    {
+      "title": "Khaali jo khaali nahi dikhta",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "isna() pakad leta hai",
+            "icon": "search",
+            "good": 1,
+            "lines": [
+              "kamre: 1 khaali",
+              "CSV mein jagah khaali thi"
+            ]
+          },
+          {
+            "title": "isna() nahi pakadta",
+            "icon": "hidden",
+            "good": -1,
+            "lines": [
+              "size: 0",
+              "umar: \"naya\""
+            ]
+          }
+        ]
+      },
+      "caption": "df.isna().sum() sirf asli khaali jagah ginta hai. 0 aur 999 jaisi value khud dhoondhni padti hai."
+    },
+    {
+      "title": "Kiraya kaise phaila hai?",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "5 tak",
+          "5-10",
+          "10-15",
+          "15-20",
+          "20+"
+        ],
+        "values": [
+          1,
+          9,
+          5,
+          0,
+          1
+        ],
+        "highlight": 1
+      },
+      "caption": "Kitne ghar kis kiraye mein, hazaar rupaye mein. Zyadatar 5 se 15 ke beech, aur ek akela bahut door. Aisi lambi poonch ko skew kehte hain."
+    },
+    {
+      "title": "Ek ghar ne average kheench liya",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "mean",
+          "median"
+        ],
+        "values": [
+          11562.5,
+          9000
+        ],
+        "highlight": 1
+      },
+      "caption": "Mean median se kaafi upar ho toh samjho upar ki taraf badi values hain."
+    },
+    {
+      "title": "₹48,000 wala ghar: galti ya sach?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Galti hoti",
+            "icon": "no",
+            "good": -1,
+            "lines": [
+              "450 sq ft ka kiraya 48,000",
+              "pata karo, theek karo"
+            ]
+          },
+          {
+            "title": "Yahan sach hai",
+            "icon": "yes",
+            "good": 1,
+            "lines": [
+              "2400 sq ft, 5 kamre",
+              "bada ghar, bada kiraya"
+            ]
+          }
+        ]
+      },
+      "caption": "Outlier yaani baaki sabse bahut door ki value. Pehle poori row dekho, phir faisla karo."
+    },
+    {
+      "title": "Size badhe toh kiraya badhe?",
+      "figure": {
+        "type": "scatter",
+        "x": [
+          450,
+          600,
+          700,
+          550,
+          900,
+          800,
+          650,
+          500,
+          1000,
+          900,
+          750,
+          600,
+          2400,
+          1100,
+          700
+        ],
+        "y": [
+          7,
+          5.5,
+          10.5,
+          8,
+          7.5,
+          11,
+          11.5,
+          4.5,
+          14.5,
+          14,
+          6.5,
+          8.5,
+          48,
+          8.5,
+          9.5
+        ],
+        "group": [
+          2,
+          0,
+          2,
+          1,
+          0,
+          1,
+          2,
+          0,
+          1,
+          2,
+          0,
+          1,
+          2,
+          0,
+          1
+        ],
+        "names": [
+          "gaon",
+          "bazaar",
+          "station"
+        ],
+        "xLabel": "size",
+        "yLabel": "kiraya (hazaar)"
+      },
+      "caption": "Har dot ek ghar, 0 size wala hata kar. Size ke saath kiraya badhta hai, par gaon wale dots neeche hain."
+    },
+    {
+      "title": "Correlation: rishta ek number mein",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "kiraya ke saath",
+          "correlation"
+        ],
+        "rows": [
+          [
+            "size",
+            "0.94"
+          ],
+          [
+            "kamre",
+            "0.81"
+          ],
+          [
+            "umar",
+            "-0.51"
+          ]
+        ],
+        "mark": 1
+      },
+      "caption": "0 size wali row hata kar, aur \"naya\" ko 0 saal maan kar. 1 ke paas: saath badhte hain. -1 ke paas: ek badhe, doosra ghate. 0: seedha rishta nahi."
+    },
+    {
+      "title": "Group bana kar dekho",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "Gaon",
+          "Bazaar",
+          "Station"
+        ],
+        "values": [
+          6500,
+          9500,
+          11500
+        ],
+        "highlight": 2
+      },
+      "caption": "Har ilaake ka median kiraya. Gaon ke ghar chhote nahi hain, phir bhi saste hain. Toh ilaaka model ke kaam aayega."
+    },
+    {
+      "title": "Dekho, phir haath lagao",
+      "figure": {
+        "type": "trick",
+        "icon": "search",
+        "say": "Naap, type, khaali, failaav, rishta: paanch nazar, phir model!",
+        "parts": [
+          [
+            "Naap",
+            "shape, head"
+          ],
+          [
+            "Type",
+            "dtypes: number ya text"
+          ],
+          [
+            "Khaali",
+            "isna, aur chhupe hue 0"
+          ],
+          [
+            "Failaav",
+            "describe: mean, median, max"
+          ],
+          [
+            "Rishta",
+            "corr aur groupby"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "EDA kab karte hain?",
+      "options": [
+        "Model banane se pehle",
+        "Model ko deploy karne ke baad",
+        "Sirf tab jab score kharab aaye"
+      ],
+      "why": "Jo data dekha nahi, use saaf bhi nahi kar sakte."
+    },
+    {
+      "text": "Kiraya 5, 6, 7, 8 aur 50 hazaar hai. Median kya hai?",
+      "options": [
+        "7.0",
+        "15.2",
+        "8.0"
+      ],
+      "why": "Beech wali value 7 hai. 50 ne mean ko 15.2 kar diya, median nahi hila.",
+      "check": "float(pd.Series([5, 6, 7, 8, 50]).median())"
+    },
+    {
+      "text": "df.isna().sum() ne size mein 0 bataya. Kya size ka column saaf hai?",
+      "options": [
+        "Zaroori nahi, galat 0 ya 999 ho sakta hai",
+        "Haan, ab kuch aur dekhne ki zaroorat nahi",
+        "Nahi, iska matlab saari values khaali hain"
+      ],
+      "why": "isna sirf khaali jagah ginta hai. min aur max bhi dekho."
+    },
+    {
+      "text": "Umar aur kiraya ka correlation -0.51 hai. Matlab?",
+      "options": [
+        "Purane ghar aksar saste hain",
+        "Purane ghar aksar mehnge hain",
+        "Umar ka kiraye se koi rishta nahi"
+      ],
+      "why": "Minus ka matlab: ek badhta hai toh doosra aksar ghatta hai."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Table se milo",
+      "text": "Naap, type aur khaali jagah. Pandas pehli baar khulne mein thoda time lega.",
+      "code": "import pandas as pd\n\ndf = pd.read_csv(\"kiraya.csv\")\nprint(df.shape)            # (rows, columns)\nprint(df.head())           # pehli 5 rows\nprint(df.dtypes)           # har column ka type\nprint(df.isna().sum())     # kahan kitna khaali"
+    },
+    {
+      "id": "c2",
+      "title": "2. Ajeeb cheezein dhoondho",
+      "text": "min, max aur har naam ki ginti dekho. Kya Station do baar hai?",
+      "code": "print(df[[\"size\", \"kiraya\"]].describe().round(1))\nprint(df[\"ilaaka\"].value_counts())   # kaun kitni baar\n\n# station aur Station ek hi jagah hai\ndf[\"ilaaka\"] = df[\"ilaaka\"].str.capitalize()\nprint(df[\"ilaaka\"].value_counts())\n\nprint(df[df[\"size\"] == 0])           # 0 size wali row"
+    },
+    {
+      "id": "c3",
+      "title": "3. Kiraye se kiska rishta?",
+      "text": "Pehle galat 0 hatao, phir rishta dekho.",
+      "code": "saaf = df[df[\"size\"] > 0]\nprint(\"0 ke saath:\", round(df[\"size\"].corr(df[\"kiraya\"]), 2))\nprint(\"0 hata kar:\", round(saaf[\"size\"].corr(saaf[\"kiraya\"]), 2))\n\n# har ilaake ka group, phir har group ka median\nprint(saaf.groupby(\"ilaaka\")[\"kiraya\"].median())"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Doosre shehar ki file mein bhi ek ghar ka size 0 likha hai. Use hatao, phir size aur kiraya ka correlation answer mein rakho.",
+    "code": "import pandas as pd\n\ndf = pd.read_csv(\"doosra_sheher.csv\")\nprint(df)\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import pandas as pd\n\ndf = pd.read_csv(\"doosra_sheher.csv\")\nprint(df)\nsaaf = df[df[\"size\"] > 0]\nanswer = saaf[\"size\"].corr(saaf[\"kiraya\"])\nprint(answer)",
+    "hints": [
+      "Pehle sirf woh rows rakho jinme size 0 se bada hai. Uske baad do columns ka rishta `corr` batata hai.",
+      "`saaf = df[df[\"size\"] > ___]`, phir `saaf[\"size\"].corr(saaf[___])`"
+    ],
+    "success": "Rishta 0.98 nikla. Galat 0 ke saath yahi number sirf 0.52 dikhta.",
+    "tolerance": 0.005,
+    "answer": 0.975751
+  }
+}

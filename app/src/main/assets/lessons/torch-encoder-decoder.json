@@ -1,0 +1,466 @@
+{
+  "id": 471,
+  "title": "Encoder-decoder: ek bhasha se doosri",
+  "cards": [
+    {
+      "title": "Pehle poora suno, phir bolo",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person"
+            ],
+            "join": "",
+            "text": "Dost ne Hindi mein kaha"
+          },
+          {
+            "icons": [
+              "brain"
+            ],
+            "join": "",
+            "text": "Poori baat samjhi"
+          },
+          {
+            "icons": [
+              "text"
+            ],
+            "join": "",
+            "text": "Phir English mein bataya"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Lambai alag ho sakti hai",
+      "figure": {
+        "type": "boxes",
+        "rows": [
+          {
+            "name": "andar",
+            "cells": [
+              "Asha",
+              "chai",
+              "peeti",
+              "hai"
+            ]
+          },
+          {
+            "name": "bahar",
+            "cells": [
+              "Asha",
+              "drinks",
+              "tea"
+            ]
+          }
+        ]
+      },
+      "caption": "Hindi mein 4 shabd, English mein 3. Aur order bhi badal gaya: chai ant mein chali gayi."
+    },
+    {
+      "title": "Do network, do kaam",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Encoder",
+            "icon": "book",
+            "lines": [
+              "line padhta hai",
+              "kuch nahi likhta"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Decoder",
+            "icon": "text",
+            "lines": [
+              "ek-ek shabd",
+              "likhta hai"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Poora raasta",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Asha chai peeti hai",
+          "Encoder (GRU ya LSTM)",
+          "Context vector",
+          "Decoder (GRU ya LSTM)",
+          "Asha drinks tea"
+        ]
+      },
+      "caption": "Context vector: poori line ka nichod, kuch numbers mein."
+    },
+    {
+      "title": "Decoder kaise likhta hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "flat"
+            ],
+            "join": "",
+            "text": "<start> diya: 'Asha' likha"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "'Asha' diya: 'drinks' likha"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "'drinks' diya: 'tea' likha"
+          },
+          {
+            "icons": [
+              "no"
+            ],
+            "join": "",
+            "text": "<end> aaya: ruk jao"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Teacher forcing",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Training",
+            "icon": "teacher",
+            "lines": [
+              "galat likha toh bhi",
+              "agla input SAHI shabd"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Asli istemaal",
+            "icon": "exam",
+            "lines": [
+              "sahi shabd pata nahi",
+              "apna hi likha input"
+            ],
+            "good": 0
+          }
+        ]
+      },
+      "caption": "Isliye pehle hi shabd ki galti asli istemaal mein aage tak jaati hai."
+    },
+    {
+      "title": "Bottleneck: tang gala",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "4 shabd ki line",
+            "icon": "bag",
+            "lines": [
+              "256 numbers mein aaram se"
+            ],
+            "good": 1
+          },
+          {
+            "title": "60 shabd ki line",
+            "icon": "warning",
+            "lines": [
+              "wahi 256 numbers",
+              "shuru ki baat kho jaati hai"
+            ],
+            "good": -1
+          }
+        ]
+      }
+    },
+    {
+      "title": "Attention: palat kar dekho",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "list"
+            ],
+            "join": "",
+            "text": "Encoder ki har yaad rakho"
+          },
+          {
+            "icons": [
+              "search"
+            ],
+            "join": "",
+            "text": "Har shabd likhte waqt sab dekho"
+          },
+          {
+            "icons": [
+              "eye"
+            ],
+            "join": "",
+            "text": "Kaam wale par zyada dhyaan"
+          }
+        ]
+      }
+    },
+    {
+      "title": "'drinks' likhte waqt",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Shabd",
+          "Score",
+          "e^score",
+          "Dhyaan"
+        ],
+        "rows": [
+          [
+            "Asha",
+            "0",
+            "1.00",
+            "0.08"
+          ],
+          [
+            "chai",
+            "0",
+            "1.00",
+            "0.08"
+          ],
+          [
+            "peeti",
+            "2",
+            "7.39",
+            "0.61"
+          ],
+          [
+            "hai",
+            "1",
+            "2.72",
+            "0.22"
+          ]
+        ],
+        "mark": 3
+      },
+      "caption": "Score ko softmax se hisson mein badla. Jod 1 hai (gol karne se 0.01 ka farak dikh sakta hai)."
+    },
+    {
+      "title": "Kaunsa shabd kisko dekhta hai",
+      "figure": {
+        "type": "heat",
+        "headers": [
+          "Asha",
+          "chai",
+          "peeti",
+          "hai"
+        ],
+        "rows": [
+          {
+            "name": "Asha",
+            "values": [
+              0.71,
+              0.1,
+              0.1,
+              0.1
+            ]
+          },
+          {
+            "name": "drinks",
+            "values": [
+              0.08,
+              0.08,
+              0.61,
+              0.22
+            ]
+          },
+          {
+            "name": "tea",
+            "values": [
+              0.1,
+              0.71,
+              0.1,
+              0.1
+            ]
+          }
+        ]
+      },
+      "caption": "Dhyaan khud sahi jagah gaya, jabki dono bhashaon mein order alag hai. Ise alignment kehte hain."
+    },
+    {
+      "title": "Context ka formula",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "context",
+            "is shabd ka"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "jod",
+            ""
+          ],
+          [
+            "(",
+            ""
+          ],
+          [
+            "dhyaan",
+            "0 se 1"
+          ],
+          [
+            "x",
+            ""
+          ],
+          [
+            "encoder ki yaad",
+            "har shabd ki"
+          ],
+          [
+            ")",
+            ""
+          ]
+        ]
+      },
+      "caption": "Ab har naye shabd ka apna context banta hai."
+    },
+    {
+      "title": "Attention ke baad bhi",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Theek hua",
+            "icon": "yes",
+            "lines": [
+              "lambi line",
+              "sahi shabd par nazar"
+            ],
+            "good": 1
+          },
+          {
+            "title": "Baaki raha",
+            "icon": "tortoise",
+            "lines": [
+              "RNN ek-ek shabd padhta hai",
+              "isliye dheema"
+            ],
+            "good": -1
+          }
+        ]
+      },
+      "caption": "Yahi baaki kaam Transformer ne kiya."
+    },
+    {
+      "title": "Encoder-decoder yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "repeat",
+        "say": "Ek padhe, ek likhe, attention beech mein jhaanke!",
+        "parts": [
+          [
+            "encoder",
+            "poori line samjho"
+          ],
+          [
+            "decoder",
+            "shabd dar shabd likho"
+          ],
+          [
+            "attention",
+            "har shabd par palat kar dekho"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Do network kyun lagte hain?",
+      "options": [
+        "Andar aur bahar ki lambai alag ho sakti hai",
+        "Ek network mein weights rakhne ki jagah nahi hoti",
+        "Do network se training data aadha lagta hai"
+      ],
+      "why": "Pehla poori line padhta hai, doosra apni lambai ki nayi line likhta hai."
+    },
+    {
+      "text": "Teacher forcing mein decoder ka agla input kya hota hai?",
+      "options": [
+        "Sahi jawab ka shabd",
+        "Uska apna likha shabd",
+        "Encoder ka pehla shabd"
+      ],
+      "why": "Isliye training mein ek galti poori line ko nahi bigaadti."
+    },
+    {
+      "text": "Bina attention ke lambi line kyun bigadti hai?",
+      "options": [
+        "Sab kuch ek hi chhote vector mein bharna padta hai",
+        "Decoder lambi line mein softmax band kar deta hai",
+        "Encoder har doosre shabd ko chhod kar aage badhta hai"
+      ],
+      "why": "Line badhti hai, vector utna hi rehta hai."
+    },
+    {
+      "text": "10 shabd andar, 8 shabd bahar. Attention ke kitne weights banenge?",
+      "options": [
+        "80",
+        "18",
+        "64"
+      ],
+      "why": "Har naye shabd ke liye 10 weights: 8 x 10.",
+      "check": "10 * 8"
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Context ka size nahi badalta",
+      "text": "Line chhoti ho ya lambi, encoder utne hi numbers deta hai.",
+      "code": "import torch\nimport torch.nn as nn\n\nencoder = nn.GRU(input_size=8, hidden_size=4, batch_first=True)\nfor shabd in (3, 50):\n    line = torch.randn(1, shabd, 8)\n    sab_yaad, context = encoder(line)\n    print(shabd, \"shabd -> context\", tuple(context.shape), \" har shabd ki yaad\", tuple(sab_yaad.shape))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Ulta likhna sikhao",
+      "text": "Chhoti bhasha: 3 ank padho, ulte order mein likho. Training mein teacher forcing hai, jaanch mein nahi.",
+      "code": "torch.manual_seed(0)\nSTART = 5                                   # ank 0 se 4, aur 5 = <start>\nX = torch.randint(0, 5, (200, 3))\nY = torch.stack([X[:, 2], X[:, 1], X[:, 0]], dim=1)\n\nemb = nn.Embedding(6, 16)\nencoder = nn.GRU(16, 32, batch_first=True)\ndecoder = nn.GRU(16, 32, batch_first=True)\nfc = nn.Linear(32, 5)\nparams = [p for m in (emb, encoder, decoder, fc) for p in m.parameters()]\nopt = torch.optim.Adam(params, lr=0.01)\nstart = torch.full((200, 1), START).long()\nandar = torch.cat([start, Y[:, :-1]], dim=1)   # sahi jawab, ek kadam khiska hua\n\nfor step in range(100):\n    opt.zero_grad()\n    _, context = encoder(emb(X))\n    out, _ = decoder(emb(andar), context)\n    loss = nn.CrossEntropyLoss()(fc(out).reshape(-1, 5), Y.reshape(-1))\n    loss.backward()\n    opt.step()\nprint(\"Loss:\", round(loss.item(), 3))\n\ndef likho(line):\n    with torch.no_grad():\n        _, yaad = encoder(emb(torch.tensor([line])))\n        shabd, jawab = START, []\n        for _ in range(3):\n            out, yaad = decoder(emb(torch.tensor([[shabd]])), yaad)\n            shabd = fc(out[0, -1]).argmax().item()   # apna likha, agla input\n            jawab.append(shabd)\n    return jawab\n\nfor line in ([1, 2, 3], [4, 0, 2], [3, 3, 1]):\n    print(line, \"->\", likho(line))"
+    },
+    {
+      "id": "c3",
+      "title": "3. Attention ka hisaab",
+      "text": "Card wali table. Har encoder yaad 3 numbers ki hai.",
+      "code": "import torch.nn.functional as F\n\nH = torch.tensor([[2., 0, 0], [0, 2, 0], [0, 0, 2], [0, 0, 1]])   # Asha, chai, peeti, hai\nS = torch.tensor([[1., 0, 0], [0, 0, 1], [0, 1, 0]])              # decoder: Asha, drinks, tea\ndhyaan = F.softmax(S @ H.T, dim=-1)\ncontext = dhyaan @ H\nfor naam, d, c in zip([\"Asha\", \"drinks\", \"tea\"], dhyaan, context):\n    print(naam.ljust(7), \"dhyaan\", d.numpy().round(2), \" context\", c.numpy().round(2))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Encoder ki 3 yaadein H mein hain, decoder ki yaad s hai. Abhi context sirf aakhri yaad hai. Attention lagao (score = H aur s ka milaan) aur context ka pehla number answer mein rakho.",
+    "code": "import torch\nimport torch.nn.functional as F\n\nH = torch.tensor([[4.0, 0.0], [0.0, 2.0], [1.0, 1.0]])\ns = torch.tensor([1.0, 0.5])\n\ncontext = H[-1]\nanswer = context[0].item()\nprint(context, answer)",
+    "watch": "answer",
+    "solution": "import torch\nimport torch.nn.functional as F\n\nH = torch.tensor([[4.0, 0.0], [0.0, 2.0], [1.0, 1.0]])\ns = torch.tensor([1.0, 0.5])\n\ndhyaan = F.softmax(H @ s, dim=0)\ncontext = dhyaan @ H\nanswer = context[0].item()\nprint(context, answer)",
+    "hints": [
+      "Pehle har yaad ka score nikaalo, softmax se dhyaan banao, phir dhyaan ke hisaab se saari yaadein jodo.",
+      "`dhyaan = F.softmax(H @ ___, dim=0)`, phir `context = dhyaan @ ___`."
+    ],
+    "success": "Pehli yaad ka score sabse bada tha, isliye context uske 4 ki taraf jhuka.",
+    "tolerance": 0.05,
+    "answer": 3.60649
+  }
+}

@@ -1,0 +1,186 @@
+{
+ "parts": [
+  {
+   "title": "Dikkat kya hai?",
+   "blocks": [
+    "5 kilo aur 4000 gram mein kaunsa zyada hai? Sirf number dekhoge toh 4000 bologe, aur galat hoge. Model ke saath yahi hota hai. Usko unit nahi pata, usko sirf number dikhte hain. Size 800 se 2500 tak jaata hai aur kamre 2 se 5 tak, toh size ki awaaz bahut zor ki ho jaati hai.",
+    "Feature scaling ka matlab har column ko aise badalna ki sab ek jaisi naap par aa jaayein. Isse kisi ghar ka kram nahi badalta: bada ghar bada hi rehta hai. Sirf naapne ki patti badalti hai."
+   ]
+  },
+  {
+   "title": "Bina scaling KNN kaise phisalta hai",
+   "blocks": [
+    "KNN naye ghar se baaki gharon ki doori naapta hai aur sabse paas wale ka jawab bolta hai. Doori mein har feature ka farq jodte hain, isliye jis feature ke number bade hain, wahi doori tay kar deta hai.",
+    {
+     "formula": "doori = sqrt((size1 - size2)^2 + (kamre1 - kamre2)^2)",
+     "where": [
+      [
+       "sqrt",
+       "square root"
+      ],
+      [
+       "size1, size2",
+       "dono ghar ka size"
+      ],
+      [
+       "kamre1, kamre2",
+       "dono ghar ke kamre"
+      ]
+     ]
+    },
+    {
+     "example": "Naya ghar: 1250 sq ft, 5 kamre.\n\nBina scaling:\n1200 sq ft, 3 kamre tak doori = sqrt(50^2 + 2^2) = 50.04\n2000 sq ft, 4 kamre tak doori = sqrt(750^2 + 1^2) = 750.00\nJeeta 1200 wala. 2 kamron ka farq doori mein sirf 0.04 jod paaya.\n\nScaling ke baad:\n1200 wale tak 1.96, 2000 wale tak 1.59\nAb 2000 wala paas hai, kyunki kamron ka farq bhi gina gaya."
+    },
+    "Isi wajah se lesson mein bina scaling ke jawab 0 (sasta ilaaka) aaya aur scaling ke saath 1 (mehenga ilaaka). Data nahi badla, sirf naap badli."
+   ]
+  },
+  {
+   "title": "Standardisation: average 0, failaav 1",
+   "blocks": [
+    "Yeh sabse aam tareeka hai. Har value se column ka average ghatao, phir column ke failaav yaani standard deviation se bhaag do. Nateeja batata hai ki value average se kitne failaav door hai.",
+    {
+     "formula": "z = (x - mean) / std",
+     "where": [
+      [
+       "x",
+       "asli value"
+      ],
+      [
+       "mean",
+       "column ka average"
+      ],
+      [
+       "std",
+       "standard deviation: values average se aam taur par kitni door hain"
+      ],
+      [
+       "z",
+       "scaled value"
+      ]
+     ]
+    },
+    {
+     "example": "Size: 800, 1200, 1500, 2000, 2500\n1. mean = 8000 / 5 = 1600\n2. farq: -800, -400, -100, 400, 900\n3. farq ka square: 640000, 160000, 10000, 160000, 810000\n4. unka average = 1780000 / 5 = 356000\n5. std = sqrt(356000) = 596.66\n6. 800 ka z = -800 / 596.66 = -1.34\n   2500 ka z = 900 / 596.66 = 1.51"
+    },
+    {
+     "mistake": "Yeh maan lena ki z hamesha -3 se 3, ya 0 se 1 ke beech rahega. Aisi koi deewar nahi hai. Bahut door ki value ka z 5 ya 10 bhi ho sakta hai. Pakka sirf itna hai ki jis data par fit kiya, uska average 0 aur failaav 1 hoga."
+    }
+   ]
+  },
+  {
+   "title": "Min-max: 0 se 1 ke beech",
+   "blocks": [
+    "Doosra tareeka sabse chhoti value ko 0 aur sabse badi ko 1 bana deta hai. Baaki sab beech mein apni jagah par aate hain. Isko normalisation bhi kehte hain.",
+    {
+     "formula": "x' = (x - min) / (max - min)",
+     "where": [
+      [
+       "min, max",
+       "column ki sabse chhoti aur sabse badi value"
+      ],
+      [
+       "x'",
+       "0 se 1 ke beech ki value"
+      ]
+     ]
+    },
+    {
+     "example": "Size 1500: (1500 - 800) / (2500 - 800) = 700 / 1700 = 0.41\nKamre 3: (3 - 2) / (5 - 2) = 1 / 3 = 0.33\n\nPar ek bahut badi value aa jaaye toh?\n20, 25, 30, 35, 400 -> 0, 0.013, 0.026, 0.039, 1\nPehli chaar values ek kone mein chipak gayi."
+    },
+    "Photo ke pixel 0 se 255 hi hote hain, isliye wahan 255 se bhaag dena aam hai. Dhyaan rahe, test mein train ke max se badi value aayi toh scaled value 1 se upar chali jaayegi. Yeh galti nahi hai."
+   ]
+  },
+  {
+   "title": "Kaunsa tareeka kab?",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "Scaler",
+       "Kya karta hai",
+       "Kab"
+      ],
+      "rows": [
+       [
+        "StandardScaler",
+        "average 0, std 1",
+        "aam shuruaat"
+       ],
+       [
+        "MinMaxScaler",
+        "0 se 1",
+        "had pata ho, jaise pixel"
+       ],
+       [
+        "RobustScaler",
+        "median aur IQR se",
+        "bahut door ki values hon"
+       ]
+      ]
+     }
+    },
+    "IQR beech ke 50% data ki chaudai hai. Usi 20, 25, 30, 35, 400 par RobustScaler -1, -0.5, 0, 0.5 aur 37 deta hai. Pehli chaar values achhe se phaili rehti hain, kyunki 400 ne median aur IQR ko nahi hilaya.",
+    "Scaling sirf naap badalti hai, data ki shakal nahi. Kamai jaise column mein kuch log bahut upar hon aur poonch lambi ho toh pehle log lete hain: 10,000, 20,000, 40,000, 80,000 ka log10 lagbhag 4.0, 4.3, 4.6, 4.9 hai. Har dugna ab barabar kadam ban gaya."
+   ]
+  },
+  {
+   "title": "Sahi kram: pehle baanto, phir scale karo",
+   "blocks": [
+    {
+     "steps": [
+      "Data ko train aur test mein baanto.",
+      "Scaler ko `X_train` par `fit` karo. Yahan woh average aur failaav yaad karta hai.",
+      "`X_train` ko `transform` karo.",
+      "`X_test` ko usi scaler se `transform` karo, dobara `fit` mat karo.",
+      "Naya ghar aaye toh usko bhi isi scaler se guzaaro."
+     ]
+    },
+    {
+     "code": "import numpy as np\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nX = np.array([[800, 2], [1200, 3], [1500, 3],\n              [2000, 4], [2500, 5]])\ny = [0, 0, 1, 1, 1]          # 1 = mehenga ilaaka\n\n# pipeline: pehle scale, phir model\nmodel = make_pipeline(StandardScaler(),\n                      KNeighborsClassifier(n_neighbors=1))\nmodel.fit(X, y)              # scaler bhi yahin seekhta hai\nprint(model.predict([[1250, 5]]))   # [1]"
+    },
+    "Pipeline dono kadam ko ek saath baandh deti hai. `predict` par woh khud wahi purana average use karti hai, isliye bhoolne ka darr nahi rehta.",
+    {
+     "mistake": "Test par `fit_transform` chalana. Tab test apne alag average se naapa jaayega. Train mein 1600 sq ft ka matlab 0 tha, test mein 0 ka matlab kuch aur ho jaayega. Train par `fit_transform`, test par sirf `transform`."
+    }
+   ]
+  },
+  {
+   "title": "Kise chahiye, kise nahi",
+   "blocks": [
+    {
+     "points": [
+      "Chahiye: KNN, K-Means aur SVM, kyunki yeh doori par chalte hain.",
+      "Chahiye: neural network aur gradient descent se seekhne wale model. Ek jaisi naap par raasta seedha milta hai aur model jaldi seekhta hai.",
+      "Chahiye: Ridge, Lasso, aur PCA. Ridge aur Lasso bade weight par jurmana lagate hain, aur weight ka size unit par tika hota hai.",
+      "Nahi chahiye: decision tree, random forest, boosting. Yeh sirf poochhte hain ki size 1400 se bada hai ya nahi. Naap badlo toh cut bhi saath badal jaata hai.",
+      "Plain linear regression: andaza wahi aata hai, bas coefficients ki naap badalti hai."
+     ]
+    },
+    "One-hot ke 0/1 columns ko aksar waise hi chhod dete hain, kyunki woh pehle se chhoti naap par hain. Label `y` ko bhi zyadatar scale nahi karte, warna andaza wapas rupaye mein badalna padega."
+   ]
+  },
+  {
+   "title": "Interview mein kya poochhte hain",
+   "blocks": [
+    {
+     "asked": [
+      "What is the difference between normalisation and standardisation?",
+      "Normalisation yaani min-max scaling values ko 0 se 1 ke beech laati hai: (x - min) / (max - min). Standardisation z-score nikalti hai: (x - mean) / std, jisse mean 0 aur standard deviation 1 hota hai. Min-max outliers se zyada bigadta hai, kyunki ek extreme value max ban jaati hai. Standardisation ki koi fixed range nahi hoti. Aam taur par standardisation se shuru karte hain, aur bounded data jaise pixels mein min-max lete hain."
+     ]
+    },
+    {
+     "asked": [
+      "Why should the scaler be fitted only on training data?",
+      "Agar scaler poore data par fit ho toh uske mean aur std mein test data ki information aa jaati hai. Isko data leakage kehte hain, aur test score thoda jhootha achha dikh sakta hai. Production mein bhi naya data pehle se nahi milta. Isliye train par fit karte hain aur test par sirf transform. Cross-validation mein Pipeline use karo, taaki har fold mein yeh apne aap sahi ho."
+     ]
+    },
+    {
+     "asked": [
+      "Do tree-based models need feature scaling?",
+      "Nahi. Decision tree ek waqt par ek feature ko threshold se compare karta hai, jaise size > 1400. Scaling values ka order nahi badalti, isliye splits wahi rehte hain. Random forest aur gradient boosting par bhi yahi baat lagti hai. Distance-based aur gradient-based models ko scaling se fayda hota hai."
+     ]
+    }
+   ]
+  }
+ ]
+}

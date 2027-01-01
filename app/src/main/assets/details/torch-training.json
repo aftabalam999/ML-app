@@ -1,0 +1,158 @@
+{
+ "parts": [
+  {
+   "title": "Poora chakkar ek nazar mein",
+   "blocks": [
+    "Ab tak tukde alag-alag dekhe: model, loss, gradient, optimizer. Training loop inhe sahi order mein baar-baar chalata hai. Exam ki taiyaari jaisa hi hai: padho, mock test do, galti dekho, phir padho. Asli exam sirf ek baar, aakhir mein.",
+    {
+     "steps": [
+      "`model.train()`: seekhne wala mode.",
+      "`opt.zero_grad()`: pichhla gradient saaf.",
+      "`out = model(X)`: andaza, yaani forward pass.",
+      "`loss = criterion(out, y)`: galti ek number mein.",
+      "`loss.backward()`: har weight ka gradient.",
+      "`opt.step()`: weights mein ek chhota kadam."
+     ]
+    },
+    "`zero_grad()` andaze se pehle ho ya baad mein, dono chalta hai. Bas `backward()` se pehle hona chahiye, aur `step()` us ke baad."
+   ]
+  },
+  {
+   "title": "Data ke teen hisse, teen kaam",
+   "blocks": [
+    "Train data se weights seekhte hain. Validation data se tum seekhte ho: kitne epochs, kitne neurons, kaunsa lr. Test data ko aakhir tak haath nahi lagate.",
+    "Validation kyun kaafi nahi? Maan lo tumne 50 settings try ki aur validation par sabse achhi chuni. Unmein se koi ek kismat se bhi achhi aa sakti hai. Isliye aakhir mein aise data par jaanch chahiye jisse na model ne seekha, na tumne kuch chuna.",
+    {
+     "points": [
+      "70, 15 aur 15 percent aam shuruaat hai. Lakhon photos hon toh validation aur test ke liye 1 ya 2 percent bhi kaafi ho sakta hai.",
+      "Scaling ke ausat aur phailaav sirf train data se nikaalo. Poore data se nikaaloge toh test ki khabar training mein pahunch jaati hai. Ise data leakage kehte hain.",
+      "Time wala data ho, jaise roz ki bikri, toh purana train mein aur naya test mein rakho."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kadam ginna",
+   "blocks": [
+    {
+     "formula": "ek epoch ke kadam = train examples / batch size, upar gol",
+     "where": [
+      [
+       "epoch",
+       "poora train data ek baar"
+      ],
+      [
+       "batch size",
+       "ek kadam mein kitne examples"
+      ]
+     ]
+    },
+    {
+     "example": "48000 train photos, batch size 64\nEk epoch: 48000 / 64 = 750 kadam\n10 epochs: 7500 kadam, yaani weights 7500 baar badle\nMatlab har photo model ne 10 baar dekhi."
+    }
+   ]
+  },
+  {
+   "title": "Train aur eval mode",
+   "blocks": [
+    "Dropout seekhte waqt kuch neurons band karta hai, taaki model ek hi neuron ke bharose na rahe. Jaanch mein saare neurons chahiye. BatchNorm seekhte waqt isi packet ka ausat leta hai, aur jaanch mein jama kiya hua ausat. `model.eval()` dono ko jaanch wale tareeke par le aata hai.",
+    "`model.eval()` aur `torch.no_grad()` alag kaam karte hain, aur jaanch mein dono chahiye. Pehla layers ka tareeka badalta hai. Doosra gradient ka naksha banana band karta hai, jisse memory bachti hai aur kaam tez hota hai. Agle epoch se pehle `model.train()` wapas lagana mat bhoolo."
+   ]
+  },
+  {
+   "title": "Poora code",
+   "blocks": [
+    {
+     "code": "import copy\nimport torch\nimport torch.nn as nn\nfrom torch.utils.data import DataLoader, TensorDataset\n\ntorch.manual_seed(0)\nX = torch.randn(300, 2)\ny = (X[:, 0] * X[:, 1] > 0).long()        # 2 class\ntrain = DataLoader(TensorDataset(X[:200], y[:200]),\n                   batch_size=20, shuffle=True)\nXv, yv = X[200:], y[200:]                 # validation\n\nmodel = nn.Sequential(nn.Linear(2, 16), nn.ReLU(),\n                      nn.Linear(16, 2))\ncriterion = nn.CrossEntropyLoss()\nopt = torch.optim.Adam(model.parameters(), lr=0.01)\nbest, intezaar = float(\"inf\"), 0\n\nfor epoch in range(200):\n    model.train()\n    for xb, yb in train:\n        opt.zero_grad()\n        criterion(model(xb), yb).backward()\n        opt.step()\n    model.eval()\n    with torch.no_grad():\n        out = model(Xv)\n        val = criterion(out, yv).item()\n        acc = (out.argmax(1) == yv).float().mean().item()\n    if val < best:                        # sabse achha ab tak\n        best, intezaar = val, 0\n        yaad = copy.deepcopy(model.state_dict())\n    else:\n        intezaar += 1\n        if intezaar == 10:                # 10 epoch se sudhaar nahi\n            break\n\nmodel.load_state_dict(yaad)               # sabse achha wapas\nprint(epoch + 1, round(best, 3), round(acc, 2))"
+    },
+    "`intezaar` ko patience kehte hain. Validation loss thoda upar-neeche hota hi hai, isliye pehli baar badhte hi nahi rukte. `deepcopy` zaroori hai: `state_dict()` asli weights ko hi dikhata hai, copy nahi deta, toh bina copy ke yaad kiya hua bhi aage badalta rahega."
+   ]
+  },
+  {
+   "title": "Loss ki kahani padhna",
+   "blocks": [
+    "Humne 24 dots par 64-64 neurons ki do hidden layers wala network chalaya, aur 200 naye dots par jaancha. Dots ek lehar par the, thode hilaye hue. Dekho kya hua.",
+    {
+     "table": {
+      "headers": [
+       "Epoch",
+       "Train loss",
+       "Validation loss"
+      ],
+      "rows": [
+       [
+        "1",
+        "2.412",
+        "1.367"
+       ],
+       [
+        "25",
+        "0.339",
+        "0.403"
+       ],
+       [
+        "100",
+        "0.178",
+        "0.289"
+       ],
+       [
+        "500",
+        "0.151",
+        "0.308"
+       ],
+       [
+        "2000",
+        "0.084",
+        "0.420"
+       ]
+      ]
+     }
+    },
+    "Train loss aakhir tak girta raha, par validation epoch 73 par sabse kam (0.288) tha aur phir badhne laga. Uske baad model lehar nahi, un 24 dots ki hilawat rat raha tha. Early stopping wahin ke aas-paas rok deti hai.",
+    {
+     "points": [
+      "Train kam, validation zyada: overfitting. Zyada data lao, dropout ya weight decay lagao, model chhota karo, ya jaldi ruko.",
+      "Dono zyada: underfitting. Model bada karo, zyada epochs do, ya lr badlo.",
+      "Loss hilta hi nahi: lr, ya `step()` bhoolna, ya galat target. Ek chhota packet lo aur dekho ki model usko rat paata hai ya nahi. Na rat paaye toh code mein bug hai."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Accuracy aur save",
+   "blocks": [
+    {
+     "example": "4 photos ke scores se argmax: 0, 1, 2, 1\nSahi jawab: 0, 1, 0, 1\n3 mile, accuracy = 3 / 4 = 0.75"
+    },
+    "`argmax(dim=1)` har row mein sabse bade score ki jagah deta hai. Softmax lagane ki zaroorat nahi, kyunki usse order nahi badalta. Ek class bahut zyada ho toh accuracy ke saath precision aur recall bhi dekho.",
+    "Save ke liye `torch.save(model.state_dict(), \"model.pth\")`. Isme sirf weights hain, design nahi, isliye load karte waqt pehle wahi model class banani padti hai. Training beech mein rokkar aage badhani ho toh optimizer ka `state_dict()` aur epoch number bhi save karo, kyunki Adam ki yaad-dasht usi mein hai.",
+    {
+     "mistake": "Packets ke loss ka seedha ausat lena jab aakhri packet chhota ho. 32, 32, 32 aur 4 ke packets ka loss 1, 1, 1 aur 4 ho, toh seedha ausat 1.75 aata hai, asli ausat 1.12. `loss.item() * len(xb)` jodo aur aakhir mein kul examples se bhaag do."
+    }
+   ]
+  },
+  {
+   "title": "Interview ke sawaal",
+   "blocks": [
+    {
+     "asked": [
+      "What is the difference between model.eval() and torch.no_grad()?",
+      "`model.eval()` Dropout aur BatchNorm jaisi layers ko inference behaviour mein daalta hai, par gradients phir bhi track hote hain. `torch.no_grad()` graph banana rokta hai, jisse memory aur time bachta hai, par layers ka behaviour nahi badalta. Validation aur inference mein dono saath use karte hain."
+     ]
+    },
+    {
+     "asked": [
+      "How do you detect and reduce overfitting?",
+      "Training loss girta rahe aur validation loss ruk jaaye ya badhne lage, toh overfitting hai. Ise kam karne ke liye zyada data ya augmentation, dropout, weight decay, chhota model aur early stopping use karte hain. Shuruaat hamesha dono curves ko saath plot karne se hoti hai, kyunki sirf training accuracy se kuch pata nahi chalta."
+     ]
+    },
+    {
+     "asked": [
+      "Why save state_dict instead of the whole model?",
+      "`state_dict` sirf parameter names aur tensors ki dictionary hai, isliye file saaf rehti hai aur code badalne par bhi load ho sakti hai. Poora model save karne par pickle class ka path bhi baandh deta hai, toh file ya folder ka naam badalte hi load toot sakta hai. Anjaan jagah se aayi pickle file chalana safe bhi nahi hai."
+     ]
+    }
+   ]
+  }
+ ]
+}

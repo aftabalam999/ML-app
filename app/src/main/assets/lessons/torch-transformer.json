@@ -1,0 +1,481 @@
+{
+  "id": 472,
+  "title": "Transformer poora: ek-ek purza",
+  "cards": [
+    {
+      "title": "Gaadi khol kar dekho",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "car"
+            ],
+            "join": "",
+            "text": "Bahar se: line andar, line bahar"
+          },
+          {
+            "icons": [
+              "settings"
+            ],
+            "join": "",
+            "text": "Andar: thode se purze"
+          },
+          {
+            "icons": [
+              "repeat"
+            ],
+            "join": "",
+            "text": "Wahi purze baar-baar"
+          }
+        ]
+      },
+      "caption": "Attention tum jaante ho. Ab baaki purze jodte hain."
+    },
+    {
+      "title": "Poora naksha",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Shabd → embedding + position",
+          "Encoder block x N",
+          "Decoder block x N",
+          "Linear: har shabd ka score",
+          "Softmax: agla shabd"
+        ]
+      },
+      "caption": "Asli paper mein encoder aur decoder, dono ke 6-6 block the."
+    },
+    {
+      "title": "Position: har jagah ka apna nishaan",
+      "figure": {
+        "type": "heat",
+        "headers": [
+          "sin",
+          "cos",
+          "sin",
+          "cos"
+        ],
+        "rows": [
+          {
+            "name": "jagah 0",
+            "values": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "jagah 1",
+            "values": [
+              0.84,
+              0.54,
+              0.01,
+              1
+            ]
+          },
+          {
+            "name": "jagah 2",
+            "values": [
+              0.91,
+              -0.42,
+              0.02,
+              1
+            ]
+          }
+        ]
+      },
+      "caption": "Sin aur cos se bana nishaan, jo embedding mein jud jaata hai. Yahan vector 4 numbers ka hai."
+    },
+    {
+      "title": "Ek shabd, teen roop",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Roop",
+          "Kaise",
+          "Kaam"
+        ],
+        "rows": [
+          [
+            "Query",
+            "x W_Q",
+            "kya dhoondh raha"
+          ],
+          [
+            "Key",
+            "x W_K",
+            "meri pehchaan"
+          ],
+          [
+            "Value",
+            "x W_V",
+            "mera maal"
+          ]
+        ],
+        "mark": 0
+      },
+      "caption": "W_Q, W_K aur W_V training mein seekhe jaate hain."
+    },
+    {
+      "title": "'peeti' kisko dekhe?",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Key",
+          "Score",
+          "/ √2",
+          "Dhyaan"
+        ],
+        "rows": [
+          [
+            "Asha",
+            "2",
+            "1.41",
+            "0.50"
+          ],
+          [
+            "chai",
+            "1",
+            "0.71",
+            "0.25"
+          ],
+          [
+            "peeti",
+            "1",
+            "0.71",
+            "0.25"
+          ]
+        ],
+        "mark": 3
+      },
+      "caption": "Score ko √2 se bhaag diya, kyunki key 2 numbers ki hai. Phir softmax."
+    },
+    {
+      "title": "√d se bhaag kyun",
+      "figure": {
+        "type": "heat",
+        "headers": [
+          "8",
+          "0",
+          "-8"
+        ],
+        "rows": [
+          {
+            "name": "bina bhaag",
+            "values": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "√64 se bhaag",
+            "values": [
+              0.67,
+              0.24,
+              0.09
+            ]
+          }
+        ]
+      },
+      "caption": "Score 8, 0, -8 par softmax. d = 64, toh √d = 8. Bina bhaag ke sara dhyaan ek par chala jaata hai aur seekhna ruk sa jaata hai."
+    },
+    {
+      "title": "Multi-head",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "scissors"
+            ],
+            "join": "",
+            "text": "512 ko 8 heads mein baanto: 64-64"
+          },
+          {
+            "icons": [
+              "eye"
+            ],
+            "join": "",
+            "text": "Har head apna dhyaan lagaye"
+          },
+          {
+            "icons": [
+              "link"
+            ],
+            "join": "",
+            "text": "Jodo: phir 512"
+          }
+        ],
+        "numbered": true
+      }
+    },
+    {
+      "title": "Har kaam ke baad: jodo + normalize",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Jodo (residual)",
+            "icon": "link",
+            "lines": [
+              "purana x bhi jodo",
+              "asli baat bachi rahe"
+            ],
+            "good": 0
+          },
+          {
+            "title": "LayerNorm",
+            "icon": "scale",
+            "lines": [
+              "numbers ek scale par",
+              "training sambhli rahe"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Feed forward: har shabd akela sochta hai",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "512 numbers",
+          "2048 tak phailao",
+          "ReLU",
+          "Wapas 512"
+        ]
+      },
+      "caption": "Attention mein shabd aapas mein baat karte hain, yahan nahi."
+    },
+    {
+      "title": "Decoder: aage mat dekho",
+      "figure": {
+        "type": "heat",
+        "headers": [
+          "Asha",
+          "chai",
+          "peeti"
+        ],
+        "rows": [
+          {
+            "name": "Asha",
+            "values": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "chai",
+            "values": [
+              0.33,
+              0.67,
+              0
+            ]
+          },
+          {
+            "name": "peeti",
+            "values": [
+              0.5,
+              0.25,
+              0.25
+            ]
+          }
+        ]
+      },
+      "caption": "Mask ke baad aage wale shabd ka dhyaan 0, aur har row ka jod phir bhi 1."
+    },
+    {
+      "title": "Decoder ke teen hisse",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Masked attention",
+            "icon": "hidden",
+            "lines": [
+              "apne likhe shabd"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Cross-attention",
+            "icon": "link",
+            "lines": [
+              "Q decoder se",
+              "K, V encoder se"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Feed forward",
+            "icon": "brain",
+            "lines": [
+              "har shabd alag"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Training aur likhna",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Training",
+            "icon": "bolt",
+            "lines": [
+              "sahi line pata hai",
+              "sab jagah ek saath"
+            ],
+            "good": 0
+          },
+          {
+            "title": "Likhna",
+            "icon": "walk",
+            "lines": [
+              "ek-ek shabd",
+              "apna likha wapas input"
+            ],
+            "good": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Teen parivaar",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "Kya rakha",
+          "Jaise",
+          "Kaam"
+        ],
+        "rows": [
+          [
+            "sirf encoder",
+            "BERT",
+            "samajhna"
+          ],
+          [
+            "sirf decoder",
+            "GPT",
+            "likhna"
+          ],
+          [
+            "dono",
+            "T5",
+            "translation, summary"
+          ]
+        ],
+        "mark": 0
+      }
+    },
+    {
+      "title": "Transformer yaad rakho",
+      "figure": {
+        "type": "trick",
+        "icon": "settings",
+        "say": "Jagah jodo, dhyaan do, phir socho; decoder aage mat dekho!",
+        "parts": [
+          [
+            "jagah",
+            "positional encoding"
+          ],
+          [
+            "dhyaan",
+            "multi-head attention"
+          ],
+          [
+            "socho",
+            "feed forward"
+          ],
+          [
+            "mat dekho",
+            "causal mask"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Score ko √d se bhaag kyun dete hain?",
+      "options": [
+        "Taaki softmax ek hi shabd par na atke",
+        "Taaki model ke parameters kam ho jaayein",
+        "Taaki shabdon ka order yaad reh jaaye"
+      ],
+      "why": "Bade score par softmax lagbhag 0 aur 1 deta hai, aur gradient bahut chhota ho jaata hai."
+    },
+    {
+      "text": "Cross-attention mein Query kahan se aati hai?",
+      "options": [
+        "Decoder se",
+        "Encoder se",
+        "Softmax se"
+      ],
+      "why": "Decoder poochhta hai; Key aur Value encoder ke paas hain."
+    },
+    {
+      "text": "Model 512 ka hai, heads 8. Ek head kitne numbers par kaam karta hai?",
+      "options": [
+        "64",
+        "512",
+        "4096"
+      ],
+      "why": "512 ko 8 heads mein baanta.",
+      "check": "512 // 8"
+    },
+    {
+      "text": "Decoder mein mask na lagayein toh?",
+      "options": [
+        "Training mein agla shabd dekhkar nakal karega",
+        "Encoder ki line decoder tak pahunchegi hi nahi",
+        "Har shabd ka dhyaan sirf khud par reh jaayega"
+      ],
+      "why": "Likhte waqt agla shabd hota hi nahi, tab model phas jaata hai."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Self-attention, teeno matrix ke saath",
+      "text": "Card wale 3 shabd. Dekho √2 ke bina dhyaan kitna badalta hai.",
+      "code": "import torch\nimport torch.nn.functional as F\n\nshabd = [\"Asha\", \"chai\", \"peeti\"]\nx = torch.tensor([[1., 0], [0, 1], [1, -1]])\nW_Q = torch.tensor([[1., 1], [-1, 0]])\nW_K = torch.tensor([[1., 0], [0, 1]])\nW_V = torch.tensor([[1., 2], [2, 0]])\n\nQ, K, V = x @ W_Q, x @ W_K, x @ W_V\nscore = Q @ K.T\nprint(\"Score:\", score.int().tolist())\ndhyaan = F.softmax(score / 2 ** 0.5, dim=-1)\nfor naam, d, z in zip(shabd, dhyaan, dhyaan @ V):\n    print(naam.ljust(6), \"dhyaan\", d.numpy().round(2), \" naya vector\", z.numpy().round(2))\nprint(\"Bina √2, peeti:\", F.softmax(score[2], dim=-1).numpy().round(2))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Mask aur position",
+      "text": "Mask softmax se PEHLE lagta hai. Phir position ke nishaan.",
+      "code": "mask = torch.triu(torch.ones(3, 3), 1).bool()\ndhyaan = F.softmax((score / 2 ** 0.5).masked_fill(mask, float(\"-inf\")), dim=-1)\nfor naam, d in zip(shabd, dhyaan):\n    print(naam.ljust(6), d.numpy().round(2), \" jod\", round(d.sum().item(), 2))\n\ndef position(kitne, d):\n    pos = torch.arange(kitne).float().unsqueeze(1)\n    gati = 10000 ** (torch.arange(0, d, 2).float() / d)\n    pe = torch.zeros(kitne, d)\n    pe[:, 0::2] = torch.sin(pos / gati)\n    pe[:, 1::2] = torch.cos(pos / gati)\n    return pe\n\nfor i, row in enumerate(position(3, 4)):\n    print(\"jagah\", i, row.numpy().round(2))"
+    },
+    {
+      "id": "c3",
+      "title": "3. Decoder ka ek block",
+      "text": "Teen hisse, har ek ke baad jodo + normalize.",
+      "code": "import torch.nn as nn\n\nclass DecoderBlock(nn.Module):\n    def __init__(self, d, heads):\n        super().__init__()\n        self.khud = nn.MultiheadAttention(d, heads, batch_first=True)\n        self.cross = nn.MultiheadAttention(d, heads, batch_first=True)\n        self.ff = nn.Sequential(nn.Linear(d, 4 * d), nn.ReLU(), nn.Linear(4 * d, d))\n        self.n1, self.n2, self.n3 = nn.LayerNorm(d), nn.LayerNorm(d), nn.LayerNorm(d)\n\n    def forward(self, y, encoder_out):\n        n = y.shape[1]\n        mask = torch.triu(torch.ones(n, n), 1).bool()\n        y = self.n1(y + self.khud(y, y, y, attn_mask=mask)[0])\n        naya, dhyaan = self.cross(y, encoder_out, encoder_out)\n        y = self.n2(y + naya)\n        return self.n3(y + self.ff(y)), dhyaan\n\nblock = DecoderBlock(16, 4)\nencoder_out = torch.randn(1, 4, 16)      # 4 Hindi shabd\nlikha = torch.randn(1, 3, 16)            # 3 English shabd\nout, dhyaan = block(likha, encoder_out)\nprint(\"Bahar:\", tuple(out.shape))\nprint(\"Cross-attention ki table:\", tuple(dhyaan.shape))\nprint(\"Parameters:\", sum(p.numel() for p in block.parameters()))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "Decoder ke 3 shabdon ke score diye hain. Causal mask lagao, phir softmax. Doosra shabd ab pehle shabd par kitna dhyaan deta hai? answer mein rakho.",
+    "code": "import torch\nimport torch.nn.functional as F\n\nscore = torch.tensor([[2.0, 1.0, 3.0], [1.0, 2.0, 2.0], [0.0, 1.0, 1.0]])\n\ndhyaan = F.softmax(score, dim=-1)\nanswer = dhyaan[1, 0].item()\nprint(dhyaan, answer)",
+    "watch": "answer",
+    "solution": "import torch\nimport torch.nn.functional as F\n\nscore = torch.tensor([[2.0, 1.0, 3.0], [1.0, 2.0, 2.0], [0.0, 1.0, 1.0]])\n\nmask = torch.triu(torch.ones(3, 3), 1).bool()\ndhyaan = F.softmax(score.masked_fill(mask, float(\"-inf\")), dim=-1)\nanswer = dhyaan[1, 0].item()\nprint(dhyaan, answer)",
+    "hints": [
+      "Abhi doosra shabd teesre ko bhi dekh raha hai. Softmax se pehle aage wale score ko minus infinity banao.",
+      "`mask = torch.triu(torch.ones(3, 3), ___).bool()`, phir `score.masked_fill(mask, float(\"___\"))` par softmax."
+    ],
+    "success": "Teesra shabd chhup gaya, toh uska hissa pehle do mein bant gaya: 0.16 se 0.27.",
+    "tolerance": 0.01,
+    "answer": 0.268941
+  }
+}

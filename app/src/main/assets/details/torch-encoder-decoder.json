@@ -1,0 +1,150 @@
+{
+ "parts": [
+  {
+   "title": "Problem: andar 4 shabd, bahar 3",
+   "blocks": [
+    "Ab tak ke RNN ya toh poori line ka ek jawab dete the, ya har shabd ka ek. Translation inmein se kuch bhi nahi hai. \"Asha chai peeti hai\" mein 4 shabd hain, \"Asha drinks tea\" mein 3. Shabdon ka order bhi badal gaya: Hindi mein chai verb se pehle hai, English mein baad mein.",
+    "Agar har shabd padhte hi uska English likhte jaao, toh doosre number par \"tea\" likh doge, jo galat hai. Achha translator pehle poori baat sunta hai, phir bolta hai. Yahi idea encoder-decoder ka hai, jise sequence-to-sequence ya seq2seq bhi kehte hain.",
+    {
+     "points": [
+      "Translation: Hindi se English.",
+      "Summary: lamba lekh se do line.",
+      "Sawaal-jawab aur chat."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Encoder: padho aur samjho",
+   "blocks": [
+    "Encoder ek aam RNN, LSTM ya GRU hai. Woh ek-ek shabd padhta hai, yaad badalta hai, aur kuch likhta nahi. Aakhri yaad mein poori line ka nichod hota hai. Ise context vector kehte hain.",
+    {
+     "formula": "h_t = f( h_(t-1), x_t )\ncontext = h_n",
+     "where": [
+      [
+       "x_t",
+       "t number ke shabd ki embedding"
+      ],
+      [
+       "h_t",
+       "t shabd padhne ke baad ki yaad"
+      ],
+      [
+       "f",
+       "RNN, LSTM ya GRU ka ek step"
+      ],
+      [
+       "h_n",
+       "aakhri shabd ke baad ki yaad"
+      ]
+     ]
+    },
+    "LSTM ho toh do cheezein aage jaati hain: h aur c. Isliye encoder aur decoder mein aksar ek hi type aur ek hi size rakhte hain, taaki yaad seedhe fit ho jaaye."
+   ]
+  },
+  {
+   "title": "Decoder: ek-ek shabd likho",
+   "blocks": [
+    "Decoder bhi ek RNN hai, par uski yaad 0 se nahi, context vector se shuru hoti hai. Do khaas nishaan chahiye: `<start>`, jisse likhna shuru ho, aur `<end>`, jisse pata chale ki ab rukna hai. Isi `<end>` ki wajah se bahar ki lambai pehle se batani nahi padti.",
+    {
+     "steps": [
+      "Input do: pichhla likha shabd (pehli baar `<start>`).",
+      "Yaad badlo: s_t = f(s_(t-1), pichhla shabd).",
+      "Linear layer se poori vocabulary ke har shabd ka score nikaalo.",
+      "Softmax se probability banao aur shabd chuno.",
+      "`<end>` aaye toh ruko, warna chune hue shabd ke saath step 1 par jaao."
+     ]
+    },
+    "Linear layer mein us bhasha ki poori vocabulary jitne outputs hote hain, sirf is line ke shabd nahi. 20,000 shabd ki vocabulary ho toh har step par 20,000 score. Jo shabd vocabulary mein nahi, model use kabhi likh nahi sakta."
+   ]
+  },
+  {
+   "title": "Teacher forcing",
+   "blocks": [
+    "Training ke shuru mein decoder bahut galat likhta hai. Maan lo \"Asha\" ki jagah usne \"Dog\" likh diya. Ab yahi \"Dog\" agla input bana toh baaki line bhi bekaar jaayegi, aur model samajh nahi payega ki galti kahan thi.",
+    "Isliye training mein agla input hamesha SAHI shabd hota hai, chahe model ne kuch bhi likha ho. Galti phir bhi gini jaati hai, bas aage nahi failti. Ise teacher forcing kehte hain.",
+    {
+     "example": "Decoder ka input:  <start>  Asha    drinks  tea\nSahi jawab:        Asha     drinks  tea     <end>\n\nYaani input wahi line hai, ek kadam khiski hui."
+    },
+    "Iska ek nuksaan hai. Asli istemaal mein sahi line hoti hi nahi, decoder ko apna likha khud padhna padta hai. Apni galti se sambhalna usne kabhi seekha nahi, isliye ek galat shabd aage ki line bigaad sakta hai. Ise exposure bias kehte hain."
+   ]
+  },
+  {
+   "title": "Code: do GRU jodo",
+   "blocks": [
+    {
+     "code": "import torch\nimport torch.nn as nn\n\nemb_hi, emb_en = nn.Embedding(50, 16), nn.Embedding(40, 16)\nencoder = nn.GRU(16, 32, batch_first=True)\ndecoder = nn.GRU(16, 32, batch_first=True)\nfc = nn.Linear(32, 40)                  # English vocabulary 40\n\nhindi = torch.randint(0, 50, (8, 4))    # 8 line, 4 shabd\nen_in = torch.randint(0, 40, (8, 4))    # <start> + sahi shabd\nen_out = torch.randint(0, 40, (8, 4))   # sahi shabd + <end>\n\n_, context = encoder(emb_hi(hindi))     # (1, 8, 32)\nout, _ = decoder(emb_en(en_in), context)\nscore = fc(out)                         # (8, 4, 40)\nloss = nn.CrossEntropyLoss()(score.reshape(-1, 40),\n                             en_out.reshape(-1))"
+    },
+    "`reshape` isliye ki `CrossEntropyLoss` ko har shabd ek alag sawaal ki tarah chahiye: 8 x 4 = 32 sawaal, har ek mein 40 options.",
+    {
+     "mistake": "Jaanch ke waqt bhi decoder ko sahi line de dena. Score bahut achha dikhega, par woh jhootha hai. Jaanch mein loop chalao aur model ka apna shabd hi agla input banao."
+    }
+   ]
+  },
+  {
+   "title": "Bottleneck: lambi line tootti kyun hai",
+   "blocks": [
+    "Context vector ka size fix hai. 4 shabd ki line ho ya 60 ki, sab kuch utne hi numbers mein bharna hai. Jaise poori kitaab ki summary ek hi SMS mein likhna.",
+    {
+     "example": "Humne ulta likhne wala kaam ek chhote GRU (yaad 16 numbers) ko sikhaya, 300 lines, 300 kadam, 3 alag shuruaat. Nayi lines par sahi ank:\n3 ank ki line: 99 se 100%\n6 ank ki line: 89 se 91%\n12 ank ki line: 58 se 69%"
+    },
+    "Lambi line mushkil hone ki aur bhi wajah hain, par fix size ka context unmein badi hai. Doosri kami yeh hai ki decoder ko pata nahi chalta ki abhi jo shabd likhna hai, woh andar ke kis shabd se aata hai."
+   ]
+  },
+  {
+   "title": "Attention: har shabd ka apna context",
+   "blocks": [
+    "Ilaaj seedha hai. Encoder ki sirf aakhri yaad mat rakho, saari rakho. Har shabd likhte waqt decoder un sab ko dekhe aur kaam wale par zyada dhyaan de.",
+    {
+     "formula": "e_j = score(s, h_j)\na_j = e^(e_j) / jod( e^(e_k) )\ncontext = jod( a_j x h_j )",
+     "where": [
+      [
+       "s",
+       "decoder ki yaad"
+      ],
+      [
+       "h_j",
+       "encoder ki j number ki yaad"
+      ],
+      [
+       "e_j",
+       "alignment score: dono kitna milte hain"
+      ],
+      [
+       "a_j",
+       "dhyaan: softmax ke baad, kul 1"
+      ]
+     ]
+    },
+    {
+     "example": "\"drinks\" likhna hai, s = [0, 0, 1]\nAsha h = [2,0,0], chai [0,2,0], peeti [0,0,2], hai [0,0,1]\n\nScore (guna karke jodo): 0, 0, 2, 1\ne^score: 1, 1, 7.39, 2.72   jod 12.11\nDhyaan: 0.08, 0.08, 0.61, 0.22\n\ncontext = 0.08 x [2,0,0] + 0.08 x [0,2,0]\n        + 0.61 x [0,0,2] + 0.22 x [0,0,1]\n        = [0.17, 0.17, 1.45]   (poore numbers se)"
+    },
+    "Sabse zyada dhyaan \"peeti\" par gaya. \"tea\" likhte waqt yahi dhyaan \"chai\" par chala jaata hai, isliye ulta order bhi koi dikkat nahi. Score nikaalne ke do mashhoor tareeke hain: seedha dot product (Luong), ya ek chhota neural network (Bahdanau). Woh network sab jodon ke liye ek hi hota hai.",
+    "Dhyaan ke weights parameters nahi hain. Woh har line ke liye naye bante hain: 50 shabd andar aur 50 bahar hon toh 2,500 weights."
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "What is the bottleneck problem in a basic encoder-decoder?",
+      "Basic seq2seq mein encoder poore input ko ek fixed-size context vector mein compress karta hai. Lambi sentence ki saari detail usme nahi samaati, khaaskar shuru ke shabdon ki. Isliye sentence lambi hone par quality girti hai. Attention har output step par saare encoder hidden states ka weighted sum deta hai, jisse yeh bottleneck hat jaata hai."
+     ]
+    },
+    {
+     "asked": [
+      "What is teacher forcing, and what is its drawback?",
+      "Teacher forcing mein training ke waqt decoder ko uske apne prediction ki jagah ground truth ka pichhla word diya jaata hai. Isse training tez aur stable hoti hai, kyunki ek galti aage nahi failti. Drawback exposure bias hai: inference mein model apne predictions par chalta hai, jo usne training mein kabhi input ki tarah nahi dekhe. Scheduled sampling ise kam karne ka ek tareeka hai."
+     ]
+    },
+    {
+     "asked": [
+      "What did attention not solve in RNN based models?",
+      "Attention ne long sentences aur alignment mein madad ki, par encoder aur decoder phir bhi RNN the. RNN ek time step ke baad hi agla kar sakta hai, isliye GPU par parallel training nahi ho paati. Isi wajah se Transformer ne RNN hata diya aur sirf attention par model banaya."
+     ]
+    }
+   ]
+  }
+ ]
+}

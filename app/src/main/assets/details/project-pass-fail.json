@@ -1,0 +1,141 @@
+{
+ "parts": [
+  {
+   "title": "Sawaal aur galti ki keemat",
+   "blocks": [
+    "School chahta hai ki jo students fail ho sakte hain unka pata pehle chal jaaye, taaki teacher time par madad karein. Jawab do group mein se ek hai, pass ya fail, isliye yeh classification hai.",
+    "Pehle socho ki model ka jawab kaam kaise aayega. Model \"fail\" bole toh student ko extra class milegi. Galat bola toh bas thoda extra time gaya. Par jo sach mein fail hone wala tha aur model ne \"pass\" bola, us tak madad pahunchi hi nahi. Dono galtiyan barabar nahi hain, isliye sirf accuracy kaafi nahi hogi.",
+    "Ek baat aur: feature wahi lo jo exam se pehle pata ho. Exam ke baad wali cheez, jaise final result sheet ka grade, dena cheating hai. Yahan teen features hain: roz ki padhai ke ghante, attendance aur neend."
+   ]
+  },
+  {
+   "title": "Data dekho",
+   "blocks": [
+    {
+     "example": "60 students: 36 pass, 24 fail\n\nAverage        fail     pass\nghante          2.3      6.7\nattendance     65.7     74.0\nneend           6.6      6.7"
+    },
+    "Ghante mein bada farq hai, attendance mein thoda, neend mein na ke barabar. Model bana bhi nahi aur pata chal gaya ki kaunsa feature kaam ka hai. Yeh table `df.groupby(\"pass\").mean()` se banti hai.",
+    "Groups ki ginti dekhna bhi zaroori hai. Agar 100 mein se 95 pass hote, toh sabko \"pass\" bolne wala model 95% accuracy le aata aur kisi fail student ko nahi pakadta. Yahan 60-40 ke aas-paas hai, toh haalat theek hai.",
+    {
+     "points": [
+      "Khaali values, duplicate rows aur namumkin numbers dekho, jaise attendance 140.",
+      "Shabd wale columns hon toh one-hot karo.",
+      "Label ko 0/1 karo aur likh kar rakho ki 1 kya hai. Yahan 1 = pass, 0 = fail."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Baanto aur baseline lo",
+   "blocks": [
+    "45 students train mein, 15 test mein. Classification mein `stratify=y` dena achhi aadat hai: isse train aur test dono mein pass aur fail ka hissa lagbhag barabar rehta hai. Lesson mein yeh nahi lagaya tha, isliye uske numbers wale code mein bhi nahi hai.",
+    "Aalsi model har student ko \"pass\" bolta hai. Train par cross-validation mein uski accuracy 0.578 aayi. Jo model isse aage na nikle, woh bekaar hai. Dhyan do ki test ke 15 mein 10 pass hain, toh wahan yahi aalsi model 0.667 le aata hai. Isliye score ko hamesha baseline ke saath padho."
+   ]
+  },
+  {
+   "title": "Teen models, ek muqabla",
+   "blocks": [
+    {
+     "code": "import numpy as np\nfrom sklearn.model_selection import (train_test_split,\n                                     cross_val_score)\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.tree import DecisionTreeClassifier\n\nrng = np.random.default_rng(7)\nhours = rng.uniform(0, 10, size=60)\natt = rng.uniform(40, 100, size=60)\nsleep = rng.uniform(4, 9, size=60)\nscore = (6 * hours + 0.4 * att + 2 * sleep\n         + rng.normal(scale=6, size=60))\nX = np.column_stack([hours, att, sleep])\ny = (score > 65).astype(int)      # 1 = pass\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.25, random_state=0)\n\nmodels = {\n  \"Logistic\": make_pipeline(StandardScaler(),\n                            LogisticRegression()),\n  \"KNN\": make_pipeline(StandardScaler(),\n                       KNeighborsClassifier(5)),\n  \"Tree\": DecisionTreeClassifier(max_depth=3,\n                                 random_state=0)}\nfor name, m in models.items():\n    s = cross_val_score(m, X_train, y_train, cv=5)\n    print(name, round(s.mean(), 3))  # 0.822 0.889 0.8"
+    },
+    "KNN ka 0.889 mein scaler ka bada haath hai. KNN doori naapta hai, aur attendance 40 se 100 tak jaati hai jabki ghante 0 se 10 tak. Scaler hata do toh attendance sab par haavi ho jaati hai aur KNN ka score 0.711 reh jaata hai. Tree ko scaling nahi chahiye, kyunki woh ek baar mein ek hi feature par sawaal poochhta hai.",
+    "Tree ka train score 0.978 hai aur CV 0.8: yahan ratne ki nishaani dikh rahi hai. Aur yaad rakho, 45 students par 0.889 aur 0.822 ka farq sirf 3 students ka hai. Itne chhote data par \"KNN jeeta\" thodi dheemi awaaz mein bolo."
+   ]
+  },
+  {
+   "title": "Tune karo",
+   "blocks": [
+    "KNN mein kitne padosi dekhne hain, yeh setting hum chunte hain. `GridSearchCV` ko list do, woh har combination ko 5-fold se jaanchta hai.",
+    {
+     "code": "from sklearn.model_selection import GridSearchCV\n\ngrid = {\n  \"kneighborsclassifier__n_neighbors\": [3, 5, 7, 9, 11],\n  \"kneighborsclassifier__weights\": [\"uniform\",\n                                    \"distance\"]}\nsearch = GridSearchCV(models[\"KNN\"], grid, cv=5)\nsearch.fit(X_train, y_train)\nprint(search.best_params_)\nprint(round(search.best_score_, 3))   # 0.889"
+    },
+    {
+     "example": "5 padosi * 2 weights = 10 combinations\n10 * 5 folds = 50 baar training\nSabse achha: 5 padosi, uniform, 0.889. Wahi jo pehle tha!"
+    },
+    "`uniform` mein har padosi ka vote barabar hai, `distance` mein paas wale ka zyada. Combinations hazaaron mein ho jaayein toh `RandomizedSearchCV` lo, jo unmein se kuch hi random chun kar jaanchta hai."
+   ]
+  },
+  {
+   "title": "Test par jaancho",
+   "blocks": [
+    {
+     "example": "15 test students, KNN:\n4 fail sahi pakde, 1 fail ko pass bola\n9 pass sahi, 1 pass ko fail bola\n\nAccuracy = (4 + 9) / 15 = 0.867\nFail ka recall = 4 / 5 = 0.80\nFail ka precision = 4 / 5 = 0.80"
+    },
+    "Recall poochhta hai: jitne sach mein fail the, unmein se kitne pakde? Precision poochhta hai: jinhe fail bola, unmein se kitne sach mein fail the? School ke liye recall zyada zaroori hai. `classification_report(y_test, guess)` yeh sab ek saath deta hai.",
+    "Recall badhana ho toh threshold badlo. Logistic model chance deta hai. \"Pass\" tabhi bolo jab chance 0.5 ki jagah 0.7 se upar ho.",
+    {
+     "table": {
+      "headers": [
+       "Pass bolne ki seema",
+       "19 mein se fail pakde",
+       "Jhoothi chinta"
+      ],
+      "rows": [
+       [
+        "0.5",
+        "15",
+        "4"
+       ],
+       [
+        "0.7",
+        "17",
+        "7"
+       ],
+       [
+        "0.8",
+        "19",
+        "10"
+       ]
+      ]
+     }
+    },
+    "Yeh numbers train par cross-validation se hain, kyunki threshold bhi ek setting hai aur test se nahi chunte. Kaunsi row lein, yeh school tay karega: kitne extra students ko class de sakte hain?"
+   ]
+  },
+  {
+   "title": "Save karo aur app mein lagao",
+   "blocks": [
+    "Yeh hissa computer par karo. Poori pipeline save hoti hai, scaler ke saath.",
+    {
+     "code": "import joblib\nbest = models[\"KNN\"].fit(X_train, y_train)\njoblib.dump(best, \"passfail.joblib\")\n\nmodel = joblib.load(\"passfail.joblib\")\nnaya = [[6, 75, 7]]       # ghante, attendance, neend\nprint(model.predict(naya))    # [1], yaani pass"
+    },
+    "Iske aage Streamlit ka chhota form lag sakta hai: teen number input, ek button, aur `predict` ka jawab. Streamlit bhi computer par hi chalta hai. Screen par \"tum fail hoge\" mat likho. \"Thodi madad kaam aayegi\" likho, aur aakhri faisla teacher par chhodo.",
+    "Agle saal syllabus badla ya naya school juda, toh purana model chook sakta hai. Asli result aane par score dobara naapo aur naye data se phir train karo."
+   ]
+  },
+  {
+   "title": "Galtiyan",
+   "blocks": [
+    {
+     "mistake": "Test score dekhkar model badalna. Yahan logistic ne test ke paanchon fail pakde, KNN ne 4. Mann karega ki ab logistic le lo, par 1 student ke farq par test se chunoge toh test imtihaan nahi rahega. Fail pakadna zaroori tha toh pehle se recall ko naap banate aur CV mein wahi dekhte."
+    },
+    {
+     "mistake": "`recall_score` ka default 1 wala group dekhna bhool jaana. Yahan 1 pass hai. Fail ka recall chahiye toh `pos_label=0` likho."
+    }
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "How did you choose between your models?",
+      "Maine training set par 5-fold cross-validation chalaya aur same folds par teen models compare kiye: logistic 0.822, KNN 0.889, tree 0.8. Baseline 0.578 tha. KNN aur logistic pipeline mein scaler ke saath the, taaki leakage na ho. KNN chuna aur test set par ek hi baar evaluate kiya, accuracy 0.867. Data chhota hai, isliye yeh farq pakka nahi maan sakte."
+     ]
+    },
+    {
+     "asked": [
+      "Which metric matters most for finding students at risk?",
+      "Fail class ka recall, kyunki missed student ko help nahi milti aur woh galti mehngi hai. Par recall akela dekhein toh sabko fail bolkar bhi 1.0 aa jaata hai, isliye precision bhi dekhte hain. Dono ka balance F1 mein milta hai. Threshold ko school ki capacity ke hisaab se cross-validation par set karte hain."
+     ]
+    },
+    {
+     "asked": [
+      "What is data leakage in such a project?",
+      "Jab training mein aisi information aa jaaye jo prediction ke waqt available nahi hogi, toh ise data leakage kehte hain. Jaise final grade ko feature banana, ya scaler ko poore data par fit karna. Score bahut achha dikhta hai par real world mein gir jaata hai. Bachne ke liye pehle split karo, preprocessing pipeline mein rakho aur har feature par poochho: yeh us din pata hoga?"
+     ]
+    }
+   ]
+  }
+ ]
+}

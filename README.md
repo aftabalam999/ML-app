@@ -5,7 +5,7 @@ An Android app to learn machine learning by seeing it, running it and changing i
 - **A starting path:** before the first lesson the app asks how much Python the learner knows: none (starts with Python),
   some (four questions decide), or well (starts with supervised learning). They can skip it, and change it on the home screen.
 - **Python:** 7 short lessons from the very first line of code (variables, lists and loops, if/else, functions, dictionaries, NumPy).
-- **Supervised Learning:** from the start, 29 lessons: regression, building a good model,
+- **Supervised Learning:** from the start, 32 lessons: regression, building a good model,
   classification, trees and beyond, real-world questions (ROC-AUC, rare cases, text, time series), and two projects.
 - **Data Science:** 14 lessons: pandas, a little statistics, and four projects on real Indian data (fertiliser and crops,
   Mumbai's rain, the price of tea, the climate of 30 cities). `tools/get_datasets.py` fetched the data and names its sources
@@ -15,17 +15,21 @@ An Android app to learn machine learning by seeing it, running it and changing i
   pictures, and in each lesson how the algorithm solves the problem, step by step.
 - **Reinforcement Learning:** 29 lessons in the same style: bandits, planning in a small maze, learning by playing
   (Monte Carlo to Q-learning and Dyna-Q), deep and policy methods (DQN, PPO, SAC), MCTS, RLHF, and two projects.
-- **PyTorch aur Deep Learning:** 18 lessons, from the first tensor to CNN, LSTM, attention and a tiny language model.
+- **PyTorch aur Deep Learning:** 22 lessons, from the first tensor to CNN, LSTM, attention, the Transformer and a tiny language model.
   Real PyTorch has no build for the phone, so `import torch` finds `assets/runner/torch.py`: a small one written with
   NumPy, with the same names, shapes and error messages. `python3 tools/test_torch.py` checks its gradients and results.
 - **AI Engineer:** 15 lessons: LLMs, embeddings, semantic search, RAG, agents and MCP, quantization, speech and voice, and
   using AI responsibly.
 - **Software Engineer:** 16 lessons on turning a model into a product: APIs, databases, caching, Docker, scaling, testing,
   security, and a career map. The code is small Python simulations; the app does not teach JavaScript and says so.
-- **Cards to look up and remember:** 126 interview questions (Hinglish answer, everyday example, an English line to say)
+- **Cards to look up and remember:** 126 interview questions (a short Hinglish answer, an everyday example, a full answer of about 180 words, an English line to say)
   and 100 errors (what, why, how to spot, how to fix), with search. A card marked "Yaad hai" comes back after 3, 7, 16
   and 35 days, as quiz questions do, and five cards count as a day's work for the streak. They are in
   `assets/decks/`; a card's `id` never changes, and `lesson` links the lesson that teaches it (`Deck.kt`, `DeckScreens.kt`).
+- Most lessons on models have a long explanation in words after the pictures (**Detail**): why, how step by step, formulas,
+  examples worked with numbers, code, common mistakes and interview questions. They are in `assets/details/<slug>.json`, read only
+  when the lesson opens, and `Detail.kt` lists the kinds of blocks. `tools/check_details.py` checks their form. What they
+  cover follows two long courses the owner chose; the words, examples and numbers are our own, and numbers are worked out in Python.
 - Every lesson has cards with pictures to read (**Padho**), a four-question
   **Quiz** to tap through, editable Python cells with real scikit-learn
   (**Chalao**) and a challenge the app checks (**Karo**). The linear regression lesson also has a graph to drag
@@ -245,6 +249,7 @@ The Python runner is tested in Chromium with the app's own address, headers and 
 | `app/src/main/assets/lessons/` | Lesson data and code |
 | `Lesson.kt` | Lessons, tracks and the catalog |
 | `Updater.kt` | Finds, downloads and installs a newer version |
+| `Detail.kt` | The long explanation of a lesson: its parts and how they look |
 | `Figure.kt`, `Figures.kt` | The pictures in lesson cards: their data and how they are drawn |
 | `Theme.kt`, `Components.kt` | Colours, fonts and the shared cards, top bar and progress bar |
 | `StartScreen.kt` | "How much Python do you know?" and the path that follows |

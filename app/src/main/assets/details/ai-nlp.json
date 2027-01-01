@@ -1,0 +1,179 @@
+{
+ "parts": [
+  {
+   "title": "NLP kyun chahiye",
+   "blocks": [
+    "Computer andar se sirf numbers samajhta hai, aur insaan Hindi, Tamil ya English mein baat karta hai. Natural Language Processing yaani NLP AI ka woh hissa hai jo is doori ko bharta hai: machine insaani bhasha ko padhe, samjhe aur likhe.",
+    {
+     "points": [
+      "Spam filter: 'lottery lagi hai' jaise message alag karna.",
+      "Sentiment analysis: review khush hai, naraaz hai ya beech ka.",
+      "Translation, voice assistant aur chatbot.",
+      "Search: tumhare sawaal se milte page dhoondhna."
+     ]
+    },
+    "Bhasha mushkil isliye hai ki ek hi shabd ke kai matlab hote hain. 'Kya baat hai, bijli phir chali gayi' mein tareef nahi, taana hai. Python jaisi programming language mein aisi uljhan nahi hoti."
+   ]
+  },
+  {
+   "title": "NLP ke 3 tareeke",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "tareeka",
+       "kaise",
+       "kami"
+      ],
+      "rows": [
+       [
+        "Rules",
+        "insaan ne likha: 'lottery' ho toh spam",
+        "har baat ka rule nahi likh sakte"
+       ],
+       [
+        "Machine Learning",
+        "shabd gino, phir Naive Bayes jaisa model",
+        "kram aur matlab kam pakadta hai"
+       ],
+       [
+        "Deep Learning",
+        "network khud vector aur context seekhta hai",
+        "bahut data aur bada computer"
+       ]
+      ]
+     }
+    },
+    "Yeh ek doosre ko mitate nahi. Phone number dhoondhna ho toh ek rule kaafi hai. Chhote classification ke kaam mein ML tez aur sasta hai. Lambi baatcheet ya translation ke liye aaj zyadatar Transformer wale models lete hain."
+   ]
+  },
+  {
+   "title": "Poora raasta",
+   "blocks": [
+    {
+     "steps": [
+      "Text jama karo: taiyar dataset, app ke reviews, API ya form. Website se uthana ho toh uske rules pehle dekho.",
+      "Saaf karo: lowercase, links, HTML tags, faaltu nishaan.",
+      "Tokens mein todo.",
+      "Shabd ko mool roop do, agar zaroorat ho.",
+      "Numbers yaani vector banao.",
+      "Model ko sikhao aur naye text par jaancho."
+     ]
+    },
+    "Naye message par bhi bilkul yahi safai lagani hai. Train mein lowercase kiya aur baad mein bhool gaye, toh model ke liye 'Free' ek anjaana shabd hai.",
+    "Safai kaam dekh kar karo. Emoji mein aksar mood chhupa hota hai, isliye review mein unhe hatana nuksaan kar sakta hai. Bade language models ko poora text chahiye: unke liye nishaan aur aam shabd mat hatao."
+   ]
+  },
+  {
+   "title": "Tokenization",
+   "blocks": [
+    "Text ko chhote tukdon mein todna tokenization hai. Har tukda token hai. Sirf space par todoge toh nishaan shabd se chipak jaata hai.",
+    {
+     "example": "Text: Arre, chai garam hai!\nSpace par: 'Arre,' 'chai' 'garam' 'hai!' = 4 tokens\nNishaan alag karke: 'Arre' ',' 'chai' 'garam' 'hai' '!' = 6 tokens"
+    },
+    "Pehle tareeke mein 'hai!' aur 'hai' do alag shabd gine jaate. LLM shabd se bhi chhote tukde lete hain. Anjaana lamba shabd aaye toh usko jaane-pehchaane tukdon mein tod dete hain, isliye naya shabd aam taur par poora gayab nahi hota."
+   ]
+  },
+  {
+   "title": "Stop words, stemming aur lemmatization",
+   "blocks": [
+    "Stop words woh aam shabd hain jo har jagah milte hain: 'hai', 'ka', 'the', 'is'. Shabd ginne wale models mein unhe hatane se columns kam hote hain. Par NLTK ki English list mein 'not' bhi hai, aur usko hatane se matlab palat sakta hai.",
+    {
+     "table": {
+      "headers": [
+       "",
+       "Stemming",
+       "Lemmatization"
+      ],
+      "rows": [
+       [
+        "kaise",
+        "shabd ki poonchh kaato",
+        "dictionary aur grammar dekho"
+       ],
+       [
+        "studies",
+        "studi",
+        "study"
+       ],
+       [
+        "better",
+        "better",
+        "good"
+       ],
+       [
+        "speed",
+        "tez",
+        "thoda dheema"
+       ]
+      ]
+     }
+    },
+    "Dono ka maqsad ek hai: play, played, playing ko ek hi column mein laana. Teeno alag gine jaayein toh har ek ke hisse mein kam examples aate hain, aur model kam seekhta hai. Stemming mein kabhi 2 alag matlab wale shabd ek ho jaate hain, jaise university aur universe dono 'univers'.",
+    {
+     "mistake": "Har kaam mein stemming laga dena. LLM aur Transformer models ke saath iski zaroorat aam taur par nahi hoti, aur kata hua shabd unhe ulta pareshan karta hai."
+    }
+   ]
+  },
+  {
+   "title": "Vector se embedding tak",
+   "blocks": [
+    "Vector bas numbers ki list hai. Shabd ginne wale vector mein har shabd ka apna column hota hai, isliye chai aur kaafi ka koi rishta nahi dikhta. Embedding aisa vector hai jo model ne seekha hai, taaki milte matlab wale shabd paas aayein.",
+    "Seekhta kaise hai? Shabd ke saathi dekh kar. 'garam chai piyo' aur 'garam kaafi piyo' mein chai aur kaafi ke saathi same hain, toh unke vector bhi paas aa jaate hain.",
+    {
+     "formula": "cosine = (a . b) / (|a| * |b|)",
+     "where": [
+      [
+       "a . b",
+       "same jagah ke numbers multiply karke jodo"
+      ],
+      [
+       "|a|",
+       "vector ki lambai"
+      ],
+      [
+       "cosine",
+       "1 ke paas: same disha; 0: koi mel nahi"
+      ]
+     ]
+    },
+    {
+     "example": "Namoona: chai (1, 4), kaafi (1.4, 4.3), bus (4, 1)\nchai . kaafi = 1.4 + 17.2 = 18.6\ncosine = 18.6 / (4.12 x 4.52) = 0.998\nchai . bus = 4 + 4 = 8\ncosine = 8 / (4.12 x 4.12) = 0.47"
+    },
+    "Asli embeddings mein 2 nahi, aksar sainkdon numbers hote hain. Kisi ek number ka seedha matlab batana mushkil hota hai. Purane embeddings jaise word2vec har shabd ko ek hi vector dete hain. Transformer context dekhta hai, isliye 'sona' gold hai ya neend, dono mein vector alag ho sakta hai."
+   ]
+  },
+  {
+   "title": "Code mein",
+   "blocks": [
+    {
+     "code": "import re\n\ndef saaf(text):\n    text = text.lower()\n    text = re.sub(r\"https?://\\S+\", \" \", text)   # link\n    text = re.sub(r\"<[^>]+>\", \" \", text)        # HTML tag\n    return re.findall(r\"\\w+|[^\\w\\s]\", text)\n\nprint(saaf(\"Chai garam hai! https://a.in\"))\n# ['chai', 'garam', 'hai', '!']"
+    },
+    "`\\w+` lagataar akshar aur number uthata hai, doosra hissa har nishaan ko alag token banata hai. Computer par NLTK ya spaCy library yeh kaam aur achhe se karti hai, aur unmein stemmer aur lemmatizer bhi milte hain. Woh is app mein nahi hain."
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "What is the difference between stemming and lemmatization?",
+      "Dono word ko uske base form tak laate hain. Stemming rules se suffix kaat deta hai, isliye fast hai par 'studies' ko 'studi' bana sakta hai. Lemmatization dictionary aur part of speech dekh kar asli word deta hai, jaise 'study'. Search mein stemming aksar chal jaata hai, jahan sahi word dikhana ho wahan lemmatization behtar hai."
+     ]
+    },
+    {
+     "asked": [
+      "What is a word embedding and how is it better than one-hot encoding?",
+      "Embedding ek dense vector hai jo data se seekha jaata hai, aur jismein similar meaning wale words paas hote hain. One-hot vector vocabulary jitna lamba aur lagbhag poora zero hota hai. Usmein har do words barabar door hote hain, isliye similarity nahi dikhti. Embedding chhota hota hai aur meaning ka rishta rakhta hai."
+     ]
+    },
+    {
+     "asked": [
+      "When should you not remove stop words and punctuation?",
+      "Jab unse meaning badalta ho. Sentiment analysis mein 'not' hatane se 'not good' sirf 'good' reh jaata hai. BERT ya GPT jaise Transformer models poore sentence ka context dekhte hain, isliye unke liye stop words aur punctuation rakhte hain. Bag of words jaise model mein topic pehchanna ho toh hatana aksar theek hai."
+     ]
+    }
+   ]
+  }
+ ]
+}

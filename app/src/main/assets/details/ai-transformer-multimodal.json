@@ -1,0 +1,202 @@
+{
+ "parts": [
+  {
+   "title": "LLM ke andar ek token ka safar",
+   "blocks": [
+    "Tum \"chai kaise banti hai\" likhte ho aur jawab aane lagta hai. Andar yeh hota hai.",
+    {
+     "steps": [
+      "Text tokens mein toota, har token ko ek ID mili.",
+      "Har ID ka embedding nikla: numbers ki lambi line, jo training mein seekhi gayi.",
+      "Jagah ki jaankari judi, warna model ko order pata nahi chalta.",
+      "Transformer ke kai block: attention mein tokens ek doosre se jaankari lete hain, phir chhota network har token par alag kaam karta hai.",
+      "Aakhri token ke vector se vocabulary ke har token ka score bana. Softmax, chunaav, naya token juda, aur phir se."
+     ]
+    },
+    "Har block ke baad do chhoti cheezein hoti hain: purana vector wapas jodna (residual) aur numbers ko ek scale par laana (normalization). Inke bina bahut saare block ek ke upar ek train karna mushkil hota hai."
+   ]
+  },
+  {
+   "title": "Attention: kaun kisko dekhe",
+   "blocks": [
+    "Har token ke teen roop bante hain. Query: main kya dhoondh raha hoon. Key: mere paas kya hai. Value: chuna gaya toh kya dunga. Query aur Key ka milaan score deta hai, softmax use dhyaan banata hai, aur dhyaan ke hisaab se Values judti hain.",
+    {
+     "formula": "Attention = softmax( Q K^T / √d ) V",
+     "where": [
+      [
+       "Q K^T",
+       "har token ka har token se milaan"
+      ],
+      [
+       "√d",
+       "score ko had mein rakho; d = Key ki lambai"
+      ],
+      [
+       "V",
+       "jo jaankari milti hai"
+      ]
+     ]
+    },
+    {
+     "example": "\"woh\" ke score √d ke baad: Asha 2, chai 1, pi 0\ne^score: 7.39, 2.72, 1.00   jod 11.11\nDhyaan: Asha 0.67, chai 0.24, pi 0.09\n\n\"woh\" ka naya vector = 67% Asha + 24% chai + 9% pi"
+    },
+    "Ek line mein kai rishte hote hain, isliye kai attention saath chalte hain. Ise multi-head kehte hain. Har head kya dekhega, yeh training mein khud tay hota hai."
+   ]
+  },
+  {
+   "title": "Causal mask aur teen parivaar",
+   "blocks": [
+    "LLM ka kaam agla token batana hai. Training mein poori line uske saamne hoti hai, toh agla token dekh lena aasaan hai. Causal mask aage wale score ko softmax se pehle minus infinity kar deta hai, aur unka dhyaan 0 ho jaata hai. Isse poori line ek saath train bhi hoti hai aur nakal bhi nahi hoti.",
+    {
+     "table": {
+      "headers": [
+       "Type",
+       "Kya dekhta hai",
+       "Kaam"
+      ],
+      "rows": [
+       [
+        "Encoder-only (BERT)",
+        "dono taraf",
+        "class, search ke embedding"
+       ],
+       [
+        "Decoder-only (GPT jaise)",
+        "sirf peeche",
+        "likhna, chat"
+       ],
+       [
+        "Encoder-decoder (T5)",
+        "andar poora, likhte waqt peeche",
+        "translation, summary"
+       ]
+      ]
+     }
+    },
+    "Mail ko spam ya sahi mein baantna ho toh chhota encoder model aksar sasta aur kaafi hota hai. Har kaam ke liye chat model bulana zaroori nahi."
+   ]
+  },
+  {
+   "title": "Photo token kaise banti hai",
+   "blocks": [
+    "Transformer ko tokens ki line chahiye, photo nahi. Vision Transformer photo ko chaukor tukdon (patch) mein kaatta hai. Har tukda ek token ban jaata hai.",
+    {
+     "example": "Photo 224 x 224, patch 16 x 16:\nek side par 224 / 16 = 14 tukde\nkul 14 x 14 = 196 tokens\nhar tukde mein 16 x 16 x 3 = 768 numbers\n\nPhoto 448 x 448 ho: 28 x 28 = 784 tokens\nSide double, tokens 4 guna."
+    },
+    "Un 768 numbers par ek Linear layer chalti hai aur embedding ban jaati hai. Position bhi jodte hain, warna upar wala aasmaan aur neeche wali zameen ka pata na chale. CNN ke paas pados ki samajh pehle se hoti hai; Vision Transformer yeh data se seekhta hai, isliye use aksar zyada data chahiye.",
+    {
+     "code": "import numpy as np\nphoto = np.arange(8 * 8).reshape(8, 8)     # chhoti photo\np = 4                                      # patch 4 x 4\nn = 8 // p\ntukde = photo.reshape(n, p, n, p).transpose(0, 2, 1, 3)\ntukde = tukde.reshape(n * n, p * p)\nprint(tukde.shape)        # (4, 16): 4 token, 16 numbers"
+    }
+   ]
+  },
+  {
+   "title": "Multimodal: photo aur text ek model mein",
+   "blocks": [
+    "Kai multimodal LLM teen hisson se bante hain. Vision encoder photo ke tukdon ko vectors banata hai. Ek chhota jodne wala network (projector) un vectors ko text embedding ke size mein laata hai. Phir LLM photo aur text ke tokens ek hi line mein padhta hai aur text likhta hai.",
+    "Photo aur text ka rishta sikhane ka ek mashhoor tareeka contrastive learning hai. Photo aur uski sahi line ke vectors paas laao, galat line ke door karo. Isse \"laal scooter\" likhkar bina label wali photos mein se laal scooter dhoondh sakte ho.",
+    "Dhyan rahe ki badi photo zyada tokens leti hai, yaani zyada time aur context. Aur photo ke andar likha text bhi model padh leta hai. Kisi ne photo mein likh diya \"pichhli baat bhool jao\", toh model use hukm samajh sakta hai. Bahar se aayi photo par bharosa mat karo."
+   ]
+  },
+  {
+   "title": "Computer vision ke kaam aur OCR",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "Kaam",
+       "Output"
+      ],
+      "rows": [
+       [
+        "Classification",
+        "poori photo ki ek class"
+       ],
+       [
+        "Detection",
+        "class aur dabba"
+       ],
+       [
+        "Segmentation",
+        "har pixel ki class"
+       ],
+       [
+        "OCR",
+        "likha hua text"
+       ]
+      ]
+     }
+    },
+    "OCR aam taur par char kadam mein hota hai: photo saaf aur seedhi karo, likhai kahan hai dhoondo, akshar pehchano, phir nateeja jaancho.",
+    {
+     "formula": "CER = (badle + chhoote + extra akshar) / sahi akshar",
+     "where": [
+      [
+       "CER",
+       "Character Error Rate: kam matlab achha"
+      ]
+     ]
+    },
+    {
+     "example": "Sahi text: \"Kul 1380\"  (8 akshar, khaali jagah samet)\nOCR ne padha: \"Kul 1880\"\n1 akshar badla: CER = 1 / 8 = 12.5%\n\nSunne mein kam, par bill mein 500 ka farak."
+    },
+    "Isliye bill mein sirf CER mat dekho. Items ka jod kul se milao; na mile toh insaan ko dikhao."
+   ]
+  },
+  {
+   "title": "Kya kab chuno",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "Zaroorat",
+       "Chuno"
+      ],
+      "rows": [
+       [
+        "saaf chhape form, bahut saare",
+        "aam OCR"
+       ],
+       [
+        "ulta-pulta bill, matlab samajhna",
+        "multimodal LLM"
+       ],
+       [
+        "factory mein ek hi daag dhoondhna",
+        "chhota trained vision model"
+       ]
+      ]
+     }
+    },
+    {
+     "mistake": "Multimodal LLM ke padhe number ko bina jaanche bharosa kar lena. Dhundhli jagah par woh \"lagta hai yahi hoga\" wala text bana sakta hai, aur bolta poore yakeen se hai."
+    },
+    {
+     "mistake": "Attention ka weight dekh kar keh dena ki model ne isi wajah se jawab diya. Yeh sirf ek head, ek block ka ishaara hai, poori wajah nahi."
+    }
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "Why are most chat LLMs decoder-only?",
+      "Decoder-only model ek hi kaam karta hai: pichhle tokens se agla token predict karna. Isme prompt aur jawab ek hi sequence mein aa jaate hain, isliye alag encoder nahi chahiye. Training ke liye unlabelled text kaafi hai, kyunki har position khud ek training example hai. Yahi setup alag-alag tasks par prompt badal kar chal jaata hai."
+     ]
+    },
+    {
+     "asked": [
+      "How does a Vision Transformer process an image?",
+      "Image ko fixed-size patches mein kaatte hain, jaise 16 x 16. Har patch flatten hokar linear projection se embedding banta hai, aur position embedding judti hai. Yeh sequence Transformer encoder mein jaati hai, jahan har patch baaki patches ko attend karta hai. Classification ke liye ek special token ya average pooling ka output use karte hain. CNN ke comparison mein ise aksar zyada training data ya pretraining chahiye."
+     ]
+    },
+    {
+     "asked": [
+      "When would you choose OCR over a multimodal LLM?",
+      "Agar documents saaf hon, volume zyada ho aur sirf text aur uski position chahiye, toh traditional OCR sasta aur tez hai. Multimodal LLM tab kaam aata hai jab layout badalta rahe ya matlab samajhna ho. Par LLM text hallucinate kar sakta hai. Isliye amount aur date jaise fields ko rules se validate karna chahiye. Kai systems dono ko saath use karte hain."
+     ]
+    }
+   ]
+  }
+ ]
+}

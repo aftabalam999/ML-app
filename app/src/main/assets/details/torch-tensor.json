@@ -1,0 +1,175 @@
+{
+ "parts": [
+  {
+   "title": "Tensor kyun chahiye",
+   "blocks": [
+    "Computer na photo samajhta hai, na shabd. Woh sirf numbers samajhta hai. Isliye network ko kuch bhi dene se pehle usko numbers mein badalna padta hai, aur un numbers ko kisi dabbe mein sahi tarteeb se rakhna padta hai. PyTorch mein yahi dabba tensor hai.",
+    "Python ki list mein bhi numbers rakh sakte ho, par list mein har cheez alag-alag jagah padi hoti hai aur hisaab ek-ek karke chalta hai. Tensor mein saare numbers ek hi type ke hote hain aur memory mein paas-paas rakhe hote hain. Isliye lakhon numbers ka guna ek hi baar mein ho jaata hai."
+   ]
+  },
+  {
+   "title": "Dimension ginna",
+   "blocks": [
+    "Dimension ka matlab hai ki ek number tak pahunchne ke liye kitne pate batane padenge. Ek akele number ko koi pata nahi chahiye, woh 0 dimension ka hai. Line mein ek pata chahiye, table mein do: row aur column.",
+    {
+     "table": {
+      "headers": [
+       "Dimension",
+       "Jaise",
+       "Shape"
+      ],
+      "rows": [
+       [
+        "0, scalar",
+        "aaj ka taapmaan",
+        "()"
+       ],
+       [
+        "1, vector",
+        "7 din ka taapmaan",
+        "(7,)"
+       ],
+       [
+        "2, matrix",
+        "30 students, 5 subjects",
+        "(30, 5)"
+       ],
+       [
+        "3",
+        "ek rangeen photo",
+        "(3, 32, 32)"
+       ],
+       [
+        "4",
+        "8 photos ka packet",
+        "(8, 3, 32, 32)"
+       ]
+      ]
+     }
+    },
+    {
+     "example": "Shape (8, 3, 32, 32) ko baayein se padho: 8 photos, har photo mein 3 rang (laal, hara, neela), har rang mein 32 row aur 32 column.\nKul numbers: 8 x 3 x 32 x 32 = 24576.\nfloat32 mein har number 4 byte leta hai: 24576 x 4 = 98304 byte, yaani 96 KB."
+    },
+    "PyTorch photo mein rang ko pehle rakhta hai, `(rang, height, width)`. Kai doosri libraries rang ko aakhir mein rakhti hain. Error aaye toh sabse pehle yahi dekho."
+   ]
+  },
+  {
+   "title": "Tensor banana",
+   "blocks": [
+    {
+     "code": "import torch\nimport numpy as np\n\na = torch.tensor([1, 2, 3])      # apni list se\nz = torch.zeros(2, 3)            # sab 0\nr = torch.randn(2, 2)            # ausat 0 ke aas-paas\ns = torch.arange(0, 10, 2)       # 0 2 4 6 8, 10 nahi\nk = torch.zeros_like(r)          # r jaisi shape\n\narr = np.array([1.0, 2.0])\nt = torch.from_numpy(arr)        # wahi memory\nc = torch.tensor(arr)            # alag copy"
+    },
+    "`rand` 0 se 1 ke beech barabar chance wale numbers deta hai. `randn` ke numbers 0 ke aas-paas zyada aate hain, aur minus bhi ho sakte hain. Har baar wahi random numbers chahiye toh pehle `torch.manual_seed(0)` likho.",
+    "`from_numpy` copy nahi banata: NumPy array aur tensor ek hi memory dekhte hain. `arr[0] = 50` karoge toh `t` mein bhi 50 dikhega, par `c` mein 1 hi rahega. Waise hi, NumPy ka float64 yahan float64 hi aata hai, isliye network mein dene se pehle `.float()` lagao."
+   ]
+  },
+  {
+   "title": "Type aur jagah",
+   "blocks": [
+    "`dtype` batata hai ki number kis type ka hai. `1` likhoge toh int64 banega, `1.0` likhoge toh float32. Weights hamesha float hote hain, kyunki unhe 0.01 jaise chhote kadam lene hote hain. Class ke number, jaise 0 billi aur 1 kutta, int64 mein rakhte hain.",
+    {
+     "table": {
+      "headers": [
+       "dtype",
+       "Ek number",
+       "Kahan"
+      ],
+      "rows": [
+       [
+        "float32",
+        "4 byte",
+        "weights, inputs"
+       ],
+       [
+        "float64",
+        "8 byte",
+        "NumPy se aata hai"
+       ],
+       [
+        "float16",
+        "2 byte",
+        "GPU par memory bachane ko"
+       ],
+       [
+        "int64",
+        "8 byte",
+        "ginti, class number"
+       ],
+       [
+        "bool",
+        "1 byte",
+        "haan ya naa, mask"
+       ]
+      ]
+     }
+    },
+    "`device` batata hai ki tensor CPU ki memory mein hai ya GPU ki. Dono alag kamre hain: model ek mein aur data doosre mein ho, toh hisaab nahi ho sakta aur device mismatch ka error aata hai. Isliye model aur data dono par `.to(device)` lagao. Tensor par `x.to(device)` naya tensor deta hai, isliye `x = x.to(device)` likhna zaroori hai."
+   ]
+  },
+  {
+   "title": "Hisse nikaalna aur jodna",
+   "blocks": [
+    {
+     "example": "marks = [[80, 60, 70], [50, 90, 40]], yaani 2 students, 3 subjects\nmarks[0] → 80, 60, 70: pehla student\nmarks[:, 1] → 60, 90: doosra subject\nmarks[marks > 65] → 80, 70, 90: sirf 65 se upar\nmarks.mean(dim=1) → 70, 60: har student ka ausat\nmarks.mean(dim=0) → 65, 75, 55: har subject ka ausat"
+    },
+    "`dim` mein sabse zyada confusion hota hai. Yaad rakho ki jo `dim` likhoge, wahi gayab hoga. Shape (2, 3) hai: `dim=0` likha toh 2 gaya aur 3 numbers bache, `dim=1` likha toh 3 gaya aur 2 bache.",
+    "Alag shape ke tensors bhi jud sakte hain, agar chhota wala bade par phail sake. Ise broadcasting kehte hain. `marks + torch.tensor([5., 0., 2.])` har student ke pehle subject mein 5 aur teesre mein 2 jod deta hai. Niyam: shapes ko daayein se milao, har jagah size barabar ho ya ek taraf 1 ho."
+   ]
+  },
+  {
+   "title": "* aur @ alag hain",
+   "blocks": [
+    {
+     "example": "p = [[1, 2], [3, 4]]\np * p → [[1, 4], [9, 16]]: har number apne saathi se guna\np @ p → [[7, 10], [15, 22]]: matrix ka guna\nPehla number 7 aise bana: 1 x 1 + 2 x 3 = 7"
+    },
+    {
+     "formula": "(a, b) @ (b, c) = (a, c)",
+     "where": [
+      [
+       "b",
+       "beech wale dono size barabar hone chahiye"
+      ],
+      [
+       "a, c",
+       "bahar wale size jawab ki shape bante hain"
+      ]
+     ]
+    },
+    "Neural network ki har Linear layer andar se `@` hi chalati hai: 64 photos ka (64, 784) aur weights ka (784, 128) milkar (64, 128) deta hai. Beech ke number alag hon toh error aata hai `mat1 and mat2 shapes cannot be multiplied`. Us error mein dono shapes likhi hoti hain, bas unhe padh lo."
+   ]
+  },
+  {
+   "title": "Galtiyan aur interview",
+   "blocks": [
+    {
+     "mistake": "`torch.tensor([1, 2]).mean()` likhna. Yeh int64 hai, aur ausat mein point aa sakta hai, isliye PyTorch error deta hai. `torch.tensor([1., 2.]).mean()` likho, ya `.float()` lagao."
+    },
+    {
+     "points": [
+      "Ek number bahar nikaalna ho toh `x.item()`, poori list chahiye toh `x.tolist()`.",
+      "Gradient wale tensor par seedha `.numpy()` nahi chalta. Pehle `.detach()` lagao.",
+      "Kuch samajh na aaye toh `print(x.shape, x.dtype, x.device)`. Zyadatar galtiyan yahin pakdi jaati hain."
+     ]
+    },
+    {
+     "asked": [
+      "What is the difference between a NumPy array and a PyTorch tensor?",
+      "Dono n-dimensional arrays hain aur indexing bhi milti-julti hai. Tensor GPU par chal sakta hai aur `requires_grad=True` ke saath apne operations ka graph rakhta hai, jisse gradients automatic nikalte hain. NumPy array sirf CPU par hota hai aur gradient nahi jaanta. `torch.from_numpy` memory share karta hai, `torch.tensor` copy banata hai."
+     ]
+    },
+    {
+     "asked": [
+      "What is broadcasting?",
+      "Broadcasting alag shape ke tensors par element-wise operation karne ka niyam hai. Shapes ko right side se compare karte hain: har dimension barabar ho, ya unmein se ek 1 ho, ya missing ho. Chhota tensor bina asli copy banaye phail jaata hai. Fayda chhota code hai, khatra yeh ki galat shape bhi chupchaap chal sakti hai, jaise (3, 1) aur (3,) milkar (3, 3) ban jaata hai."
+     ]
+    },
+    {
+     "asked": [
+      "Why do neural networks use float32 and not float64?",
+      "float32 mein memory aadhi lagti hai aur GPU par hisaab tez hota hai, aur training ke liye itni precision aam taur par kaafi hai. Bade models mein float16 ya bfloat16 bhi use karte hain, jisse memory aur kam lagti hai. float64 tab chahiye jab scientific hisaab mein bahut zyada precision zaroori ho."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "parts": [
+  {
+   "title": "Ped ki zaroorat kyun padi",
+   "blocks": [
+    "Linear aur logistic regression har feature ko ek weight se guna karke jodte hain. Par kai faisle aise nahi hote. Chai wala subah yeh nahi sochta ki 0.3 guna baarish jama 0.7 guna weekend. Woh sochta hai: baarish hai kya? Nahi hai toh weekend hai kya? Aur do sawaal mein faisla ho jaata hai.",
+    "Decision tree yahi tareeka data se khud seekhta hai. Ise classification (group batana) aur regression (number batana), dono mein laga sakte ho. Yeh non-parametric model hai, yaani pehle se koi formula ya seedhi line maan kar nahi chalta. Ped ki shakal data se hi banti hai.",
+    {
+     "points": [
+      "Root: sabse upar wala sawaal, jahan se har row shuru hoti hai.",
+      "Internal node: beech ka sawaal. Har node ek hi feature ke baare mein poochta hai.",
+      "Branch: haan ya na wala raasta.",
+      "Leaf: patta, jahan sawaal khatam hote hain aur jawab milta hai."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ped banta kaise hai",
+   "blocks": [
+    "Asli mushkil ek hi hai: kaun sa sawaal pehle poochein? Algorithm har jagah wahi sawaal chunta hai jiske baad dono taraf ke groups sabse saaf alag ho jaayein. Saaf node ko pure kehte hain, yaani usmein ek hi group ke log hain.",
+    {
+     "steps": [
+      "Saara train data root par rakho.",
+      "Har feature ka har mumkin sawaal aazmao, aur dekho ki baantne ke baad groups kitne saaf hue.",
+      "Sabse achha sawaal chuno aur data ko do hisson mein baant do.",
+      "Har hisse ke andar kadam 2 aur 3 dohrao.",
+      "Ruk jao jab node pure ho, `max_depth` aa jaaye, ya node mein bahut kam rows bachein."
+     ]
+    },
+    "Ise greedy tareeka kehte hain: ped har mod par sirf us waqt ka sabse achha sawaal leta hai. Woh aage ki soch kar poore ped ka sabse achha plan nahi banata, kyunki saare mumkin ped aazmana bahut lamba kaam hai. Isliye ped achha banta hai, par sabse achha hi hoga, iski guarantee nahi."
+   ]
+  },
+  {
+   "title": "Saaf kitna hai: Gini aur entropy",
+   "blocks": [
+    "Groups kitne mile-jule hain, yeh naapne ke do aam tareeke hain. Dono pure node par 0 dete hain. Do group barabar mile hon, toh Gini 0.5 aur entropy 1 hoti hai, jo do group mein sabse zyada hai.",
+    {
+     "formula": "Gini = 1 - (p1^2 + p2^2)",
+     "where": [
+      [
+       "p1",
+       "pehle group ka hissa, 0 se 1"
+      ],
+      [
+       "p2",
+       "doosre group ka hissa"
+      ]
+     ]
+    },
+    {
+     "formula": "Entropy = -p1*log2(p1) - p2*log2(p2)",
+     "where": [
+      [
+       "log2",
+       "2 ka log; p = 0 ho toh woh hissa 0 maano"
+      ]
+     ]
+    },
+    {
+     "formula": "Gain = H(node)\n  - (n1/n)*H(baayein) - (n2/n)*H(daayein)",
+     "where": [
+      [
+       "H",
+       "Entropy ya Gini, jo bhi chuna ho"
+      ],
+      [
+       "n1/n",
+       "kitne hisse rows is taraf gayi"
+      ],
+      [
+       "Gain",
+       "sawaal ke baad mila-julapan kitna ghata"
+      ]
+     ]
+    },
+    "Entropy se nikle Gain ko information gain kehte hain. Dono taraf ka average lete waqt rows ki ginti ka wazan dete hain, taaki 2 rows wala chhota saaf group 50 rows wale bade group par bhaari na pade. Gini mein log nahi hai, isliye hisaab thoda tez hai. Nateeja dono se aksar milta-julta aata hai."
+   ]
+  },
+  {
+   "title": "Haath se: pehla sawaal chuno",
+   "blocks": [
+    "Ek chai wale ke 10 din ka data lo. 6 din stall khoob chala, 4 din nahi. Do sawaal mein se ek chunna hai: baarish thi, ya weekend tha?",
+    {
+     "example": "Shuru mein: 6 achhe, 4 kharab\nGini = 1 - (0.6^2 + 0.4^2) = 0.48\n\nBaarish wale 4 din: 1 achha, 3 kharab -> Gini 0.375\nBina baarish 6 din: 5 achhe, 1 kharab -> Gini 0.278\nAverage = 0.4*0.375 + 0.6*0.278 = 0.317\nGain = 0.48 - 0.317 = 0.163\n\nWeekend 5 din: 3 achhe, 2 kharab -> 0.48\nBaaki 5 din: 3 achhe, 2 kharab -> 0.48\nGain = 0.48 - 0.48 = 0"
+    },
+    "Baarish jeet gayi, toh root par wahi sawaal aayega. Weekend se kuch pata hi nahi chala, kyunki dono taraf wahi 3 aur 2 ka mel hai. Entropy se bhi yahi nikalta hai: pehle 0.971, baarish ke baad average 0.715, yaani information gain 0.256."
+   ]
+  },
+  {
+   "title": "Number wale column par sawaal",
+   "blocks": [
+    "Ghante jaisa number ho toh ped pehle values ko line mein lagata hai. Phir har do paas ki values ke beech ek had (threshold) rakh kar dekhta hai ki kaun si had groups ko sabse saaf kaat-ti hai.",
+    {
+     "example": "Ghante: 1, 2, 3, 5, 6, 8\nNateeja: F, F, F, P, F, P\n\nHad 2.5 -> average Gini 0.333\nHad 4   -> average Gini 0.222\nHad 7   -> average Gini 0.267\n\nSabse kam 0.222, isliye sawaal bana: ghante <= 4 ?"
+    },
+    "Isi wajah se ped ko scaling nahi chahiye. Ghante ko minute bana do, toh had 4 se 240 ho jaayegi, par wahi log baayein taraf jaayenge. Regression wala ped bhi aise hi chalta hai. Bas woh Gini ki jagah squared error ghatata hai, aur patte par wahan ki rows ka average deta hai."
+   ]
+  },
+  {
+   "title": "Code aur uske knob",
+   "blocks": [
+    {
+     "code": "from sklearn.datasets import load_iris\nfrom sklearn.tree import DecisionTreeClassifier, export_text\n\niris = load_iris()\ntree = DecisionTreeClassifier(\n    criterion=\"gini\",      # ya \"entropy\"\n    max_depth=3,           # zyada se zyada 3 sawaal\n    min_samples_leaf=5,    # har patte par kam se kam 5 rows\n    random_state=0)\ntree.fit(iris.data, iris.target)\nprint(export_text(tree, feature_names=iris.feature_names))"
+    },
+    {
+     "points": [
+      "`max_depth`: root se patte tak zyada se zyada kitne sawaal.",
+      "`min_samples_split`: itni rows se kam hon toh node aage nahi bant-ta.",
+      "`min_samples_leaf`: patta itna chhota nahi ho sakta ki ek hi insaan ke liye bane.",
+      "`ccp_alpha`: pehle poora ped, phir kam kaam ki daaliyan kaato. Ise pruning kehte hain.",
+      "`feature_importances_`: kis feature ne mila-julapan kitna ghataya. Lesson ke ped mein hours 0.92 aur attendance 0.08 hai."
+     ]
+    },
+    "Computer par `plot_tree(tree, filled=True)` se yahi ped tasveer mein dikhta hai. Har dabbe mein sawaal, Gini, rows ki ginti aur har group ki ginti likhi hoti hai."
+   ]
+  },
+  {
+   "title": "Ratna, aur kab ped mat lagao",
+   "blocks": [
+    "Rok na ho toh ped tab tak baant-ta hai jab tak har patta pure na ho jaaye. Kisi ek student ke ittefaq ke liye bhi alag sawaal ban jaata hai. Lesson mein yahi hua: bina rok train 1.0 aur test 0.78, jabki gehrai 3 par test 0.83 tha. Ise low bias aur high variance kehte hain: train data thoda badla, toh poora ped badal sakta hai.",
+    {
+     "table": {
+      "headers": [
+       "",
+       "Ped",
+       "Logistic regression"
+      ],
+      "rows": [
+       [
+        "pattern",
+        "tedha, kamron mein kata",
+        "seedhi line"
+       ],
+       [
+        "scaling",
+        "nahi chahiye",
+        "aksar chahiye"
+       ],
+       [
+        "faisla samajhna",
+        "sawaal padho",
+        "weights padho"
+       ],
+       [
+        "thoda data badle",
+        "ped badal sakta hai",
+        "kam badalta hai"
+       ]
+      ]
+     }
+    },
+    "Ek kami aur hai. Ped seedhi line wale rishte ko seedhiyon jaisa kaat-ta hai, aur regression mein train data ki sabse badi value se aage ka andaza nahi de sakta. Jahan accuracy sabse zaroori ho, wahan log aksar ek ped ki jagah random forest ya boosting lete hain."
+   ]
+  },
+  {
+   "title": "Galti aur interview",
+   "blocks": [
+    {
+     "mistake": "Train accuracy 100% dekh kar khush ho jaana. Bina rok wala ped train par aksar 100% laata hi hai. `max_depth` ya `min_samples_leaf` ko cross-validation se chuno, aur aakhir mein test score dekho."
+    },
+    {
+     "asked": [
+      "What is information gain, and how is it different from entropy?",
+      "Entropy ek node ka mila-julapan naapti hai: 0 matlab pure, aur do group mein 1 matlab aadha-aadha. Information gain batata hai ki kisi feature par split karne se entropy kitni ghati. Iske liye parent ki entropy mein se children ki weighted average entropy ghatate hain. Ped har node par sabse zyada gain wala split chunta hai."
+     ]
+    },
+    {
+     "asked": [
+      "Why do decision trees overfit, and how do you control it?",
+      "Rok na ho toh ped har leaf ke pure hone tak badhta hai aur noise ke liye bhi sawaal bana leta hai. Yeh low bias, high variance model hai. Rokne ke liye pre-pruning karte hain, jaise `max_depth` aur `min_samples_leaf`, ya baad mein `ccp_alpha` se post-pruning. Value cross-validation se chunte hain. Kai pedon ka average, yaani random forest, bhi variance ghatata hai."
+     ]
+    },
+    {
+     "asked": [
+      "Do decision trees need feature scaling?",
+      "Nahi. Har split ek hi feature ko ek threshold se milata hai, aur scaling se values ka order nahi badalta. Isliye wahi rows usi taraf jaati hain. KNN, SVM aur K-Means doori naapte hain, isliye unhe scaling chahiye."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -25,6 +25,7 @@ class DeckTest {
             assertTrue(c.title, c.lines.size >= 3 && c.lines.all { it.first.isNotBlank() && it.second.isNotBlank() })
             assertTrue("${c.title} is in Roman letters", (c.lines.joinToString { it.second } + c.title).none { it in 'ऀ'..'ॿ' })
         }
+        assertTrue("every interview question has a full answer", decks[0].cards.all { c -> c.lines.single { it.first == "Detail mein samjho" }.second.split(Regex("\\s+")).size >= 100 })
         assertTrue("a group's title is its key in the list", decks.all { d -> d.groups.map { it.title }.toSet().size == d.groups.size })
     }
 

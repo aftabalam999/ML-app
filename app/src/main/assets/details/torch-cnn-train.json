@@ -1,0 +1,143 @@
+{
+ "parts": [
+  {
+   "title": "Is lesson ka asli sawaal",
+   "blocks": [
+    "Pichhle lesson mein dekha ki filter kya karta hai. Ab sawaal hai ki filter ke numbers aate kahan se hain. Jawab: training se, bilkul waise jaise Linear layer ke weights aate hain. Filter bhi weights hi hain.",
+    "Kaam jaan-boojhkar chhota rakha hai: 9 x 9 ki photo mein + hai ya x. Par isme asli duniya ki dono mushkilein hain. Nishaan har baar alag jagah hota hai, aur upar se shor (noise) bhi hai. Socho bank ka form padhne wali machine: har insaan tick alag jagah aur alag tareeke se lagata hai."
+   ]
+  },
+  {
+   "title": "Data: shape pehle, model baad mein",
+   "blocks": [
+    "Conv2d ko chaar number wali shape chahiye: (batch, channels, height, width). Humari train photos (240, 1, 9, 9) hain: 240 photos, 1 channel, 9 x 9. Jawab `y` mein sirf class ka number hai, 0 matlab + aur 1 matlab x.",
+    {
+     "points": [
+      "Scale: asli photos mein pixel 0 se 255 hote hain. 255 se bhaag do, toh sab 0 se 1 mein aa jaate hain. 102 ban jaata hai 0.4. Chhote, ek jaise numbers par training sambhli rehti hai.",
+      "Labels: `CrossEntropyLoss` class ka number leta hai (`long` type). One-hot banane ki zaroorat nahi. Keras mein `categorical_crossentropy` ke saath one-hot lagta hai, isliye purani kitaabon mein woh dikhega.",
+      "Baantna: 240 train, 60 test. Test photos training mein ek baar bhi nahi dikhni chahiye."
+     ]
+    },
+    {
+     "code": "import torch\nphotos = torch.randint(0, 256, (100, 28, 28))   # jaise file se mili\nX = photos.float() / 255                        # 0 se 1\nX = X.unsqueeze(1)                              # channel jodo\nprint(X.shape)                                  # (100, 1, 28, 28)"
+    }
+   ]
+  },
+  {
+   "title": "Network ka har hissa kyun hai",
+   "blocks": [
+    {
+     "code": "import torch.nn as nn\nmodel = nn.Sequential(\n    nn.Conv2d(1, 8, 5, padding=2),   # 8 pattern dhoondho\n    nn.ReLU(),                       # minus ko 0 karo\n    nn.MaxPool2d(9),                 # har map ka sabse bada number\n    nn.Flatten(),                    # 8 numbers ki line\n    nn.Linear(8, 2))                 # + aur x ke score"
+    },
+    {
+     "points": [
+      "8 filters 5 x 5 ke hain, kyunki nishaan bhi 5 x 5 ka hai. Ek filter poora nishaan dekh sakta hai.",
+      "`padding=2` se map 9 x 9 hi rehta hai, toh kinare wala nishaan bhi nahi chhootta.",
+      "`MaxPool2d(9)` poore map ka ek hi number rakhta hai: pattern mila ya nahi. Kahan mila, yeh baat yahin chhoot jaati hai, aur humein wahi chahiye.",
+      "Linear layer un 8 numbers ko dekhkar faisla karti hai."
+     ]
+    },
+    {
+     "example": "Parameters ki ginti:\nConv2d: (5 x 5 x 1 + 1) x 8 = 208\nLinear: 8 x 2 + 2 = 18\nKul: 226"
+    }
+   ]
+  },
+  {
+   "title": "Training ke chhe kadam, CNN ki nazar se",
+   "blocks": [
+    {
+     "steps": [
+      "`model.train()`: training mode. Dropout ya BatchNorm ho toh yeh zaroori hai.",
+      "`opt.zero_grad()`: pichhle gradient saaf karo.",
+      "`score = model(X)`: photo conv, pool aur Linear se guzarti hai. Output (240, 2).",
+      "`loss = loss_fn(score, y)`: score ko softmax se probability banakar, sahi class ki probability ka -log.",
+      "`loss.backward()`: har filter ke har number ko pata chalta hai ki is galti mein uska kitna haath tha.",
+      "`opt.step()`: har number thoda badalta hai. Jo filter kaam ka nahi tha, woh dheere-dheere kaam ka banta hai."
+     ]
+    },
+    {
+     "example": "Sahi class ki probability 0.60 hai: loss = -log(0.60) = 0.51\nSahi class ki probability 0.10 hai: loss = -log(0.10) = 2.30\nGalat jawab par bharosa jitna zyada, saza utni badi."
+    },
+    "Ek filter ka weight photo ki har jagah par use hota hai. Isliye uska gradient bhi har jagah se aakar judta hai. Nishaan kone mein ho ya beech mein, dono photos usi filter ko sikhaati hain."
+   ]
+  },
+  {
+   "title": "CNN banaam sirf Linear layers",
+   "blocks": [
+    "Isi data par humne dono chala kar dekhe, 3 alag random shuruaat ke saath, har baar 60 chakkar. Linear wala network: 81 inputs, 32 neurons, 2 outputs.",
+    {
+     "table": {
+      "headers": [
+       "Network",
+       "Parameters",
+       "Train",
+       "Test"
+      ],
+      "rows": [
+       [
+        "Linear wala",
+        "2,690",
+        "100%",
+        "87 se 90%"
+       ],
+       [
+        "CNN",
+        "226",
+        "100%",
+        "100%"
+       ]
+      ]
+     }
+    },
+    "Linear wale ne train photos poori yaad kar li, phir bhi nayi photos par atka. Uske liye upar wala + aur neeche wala + do alag cheezein hain, kyunki alag pixels alag weights se jude hain. CNN ka filter har jagah wahi hai, isliye 12 guna kam parameters mein kaam ho gaya.",
+    "Haath se likhe ank (MNIST) par bhi order aksar yahi rehta hai: bina hidden layer wala model sabse peeche, hidden layers wala usse aage, CNN sabse aage. Badle mein CNN har epoch mein zyada time leta hai."
+   ]
+  },
+  {
+   "title": "Overfitting pakdo aur roko",
+   "blocks": [
+    "Har epoch ke baad train aur validation, dono ka loss dekho. Dono gir rahe hain toh chalne do. Train girta rahe par validation badhne lage, toh model ratta laga raha hai: wahin ruko. Ise early stopping kehte hain.",
+    "`nn.Dropout(0.5)` bhi madad karta hai. Training ke har kadam par aadhe neurons ke output random 0 ho jaate hain, toh network kisi ek neuron ke bharose nahi reh paata. `model.eval()` ke baad sab neurons kaam karte hain.",
+    {
+     "code": "torch.manual_seed(0)\ndrop = nn.Dropout(0.5)\nx = torch.ones(1, 8)\nprint(drop(x))          # kuch 0, baaki 2 (ausat bacha rahe)\ndrop.eval()\nprint(drop(x))          # sab 1"
+    },
+    {
+     "mistake": "Test photos dekh-dekh kar epochs ya filters chunna. Phir test bhi training ka hissa ban jaata hai. Chunne ke liye train mein se alag validation rakho, aur test ko ant mein ek hi baar dekho."
+    }
+   ]
+  },
+  {
+   "title": "Sirf accuracy kaafi nahi",
+   "blocks": [
+    "Accuracy batati hai kitne sahi, yeh nahi ki galti kahan hai. Confusion matrix mein row asli class hai aur column model ka jawab. Ank pehchanne mein aksar 4 aur 9, ya 2 aur 7 aapas mein ulajhte hain. Yeh dikh jaaye toh unhi ki photos badhao.",
+    {
+     "code": "y_sahi = torch.tensor([0, 0, 1, 1, 1, 0])\njawab = torch.tensor([0, 1, 1, 1, 0, 0])\ntable = torch.zeros(2, 2).int()\nfor s, j in zip(y_sahi.tolist(), jawab.tolist()):\n    table[s, j] += 1\nprint(table)            # [[2, 1], [1, 2]]"
+    },
+    "Galat photos khud khol kar bhi dekho. Kai baar galti model ki nahi, label ki hoti hai."
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "How are the filter values in a CNN decided?",
+      "Shuru mein filter values random hoti hain. Forward pass se prediction aur loss nikalta hai, phir backpropagation har filter weight ka gradient deta hai. Optimizer usi hisaab se weights update karta hai. Filter har position par share hota hai, isliye uske gradient saari positions se judkar aate hain. Hum sirf filters ki ginti aur size chunte hain."
+     ]
+    },
+    {
+     "asked": [
+      "Why should we not judge a model on training accuracy?",
+      "Training accuracy un photos par hai jo model dekh chuka hai, toh ratta lagane wala model bhi 100% la sakta hai. Generalisation sirf unseen data par dikhta hai. Isliye validation set se model aur epochs chunte hain, aur test set par aakhri score dete hain. Training aur validation ke beech bada gap overfitting ka sign hai."
+     ]
+    },
+    {
+     "asked": [
+      "What does dropout do during training and inference?",
+      "Training mein dropout har step par kuch neurons ke output random 0 kar deta hai, aur bache hue ko 1/(1-p) se scale karta hai. Isse network redundant aur mazboot features seekhta hai. Inference mein `model.eval()` se dropout band ho jaata hai aur saare neurons use hote hain. eval() bhoolo toh har baar alag prediction aayegi."
+     ]
+    }
+   ]
+  }
+ ]
+}

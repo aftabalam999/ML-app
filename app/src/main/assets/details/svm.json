@@ -1,0 +1,210 @@
+{
+ "parts": [
+  {
+   "title": "Yeh kaunsi problem solve karta hai",
+   "blocks": [
+    "Do groups ke beech ek line kheenchni ho toh kai lines kaam kar jaati hain. Train data par sab 100% sahi dikhengi. Sawaal yeh hai ki naye data par kaunsi line sabse kam galti karegi.",
+    "Support Vector Machine yaani SVM ka jawab hai: woh line lo jo dono groups se sabse door ho. Line kisi group se chipki ho toh naya phal zara sa alag aate hi galat taraf gir jaata hai. Dono taraf khaali jagah ho toh thodi gadbad sah li jaati hai."
+   ]
+  },
+  {
+   "title": "Sadak ke hisse",
+   "blocks": [
+    {
+     "points": [
+      "Hyperplane: faisle ki had. 2 features mein yeh ek line hai, 3 mein ek seedha kaagaz, aur zyada features mein bhi yahi naam chalta hai.",
+      "Margin: dono taraf ke kinaaron ke beech ki chaudai, yaani sadak ki chaudai.",
+      "Support vectors: kinaare par khade examples. Sadak inhi par tiki hai, isliye model ka naam bhi inhi se bana.",
+      "Goal: margin ko jitna ho sake bada karna."
+     ]
+    },
+    "Door khade examples hata do toh line wahi rehti hai. Yeh baat linear regression se alag hai, jahan har ek point line ko thoda kheenchta hai."
+   ]
+  },
+  {
+   "title": "Faisle ka formula",
+   "blocks": [
+    {
+     "formula": "f(x) = w1*x1 + w2*x2 + b\nf(x) > 0: group 1,  f(x) < 0: group 0\nsadak ki chaudai = 2 / ||w||",
+     "where": [
+      [
+       "w1, w2",
+       "weights: line ka jhukaav tay karte hain"
+      ],
+      [
+       "b",
+       "bias: line ko upar-neeche khiskata hai"
+      ],
+      [
+       "f(x) = 0",
+       "beech ki line"
+      ],
+      [
+       "f(x) = 1, -1",
+       "sadak ke do kinaare"
+      ],
+      [
+       "||w||",
+       "w ki lambai: sqrt(w1^2 + w2^2)"
+      ]
+     ]
+    },
+    {
+     "example": "Is lesson ke model ne seekha: w1 = -0.025 (wazan), w2 = 0.5 (khurdurapan), b = 0.75\n130 gram, khurdurapan 3: -3.25 + 1.5 + 0.75 = -1. Seb, theek kinaare par\n130 gram, khurdurapan 7: -3.25 + 3.5 + 0.75 = 1. Santra, doosre kinaare par\n135 gram, khurdurapan 5: -3.375 + 2.5 + 0.75 = -0.125. Seb, par line ke bilkul paas\nChaudai = 2 / sqrt(0.025^2 + 0.5^2) = 4.0"
+    },
+    "Chaudai mein ||w|| neeche hai. Isliye sadak chaudi karna aur w ko chhota rakhna ek hi baat hai. SVM andar yahi karta hai: w ko chhota rakho, par examples ko apne kinaare ke bahar bhi rakho."
+   ]
+  },
+  {
+   "title": "Hard margin, soft margin aur C",
+   "blocks": [
+    "Agar shart ho ki koi bhi example sadak par na aaye, toh usko hard margin kehte hain. Par asli data mein ek santra sebon ke beech bhi mil jaata hai. Tab aisi sadak banti hi nahi, ya ek phal ke chakkar mein bahut patli ban jaati hai.",
+    "Soft margin thodi galti maaf karta hai. Jo example sadak ke andar ya galat taraf ho, uski saza lagti hai, jise hinge loss kehte hain. Sahi taraf aur kinaare ke bahar ho toh saza 0. `C` batata hai ki saza kitni bhaari hai.",
+    {
+     "example": "Isi data par C = 1: chaudai 4.0, support vectors 3\nC = 0.01: chaudai 10.8, support vectors 8\nC chhota kiya toh sadak chaudi hui, aur zyada phal us par aa gaye."
+    }
+   ]
+  },
+  {
+   "title": "Kernel trick: jab seedhi line fail ho",
+   "blocks": [
+    "Ek group beech mein ho aur doosra charon taraf, toh koi seedhi line unhe alag nahi kar sakti. Ilaaj: ek naya feature jodo jo dono ko alag unchai par le jaaye.",
+    {
+     "example": "Naya feature z = x^2 + y^2, yaani beech se doori ka square.\nAndar wala point (0.5, 0.5): z = 0.5\nBahar wala point (1.5, 1): z = 3.25\nAb z = 1.5 par ek seedha kaagaz dono ko alag kar deta hai."
+    },
+    "Bahut saare naye features sach mein banana mehenga hai. SVM ko asal mein sirf itna chahiye ki do examples kitne milte-julte hain. Kernel yeh number seedhe de deta hai, naye features banaye bina. Isi ko kernel trick kehte hain.",
+    {
+     "formula": "rbf: K(a, b) = e^(-gamma * doori^2)",
+     "where": [
+      [
+       "doori",
+       "a aur b ke beech ki Euclidean doori"
+      ],
+      [
+       "gamma",
+       "asar kitni jaldi ghatta hai"
+      ],
+      [
+       "K",
+       "1 = bilkul paas, 0 ke kareeb = bahut door"
+      ]
+     ]
+    },
+    {
+     "table": {
+      "headers": [
+       "kernel",
+       "had ki shakal"
+      ],
+      "rows": [
+       [
+        "linear",
+        "seedhi"
+       ],
+       [
+        "poly",
+        "mudi hui, degree ke hisaab se"
+       ],
+       [
+        "rbf",
+        "kaisi bhi tedhi; default yahi hai"
+       ],
+       [
+        "sigmoid",
+        "S wala, kam use hota hai"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "gamma ka asar",
+   "blocks": [
+    "gamma bada ho toh har example sirf apne bahut paas asar karta hai. Model har point ke charon taraf chhota ghera bana leta hai, aur yahi overfitting hai. gamma bahut chhota ho toh had lagbhag seedhi reh jaati hai.",
+    {
+     "table": {
+      "headers": [
+       "gamma",
+       "train accuracy",
+       "naye data par"
+      ],
+      "rows": [
+       [
+        "0.01",
+        "0.68",
+        "0.72"
+       ],
+       [
+        "0.5",
+        "0.99",
+        "0.95"
+       ],
+       [
+        "50",
+        "1.0",
+        "0.79"
+       ]
+      ]
+     }
+    },
+    "Yeh lesson ke gol ghere wale data par nikala hai: 80 points se seekha, 2000 naye points par jaancha. gamma = 50 train mein perfect hai par naye data par gir gaya."
+   ]
+  },
+  {
+   "title": "Code mein",
+   "blocks": [
+    {
+     "code": "from sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.svm import SVC\nfrom sklearn.model_selection import GridSearchCV\n\npipe = make_pipeline(StandardScaler(), SVC(kernel=\"rbf\"))\ngrid = {\"svc__C\": [0.1, 1, 10],\n        \"svc__gamma\": [\"scale\", 0.1, 1]}\nsearch = GridSearchCV(pipe, grid, cv=5)   # har jodi ko jaancho\nsearch.fit(X_train, y_train)\nprint(search.best_params_)"
+    },
+    {
+     "points": [
+      "`C`: galti ki saza. Default 1.",
+      "`gamma`: default `\"scale\"`, jo data dekh kar value rakhta hai. Sirf rbf, poly aur sigmoid mein kaam aata hai.",
+      "`LinearSVC`: bahut saari rows aur seedhi had ho toh yeh tez hai."
+     ]
+    },
+    {
+     "mistake": "SVM ko bina scaling ke chalana. Margin aur rbf dono doori par tike hain, isliye bade numbers wala feature akela raaj karega. `StandardScaler` ko pipeline mein rakho."
+    }
+   ]
+  },
+  {
+   "title": "Kab use karein, kab nahi",
+   "blocks": [
+    {
+     "points": [
+      "Achha: chhota ya beech ka data, jahan groups saaf alag hon, aur features zyada hon.",
+      "Kamzor: lakhon rows hon toh rbf SVM ko seekhne mein bahut time lagta hai.",
+      "Kamzor: seedha chance nahi deta, sirf score deta hai. Chance chahiye toh logistic regression aasaan hai.",
+      "Kamzor: rbf ka faisla samjhana mushkil hai. Linear kernel ke weights padhe ja sakte hain."
+     ]
+    },
+    "Logistic regression bhi seedhi line banata hai, par woh har example ko thoda sunta hai aur chance deta hai. SVM sirf kinaare ke paas walon ko sunta hai."
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "What are support vectors and why do they matter?",
+      "Support vectors woh training points hain jo margin ke kinaare par, uske andar, ya galat taraf hote hain. Decision boundary sirf inhi se banti hai. Baaki points hata dein toh bhi boundary nahi badalti. Isi wajah se prediction ke liye model ko poora data nahi, sirf support vectors chahiye hote hain."
+     ]
+    },
+    {
+     "asked": [
+      "Explain the kernel trick.",
+      "Jab classes linearly separable na hon, toh data ko higher dimension mein le jaakar linear hyperplane dhoondhte hain. Par SVM ko naye coordinates nahi, sirf points ke beech ke dot products chahiye. Kernel function yeh dot product seedhe original features se nikaal deta hai. Isliye mapping banaye bina non-linear boundary mil jaati hai. RBF sabse zyada use hone wala kernel hai."
+     ]
+    },
+    {
+     "asked": [
+      "What is the role of C and gamma?",
+      "C margin aur training error ke beech ka trade-off hai: bada C galti kam sehta hai aur margin chhota karta hai, chhota C margin bada rakhta hai. gamma batata hai ki RBF mein ek point ka asar kitni door tak jaata hai. Dono bahut bade hon toh overfitting ho sakti hai. Inhe cross-validation se saath mein chunte hain."
+     ]
+    }
+   ]
+  }
+ ]
+}

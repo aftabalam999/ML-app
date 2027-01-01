@@ -1,0 +1,487 @@
+{
+  "id": 131,
+  "title": "Naye features banao, sahi features chuno",
+  "files": {
+    "udhaar.csv": "id,umar,kamai,emi,tareekh,kaam,padhai,call,der\n1,50,58000,20000,2026-06-18,kheti,graduate,0,0\n2,24,41000,7000,2026-05-25,kheti,graduate,0,0\n3,23,34000,10500,2026-01-29,kheti,graduate,5,1\n4,51,59000,33000,2026-04-18,naukri,12th,4,1\n5,37,58000,24500,2026-01-20,naukri,12th,3,1\n6,56,35000,20000,2026-06-08,dukaan,10th,2,1\n7,44,42000,24000,2026-04-08,dukaan,10th,3,1\n8,22,35000,15000,2026-01-25,dukaan,12th,2,1\n9,28,49000,9000,2026-04-30,dukaan,12th,0,0\n10,35,51000,27500,2026-06-22,naukri,12th,2,1\n11,22,25000,9000,2026-06-14,naukri,graduate,5,1\n12,36,25000,14500,2026-03-06,naukri,12th,2,1\n13,60,53000,15000,2026-06-12,dukaan,10th,0,0\n14,28,30000,16000,2026-01-27,kheti,10th,2,1\n15,22,50000,20000,2026-03-04,naukri,12th,4,1\n16,61,45000,16000,2026-06-23,kheti,12th,0,0\n17,24,38000,9500,2026-04-02,dukaan,12th,0,0\n18,22,13000,2500,2026-06-19,naukri,12th,0,0\n19,36,49000,16500,2026-05-01,dukaan,12th,0,0\n20,43,40000,5000,2026-04-25,naukri,12th,0,0\n21,49,10000,3000,2026-04-04,naukri,graduate,5,1\n22,32,27000,8000,2026-02-25,dukaan,graduate,0,0\n23,49,42000,3500,2026-05-07,naukri,graduate,0,0\n24,41,29000,15000,2026-04-11,naukri,12th,5,1\n25,45,54000,22000,2026-04-06,dukaan,12th,4,1\n26,57,27000,14000,2026-06-23,kheti,12th,5,1\n27,52,44000,21500,2026-01-15,dukaan,10th,0,0\n28,59,59000,12000,2026-02-17,dukaan,graduate,0,0\n29,55,26000,7500,2026-05-31,naukri,graduate,0,0\n30,34,49000,13500,2026-03-20,kheti,10th,0,0\n31,23,52000,21500,2026-03-03,dukaan,graduate,4,1\n32,57,20000,5000,2026-03-18,dukaan,12th,0,0\n33,21,48000,25500,2026-05-03,dukaan,10th,0,0\n34,53,24000,9500,2026-01-19,kheti,10th,2,1\n35,61,28000,16000,2026-03-31,dukaan,10th,2,1\n36,27,27000,6500,2026-05-31,naukri,12th,1,0\n37,25,48000,22500,2026-04-13,naukri,graduate,4,1\n38,49,55000,8000,2026-01-23,dukaan,12th,0,0\n39,57,26000,11500,2026-05-26,kheti,graduate,3,1\n40,58,51000,28500,2026-04-03,naukri,graduate,2,1\n41,59,49000,26000,2026-01-23,naukri,10th,2,1\n42,30,12000,2000,2026-03-28,dukaan,graduate,0,0\n43,35,50000,13500,2026-03-28,kheti,10th,0,0\n44,41,35000,16000,2026-06-27,naukri,10th,2,1\n45,59,44000,9500,2026-06-15,naukri,10th,0,0\n46,60,19000,8500,2026-02-03,naukri,10th,5,1\n47,51,57000,14500,2026-02-18,naukri,10th,0,0\n48,27,23000,13500,2026-02-17,kheti,12th,3,1\n49,43,50000,27500,2026-03-28,kheti,10th,5,1\n50,39,31000,14000,2026-05-04,kheti,10th,4,1\n51,30,21000,10000,2026-03-04,naukri,graduate,0,0\n52,23,31000,5000,2026-02-05,kheti,graduate,0,0\n53,57,44000,16500,2026-06-08,naukri,graduate,5,1\n54,52,26000,10500,2026-05-17,kheti,graduate,5,1\n55,31,19000,4500,2026-01-14,naukri,10th,0,0\n56,53,47000,26500,2026-03-15,kheti,12th,5,1\n57,21,48000,27500,2026-06-18,dukaan,graduate,4,1\n58,36,22000,2500,2026-05-25,dukaan,12th,0,0\n59,57,34000,11000,2026-06-26,naukri,12th,2,1\n60,38,19000,6000,2026-06-25,kheti,graduate,1,0\n",
+    "naye_log.csv": "id,umar,kamai,emi,tareekh,kaam,padhai,call,der\n101,33,49000,19500,2026-03-27,kheti,12th,2,1\n102,46,60000,18000,2026-06-19,naukri,graduate,0,0\n103,60,48000,28500,2026-05-02,kheti,10th,3,1\n104,49,49000,8500,2026-02-12,dukaan,graduate,0,0\n105,23,43000,13500,2026-06-19,naukri,graduate,0,0\n106,31,55000,16500,2026-04-21,naukri,10th,0,0\n107,30,46000,15500,2026-05-04,dukaan,12th,3,1\n108,53,18000,7500,2026-02-24,naukri,10th,2,1\n109,47,56000,25000,2026-03-16,dukaan,graduate,3,1\n110,57,23000,9500,2026-01-27,naukri,10th,0,0\n111,47,33000,13000,2026-01-18,kheti,10th,1,0\n112,37,10000,1500,2026-02-28,dukaan,graduate,0,0\n113,57,47000,8000,2026-01-12,naukri,12th,0,0\n114,34,39000,9000,2026-04-29,naukri,12th,0,0\n115,38,35000,17500,2026-06-10,kheti,10th,4,1\n116,21,53000,23500,2026-01-28,dukaan,10th,3,1\n117,49,30000,12000,2026-04-27,naukri,graduate,1,0\n118,60,60000,18500,2026-04-24,naukri,10th,0,0\n119,56,18000,1500,2026-05-10,kheti,10th,0,0\n120,36,24000,11500,2026-06-15,naukri,10th,4,1\n121,22,13000,2000,2026-02-20,dukaan,10th,0,0\n122,40,45000,12500,2026-04-19,naukri,graduate,5,1\n123,45,37000,4000,2026-04-17,naukri,graduate,0,0\n124,49,19000,5500,2026-03-19,kheti,graduate,0,0\n"
+  },
+  "cards": [
+    {
+      "title": "EMI 20,000 hai. Zyada hai ya kam?",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "person",
+              "rupee"
+            ],
+            "join": "",
+            "text": "Ek ki kamai 60,000: aaram se de dega"
+          },
+          {
+            "icons": [
+              "person",
+              "warning"
+            ],
+            "join": "",
+            "text": "Doosre ki kamai 35,000: mushkil hogi"
+          },
+          {
+            "icons": [
+              "question"
+            ],
+            "join": "",
+            "text": "Akela EMI ya akeli kamai kuch nahi batati"
+          },
+          {
+            "icons": [
+              "calculator",
+              "bulb"
+            ],
+            "join": "arrow",
+            "text": "EMI ÷ kamai: ab baat saaf hai"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Purane columns se kaam ka naya column banana, yahi feature engineering hai."
+    },
+    {
+      "title": "Naya column: bojh",
+      "figure": {
+        "type": "formula",
+        "parts": [
+          [
+            "bojh",
+            "naya feature"
+          ],
+          [
+            "=",
+            ""
+          ],
+          [
+            "emi",
+            "har mahine kitna chukana hai"
+          ],
+          [
+            "÷",
+            ""
+          ],
+          [
+            "kamai",
+            "har mahine ki kamai"
+          ]
+        ]
+      },
+      "caption": "Aise column ko ratio kehte hain. 0.57 matlab kamai ka 57% EMI mein chala jaata hai."
+    },
+    {
+      "title": "Hamara data: 60 log, der hui ya nahi",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "umar",
+          "kamai",
+          "emi",
+          "bojh",
+          "der"
+        ],
+        "rows": [
+          [
+            "50",
+            "58000",
+            "20000",
+            "0.34",
+            "0"
+          ],
+          [
+            "24",
+            "41000",
+            "7000",
+            "0.17",
+            "0"
+          ],
+          [
+            "23",
+            "34000",
+            "10500",
+            "0.31",
+            "1"
+          ],
+          [
+            "51",
+            "59000",
+            "33000",
+            "0.56",
+            "1"
+          ]
+        ],
+        "mark": 3
+      },
+      "caption": "Pehli 4 rows. Label der hai: 1 matlab EMI late hui. Data namoona hai, humne banaya hai, aur isme der zyadatar bojh se hoti hai."
+    },
+    {
+      "title": "Ek ratio ne kitna farq kiya",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "kamai",
+          "emi",
+          "bojh"
+        ],
+        "values": [
+          0.01,
+          0.52,
+          0.74
+        ],
+        "highlight": 2
+      },
+      "caption": "Label der se correlation, minus hata kar. Kamai akeli bekaar lagti hai, par bojh ke andar wahi kaam aati hai."
+    },
+    {
+      "title": "Umar ke group: bins",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "umar",
+          "group"
+        ],
+        "rows": [
+          [
+            "21 se 30",
+            "jawan"
+          ],
+          [
+            "31 se 45",
+            "beech"
+          ],
+          [
+            "46 se 62",
+            "bade"
+          ]
+        ],
+        "mark": 1
+      },
+      "caption": "pd.cut umar ko group mein daal deta hai. Kaam tab aata hai jab asar seedhi line mein na ho, jaise ticket: bachche aur bujurg dono ka sasta."
+    },
+    {
+      "title": "Tareekh ke tukde",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "calendar"
+            ],
+            "join": "",
+            "text": "2026-06-18: model ke liye bas text"
+          },
+          {
+            "icons": [
+              "scissors"
+            ],
+            "join": "arrow",
+            "text": "Mahina: 6"
+          },
+          {
+            "icons": [
+              "scissors"
+            ],
+            "join": "arrow",
+            "text": "Hafte ka din: 3, yaani Thursday"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Pandas mein Monday 0 hota hai, isliye Thursday 3."
+    },
+    {
+      "title": "Text ko number: kaunsa tareeka?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Order hai",
+            "icon": "stairs",
+            "good": 1,
+            "lines": [
+              "10th, 12th, graduate",
+              "0, 1, 2 de do",
+              "label encoding"
+            ]
+          },
+          {
+            "title": "Order nahi hai",
+            "icon": "group",
+            "good": 1,
+            "lines": [
+              "kheti, dukaan, naukri",
+              "har ek ka apna column",
+              "one-hot encoding"
+            ]
+          }
+        ]
+      },
+      "caption": "Kheti 0 aur naukri 2 likha toh model bada-chhota samajh sakta hai."
+    },
+    {
+      "title": "drop_first: ek column kam",
+      "figure": {
+        "type": "table",
+        "headers": [
+          "kaam",
+          "kheti",
+          "naukri"
+        ],
+        "rows": [
+          [
+            "kheti",
+            "1",
+            "0"
+          ],
+          [
+            "naukri",
+            "0",
+            "1"
+          ],
+          [
+            "dukaan",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "caption": "Dono 0 hain toh dukaan hi hoga. Teesra column koi nayi baat nahi batata, isliye hata sakte ho."
+    },
+    {
+      "title": "Zyada features, zyada achha? Nahi",
+      "figure": {
+        "type": "bars",
+        "labels": [
+          "1",
+          "2",
+          "3",
+          "5",
+          "7"
+        ],
+        "values": [
+          90,
+          86.7,
+          85,
+          78.3,
+          76.7
+        ],
+        "highlight": 0
+      },
+      "caption": "Kitne features rakhe, aur 5-fold score (%). Is data par akela bojh jeeta. Bekaar columns ne sirf shor badhaya."
+    },
+    {
+      "title": "Kaunsa feature rakhein?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Ginti se",
+            "icon": "calculator",
+            "good": 0,
+            "lines": [
+              "correlation",
+              "chi-square",
+              "SelectKBest"
+            ]
+          },
+          {
+            "title": "Model se",
+            "icon": "tree",
+            "good": 0,
+            "lines": [
+              "feature_importances_",
+              "random forest batata hai",
+              "kis column par bharosa kiya"
+            ]
+          }
+        ]
+      },
+      "caption": "Yeh ishaare hain, aakhiri faisla nahi. Column hata kar aur rakh kar cross-validation se dekho."
+    },
+    {
+      "title": "Yeh column jawab chhupa kar laya hai",
+      "figure": {
+        "type": "story",
+        "panels": [
+          {
+            "icons": [
+              "phone"
+            ],
+            "join": "",
+            "text": "call: vasooli ke kitne phone gaye"
+          },
+          {
+            "icons": [
+              "warning"
+            ],
+            "join": "",
+            "text": "Phone toh der hone ke baad jaate hain!"
+          },
+          {
+            "icons": [
+              "trophy"
+            ],
+            "join": "arrow",
+            "text": "Isse score 100% aa gaya"
+          },
+          {
+            "icons": [
+              "no"
+            ],
+            "join": "",
+            "text": "Naye insaan ke liye yeh pata hi nahi hoga"
+          }
+        ],
+        "numbered": true
+      },
+      "caption": "Ise leakage kehte hain. Har column par poocho: faisla lete waqt yeh mujhe pata hoga?"
+    },
+    {
+      "title": "Pehle baanto, phir chuno",
+      "figure": {
+        "type": "flow",
+        "steps": [
+          "Train/test baanto",
+          "Sirf train se chuno",
+          "Model seekhe",
+          "Test par jaancho"
+        ]
+      },
+      "caption": "Poore data par chunoge toh test ka jawab chunne mein hi dikh gaya."
+    },
+    {
+      "title": "Chunna ya milana?",
+      "figure": {
+        "type": "compare",
+        "sides": [
+          {
+            "title": "Selection",
+            "icon": "yes",
+            "good": 0,
+            "lines": [
+              "purane columns mein se chuno",
+              "naam wahi rehte hain"
+            ]
+          },
+          {
+            "title": "Extraction",
+            "icon": "blender",
+            "good": 0,
+            "lines": [
+              "columns mila kar naye banao",
+              "jaise PCA, aage aayega"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Banao, badlo, chuno, bacho",
+      "figure": {
+        "type": "trick",
+        "icon": "hammer",
+        "say": "Banao, badlo, chuno, leak se bacho!",
+        "parts": [
+          [
+            "Banao",
+            "ratio, umar ke group, tareekh ke tukde"
+          ],
+          [
+            "Badlo",
+            "order hai: 0, 1, 2. Nahi: one-hot"
+          ],
+          [
+            "Chuno",
+            "kam par kaam ke columns"
+          ],
+          [
+            "Bacho",
+            "jo baad mein pata chale, woh mat daalo"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Kamai 40,000 aur EMI 10,000. Bojh kitna?",
+      "options": [
+        "0.25",
+        "4.0",
+        "0.4"
+      ],
+      "why": "EMI ÷ kamai = 10,000 ÷ 40,000.",
+      "check": "10000 / 40000"
+    },
+    {
+      "text": "Kaam: kheti, dukaan, naukri. Ise number kaise banayein?",
+      "options": [
+        "One-hot: har ek ka apna column",
+        "Kheti 0, dukaan 1 aur naukri 2",
+        "Naam ke letters gin kar number do"
+      ],
+      "why": "In teeno mein koi order nahi hai, isliye 0, 1, 2 dena galat ishaara hai."
+    },
+    {
+      "text": "3 kaam hain. get_dummies mein drop_first=True. Kitne naye columns?",
+      "options": [
+        "2",
+        "3",
+        "1"
+      ],
+      "why": "Ek column hat jaata hai. Baaki sab 0 hon toh wahi hai.",
+      "check": "pd.get_dummies(pd.Series([\"kheti\", \"dukaan\", \"naukri\"]), drop_first=True).shape[1]"
+    },
+    {
+      "text": "EMI late hogi ya nahi, yeh batana hai. Kaunsa column leakage hai?",
+      "options": [
+        "Late hone par kitne phone gaye",
+        "Har mahine kitni kamai hoti hai",
+        "Har mahine kitni EMI jaati hai"
+      ],
+      "why": "Phone der hone ke baad jaate hain. Pehle se andaza lagate waqt yeh pata nahi hoga."
+    }
+  ],
+  "cells": [
+    {
+      "id": "c1",
+      "title": "1. Naye columns banao",
+      "text": "Ratio, umar ke group, aur tareekh ka mahina.",
+      "code": "import pandas as pd\n\ndf = pd.read_csv(\"udhaar.csv\")      # file se table\ndf[\"bojh\"] = df[\"emi\"] / df[\"kamai\"]  # har row ka ratio\n\ndf[\"group\"] = pd.cut(df[\"umar\"], bins=[20, 30, 45, 62],\n                     labels=[\"jawan\", \"beech\", \"bade\"])\n\ndf[\"tareekh\"] = pd.to_datetime(df[\"tareekh\"])  # text se tareekh\ndf[\"mahina\"] = df[\"tareekh\"].dt.month\n\nprint(df[[\"umar\", \"group\", \"bojh\", \"mahina\"]].head())\nprint(df[[\"kamai\", \"emi\", \"bojh\"]].corrwith(df[\"der\"]).round(2))"
+    },
+    {
+      "id": "c2",
+      "title": "2. Text ko number banao",
+      "text": "Padhai mein order hai, kaam mein nahi.",
+      "code": "order = {\"10th\": 0, \"12th\": 1, \"graduate\": 2}\ndf[\"padhai_no\"] = df[\"padhai\"].map(order)   # naam ki jagah number\nprint(df[[\"padhai\", \"padhai_no\"]].head(3))\n\nX = pd.get_dummies(df[[\"umar\", \"kamai\", \"emi\", \"bojh\", \"mahina\", \"kaam\"]],\n                   columns=[\"kaam\"], drop_first=True, dtype=int)\nprint(X.head(3))"
+    },
+    {
+      "id": "c3",
+      "title": "3. Sahi features chuno",
+      "text": "SelectKBest pipeline ke andar hai, isliye har baar sirf train dekh kar chunta hai.",
+      "code": "from sklearn.feature_selection import SelectKBest, f_classif\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nfor k in [1, 2, 3, 5, 7]:\n    model = make_pipeline(StandardScaler(), SelectKBest(f_classif, k=k),\n                          LogisticRegression())\n    score = cross_val_score(model, X, df[\"der\"], cv=5).mean()\n    print(k, \"features ->\", round(score, 3))"
+    }
+  ],
+  "challenge": {
+    "id": "challenge",
+    "title": "Ab tumhari baari",
+    "text": "naye_log.csv mein 24 naye log hain. Bojh banao (emi ÷ kamai). Jinka bojh 0.4 se zyada hai, unme se kitne hisse ki EMI late hui? der ka average answer mein rakho.",
+    "code": "import pandas as pd\n\ndf = pd.read_csv(\"naye_log.csv\")\nprint(df.head())\nanswer = 0\nprint(answer)",
+    "watch": "answer",
+    "solution": "import pandas as pd\n\ndf = pd.read_csv(\"naye_log.csv\")\nprint(df.head())\ndf[\"bojh\"] = df[\"emi\"] / df[\"kamai\"]\nbhaari = df[df[\"bojh\"] > 0.4]\nanswer = bhaari[\"der\"].mean()\nprint(answer)",
+    "hints": [
+      "Pehle naya column `bojh` banao. Phir sirf 0.4 se upar wali rows rakho. `der` mein 1 aur 0 hain, toh unka average hi late walon ka hissa hai.",
+      "`df[\"bojh\"] = df[\"emi\"] / df[___]`, phir `bhaari = df[df[\"bojh\"] > ___]`, phir `bhaari[\"der\"]` ka `.mean()`."
+    ],
+    "success": "7 mein se 6, yaani 86% late. Baaki 17 logon mein yeh sirf 18% hai. Ek naye column ne itna saaf kar diya.",
+    "tolerance": 0.01,
+    "answer": 0.857143
+  }
+}

@@ -1,0 +1,170 @@
+{
+ "parts": [
+  {
+   "title": "Yeh kaunsi problem solve karta hai",
+   "blocks": [
+    "Message mein 'free' likha hai. Kya woh spam hai? Ek shabd se pakka nahi keh sakte, par shak badhta hai. Phir link bhi dikha, shak aur badha. Naive Bayes isi tarah har suraag ka asar chance mein jodta hai, aur ant mein jis group ka chance zyada ho wahi jawab deta hai.",
+    "Yeh supervised classification ka model hai. Purane messages, jinka jawab pata hai, unhe gin kar woh seekhta hai ki kaunsa suraag kis group mein kitna milta hai. Koi line fit nahi karni, koi doori nahi naapni, isliye seekhna bahut tez hota hai."
+   ]
+  },
+  {
+   "title": "Pehle chance ke 2 rule samjho",
+   "blocks": [
+    "Do cheezein independent hoti hain jab ek ka doosri par asar na ho. Sikka 2 baar uchhalo toh dono baar head ka chance 1/2 x 1/2 = 1/4 hai. Pehla toss doosre ko nahi badalta.",
+    {
+     "example": "Dependent: dabbe mein 4 laddoo aur 3 barfi hain. Bina dekhe 2 mithai nikaalo.\nPehle laddoo ka chance: 4/7\nAb 6 bachi hain, unmein 3 barfi. Barfi ka chance: 3/6\nPehle laddoo, phir barfi: 4/7 x 3/6 = 2/7 = 0.29"
+    },
+    "Doosre chance ko P(barfi | laddoo) likhte hain: barfi ka chance, jab pata hai ki pehle laddoo nikla. Beech ki line ko given padhte hain. Isi ka naam conditional probability hai."
+   ]
+  },
+  {
+   "title": "Bayes ka formula",
+   "blocks": [
+    "Humein chahiye P(spam | free), yaani 'free' dekh kar spam ka chance. Par data se seedha ginna aasaan hai P(free | spam): spam messages mein kitnon mein 'free' tha. Bayes ka formula ek se doosre tak pahunchata hai.",
+    {
+     "formula": "P(A | B) = P(A) * P(B | A) / P(B)",
+     "where": [
+      [
+       "P(A)",
+       "prior: suraag dekhne se pehle group ka chance"
+      ],
+      [
+       "P(B | A)",
+       "likelihood: us group mein suraag kitna milta hai"
+      ],
+      [
+       "P(B)",
+       "suraag kul kitna milta hai"
+      ],
+      [
+       "P(A | B)",
+       "posterior: suraag dekhne ke baad ka chance"
+      ]
+     ]
+    },
+    "Yeh kahan se aaya? A aur B dono hone ka chance do tarah se likh sakte ho: P(A) x P(B | A), ya P(B) x P(A | B). Dono barabar hain. Ab P(B) se divide karo, formula mil gaya."
+   ]
+  },
+  {
+   "title": "Naive kyun, aur kai suraag ho toh",
+   "blocks": [
+    {
+     "formula": "score(group) = P(group) * P(x1 | group) * P(x2 | group) * ...",
+     "where": [
+      [
+       "x1, x2",
+       "suraag yaani features"
+      ],
+      [
+       "score",
+       "jiska bada, wahi jawab"
+      ]
+     ]
+    },
+    "Yahan chance bas aapas mein multiply ho rahe hain. Yeh tabhi poora sahi hai jab ek group ke andar suraag ek doosre se independent hon. Sach mein 'free' aur link aksar saath aate hain. Model yeh rishta dekhta hi nahi, isliye naive yaani bhola kehlata hai.",
+    "Phir bhi kaam kyun chal jaata hai? Kyunki faisle ke liye sahi chance nahi, sirf sahi group ka score bada hona chahiye. Haan, isi wajah se iske chance aksar zaroorat se zyada pakke hote hain, jaise 99.9%. Un par aankh band karke bharosa mat karo.",
+    "Neeche wala P(x1, x2, ...) dono groups ke liye same hota hai, isliye compare karte waqt usko chhod dete hain. Chance chahiye ho toh har score ko total score se divide kar do."
+   ]
+  },
+  {
+   "title": "Haath se ek hisaab",
+   "blocks": [
+    {
+     "example": "50 purane messages: 20 spam, 30 aam.\n'free': 12 spam mein, 3 aam mein. Link: 10 spam mein, 6 aam mein.\nNaye message mein 'free' bhi hai, link bhi.\nspam score = 20/50 x 12/20 x 10/20 = 0.4 x 0.6 x 0.5 = 0.12\naam score = 30/50 x 3/30 x 6/30 = 0.6 x 0.1 x 0.2 = 0.012\nspam ka chance = 0.12 / (0.12 + 0.012) = 0.91"
+    },
+    "Ab maan lo message mein 'mummy' bhi hai, jo 20 spam mein ek baar bhi nahi aaya. 0/20 = 0 se multiply karte hi poora spam score 0 ho jaata hai, chahe baaki suraag kuch bhi kahein. Ek na dikha shabd itna bada faisla kyun kare?",
+    "Isliye har ginti mein thoda jod dete hain. Ise Laplace smoothing kehte hain: 0/20 ki jagah (0 + 1) / (20 + 2) = 0.045. Chance chhota raha, par zero nahi."
+   ]
+  },
+  {
+   "title": "Numbers ho toh: GaussianNB",
+   "blocks": [
+    "Umar ya wazan jaise number ko shabd ki tarah gin nahi sakte. GaussianNB maanta hai ki har group mein number ek pahaadi jaisa faila hai, jise normal distribution kehte hain. Woh har group ke har feature ka average aur failaav yaad rakhta hai. Naya number us pahaadi ki jitni oonchi jagah par pade, utna us group mein aam hai.",
+    {
+     "example": "Lesson ka message: 2 'free', 1 link. Dono groups ka prior 0.5.\naam: 0.0089 x 0.311 x 0.5 = 0.0014\nspam: 0.122 x 0.156 x 0.5 = 0.0095\nspam ka chance = 0.0095 / (0.0095 + 0.0014) = 0.87"
+    },
+    {
+     "table": {
+      "headers": [
+       "version",
+       "features kaise hon",
+       "example"
+      ],
+      "rows": [
+       [
+        "GaussianNB",
+        "numbers",
+        "umar, wazan"
+       ],
+       [
+        "MultinomialNB",
+        "ginti",
+        "shabd kitni baar aaya"
+       ],
+       [
+        "BernoulliNB",
+        "haan ya na",
+        "shabd hai ya nahi"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Code mein",
+   "blocks": [
+    {
+     "code": "from sklearn.naive_bayes import GaussianNB, MultinomialNB\n\n# numbers wala data\nmodel = GaussianNB().fit(X_train, y_train)\nprint(model.class_prior_)   # har group ka pehle se chance\nprint(model.theta_)         # har group ka average\nprint(model.predict_proba(X_test)[:3])\n\n# shabdon ki ginti wala data\ntext_model = MultinomialNB(alpha=1.0)   # alpha = smoothing"
+    },
+    {
+     "points": [
+      "`alpha`: smoothing kitni. 1.0 default hai. Chhota alpha data par zyada bharosa karta hai.",
+      "`priors` (GaussianNB mein): group ka prior khud dena ho toh.",
+      "Scaling ki zaroorat aam taur par nahi, kyunki har feature ka hisaab alag hota hai aur doori nahi naapi jaati."
+     ]
+    },
+    "Andar chance multiply nahi, unke log jode jaate hain. Sau chhote chance multiply karoge toh number itna chhota ho jaayega ki computer usko 0 maan lega."
+   ]
+  },
+  {
+   "title": "Kab use karein, kab nahi",
+   "blocks": [
+    {
+     "points": [
+      "Achha: text ka kaam, jaise spam, khabar ka topic, review. Data kam ho ya columns hazaaron hon, tab bhi tez chalta hai.",
+      "Pehle model ke roop mein achha: 2 line mein ek score mil jaata hai, jisse baaki models ko compare karo.",
+      "Kamzor: jab features ek doosre se gehre jude hon. Ek hi baat do column mein ho toh woh suraag 2 baar gina jaata hai.",
+      "Kamzor: jab asli chance chahiye, sirf group nahi."
+     ]
+    },
+    {
+     "mistake": "Shabdon ki ginti par GaussianNB lagana. Ginti zyadatar 0 hoti hai, pahaadi jaisi nahi. Text ke liye MultinomialNB se shuru karo."
+    }
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "Why is Naive Bayes called naive?",
+      "Kyunki woh maanta hai ki class pata hone par saare features ek doosre se independent hain. Ise conditional independence assumption kehte hain. Isi se likelihood alag-alag probabilities ka product ban jaata hai. Asli data mein yeh shayad hi poora sach hota hai. Phir bhi classification aksar theek rehta hai, kyunki sirf sahi class ka score sabse bada hona chahiye."
+     ]
+    },
+    {
+     "asked": [
+      "What is the zero frequency problem and how do you fix it?",
+      "Agar koi value training data mein kisi class ke saath kabhi nahi aayi, toh uski probability 0 ho jaati hai aur poora product 0 ban jaata hai. Ilaaj Laplace smoothing hai: har count mein alpha, aksar 1, jod dete hain aur neeche bhi utna badhate hain. scikit-learn mein yeh `alpha` parameter hai."
+     ]
+    },
+    {
+     "asked": [
+      "What is the difference between prior, likelihood and posterior?",
+      "Prior class ka chance hai features dekhne se pehle, jaise 40% mail spam hain. Likelihood batata hai ki us class mein yeh features kitne milte hain. Posterior features dekhne ke baad class ka chance hai. Bayes theorem ke hisaab se posterior, prior x likelihood ke proportional hota hai."
+     ]
+    }
+   ]
+  }
+ ]
+}

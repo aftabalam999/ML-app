@@ -1,0 +1,130 @@
+{
+ "parts": [
+  {
+   "title": "Gradient kyun chahiye",
+   "blocks": [
+    "Training ka matlab hai har weight ko thoda hilana taaki galti kam ho. Par kis taraf, aur kitna? Ek tareeka yeh hai ki har weight ko zara sa badhao, poora model dobara chalao aur dekho loss badha ya ghata. 1 lakh weights hon toh har kadam ke liye 1 lakh baar model chalana padega. Yeh kabhi khatam nahi hoga.",
+    "Gradient yahi jawab ek hi baar mein deta hai. Autograd PyTorch ka woh hissa hai jo ek baar aage aur ek baar peeche chalkar saare weights ke gradient nikaal deta hai. Calculus tumhe likhna nahi padta."
+   ]
+  },
+  {
+   "title": "Gradient ka matlab, numbers se",
+   "blocks": [
+    {
+     "example": "loss = (w * 2 + 1) ka square, w = 3\nw = 3: 7 x 7 = 49\nw = 3.001: 7.002 x 7.002 = 49.028\nw 0.001 badha, loss 0.028 badha: 0.028 / 0.001 = 28\nGradient 28 hai, yaani w ke zara se badhne par loss uska 28 guna badhta hai."
+    },
+    "Gradient plus hai toh w badhane se loss badhega, isliye w ghatao. Minus ho toh badhao. Gradient bada ho toh yahan dhalaan tez hai. Dhyan rakho ki yeh sirf abhi ki jagah ka haal batata hai. w ko poora 1 badha doge toh loss 28 nahi, 81 - 49 = 32 badhega, kyunki dhalaan raaste mein badal jaati hai."
+   ]
+  },
+  {
+   "title": "Aage chalte waqt: naksha",
+   "blocks": [
+    "Jis tensor par `requires_grad=True` hai, uske har hisaab ko PyTorch likhta jaata hai. Har naye tensor ke paas `grad_fn` hota hai, jo yaad rakhta hai ki yeh guna se bana ya jod se, aur kisse bana. Yeh sab milkar computational graph banate hain. Isme teer sirf aage jaate hain, isliye ise DAG (directed acyclic graph) bhi kehte hain.",
+    "Jo tensor tumne khud banaya, jaise w, woh leaf kehlata hai. `backward()` ke baad gradient sirf leaf tensors ke `.grad` mein rakha milta hai. Beech wale tensors ka gradient hisaab mein kaam aakar hat jaata hai, taaki memory bache."
+   ]
+  },
+  {
+   "title": "Peeche chalte waqt: chain rule",
+   "blocks": [
+    {
+     "formula": "dL/dw = dL/dy * dy/dw",
+     "where": [
+      [
+       "dL/dy",
+       "y zara badhe toh loss kitna badhe"
+      ],
+      [
+       "dy/dw",
+       "w zara badhe toh y kitna badhe"
+      ]
+     ]
+    },
+    {
+     "example": "x = 2, w = 3, b = 1\ny = w*x + b = 7, loss = y*y = 49\n\ndL/dy = 2*y = 14\nw ka: dL/dy * x = 14 * 2 = 28\nx ka: dL/dy * w = 14 * 3 = 42\nb ka: dL/dy * 1 = 14"
+    },
+    "Har kadam ko sirf apna chhota derivative pata hona chahiye: guna ka derivative doosra number hai, jod ka 1. Baaki kaam chain mein guna karna hai. Isi wajah se PyTorch kisi bhi naye network ka gradient nikaal leta hai, chahe woh pehle kisi ne banaya hi na ho.",
+    "Ek number do raaston se loss tak pahunche, toh dono raaston ke gradient jud jaate hain. Jaise `y = x*x + 2*x` mein x = 3 rakho: `x*x` se gradient 6 aata hai aur `2*x` se 2, kul 8."
+   ]
+  },
+  {
+   "title": "Code mein",
+   "blocks": [
+    {
+     "code": "import torch\n\nw = torch.tensor(20.0, requires_grad=True)  # rupaye per kg\nb = torch.tensor(5.0, requires_grad=True)\nkg = torch.tensor([1.0, 2.0, 3.0])\ndaam = torch.tensor([40.0, 70.0, 100.0])\n\nloss = ((w * kg + b - daam) ** 2).mean()\nloss.backward()\nprint(loss.item())            # 691.67\nprint(w.grad, b.grad)         # -113.33  -50.0\n\nwith torch.no_grad():         # yeh kadam nakshe mein nahi\n    w -= 0.05 * w.grad\n    b -= 0.05 * b.grad\nw.grad = b.grad = None        # agle chakkar ke liye saaf"
+    },
+    "Dono gradient minus aaye, kyunki model ke andaze (25, 45, 65) asli daam se kam the. Kadam ke baad w = 25.67 aur b = 7.5 ho gaya, aur loss 691.67 se girkar 137.21. Yahi kaam aage `optimizer.step()` karega.",
+    "Sirf float tensor par `requires_grad=True` lagta hai. Aur `backward()` tabhi seedha chalta hai jab loss ek hi number ho. Kai numbers hon toh pehle `.mean()` ya `.sum()` lagao."
+   ]
+  },
+  {
+   "title": "Saaf karna, rokna, kaatna",
+   "blocks": [
+    "`backward()` naya gradient purane mein jodta hai, usko badalta nahi. Yeh jaan-boojhkar hai: GPU ki memory kam ho toh kai chhote packets ke gradient jodkar ek bada kadam le sakte hain. Par aam training mein har kadam se pehle `zero_grad()` zaroori hai, warna purani dhalaan bhi saath chalti rahegi.",
+    {
+     "table": {
+      "headers": [
+       "Cheez",
+       "Kya karti hai",
+       "Kab"
+      ],
+      "rows": [
+       [
+        "torch.no_grad()",
+        "block mein naksha nahi banta",
+        "jaanch, weight badalna"
+       ],
+       [
+        "x.detach()",
+        "naksha se kata hua tensor",
+        "plot, ya gradient ek jagah rokna"
+       ],
+       [
+        "requires_grad=False",
+        "is weight ka gradient nahi",
+        "layer freeze karna"
+       ],
+       [
+        "zero_grad()",
+        "purane gradients saaf",
+        "har kadam se pehle"
+       ]
+      ]
+     }
+    },
+    "`detach()` copy nahi banata, usi memory ko dekhta hai. Alag copy chahiye toh `x.detach().clone()` likho."
+   ]
+  },
+  {
+   "title": "Galtiyan aur interview",
+   "blocks": [
+    {
+     "mistake": "Ek hi loss par do baar `backward()` chalana. Pehli baar ke baad PyTorch naksha phenk deta hai, isliye doosri baar error aata hai: `Trying to backward through the graph a second time`. Har baar forward dobara chalao. Sach mein do baar chahiye ho toh pehli baar `retain_graph=True` do."
+    },
+    {
+     "points": [
+      "`loss.item()` ki jagah `loss` ko list mein jama karna: har loss apna poora naksha pakde rehta hai aur memory bharti jaati hai.",
+      "`w = w - 0.1 * w.grad` bina `no_grad` ke likhna: w naya tensor ban jaata hai, leaf nahi rehta, aur agli baar uska `.grad` nahi milta."
+     ]
+    },
+    {
+     "asked": [
+      "How does autograd work in PyTorch?",
+      "Forward pass mein PyTorch har operation ko ek dynamic graph mein record karta hai, aur har node apna local derivative jaanta hai. `loss.backward()` graph ko output se input ki taraf chalata hai aur chain rule se gradients multiply karta hai. Result leaf tensors ke `.grad` mein jud jaata hai. Ise reverse-mode automatic differentiation kehte hain: bahut saare parameters aur ek loss ho toh yeh bahut efficient hai."
+     ]
+    },
+    {
+     "asked": [
+      "What is the difference between torch.no_grad() and detach()?",
+      "`torch.no_grad()` ek context hai jiske andar koi bhi operation record nahi hota, isliye validation mein memory aur time bachta hai. `detach()` ek tensor par lagta hai aur same data ka naya tensor deta hai jo graph se juda nahi hota. Poora block rokna ho toh pehla, graph ko ek hi jagah kaatna ho toh doosra."
+     ]
+    },
+    {
+     "asked": [
+      "Why do we call zero_grad()?",
+      "PyTorch har `backward()` mein gradients ko `.grad` mein add karta hai, overwrite nahi. `zero_grad()` na karo toh pichhle batches ke gradients bhi update mein aa jaate hain aur kadam galat ho jaata hai. Gradient accumulation mein isi behaviour ka fayda uthate hain: kai batches ke baad ek hi baar step aur zero karte hain."
+     ]
+    }
+   ]
+  }
+ ]
+}

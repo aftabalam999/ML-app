@@ -1,0 +1,170 @@
+{
+ "parts": [
+  {
+   "title": "Safai pehle kyun?",
+   "blocks": [
+    "Ganda data ho toh do tarah ki dikkat aati hai. Kuch gandagi par model ruk jaata hai: zyadatar scikit-learn model khaali value (NaN) ya text milte hi error dete hain. Yeh aasaan dikkat hai, kyunki dikh jaati hai. Kuch gandagi par model chup rehta hai aur galat baat seekh leta hai, jaise umar 250 saal. Yeh zyada khatarnak hai.",
+    "Isliye sabzi dhone jaisa niyam hai: pehle dekho kya ganda hai, phir dho, phir pakao. Dekhne ko EDA kehte hain, woh agle lesson mein hai. Yahan dhona seekhte hain. Kaam hamesha copy par karo, taaki asli data bacha rahe."
+   ]
+  },
+  {
+   "title": "Gandagi ke 6 roop",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "Kya",
+       "Example",
+       "Aam ilaaj"
+      ],
+      "rows": [
+       [
+        "Khaali",
+        "kamre: NaN",
+        "bharo ya hatao"
+       ],
+       [
+        "Duplicate",
+        "ek bill do baar",
+        "ek rakho"
+       ],
+       [
+        "Galat type",
+        "\"1200\" text mein",
+        "number banao"
+       ],
+       [
+        "Alag spelling",
+        "Pune, pune, PUNE",
+        "ek jaisa karo"
+       ],
+       [
+        "Bahut door ki value",
+        "kharch 95, baaki 12-20",
+        "pehle jaancho"
+       ],
+       [
+        "Namumkin value",
+        "umar -5",
+        "theek karo ya khaali maano"
+       ]
+      ]
+     }
+    },
+    "Duplicate hatane se pehle socho. Ek hi bill number do baar hai toh galti hai. Par do alag grahakon ne ek-ek chai li ho toh dono rows same dikhengi aur dono sahi hain."
+   ]
+  },
+  {
+   "title": "Khaali value: hatao ya bharo?",
+   "blocks": [
+    "Pehla sawaal yeh nahi ki kaise bharein. Pehla sawaal hai: khaali kyun hai? Ho sakta hai form bharna bhool gaye. Ho sakta hai khaali ka hi matlab ho, jaise \"parking ka kiraya\" khaali matlab parking hai hi nahi. Wahan 0 bharna sahi hai, average nahi.",
+    {
+     "points": [
+      "Row hatao: jab bahut data ho aur kuch hi rows mein khaali ho.",
+      "Column hatao: jab us column ka zyadatar hissa khaali ho aur woh bahut zaroori na ho.",
+      "Number bharo: average (mean) ya median se.",
+      "Naam bharo, jaise shehar: sabse zyada baar aane wali value (mode) se, ya \"pata nahi\" naam ka group bana do.",
+      "Nishaan rakho: ek naya 0/1 column ki yahan value khaali thi. Kabhi-kabhi khaali hona khud ek ishaara hota hai."
+     ]
+    },
+    "Bharne ko imputation kehte hain. Aur tareeke bhi hain, jaise KNN imputation, jo milti-julti rows dekh kar bharta hai. Shuruaat median se karo."
+   ]
+  },
+  {
+   "title": "Mean ya median, number se samjho",
+   "blocks": [
+    {
+     "example": "Values: 40, 45, 50, 500 aur ek khaali\n\nmean = (40 + 45 + 50 + 500) / 4 = 158.75\nmedian = (45 + 50) / 2 = 47.5\n\nTeen log 40 se 50 ke beech hain. Khaali jagah par 158.75 kisi jaisa nahi lagta, 47.5 lagta hai."
+    },
+    "Mean mein har value ka wazan hota hai, isliye ek badi value usko kheench leti hai. Median sirf beech ki jagah dekhta hai; 500 ki jagah 5000 ho tab bhi woh 47.5 hi rahega. Data dono taraf barabar phaila ho toh dono lagbhag same hote hain.",
+    "Bharne ka ek nuksaan bhi jaan lo. 40, 50, 60, 70, 80 ka standard deviation 15.8 hai. Isme 3 khaali jagah 60 se bhar do toh woh 12.0 reh jaata hai. Yaani data asli se kam phaila hua dikhne lagta hai. Bahut zyada khaali ho toh bharna jhoothi tasalli hai."
+   ]
+  },
+  {
+   "title": "0 jo asal mein khaali hai",
+   "blocks": [
+    "`isna()` sirf khaali jagah ginta hai. Par kai baar machine ya form khaali ki jagah 0, -1 ya 999 likh deta hai. Kisi zinda insaan ka blood pressure 0 nahi ho sakta, aur kisi ghar ka size bhi nahi.",
+    {
+     "example": "Height (cm): 150, 160, 0, 170, 0, 160\n0 ke saath average = 640 / 6 = 106.67\n0 hata kar average = 640 / 4 = 160\n\nAgar 106.67 se bharte toh galti ko galti se bharte."
+    },
+    {
+     "mistake": "Pehle mean nikalna, phir 0 ko usse badalna. Us mean mein galat 0 bhi gine gaye. Pehle 0 ko NaN banao, phir mean ya median nikalo. Aur har column mein 0 galat nahi hota: bachche 0 ho sakte hain."
+    }
+   ]
+  },
+  {
+   "title": "Bahut door ki values: outlier",
+   "blocks": [
+    "Outlier pakadne ke do aam tareeke hain. IQR wala tareeka data ko line mein laga kar beech ke 50% ki chaudai dekhta hai, aur usse bahut bahar wale par nishaan lagata hai.",
+    {
+     "formula": "IQR = Q3 - Q1\nneeche ki had = Q1 - 1.5 * IQR\nupar ki had   = Q3 + 1.5 * IQR\nz = (x - mean) / std",
+     "where": [
+      [
+       "Q1",
+       "25% values isse neeche hain"
+      ],
+      [
+       "Q3",
+       "75% values isse neeche hain"
+      ],
+      [
+       "z",
+       "average se kitne standard deviation door; aksar 3 se upar ko outlier kehte hain"
+      ]
+     ]
+    },
+    {
+     "example": "Roz ka chai kharch: 12, 14, 15, 16, 18, 20, 95\nQ1 = 14.5, Q3 = 19, IQR = 4.5\nneeche ki had = 14.5 - 6.75 = 7.75\nupar ki had = 19 + 6.75 = 25.75\n95 bahar hai, toh outlier.\n\nz se dekho: mean 27.14, std 30.04\n95 ka z = 67.86 / 30.04 = 2.26, yaani 3 se kam!\n95 ne khud mean aur std ko bada kar diya, isliye bach gaya."
+    },
+    "Chhote data mein isliye IQR zyada bharosemand hai. Par had se bahar hona galti ka saboot nahi, sirf ishaara hai. Us din dost ki party thi toh 95 sach hai, usko rehne do. Typing ki galti hai toh theek karo. Faisla na ho paaye toh value ko had tak kaat sakte ho, isko capping kehte hain."
+   ]
+  },
+  {
+   "title": "Text ko number banana",
+   "blocks": [
+    "Model \"Pune\" ko guna nahi kar sakta. Sabse pehle spelling ek karo, warna Pune aur pune do alag shehar ban jaayenge. Phir one-hot encoding lagao: har shehar ka apna column, jisme 1 ya 0.",
+    "Delhi 1, Jaipur 2, Pune 3 kyun nahi? Kyunki model in numbers se hisaab karta hai. Uske liye Jaipur, Delhi aur Pune ke theek beech mein aa jaata hai, jo humne kabhi kaha hi nahi. Jahan sach mein order ho, jaise small, medium, large, wahan 0, 1, 2 theek hai."
+   ]
+  },
+  {
+   "title": "Code mein, sahi kram ke saath",
+   "blocks": [
+    {
+     "code": "import pandas as pd\nfrom sklearn.compose import make_column_transformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import OneHotEncoder\n\ndf = pd.DataFrame({\n    \"shehar\": [\"Pune\", \"pune\", \"Delhi\", \"Delhi\", \"Jaipur\"],\n    \"size\": [\"800\", \"1200\", None, None, \"2000\"],\n})\ndf = df.drop_duplicates()                    # same row ek baar\ndf[\"shehar\"] = df[\"shehar\"].str.capitalize() # pune -> Pune\ndf[\"size\"] = pd.to_numeric(df[\"size\"])       # text -> number\n\nsafai = make_column_transformer(\n    (SimpleImputer(strategy=\"median\"), [\"size\"]),\n    (OneHotEncoder(handle_unknown=\"ignore\",\n                   sparse_output=False), [\"shehar\"]),\n)\nprint(safai.fit_transform(df))   # size, Delhi, Jaipur, Pune"
+    },
+    {
+     "points": [
+      "`strategy`: `mean`, `median`, `most_frequent` ya `constant`.",
+      "`handle_unknown=\"ignore\"`: test mein naya shehar aaye toh error ki jagah sab column 0.",
+      "`sparse_output=False`: nateeja aam table jaisa dikhe.",
+      "`make_column_transformer`: kis column par kaunsi safai lagani hai."
+     ]
+    },
+    "Asli project mein pehle train/test baanto. Median aur shehron ki list sirf train se seekho (`fit`), phir test par `transform` karo. Duplicate hatana aur spelling theek karna baantne se pehle kar sakte ho, kyunki usme data se kuch seekhna nahi padta."
+   ]
+  },
+  {
+   "title": "Interview mein kya poochhte hain",
+   "blocks": [
+    {
+     "asked": [
+      "How do you handle missing values?",
+      "Pehle dekhte hain ki kitni values missing hain aur kyun. Bahut kam rows ho toh drop kar sakte hain, aur jis column ka zyadatar hissa missing ho usko hata sakte hain. Warna numeric mein mean ya median, aur categorical mein mode se impute karte hain. Skewed data ya outliers hon toh median behtar hai. Imputer ko sirf training data par fit karte hain, taaki leakage na ho. Missing indicator column bhi kaam aa sakta hai."
+     ]
+    },
+    {
+     "asked": [
+      "Should you always remove outliers?",
+      "Nahi. Pehle pata karte hain ki value galti hai ya sach. Umar 250 error hai, par ek bahut ameer grahak asli hai aur model ke liye zaroori ho sakta hai. Fraud detection mein toh outlier hi kaam ki cheez hai. Options hain: theek karna, hatana, cap karna, log lena, ya aisa model lena jo outliers se kam hile, jaise trees."
+     ]
+    },
+    {
+     "asked": [
+      "The dataset has no nulls. Is it clean?",
+      "Zaroori nahi. Missing values 0, -1, 999 ya \"unknown\" ke roop mein chhupi ho sakti hain. Duplicates, galat data types, ek hi category ki alag spellings aur impossible values bhi check karni padti hain. Isliye isna() ke saath describe() ka min aur max, aur value_counts() zaroor dekhte hain."
+     ]
+    }
+   ]
+  }
+ ]
+}

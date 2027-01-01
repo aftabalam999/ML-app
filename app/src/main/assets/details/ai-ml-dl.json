@@ -1,0 +1,192 @@
+{
+ "parts": [
+  {
+   "title": "Teeno naam ek saath kyun aate hain",
+   "blocks": [
+    "AI, ML aur Deep Learning ko log ek hi cheez samajh lete hain, par yeh ek ke andar ek dabbe hain. AI sabse bada hai: machine koi aisa kaam kare jismein samajhdaari lagti hai. ML uska woh hissa hai jo data se seekhta hai. Deep Learning ML ka woh hissa hai jo kai layers wale neural network se seekhta hai.",
+    "Isliye har ML app AI hai, par har AI app ML nahi. Purana chess program insaan ke likhe niyam par chalta tha. Woh AI tha, par usne data se kuch nahi seekha tha.",
+    {
+     "points": [
+      "AI, par ML nahi: game ka dushman jo likhe hue niyam par chalta hai.",
+      "ML: spam filter, kiraye ka andaza, video ke suggestion.",
+      "Deep Learning: chehra dekh kar phone kholna, translation, chatbot."
+     ]
+    },
+    "AI tumhe 2 tarah se milta hai. Kabhi kisi aur app ke andar chhupa hota hai, jaise shopping app ke suggestion. Kabhi AI khud hi product hota hai, jaise chatbot ya photo banane wala tool."
+   ]
+  },
+  {
+   "title": "Aam code aur ML mein asli farq",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "",
+       "Aam program",
+       "Machine Learning"
+      ],
+      "rows": [
+       [
+        "tum dete ho",
+        "niyam + data",
+        "data + sahi jawab"
+       ],
+       [
+        "machine deti hai",
+        "jawab",
+        "niyam yaani model"
+       ],
+       [
+        "badlaav aaye toh",
+        "code badlo",
+        "naye data par phir sikhao"
+       ]
+      ]
+     }
+    },
+    "GST jodne ka niyam saaf hai, toh seedha code likho. Par 'yeh photo billi ki hai' ka niyam kaise likhoge? Kaan nukile ho toh billi? Kutte ke bhi hote hain. Jahan niyam likhna mushkil ho par examples bahut hon, wahan ML kaam aata hai.",
+    {
+     "example": "Lesson ke 8 mail. Sawaal: kitne link se zyada ho toh spam?\nHumara andaza, 4 se zyada: 8 mein se 6 sahi\nData par har had aazmai: 2 se zyada par 8 mein se 8 sahi\nYahan seekhna bas itna hi tha: woh had dhoondho jo sabse kam galti kare."
+    },
+    "Jo cheez seekh kar milti hai usko model kehte hain. Us par naya input do toh andaza milta hai."
+   ]
+  },
+  {
+   "title": "ML seekhta kaise hai: 3 tareeke",
+   "blocks": [
+    {
+     "points": [
+      "Supervised: har example ke saath sahi jawab. Jawab number ho toh regression, group ho toh classification. Kaam ke zyadatar ML projects isi tarah ke hote hain.",
+      "Unsupervised: jawab nahi diya. Model milte-julte customers ke group banata hai, ya bahut saare columns ko kam karta hai.",
+      "Reinforcement: pehle se taiyar jawab nahi. Agent kuch karta hai, inaam ya saza milti hai, aur woh aisi chaal seekhta hai jisse kul inaam zyada ho."
+     ]
+    },
+    "Yeh baatwaara seekhne ke tareeke ka hai, model ke size ka nahi. Deep Learning in teeno mein use ho sakta hai."
+   ]
+  },
+  {
+   "title": "Deep Learning andar se",
+   "blocks": [
+    "Neural network chhote-chhote neurons se banta hai. Ek neuron apne inputs ko weights se multiply karke jodta hai, bias milata hai, phir ek activation function lagata hai. Activation ke bina kitni bhi layers laga lo, poora network ek seedhi line jaisa hi rehta hai.",
+    {
+     "formula": "z = w1*x1 + w2*x2 + b\njawab = max(0, z)",
+     "where": [
+      [
+       "x1, x2",
+       "inputs"
+      ],
+      [
+       "w1, w2",
+       "weights: seekhe jaate hain"
+      ],
+      [
+       "b",
+       "bias: yeh bhi seekha jaata hai"
+      ],
+      [
+       "max(0, z)",
+       "ReLU naam ka activation"
+      ]
+     ]
+    },
+    {
+     "example": "x = (1, 2), w = (0.5, 0.4), b = -0.2\nz = 0.5 + 0.8 - 0.2 = 1.1\nReLU ke baad: 1.1"
+    },
+    "Kai layers hone par kaam bant jaata hai. Photo mein shuru ki layers aksar kinaare pakadti hain, beech wali kaan ya aankh jaise hisse, aur aakhri batati hai ki billi hai. Insaan ko yeh features batane nahi padte.",
+    {
+     "example": "Lesson wala network: 3 inputs, 4 neurons, 2 jawab\nWeights = 3 x 4 + 4 x 2 = 20, bias = 4 + 2 = 6\nKul 26 numbers seekhne hain."
+    },
+    "Ek chhoti 224 x 224 rangeen photo mein hi 1,50,528 numbers hote hain. Isliye asli networks mein lakhon ya usse kahin zyada weights hote hain, aur unhe bahut data aur GPU chahiye."
+   ]
+  },
+  {
+   "title": "ML ya Deep Learning: kaise chunein",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "baat",
+       "Aam ML",
+       "Deep Learning"
+      ],
+      "rows": [
+       [
+        "features",
+        "aksar insaan banata hai",
+        "network khud seekhta hai"
+       ],
+       [
+        "data",
+        "table, kam bhi chalega",
+        "photo, awaaz, text; bahut"
+       ],
+       [
+        "samjhana",
+        "kai models mein aasaan",
+        "mushkil: black box"
+       ],
+       [
+        "kharch",
+        "aam computer",
+        "aksar GPU"
+       ]
+      ]
+     }
+    },
+    "Deep Learning ke ideas purane hain, par lagbhag 2010 ke baad woh tezi se phaila. 3 wajah thi: internet se bahut data mila, GPU ne hisaab tez kiya, aur CNN aur Transformer jaise behtar network bane.",
+    "Table wale data par, khaas kar rows kam hon toh, random forest jaisa model aksar Deep Learning jitna ya usse achha chalta hai. Pehle chhota model banao. Usse kaam na chale tab bada lo.",
+    {
+     "mistake": "Deep Learning ko har jagah behtar maanna. 500 rows ki table par bada network data rat sakta hai, der lagata hai, aur samjhana bhi mushkil hota hai."
+    }
+   ]
+  },
+  {
+   "title": "Ek project ke kadam",
+   "blocks": [
+    {
+     "steps": [
+      "Sawaal saaf karo: kya batana hai, aur galti ka nuksaan kya hai?",
+      "Data jama karo aur saaf karo.",
+      "Train aur test alag karo.",
+      "Ek saral model banao, phir doosre aazmao.",
+      "Naye data par jaancho. Achha na ho toh data ya model par wapas jao.",
+      "App mein lagao aur nazar rakho, kyunki duniya badalti hai aur model purana pad jaata hai."
+     ]
+    },
+    "Data science in sab se milta-julta ek field hai, koi chautha dabba nahi. Usmein data saaf karna, statistics, graph banana aur sahi sawaal poochhna aata hai. ML uska ek auzaar hai. Ek achha graph bhi data science ka poora jawab ho sakta hai, bina kisi model ke."
+   ]
+  },
+  {
+   "title": "Code mein",
+   "blocks": [
+    {
+     "code": "from sklearn.tree import DecisionTreeClassifier\n\n# 1. Aam code: niyam insaan ne likha\ndef spam_hai(links):\n    return links > 4\n\n# 2. ML: niyam data se nikla\nlinks = [[0], [1], [1], [2], [3], [4], [5], [6]]\nspam = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel = DecisionTreeClassifier().fit(links, spam)\n\nprint(spam_hai(3), model.predict([[3]])[0])   # False 1\nprint(model.tree_.threshold[0])               # 2.5"
+    },
+    "Dono ek hi kaam karte hain, par doosre mein had 2.5 humne nahi likhi. Data badlega toh `fit` phir se chalao, had khud badal jaayegi. Aam ML ke liye scikit-learn aur Deep Learning ke liye PyTorch jaisi library use hoti hai."
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "What is the difference between AI, ML and Deep Learning?",
+      "AI sabse broad term hai: machine se intelligent kaam karwana, rules se ho ya learning se. ML AI ka subset hai, jismein system data se patterns seekhta hai. Deep Learning ML ka subset hai, jo multi-layer neural networks use karta hai aur features bhi khud seekhta hai. Example: rule-based chess AI hai, spam classifier ML hai, face recognition aksar Deep Learning hai."
+     ]
+    },
+    {
+     "asked": [
+      "How is machine learning different from traditional programming?",
+      "Traditional programming mein hum rules aur data dete hain, aur output milta hai. ML mein hum data aur known outputs dete hain, aur system rules yaani model nikaalta hai. Jab rules simple aur exact hon toh normal code behtar hai. Jab rules likhna mushkil ho aur examples bahut hon, jaise speech ya images mein, tab ML use karte hain."
+     ]
+    },
+    {
+     "asked": [
+      "When would you not use deep learning?",
+      "Jab data kam ho, data table mein ho, decision explain karna zaroori ho, ya GPU aur time na ho. Aise mein logistic regression ya tree-based models aksar utna hi achha ya behtar result dete hain. Woh jaldi train hote hain aur debug karna bhi aasaan hai. Isliye pehle ek simple baseline banana chahiye."
+     ]
+    }
+   ]
+  }
+ ]
+}

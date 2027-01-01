@@ -1,0 +1,196 @@
+{
+ "parts": [
+  {
+   "title": "Problem kya hai",
+   "blocks": [
+    "Features zyada hon aur rows kam, toh linear regression har feature ko kuch na kuch wazan de deta hai. Woh maan leta hai ki har utaar-chadhaav ki koi wajah hai, aur shor mein bhi pattern dhoondh leta hai. Train par galti bahut kam dikhti hai, naye data par model phisal jaata hai. Yahi overfitting hai.",
+    {
+     "example": "Lesson ka data: 12 rows, 6 features, kaam ka sirf f1\nAam linear regression, train MSE: 0.15\nWahi model 1000 nayi rows par MSE: 4.32\nShor ki apni MSE lagbhag 1 hai, naye data par isse achha mumkin nahi."
+    },
+    "Ilaaj yeh hai ki model se kaho: galti kam karo, par coefficients ko bhi chhota rakho. Is tareeke ko regularization kehte hain. Ridge aur lasso iske do roop hain, aur dono linear regression par hi bante hain."
+   ]
+  },
+  {
+   "title": "Formula: galti + saza",
+   "blocks": [
+    {
+     "formula": "Ridge: galti + alpha * sum(w^2)\nLasso: galti + alpha * sum(|w|)",
+     "where": [
+      [
+       "galti",
+       "squared error, wahi jo linear regression mein hai"
+      ],
+      [
+       "alpha",
+       "saza kitni sakht. Kitabon mein lambda"
+      ],
+      [
+       "w",
+       "har feature ka coefficient. Intercept par saza nahi lagti"
+      ],
+      [
+       "w^2",
+       "ridge: square, ise L2 kehte hain"
+      ],
+      [
+       "|w|",
+       "lasso: minus hata kar size, ise L1 kehte hain"
+      ]
+     ]
+    },
+    "Ab bada coefficient free mein nahi milta. Woh tabhi bada rahega jab usse galti itni ghate ki saza vasool ho jaaye. Kaam ka feature yeh kar leta hai. Shor wala feature nahi kar pata, isliye uska wazan gir jaata hai.",
+    "`alpha` tum chunte ho, model nahi seekhta. Aisi setting ko hyperparameter kehte hain. 0 rakho toh aam linear regression hai. Thoda rakho toh halki lagaam. Bahut zyada rakho toh sab coefficients 0 ke paas pahunch jaate hain aur model sabke liye lagbhag average bolne lagta hai, yaani underfitting."
+   ]
+  },
+  {
+   "title": "Haath se dekho",
+   "blocks": [
+    "Sabse chhota example: dots (1,1), (2,2), (3,3), sirf ek coefficient w aur intercept nahi. Saza na ho toh w = 1 perfect hai. scikit-learn ke formula se w aise nikalta hai:",
+    {
+     "example": "Ridge: w = 14 / (14 + alpha)     (14 = 1 + 4 + 9)\nalpha 1: 14 / 15 = 0.933\nalpha 14: 14 / 28 = 0.5\nalpha 140: 14 / 154 = 0.091, chhota par 0 nahi\n\nLasso: w = (4.667 - alpha) / 4.667     (4.667 = 14 / 3)\nalpha 1: 0.786\nalpha 4: 0.143\nalpha 5: seedha 0"
+    },
+    "Farq saaf hai. Ridge divide karta hai, isliye w chhota hota jaata hai par 0 tak nahi pahunchta. Lasso ek fixed hissa kaatta hai, isliye ek jagah aakar w khatam ho jaata hai.",
+    "Wajah saza ki shape mein hai. w = 5 par ridge ki saza 25 hai, w = 0.1 par sirf 0.01. Yaani chhote w ko aur chhota karne ka ridge ko khaas fayda nahi milta. Lasso mein w chhota ho ya bada, har kadam par saza barabar ghatti hai, isliye woh w ko 0 tak dhakel sakta hai."
+   ]
+  },
+  {
+   "title": "Chaaron ko saath dekho",
+   "blocks": [
+    "Lesson ka hi data, aur 1000 nayi rows jo humne usi tareeke se banayi. Nayi rows asli imtihaan hain.",
+    {
+     "table": {
+      "headers": [
+       "Model",
+       "Train MSE",
+       "Nayi rows MSE",
+       "0 hue"
+      ],
+      "rows": [
+       [
+        "Aam",
+        "0.15",
+        "4.32",
+        "0"
+       ],
+       [
+        "Ridge, alpha 1",
+        "0.28",
+        "3.32",
+        "0"
+       ],
+       [
+        "Ridge, alpha 5",
+        "1.84",
+        "5.00",
+        "0"
+       ],
+       [
+        "Lasso, alpha 0.5",
+        "0.83",
+        "1.53",
+        "5"
+       ],
+       [
+        "Lasso, alpha 5",
+        "20.98",
+        "20.58",
+        "5"
+       ]
+      ]
+     }
+    },
+    {
+     "points": [
+      "Train par aam model sabse achha hai, phir bhi naye data par lasso 0.5 usse kaafi aage hai.",
+      "Yahan lasso jeeta kyunki sach mein sirf ek feature kaam ka tha. Har data mein aisa nahi hota.",
+      "Ridge mein alpha 5 aam model se bhi kharab nikla. Saza zyada ho toh woh f1 ko bhi daba deta hai.",
+      "Lasso alpha 5 par f1 4.34 se gir kar 0.68 reh gaya. Yeh underfitting hai."
+     ]
+    },
+    "Ridge ka alpha 5 aur lasso ka alpha 5 ek jaisi sakhti nahi hai. scikit-learn lasso mein galti ko rows ki ginti se divide karta hai, ridge mein nahi. Isliye dono ke alpha aapas mein compare mat karo."
+   ]
+  },
+  {
+   "title": "Kab kaunsa",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "",
+       "Ridge",
+       "Lasso"
+      ],
+      "rows": [
+       [
+        "Saza",
+        "w ka square",
+        "w ka size"
+       ],
+       [
+        "Coefficients",
+        "sab chhote, 0 nahi",
+        "kuch poore 0"
+       ],
+       [
+        "Kab achha",
+        "zyadatar features thode kaam ke",
+        "kuch hi features kaam ke"
+       ],
+       [
+        "Judwa features",
+        "wazan baant deta hai",
+        "aksar ek ko rakhta hai"
+       ]
+      ]
+     }
+    },
+    "Judwa features ka matlab hai ek hi baat do tarah se, jaise size sq ft mein aur size sq metre mein. Aam linear regression yahan pagal ho sakta hai: ek ko +235 aur doosre ko -223 de deta hai, kyunki dono ka total hi theek hona chahiye. Aise ek chhote data par ridge ne dono ko 5.7 de diya. Yeh stable aur samajh aane wali baat hai.",
+    "Dono ka mix chahiye toh `ElasticNet` hai, jismein L1 aur L2 dono saza lagti hain. Judwa features bahut hon aur feature hatana bhi ho, tab woh kaam aata hai."
+   ]
+  },
+  {
+   "title": "Code mein, alpha chunte hue",
+   "blocks": [
+    {
+     "code": "import numpy as np\nfrom sklearn.linear_model import Lasso\nfrom sklearn.model_selection import GridSearchCV\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nrng = np.random.default_rng(1)\nX = rng.normal(size=(12, 6))\ny = 5 * X[:, 0] + rng.normal(size=12)\n\npipe = make_pipeline(StandardScaler(), Lasso())\ngrid = {\"lasso__alpha\": [0.01, 0.05, 0.1, 0.5, 1, 5]}\nsearch = GridSearchCV(pipe, grid, cv=4,\n                      scoring=\"neg_mean_squared_error\")\nsearch.fit(X, y)\nprint(search.best_params_)     # alpha 0.05\nprint(-search.best_score_)     # CV ki MSE, 0.75"
+    },
+    "`GridSearchCV` har alpha ko cross-validation se jaanchta hai: data ke 4 hisse, har baar 3 se seekho aur 1 par jaancho, phir average. 6 alpha aur 4 hisse, yaani 24 baar training. `lasso__alpha` ka matlab hai pipeline ke andar lasso naam ke step ka `alpha`. Sirf 12 rows hain, isliye yahan chuna hua alpha data badalte hi badal sakta hai.",
+    "Scaling yahan zaroori hai. Saza sab coefficients par ek jaisi lagti hai. Size ko sq ft ki jagah sq metre mein likho toh uska coefficient bada ho jaayega aur bina wajah zyada saza khaayega. `StandardScaler` sab features ko barabar maidan par le aata hai."
+   ]
+  },
+  {
+   "title": "Galtiyan",
+   "blocks": [
+    {
+     "mistake": "Underfitting mein ridge ya lasso lagana. Model pehle se hi bahut seedha hai, toh saza lagane se woh aur kamzor hoga. Underfitting ka ilaaj ulta hai: alpha kam karo, kaam ke features jodo ya tedha model lo."
+    },
+    {
+     "mistake": "Poore data par scaler fit karke phir baantna. Test ka average aur phailaav train mein pahunch gaya, yaani paper leak. Pehle baanto, ya pipeline lo jo har fold mein scaler sirf train par fit karti hai."
+    }
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "What is the difference between ridge and lasso regression?",
+      "Dono linear regression ke loss mein penalty jodte hain. Ridge mein L2 penalty hai, yaani squared coefficients ka sum; woh sab ko shrink karta hai par aam taur par exactly zero nahi karta. Lasso mein L1 penalty hai, yaani absolute values ka sum; woh kuch coefficients ko exactly zero kar deta hai, isliye feature selection bhi ho jaata hai. Kam features important hon toh lasso, zyadatar features thode-thode useful ya correlated hon toh ridge."
+     ]
+    },
+    {
+     "asked": [
+      "Why can lasso make coefficients exactly zero while ridge does not?",
+      "L1 penalty ki slope constant hoti hai: coefficient kitna bhi chhota ho, usko ghatane ka fayda utna hi rehta hai. Isliye kamzor feature zero tak pahunch jaata hai. L2 ki slope 2w hai, jo w ke saath khud chhoti hoti jaati hai, toh zero ke paas dhakka lagbhag khatam ho jaata hai. Tasveer mein L1 ka area diamond jaisa hota hai aur solution aksar uske kone par milta hai, jahan kuch weights zero hote hain."
+     ]
+    },
+    {
+     "asked": [
+      "How does alpha affect bias and variance?",
+      "alpha badhne par model simple hota hai: variance kam hota hai aur bias badhta hai. alpha = 0 par plain linear regression hai, jo high variance de sakta hai. Bahut bade alpha par model underfit karta hai. Sahi alpha cross-validation se chunte hain, test data se nahi."
+     ]
+    }
+   ]
+  }
+ ]
+}

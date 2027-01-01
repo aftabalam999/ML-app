@@ -49,6 +49,8 @@
             "overfitting",
             "feature-scaling",
             "data-cleaning",
+            "eda",
+            "feature-engineering",
             "cross-validation"
           ]
         },
@@ -68,6 +70,7 @@
             "decision-tree",
             "random-forest",
             "gradient-boosting",
+            "voting-stacking",
             "neural-network",
             "hyperparameter-tuning"
           ]
@@ -278,13 +281,15 @@
             "torch-kya-hai",
             "torch-tensor",
             "torch-shape",
-            "torch-autograd"
+            "torch-autograd",
+            "torch-perceptron"
           ]
         },
         {
           "title": "Model banao aur sikhao",
           "lessons": [
             "torch-nn-module",
+            "torch-activation",
             "torch-loss",
             "torch-optimizer",
             "torch-training",
@@ -304,7 +309,9 @@
           "lessons": [
             "torch-rnn",
             "torch-lstm",
+            "torch-encoder-decoder",
             "torch-attention",
+            "torch-transformer",
             "torch-genai"
           ]
         },

@@ -1,0 +1,184 @@
+{
+ "parts": [
+  {
+   "title": "Settings chunni kyun padti hain?",
+   "blocks": [
+    "Model ka pehla version aksar sabse achha nahi hota. Radio mein station lagane ke liye knob ghumate ho na? Waise hi KNN ka K, ped ki gehrai, ya Ridge ka alpha ek knob hai. Galat jagah ho toh achha model bhi kharab chalta hai: ek taraf underfitting, doosri taraf overfitting.",
+    "Lakshya hai aisi setting dhoondhna jo naye data par sabse achha kaam kare. Training data par sabse achhi setting chunoge toh lagbhag hamesha rattu model jeetega."
+   ]
+  },
+  {
+   "title": "Parameter aur hyperparameter",
+   "blocks": [
+    "Parameter woh number hai jo model `fit` ke dauraan data se khud seekhta hai. Hyperparameter woh hai jo tum `fit` se pehle dete ho, aur jo tay karta hai ki model kaise seekhega.",
+    {
+     "table": {
+      "headers": [
+       "Model",
+       "Hyperparameter",
+       "Badhane par"
+      ],
+      "rows": [
+       [
+        "KNN",
+        "n_neighbors (K)",
+        "model simple hota hai"
+       ],
+       [
+        "Decision tree",
+        "max_depth",
+        "model complex hota hai"
+       ],
+       [
+        "Decision tree",
+        "min_samples_split",
+        "model simple hota hai"
+       ],
+       [
+        "Ridge, Lasso",
+        "alpha",
+        "weights chhote, simple"
+       ],
+       [
+        "SVM",
+        "C",
+        "galti par zyada sakhti, complex"
+       ],
+       [
+        "Random forest",
+        "n_estimators",
+        "zyada tika hua, par dheema"
+       ]
+      ]
+     }
+    },
+    "`min_samples_split` ka matlab: kisi node ko todne ke liye usme kam se kam kitni rows honi chahiye. Yeh split ki ginti nahi hai.",
+    {
+     "mistake": "Ridge ya Lasso ke alpha ko learning rate samajhna. Alpha bade weights par lagne wale jurmane ki taakat hai. Learning rate gradient descent ke kadam ka size hai. Dono hyperparameter hain, par kaam alag hai."
+    }
+   ]
+  },
+  {
+   "title": "Ek setting jawab kaise palat deti hai",
+   "blocks": [
+    {
+     "example": "Naye dot ke 5 sabse paas wale padosi, paas se door:\nhaan, na, haan, na, na\n\nK = 3: haan, na, haan -> 2 haan, 1 na -> jawab haan\nK = 5: 2 haan, 3 na -> jawab na\n\nData wahi, dot wahi, sirf K badla."
+    },
+    "Dono mein sahi kaunsa hai? Ek dot dekh kar nahi keh sakte. Isliye har K ko bahut saare aise dots par jaanchte hain jinka jawab hume pata hai, aur score milate hain."
+   ]
+  },
+  {
+   "title": "Teen tareeke",
+   "blocks": [
+    {
+     "points": [
+      "Manual search: haath se ek value badlo, chalao, likho. Samajhne ke liye achha, par 20 combination mein thak jaoge.",
+      "Grid search: har setting ki values ki list do. Computer unke saare combination aazmata hai.",
+      "Random search: combination bahut zyada hon toh unme se kuch hi, random chun kar, aazmao."
+     ]
+    },
+    "Teeno mein score ek split se nahi, cross-validation se nikalo. Warna tum setting nahi, ek lucky batwara chun rahe hoge.",
+    {
+     "steps": [
+      "Test set alag karke taala lagao.",
+      "Har hyperparameter ki values ki list banao.",
+      "Har combination ko 5-fold cross-validation se score do.",
+      "Sabse achhe average wala combination chuno.",
+      "Us setting se poore training data par model dobara sikhao.",
+      "Aakhir mein ek baar test par jaancho."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Grid search ka hisaab",
+   "blocks": [
+    {
+     "formula": "kul model = (values1 x values2 x ...) x folds",
+     "where": [
+      [
+       "values1, values2",
+       "har setting ki kitni values"
+      ],
+      [
+       "folds",
+       "cv, aksar 5"
+      ]
+     ]
+    },
+    {
+     "example": "KNN: K ki 5 values, weights ki 2 values\n5 x 2 = 10 combination\n10 x 5 folds = 50 model, aur aakhir mein 1 aur\n\nBoosting: 10 learning rates, 20 tree counts, 10 depths\n10 x 20 x 10 = 2,000 combination\n2,000 x 5 = 10,000 model!\n\nRandom search, n_iter=30: 30 x 5 = 150 model"
+    },
+    "Isi wajah se random search kaam aata hai. Ismein sabse achha combination milne ki guarantee nahi hai, sirf aazmaye hue mein se sabse achha milta hai. Par maan lo upar ke 5% combination sab kaafi achhe hain. 60 random koshish mein kam se kam ek unme se hone ka chance lagbhag 95% hai (1 - 0.95^60)."
+   ]
+  },
+  {
+   "title": "Code: GridSearchCV pipeline ke saath",
+   "blocks": [
+    {
+     "code": "import numpy as np\nfrom sklearn.model_selection import GridSearchCV, train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nrng = np.random.default_rng(7)\nghante = rng.uniform(0, 10, size=60)\nattendance = rng.uniform(40, 100, size=60)\nneend = rng.uniform(4, 9, size=60)\nmarks = (6 * ghante + 0.4 * attendance + 2 * neend\n         + rng.normal(scale=6, size=60))\nX = np.column_stack([ghante, attendance, neend])\ny = (marks > 65).astype(int)      # 1 = pass\n\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.25, random_state=0, stratify=y)\n\npipe = make_pipeline(StandardScaler(), KNeighborsClassifier())\ngrid = {\n    \"kneighborsclassifier__n_neighbors\": [1, 3, 5, 9, 15],\n    \"kneighborsclassifier__weights\": [\"uniform\", \"distance\"],\n}\nsearch = GridSearchCV(pipe, grid, cv=5).fit(X_train, y_train)\nprint(search.best_params_)            # K = 3, uniform\nprint(round(search.best_score_, 3))   # 0.867\nprint(round(search.score(X_test, y_test), 3))   # 0.867"
+    },
+    {
+     "points": [
+      "`kneighborsclassifier__n_neighbors`: pipeline ke kadam ka naam, do underscore, phir setting ka naam.",
+      "`weights=\"distance\"`: paas wale padosi ki baat zyada suno. `uniform`: sab barabar.",
+      "`best_params_`: jeetne wali settings. `best_score_`: unka CV average.",
+      "`best_estimator_`: in settings se poore train par sikha hua model. `search.predict` isi ko chalata hai.",
+      "`cv_results_`: har combination ka score, table bana kar dekhne ke liye.",
+      "`n_jobs=-1`: computer ke saare core lagao, taaki jaldi ho."
+     ]
+    },
+    "Test mein 15 students the aur 13 sahi nikle, yaani 0.867. Lesson mein K = 1 jeeta tha, yahan K = 3. Wahan features scale nahi kiye the aur poore 60 students the. Isliye yaad mat rakho ki kaunsa K achha hai, har baar aazmao."
+   ]
+  },
+  {
+   "title": "Training score dekh kar mat chuno",
+   "blocks": [
+    {
+     "example": "Lesson ka data, bina scaling, har K ke 2 score:\n\nK = 1: train 1.000, cv 0.867\nK = 3: train 0.917, cv 0.767\nK = 5: train 0.842, cv 0.750\nK = 9: train 0.746, cv 0.650\nK = 15: train 0.662, cv 0.633\n\nK = 1 ka train score 1.000 hai kyunki har row ka sabse paas wala padosi woh khud hai."
+    },
+    "Yahan cv mein bhi K = 1 hi jeeta, par woh cv ne bataya, train ne nahi. Kisi aur data par train tab bhi 1.000 kehta aur cv kuch aur. K = 1 ka train score isliye kabhi kaam ki khabar nahi deta.",
+    {
+     "mistake": "Test score dekh-dekh kar setting badalna. 50 settings mein se test par sabse achhi chuni toh test ab naya data nahi raha. Chunne ka kaam cv se, test sirf aakhir mein ek baar."
+    }
+   ]
+  },
+  {
+   "title": "Achhi aadatein",
+   "blocks": [
+    {
+     "points": [
+      "Pehle moti list: alpha 0.01, 0.1, 1, 10, 100. Phir jeetne wale ke aas-paas baareek list.",
+      "Jeetne wali value list ke kinaare par ho toh list aage badhao, shayad aur achhi value bahar hai.",
+      "Do settings ka score lagbhag same ho toh simple aur tez wali lo.",
+      "Pehle default settings ka score likh lo. Tuning se aksar thoda fayda hota hai; achhe features aur saaf data se zyada mil sakta hai."
+     ]
+    },
+    "`best_score_` thoda umeed se zyada hota hai, kyunki humne sabse upar wala number hi chuna. Isliye report mein test ka score do. Bahut saari settings ho toh Bayesian optimisation jaisi libraries bhi hain, jo pichhle score dekh kar agli koshish chunti hain."
+   ]
+  },
+  {
+   "title": "Interview mein kya poochhte hain",
+   "blocks": [
+    {
+     "asked": [
+      "What is the difference between a parameter and a hyperparameter?",
+      "Parameter model training ke dauraan data se seekhta hai, jaise linear regression ke coefficients ya neural network ke weights. Hyperparameter hum training se pehle set karte hain, jaise KNN mein K, tree ki max_depth ya learning rate. Parameters fit() se milte hain, hyperparameters ko validation ya cross-validation se chunte hain."
+     ]
+    },
+    {
+     "asked": [
+      "Grid search or random search: when would you use which?",
+      "Chhota search space ho toh grid search, kyunki woh listed values ka har combination check karta hai. Space bada ho toh random search, jisme n_iter se compute budget tay hota hai. Random search har hyperparameter ki zyada alag values try kar leta hai, jo tab kaam aata hai jab kuch hi hyperparameters important hon. Dono sirf di gayi range mein se best dete hain, global best ki guarantee nahi."
+     ]
+    },
+    {
+     "asked": [
+      "Why keep a test set if GridSearchCV already uses cross-validation?",
+      "Kyunki best_score_ wahi score hai jiske basis par humne setting chuni, isliye woh thoda optimistic hota hai. Test set ne selection mein hissa nahi liya, toh woh unseen data ka fair estimate deta hai. Data bahut chhota ho toh nested cross-validation kar sakte hain, jisme andar ka loop tuning aur bahar ka loop evaluation karta hai."
+     ]
+    }
+   ]
+  }
+ ]
+}

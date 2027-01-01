@@ -1,0 +1,144 @@
+{
+ "parts": [
+  {
+   "title": "Group ke andar group",
+   "blocks": [
+    "K-Means ek seedha jawab deta hai: yeh 3 group hain. Par asli cheezein kai star par judi hoti hain. Do gaon ek block mein, kai block ek zile mein, kai zile ek state mein. Yahan 'kitne group hain' ka ek hi sahi jawab nahi hota, yeh is par tika hai ki kitni door se dekh rahe ho.",
+    "Hierarchical clustering aisa hi ped banata hai. Pehle sabse paas wale judte hain, phir unke group aapas mein judte hain, aur aakhir mein sab ek ho jaata hai. Ped ek baar ban gaya toh usko kisi bhi oonchai par kaat kar 2, 3 ya 10 group le sakte ho. K pehle se batana zaroori nahi.",
+    {
+     "points": [
+      "Agglomerative: neeche se upar. Sab akele shuru karte hain aur judte jaate hain. Zyadatar yahi chalta hai.",
+      "Divisive: upar se neeche. Sab ek group se shuru karte hain aur tootte jaate hain."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kaise judta hai, kadam dar kadam",
+   "blocks": [
+    {
+     "steps": [
+      "Har point ko apna alag group maano. n points, n group.",
+      "Har do group ke beech ki doori nikaalo.",
+      "Sabse paas ke do group jod do aur likh lo ki kis doori par jude.",
+      "Naye group ki baaki sabse doori dobara nikaalo.",
+      "Kadam 3 aur 4 dohrao jab tak ek hi group na bache. Kul n - 1 baar jodna padega."
+     ]
+    },
+    "Yahan kuch bhi random nahi hai, isliye same data par har baar wahi ped banta hai. K-Means mein aisa nahi tha. Par ek kami bhi hai: jo do group jud gaye, woh baad mein alag nahi ho sakte. Shuru ka galat jod aakhir tak saath chalta hai."
+   ]
+  },
+  {
+   "title": "Do group ki doori: linkage",
+   "blocks": [
+    "Do points ki doori toh scale se naap li. Par ek group mein 5 log hon aur doosre mein 8, toh doori kiski kisse lein? Is niyam ko linkage kehte hain.",
+    {
+     "table": {
+      "headers": [
+       "linkage",
+       "doori kaise",
+       "aadat"
+      ],
+      "rows": [
+       [
+        "single",
+        "sabse paas ke do points",
+        "lambi zanjeer bana sakta hai"
+       ],
+       [
+        "complete",
+        "sabse door ke do points",
+        "chhote, kase hue group"
+       ],
+       [
+        "average",
+        "sab jodiyon ka average",
+        "beech ka raasta"
+       ],
+       [
+        "ward",
+        "jodne se bikhraav kitna badha",
+        "gol, milte-julte size ke group"
+       ]
+      ]
+     }
+    },
+    {
+     "example": "Group P = {10, 12}, group Q = {20, 25}\nChaar jodiyan: 10, 15, 8, 13\n\nsingle = 8\ncomplete = 15\naverage = (10 + 15 + 8 + 13) / 4 = 11.5"
+    },
+    "Ward wahi soch rakhta hai jo K-Means ki hai: squared doori ka jod kam se kam badhe. Isliye number wale data par log aksar usi se shuru karte hain, aur scikit-learn mein bhi wahi default hai. Ward sirf Euclidean doori ke saath chalta hai. Cosine jaisi doori chahiye toh average ya complete lo."
+   ]
+  },
+  {
+   "title": "Haath se poora ped",
+   "blocks": [
+    "5 dukaanon par ek hi cheez ke daam hain: 10, 12, 20, 25 aur 40 rupaye. Average linkage se ped banate hain.",
+    {
+     "example": "Jod 1: 10 + 12 -> doori 2\nJod 2: 20 + 25 -> doori 5\nJod 3: {10, 12} + {20, 25} -> doori 11.5\nJod 4: {10, 12, 20, 25} + 40\n  = (30 + 28 + 20 + 15) / 4 = 23.25\n\n5 points, 4 jod."
+    },
+    "Jod 3 se pehle {20, 25} aur 40 ki doori bhi dekhi gayi thi: (20 + 15) / 2 = 17.5. Woh 11.5 se zyada thi, isliye 40 ko rukna pada. Har kadam par sirf us waqt ki sabse chhoti doori jeet-ti hai."
+   ]
+  },
+  {
+   "title": "Dendrogram padhna aur kaatna",
+   "blocks": [
+    "Is ped ki tasveer ko dendrogram kehte hain. Neeche har point hota hai, aur khadi taraf doori. Jahan do daaliyan milti hain, uski oonchai batati hai ki woh kitni door the. Neeche mile toh bahut milte-julte, upar mile toh alag.",
+    {
+     "example": "Upar wale daam ke ped ko kaato:\n\nOonchai 3 par: {10, 12}, {20}, {25}, {40} -> 4 group\nOonchai 8 par: {10, 12}, {20, 25}, {40} -> 3 group\nOonchai 15 par: {10, 12, 20, 25}, {40} -> 2 group"
+    },
+    "Kahan kaatein? Ek aam tareeka yeh hai ki woh jagah dhoondo jahan do jod ke beech sabse lamba khaali faasla ho. Yahan 11.5 aur 23.25 ke beech sabse bada faasla hai, jo 2 group bolta hai. Yeh ishaara hai, kanoon nahi. Silhouette aur kaam ki zaroorat bhi dekho.",
+    "Dhyaan do: neeche points kis order mein baithe hain, usse matlab mat nikaalo. Do points paas-paas likhe hon phir bhi door ho sakte hain. Sirf milne ki oonchai dekho."
+   ]
+  },
+  {
+   "title": "Code: ped bhi, group bhi",
+   "blocks": [
+    {
+     "code": "import numpy as np\nfrom scipy.cluster.hierarchy import linkage, fcluster\nfrom sklearn.cluster import AgglomerativeClustering\n\ndaam = np.array([[10], [12], [20], [25], [40]])\n\nZ = linkage(daam, method=\"average\")\nprint(Z.round(2))   # har row: kaun, kaun, doori, size\nprint(fcluster(Z, t=8, criterion=\"distance\"))\n\n# ginti bata kar\nm = AgglomerativeClustering(n_clusters=3, linkage=\"average\")\nprint(m.fit_predict(daam))\n\n# ya oonchai bata kar\nm = AgglomerativeClustering(\n    n_clusters=None, distance_threshold=8, linkage=\"average\")\nprint(m.fit(daam).n_clusters_)"
+    },
+    {
+     "points": [
+      "`linkage` ki har row ek jod hai. 5 points hon toh pehle jod ka naya group number 5 kehlata hai, agla 6.",
+      "`n_clusters` aur `distance_threshold` mein se ek hi do, doosre ko `None` rakho.",
+      "Tasveer ke liye computer par `dendrogram(Z)` chalao, matplotlib ke saath."
+     ]
+    },
+    "Yeh bhi doori par chalta hai, toh alag naap wale columns ko pehle scale karo."
+   ]
+  },
+  {
+   "title": "Kab lagao, kab nahi",
+   "blocks": [
+    "Jab data chhota ho aur rishte samajhne hon, tab yeh bahut achha hai: jaanwaron ke parivaar, milte-julte gaon, ya genes. Ek hi ped se mota group bhi milta hai aur baareek bhi.",
+    "Bada data iski sabse badi dikkat hai. Har do points ki doori rakhni padti hai. 10,000 points mein lagbhag 5 crore jodiyan banti hain, jo akele kareeb 400 MB memory leti hain. Wahan K-Means, MiniBatch ya BIRCH lo.",
+    "Linkage ka chunaav nateeja badal deta hai. Do chaand jaise saaf jhund (make_moons, 200 points) par humne chaaron chalaye. single ne dono chaand bilkul sahi alag kiye, jabki ward, average aur complete ne unhe kaat diya. Par do jhund ke beech kuch bhatke points hon, toh single unhi ke sahare dono ko jod deta hai."
+   ]
+  },
+  {
+   "title": "Galti aur interview",
+   "blocks": [
+    {
+     "mistake": "Naye point ke liye `predict` dhoondna. `AgglomerativeClustering` mein `predict` nahi hota, kyunki ped sirf diye hue points ka bana hai. Ya toh naye point ke saath dobara chalao, ya groups ko label maan kar KNN jaisa model sikhao."
+    },
+    {
+     "asked": [
+      "What is a dendrogram and how do you get clusters from it?",
+      "Dendrogram merges ka tree diagram hai. Ek axis par data points hote hain aur doosri par woh distance jis par clusters merge hue. Kisi height par horizontal line kheencho: jitni khadi lines kat-ti hain, utne clusters milte hain. Aksar wahan kaat-te hain jahan do merges ke beech ka gap sabse bada ho."
+     ]
+    },
+    {
+     "asked": [
+      "Explain single, complete, average and Ward linkage.",
+      "Single do clusters ke sabse paas ke points ki distance leta hai aur chaining kar sakta hai. Complete sabse door ke points ki distance leta hai aur compact clusters deta hai. Average sab pairs ka mean leta hai. Ward woh merge chunta hai jisse within-cluster variance sabse kam badhe. Number wale data par Ward achhi shuruaat hai."
+     ]
+    },
+    {
+     "asked": [
+      "How does hierarchical clustering compare with K-Means?",
+      "Hierarchical mein K pehle se nahi chahiye, result deterministic hota hai aur clusters ka poora tree milta hai. Par memory mein saari pairwise distances rakhni padti hain, isliye bade data par dheema hai, aur galat merge wapas nahi khulta. K-Means bade data par tez hai aur points iterations mein group badal sakte hain, par K aur initial centroids dene padte hain."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "parts": [
+  {
+   "title": "Machine learning ki zaroorat kyun padi?",
+   "blocks": [
+    "Normal program mein hum computer ko har kadam khud batate hain: agar yeh ho toh woh karo. GST ka hisaab ya bus ka kiraya aise hi chalta hai, kyunki uske rule saaf aur pakke hain. Dikkat tab aati hai jab rule hum khud hi bol kar nahi bata sakte.",
+    "Aam ko dekh kar tum turant pehchaan lete ho, par uska rule likho toh? Peela aur gol likhoge toh nimbu bhi aam ban jaayega. Spam mail ka bhi yahi haal hai: aaj \"lottery\" shabd roko, kal log \"l0ttery\" likh denge. Aise kaam ke liye machine learning (ML) hai. Hum examples dete hain, aur computer unme se pattern khud nikalta hai.",
+    "Bachcha bhi aise hi seekhta hai. Koi usko aam ki definition nahi deta. Woh kai aam dekhta hai, har baar naam sunta hai, aur phir naya aam bhi pehchaan leta hai. ML mein bachche ki jagah computer hai, aur dekhi hui cheezon ki jagah data."
+   ]
+  },
+  {
+   "title": "Normal program aur ML: kya andar, kya bahar",
+   "blocks": [
+    "Dono ka farq input aur output ki adla-badli mein hai. Normal program mein rule aur data andar jaate hain, aur jawab bahar aata hai. ML mein data aur sahi jawab andar jaate hain, aur rule bahar aata hai. Isi seekhe hue rule ko model kehte hain.",
+    {
+     "formula": "Normal program:   rule + data  -> jawab\nMachine learning: data + jawab -> rule (model)\nUske baad:        model + naya data -> andaza"
+    },
+    {
+     "table": {
+      "headers": [
+       "",
+       "Normal program",
+       "Machine learning"
+      ],
+      "rows": [
+       [
+        "Rule kaun banata hai",
+        "insaan",
+        "computer, data se"
+       ],
+       [
+        "Rule badalna ho",
+        "code badlo",
+        "naye data se dobara sikhao"
+       ],
+       [
+        "Jawab",
+        "pakka",
+        "andaza, galat bhi ho sakta hai"
+       ],
+       [
+        "Kab achha",
+        "rule saaf ho",
+        "rule likhna mushkil, examples bahut"
+       ]
+      ]
+     }
+    },
+    {
+     "mistake": "Yeh sochna ki ML har jagah behtar hai. Simple interest ka formula pakka hai, wahan model sikhana time ki barbaadi hai aur jawab bhi sirf lagbhag aayega. Rule aasaani se likh sakte ho toh likh do."
+    }
+   ]
+  },
+  {
+   "title": "Ek model ko seekhte hue dekho",
+   "blocks": [
+    "6 students ka data lo: kitne ghante padha aur kitne marks aaye. Model ko yeh 6 jodiyan milti hain, aur woh aisi seedhi line dhoondta hai jo sab dots ke sabse paas se guzre. Kisi ne usko nahi bataya ki ek ghante ke kitne marks hote hain.",
+    {
+     "example": "Ghante: 1, 2, 3, 4, 5, 6\nMarks: 32, 41, 48, 62, 69, 81\n\nModel ne yeh rule nikala:\nmarks = 9.8 x ghante + 21.2\n\n4 ghante: 9.8 x 4 + 21.2 = 60.4\n8 ghante: 9.8 x 8 + 21.2 = 99.6\n\n4 ghante wale student ke asli marks 62 the, model ne 60.4 kaha. Model ne jawab rata nahi, sabke beech ka pattern pakda."
+    },
+    {
+     "code": "from sklearn.linear_model import LinearRegression\n\nghante = [[1], [2], [3], [4], [5], [6]]   # sawaal\nmarks = [32, 41, 48, 62, 69, 81]          # sahi jawab\n\nmodel = LinearRegression()     # khaali model, abhi kuch nahi aata\nmodel.fit(ghante, marks)       # yahan seekhta hai\nprint(model.predict([[8]]))    # naya sawaal: lagbhag 99.6"
+    },
+    "`fit` ka matlab data se seekhna, `predict` ka matlab naye input ka andaza lagana. Aage lagbhag har model mein yahi do shabd milenge. Ek cheez dhyaan se dekho: 20 ghante daaloge toh yahi line 217 marks bolegi, jo ho hi nahi sakte. Model ne sirf 1 se 6 ghante dekhe the, usse bahut bahar ke andaze par bharosa mat karo."
+   ]
+  },
+  {
+   "title": "ML ke teen bade type",
+   "blocks": [
+    "Type is baat se tay hota hai ki seekhte waqt computer ko kya milta hai: sahi jawab, sirf data, ya kaam karne par inaam.",
+    {
+     "points": [
+      "Supervised learning: har example ke saath sahi jawab hota hai, jaise teacher copy check karke sahi jawab bata de. Spam pehchaanna, ghar ki keemat, loan dena hai ya nahi.",
+      "Unsupervised learning: sirf data hota hai, jawab nahi. Computer khud milti-julti cheezon ke group banata hai, ya sabse alag cheez dhoondta hai. Dukaan ke grahakon ko aadat ke hisaab se group mein baantna iska example hai.",
+      "Reinforcement learning: pehle se bana jawab wala data nahi hota. Program kuch karta hai, achha hua toh reward (inaam) milta hai, bura hua toh penalty. Baar-baar koshish karke woh seekhta hai ki kya karne se kul inaam badhta hai, jaise koi game khelna."
+     ]
+    },
+    "Supervised mein bhi do tarah ke sawaal hain. Jawab number ho, jaise keemat ya marks, toh usko regression kehte hain. Jawab ek group ho, jaise pass/fail, toh classification. Group do se zyada bhi ho sakte hain, jaise grade A, B, C, D.",
+    {
+     "mistake": "Naam dekh kar KNN aur K-Means ko ek samajhna. KNN supervised hai, usko sahi jawab chahiye. K-Means unsupervised hai, woh bina jawab ke group banata hai."
+    }
+   ]
+  },
+  {
+   "title": "AI, ML, deep learning aur data science",
+   "blocks": [
+    "AI sabse bada naam hai: machine se aisa kaam karwana jisme aam taur par insaan ka dimaag lagta hai. ML AI ka woh hissa hai jo data se seekhta hai. Deep learning ML ka hissa hai jisme neural network use hote hain; photo, awaaz aur bhasha jaise mushkil kaam mein yeh zyada dikhta hai.",
+    {
+     "table": {
+      "headers": [
+       "Naam",
+       "Matlab",
+       "Example"
+      ],
+      "rows": [
+       [
+        "AI",
+        "smart dikhne wali machine",
+        "rule se chess khelna bhi AI hai"
+       ],
+       [
+        "ML",
+        "data se seekhna",
+        "spam filter"
+       ],
+       [
+        "Deep learning",
+        "neural network wala ML",
+        "phone ka face unlock, chatbot"
+       ],
+       [
+        "Data science",
+        "data se kaam ki baat nikalna",
+        "report, graph, model"
+       ]
+      ]
+     }
+    },
+    "Data science AI ke andar ka ek aur dabba nahi hai. Woh alag field hai jo statistics, data ki safai, graph aur ML, sabse kaam leti hai. Kuch data science mein ML hota hi nahi, aur kuch AI mein data science nahi hoti."
+   ]
+  },
+  {
+   "title": "Tumhare aas-paas ML",
+   "blocks": [
+    "Har jagah sawaal ek hi poocho: isne kis data se seekha hoga?",
+    {
+     "points": [
+      "Video app ki pasand: tumne aur tumhare jaise logon ne kya dekha.",
+      "Mail ka spam folder: logon ne kaunsi mail spam mein daali. Har baar unhone ek example ka sahi jawab diya.",
+      "Cab ka kiraya: doori, traffic, aur us waqt kitne log gaadi maang rahe hain.",
+      "Dukaan ka stock: pichhle saal tyohaar par kya kitna bika.",
+      "Bank ki chetavni: tumhara aam kharch kaisa hai, aur yeh kharch usse kitna alag hai."
+     ]
+    },
+    "Isliye data hi asli kachha maal hai. Kam ya galat data ho toh achhe se achha model bhi galat baat seekhega."
+   ]
+  },
+  {
+   "title": "Ek ML project ke kadam",
+   "blocks": [
+    {
+     "steps": [
+      "Sawaal saaf karo: kya batana hai, aur usse kaunsa faisla hoga?",
+      "Data jama karo.",
+      "Data ko dekho, yaani EDA: kya khaali hai, kya ajeeb hai.",
+      "Data saaf karo aur text ko number banao.",
+      "Kaam ke features banao aur chuno.",
+      "Data ko train aur test mein baanto. Jo cheezein data se seekhti hain, jaise scaler, unhe sirf train par sikhao.",
+      "Model chuno aur train par sikhao.",
+      "Jaancho. Score kharab ho toh peeche jaao, settings ya features badlo.",
+      "Aakhir mein test par ek baar jaancho, phir app mein lagao.",
+      "Nazar rakho, kyunki duniya badalti hai aur purana model kamzor pad sakta hai."
+     ]
+    },
+    "Model ka code aksar 5-6 line ka hota hai. Zyadatar mehnat data ikattha karne, samajhne aur saaf karne mein lagti hai."
+   ]
+  },
+  {
+   "title": "Interview mein kya poochhte hain",
+   "blocks": [
+    {
+     "asked": [
+      "How is machine learning different from traditional programming?",
+      "Traditional programming mein insaan rules likhta hai: rules aur data dene par output milta hai. Machine learning mein hum data aur known outputs dete hain, aur algorithm rules seekhta hai, jise model kehte hain. Phir woh model unseen data par predict karta hai. Jab rules saaf hon toh normal code behtar hai. Jab rules likhna mushkil ho aur examples bahut hon, jaise spam detection, tab ML kaam aata hai."
+     ]
+    },
+    {
+     "asked": [
+      "What are the main types of machine learning?",
+      "Teen main types hain. Supervised learning labelled data se seekhti hai, aur usme regression (number) aur classification (category) aate hain. Unsupervised learning mein labels nahi hote, wahan clustering ya dimensionality reduction karte hain. Reinforcement learning mein agent environment mein action leta hai aur reward ya penalty se seekhta hai. Har type ke saath ek example zaroor do, jaise ghar ki keemat, customer segmentation aur game khelna."
+     ]
+    },
+    {
+     "asked": [
+      "Is every AI system a machine learning system?",
+      "Nahi. AI bada umbrella hai, ML uska ek hissa hai. Haath se likhe rules par chalne wala chess program bhi AI hai, par usne data se kuch nahi seekha. Ulta sahi hai: ML application ko AI application keh sakte hain."
+     ]
+    }
+   ]
+  }
+ ]
+}

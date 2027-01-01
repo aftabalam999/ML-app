@@ -1,0 +1,165 @@
+{
+ "parts": [
+  {
+   "title": "Alag nazar wale models ko jodna",
+   "blocks": [
+    "Random forest mein bahut saare ped the, aur boosting mein bhi ped hi the. Par tum ab tak logistic regression, KNN, Naive Bayes aur SVM bhi seekh chuke ho. Har ek duniya ko alag nazar se dekhta hai: ek seedhi line kheenchta hai, ek padosi dekhta hai, ek sawaal poochta hai.",
+    "Aksar hum sabko aazma kar sabse achha rakhte hain aur baaki phenk dete hain. Par phenke hue models kuch rows par sahi the jahan jeetne wala galat tha. Voting aur stacking un sabko saath rakhte hain.",
+    "Shart ek hi hai: galtiyan alag-alag jagah honi chahiye. Teen models 70% sahi hon aur unki galtiyan ek doosre se bilkul alag hon, toh vote 78.4% sahi hota hai. Galtiyan wahi hon toh vote 70% par hi rahega."
+   ]
+  },
+  {
+   "title": "Hard voting: haath ginno",
+   "blocks": [
+    "Har model apna group bolta hai. Jise zyada votes milein, wahi jawab. Bas ginti hoti hai, yeh nahi dekhte ki kaun kitna pakka tha.",
+    {
+     "example": "Kya grahak dobara aayega?\nline: haan, padosi: nahi, ped: nahi\n\nHaan = 1, nahi = 2 -> jawab: nahi"
+    },
+    "Do group ho toh models ki ginti odd rakho, jaise 3 ya 5, taaki barabari na ho. Barabari ho jaaye toh scikit-learn us group ko leta hai jo order mein pehle aata hai. 0 aur 1 mein woh 0 hai, chahe uska koi matlab na ho."
+   ]
+  },
+  {
+   "title": "Soft voting aur wazan",
+   "blocks": [
+    "Soft voting mein har model apna chance (probability) deta hai. Hum har group ke chance ka average lete hain aur sabse bada chunte hain. Isse bahut pakke model ki baat, aadhe man wale model se zyada asar karti hai.",
+    {
+     "formula": "chance = (w1*p1 + w2*p2 + w3*p3)\n         / (w1 + w2 + w3)",
+     "where": [
+      [
+       "p1, p2, p3",
+       "har model ka diya chance"
+      ],
+      [
+       "w1, w2, w3",
+       "har model ka wazan; sab 1 hon toh seedha average"
+      ]
+     ]
+    },
+    {
+     "example": "Chance: line 0.90, padosi 0.40, ped 0.45\n\nSoft: (0.90 + 0.40 + 0.45) / 3 = 0.58 -> haan\nHard mein jawab nahi tha!\n\nWazan 2, 1, 1:\n(2*0.90 + 0.40 + 0.45) / 4 = 0.66 -> haan"
+    },
+    "Soft tabhi achha hai jab models ke chance bharose ke hon. Bina rok wala ped har baar 0 ya 1 hi bolta hai, yaani galat hote hue bhi 100% pakka. Woh average ko bigaad deta hai. Jo model `predict_proba` nahi deta, jaise `LinearSVC`, usse soft vote mein seedha nahi daal sakte. Wazan haath se mat socho, cross-validation se aazmao."
+   ]
+  },
+  {
+   "title": "Stacking: sarpanch bhi seekhta hai",
+   "blocks": [
+    "Voting mein wazan sab rows ke liye ek jaisa hota hai aur tum dete ho. Stacking mein yeh kaam ek aur model karta hai, jise meta model kehte hain. Uske features baaki models (base models) ke andaze hain, aur target asli jawab. Woh data se seekhta hai ki kiski baat kitni maanni hai.",
+    "Par meta model ko train karne ke liye andaze kahan se aayein? Base models ko train data par sikha kar usi train data par poochhoge toh dhokha hoga. Rattu ped wahan 100% sahi dikhega, aur meta model us par aankh band karke bharosa kar lega.",
+    {
+     "steps": [
+      "Test set pehle hi alag rakh do.",
+      "Train data ke 5 hisse (fold) karo.",
+      "Base models ko 4 hisson par sikhao aur chhoote hue hisse par andaze lo.",
+      "Aisa 5 baar karo. Ab har row ka andaza us model se aaya jisne woh row nahi dekhi. Ise out-of-fold prediction kehte hain.",
+      "In andazon ki table aur asli jawab se meta model sikhao.",
+      "Base models ko poore train data par dobara sikhao. Naye data par pehle woh bolenge, phir meta model faisla karega."
+     ]
+    },
+    {
+     "example": "1200 rows: 200 test ke liye alag, 1000 train.\n5 fold, har fold 200 rows.\nHar baari 800 par seekho, 200 par andaza.\n200 * 5 = 1000 andaze har model se.\n\n3 base models -> meta table 1000 x 3"
+    }
+   ]
+  },
+  {
+   "title": "Code, aur humare numbers",
+   "blocks": [
+    {
+     "code": "from sklearn.datasets import load_iris\nfrom sklearn.ensemble import StackingClassifier, VotingClassifier\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.naive_bayes import GaussianNB\nfrom sklearn.tree import DecisionTreeClassifier\n\nX, y = load_iris(return_X_y=True)\npanch = [(\"line\", LogisticRegression(max_iter=1000)),\n         (\"bayes\", GaussianNB()),\n         (\"ped\", DecisionTreeClassifier(max_depth=3,\n                                        random_state=0))]\n\nvote = VotingClassifier(panch, voting=\"soft\",\n                        weights=[2, 1, 1])\nstack = StackingClassifier(\n    estimators=panch,\n    final_estimator=LogisticRegression(),   # meta model\n    cv=5)                                   # out-of-fold ke liye\nfor m in [vote, stack]:\n    print(cross_val_score(m, X, y, cv=5).mean().round(3))"
+    },
+    "Lesson ke data par (300 se seekha, 1000 par jaancha) ped 0.782, line 0.812 aur padosi 0.827 laaye. Hard vote 0.833, soft vote 0.830 aur stacking 0.843 laaya. Meta model ne padosi ko 3.05, line ko 2.40 aur ped ko 0.60 wazan diya.",
+    "Meta model aam taur par seedha rakhte hain, jaise logistic regression. Uske paas 3 hi features hain, toh bhaari model wahan jaldi ratne lagta hai."
+   ]
+  },
+  {
+   "title": "Dhokhe wala tareeka chala kar dekha",
+   "blocks": [
+    "Humne isi data par bina rok wala ped liya aur meta model ko train data ke hi andaze diye. Ped train par 1.0 sahi tha, toh meta model ne usko sabse zyada wazan 5.21 diya. Test par score 0.778 aaya, theek utna jitna akele us ped ka tha.",
+    "Phir wahi models out-of-fold tareeke se jode. Ped ka wazan 0.47 reh gaya aur test score 0.841 ho gaya. Data wahi, models wahi, farq sirf itna ki sarpanch ko sachchi copy dikhi. `StackingClassifier` yeh kaam khud karta hai, isliye usi ko lagao."
+   ]
+  },
+  {
+   "title": "Bagging, boosting, voting, stacking",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "",
+       "models",
+       "kaise bante hain",
+       "jawab"
+      ],
+      "rows": [
+       [
+        "Bagging",
+        "ek kism",
+        "alag, random rows par",
+        "vote ya average"
+       ],
+       [
+        "Boosting",
+        "ek kism",
+        "ek ke baad ek, galti par",
+        "weighted jod"
+       ],
+       [
+        "Voting",
+        "alag kism",
+        "alag, same data par",
+        "vote ya average"
+       ],
+       [
+        "Stacking",
+        "alag kism",
+        "alag, phir meta model",
+        "meta model"
+       ]
+      ]
+     }
+    },
+    "Bagging zyadatar variance ghatata hai aur boosting bias. Voting aur stacking alag soch wale models ki taaqat jodte hain. Inhe mila bhi sakte ho: random forest aur gradient boosting khud stacking ke base models ban sakte hain. Regression ke liye `VotingRegressor` andazon ka average leta hai, aur `StackingRegressor` bhi milta hai."
+   ]
+  },
+  {
+   "title": "Kab fayda nahi hota",
+   "blocks": [
+    {
+     "points": [
+      "Sab models ek jaise hon. Lesson mein wahi ped teen baar lagaya, score 0.782 hi raha.",
+      "Ek model baaki sabse bahut aage ho. Kamzor models ke vote usko neeche kheench sakte hain.",
+      "Data bahut chhota ho. Har fold mein kam rows bachti hain aur meta model ittefaq seekh leta hai.",
+      "Faisla samjhana ho. Teen models aur ek meta model ka jawab kisi ko samjhana mushkil hai.",
+      "Jawab turant chahiye. Har naye data par saare models chalane padte hain."
+     ]
+    },
+    "Lesson mein bhi stacking sabse achhe akele model se sirf 1.6 point aage tha. Competition mein itna bahut hai. Phone ke app mein ek achha model shayad behtar sauda ho. Pehle ek achha model banao, phir dekho ki jodne se cross-validation score itna badhta hai ya nahi ki mehnat theek lage."
+   ]
+  },
+  {
+   "title": "Galti aur interview",
+   "blocks": [
+    {
+     "mistake": "Meta model ko un andazon par sikhana jo base models ne apne hi train data par diye. Ise data leakage kehte hain. Hamesha out-of-fold andaze lo, aur aakhri score aise test set par nikaalo jise na base models ne dekha, na meta model ne."
+    },
+    {
+     "asked": [
+      "What is the difference between hard and soft voting?",
+      "Hard voting mein har model ek class label deta hai aur majority jeet-ti hai. Soft voting mein har class ki predicted probabilities ka average, ya weighted average, lete hain aur sabse badi probability wali class chunte hain. Soft voting confidence bhi dekhta hai, isliye well-calibrated models ke saath aksar behtar hota hai. Uske liye har model mein `predict_proba` chahiye."
+     ]
+    },
+    {
+     "asked": [
+      "How does stacking work, and why are out-of-fold predictions needed?",
+      "Alag-alag base models train karte hain aur unki predictions ko meta model ke features banate hain. Meta model true label predict karna seekhta hai. Base models ki training data par predictions bahut optimistic hoti hain, kyunki woh rows dekhi hui hain. Isliye k-fold se har row ki prediction us model se lete hain jisne woh row nahi dekhi. Isse leakage nahi hota aur meta model sahi bharosa seekhta hai."
+     ]
+    },
+    {
+     "asked": [
+      "How is stacking different from bagging and boosting?",
+      "Bagging ek hi algorithm ko alag bootstrap samples par chalata hai aur average leta hai. Boosting ek hi tarah ke weak learners ko sequence mein banata hai, har ek pichhli galti par. Stacking aam taur par alag algorithms leta hai aur unhe jodne ka tareeka ek meta model se seekhta hai. Bagging aur boosting mein jodne ka niyam fix hota hai."
+     ]
+    }
+   ]
+  }
+ ]
+}

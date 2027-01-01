@@ -1,0 +1,189 @@
+{
+ "parts": [
+  {
+   "title": "Accuracy akeli kaafi kyun nahi",
+   "blocks": [
+    "Accuracy batati hai ki kul kitne jawab sahi the. Par galtiyan do tarah ki hoti hain, aur dono ka nuksaan alag hota hai. Theek insaan ko beemar bola toh ek extra test hoga. Beemar ko theek bola toh ilaaj hi shuru nahi hoga.",
+    "Accuracy in dono ko ek hi ginti mein mila deti hai. Jab ek group bahut kam ho tab yeh aur dhokha deti hai: 100 mein 5 beemar hon aur model sabko theek bole, toh accuracy 95% aati hai. Confusion matrix galtiyon ko alag-alag khol kar dikhati hai."
+   ]
+  },
+  {
+   "title": "Chaar khaane, dhyan se",
+   "blocks": [
+    "Pehle tay karo ki positive kaun hai. Aam taur par positive woh group hai jise tum dhoondh rahe ho: beemar, spam, fraud. Positive ka matlab achha nahi hota.",
+    {
+     "table": {
+      "headers": [
+       "naam",
+       "asli",
+       "model bola",
+       "doosra naam"
+      ],
+      "rows": [
+       [
+        "TP",
+        "beemar",
+        "beemar",
+        "sahi pakda"
+       ],
+       [
+        "TN",
+        "theek",
+        "theek",
+        "sahi chhoda"
+       ],
+       [
+        "FP",
+        "theek",
+        "beemar",
+        "Type I error"
+       ],
+       [
+        "FN",
+        "beemar",
+        "theek",
+        "Type II error"
+       ]
+      ]
+     }
+    },
+    "Naam yaad rakhne ka tareeka: doosra letter P ya N batata hai ki model ne kya bola. Pehla letter T ya F batata hai ki model sahi tha ya galat. FN yaani model ne negative bola, aur galat bola: beemar chhoot gaya.",
+    {
+     "mistake": "Khaane ulte padh lena. scikit-learn mein rows asli hain aur columns model ke. 0 aur 1 labels ho toh matrix [[TN, FP], [FN, TP]] hoti hai. Yaani TP neeche-daayein hai, upar-baayein nahi."
+    }
+   ]
+  },
+  {
+   "title": "Naap ke formula",
+   "blocks": [
+    {
+     "formula": "accuracy = (TP + TN) / sab\nprecision = TP / (TP + FP)\nrecall = TP / (TP + FN)\nspecificity = TN / (TN + FP)\nF1 = 2 * P * R / (P + R)",
+     "where": [
+      [
+       "precision",
+       "jinhe beemar bola, unmein kitne sach mein the"
+      ],
+      [
+       "recall",
+       "jo beemar the, unmein kitne pakde; sensitivity bhi kehte hain"
+      ],
+      [
+       "specificity",
+       "jo theek the, unmein kitnon ko theek bola"
+      ],
+      [
+       "P, R",
+       "precision aur recall"
+      ]
+     ]
+    },
+    "Dhyan do ki precision aur recall dono ke upar TP hi hai, farq sirf neeche hai. Precision model ke bole hue par divide karti hai, recall asli beemaron par. FP precision ko girata hai, FN recall ko."
+   ]
+  },
+  {
+   "title": "Haath se ek hisaab",
+   "blocks": [
+    {
+     "example": "200 logon ki jaanch, 40 sach mein beemar.\nModel ne 50 ko beemar bola, unmein 30 sahi nikle.\nTP = 30, FP = 20, FN = 40 - 30 = 10, TN = 200 - 60 = 140\naccuracy = 170 / 200 = 0.85\nprecision = 30 / 50 = 0.6\nrecall = 30 / 40 = 0.75\nspecificity = 140 / 160 = 0.875\nF1 = 2 x 0.6 x 0.75 / 1.35 = 0.67"
+    },
+    "Accuracy 85% sun kar lagta hai sab theek hai. Par har 10 alarm mein 4 jhoothe hain, aur har 4 beemaron mein 1 chhoot gaya. Yeh baat sirf baaki naap batate hain."
+   ]
+  },
+  {
+   "title": "F1 mein seedha average kyun nahi",
+   "blocks": [
+    {
+     "example": "Model sirf ek pakke beemar ko beemar bolta hai. 10 beemar the.\nprecision = 1 / 1 = 1.0, recall = 1 / 10 = 0.1\nSeedha average = 0.55\nF1 = 2 x 1.0 x 0.1 / 1.1 = 0.18"
+    },
+    "Seedha average 0.55 dekh kar model theek-thaak lagta hai, jabki usne 9 beemar chhod diye. F1 harmonic mean hai, jo chhote number ki taraf jhukta hai. Isliye F1 achha tabhi aata hai jab dono achhe hon.",
+    "Recall zyada zaroori ho toh F2 lete hain, precision zyada zaroori ho toh F0.5. F1 dono ko barabar maanta hai."
+   ]
+  },
+  {
+   "title": "Kaunsa naap kab",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "kaam",
+       "kya mehenga hai",
+       "kis par dhyan"
+      ],
+      "rows": [
+       [
+        "beemari ki jaanch",
+        "beemar ka chhoot jaana",
+        "recall"
+       ],
+       [
+        "spam filter",
+        "zaroori mail ka kho jaana",
+        "precision"
+       ],
+       [
+        "dono galtiyan bhaari",
+        "dono",
+        "F1"
+       ],
+       [
+        "groups barabar, galti barabar",
+        "koi khaas nahi",
+        "accuracy chalegi"
+       ]
+      ]
+     }
+    },
+    "Precision aur recall aksar ek doosre ko kheenchte hain. Had neeche laao toh zyada log beemar bole jaate hain: FN ghatte hain, par FP badhte hain. Had upar karo toh aam taur par ulta hota hai. Isliye naap pehle chuno, had baad mein."
+   ]
+  },
+  {
+   "title": "Do se zyada groups",
+   "blocks": [
+    "3 groups hon toh matrix 3 x 3 ki hoti hai. Diagonal par sahi jawab hote hain, baaki har khaana batata hai ki kaun kisse mil raha hai. Precision aur recall har group ke liye alag nikalte hain, us group ko positive aur baaki sabko negative maan kar.",
+    {
+     "example": "20 phal: 10 seb, 6 kele, 4 santre.\nF1: seb 0.76, kela 0.91, santra 0.50\nmacro F1 = teeno ka seedha average = 0.72\nweighted F1 = ginti ke hisaab se average = 0.75"
+    },
+    "Macro mein chhota group bhi barabar bolta hai. Santra kam hain aur wahin model kamzor hai, isliye macro neeche hai. Chhote group ki parwah ho toh macro dekho."
+   ]
+  },
+  {
+   "title": "Code mein",
+   "blocks": [
+    {
+     "code": "from sklearn.metrics import (confusion_matrix,\n                             classification_report)\n\nactual = [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]\nguess  = [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]\n\n# pehle asli jawab, phir model ka\ntn, fp, fn, tp = confusion_matrix(actual, guess).ravel()\nprint(tn, fp, fn, tp)        # 7 1 2 2\nprint(classification_report(actual, guess))"
+    },
+    "`classification_report` har group ki precision, recall aur F1 ek saath deta hai. Uska `support` column batata hai ki us group ke asli examples kitne the. Group 0 aur group 1 ki line alag hoti hai, isliye padhte waqt dekho ki tum kis group ka number bata rahe ho.",
+    {
+     "points": [
+      "`average=\"macro\"` ya `\"weighted\"`: 2 se zyada groups mein `f1_score` ko yeh batana padta hai.",
+      "`pos_label`: positive group 1 na ho toh yahan batao.",
+      "`zero_division=0`: model ne kisi ko positive bola hi nahi toh precision 0/0 ban jaati hai; tab yeh value rakho."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "What is the difference between precision and recall?",
+      "Precision batati hai ki jinhe model ne positive bola, unmein kitne sach mein positive the: TP / (TP + FP). Recall batata hai ki jitne asli positive the, unmein kitne pakde gaye: TP / (TP + FN). False positive mehenga ho, jaise spam filter mein, toh precision par dhyan dete hain. False negative mehenga ho, jaise disease screening mein, toh recall par."
+     ]
+    },
+    {
+     "asked": [
+      "Why is accuracy misleading on imbalanced data?",
+      "Kyunki bada class akela hi score bana deta hai. 1000 transactions mein 10 fraud hon aur model hamesha 'not fraud' bole, toh accuracy 99% hogi par recall 0. Aise mein confusion matrix, precision, recall, F1 aur precision-recall curve dekhte hain. Ek simple baseline se compare karna bhi zaroori hai."
+     ]
+    },
+    {
+     "asked": [
+      "Which is worse, a Type I or a Type II error?",
+      "Yeh problem par depend karta hai. Type I yaani false positive, Type II yaani false negative. Beemari ki screening mein Type II aksar zyada khatarnaak hai, kyunki mareez ka ilaaj ruk jaata hai. Spam filter mein Type I zyada bura hai, kyunki kaam ka mail kho jaata hai. Achha answer hamesha dono galtiyon ka cost bata kar diya jaata hai."
+     ]
+    }
+   ]
+  }
+ ]
+}

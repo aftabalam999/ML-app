@@ -1,0 +1,155 @@
+{
+ "parts": [
+  {
+   "title": "Ek feature kyun kaafi nahi",
+   "blocks": [
+    "1300 sq ft ke do ghar hain. Ek naya hai, doosra 15 saal purana. Sirf size dekhne wala model dono ki ek hi keemat bolega, jabki kharidne wale kabhi nahi maanenge. Asli duniya mein jawab kai cheezon se milkar banta hai, isliye model ko bhi kai features dene padte hain.",
+    "Jis linear regression mein ek feature ho usko simple linear regression kehte hain. Do ya zyada features hon toh wahi cheez multiple linear regression hai. Code, error aur seekhne ka tareeka sab wahi rehta hai. Bas har feature ko apna ek number milta hai, jise coefficient kehte hain.",
+    "Ek feature ho toh tasveer mein line banti hai. Do features hon toh line ki jagah ek tirchhi chaadar ban jaati hai, jise plane kehte hain. Teen ya zyada par tasveer nahi ban sakti, par hisaab bilkul wahi hai. Uska naam hyperplane hai."
+   ]
+  },
+  {
+   "title": "Formula aur haath se hisaab",
+   "blocks": [
+    {
+     "formula": "andaza = b + w1*x1 + w2*x2 + w3*x3",
+     "where": [
+      [
+       "b",
+       "intercept, poore formula ka sirf ek"
+      ],
+      [
+       "x1, x2, x3",
+       "features: size, kamre, umar"
+      ],
+      [
+       "w1, w2, w3",
+       "har feature ka apna coefficient"
+      ]
+     ]
+    },
+    "Lesson ke 8 gharon par model ne yeh numbers seekhe: size 0.0341, kamre 2.859, umar -0.896 aur intercept 3.36. Naye ghar ke features inse guna karo aur sab jod do.",
+    {
+     "example": "Ghar: 1300 sq ft, 3 kamre, 1 saal purana\nsize ka hissa: 0.03413 * 1300 = 44.37\nkamron ka hissa: 2.859 * 3 = 8.58\numar ka hissa: -0.896 * 1 = -0.90\nintercept: 3.36\nTotal: 44.37 + 8.58 - 0.90 + 3.36 = 55.41 lakh\n\nWahi ghar 15 saal purana: 14 saal aur, 14 * 0.896 = 12.5 lakh kam, yaani 42.9 lakh"
+    },
+    "Model yeh numbers waise hi chunta hai jaise ek line mein: sab gharon par galti ka square lo, average nikalo, aur woh numbers rakho jinse yeh average sabse kam ho."
+   ]
+  },
+  {
+   "title": "Coefficient ko sahi padhna",
+   "blocks": [
+    "Coefficient ka poora matlab yeh hai: yeh feature 1 badhe aur baaki features wahi rahein, toh andaza kitna badlega. \"Baaki wahi rahein\" wala hissa chhota lagta hai, par sabse zyada galtiyan yahin hoti hain.",
+    {
+     "example": "Sirf kamre dekar model banao: coefficient 19.3\nSize aur umar bhi do: coefficient 2.859\n\nKamra wahi, data wahi, phir farq kyun?\nZyada kamron wala ghar aam taur par bada bhi hota hai.\nAkela tha toh kamre ne size ka credit bhi le liya."
+    },
+    "Size aur kamre ek doosre ke saath chalte hain: is data mein unka correlation 0.963 hai. Correlation -1 se 1 tak ka number hai, aur 1 ke paas matlab dono saath badhte hain. Jab features aapas mein itne jude hon, toh ise multicollinearity kehte hain. Andaze tab bhi achhe aa sakte hain, par model yeh pakka nahi bata pata ki kiska kitna asar hai. Data thoda badle toh coefficients kaafi hil sakte hain.",
+    {
+     "points": [
+      "Dono mein se ek feature hata do, agar dono ek hi baat bata rahe hain.",
+      "Dono ko jod kar ek feature banao, jaise kul area.",
+      "Ridge regression lo, jo coefficients ko kaabu mein rakhta hai."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kaunsa feature zyada zaroori hai",
+   "blocks": [
+    "Coefficients ko seedha compare nahi kar sakte. Size sq ft mein hai aur kamre ginti mein, toh 0.034 aur 2.859 alag-alag naap ke numbers hain. Pehle `StandardScaler` se har feature ko ek jaisi scale par lao: average 0 aur standard deviation 1. Tab har coefficient batata hai ki feature apne aam phailaav jitna badle toh keemat kitni badlegi.",
+    {
+     "table": {
+      "headers": [
+       "Feature",
+       "Seedha",
+       "Scale ke baad"
+      ],
+      "rows": [
+       [
+        "size",
+        "0.034",
+        "15.34"
+       ],
+       [
+        "kamre",
+        "2.859",
+        "2.77"
+       ],
+       [
+        "umar",
+        "-0.896",
+        "-3.20"
+       ]
+      ]
+     }
+    },
+    "Ab tasveer ulti ho gayi: size sabse bhaari hai. Scaling se plain linear regression ke andaze nahi badalte, 55.4 dono baar aata hai. Scaling tab zaroori hoti hai jab ridge ya lasso lagao, ya gradient descent se seekho."
+   ]
+  },
+  {
+   "title": "Shabd wale features aur naye features",
+   "blocks": [
+    "Model sirf numbers samajhta hai. Ghar ka area \"Kothrud\" ya \"Hadapsar\" ho, toh har naam ka 0/1 wala column banao. Ise one-hot encoding kehte hain. Areas ko 1, 2, 3 likh doge toh linear model maan lega ki teesra area pehle se teen guna hai, jo bekaar baat hai. Number tabhi do jab sach mein order ho, jaise chhota, medium, bada.",
+    "Feature badhane par ek dhokha hota hai. Train data par R2 kabhi girta nahi, chahe feature bilkul bekaar ho. R2 batata hai ki y ke utaar-chadhaav ka kitna hissa model ne samjhaya. Isliye adjusted R2 dekhte hain, jo har naye feature par thodi fees kaatta hai.",
+    {
+     "formula": "adj R2 = 1 - (1 - R2)*(n - 1)/(n - k - 1)",
+     "where": [
+      [
+       "n",
+       "kitni rows"
+      ],
+      [
+       "k",
+       "kitne features"
+      ]
+     ]
+    },
+    {
+     "example": "8 ghar, 3 features: R2 0.9978, adjusted 0.9962\nAb ghar ke maalik ka lucky number bhi jod do (random number):\nR2 0.9980, badh gaya!\nadjusted 0.9953, gir gaya. Feature bekaar tha."
+    }
+   ]
+  },
+  {
+   "title": "Code mein",
+   "blocks": [
+    {
+     "code": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndf = pd.DataFrame({\n    \"size\": [800, 1000, 1200, 1400, 1500, 1700, 2000, 2200],\n    \"kamre\": [2, 2, 3, 3, 3, 4, 4, 5],\n    \"umar\": [10, 4, 5, 12, 2, 6, 8, 1],\n    \"keemat\": [29, 39, 47, 48, 62, 68, 76, 92]})\n\nX = df.drop(columns=\"keemat\")  # sirf features\ny = df[\"keemat\"]               # label\nmodel = LinearRegression().fit(X, y)\n\nprint(pd.Series(model.coef_, index=X.columns))\nnaya = pd.DataFrame([[1300, 3, 1]], columns=X.columns)\nprint(model.predict(naya))     # 55.4"
+    },
+    "`coef_` mein numbers usi order mein aate hain jis order mein `X` ke columns hain. Naya ghar dete waqt bhi wahi order rakho. Area jaisa shabd wala column ho toh `pd.get_dummies(X, columns=[\"area\"], drop_first=True)` usko 0/1 columns mein badal dega. `drop_first` ek column hata deta hai, kyunki baaki columns dekhkar uska pata chal hi jaata hai."
+   ]
+  },
+  {
+   "title": "Galtiyan",
+   "blocks": [
+    {
+     "mistake": "Label ko features mein chhod dena. `X` mein keemat reh gayi, ya usi se bana \"price per sq ft\" aa gaya, toh model jawab copy kar lega aur R2 lagbhag 1 dikhega. Ise target leakage kehte hain. Score bahut hi achha ho toh khush hone se pehle columns check karo."
+    },
+    {
+     "mistake": "Bahut kam rows par bahut saare features lagana. Ek aam rule hai ki har feature ke liye kam se kam 10 rows hon. Humare 8 ghar sirf samajhne ke liye hain, asli kaam ke liye nahi."
+    }
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "How do you interpret a coefficient in multiple linear regression?",
+      "Coefficient batata hai ki us feature ke one unit badhne par prediction kitni badalti hai, jab baaki features constant rahein. Jaise age ka coefficient -0.896 ho, toh same size aur same rooms wale ghar mein har saal ke saath andaza 0.896 lakh girta hai. Units alag hone ki wajah se raw coefficients ko compare nahi karte; uske liye features ko standardise karte hain. Aur yeh association hai, cause ka proof nahi."
+     ]
+    },
+    {
+     "asked": [
+      "What is multicollinearity and how do you handle it?",
+      "Jab do ya zyada features aapas mein strongly correlated hon, jaise house size aur number of rooms, toh ise multicollinearity kehte hain. Predictions theek reh sakti hain, par coefficients unstable ho jaate hain aur unka sign tak ulta aa sakta hai. Ise correlation matrix ya VIF se pakadte hain. Ilaaj hai ek feature hatana, dono ko combine karna, ya ridge regression use karna."
+     ]
+    },
+    {
+     "asked": [
+      "Why use adjusted R2 instead of R2?",
+      "Training R2 naya feature jodne par kabhi nahi girta, chahe feature useless ho. Adjusted R2 number of features ke hisaab se penalty lagata hai, isliye woh tabhi badhta hai jab feature kaafi kaam ka ho. Yeh R2 se zyada nahi ho sakta. Phir bhi aakhri faisla test data ya cross-validation par hi karna chahiye."
+     ]
+    }
+   ]
+  }
+ ]
+}

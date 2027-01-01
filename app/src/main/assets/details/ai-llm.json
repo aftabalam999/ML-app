@@ -1,0 +1,180 @@
+{
+ "parts": [
+  {
+   "title": "LLM asal mein karta kya hai",
+   "blocks": [
+    "Large Language Model ka asal mein ek hi kaam hai: ab tak ka text dekho aur batao agla token kya ho sakta hai. Jawab, summary, code, sab isi ek kaam ko baar-baar karne se bante hain.",
+    "Ajeeb lagta hai ki itne se kaam se itna kuch kaise aata hai. Socho yeh line poori karni ho: \"Bharat ki rajdhani ___\". Iske liye fact pata hona chahiye. \"12 aur 15 ka jod ___\" ke liye hisaab. Arbon aisi lines par agla token sahi batate-batate model bhasha, facts aur pattern seekh leta hai.",
+    "Generative AI bada naam hai: jo bhi AI naya text, photo ya awaaz banaye. LLM uska text wala hissa hai."
+   ]
+  },
+  {
+   "title": "Ek jawab kaise banta hai",
+   "blocks": [
+    {
+     "steps": [
+      "Tumhara text tokens mein toota.",
+      "Model ne vocabulary ke har token ko score diya.",
+      "Softmax ne score ko chance mein badla.",
+      "Ek token chuna gaya aur line mein juda.",
+      "Nayi line phir model mein gayi, jab tak rukne wala token na aaye."
+     ]
+    },
+    {
+     "formula": "P(line) = P(t1) x P(t2 | t1) x P(t3 | t1, t2) x ...",
+     "where": [
+      [
+       "P(t2 | t1)",
+       "t2 ki chance, jab t1 aa chuka ho"
+      ]
+     ]
+    },
+    {
+     "example": "\"garam chai\" ke baad ke score: piyo 2, do 1, hai 0\nChance: 0.67, 0.24, 0.09\n\nTemperature 0.5 (pakka jawab): 0.87, 0.12, 0.02\nTemperature 2 (khula jawab): 0.51, 0.31, 0.19"
+    },
+    "Isiliye jawab shabd-shabd karke aata dikhta hai, aur wahi sawaal dobara poochho toh thoda badal sakta hai."
+   ]
+  },
+  {
+   "title": "Token: model ki ginti",
+   "blocks": [
+    "Model akshar ya poore shabd nahi, tokens dekhta hai. Token text ka aam tukda hai. Jo tukda training mein baar-baar aaya woh ek hi token hai, jo kam aaya woh kai tokens mein toot jaata hai. Poore shabd rakhte toh naye shabd par model atak jaata; akshar rakhte toh line bahut lambi ho jaati. Token beech ka raasta hai.",
+    "Iske teen asar hain. Kharcha: API aksar input aur output tokens ke paise leti hai. Speed: jawab token dar token banta hai, toh lamba jawab zyada time leta hai. Galti: model ko akshar alag nahi dikhte, isliye \"is shabd mein kitne r hain\" jaise sawaal par woh chook sakta hai.",
+    {
+     "mistake": "Shabd gin kar token ka andaza pakka maan lena. Hinglish ya kam dikhne wale shabd zyada tokens le sakte hain. Us model ke apne tokenizer se hi gino."
+    }
+   ]
+  },
+  {
+   "title": "Training ke teen kadam",
+   "blocks": [
+    {
+     "points": [
+      "Pretraining: bahut saare text par agla token batana. Koi label nahi chahiye, agla token hi jawab hai. Sabse mehenga hissa yahi hai.",
+      "Instruction tuning: sawaal aur achhe jawab ke jode. Isse pehle model sawaal ke jawab mein aur sawaal bhi likh sakta tha, kyunki internet par aisi lists hoti hain.",
+      "Pasand se seekhna (RLHF jaise tareeke): log do jawabon mein se behtar chunte hain, aur model waise jawab zyada dena seekhta hai."
+     ]
+    },
+    {
+     "formula": "loss = -log P(sahi agla token)",
+     "where": [
+      [
+       "P",
+       "model ne sahi token ko kitni chance di"
+      ]
+     ]
+    },
+    {
+     "example": "Sahi token ko 0.50 chance di: loss 0.69\nSahi token ko 0.05 chance di: loss 3.00\nHar kadam par weights thode badalte hain taaki sahi token ki chance badhe."
+    },
+    "Training ke baad weights jam jaate hain. Chat karne se model khud nahi seekhta. Isiliye kal ki khabar use tabhi pata hogi jab tum use do, ya woh search kare."
+   ]
+  },
+  {
+   "title": "Context length: mez par kitna aayega",
+   "blocks": [
+    "Ek baar mein model jitne tokens dekh sakta hai, woh context length hai. Isme sab aata hai: niyam (system prompt), purani chat, file, tumhara sawaal, aur aksar jawab bhi. Jo bahar reh gaya, model ke liye hai hi nahi.",
+    {
+     "example": "Context 8,000 tokens\nNiyam 500 + jawab ke liye 1,000 = 1,500\nBacha: 6,500\nHar purana message 130 tokens: 6,500 / 130 = 50 messages"
+    },
+    "Badi mez hamesha behtar nahi. Aam attention mein har token pichhle tokens ko dekhta hai, toh line 2 guna ho toh hisaab lagbhag 4 guna. Aur lambe text mein beech ki baat kabhi-kabhi chhoot jaati hai. Kaam ka hissa hi do.",
+    {
+     "code": "def rakho(messages, had):\n    bache, kul = [], 0\n    for m in reversed(messages):       # naye se purane\n        kitne = len(m.split())         # asli mein tokenizer\n        if kul + kitne > had:\n            break\n        bache.append(m)\n        kul += kitne\n    return bache[::-1]\n\nchat = [\"mera naam Asha hai\", \"mausam kaisa hai\", \"chai banao\"]\nprint(rakho(chat, 5))    # ['mausam kaisa hai', 'chai banao']"
+    }
+   ]
+  },
+  {
+   "title": "LLM ya SLM",
+   "blocks": [
+    "Farak weights ki ginti ka hai, aur yeh seedhe memory par lagta hai.",
+    {
+     "formula": "memory = weights x har weight ke bytes",
+     "where": [
+      [
+       "2 bytes",
+       "16-bit, aam tareeka"
+      ],
+      [
+       "0.5 byte",
+       "4-bit, chhota kiya hua"
+      ]
+     ]
+    },
+    {
+     "example": "7 arab weights, 16-bit: 7 x 2 = 14 GB\nWahi 4-bit mein: 7 x 0.5 = 3.5 GB\n1 arab weights, 4-bit: 0.5 GB\n(yeh sirf weights ki memory hai)"
+    },
+    {
+     "table": {
+      "headers": [
+       "Sawaal",
+       "SLM",
+       "LLM"
+      ],
+      "rows": [
+       [
+        "Kaam",
+        "ek tay kaam",
+        "har tarah ka"
+       ],
+       [
+        "Kahan",
+        "phone, laptop",
+        "aksar server"
+       ],
+       [
+        "Data bahar jaata hai?",
+        "zaroori nahi",
+        "API ho toh haan"
+       ],
+       [
+        "Kharcha",
+        "kam",
+        "zyada"
+       ]
+      ]
+     }
+    },
+    "Tareeka: pehle 50 asli examples likho, jinka sahi jawab pata ho. Chhota model chalao. Kaam ho gaya toh wahi rakho, nahi toh bada aazmao."
+   ]
+  },
+  {
+   "title": "Kahan chookta hai",
+   "blocks": [
+    "LLM wahi likhta hai jo aage aana theek lage. Aksar yeh sach bhi hota hai, par model ke andar \"mujhe nahi pata\" ka pakka alarm nahi hai. Jo baat use theek se nahi pata, uska bhi sundar jawab bana deta hai. Ise hallucination kehte hain.",
+    {
+     "points": [
+      "Facts chahiye: sahi document saath do (RAG) aur source maango.",
+      "Hisaab chahiye: calculator ya code chalwao.",
+      "Zaroori faisla: insaan se jaanch karao."
+     ]
+    },
+    {
+     "mistake": "Jawab ki tone se sach naapna. Galat jawab bhi utne hi bharose se aata hai. \"Kya tum sure ho?\" poochhna bhi jaanch nahi hai, model bas apni baat badal sakta hai."
+    }
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "How does an LLM generate text?",
+      "LLM input text ko tokens mein badalta hai aur Transformer se guzaarta hai. Output mein vocabulary ke har token ki probability milti hai. Decoding strategy, jaise greedy ya top-p sampling, se ek token chunte hain. Woh token input mein judta hai aur process repeat hota hai. Isliye ise autoregressive generation kehte hain."
+     ]
+    },
+    {
+     "asked": [
+      "What is a context window, and what happens when you exceed it?",
+      "Context window tokens ki woh maximum ginti hai jo model ek request mein process kar sakta hai. Isme system prompt, history, documents aur aksar output bhi aata hai. Limit paar ho toh API error de sakti hai, ya application ko purana text kaatna padta hai. Iske ilaaj hain history ka summary banana, sirf relevant chunks retrieve karna, ya bade context wala model lena."
+     ]
+    },
+    {
+     "asked": [
+      "When would you prefer a small language model?",
+      "Jab task narrow aur clear ho, jaise classification ya field extraction, tab SLM kaafi ho sakta hai. Yeh low latency, low cost aur on-device use mein kaam aata hai, aur data device se bahar nahi jaata. Complex reasoning ya bahut alag-alag topics par LLM aksar behtar hota hai. Faisla apne evaluation set par dono ko naap kar karna chahiye."
+     ]
+    }
+   ]
+  }
+ ]
+}

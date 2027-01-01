@@ -1,0 +1,210 @@
+{
+ "parts": [
+  {
+   "title": "Ek aur faisla baaki hai",
+   "blocks": [
+    "PCA ne naye columns bana diye, bade phailaav se chhote tak. Par kitne rakhein, yeh woh khud nahi batata. 64 pixel wali photo se 64 component bante hain. Sab rakh liye toh kuch chhota hua hi nahi. Sirf 2 rakhe toh 0 aur 8 mein farq karna mushkil ho jaayega.",
+    "Yeh bilkul suitcase jaisa hai. Zaroori cheezein pehle rakhi hain, ab tay karna hai ki zip kab band karein. Har extra component thodi jaankari laata hai, par jagah aur time bhi leta hai."
+   ]
+  },
+  {
+   "title": "Har component ne kitna sambhala",
+   "blocks": [
+    {
+     "formula": "ratio_i = L_i / (L1 + L2 + ... + Ln)",
+     "where": [
+      [
+       "L_i",
+       "component i ka eigenvalue, yaani us disha ka variance"
+      ],
+      [
+       "ratio_i",
+       "kul phailaav mein uska hissa"
+      ]
+     ]
+    },
+    {
+     "formula": "total_k = ratio_1 + ratio_2 + ... + ratio_k",
+     "where": [
+      [
+       "total_k",
+       "pehle k component milakar kitna rakhte hain"
+      ]
+     ]
+    },
+    {
+     "example": "Digits data (1797 photo, 64 pixel):\nKul variance = 1202.1\nPehla component = 179.0\n179.0 / 1202.1 = 14.9%\n\nDoosra 13.6% -> total 28.5%\nTeesra 11.8% -> total 40.3%"
+    },
+    "Jodte jaane wale total ko cumulative explained variance kehte hain. Code mein yeh kaam `np.cumsum` karta hai. Yeh total kabhi ghat-ta nahi, aur saare component rakhne par 100% ho jaata hai."
+   ]
+  },
+  {
+   "title": "Teen tareeke se ruko",
+   "blocks": [
+    "Pehla tareeka had ka hai. Tay karo ki kitna phailaav bachana hai, aur jitne component mein woh aa jaaye utne rakho. Digits par yeh mila:",
+    {
+     "table": {
+      "headers": [
+       "bachana hai",
+       "component"
+      ],
+      "rows": [
+       [
+        "80%",
+        "13"
+       ],
+       [
+        "90%",
+        "21"
+       ],
+       [
+        "95%",
+        "29"
+       ],
+       [
+        "99%",
+        "41"
+       ]
+      ]
+     }
+    },
+    "95% se 99% jaane ke liye 12 aur component lag gaye. Aakhri thodi si jaankari sabse mehngi padti hai. 90% ya 95% aam shuruaat hai, kanoon nahi.",
+    "Doosra tareeka scree plot hai. Har component ka ratio graph par rakho aur kohni dhoondo, jaise K-Means mein kiya tha. Digits mein 14.9, 13.6, 11.8, 8.4, 5.8 aur 4.9 aata hai. Girna dheere-dheere hai, kohni saaf nahi dikhti. Aisa asli data mein aksar hota hai.",
+    "Teesra tareeka kaam ka hai: component badhate jao aur dekho ki aage wala model kitna achha chal raha hai. PCA kisi model ke liye kar rahe ho toh yahi sabse seedha jawab hai."
+   ]
+  },
+  {
+   "title": "Kaam se jaancho: KNN ka score",
+   "blocks": [
+    "Digits par PCA ke baad KNN lagaya aur 5-fold cross-validation se accuracy nikaali:",
+    {
+     "table": {
+      "headers": [
+       "component",
+       "phailaav",
+       "KNN accuracy"
+      ],
+      "rows": [
+       [
+        "2",
+        "28.5%",
+        "0.595"
+       ],
+       [
+        "5",
+        "54.5%",
+        "0.884"
+       ],
+       [
+        "10",
+        "73.8%",
+        "0.940"
+       ],
+       [
+        "21",
+        "90.3%",
+        "0.959"
+       ],
+       [
+        "29",
+        "95.5%",
+        "0.962"
+       ],
+       [
+        "64",
+        "100%",
+        "0.963"
+       ]
+      ]
+     }
+    },
+    "Sirf 10 number se 0.94 aa gaya, aur 21 se 64 tak jaane par bas 0.004 badha. Yaani lagbhag ek tihaai columns mein wahi kaam ho gaya. Yeh bhi dekho ki 2 component sirf 28.5% phailaav rakhte hain, phir bhi 10 ank mein accuracy 0.595 hai, jabki tukka 0.1 hota.",
+    {
+     "example": "10 component ka matlab memory mein:\nPehle har photo 64 number, ab 10.\n1797 photo: 115,008 number ki jagah 17,970.\nPCA ke apne weights alag: 10 x 64 = 640, aur 64 average."
+    }
+   ]
+  },
+  {
+   "title": "Wapas kholo, shor dekho",
+   "blocks": [
+    "`inverse_transform` kam numbers se poori photo wapas banata hai. Wapas bani photo asli se jitni alag hai, utni jaankari gayi. Digits par har pixel ki average squared galti 2 component par 13.42, 10 par 4.91, 21 par 1.82 aur 29 par 0.85 hai.",
+    "Kabhi thoda khona achha bhi hota hai. Asli pattern kai pixels mein saath dikhta hai, isliye bade components mein aata hai. Random shor har disha mein thoda-thoda bikhra hota hai. Chhote components hataane se shor ka kaafi hissa chala jaata hai, aur pattern zyadatar bach jaata hai.",
+    "Par chhota component hamesha shor nahi hota. Koi kam dikhne wali cheez, jaise machine ki halki kharabi, chhote component mein bhi chhup sakti hai. Isliye hataane se pehle kaam wala score dekho."
+   ]
+  },
+  {
+   "title": "Code: teeno tareeke",
+   "blocks": [
+    {
+     "code": "import numpy as np\nfrom sklearn.datasets import load_digits\nfrom sklearn.decomposition import PCA\nfrom sklearn.model_selection import GridSearchCV\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.pipeline import Pipeline\n\nX, y = load_digits(return_X_y=True)\n\n# 1. had se\npca = PCA().fit(X)\ntotal = np.cumsum(pca.explained_variance_ratio_)\nprint(\"90% ke liye:\", np.argmax(total >= 0.9) + 1)\nprint(PCA(n_components=0.9).fit(X).n_components_)\n\n# 2. scree: pehle 6 ka hissa\nprint(pca.explained_variance_ratio_[:6].round(3))\n\n# 3. kaam se\npipe = Pipeline([(\"pca\", PCA(random_state=0)),\n                 (\"knn\", KNeighborsClassifier())])\nchoices = {\"pca__n_components\": [5, 10, 21]}\nsearch = GridSearchCV(pipe, choices, cv=5)\nsearch.fit(X, y)\nprint(search.best_params_, round(search.best_score_, 3))"
+    },
+    {
+     "points": [
+      "`n_components=10`: theek 10 component.",
+      "`n_components=0.9`: utne jitne se kam se kam 90% bache. 0 aur 1 ke beech ka number hissa maana jaata hai.",
+      "`n_components=1`: ek component. Dhyaan do, yeh 100% nahi hai."
+     ]
+    },
+    "PCA ko pipeline ke andar rakha hai taaki har fold mein woh sirf train wale hisse se seekhe. Poore data par pehle PCA karke phir cross-validation karoge toh test ki jaankari andar aa jaati hai."
+   ]
+  },
+  {
+   "title": "Kis kaam ke liye kitne",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "kaam",
+       "kitne component"
+      ],
+      "rows": [
+       [
+        "graph banana",
+        "2 ya 3, jitna bhi bache"
+       ],
+       [
+        "model ko tez karna",
+        "score dekh kar chuno"
+       ],
+       [
+        "photo ya data chhota rakhna",
+        "90% se 99%, kitni saaf chahiye"
+       ],
+       [
+        "shor hataana",
+        "aazma kar dekho"
+       ]
+      ]
+     }
+    },
+    "Graph ke liye 2 component lo toh uske neeche likho ki kitna phailaav bacha. 28.5% wala graph poori kahani nahi batata. Wahan do group mile hue dikhein, toh ho sakta hai ki teesri disha mein woh alag hon."
+   ]
+  },
+  {
+   "title": "Galti aur interview",
+   "blocks": [
+    {
+     "mistake": "95% variance ko 95% accuracy samajh lena. Variance sirf phailaav hai, `y` se uska seedha rishta nahi. Digits par 73.8% phailaav se bhi KNN 0.94 tak pahunch gaya tha. Faisla model ke score se karo."
+    },
+    {
+     "asked": [
+      "How do you decide the number of principal components?",
+      "Cumulative explained variance dekhte hain aur aisa k lete hain jo 90 ya 95 percent variance rakhe. Scree plot ka elbow bhi dekh sakte hain. Agar PCA kisi supervised model se pehle hai, toh `n_components` ko hyperparameter maan kar cross-validation se chunna sabse achha hai. Visualisation ke liye 2 ya 3 lete hain."
+     ]
+    },
+    {
+     "asked": [
+      "What is a scree plot?",
+      "Scree plot mein x-axis par component number aur y-axis par uska eigenvalue ya explained variance ratio hota hai. Shuru mein value badi hoti hai aur phir girti jaati hai. Jahan curve flat hone lage, wahan elbow maante hain aur usse pehle ke components rakhte hain. Elbow kai baar saaf nahi hota, tab threshold ya cross-validation lagate hain."
+     ]
+    },
+    {
+     "asked": [
+      "Does PCA always improve model accuracy?",
+      "Nahi. PCA information hata deta hai aur target nahi dekhta, toh accuracy gir bhi sakti hai. Fayda aksar speed, memory aur kabhi noise kam hone se aata hai. Tree-based models ko aam taur par PCA se kam fayda hota hai aur interpretation bhi chali jaati hai. Isliye with aur without PCA dono ka cross-validation score compare karte hain."
+     ]
+    }
+   ]
+  }
+ ]
+}

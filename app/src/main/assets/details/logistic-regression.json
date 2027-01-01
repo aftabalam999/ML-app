@@ -1,0 +1,216 @@
+{
+ "parts": [
+  {
+   "title": "Yeh kaunsi problem solve karta hai",
+   "blocks": [
+    "Linear regression ka jawab ek number hota hai: kitne marks, kitna kiraya. Par bahut baar sawaal haan ya na ka hota hai: student pass hoga ya fail, mail spam hai ya nahi, loan lautega ya nahi. Aise kaam ko classification kehte hain, yaani cheez ko ek group mein daalna.",
+    "Logistic regression pehle yeh batata hai ki group 1 hone ka chance kitna hai. Phir us chance ko ek had se milakar faisla hota hai. Chance saath milna bada fayda hai: 51% wala pass aur 97% wala pass, dono ek jaise pakke nahi hain.",
+    "Naam mein regression isliye hai ki andar wahi purani seedhi line `w*x + b` chalti hai. Kaam phir bhi classification ka hai."
+   ]
+  },
+  {
+   "title": "Seedhi line se kaam kyun nahi chalta",
+   "blocks": [
+    "Pass ko 1 aur fail ko 0 maan kar seedhi line bhi fit ho jaati hai. Phir 0.5 par kaat do: upar wale pass, neeche wale fail. Sunne mein theek hai, par do dikkat aati hain.",
+    {
+     "points": [
+      "Line ki koi seema nahi. Is lesson ke data par 1 ghante ke liye line -0.13 deti hai aur 10 ghante ke liye 1.13. Chance 0 se kam ya 1 se zyada ho hi nahi sakta.",
+      "Ek door ka example line ko kheench leta hai. Is data mein 40 ghante padhne wala ek pass student jodo, toh line ka 0.5 wala point 5.5 ghante se khisak kar 6.7 par chala jaata hai."
+     ]
+    },
+    "Doosri dikkat ajeeb hai, kyunki 40 ghante wale ka pass hona koi nayi baat nahi thi. Phir bhi 6 ghante ke aas-paas walon ka faisla bigad gaya. Logistic regression par yahi student jodo toh uski had 5.5 par hi rehti hai."
+   ]
+  },
+  {
+   "title": "Sigmoid: S jaisa curve",
+   "blocks": [
+    "Ilaaj yeh hai ki line ka jawab seedha mat lo, pehle usko 0 aur 1 ke beech daba do. Yeh kaam sigmoid function karta hai. Line se jo number nikalta hai usko score ya z kehte hain.",
+    {
+     "formula": "z = w*x + b\np = 1 / (1 + e^(-z))",
+     "where": [
+      [
+       "z",
+       "score: koi bhi number, minus mein bhi"
+      ],
+      [
+       "w",
+       "weight: x 1 badhe toh score kitna badhe"
+      ],
+      [
+       "b",
+       "bias: jab x = 0 ho tab ka score"
+      ],
+      [
+       "e",
+       "ek fixed number, lagbhag 2.718"
+      ],
+      [
+       "p",
+       "group 1 hone ka chance, hamesha 0 aur 1 ke beech"
+      ]
+     ]
+    },
+    {
+     "table": {
+      "headers": [
+       "z",
+       "p",
+       "matlab"
+      ],
+      "rows": [
+       [
+        "-4",
+        "0.018",
+        "lagbhag pakka 0"
+       ],
+       [
+        "-2",
+        "0.119",
+        "shayad 0"
+       ],
+       [
+        "0",
+        "0.5",
+        "kuch keh nahi sakte"
+       ],
+       [
+        "2",
+        "0.881",
+        "shayad 1"
+       ],
+       [
+        "4",
+        "0.982",
+        "lagbhag pakka 1"
+       ]
+      ]
+     }
+    },
+    "Dekho, p = 0.5 tabhi hota hai jab z = 0 ho. Isliye faisle ki had wahi jagah hai jahan `w*x + b = 0`. Ise decision boundary kehte hain. Do features hon toh yeh ek seedhi line banti hai, curve sirf chance ka hota hai."
+   ]
+  },
+  {
+   "title": "Haath se ek hisaab",
+   "blocks": [
+    {
+     "example": "Lesson ke model ne seekha: w = 0.906, b = -4.983\n6 ghante: z = 0.906 x 6 - 4.983 = 0.453\np = 1 / (1 + e^(-0.453)) = 0.61, yaani 61%: pass\n4 ghante: z = 0.906 x 4 - 4.983 = -1.359\np = 0.20, yaani 20%: fail\nHad: 4.983 / 0.906 = 5.5 ghante"
+    },
+    "w ka ek aur matlab hai, jo interview mein kaam aata hai. Odds yaani pass ka chance bhaag fail ka chance. Yahan e^0.906 = 2.47, matlab ek ghanta zyada padhne par pass hone ke odds lagbhag 2.5 guna ho jaate hain."
+   ]
+  },
+  {
+   "title": "Model w aur b kaise seekhta hai",
+   "blocks": [
+    "Har w aur b se ek alag S curve banta hai. Kaunsa achha hai, yeh naapne ke liye log loss use hota hai, jiska doosra naam binary cross-entropy hai. Yeh dekhta hai ki bataya hua chance asli jawab se kitna door tha.",
+    {
+     "formula": "loss = -[ y*log(p) + (1 - y)*log(1 - p) ]\nJ = sab examples ke loss ka average",
+     "where": [
+      [
+       "y",
+       "asli jawab: 0 ya 1"
+      ],
+      [
+       "p",
+       "model ka bataya chance ki jawab 1 hai"
+      ],
+      [
+       "log",
+       "natural log"
+      ]
+     ]
+    },
+    "y = 1 ho toh doosra hissa zero ho jaata hai aur sirf -log(p) bachta hai. y = 0 ho toh pehla hissa gayab. Yaani formula ek hai, par har example par uska ek hi hissa chalta hai.",
+    {
+     "example": "Asli jawab 1, model ne 0.9 bola: loss 0.105\nAsli jawab 1, model ne 0.5 bola: loss 0.693\nAsli jawab 1, model ne 0.01 bola: loss 4.605\nTeen students: asli 1, 0, 1. Model: 0.8, 0.3, 0.6\nLoss: 0.223, 0.357, 0.511. Average = 0.364"
+    },
+    "Pakke bharose se galat bolne ki saza sabse badi hai. Seekhna matlab w aur b ko gradient descent jaise tareeke se thoda-thoda badalna, jab tak average loss aur kam na ho.",
+    "Squared error yahan isliye nahi lete ki sigmoid ke saath uska graph ubad-khabad ho jaata hai aur seekhna kisi chhote gaddhe mein atak sakta hai. Log loss ka graph ek katori jaisa hota hai, jise convex kehte hain. Usmein atkane wala koi chhota gaddha hota hi nahi."
+   ]
+  },
+  {
+   "title": "Code mein",
+   "blocks": [
+    {
+     "code": "from sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n\n# X_train, y_train: tumhara data\nmodel = make_pipeline(\n    StandardScaler(),\n    LogisticRegression(C=1.0, max_iter=1000))\nmodel.fit(X_train, y_train)\n\nmodel.predict(X_test)              # sirf group\nmodel.predict_proba(X_test)[:, 1]  # group 1 ka chance"
+    },
+    {
+     "points": [
+      "`C`: weights ko kitni chhoot hai. Chhota C weights ko chhota rakhta hai, jisse overfitting kam ho sakti hai. Default 1.0 hai.",
+      "`max_iter`: seekhne ke kitne chakkar. Converge na hone ki warning aaye toh scaling karo ya isko badhao.",
+      "`class_weight=\"balanced\"`: jab ek group bahut kam ho."
+     ]
+    },
+    "Scaling yahan zaroori shart nahi hai, par usse model jaldi seekhta hai aur `C` sab features par barabar lagta hai. Groups 2 se zyada hon toh model har group ka chance nikaalta hai, aur sab chance ka jod 1 hota hai."
+   ]
+  },
+  {
+   "title": "Kab use karein, kab nahi",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "baat",
+       "Linear regression",
+       "Logistic regression"
+      ],
+      "rows": [
+       [
+        "jawab",
+        "number",
+        "chance, phir group"
+       ],
+       [
+        "shakal",
+        "seedhi line",
+        "S curve"
+       ],
+       [
+        "galti ka naap",
+        "squared error",
+        "log loss"
+       ],
+       [
+        "jaanch",
+        "R2, RMSE",
+        "precision, recall, F1"
+       ]
+      ]
+     }
+    },
+    {
+     "points": [
+      "Achha hai jab tez aur samajh aane wala model chahiye. Har feature ka weight dekh kar bata sakte ho ki kaunsi baat chance badha rahi hai.",
+      "Classification mein pehla model aksar isi ko banao. Bada model isse behtar na nikle toh uski zaroorat hi nahi.",
+      "Kamzor hai jab groups ke beech ki had tedhi ho. Tab tree, KNN ya rbf kernel wala SVM dekho, ya x ka square jaisa naya feature jodo."
+     ]
+    },
+    {
+     "mistake": "0.5 ko pakka niyam samajhna. Woh sirf default had hai. Beemari ki jaanch mein 0.2 par bhi alert dena sahi ho sakta hai, kyunki beemar ka chhoot jaana zyada mehenga hai."
+    }
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "Why is logistic regression called regression if it is used for classification?",
+      "Kyunki andar woh ek linear equation `w*x + b` hi fit karta hai, jiska jawab continuous score hota hai. Sigmoid us score ko 0 se 1 ke beech ki probability bana deta hai. Us probability par threshold, aam taur par 0.5, lagane se class milti hai. Isliye naam regression ka hai aur kaam classification ka."
+     ]
+    },
+    {
+     "asked": [
+      "Why do we use log loss instead of mean squared error?",
+      "Sigmoid ke saath MSE ka cost function non-convex ho jaata hai, isliye gradient descent local minimum ya flat jagah par atak sakta hai. Log loss convex hota hai, isliye koi alag local minimum nahi hota jismein atka jaaye. Log loss confident galti ko zyada saza bhi deta hai: asli 1 par 0.01 bolo toh loss 4.6, jabki 0.9 par sirf 0.1."
+     ]
+    },
+    {
+     "asked": [
+      "How do you interpret a coefficient?",
+      "Coefficient w batata hai ki feature 1 unit badhe aur baaki sab wahi rahe, toh log-odds w se badhte hain. Isko aasaan karne ke liye e^w lete hain, jise odds ratio kehte hain. w = 0.9 ho toh odds lagbhag 2.5 guna hote hain. Dhyan rahe, yeh odds hain, probability seedhe 2.5 guna nahi hoti."
+     ]
+    }
+   ]
+  }
+ ]
+}

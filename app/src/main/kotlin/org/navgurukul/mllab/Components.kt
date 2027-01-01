@@ -90,10 +90,10 @@ fun TopBar(title: String, onBack: () -> Unit, trailing: @Composable () -> Unit =
 @Composable
 fun PillTabs(names: List<String>, selected: Int, onSelect: (Int) -> Unit) {
     // With many steps or large text the names do not fit side by side; wrap them instead of cutting them.
-    val wrap = LocalDensity.current.fontScale * names.size > 7f
+    val wrap = LocalDensity.current.fontScale * names.size > 6.9f
     FlowRow(
         Modifier.fillMaxWidth().padding(horizontal = 16.dp).raised(24.dp, by = 4.dp).clip(RoundedCornerShape(24.dp)).background(Ink.card).padding(5.dp),
-        maxItemsInEachRow = if (wrap) 3 else names.size,
+        maxItemsInEachRow = if (!wrap) names.size else if (names.size > 6 && LocalDensity.current.fontScale < 1.2f) 4 else 3,
     ) {
         names.forEachIndexed { i, name ->
             val on = i == selected

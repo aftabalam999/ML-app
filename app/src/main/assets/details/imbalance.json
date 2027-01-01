@@ -1,0 +1,201 @@
+{
+ "parts": [
+  {
+   "title": "Problem kya hai",
+   "blocks": [
+    "5000 payment mein 100 fraud hain, yaani 2%. Jab ek group doosre se bahut chhota ho toh usko imbalanced data kehte hain. Chhote group ko minority class aur bade ko majority class kehte hain.",
+    "Mushkil yeh hai ki aksar chhota group hi kaam ka hota hai: fraud, rare beemari, kharab hone wali machine. Aur model ko usi ke examples sabse kam milte hain.",
+    "Kitna farq imbalance hai? Koi pakki line nahi. 60-40 aam taur par theek hai. 90-10 par dhyan dena padta hai, aur 99-1 par accuracy lagbhag bekaar ho jaati hai."
+   ]
+  },
+  {
+   "title": "Andar kya hota hai",
+   "blocks": [
+    "Model sab examples ki galti ka average kam karta hai. Train mein 3430 theek payment aur 70 fraud hain, yaani 49 par 1. Fraud wali galti us bheed mein kho jaati hai. Isliye model zyadatar ko theek bolna hi sasta samajhta hai.",
+    {
+     "example": "Aalsi model test ke 1500 payment ko theek bolta hai, 30 fraud hain.\naccuracy = 1470 / 1500 = 0.98\nrecall = 0 / 30 = 0"
+    },
+    "Isliye pehle hamesha aisa aalsi model chala lo. Tumhara model 98% laaye toh pata chalega ki woh kamaal nahi, shuruaat hai. Baaki faisle precision, recall, F1 aur average precision se lo."
+   ]
+  },
+  {
+   "title": "Kadam 1: data sahi baanto",
+   "blocks": [
+    "Bina dhyan ke baantoge toh kismat se test mein bahut kam fraud aa sakte hain. `stratify=y` train aur test dono mein 2% ka hissa bana rakhta hai. Cross-validation mein yahi kaam `StratifiedKFold` karta hai.",
+    "Phir bhi test mein sirf 30 fraud hain. Ek fraud zyada ya kam pakda toh recall 0.03 hil jaata hai. Isliye 0.80 aur 0.83 wale 2 models mein jaldi se vijeta mat chuno, kai folds ka average dekho."
+   ]
+  },
+  {
+   "title": "Kadam 2: class_weight",
+   "blocks": [
+    {
+     "formula": "weight = n / (k * group_ki_ginti)",
+     "where": [
+      [
+       "n",
+       "train ke kul examples"
+      ],
+      [
+       "k",
+       "kitne groups hain"
+      ],
+      [
+       "group_ki_ginti",
+       "us group ke examples"
+      ]
+     ]
+    },
+    {
+     "example": "theek: 3500 / (2 x 3430) = 0.51\nfraud: 3500 / (2 x 70) = 25\n25 / 0.51 = 49, yaani 1 fraud ki galti 49 theek payment ke barabar"
+    },
+    "`class_weight=\"balanced\"` yahi hisaab khud laga deta hai. Lesson mein isse recall 0.5 se 0.83 hua, par precision 0.83 se 0.19 par aa gayi. Model ne naya kuch nahi seekha: dono ka AUC 0.96 hi hai. Bas faisle ki line fraud ki taraf jhuk gayi.",
+    "Ek asar aur hai. Balanced model ka bataya average chance 11% hai, jabki sach mein 2% fraud hain. Isliye us chance ko asli chance maan kar mat batana."
+   ]
+  },
+  {
+   "title": "Kadam 3: had khiskao",
+   "blocks": [
+    "Model ko chhedo mat, sirf had badlo. Par kitni? Iska jawab galti ke kharch se nikalta hai. Maan lo fraud chhoota toh 5000 rupaye gaye, aur jhoothe alarm par call karne ka kharch 100 rupaye hai.",
+    {
+     "table": {
+      "headers": [
+       "had",
+       "chhoote",
+       "jhoothe alarm",
+       "kharch"
+      ],
+      "rows": [
+       [
+        "0.5",
+        "15",
+        "3",
+        "75,300"
+       ],
+       [
+        "0.2",
+        "10",
+        "14",
+        "51,400"
+       ],
+       [
+        "0.05",
+        "7",
+        "63",
+        "41,300"
+       ],
+       [
+        "0.02",
+        "4",
+        "115",
+        "31,500"
+       ],
+       [
+        "0.01",
+        "3",
+        "179",
+        "32,900"
+       ]
+      ]
+     }
+    },
+    "Yeh lesson ke aam model ka test par hisaab hai. Had 0.5 par accuracy sabse achhi hai, 0.988, par kharch sabse zyada. 0.02 par accuracy 0.92 hai aur kharch aadhe se bhi kam.",
+    {
+     "formula": "had = FP_kharch / (FP_kharch + FN_kharch)\n100 / (100 + 5000) = 0.02",
+     "where": [
+      [
+       "FP_kharch",
+       "ek jhoothe alarm ka kharch"
+      ],
+      [
+       "FN_kharch",
+       "ek chhoote fraud ka kharch"
+      ]
+     ]
+    },
+    "Yeh formula tab sahi hai jab model ka chance asli chance ke kareeb ho. Table test ki isliye dikhayi ki sauda dikhe. Asli kaam mein had train ke andar cross-validation se chuno. Is data par woh bhi 0.02 hi nikli."
+   ]
+  },
+  {
+   "title": "Aur raaste: data ko barabar karna",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "tareeka",
+       "kya karta hai",
+       "khatra"
+      ],
+      "rows": [
+       [
+        "undersampling",
+        "bade group ke kuch examples hatao",
+        "kaam ki jaankari jaati hai"
+       ],
+       [
+        "oversampling",
+        "chhote group ki copy banao",
+        "wahi examples rat lena"
+       ],
+       [
+        "SMOTE",
+        "paas ke 2 fraud ke beech naya banavati example",
+        "galat jagah banavati fraud"
+       ]
+      ]
+     }
+    },
+    "Oversampling ka asar aksar class_weight jaisa hi hota hai, isliye pehle class_weight aur had aazmao. SMOTE ek alag library imbalanced-learn mein hai, jo is app mein nahi hai, computer par chalegi.",
+    {
+     "mistake": "Pehle oversampling karna, phir train-test baantna. Ek hi fraud ki copy dono taraf chali jaati hai aur score jhootha achha aata hai. Pehle baanto, phir sirf train mein badlaav karo. Test ko asli duniya jaisa hi rehne do."
+    }
+   ]
+  },
+  {
+   "title": "Code mein",
+   "blocks": [
+    {
+     "code": "import numpy as np\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import (StratifiedKFold,\n    cross_val_predict, train_test_split)\n\n# X, y: tumhara numpy data, 1 = fraud\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.3, stratify=y, random_state=0)\n\nmodel = LogisticRegression()\ncv = StratifiedKFold(5, shuffle=True, random_state=0)\nchance = cross_val_predict(model, X_train, y_train, cv=cv,\n                           method=\"predict_proba\")[:, 1]\n\ndef kharch(had):\n    bola = chance >= had\n    chhoote = (~bola & (y_train == 1)).sum()\n    jhoothe = (bola & (y_train == 0)).sum()\n    return chhoote * 5000 + jhoothe * 100\n\nhad = min(np.arange(0.01, 0.51, 0.01), key=kharch)\nmodel.fit(X_train, y_train)\nguess = model.predict_proba(X_test)[:, 1] >= had"
+    },
+    "`cross_val_predict` har train example ka chance us model se leta hai jisne usko dekha nahi tha. Isliye had imaandari se chuni jaati hai. `class_weight` LogisticRegression, SVC, decision tree aur random forest, sab mein milta hai."
+   ]
+  },
+  {
+   "title": "Kaunsa raasta kab",
+   "blocks": [
+    {
+     "steps": [
+      "Naap badlo: accuracy ki jagah recall, precision, average precision.",
+      "`stratify` ke saath baanto aur aalsi model ka score likh lo.",
+      "Aam model banao aur had galti ke kharch se chuno.",
+      "Zaroorat ho toh `class_weight` aazmao.",
+      "Phir bhi kami ho toh chhote group ka aur asli data laao. Aksar sabse zyada fayda isi se hota hai."
+     ]
+    },
+    "Groups saaf alag hon toh 2% fraud ke saath bhi aam model achha chal sakta hai. Imbalance apne aap mein badi problem nahi, galat naap aur bahut kam examples zyada nuksaan karte hain."
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "How do you handle an imbalanced dataset?",
+      "Pehle metric badalte hain: accuracy ki jagah precision, recall, F1 ya PR-AUC. Split stratified rakhte hain. Phir threshold ko business cost ke hisaab se chunte hain, ya class weights lagate hain. Resampling jaise oversampling ya SMOTE sirf training data par, har fold ke andar karte hain. Ho sake toh minority class ka aur data laana sabse achha hai."
+     ]
+    },
+    {
+     "asked": [
+      "What does class_weight='balanced' do?",
+      "Woh har class ko uski frequency ke ulte hisaab se weight deta hai: n_samples / (n_classes x class count). Isse minority class ki galti loss mein zyada bhaari ho jaati hai. Aam taur par recall badhta hai aur precision girti hai. Predicted probabilities bhi minority ki taraf badh jaati hain, isliye unhe asli probability nahi maanna chahiye."
+     ]
+    },
+    {
+     "asked": [
+      "Why should you not oversample before splitting?",
+      "Kyunki duplicate ya SMOTE se bane milte-julte examples train aur test dono mein pahunch jaate hain. Yeh data leakage hai, aur test score asli se zyada achha dikhta hai. Sahi tareeka hai pehle split, phir sirf train ko resample. Cross-validation mein bhi yeh har fold ke training part ke andar hona chahiye."
+     ]
+    }
+   ]
+  }
+ ]
+}

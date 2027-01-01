@@ -1,0 +1,192 @@
+{
+ "parts": [
+  {
+   "title": "Kis problem ke liye bana",
+   "blocks": [
+    "Logistic regression data ke beech ek seedhi line kheenchti hai. Kai baar itna kaafi hai, par kai baar groups aise baithe hote hain ki koi bhi seedhi line unhe alag nahi kar sakti. Is lesson ke data mein group 1 tab banta hai jab dono numbers ke nishaan alag hon, yaani ek plus aur doosra minus. Wahan seedhi line ki accuracy sirf 0.39 aayi.",
+    "Aise mein tum khud naya column bana sakte ho, jaise dono numbers ka guna. Par photo ya awaaz mein lakhon numbers hote hain, aur koi nahi bata sakta ki kaunsa column kaam ka hai. Neural network yeh columns khud seekh leta hai: hidden layer ka har neuron ek naya column hi samjho."
+   ]
+  },
+  {
+   "title": "Ek neuron ke andar",
+   "blocks": [
+    "Neuron dimaag ke asli neuron se bas thoda sa milta hai. Asal mein yeh ek chhota calculator hai. Woh har input ko uske weight se guna karta hai, sab jodta hai, bias milata hai, aur phir ek activation function se guzaarkar jawab aage bhejta hai.",
+    {
+     "formula": "z = x1*w1 + x2*w2 + b\njawab = activation(z)",
+     "where": [
+      [
+       "x1, x2",
+       "inputs"
+      ],
+      [
+       "w1, w2",
+       "weights: kaunsa input kitna zaroori, aur kis taraf"
+      ],
+      [
+       "b",
+       "bias: saare inputs 0 hon tab bhi neuron kuch keh sake"
+      ],
+      [
+       "z",
+       "total, activation se pehle"
+      ],
+      [
+       "activation",
+       "mod dene wala function, jaise sigmoid ya ReLU"
+      ]
+     ]
+    },
+    {
+     "example": "Padhai 4 ghante, mobile 1.5 ghante. Weights 0.8 aur -0.6, bias -1.\nz = 4 x 0.8 + 1.5 x (-0.6) - 1\nz = 3.2 - 0.9 - 1 = 1.3\nsigmoid(1.3) = 0.786, yaani pass hone ka chance lagbhag 79%.\n\nAb padhai 1 aur mobile 5 ghante: z = 0.8 - 3 - 1 = -3.2, sigmoid = 0.039. Chance sirf 4%."
+    },
+    "Yahan mobile ka weight minus hai, isliye mobile badhne par total ghatta hai. Gaur karo ki sigmoid wala akela neuron wahi logistic regression hai jo tum pehle padh chuke ho. Naya kaam tab shuru hota hai jab kai neurons milte hain."
+   ]
+  },
+  {
+   "title": "Layers: teen tarah ki",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "Layer",
+       "Kaam",
+       "Is lesson mein"
+      ],
+      "rows": [
+       [
+        "Input",
+        "sirf data andar laati hai",
+        "2 numbers"
+       ],
+       [
+        "Hidden",
+        "chhote pattern pakadti hai",
+        "8 neurons"
+       ],
+       [
+        "Output",
+        "aakhri jawab deti hai",
+        "1 neuron"
+       ]
+      ]
+     }
+    },
+    "Ek layer ka har neuron agli layer ke har neuron se juda hota hai. Ise fully connected ya dense layer kehte hain. Jahan hidden layers kai hon, usko deep network kehte hain, aur deep learning ka deep yahin se aaya hai. Aksar pehli layers chhoti baatein pakadti hain, jaise photo mein kinaare, aur baad ki layers unhe jodkar aankh ya chehra pehchaanti hain.",
+    {
+     "example": "Seekhne wale numbers ginte hain.\nInput se hidden: 2 x 8 = 16 weights, aur 8 bias.\nHidden se output: 8 x 1 = 8 weights, aur 1 bias.\nKul 16 + 8 + 8 + 1 = 33 parameters."
+    }
+   ]
+  },
+  {
+   "title": "Hidden layer kaam kaise banati hai",
+   "blocks": [
+    "Maan lo char kone hain: (1, 1), (1, -1), (-1, 1) aur (-1, -1). Jin konon ke nishaan alag hain, wahan jawab 1 chahiye. Hum do hidden neurons khud banate hain, dono mein ReLU activation hai, jo minus ko 0 kar deta hai aur plus ko waisa hi jaane deta hai.",
+    {
+     "example": "h1 = ReLU(x1 - x2), h2 = ReLU(x2 - x1), jawab = h1 + h2\n(1, 1): 0 + 0 = 0\n(1, -1): 2 + 0 = 2\n(-1, 1): 0 + 2 = 2\n(-1, -1): 0 + 0 = 0\n1 se upar ko group 1 maano, toh charon kone sahi."
+    },
+    "Har hidden neuron ne apni ek line kheenchi, aur output ne dono ko jod diya. Koi ek line yeh kaam nahi kar sakti thi. Agar ReLU hata do toh h1 + h2 hamesha 0 aayega, isliye activation ke bina poora network phir ek seedhi line jaisa reh jaata hai."
+   ]
+  },
+  {
+   "title": "Seekhta kaise hai",
+   "blocks": [
+    {
+     "steps": [
+      "Weights chhote random numbers se shuru hote hain. Sab barabar hote toh saare neurons ek hi cheez seekhte.",
+      "Forward pass: data aage jaata hai aur network apna jawab deta hai.",
+      "Loss function jawab ko sahi jawab se milakar galti ko ek number bana deta hai.",
+      "Backpropagation: galti output se peeche chalti hai, aur har weight ko pata chalta hai ki uska kitna haath tha.",
+      "Optimizer har weight ko thoda sa us taraf badalta hai jahan galti kam ho. Yeh wahi gradient descent hai.",
+      "Yahi chakkar baar-baar chalta hai. Poora data ek baar dekh lena ek epoch hai."
+     ]
+    },
+    "Is lesson ke 8 neurons wale network ka loss 0.696 se shuru hokar 0.158 tak aaya, aur isme 1559 epochs lage. Neurons ki ginti, layers aur learning rate network khud nahi seekhta. Unhe tum chunte ho, isliye unhe hyperparameters kehte hain."
+   ]
+  },
+  {
+   "title": "Code aur uski settings",
+   "blocks": [
+    {
+     "code": "from sklearn.neural_network import MLPClassifier\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nnet = make_pipeline(\n    StandardScaler(),             # pehle scaling\n    MLPClassifier(\n        hidden_layer_sizes=(8,),  # ek layer, 8 neurons\n        max_iter=3000,            # zyada se zyada epochs\n        random_state=0))          # wahi result dobara\nnet.fit(X, y)\nnet.predict_proba(X[:1])          # dono class ke chance"
+    },
+    "`hidden_layer_sizes=(8, 8)` likhoge toh do hidden layers banengi. `activation` pehle se `relu` hai aur `solver` pehle se `adam`, jo gradient descent ka hoshiyar roop hai. Ratna kam karna ho toh `alpha` badhao, ya `early_stopping=True` lagao.",
+    {
+     "table": {
+      "headers": [
+       "Hidden neurons",
+       "Dekha hua data",
+       "Naya data"
+      ],
+      "rows": [
+       [
+        "1",
+        "0.51",
+        "0.49"
+       ],
+       [
+        "2",
+        "0.69",
+        "0.68"
+       ],
+       [
+        "4",
+        "1.00",
+        "0.97"
+       ],
+       [
+        "8",
+        "0.97",
+        "0.95"
+       ],
+       [
+        "32",
+        "1.00",
+        "0.98"
+       ]
+      ]
+     }
+    },
+    "Yeh isi lesson ke tarah ke data ke asli number hain. 1 ya 2 neurons kam pade, aur 4 ke baad fayda ruk gaya. Random shuruaat badlo toh yeh numbers bhi thode badlenge."
+   ]
+  },
+  {
+   "title": "Kab lagayein, kab nahi",
+   "blocks": [
+    {
+     "points": [
+      "Achha hai: photo, awaaz, text, aur bahut saara data jahan pattern tedhe hon.",
+      "Zaroori nahi: chhoti table, jaise kuch sau rows. Wahan random forest ya gradient boosting aksar barabar ya behtar hota hai, aur jaldi banta hai.",
+      "Mushkil: jab har faisle ki wajah batani ho. Decision tree ko padh sakte ho, par network ke weights dekhkar wajah samajhna mushkil hai. Isliye ise black box kehte hain."
+     ]
+    },
+    "Purane ML mein features tum banate ho, jaise mail mein kitne link hain. Deep learning features bhi khud seekhti hai, isliye usko zyada data aur zyada hisaab chahiye. 2010 ke baad yeh isliye chal padi ki internet se bahut data mila, GPU sasta aur tez hua, aur naye tareeke aaye.",
+    {
+     "mistake": "Bina scaling ke data de dena. Ek column 0 se 10 aur doosra 0 se 1 lakh tak ho, toh bada column sab par haavi ho jaata hai. Aise hi ek data par humne chalaya: bina scaling naye data par accuracy 0.47 rahi, StandardScaler ke saath 0.96. Scaler sirf train data par fit karo."
+    }
+   ]
+  },
+  {
+   "title": "Interview ke sawaal",
+   "blocks": [
+    {
+     "asked": [
+      "Why does a neural network need a hidden layer?",
+      "Bina hidden layer ke network sirf ek linear boundary bana sakta hai, jaise logistic regression. Hidden layer ke neurons non-linear activation ke saath naye features banate hain, aur output layer unhe jodti hai. Isse network XOR jaise pattern bhi seekh leta hai, jo ek seedhi line se alag nahi hote."
+     ]
+    },
+    {
+     "asked": [
+      "What is the difference between machine learning and deep learning?",
+      "Deep learning machine learning ka hi ek hissa hai, jisme kai layers wale neural networks hote hain. Classic ML mein features aksar insaan banata hai, deep learning mein layers raw data se features khud seekhti hain. Deep learning images, audio aur text jaise unstructured data par strong hai, par usko zyada data aur compute chahiye. Chhote tabular data par classic ML aksar kaafi hota hai."
+     ]
+    },
+    {
+     "asked": [
+      "Why are weights initialised randomly and not with zeros?",
+      "Agar ek layer ke saare weights same hon, toh har neuron same output dega aur backpropagation mein usko same gradient milega. Woh hamesha ek jaise rahenge, yaani 8 neurons bhi 1 jaisa kaam karenge. Random initialisation yeh symmetry todti hai. Bias ko 0 se shuru karna theek hai."
+     ]
+    }
+   ]
+  }
+ ]
+}

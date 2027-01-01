@@ -26,7 +26,7 @@ class LogicTest {
     @Test fun everyLessonLoads() {
         val all = catalog.tracks.flatMap { it.lessons }
         assertEquals(listOf("python", "ml", "data", "unsupervised", "reinforcement", "pytorch", "aiengineer", "software"), catalog.tracks.map { it.id })
-        assertEquals("supervised learning lessons", 29, catalog.tracks[1].lessons.size)
+        assertEquals("supervised learning lessons", 32, catalog.tracks[1].lessons.size)
         assertEquals("data science lessons", 14, catalog.tracks[2].lessons.size)
         assertEquals("unsupervised learning lessons", 33, catalog.tracks[3].lessons.size)
         assertEquals("reinforcement learning lessons", 29, catalog.tracks[4].lessons.size)

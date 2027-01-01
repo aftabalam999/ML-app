@@ -1,0 +1,145 @@
+{
+ "parts": [
+  {
+   "title": "Model ko ek dabbe mein kyun rakhein",
+   "blocks": [
+    "Ab tak w aur b alag-alag variables the. Chhote model mein chal jaata hai, par 10 layers hon toh 20 tensors sambhalne padenge: sabka gradient saaf karna, sabko GPU par bhejna, sabko save karna. Ek bhi chhoot gaya toh model galat seekhega.",
+    "`nn.Module` woh base plate hai jis par saari layers lagti hain. Jo layer ya weight tum `self.` ke saath rakhte ho, usko yeh apni list mein likh leta hai. Phir `model.parameters()` saare weights de deta hai, `model.to(device)` sabko saath bhejta hai, aur `model.state_dict()` sabko naam ke saath save karne deta hai."
+   ]
+  },
+  {
+   "title": "Linear layer ke andar",
+   "blocks": [
+    {
+     "formula": "y = x @ W.T + b",
+     "where": [
+      [
+       "x",
+       "input, shape (packet, andar)"
+      ],
+      [
+       "W",
+       "weights, shape (bahar, andar)"
+      ],
+      [
+       "W.T",
+       "W ke row aur column badle hue"
+      ],
+      [
+       "b",
+       "bias, har neuron ka ek, shape (bahar,)"
+      ]
+     ]
+    },
+    {
+     "example": "nn.Linear(3, 2), input x = (2, 4, 1)\nNeuron 1: weights 1, 0.5, -2 aur bias 0.5\n2 x 1 + 4 x 0.5 + 1 x (-2) + 0.5 = 2.5\nNeuron 2: weights 0, -1, 3 aur bias 1\n2 x 0 + 4 x (-1) + 1 x 3 + 1 = 0\nBahar: (2.5, 0)\nParameters: 3 x 2 + 2 = 8"
+    },
+    "Shuru mein yeh weights chhote random numbers hote hain, jo PyTorch khud bharta hai. Bias na chahiye ho toh `bias=False` likho, jaise tab jab agli layer BatchNorm ho, kyunki uske paas apna bias hota hai."
+   ]
+  },
+  {
+   "title": "Apna model likhna",
+   "blocks": [
+    {
+     "code": "import torch\nimport torch.nn as nn\n\nclass KirayaModel(nn.Module):\n    def __init__(self, inputs, hidden):\n        super().__init__()                  # pehle yeh\n        self.fc1 = nn.Linear(inputs, hidden)\n        self.fc2 = nn.Linear(hidden, 1)\n        self.relu = nn.ReLU()\n\n    def forward(self, x):\n        x = self.relu(self.fc1(x))          # mod\n        return self.fc2(x)                  # seedha number\n\nmodel = KirayaModel(3, 4)\nprint(model(torch.randn(5, 3)).shape)       # (5, 1)"
+    },
+    {
+     "steps": [
+      "`super().__init__()` base plate taiyaar karta hai. Isse pehle layer banaoge toh error aayega.",
+      "`__init__` mein layers ek baar banti hain, kyunki unhi ke andar seekhe hue weights rehte hain.",
+      "`forward` mein data ka raasta likhte ho. Yeh har packet par chalta hai, aur isme `if` ya `for` bhi laga sakte ho.",
+      "Model ko `model(x)` likhkar bulao. `model.forward(x)` bhi jawab deta hai, par PyTorch ke andar ke kuch kaam (hooks) chhoot jaate hain."
+     ]
+    },
+    "Is model mein 3 x 4 + 4 = 16 aur 4 x 1 + 1 = 5, kul 21 parameters hain. `backward` likhna nahi padta: autograd `forward` ko dekhkar khud nikaal leta hai."
+   ]
+  },
+  {
+   "title": "Sequential ya apni class?",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "",
+       "nn.Sequential",
+       "Apni class"
+      ],
+      "rows": [
+       [
+        "Code",
+        "bahut chhota",
+        "thoda lamba"
+       ],
+       [
+        "Raasta",
+        "seedhi line",
+        "kahin bhi mod, jod, if"
+       ],
+       [
+        "Kab",
+        "layers ek ke baad ek",
+        "2 input, skip connection"
+       ]
+      ]
+     }
+    },
+    {
+     "code": "import torch.nn as nn\n\nmodel = nn.Sequential(\n    nn.Flatten(),                    # (N, 28, 28) se (N, 784)\n    nn.Linear(784, 128), nn.ReLU(),\n    nn.Linear(128, 64), nn.ReLU(),\n    nn.Linear(64, 10))               # 10 digits ke score\nprint(sum(p.numel() for p in model.parameters()))  # 109386"
+    },
+    {
+     "example": "784 x 128 + 128 = 100480\n128 x 64 + 64 = 8256\n64 x 10 + 10 = 650\nKul 109386. Layers ke parameters jodte hain, guna nahi karte.\nBina hidden layer ke sirf 784 x 10 + 10 = 7850 hote."
+    },
+    "Ek layer ka bahar agli layer ka andar hona chahiye: 128 ke baad 128, 64 ke baad 64. Neurons ki ginti tum chunte ho. 64 ya 128 jaise number aadat ki wajah se chalte hain, koi pakka niyam nahi hai."
+   ]
+  },
+  {
+   "title": "Train mode, eval mode, freeze",
+   "blocks": [
+    "Kuch layers seekhte waqt alag chalti hain aur jaanch ke waqt alag. `nn.Dropout(0.5)` training mein har baar lagbhag aadhe numbers ko 0 kar deta hai aur bache hue ko 2 se guna karta hai. Isse network kisi ek neuron ke bharose nahi rehta aur ratna kam hota hai. Jaanch mein dropout kuch nahi karta.",
+    {
+     "example": "8 baar 1 ko Dropout(0.5) se guzaara:\nmodel.train(): 2 0 0 0 2 2 2 2\nmodel.eval(): 1 1 1 1 1 1 1 1"
+    },
+    "Freeze karna alag baat hai. `p.requires_grad = False` se weight badalna band hota hai. `eval()` weights ko jamata nahi, sirf Dropout aur BatchNorm ka tareeka badalta hai. Gradient ka hisaab band karna ho toh `torch.no_grad()` chahiye."
+   ]
+  },
+  {
+   "title": "Aam galtiyan",
+   "blocks": [
+    {
+     "mistake": "Layers ko normal Python list mein rakhna: `self.layers = [nn.Linear(4, 4), nn.Linear(4, 4)]`. nn.Module list ke andar nahi dekhta, isliye `parameters()` mein 0 numbers milte hain aur layers kabhi nahi seekhti. `nn.ModuleList([...])` likho, tab poore 40 milenge."
+    },
+    {
+     "points": [
+      "`forward` ke andar `nn.Linear(...)` banana: har baar naye random weights, toh seekha hua kuch nahi bachta.",
+      "Do Linear ke beech activation bhoolna: dono milkar ek hi line ban jaate hain.",
+      "`super().__init__()` bhoolna.",
+      "Aakhir mein softmax lagana jab loss `CrossEntropyLoss` ho. Softmax uske andar hi hai."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Interview ke sawaal",
+   "blocks": [
+    {
+     "asked": [
+      "What is nn.Module and what does it do for you?",
+      "`nn.Module` PyTorch ke har model aur layer ki base class hai. Attributes mein rakhe sub-modules aur parameters ko yeh automatically register karta hai, isliye `parameters()`, `state_dict()`, `to(device)`, `train()` aur `eval()` poore model par chalte hain. Hum `__init__` mein layers aur `forward` mein data ka flow likhte hain. Backward autograd sambhalta hai."
+     ]
+    },
+    {
+     "asked": [
+      "Why call model(x) instead of model.forward(x)?",
+      "`model(x)` Python ka `__call__` chalata hai, jo pehle registered hooks chalata hai aur phir `forward` ko bulata hai. Seedha `forward` bulane par hooks skip ho jaate hain, aur debugging ya feature nikaalne wale tools theek se kaam nahi karte. Isliye hamesha `model(x)` likhna chahiye."
+     ]
+    },
+    {
+     "asked": [
+      "How many parameters does nn.Linear(100, 50) have?",
+      "Weights 100 x 50 = 5000, aur har output neuron ka ek bias, yaani 50. Kul 5050. Formula hai in_features x out_features + out_features. `bias=False` ho toh sirf 5000."
+     ]
+    }
+   ]
+  }
+ ]
+}

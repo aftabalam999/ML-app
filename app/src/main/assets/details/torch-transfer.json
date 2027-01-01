@@ -1,0 +1,178 @@
+{
+ "parts": [
+  {
+   "title": "Shuru se sikhana kyun mehenga hai",
+   "blocks": [
+    "Maan lo tumhe aam ke patte ki photo se bimari pehchanni hai, aur gaon se sirf 200 photos mili hain. ResNet-18 jaise model mein lagbhag 1 crore 17 lakh parameters hote hain. 200 photos se itne numbers seekhna namumkin jaisa hai: model photos ka ratta laga lega.",
+    "Par ek baat kaam aati hai. Photo samajhne ka zyadatar hunar har kaam mein ek jaisa hai. Kinare, rang, gol aur dhaari wale pattern kutte mein bhi hain aur patte mein bhi. Jo model lakhon photos dekh chuka hai, usse yeh hunar udhaar le lo. Isi ko transfer learning kehte hain."
+   ]
+  },
+  {
+   "title": "Network ke andar kaun kya seekhta hai",
+   "blocks": [
+    "CNN ko do hisson mein socho. Shuru ki layers \"neev\" hain: photo lo, usme se kaam ke numbers (features) nikaalo. Aakhri Linear layer \"chhat\" hai: un numbers se class chuno.",
+    {
+     "points": [
+      "Pehli layers: kinare aur rang. Lagbhag har photo mein kaam ke.",
+      "Beech ki layers: aakaar aur texture. Bahut jagah kaam ke.",
+      "Aakhri layers: poori cheezein, jaise kutte ka muh. Purane kaam se judi hui."
+     ]
+    },
+    "Isliye jitna aage jaao, layers utni purane kaam ki ho jaati hain. Yahi baat tay karti hai ki kya rakhna hai aur kya badalna hai."
+   ]
+  },
+  {
+   "title": "Tareeka 1: feature extraction",
+   "blocks": [
+    "Neev ko jama do (freeze), yaani uske weights badlenge hi nahi. Sirf nayi chhat seekhegi.",
+    {
+     "steps": [
+      "Trained model lo.",
+      "Har parameter par `requires_grad = False` karo.",
+      "Aakhri layer hatao, apni class jitni nayi `nn.Linear` lagao. Nayi layer ka `requires_grad` khud True hota hai.",
+      "Optimizer ko sirf nayi layer ke parameters do aur train karo."
+     ]
+    },
+    {
+     "code": "import torch.nn as nn\nfrom torchvision import models      # computer par chalega\n\nmodel = models.resnet18(weights=\"DEFAULT\")\nfor p in model.parameters():\n    p.requires_grad = False\nmodel.fc = nn.Linear(model.fc.in_features, 4)   # 4 bimari"
+    },
+    {
+     "example": "ResNet-18 ki neev 512 features deti hai. 4 class ki nayi chhat:\n512 x 4 + 4 = 2,052 parameters\n\nTraining ko 1 crore 17 lakh ki jagah sirf 2,052 numbers seekhne hain. 200 photos se yeh ho sakta hai."
+    }
+   ]
+  },
+  {
+   "title": "Tareeka 2: fine-tuning",
+   "blocks": [
+    "Agar data thoda zyada hai, ya tumhari photos purani photos se kaafi alag hain (jaise X-ray), toh neev ko bhi halka sa badalne do. Aakhri kuch layers kholo, aur unki learning rate bahut chhoti rakho. Badi learning rate se saalon ka seekha hua kuch hi kadam mein bigad jaata hai.",
+    {
+     "code": "import torch\nimport torch.nn as nn\nneev = nn.Sequential(nn.Linear(8, 16), nn.ReLU())\nchhat = nn.Linear(16, 3)\nopt = torch.optim.Adam(neev.parameters(), lr=0.00001)\nopt_chhat = torch.optim.Adam(chhat.parameters(), lr=0.001)\n# har kadam par dono: zero_grad() ... step()"
+    },
+    "Aam tareeka yeh hai: pehle neev jama kar chhat sikhao, phir aakhri block khol kar chhoti `lr` se thoda aur chalao. Shuru mein chhat random hoti hai, aur uske bade gradient seedhe neev ko hila dete hain.",
+    {
+     "table": {
+      "headers": [
+       "Data",
+       "Purane kaam jaisa?",
+       "Kya karo"
+      ],
+      "rows": [
+       [
+        "kam",
+        "haan",
+        "sirf chhat"
+       ],
+       [
+        "kam",
+        "nahi",
+        "beech ki layer se features lo"
+       ],
+       [
+        "zyada",
+        "haan",
+        "fine-tuning"
+       ],
+       [
+        "zyada",
+        "nahi",
+        "fine-tuning, zyada layers kholo"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Chhote numbers mein saboot",
+   "blocks": [
+    "Lesson ke Chalao mein yahi khel bina photo ke kiya hai. Bade kaam par 600 points se neev sikhayi: point gole ke andar hai ya bahar. Phir naya kaam aaya jisme gola thoda bada hai, aur sirf 16 points mile.",
+    {
+     "example": "Nayi chhat, purani neev: naye points par 96% sahi\nPoora network shuru se, wahi 16 points: 73% sahi\n\nNayi chhat mein sirf 24 x 2 + 2 = 50 parameters seekhe."
+    },
+    "Fayda isliye hua ki dono kaam milte-julte the. Kaam bilkul alag hota toh purani neev ulta nuksaan bhi kar sakti thi. Ise negative transfer kehte hain."
+   ]
+  },
+  {
+   "title": "Photo usi tarah taiyaar karo",
+   "blocks": [
+    "Trained model ne photos ek khaas roop mein dekhi thi: wahi size, wahi scale. Tum alag roop doge toh uske features bekaar niklenge.",
+    {
+     "code": "from torchvision import transforms  # computer par chalega\n\ntrain_t = transforms.Compose([\n    transforms.Resize((224, 224)),\n    transforms.RandomHorizontalFlip(),   # sirf training mein\n    transforms.ToTensor(),\n    transforms.Normalize([0.485, 0.456, 0.406],\n                         [0.229, 0.224, 0.225])])"
+    },
+    "Yeh teen-teen numbers ImageNet ki photos ke laal, hare aur neele ka mean aur standard deviation hain. ImageNet par trained models ke liye inhi ko lo.",
+    "Augmentation har epoch mein photo ka thoda badla hua roop deta hai: flip, crop, thodi roshni. Validation aur test par random badlaav mat lagao, warna score har baar badlega. Aur dekho ki jawab na badle: patta ulta bhi patta hai, par 6 ghumane par 9 ban jaata hai."
+   ]
+  },
+  {
+   "title": "Vision ke chaar kaam",
+   "blocks": [
+    {
+     "table": {
+      "headers": [
+       "Kaam",
+       "Output",
+       "Jaise"
+      ],
+      "rows": [
+       [
+        "Classification",
+        "ek class",
+        "patta beemar hai?"
+       ],
+       [
+        "Detection",
+        "class aur dabba",
+        "sadak par gaadiyan kahan"
+       ],
+       [
+        "Segmentation",
+        "har pixel ki class",
+        "X-ray mein daag"
+       ],
+       [
+        "OCR",
+        "text",
+        "bill padhna"
+       ]
+      ]
+     }
+    },
+    "Inmein bhi neev wahi chalti hai. Detection aur segmentation ke models aksar ek trained CNN ko neev banate hain aur upar apna alag sar (head) lagate hain. Isliye transfer learning sirf classification ki cheez nahi hai."
+   ]
+  },
+  {
+   "title": "Galtiyan",
+   "blocks": [
+    {
+     "mistake": "Freeze karne ke baad nayi layer lagane ki jagah, pehle nayi layer lagakar phir sab freeze kar dena. Tab nayi layer bhi jam jaati hai aur kuch nahi seekhta. Pehle freeze, phir `model.fc` badlo."
+    },
+    {
+     "mistake": "Jami hui neev ko `train()` mode mein chhod dena. Uska BatchNorm phir bhi apne mean badalta rehta hai, chahe `requires_grad` False ho. Sirf chhat sikhani ho toh neev par `eval()` lagao."
+    }
+   ]
+  },
+  {
+   "title": "Interview mein",
+   "blocks": [
+    {
+     "asked": [
+      "What is transfer learning and when do you use it?",
+      "Transfer learning mein ek bade dataset par trained model ko naye, milte-julte task ke liye use karte hain. Early layers ke features general hote hain, isliye unhe reuse karte hain aur aakhri layer apne task ki lagate hain. Yeh tab kaam aata hai jab labelled data ya compute kam ho. Agar source aur target bahut alag hon toh fayda kam hota hai, kabhi nuksaan bhi."
+     ]
+    },
+    {
+     "asked": [
+      "What is the difference between feature extraction and fine-tuning?",
+      "Feature extraction mein pretrained layers freeze rehti hain aur sirf naya head train hota hai. Fine-tuning mein kuch ya saari pretrained layers bhi chhoti learning rate se update hoti hain. Kam data par feature extraction safe hai kyunki parameters kam hain. Zyada data ho ya domain alag ho, toh fine-tuning aksar behtar result deta hai."
+     ]
+    },
+    {
+     "asked": [
+      "Why do we use a small learning rate in fine-tuning?",
+      "Pretrained weights pehle se achhi jagah par hain, unhe bas halka sa adjust karna hai. Badi learning rate se bade update aayenge aur purana knowledge mit jaayega, jise catastrophic forgetting kehte hain. Isliye aksar backbone ki lr head se 10 se 100 guna chhoti rakhte hain."
+     ]
+    }
+   ]
+  }
+ ]
+}

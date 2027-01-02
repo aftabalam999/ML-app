@@ -31,6 +31,9 @@
     {
      "example": "Pehla insaan: 20,000 / 58,000 = 0.34, time par diya\nChhatha insaan: 20,000 / 35,000 = 0.57, der hui\nEMI dono ki same, bojh alag.\n\nLabel der ke saath correlation (60 log):\nkamai -0.01, emi 0.52, bojh 0.74"
     },
+    {
+     "film": "bojh"
+    },
     "Kamai ka correlation lagbhag 0 hai. Akele dekhte toh usko hata dete! Par bojh mein wahi kamai kaam aayi. Isliye koi column akela kamzor dikhe toh turant mat phenko, pehle socho ki kisi aur ke saath milkar kuch kehta hai kya.",
     "Aise hi aur: kul kharch ÷ kitni baar aaye = ek baar ka kharch, aur wazan ÷ height ka square = BMI. Bhaag dete waqt dekh lo ki neeche 0 na ho."
    ]
@@ -81,6 +84,9 @@
      }
     },
     "Linear model aur KNN number ko number ki tarah hi lete hain. Kheti 0, dukaan 1, naukri 2 diya toh unke liye naukri dukaan se utni hi aage hai jitni dukaan kheti se. Yeh humne kabhi nahi kaha. Tree models aise number se kaam chala lete hain, par unme bhi order jhootha hi hota hai.",
+    {
+     "film": "jhootha-order"
+    },
     {
      "code": "order = {\"10th\": 0, \"12th\": 1, \"graduate\": 2}\ndf[\"padhai_no\"] = df[\"padhai\"].map(order)  # naam -> number\n\nX = pd.get_dummies(\n    df[[\"umar\", \"kamai\", \"emi\", \"bojh\", \"mahina\", \"kaam\"]],\n    columns=[\"kaam\"], drop_first=True, dtype=int)\nprint(list(X.columns))"
     },

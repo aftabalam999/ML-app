@@ -6,6 +6,9 @@
     "Machine learning mein jab jawab ek number ho, jaise keemat, marks ya salary, toh us kaam ko regression kehte hain. Jab jawab ek group ho, jaise pass ya fail, toh woh classification hai. Linear regression sabse seedha regression model hai: woh data ke beech se ek seedhi line nikalta hai aur usi line se naya jawab padhta hai.",
     "Asha ko 1400 sq ft ka ghar bechna hai, par bike hue 10 gharon mein 1400 wala koi hai hi nahi. Sirf list dekhkar jawab nahi milega. Line yeh khaali jagah bhar deti hai, kyunki woh har size ke liye ek keemat batati hai. Isliye kehte hain ki model ne data rata nahi, usse ek rule nikala.",
     {
+     "film": "line-padhna"
+    },
+    {
      "table": {
       "headers": [
        "Naam",
@@ -117,7 +120,10 @@
     {
      "example": "3 students. Padhai 1, 2, 3 ghante. Marks 40, 50, 66.\nAverage: mx = 2, my = 52\nUpar ka hissa: (-1)(-12) + (0)(-2) + (1)(14) = 26\nNeeche ka hissa: 1 + 0 + 1 = 2\nslope = 26 / 2 = 13\nintercept = 52 - 13 * 2 = 26\nAndaze: 39, 52, 65. Galtiyan: 1, -2, 1\nMSE = (1 + 4 + 1) / 3 = 2"
     },
-    "Ab andaze wali line lo: 10 * ghante + 30. Uski galtiyan 0, 0 aur 6 hain, yaani MSE 36 / 3 = 12. Dhyan do, yeh line do dots ko bilkul chhoo rahi hai, phir bhi haar gayi. Jeet us line ki hoti hai jiska total error kam ho, na ki uski jo zyada dots ko chhuye."
+    "Ab andaze wali line lo: 10 * ghante + 30. Uski galtiyan 0, 0 aur 6 hain, yaani MSE 36 / 3 = 12. Dhyan do, yeh line do dots ko bilkul chhoo rahi hai, phir bhi haar gayi. Jeet us line ki hoti hai jiska total error kam ho, na ki uski jo zyada dots ko chhuye.",
+    {
+     "film": "square-chhote"
+    }
    ]
   },
   {
@@ -143,6 +149,9 @@
     },
     {
      "example": "Aakhri ghar 80 lakh ka tha, par kisi ne 8 likh diya.\nslope 0.0371 se gir kar 0.0133 ho gaya.\nAsha ke ghar ka andaza 54.6 se 44.3 lakh ho gaya.\nEk galat entry, 10 lakh ka farq."
+    },
+    {
+     "film": "galat-entry"
     },
     "Fayda yeh hai ki model turant seekhta hai aur samjhana aasaan hai: \"har 100 sq ft par 3.7 lakh\". Isliye bade model se pehle ise zaroor chalao. Koi bhaari model isse behtar na nikle, toh uski zaroorat hi nahi."
    ]

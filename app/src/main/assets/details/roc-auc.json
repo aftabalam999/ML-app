@@ -48,6 +48,9 @@
     },
     "Lesson ke 10 logon mein 5 beemar aur 5 theek hain. Isliye har kadam 1/5 = 0.2 ka hai.",
     {
+     "film": "curve-bane"
+    },
+    {
      "table": {
       "headers": [
        "had",
@@ -116,6 +119,9 @@
     "AUC yaani Area Under the Curve, curve ke neeche ki jagah. Poora dabba 1 x 1 ka hai, isliye AUC 0 se 1 ke beech hota hai.",
     {
      "example": "Jagah se: har baar daayein jaate waqt ek patti banti hai.\n0.2 x 0.4 + 0.2 x 0.6 + 0.2 x 0.8 + 0.4 x 1.0\n= 0.08 + 0.12 + 0.16 + 0.40 = 0.76\nJodon se: 5 x 5 = 25 jode, 19 mein beemar ka score bada\n19 / 25 = 0.76"
+    },
+    {
+     "film": "area-jode"
     },
     "Dono ka jawab ek hi hai, aur doosra tareeka AUC ka asli matlab batata hai. Koi bhi ek beemar aur ek theek insaan uthao: 76% chance hai ki model ne beemar ko zyada score diya. Score barabar ho toh aadha gino.",
     "AUC 0.5 ka matlab model ki line andaze se behtar nahi. 1.0 ka matlab har beemar har theek insaan se upar hai. 0.5 se kaafi kam aaye toh model ulta bol raha hai, aksar labels ya column ki adla-badli ki wajah se."

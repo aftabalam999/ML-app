@@ -49,6 +49,9 @@
      "example": "theek: 3500 / (2 x 3430) = 0.51\nfraud: 3500 / (2 x 70) = 25\n25 / 0.51 = 49, yaani 1 fraud ki galti 49 theek payment ke barabar"
     },
     "`class_weight=\"balanced\"` yahi hisaab khud laga deta hai. Lesson mein isse recall 0.5 se 0.83 hua, par precision 0.83 se 0.19 par aa gayi. Model ne naya kuch nahi seekha: dono ka AUC 0.96 hi hai. Bas faisle ki line fraud ki taraf jhuk gayi.",
+    {
+     "film": "line-jhuki"
+    },
     "Ek asar aur hai. Balanced model ka bataya average chance 11% hai, jabki sach mein 2% fraud hain. Isliye us chance ko asli chance maan kar mat batana."
    ]
   },
@@ -97,6 +100,9 @@
        ]
       ]
      }
+    },
+    {
+     "film": "kharch-u"
     },
     "Yeh lesson ke aam model ka test par hisaab hai. Had 0.5 par accuracy sabse achhi hai, 0.988, par kharch sabse zyada. 0.02 par accuracy 0.92 hai aur kharch aadhe se bhi kam.",
     {

@@ -3,9 +3,10 @@ import builtins
 import json
 import math
 import os
-import warnings
+import shutil
 import sys
 import types
+import warnings
 
 from js import mllabDraw
 from pyodide.code import eval_code
@@ -15,6 +16,7 @@ warnings.filterwarnings("ignore", category=RuntimeWarning, module="threadpoolctl
 
 _globals = {"__name__": "__main__"}
 _files = []
+_home = os.getcwd()
 
 
 def _number(value, name):
@@ -67,6 +69,9 @@ def _maze(module, naksha):
 def setup(lesson_json):
     """Called when Python starts and each time a lesson opens: a clean notebook with that lesson's data."""
     lesson = json.loads(lesson_json)
+    # What code of the lesson before may have turned: where print goes, and the open folder.
+    sys.stdout, sys.stderr = sys.__stdout__, sys.__stderr__
+    os.chdir(_home)
     _globals.clear()
     _globals["__name__"] = "__main__"
     module = types.ModuleType("mllab")
@@ -79,7 +84,9 @@ def setup(lesson_json):
     sys.modules["mllab"] = module
     # The lesson's own files, such as a CSV for pandas. Written anew: the learner's code may have changed them.
     while _files:
-        if os.path.exists(name := _files.pop()):
+        if os.path.isdir(name := _files.pop()):
+            shutil.rmtree(name, ignore_errors=True)
+        elif os.path.exists(name):
             os.remove(name)
     for name, text in (lesson.get("files") or {}).items():
         with open(name, "w", encoding="utf-8") as file:

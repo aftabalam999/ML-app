@@ -40,6 +40,9 @@
     {
      "example": "Model P ki galtiyan: 4, 4, 4, 4, 4\nMAE = 4, RMSE = 4\n\nModel Q ki galtiyan: 1, 1, 1, 1, 16\nMAE = 20 / 5 = 4\nMSE = (1 + 1 + 1 + 1 + 256) / 5 = 52, RMSE = 7.2"
     },
+    {
+     "film": "do-model"
+    },
     "MAE ke hisaab se dono barabar hain. RMSE kehta hai ki Q zyada khatarnaak hai. Kaun sahi hai, yeh kaam par depend karta hai. Ambulance kitni der mein pahunchegi, yeh batana ho toh 16 minute ki ek galti bhi bhaari hai, toh RMSE dekho. Data mein kuch ajeeb entries hon aur tum nahi chahte ki wahi score tay karein, toh MAE dekho.",
     "Dono ke beech ka ek raasta Huber loss hai. Chhoti galti ka woh square leta hai aur badi galti ko seedha ginta hai. \"Badi\" kahan se shuru hoti hai, yeh tum tay karte ho."
    ]
@@ -63,6 +66,9 @@
     },
     {
      "example": "Asli keemat ka average = 268 / 5 = 53.6\nAverage se doori: -23.6, -8.6, -1.6, 7.4, 26.4\nSStot = 557.0 + 74.0 + 2.6 + 54.8 + 697.0 = 1385.2 (lagbhag)\nSSres = 9 + 1 + 9 + 25 + 36 = 80\nR2 = 1 - 80 / 1385.2 = 0.942"
+    },
+    {
+     "film": "aalsi-se-muqabla"
     },
     "Matlab keemat ke utaar-chadhaav ka 94% hissa model ne samjha diya. Har andaza sahi ho toh R2 1 hai. Average bolne jitna ho toh 0. Aur usse bhi bura ho toh minus mein chala jaata hai: isi data par koi model 60, 60, 60, 60, 40 bole toh R2 -1.01 aata hai."
    ]

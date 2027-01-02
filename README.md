@@ -30,6 +30,10 @@ An Android app to learn machine learning by seeing it, running it and changing i
   examples worked with numbers, code, common mistakes and interview questions. They are in `assets/details/<slug>.json`, read only
   when the lesson opens, and `Detail.kt` lists the kinds of blocks. `tools/check_details.py` checks their form. What they
   cover follows two long courses the owner chose; the words, examples and numbers are our own, and numbers are worked out in Python.
+- Each of these explanations has **films** ("Chalta hua chitra"): a few frames with a line of words each, in which dots, bars and
+  arrows glide from one step to the next. The learner plays them or goes frame by frame (`Film.kt`). `tools/films/<slug>.py` draws
+  them with numbers worked out in Python; `python3 tools/make_films.py <slug> --look /tmp/look` writes `assets/films/<slug>.json`,
+  puts the film at its place in the explanation, and refuses words that do not fit. Never edit `assets/films/` by hand.
 - Every lesson has cards with pictures to read (**Padho**), a four-question
   **Quiz** to tap through, editable Python cells with real scikit-learn
   (**Chalao**) and a challenge the app checks (**Karo**). The linear regression lesson also has a graph to drag
@@ -250,6 +254,7 @@ The Python runner is tested in Chromium with the app's own address, headers and 
 | `Lesson.kt` | Lessons, tracks and the catalog |
 | `Updater.kt` | Finds, downloads and installs a newer version |
 | `Detail.kt` | The long explanation of a lesson: its parts and how they look |
+| `Film.kt` | The moving pictures in it: reading, moving and drawing them |
 | `Figure.kt`, `Figures.kt` | The pictures in lesson cards: their data and how they are drawn |
 | `Theme.kt`, `Components.kt` | Colours, fonts and the shared cards, top bar and progress bar |
 | `StartScreen.kt` | "How much Python do you know?" and the path that follows |

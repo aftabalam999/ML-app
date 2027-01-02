@@ -12,6 +12,9 @@
    "blocks": [
     "Dimension ka matlab hai ki ek number tak pahunchne ke liye kitne pate batane padenge. Ek akele number ko koi pata nahi chahiye, woh 0 dimension ka hai. Line mein ek pata chahiye, table mein do: row aur column.",
     {
+     "film": "kitne-pate"
+    },
+    {
      "table": {
       "headers": [
        "Dimension",
@@ -113,6 +116,9 @@
      "example": "marks = [[80, 60, 70], [50, 90, 40]], yaani 2 students, 3 subjects\nmarks[0] → 80, 60, 70: pehla student\nmarks[:, 1] → 60, 90: doosra subject\nmarks[marks > 65] → 80, 70, 90: sirf 65 se upar\nmarks.mean(dim=1) → 70, 60: har student ka ausat\nmarks.mean(dim=0) → 65, 75, 55: har subject ka ausat"
     },
     "`dim` mein sabse zyada confusion hota hai. Yaad rakho ki jo `dim` likhoge, wahi gayab hoga. Shape (2, 3) hai: `dim=0` likha toh 2 gaya aur 3 numbers bache, `dim=1` likha toh 3 gaya aur 2 bache.",
+    {
+     "film": "dim-gayab"
+    },
     "Alag shape ke tensors bhi jud sakte hain, agar chhota wala bade par phail sake. Ise broadcasting kehte hain. `marks + torch.tensor([5., 0., 2.])` har student ke pehle subject mein 5 aur teesre mein 2 jod deta hai. Niyam: shapes ko daayein se milao, har jagah size barabar ho ya ek taraf 1 ho."
    ]
   },
@@ -121,6 +127,9 @@
    "blocks": [
     {
      "example": "p = [[1, 2], [3, 4]]\np * p → [[1, 4], [9, 16]]: har number apne saathi se guna\np @ p → [[7, 10], [15, 22]]: matrix ka guna\nPehla number 7 aise bana: 1 x 1 + 2 x 3 = 7"
+    },
+    {
+     "film": "matrix-guna"
     },
     {
      "formula": "(a, b) @ (b, c) = (a, c)",

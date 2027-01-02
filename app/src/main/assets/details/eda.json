@@ -94,6 +94,9 @@
    "title": "Kadam 3: values kaise phaili hain?",
    "blocks": [
     "Values ko barabar dabbon mein baant kar ginne se jo bars bante hain, usko histogram kehte hain. Isse data ki shakal dikhti hai. Hamare 15 ghar ka kiraya 15,000 tak hai, aur ek ghar 48,000 par akela khada hai.",
+    {
+     "film": "dabbe"
+    },
     "Jab ek taraf lambi poonch ho toh data skewed hai. Poonch upar ki taraf ho toh right-skewed: kamai, keemat aur kharch aksar aise hote hain. Pehchaan: mean median se upar chala jaata hai. Yahan mean 11,562.5 aur median 9,000 hai. `df[\"kiraya\"].skew()` 3.5 deta hai; 0 ke paas ho toh dono taraf barabar.",
     {
      "example": "Kya 48,000 outlier hai?\nQ1 = 7375, Q3 = 11125\nIQR = 11125 - 7375 = 3750\nupar ki had = 11125 + 1.5 x 3750 = 16750\n48,000 had se bahut upar hai, toh haan.\n\nPar row dekho: 2400 sq ft, 5 kamre, 3 saal purana.\nBada naya ghar hai, kiraya sach lagta hai. Isko hatana nahi, yaad rakhna hai."
@@ -142,6 +145,9 @@
      "code": "saaf = saaf.assign(ilaaka=saaf[\"ilaaka\"].str.capitalize())\nprint(saaf.groupby(\"ilaaka\")[\"kiraya\"].median())\n# Bazaar 9500, Gaon 6500, Station 11500"
     },
     "Ab ek mazedaar baat. Bade 48,000 wale ghar ko bhi alag rakh kar dekho toh size aur kiraye ka r sirf 0.54 rehta hai, yaani rishta kamzor lagta hai. Par har ilaake ke andar alag se dekho toh Gaon mein 0.99, Bazaar mein 0.99 aur Station mein 0.96 hai!",
+    {
+     "film": "chhupa-rishta"
+    },
     "Matlab size bahut kaam ka hai, bas har ilaake ka apna bhaav hai. Sab ko ek saath milane se yeh baat dab gayi thi. EDA ne model ke liye seedha ishaara de diya: size aur ilaaka dono chahiye.",
     "Label group ho, jaise pass/fail, toh ulta dekho: har group mein features ka average ya median kitna alag hai. Saath mein `value_counts()` se dekho ki dono group kitne bade hain. 95% pass hon toh \"sab pass\" bolne wala model bhi 95% accuracy le aayega."
    ]

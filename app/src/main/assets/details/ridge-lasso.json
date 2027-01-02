@@ -49,6 +49,9 @@
     {
      "example": "Ridge: w = 14 / (14 + alpha)     (14 = 1 + 4 + 9)\nalpha 1: 14 / 15 = 0.933\nalpha 14: 14 / 28 = 0.5\nalpha 140: 14 / 154 = 0.091, chhota par 0 nahi\n\nLasso: w = (4.667 - alpha) / 4.667     (4.667 = 14 / 3)\nalpha 1: 0.786\nalpha 4: 0.143\nalpha 5: seedha 0"
     },
+    {
+     "film": "zero-tak"
+    },
     "Farq saaf hai. Ridge divide karta hai, isliye w chhota hota jaata hai par 0 tak nahi pahunchta. Lasso ek fixed hissa kaatta hai, isliye ek jagah aakar w khatam ho jaata hai.",
     "Wajah saza ki shape mein hai. w = 5 par ridge ki saza 25 hai, w = 0.1 par sirf 0.01. Yaani chhote w ko aur chhota karne ka ridge ko khaas fayda nahi milta. Lasso mein w chhota ho ya bada, har kadam par saza barabar ghatti hai, isliye woh w ko 0 tak dhakel sakta hai."
    ]
@@ -98,6 +101,9 @@
        ]
       ]
      }
+    },
+    {
+     "film": "chhe-wazan"
     },
     {
      "points": [

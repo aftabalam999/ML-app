@@ -153,6 +153,14 @@ class LessonViewModelTest {
         vm.saveCode(vm.lesson.cells[0], "# import pandas\nprint('import pandas')")
         vm.run(vm.lesson.cells[0])
         assertTrue("a comment needs nothing", !vm.askDownload && vm.runningCell != null)
+        // After Stop, Python is starting again. Code that needs pandas waits for that, and is then asked for it, not run without it.
+        vm.onStopped(2, false)
+        assertEquals(LabState.Starting, vm.labState)
+        vm.saveCode(vm.lesson.cells[0], "import pandas as pd")
+        vm.run(vm.lesson.cells[0])
+        vm.onReady(10)
+        assertTrue(vm.askDownload)
+        assertNull(vm.runningCell)
     }
 
     @Test fun cellsDoNotReadWhatTheChallengeLeftBehind() {

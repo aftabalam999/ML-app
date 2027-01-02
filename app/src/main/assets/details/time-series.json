@@ -35,6 +35,9 @@
      ]
     },
     {
+     "film": "teen-hisse"
+    },
+    {
      "example": "Har saal ki average sale (hazaar rupaye):\n112.4, 135.1, 158.6, 180.4, 207.2, 230.2\nHar saal average 23.6 badhi.\nHumne 2 har mahine daala tha: 2 * 12 = 24. Trend pakda gaya!"
     },
     "Saal ka average lene se season gayab ho jaata hai, kyunki uska upar aur neeche wala hissa kat jaata hai. Kabhi lehar sale ke saath badi hoti jaati hai, jaise har Diwali par 20% zyada. Tab jodne ki jagah guna wala formula lagta hai: trend * season * shor."
@@ -81,6 +84,9 @@
     {
      "example": "Lesson ke model ne seekha:\nandaza = 0.172 * pichhla mahina + 0.835 * pichhla saal + 18.9\n\nMahina 61: pichhla mahina 229, pichhle saal yahi 200\n0.172 * 229 = 39.3\n0.835 * 200 = 167.1\nTotal = 39.3 + 167.1 + 18.9 = 225.3\nAsli 220 thi. Galti 5.3 hazaar."
     },
+    {
+     "film": "lag"
+    },
     "Aur features bhi ban sakte hain: pichhle 3 mahine ka average, mahine ka naam, tyohaar hai ya nahi, chhutti kitni hain. Har feature par ek hi sawaal poochho: jis din andaza lagana hai, us din yeh pata hoga? Tyohaar ki date pehle se pata hoti hai. Us mahine ka mausam nahi."
    ]
   },
@@ -97,6 +103,9 @@
    "title": "Jaanch aur aalsi andaze",
    "blocks": [
     "Data ko phent kar baantoge toh model December dekhkar November batayega. Isliye pehle ke mahine train mein, baad ke test mein. Ek se zyada baar jaanchna ho toh `TimeSeriesSplit(5)` lo. Humari 60 rows par train 10, 20, 30, 40, 50 rows ka hota hai aur har baar agli 10 rows test banti hain.",
+    {
+     "film": "batwara"
+    },
     {
      "table": {
       "headers": [
@@ -124,7 +133,7 @@
      }
     },
     "Teesri line par gaur karo: pichhle do saal ke average ka farq 26.75 tha, bas wahi jod diya, aur bina model ke 7.1 aa gaya. Model ki asli jeet 23 se nahi, 7.1 se naapo.",
-    "Random forest yahan 11.4 par atak gaya. Tree apne pattern mein train ki values ka average bolta hai, isliye train ki sabse badi sale, 239, se upar jaa hi nahi sakta. Test mein sale 269 tak gayi. Trend ho toh pehle trend hatao ya badlaav ka andaza lagao."
+    "50 ped wala random forest yahan 11.4 par atak gaya. Tree apne pattern mein train ki values ka average bolta hai, isliye train ki sabse badi sale, 239, se upar jaa hi nahi sakta. Test mein sale 269 tak gayi. Trend ho toh pehle trend hatao ya badlaav ka andaza lagao."
    ]
   },
   {

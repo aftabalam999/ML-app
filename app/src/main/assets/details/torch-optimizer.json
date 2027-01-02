@@ -22,6 +22,9 @@
      ]
     },
     {
+     "film": "minus-ka-nishaan"
+    },
+    {
      "example": "loss = (w - 3) ka square, w = 0 se shuru, lr = 0.1\nGradient = 2 x (0 - 3) = -6\nNaya w = 0 - 0.1 x (-6) = 0.6\nAgla: gradient 2 x (0.6 - 3) = -4.8, w = 1.08\nAgla: w = 1.464. Har kadam chhota hota gaya, kyunki dhalaan kam hoti gayi."
     },
     "Minus ka nishaan hi disha sambhal leta hai. w minimum ke baayein ho toh gradient minus hai aur w badhta hai. Daayein ho toh gradient plus hai aur w ghatta hai."
@@ -95,6 +98,9 @@
     {
      "example": "lr = 0.1, beta = 0.9, gradient har baar 1\nKadam: 0.1, phir 0.19, phir 0.271\nEk hi taraf dhalaan ho toh speed badhti hai. Gradient kabhi plus kabhi minus ho toh woh aapas mein kat jaate hain aur hilna kam hota hai."
     },
+    {
+     "film": "chhota-gaddha"
+    },
     "Ludhakti gend ki tarah yeh chhote gaddhe se nikal bhi sakta hai, par pakka waada nahi hai. Kabhi gend minimum se aage bhi nikal jaati hai aur phir laut kar aati hai."
    ]
   },
@@ -104,6 +110,9 @@
     "Kisi weight ke gradient hamesha bade aate hain, kisi ke bahut chhote. Sabko ek hi lr dena theek nahi baithta. Adagrad har weight ke gradients ka square jodta jaata hai aur kadam ko uske root se bhaag deta hai.",
     {
      "example": "Adagrad, lr = 0.1, gradient har baar 4\nKadam 1: 0.1 x 4 / root(16) = 0.1\nKadam 2: 0.1 x 4 / root(32) = 0.071\nKadam 3: 0.1 x 4 / root(48) = 0.058"
+    },
+    {
+     "film": "adagrad-thakta"
     },
     "Jod kabhi kam nahi hota, isliye Adagrad ke kadam chhote hote-hote ruk se jaate hain. RMSprop poora jod nahi, haal ke gradients ka ausat rakhta hai, toh kadam marte nahi. Adam isme momentum bhi mila deta hai.",
     {

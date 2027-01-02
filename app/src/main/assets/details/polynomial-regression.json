@@ -36,6 +36,9 @@
       ]
      ]
     },
+    {
+     "film": "line-mudi"
+    },
     "Ise phir bhi \"linear\" isliye kehte hain ki a, b aur c formula mein seedhe guna hokar judte hain. Linear shabd in numbers ke baare mein hai, x ke baare mein nahi. Isi wajah se least squares ka wahi hisaab yahan bhi chal jaata hai.",
     "Rukne ki doori mein square ka aana samajh bhi aata hai. Driver ke brake dabane tak gaadi speed ke hisaab se seedhi aage jaati hai, aur brake lagne ke baad ki doori speed ke square ke saath badhti hai. Jab pata ho ki cheez aisi kyun hai, toh feature chunna aasaan ho jaata hai."
    ]
@@ -96,7 +99,10 @@
       ]
      }
     },
-    "Degree 6 ka train score sabse upar hai, par chhupe dot par uski galti lagbhag seedhi line jitni hai. 120 km/h par toh woh aadha kilometre bol raha hai. Degree 2 sabse kam galti karta hai aur sabse seedha bhi hai, isliye wahi chuno. Do degrees lagbhag barabar hon, toh chhoti wali lo."
+    "Degree 6 ka train score sabse upar hai, par chhupe dot par uski galti lagbhag seedhi line jitni hai. 120 km/h par toh woh aadha kilometre bol raha hai. Degree 2 sabse kam galti karta hai aur sabse seedha bhi hai, isliye wahi chuno. Do degrees lagbhag barabar hon, toh chhoti wali lo.",
+    {
+     "film": "data-ke-bahar"
+    }
    ]
   },
   {

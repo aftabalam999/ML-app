@@ -34,6 +34,9 @@
     {
      "example": "Umar: 20, 25, 30, 60, 65, 70\n\nK = 1, centre 45:\n625 + 400 + 225 + 225 + 400 + 625 = 2500\n\nK = 2, centre 25 aur 65:\n(25 + 0 + 25) + (25 + 0 + 25) = 100\n\nK = 3: 62.5\nK = 4: 25\n\n1 se 2 par 2400 ghata, 2 se 3 par sirf 37.5.\nMod K = 2 par hai."
     },
+    {
+     "film": "kohni"
+    },
     "Graph mein K neeche aur inertia khada rakhte hain. Line pehle tezi se girti hai, phir lagbhag seedhi ho jaati hai. Jahan mudti hai, woh jagah mudi hui kohni jaisi dikhti hai, isliye naam elbow pada. Lesson ke grahakon mein 1550, 550, 55, 40, 30, 24 aaya tha, toh kohni K = 3 par hai.",
     "Dikkat yeh hai ki asli data mein line kai baar dheere-dheere mudti hai. Ek insaan 3 bolega, doosra 5. Tab silhouette kaam aata hai."
    ]
@@ -61,6 +64,9 @@
     },
     {
      "example": "Point 20, apna group {20, 25, 30}\na = (5 + 10) / 2 = 7.5\n\nDoosra group {60, 65, 70}\nb = (40 + 45 + 50) / 3 = 45\n\ns = (45 - 7.5) / 45 = 0.83"
+    },
+    {
+     "film": "silhouette"
     },
     {
      "points": [

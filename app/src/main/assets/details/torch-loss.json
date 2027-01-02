@@ -25,6 +25,9 @@
      ]
     },
     {
+     "film": "jaam-ka-din"
+    },
+    {
      "example": "Khaana pahunchne ke time mein galti, minute mein: 2, 1, 3, aur ek din jaam tha toh 20.\nL1 = (2 + 1 + 3 + 20) / 4 = 6.5 minute\nMSE = (4 + 1 + 9 + 400) / 4 = 103.5\nJaam wale ek din ne MSE ka 97% bana diya."
     },
     "MSE badi galti ko bahut badi saza deta hai. Ghar ke daam mein 20 lakh ki galti bahut buri ho, toh yeh achhi baat hai. Par data mein kuch ajeeb points hon toh model unhi ke peeche bhaagta hai. L1 har galti ko utna hi ginta hai jitni woh hai, isliye ajeeb points se kam hilta hai. Uski kami yeh hai ki 0 ke paas bhi dhalaan utni hi rehti hai, toh aakhir mein theek jagah rukna mushkil hota hai.",
@@ -53,6 +56,9 @@
      ]
     },
     {
+     "film": "bharosa"
+    },
+    {
      "example": "Model ka score 0.8, sigmoid(0.8) = 0.69\nSach mein spam tha (y = 1): loss = -ln(0.69) = 0.37\nSpam nahi tha (y = 0): loss = -ln(1 - 0.69) = 1.17\n\nPoore bharose wali galti bahut mehngi hai:\nsahi jawab par p = 0.9: 0.105, p = 0.5: 0.693, p = 0.1: 2.303, p = 0.01: 4.605"
     },
     "`BCEWithLogitsLoss` seedha score leta hai aur sigmoid khud lagata hai. Score ko logit bhi kehte hain. `BCELoss` ko sigmoid ke baad wali probability chahiye. Pehla behtar hai: score bahut bada ho toh p computer mein theek 0 ya 1 ban jaata hai aur log bigad jaata hai. Dono kaam ek saath karne se yeh nahi hota."
@@ -64,6 +70,9 @@
     "Yahan network har class ka ek score deta hai. Softmax un scores ko probability banata hai, aur loss sirf sahi class ki probability dekhta hai.",
     {
      "formula": "loss = -ln( sahi class ki softmax probability )"
+    },
+    {
+     "film": "score-se-loss"
     },
     {
      "example": "Scores: billi 2.0, kutta 0.5, gaay -1.0\ne ki power: 7.39, 1.65, 0.37. Jod 9.41.\nSoftmax: 0.786, 0.175, 0.039\nSahi billi ho: -ln(0.786) = 0.24\nSahi kutta ho: -ln(0.175) = 1.74\nSahi gaay ho: -ln(0.039) = 3.24"

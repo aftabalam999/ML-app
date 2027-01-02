@@ -82,6 +82,9 @@
    "blocks": [
     "Ek chai wale ke 10 din ka data lo. 6 din stall khoob chala, 4 din nahi. Do sawaal mein se ek chunna hai: baarish thi, ya weekend tha?",
     {
+     "film": "pehla-sawaal"
+    },
+    {
      "example": "Shuru mein: 6 achhe, 4 kharab\nGini = 1 - (0.6^2 + 0.4^2) = 0.48\n\nBaarish wale 4 din: 1 achha, 3 kharab -> Gini 0.375\nBina baarish 6 din: 5 achhe, 1 kharab -> Gini 0.278\nAverage = 0.4*0.375 + 0.6*0.278 = 0.317\nGain = 0.48 - 0.317 = 0.163\n\nWeekend 5 din: 3 achhe, 2 kharab -> 0.48\nBaaki 5 din: 3 achhe, 2 kharab -> 0.48\nGain = 0.48 - 0.48 = 0"
     },
     "Baarish jeet gayi, toh root par wahi sawaal aayega. Weekend se kuch pata hi nahi chala, kyunki dono taraf wahi 3 aur 2 ka mel hai. Entropy se bhi yahi nikalta hai: pehle 0.971, baarish ke baad average 0.715, yaani information gain 0.256."
@@ -93,6 +96,9 @@
     "Ghante jaisa number ho toh ped pehle values ko line mein lagata hai. Phir har do paas ki values ke beech ek had (threshold) rakh kar dekhta hai ki kaun si had groups ko sabse saaf kaat-ti hai.",
     {
      "example": "Ghante: 1, 2, 3, 5, 6, 8\nNateeja: F, F, F, P, F, P\n\nHad 2.5 -> average Gini 0.333\nHad 4   -> average Gini 0.222\nHad 7   -> average Gini 0.267\n\nSabse kam 0.222, isliye sawaal bana: ghante <= 4 ?"
+    },
+    {
+     "film": "had-khiske"
     },
     "Isi wajah se ped ko scaling nahi chahiye. Ghante ko minute bana do, toh had 4 se 240 ho jaayegi, par wahi log baayein taraf jaayenge. Regression wala ped bhi aise hi chalta hai. Bas woh Gini ki jagah squared error ghatata hai, aur patte par wahan ki rows ka average deta hai."
    ]
@@ -118,6 +124,9 @@
   {
    "title": "Ratna, aur kab ped mat lagao",
    "blocks": [
+    {
+     "film": "kamre"
+    },
     "Rok na ho toh ped tab tak baant-ta hai jab tak har patta pure na ho jaaye. Kisi ek student ke ittefaq ke liye bhi alag sawaal ban jaata hai. Lesson mein yahi hua: bina rok train 1.0 aur test 0.78, jabki gehrai 3 par test 0.83 tha. Ise low bias aur high variance kehte hain: train data thoda badla, toh poora ped badal sakta hai.",
     {
      "table": {

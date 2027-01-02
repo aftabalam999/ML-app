@@ -88,6 +88,9 @@
      "example": "Height (cm): 150, 160, 0, 170, 0, 160\n0 ke saath average = 640 / 6 = 106.67\n0 hata kar average = 640 / 4 = 160\n\nAgar 106.67 se bharte toh galti ko galti se bharte."
     },
     {
+     "film": "zero-khaali"
+    },
+    {
      "mistake": "Pehle mean nikalna, phir 0 ko usse badalna. Us mean mein galat 0 bhi gine gaye. Pehle 0 ko NaN banao, phir mean ya median nikalo. Aur har column mein 0 galat nahi hota: bachche 0 ho sakte hain."
     }
    ]
@@ -116,6 +119,9 @@
     {
      "example": "Roz ka chai kharch: 12, 14, 15, 16, 18, 20, 95\nQ1 = 14.5, Q3 = 19, IQR = 4.5\nneeche ki had = 14.5 - 6.75 = 7.75\nupar ki had = 19 + 6.75 = 25.75\n95 bahar hai, toh outlier.\n\nz se dekho: mean 27.14, std 30.04\n95 ka z = 67.86 / 30.04 = 2.26, yaani 3 se kam!\n95 ne khud mean aur std ko bada kar diya, isliye bach gaya."
     },
+    {
+     "film": "iqr-had"
+    },
     "Chhote data mein isliye IQR zyada bharosemand hai. Par had se bahar hona galti ka saboot nahi, sirf ishaara hai. Us din dost ki party thi toh 95 sach hai, usko rehne do. Typing ki galti hai toh theek karo. Faisla na ho paaye toh value ko had tak kaat sakte ho, isko capping kehte hain."
    ]
   },
@@ -129,6 +135,9 @@
   {
    "title": "Code mein, sahi kram ke saath",
    "blocks": [
+    {
+     "film": "table-dhona"
+    },
     {
      "code": "import pandas as pd\nfrom sklearn.compose import make_column_transformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import OneHotEncoder\n\ndf = pd.DataFrame({\n    \"shehar\": [\"Pune\", \"pune\", \"Delhi\", \"Delhi\", \"Jaipur\"],\n    \"size\": [\"800\", \"1200\", None, None, \"2000\"],\n})\ndf = df.drop_duplicates()                    # same row ek baar\ndf[\"shehar\"] = df[\"shehar\"].str.capitalize() # pune -> Pune\ndf[\"size\"] = pd.to_numeric(df[\"size\"])       # text -> number\n\nsafai = make_column_transformer(\n    (SimpleImputer(strategy=\"median\"), [\"size\"]),\n    (OneHotEncoder(handle_unknown=\"ignore\",\n                   sparse_output=False), [\"shehar\"]),\n)\nprint(safai.fit_transform(df))   # size, Delhi, Jaipur, Pune"
     },

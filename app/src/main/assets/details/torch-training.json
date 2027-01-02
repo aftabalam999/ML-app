@@ -14,6 +14,9 @@
       "`opt.step()`: weights mein ek chhota kadam."
      ]
     },
+    {
+     "film": "ek-chakkar"
+    },
     "`zero_grad()` andaze se pehle ho ya baad mein, dono chalta hai. Bas `backward()` se pehle hona chahiye, aur `step()` us ke baad."
    ]
   },
@@ -108,6 +111,9 @@
       ]
      }
     },
+    {
+     "film": "kab-rukein"
+    },
     "Train loss aakhir tak girta raha, par validation epoch 73 par sabse kam (0.288) tha aur phir badhne laga. Uske baad model lehar nahi, un 24 dots ki hilawat rat raha tha. Early stopping wahin ke aas-paas rok deti hai.",
     {
      "points": [
@@ -115,6 +121,9 @@
       "Dono zyada: underfitting. Model bada karo, zyada epochs do, ya lr badlo.",
       "Loss hilta hi nahi: lr, ya `step()` bhoolna, ya galat target. Ek chhota packet lo aur dekho ki model usko rat paata hai ya nahi. Na rat paaye toh code mein bug hai."
      ]
+    },
+    {
+     "film": "lehar-ya-ratna"
     }
    ]
   },

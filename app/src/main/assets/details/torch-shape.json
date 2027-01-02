@@ -24,6 +24,9 @@
      ]
     },
     {
+     "film": "tray-badlo"
+    },
+    {
      "example": "t = 1 2 3 4 5 6, shape (2, 3)\nreshape(3, 2): 1 2 / 3 4 / 5 6\nreshape(-1, 2): PyTorch 6 / 2 = 3 nikaalta hai, toh (3, 2)\nreshape(4, 2): 8 jagah, par 6 hi numbers. Error."
     },
     "Numbers ka order nahi badalta: PyTorch unhe row by row padhta hai aur usi order mein nayi tray bharta hai. `-1` tab kaam aata hai jab pata na ho ki packet mein kitni photos hain. Kitni bhi photos hon, `x.reshape(-1, 784)` unhe 784 ki rows bana dega."
@@ -59,6 +62,9 @@
    "blocks": [
     "Kai baar numbers ki tray nahi, unka matlab badalna hota hai. Maan lo photo (height, width, rang) mein hai aur PyTorch ko (rang, height, width) chahiye. Yahan `permute(2, 0, 1)` lagta hai: purana dimension 2 ab pehla hai, phir 0, phir 1. (32, 32, 3) se (3, 32, 32) mil jaata hai.",
     {
+     "film": "ulta-ya-tray"
+    },
+    {
      "example": "t = 1 2 3 / 4 5 6, shape (2, 3)\nt.T (transpose): 1 4 / 2 5 / 3 6\nt.reshape(3, 2): 1 2 / 3 4 / 5 6\nDono ki shape (3, 2) hai, par numbers alag jagah hain."
     },
     {
@@ -70,6 +76,9 @@
    "title": "Jodna: cat aur stack",
    "blocks": [
     "`cat` tensors ko ek maujood dimension par chipkata hai, aur `stack` naya dimension banakar unhe ek ke upar ek rakhta hai. Socho tumhare paas do mahine ki sales list hai. `cat` se ek lambi list banti hai, `stack` se do row ki table.",
+    {
+     "film": "cat-stack"
+    },
     {
      "table": {
       "headers": [

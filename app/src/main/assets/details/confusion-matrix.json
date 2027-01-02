@@ -86,6 +86,9 @@
     {
      "example": "200 logon ki jaanch, 40 sach mein beemar.\nModel ne 50 ko beemar bola, unmein 30 sahi nikle.\nTP = 30, FP = 20, FN = 40 - 30 = 10, TN = 200 - 60 = 140\naccuracy = 170 / 200 = 0.85\nprecision = 30 / 50 = 0.6\nrecall = 30 / 40 = 0.75\nspecificity = 140 / 160 = 0.875\nF1 = 2 x 0.6 x 0.75 / 1.35 = 0.67"
     },
+    {
+     "film": "chaar-khaane"
+    },
     "Accuracy 85% sun kar lagta hai sab theek hai. Par har 10 alarm mein 4 jhoothe hain, aur har 4 beemaron mein 1 chhoot gaya. Yeh baat sirf baaki naap batate hain."
    ]
   },
@@ -133,7 +136,10 @@
       ]
      }
     },
-    "Precision aur recall aksar ek doosre ko kheenchte hain. Had neeche laao toh zyada log beemar bole jaate hain: FN ghatte hain, par FP badhte hain. Had upar karo toh aam taur par ulta hota hai. Isliye naap pehle chuno, had baad mein."
+    "Precision aur recall aksar ek doosre ko kheenchte hain. Had neeche laao toh zyada log beemar bole jaate hain: FN ghatte hain, par FP badhte hain. Had upar karo toh aam taur par ulta hota hai. Isliye naap pehle chuno, had baad mein.",
+    {
+     "film": "had-ka-sauda"
+    }
    ]
   },
   {

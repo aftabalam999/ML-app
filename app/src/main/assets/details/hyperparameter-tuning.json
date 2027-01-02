@@ -64,6 +64,9 @@
     {
      "example": "Naye dot ke 5 sabse paas wale padosi, paas se door:\nhaan, na, haan, na, na\n\nK = 3: haan, na, haan -> 2 haan, 1 na -> jawab haan\nK = 5: 2 haan, 3 na -> jawab na\n\nData wahi, dot wahi, sirf K badla."
     },
+    {
+     "film": "k-badla"
+    },
     "Dono mein sahi kaunsa hai? Ek dot dekh kar nahi keh sakte. Isliye har K ko bahut saare aise dots par jaanchte hain jinka jawab hume pata hai, aur score milate hain."
    ]
   },
@@ -87,6 +90,9 @@
       "Us setting se poore training data par model dobara sikhao.",
       "Aakhir mein ek baar test par jaancho."
      ]
+    },
+    {
+     "film": "grid"
     }
    ]
   },
@@ -109,7 +115,10 @@
     {
      "example": "KNN: K ki 5 values, weights ki 2 values\n5 x 2 = 10 combination\n10 x 5 folds = 50 model, aur aakhir mein 1 aur\n\nBoosting: 10 learning rates, 20 tree counts, 10 depths\n10 x 20 x 10 = 2,000 combination\n2,000 x 5 = 10,000 model!\n\nRandom search, n_iter=30: 30 x 5 = 150 model"
     },
-    "Isi wajah se random search kaam aata hai. Ismein sabse achha combination milne ki guarantee nahi hai, sirf aazmaye hue mein se sabse achha milta hai. Par maan lo upar ke 5% combination sab kaafi achhe hain. 60 random koshish mein kam se kam ek unme se hone ka chance lagbhag 95% hai (1 - 0.95^60)."
+    "Isi wajah se random search kaam aata hai. Ismein sabse achha combination milne ki guarantee nahi hai, sirf aazmaye hue mein se sabse achha milta hai. Par maan lo upar ke 5% combination sab kaafi achhe hain. 60 random koshish mein kam se kam ek unme se hone ka chance lagbhag 95% hai (1 - 0.95^60).",
+    {
+     "film": "random"
+    }
    ]
   },
   {

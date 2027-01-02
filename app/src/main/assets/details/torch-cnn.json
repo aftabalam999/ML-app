@@ -54,6 +54,9 @@
     {
      "example": "Photo 5 x 5: pehli 2 rows mein sab 10, baaki 3 rows mein sab 200.\nFilter: [-1 -1 -1], [0 0 0], [1 1 1]\n\nKhidki rows 1 se 3 par: 3 x 200 - 3 x 10 = 570\nKhidki rows 2 se 4 par: 3 x 200 - 3 x 10 = 570\nKhidki rows 3 se 5 par: 3 x 200 - 3 x 200 = 0\n\nFeature map: do rows 570 ki, ek row 0 ki."
     },
+    {
+     "film": "khidki"
+    },
     "570 wali jagah par kinara hai. Jahan sab ek jaisa hai, wahan plus aur minus kat kar 0 ho jaate hain. Khade kinare wala filter isi photo par har jagah 0 dega, kyunki baayein se daayein kuch badalta hi nahi.",
     "Aise filter pehle log haath se banate the. CNN mein shuru mein random numbers hote hain, aur training unhe khud sudhaarti hai. Pehli layer aksar kinare seekh leti hai, aage ki layers unse aakaar aur phir poori cheez banati hain."
    ]
@@ -110,7 +113,10 @@
     {
      "example": "W = 28, K = 3, P = 0, S = 1: (28 - 3) / 1 + 1 = 26\nW = 28, K = 3, P = 1, S = 1: (28 - 3 + 2) / 1 + 1 = 28\nW = 5, K = 3, P = 0, S = 2: (5 - 3) / 2 + 1 = 2"
     },
-    "Size wahi rakhna ho toh stride 1 ke saath P = (K - 1) / 2 lo: 3 ke filter par 1, 5 ke filter par 2."
+    "Size wahi rakhna ho toh stride 1 ke saath P = (K - 1) / 2 lo: 3 ke filter par 1, 5 ke filter par 2.",
+    {
+     "film": "padding-stride"
+    }
    ]
   },
   {
@@ -118,6 +124,9 @@
    "blocks": [
     "Conv ke baad ReLU aata hai: minus number 0 ban jaata hai, plus waisa hi rehta hai. Iske bina kai conv layers milkar bhi ek hi seedhi layer jaisi hoti hain, tedhe pattern nahi pakad paati.",
     "Pooling map ko chhota karta hai. MaxPool 2 x 2 tukde ka sabse bada number rakhta hai, yaani \"pattern yahan mila tha\". AvgPool ausat leta hai. Dono mein seekhne wala koi weight nahi hota. 2 x 2 pool 75% numbers hata deta hai, aur cheez ek-do pixel khisak jaaye toh bhi nateeja lagbhag wahi rehta hai.",
+    {
+     "film": "pool"
+    },
     "Ant mein `Flatten` 64 x 7 x 7 ke dabbe ko 3136 numbers ki line banata hai, aur Linear layer usse har class ka score nikaalti hai."
    ]
   },

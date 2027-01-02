@@ -24,7 +24,8 @@ python3 "$root/tools/check_details.py"
 pids=
 for i in 1 2 3 4; do node "$root/tools/check_lessons.mjs" --part=$i/4 > "lessons-$i.log" 2>&1 & pids="$pids $!"; done
 node "$root/tools/check_bugs.mjs" > bugs.log 2>&1 & pids="$pids $!"
+node "$root/tools/check_fresh.mjs" > fresh.log 2>&1 & pids="$pids $!"
 bad=0
 for p in $pids; do wait "$p" || bad=1; done
-grep -h "pass\|PROBLEMS" -A20 lessons-*.log bugs.log | grep -v "^ok\|^--" || true
+grep -h "pass\|PROBLEMS" -A20 lessons-*.log bugs.log fresh.log | grep -v "^ok\|^--" || true
 [ $bad = 0 ] || { echo "Some lessons or bugs fail: see $home"; exit 1; }

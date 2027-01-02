@@ -30,6 +30,9 @@ import java.io.File
 
 private val FILES = File("src/main/assets/details").listFiles()!!.sortedBy { it.name }
 
+/** An explanation with its films. */
+internal fun read(file: File): Detail = Detail.parse(file.readText(), File("src/main/assets/films/${file.name}").takeIf { it.exists() }?.let { Film.parseAll(it.readText()) }.orEmpty())
+
 /** Draws every long explanation at the width of a small phone into app/build/screens/details, to look through. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -38,11 +41,11 @@ class DetailTest {
     @get:Rule val rule = createAndroidComposeRule<ComponentActivity>()
 
     @Test fun everyExplanationDraws() {
-        var detail by mutableStateOf(Detail.parse(FILES.first().readText()))
+        var detail by mutableStateOf(read(FILES.first()))
         rule.setContent { MlTheme { Column(Modifier.background(Ink.page).padding(16.dp), Arrangement.spacedBy(14.dp)) { detail.parts.forEachIndexed { i, part -> DetailPart(part, i + 1) } } } }
         FILES.forEach { file ->
             assertTrue("${file.name} belongs to a lesson", File("src/main/assets/lessons/${file.name}").exists())
-            val next = Detail.parse(file.readText())
+            val next = read(file)
             assertTrue(file.name, next.parts.size in 5..10 && next.parts.all { it.title.isNotBlank() && it.blocks.isNotEmpty() })
             rule.runOnUiThread { detail = next }
             rule.picture("details", file.nameWithoutExtension)

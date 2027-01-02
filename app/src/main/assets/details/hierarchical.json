@@ -66,6 +66,9 @@
     {
      "example": "Group P = {10, 12}, group Q = {20, 25}\nChaar jodiyan: 10, 15, 8, 13\n\nsingle = 8\ncomplete = 15\naverage = (10 + 15 + 8 + 13) / 4 = 11.5"
     },
+    {
+     "film": "linkage"
+    },
     "Ward wahi soch rakhta hai jo K-Means ki hai: squared doori ka jod kam se kam badhe. Isliye number wale data par log aksar usi se shuru karte hain, aur scikit-learn mein bhi wahi default hai. Ward sirf Euclidean doori ke saath chalta hai. Cosine jaisi doori chahiye toh average ya complete lo."
    ]
   },
@@ -76,6 +79,9 @@
     {
      "example": "Jod 1: 10 + 12 -> doori 2\nJod 2: 20 + 25 -> doori 5\nJod 3: {10, 12} + {20, 25} -> doori 11.5\nJod 4: {10, 12, 20, 25} + 40\n  = (30 + 28 + 20 + 15) / 4 = 23.25\n\n5 points, 4 jod."
     },
+    {
+     "film": "ped-banna"
+    },
     "Jod 3 se pehle {20, 25} aur 40 ki doori bhi dekhi gayi thi: (20 + 15) / 2 = 17.5. Woh 11.5 se zyada thi, isliye 40 ko rukna pada. Har kadam par sirf us waqt ki sabse chhoti doori jeet-ti hai."
    ]
   },
@@ -85,6 +91,9 @@
     "Is ped ki tasveer ko dendrogram kehte hain. Neeche har point hota hai, aur khadi taraf doori. Jahan do daaliyan milti hain, uski oonchai batati hai ki woh kitni door the. Neeche mile toh bahut milte-julte, upar mile toh alag.",
     {
      "example": "Upar wale daam ke ped ko kaato:\n\nOonchai 3 par: {10, 12}, {20}, {25}, {40} -> 4 group\nOonchai 8 par: {10, 12}, {20, 25}, {40} -> 3 group\nOonchai 15 par: {10, 12, 20, 25}, {40} -> 2 group"
+    },
+    {
+     "film": "ped-kaatna"
     },
     "Kahan kaatein? Ek aam tareeka yeh hai ki woh jagah dhoondo jahan do jod ke beech sabse lamba khaali faasla ho. Yahan 11.5 aur 23.25 ke beech sabse bada faasla hai, jo 2 group bolta hai. Yeh ishaara hai, kanoon nahi. Silhouette aur kaam ki zaroorat bhi dekho.",
     "Dhyaan do: neeche points kis order mein baithe hain, usse matlab mat nikaalo. Do points paas-paas likhe hon phir bhi door ho sakte hain. Sirf milne ki oonchai dekho."

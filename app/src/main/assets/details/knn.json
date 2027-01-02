@@ -21,6 +21,9 @@
      ]
     },
     {
+     "film": "padosi-vote"
+    },
+    {
      "example": "Regression: tumhare ghar jaise 3 ghar ka kiraya 8000, 9000 aur 10000 hai.\nAndaza = (8000 + 9000 + 10000) / 3 = 9000"
     },
     "`fit` ke waqt KNN kuch nahi seekhta, bas data rakh leta hai. Saari mehnat `predict` ke waqt hoti hai, isliye isko lazy learner kehte hain. Exam se pehle kuch na padho aur har question par poori kitaab palto, kuch waisa hi."
@@ -68,6 +71,9 @@
        "us feature ka aam failaav"
       ]
      ]
+    },
+    {
+     "film": "scaling-palte"
     },
     {
      "example": "Naya phal: 155 gram, khurdurapan 6. K = 3.\nBina scaling: santra (5.83), seb (6.4), seb (6.4). Jawab seb\nScaling ke baad: santra (1.13), santra (1.13), seb (1.39). Jawab santra\nPhal wahi, K wahi, bas naap badla aur jawab palat gaya."

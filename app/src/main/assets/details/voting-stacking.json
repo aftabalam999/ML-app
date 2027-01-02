@@ -38,6 +38,9 @@
     {
      "example": "Chance: line 0.90, padosi 0.40, ped 0.45\n\nSoft: (0.90 + 0.40 + 0.45) / 3 = 0.58 -> haan\nHard mein jawab nahi tha!\n\nWazan 2, 1, 1:\n(2*0.90 + 0.40 + 0.45) / 4 = 0.66 -> haan"
     },
+    {
+     "film": "hard-soft"
+    },
     "Soft tabhi achha hai jab models ke chance bharose ke hon. Bina rok wala ped har baar 0 ya 1 hi bolta hai, yaani galat hote hue bhi 100% pakka. Woh average ko bigaad deta hai. Jo model `predict_proba` nahi deta, jaise `LinearSVC`, usse soft vote mein seedha nahi daal sakte. Wazan haath se mat socho, cross-validation se aazmao."
    ]
   },
@@ -58,6 +61,9 @@
     },
     {
      "example": "1200 rows: 200 test ke liye alag, 1000 train.\n5 fold, har fold 200 rows.\nHar baari 800 par seekho, 200 par andaza.\n200 * 5 = 1000 andaze har model se.\n\n3 base models -> meta table 1000 x 3"
+    },
+    {
+     "film": "chhoota-hissa"
     }
    ]
   },
@@ -75,7 +81,10 @@
    "title": "Dhokhe wala tareeka chala kar dekha",
    "blocks": [
     "Humne isi data par bina rok wala ped liya aur meta model ko train data ke hi andaze diye. Ped train par 1.0 sahi tha, toh meta model ne usko sabse zyada wazan 5.21 diya. Test par score 0.778 aaya, theek utna jitna akele us ped ka tha.",
-    "Phir wahi models out-of-fold tareeke se jode. Ped ka wazan 0.47 reh gaya aur test score 0.841 ho gaya. Data wahi, models wahi, farq sirf itna ki sarpanch ko sachchi copy dikhi. `StackingClassifier` yeh kaam khud karta hai, isliye usi ko lagao."
+    "Phir wahi models out-of-fold tareeke se jode. Ped ka wazan 0.47 reh gaya aur test score 0.841 ho gaya. Data wahi, models wahi, farq sirf itna ki sarpanch ko sachchi copy dikhi. `StackingClassifier` yeh kaam khud karta hai, isliye usi ko lagao.",
+    {
+     "film": "rattu-ped"
+    }
    ]
   },
   {

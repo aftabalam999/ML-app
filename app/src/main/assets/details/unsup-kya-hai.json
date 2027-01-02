@@ -45,6 +45,9 @@
      }
     },
     "Code mein bhi farq dikhta hai. Supervised mein `model.fit(X, y)` likhte hain, unsupervised mein `model.fit(X)`. Seekhna yahan bhi hota hai, bas koi yeh nahi batata ki jawab sahi tha ya galat. Model ek andar ka target lekar chalta hai, jaise K-Means ka target hai ki har point apne group ke centre ke paas ho.",
+    {
+     "film": "label-nahi"
+    },
     "Kabhi dono saath lagte hain. Jaise pehle unsupervised se 64 columns ko 20 banao, phir unhi 20 par supervised model chalao."
    ]
   },
@@ -61,6 +64,9 @@
     },
     {
      "example": "Clustering: 18 grahak -> 3 group (isi lesson mein)\nDimension: ek photo ke 64 pixel -> 2 number, taaki graph bana sakein\nAjeeb: roz 500 se 5000 rupaye bhejne wale account se achanak 15 lakh\n\nRishta: 100 bill, chai 40 mein, biscuit 30 mein, dono 20 mein\nChai wale bills mein biscuit = 20/40 = 50%\nSab bills mein biscuit = 30/100 = 30%\n50 / 30 = 1.67, yaani chai ke saath biscuit ka chance 1.67 guna"
+    },
+    {
+     "film": "chai-biscuit"
     },
     "Har kaam ke apne algorithm hain aur is track mein sab aage aayenge. Pehle yeh socho ki tumhara sawaal kaun sa hai, phir algorithm chuno."
    ]
@@ -101,7 +107,10 @@
       "Kaam ka hai ya nahi: dukaandaar ko dikhao. Agar har group ke liye alag offer soch paaye, toh groups kaam ke hain."
      ]
     },
-    "Ek baat yaad rakho: K-Means ko bilkul bikhra hua data doge, tab bhi woh 3 group bana dega. Group ban jaana is baat ka proof nahi ki asli mein group the."
+    "Ek baat yaad rakho: K-Means ko bilkul bikhra hua data doge, tab bhi woh 3 group bana dega. Group ban jaana is baat ka proof nahi ki asli mein group the.",
+    {
+     "film": "bikhra"
+    }
    ]
   },
   {

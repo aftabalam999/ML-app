@@ -37,6 +37,9 @@
      ]
     },
     {
+     "film": "ek-neuron"
+    },
+    {
      "example": "Padhai 4 ghante, mobile 1.5 ghante. Weights 0.8 aur -0.6, bias -1.\nz = 4 x 0.8 + 1.5 x (-0.6) - 1\nz = 3.2 - 0.9 - 1 = 1.3\nsigmoid(1.3) = 0.786, yaani pass hone ka chance lagbhag 79%.\n\nAb padhai 1 aur mobile 5 ghante: z = 0.8 - 3 - 1 = -3.2, sigmoid = 0.039. Chance sirf 4%."
     },
     "Yahan mobile ka weight minus hai, isliye mobile badhne par total ghatta hai. Gaur karo ki sigmoid wala akela neuron wahi logistic regression hai jo tum pehle padh chuke ho. Naya kaam tab shuru hota hai jab kai neurons milte hain."
@@ -84,6 +87,9 @@
     {
      "example": "h1 = ReLU(x1 - x2), h2 = ReLU(x2 - x1), jawab = h1 + h2\n(1, 1): 0 + 0 = 0\n(1, -1): 2 + 0 = 2\n(-1, 1): 0 + 2 = 2\n(-1, -1): 0 + 0 = 0\n1 se upar ko group 1 maano, toh charon kone sahi."
     },
+    {
+     "film": "char-kone"
+    },
     "Har hidden neuron ne apni ek line kheenchi, aur output ne dono ko jod diya. Koi ek line yeh kaam nahi kar sakti thi. Agar ReLU hata do toh h1 + h2 hamesha 0 aayega, isliye activation ke bina poora network phir ek seedhi line jaisa reh jaata hai."
    ]
   },
@@ -99,6 +105,9 @@
       "Optimizer har weight ko thoda sa us taraf badalta hai jahan galti kam ho. Yeh wahi gradient descent hai.",
       "Yahi chakkar baar-baar chalta hai. Poora data ek baar dekh lena ek epoch hai."
      ]
+    },
+    {
+     "film": "naksha-badla"
     },
     "Is lesson ke 8 neurons wale network ka loss 0.696 se shuru hokar 0.158 tak aaya, aur isme 1559 epochs lage. Neurons ki ginti, layers aur learning rate network khud nahi seekhta. Unhe tum chunte ho, isliye unhe hyperparameters kehte hain."
    ]

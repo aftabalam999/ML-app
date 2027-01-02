@@ -15,6 +15,9 @@
     {
      "example": "10 students hain, 10 baar parchi nikaalo.\nKisi ek student ka ek baar mein na aana = 9/10\nDason baar na aana = 0.9^10 = 0.35\n\nYaani har ped se lagbhag 35% students chhoot jaate hain.\nBade data mein yeh hissa 37% ke paas rehta hai."
     },
+    {
+     "film": "parchi"
+    },
     "Jo rows kisi ped ne nahi dekhi, unhe out-of-bag (OOB) kehte hain. Us ped ke liye woh muft ka test data hain. Har row par sirf un pedon se poochho jinhone woh row nahi dekhi, toh bina alag validation set ke score ka andaza mil jaata hai."
    ]
   },
@@ -38,6 +41,9 @@
    "title": "Vote se fayda kitna: hisaab",
    "blocks": [
     "Maano har ped 70% baar sahi hai, aur sabki galtiyan ek doosre se bilkul alag hain. Tab zyada pedon ka vote kitni baar sahi hoga?",
+    {
+     "film": "vote-bachaye"
+    },
     {
      "table": {
       "headers": [

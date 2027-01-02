@@ -32,6 +32,9 @@
      ]
     },
     {
+     "film": "linear-andar"
+    },
+    {
      "example": "nn.Linear(3, 2), input x = (2, 4, 1)\nNeuron 1: weights 1, 0.5, -2 aur bias 0.5\n2 x 1 + 4 x 0.5 + 1 x (-2) + 0.5 = 2.5\nNeuron 2: weights 0, -1, 3 aur bias 1\n2 x 0 + 4 x (-1) + 1 x 3 + 1 = 0\nBahar: (2.5, 0)\nParameters: 3 x 2 + 2 = 8"
     },
     "Shuru mein yeh weights chhote random numbers hote hain, jo PyTorch khud bharta hai. Bias na chahiye ho toh `bias=False` likho, jaise tab jab agli layer BatchNorm ho, kyunki uske paas apna bias hota hai."
@@ -97,6 +100,9 @@
    "blocks": [
     "Kuch layers seekhte waqt alag chalti hain aur jaanch ke waqt alag. `nn.Dropout(0.5)` training mein har baar lagbhag aadhe numbers ko 0 kar deta hai aur bache hue ko 2 se guna karta hai. Isse network kisi ek neuron ke bharose nahi rehta aur ratna kam hota hai. Jaanch mein dropout kuch nahi karta.",
     {
+     "film": "dropout"
+    },
+    {
      "example": "8 baar 1 ko Dropout(0.5) se guzaara:\nmodel.train(): 2 0 0 0 2 2 2 2\nmodel.eval(): 1 1 1 1 1 1 1 1"
     },
     "Freeze karna alag baat hai. `p.requires_grad = False` se weight badalna band hota hai. `eval()` weights ko jamata nahi, sirf Dropout aur BatchNorm ka tareeka badalta hai. Gradient ka hisaab band karna ho toh `torch.no_grad()` chahiye."
@@ -107,6 +113,9 @@
    "blocks": [
     {
      "mistake": "Layers ko normal Python list mein rakhna: `self.layers = [nn.Linear(4, 4), nn.Linear(4, 4)]`. nn.Module list ke andar nahi dekhta, isliye `parameters()` mein 0 numbers milte hain aur layers kabhi nahi seekhti. `nn.ModuleList([...])` likho, tab poore 40 milenge."
+    },
+    {
+     "film": "list-mein-chhupi"
     },
     {
      "points": [

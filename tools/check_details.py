@@ -11,7 +11,7 @@ from pathlib import Path
 
 assets = Path(__file__).parent.parent / "app/src/main/assets"
 slugs = sys.argv[1:] or sorted(p.stem for p in (assets / "details").glob("*.json"))
-KINDS = {"formula", "example", "steps", "points", "code", "table", "mistake", "asked"}
+KINDS = {"film", "formula", "example", "steps", "points", "code", "table", "mistake", "asked"}
 problems, total = [], 0
 
 
@@ -30,7 +30,9 @@ for slug in slugs:
         continue
     if not 5 <= len(parts) <= 10:
         bad(f"{len(parts)} parts, not 5 to 10")
-    seen, count = set(), 0
+    seen, count, named = set(), 0, []
+    films = assets / f"films/{slug}.json"
+    films = json.loads(films.read_text()) if films.exists() else {}
     for p in parts:
         if not p.get("title") or not p.get("blocks"):
             bad("a part without a title or blocks")
@@ -55,6 +57,9 @@ for slug in slugs:
                 continue
             kind = kind[0]
             seen.add(kind)
+            if kind == "film":  # tools/make_films.py makes and checks them
+                named.append(b[kind])
+                continue
             if kind == "code":
                 try:
                     ast.parse(b[kind])
@@ -66,9 +71,11 @@ for slug in slugs:
                 bad(f"{p['title']}: needs pairs")
             if kind == "table" and (len(b[kind]["headers"]) > 4 or any(len(r) != len(b[kind]["headers"]) for r in b[kind]["rows"])):
                 bad(f"{p['title']}: a table has at most 4 columns, and rows as long as its head")
-    for need in ("words", "example", "mistake", "asked"):
+    for need in ("words", "film", "example", "mistake", "asked"):
         if need not in seen:
             bad(f"no {need}")
+    if sorted(named) != sorted(films):
+        bad(f"names the films {sorted(named)}, but assets/films has {sorted(films)}")
     if not 600 <= count <= 1600:
         bad(f"{count} words, not 600 to 1600")
     total += count

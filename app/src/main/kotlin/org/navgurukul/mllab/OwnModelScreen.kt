@@ -177,6 +177,8 @@ private fun Teach(own: OwnModels, project: Project, onQuiz: () -> Unit) {
     // 0 for none; else how many digits were found in a number that did not fit.
     var problem by remember { mutableStateOf(false) }
     var found by remember { mutableIntStateOf(0) }
+    // The model keeps a drawing only once. Without a word about it the count would seem stuck.
+    var same by remember { mutableStateOf(false) }
     // Stays the same until it is taught, however often the screen is drawn again.
     val turn = remember(project.examples.size, project.upTo) { project.next() }
     val asked = chosen?.takeIf { it in project.labels && !project.byDigit } ?: turn
@@ -194,7 +196,8 @@ private fun Teach(own: OwnModels, project: Project, onQuiz: () -> Unit) {
         Text(if (project.upTo > 0) "$asked likho" else "Banao: $asked", style = MaterialTheme.typography.headlineSmall)
         if (project.examples.isEmpty()) Text("Jaise roz banate ho waise hi banao. Model tumhari hi likhai seekhega.", style = MaterialTheme.typography.bodyLarge)
         if (project.byDigit && asked.length > 1) Text("Ank alag-alag likho, beech mein thodi jagah chhodo.", color = Ink.soft, style = MaterialTheme.typography.bodyMedium)
-        DrawPad(strokes, wide = project.byDigit) { problem = false; strokes += it }
+        DrawPad(strokes, wide = project.byDigit) { problem = false; same = false; strokes += it }
+        if (same) Text("Bilkul aisi drawing model ke paas pehle se hai. Thoda alag banao, tabhi woh kuch naya seekhega.", color = Ink.miss, style = MaterialTheme.typography.bodyLarge)
         if (problem) Text(when {
             !project.byDigit || asked.length == 1 -> "Bahut chhota hai. Thoda bada banao."
             found > asked.length -> "Ek ank ke tukde door-door lage. Har ank ko jod kar likho."
@@ -204,7 +207,8 @@ private fun Teach(own: OwnModels, project: Project, onQuiz: () -> Unit) {
             val examples = project.examplesOf(asked, strokes)
             problem = examples == null
             found = splitDigits(strokes).size
-            if (examples != null) {
+            same = examples != null && project.examples.containsAll(examples)
+            if (examples != null && !same) {
                 own.teach(project.id, examples)
                 // Once the chosen one has enough, the others get their turn again.
                 if (project.count(asked) + 1 == project.goal) chosen = null

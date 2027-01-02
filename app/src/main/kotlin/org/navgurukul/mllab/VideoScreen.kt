@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ActivityInfo
+import android.content.res.Configuration
 import android.media.AudioManager
 import android.net.Uri
 import android.view.accessibility.AccessibilityManager
@@ -47,6 +48,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -114,11 +116,14 @@ fun VideoScreen(vm: LessonViewModel) {
         touched++
         if (ready) player?.seekTo(to)
     }
+    val upright = LocalConfiguration.current.orientation == Configuration.ORIENTATION_PORTRAIT
     BackHandler { vm.closeVideo() }
     DisposableEffect(activity) {
+        // Asked only once: after the turn this screen is made anew, and then the request is already there.
+        if (activity != null && activity.requestedOrientation == ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED) vm.uprightBefore = upright
         activity?.sideways(true)
         // When the phone turns, Android makes this screen anew: the picture stays sideways unless the learner closed it.
-        onDispose { if (vm.watching == null) activity?.sideways(false) }
+        onDispose { if (vm.watching == null) activity?.sideways(false, vm.uprightBefore) }
     }
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { if (activity?.isChangingConfigurations != true) play(false) }
     // Headphones pulled out: stop, or the phone's speaker would go on aloud.
@@ -181,8 +186,29 @@ fun VideoScreen(vm: LessonViewModel) {
     }
 }
 
-private fun Activity.sideways(on: Boolean) {
-    requestedOrientation = if (on) ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+/**
+ * After a video, lets the phone turn freely again. "Any direction" alone is not enough: a phone lying flat does not know which
+ * way is up and stays sideways. So the app first asks for upright, and lets go once it has turned.
+ */
+@Composable
+fun FreeToTurn(vm: LessonViewModel) {
+    val activity = LocalActivity.current ?: return
+    val upright = LocalConfiguration.current.orientation == Configuration.ORIENTATION_PORTRAIT
+    LaunchedEffect(vm.watching == null, upright) {
+        if (vm.watching != null || activity.requestedOrientation == ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED) return@LaunchedEffect
+        // Still sideways without a video: Android closed the app during one, and kept the request.
+        if (activity.requestedOrientation == ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE) activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+        delay(if (upright) 1_000 else 3_000) // a large screen may never turn: let go all the same
+        activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+    }
+}
+
+private fun Activity.sideways(on: Boolean, upright: Boolean = false) {
+    requestedOrientation = when {
+        on -> ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+        upright -> ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+        else -> ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+    }
     WindowCompat.getInsetsController(window, window.decorView).run {
         systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
         if (on) hide(WindowInsetsCompat.Type.systemBars()) else show(WindowInsetsCompat.Type.systemBars())

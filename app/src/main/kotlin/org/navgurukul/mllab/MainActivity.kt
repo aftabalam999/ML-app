@@ -21,6 +21,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             MlTheme {
                 BackHandler(!vm.atRoot) { vm.back() }
+                FreeToTurn(vm)
                 // A lesson list keeps its place while a lesson is open. Home does not: it opens at the streak.
                 val places = rememberSaveableStateHolder()
                 // In place of the lesson, not over it: the lesson must not be read out or tapped behind the video.

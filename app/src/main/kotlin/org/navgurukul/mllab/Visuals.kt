@@ -45,7 +45,6 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.drawText
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
@@ -156,12 +155,12 @@ fun BoxesView(f: Figure.Boxes) = Column(Modifier.fillMaxWidth(), Arrangement.spa
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             if (row.name.isNotEmpty()) Row(Modifier.clip(RoundedCornerShape(10.dp)).background(color).padding(horizontal = 10.dp, vertical = 4.dp), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) {
                 Picture("label", Color.White, 16.dp)
-                Text(row.name, color = Color.White, style = MaterialTheme.typography.labelLarge.copy(fontFamily = FontFamily.Monospace))
+                Text(row.name, color = Color.White, style = MaterialTheme.typography.labelLarge.copy(fontFamily = CodeFont))
             }
             Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(5.dp)) {
                 row.cells.forEachIndexed { i, cell ->
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        row.tops.getOrNull(i)?.let { Text(it, color = Ink.soft, style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace)) }
+                        row.tops.getOrNull(i)?.let { Text(it, color = Ink.soft, style = MaterialTheme.typography.bodyMedium.copy(fontFamily = CodeFont)) }
                         val on = i == row.mark
                         Box(
                             Modifier.heightIn(min = 48.dp).widthIn(min = 46.dp).clip(RoundedCornerShape(12.dp)).background(if (on) Ink.goodSoft else back)

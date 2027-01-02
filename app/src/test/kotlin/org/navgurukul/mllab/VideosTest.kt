@@ -69,6 +69,9 @@ class VideosTest {
         assertNotNull(new.file(new["a"]!!))
     }
 
+    private fun downloaded(v: Videos.Video) =
+        File(rule.activity.noBackupFilesDir, "videos/${v.slug}/codelab/${v.sha256.take(12)}/${v.slug}.mp4").run { parentFile!!.mkdirs(); java.io.RandomAccessFile(this, "rw").use { it.setLength(v.size) } }
+
     @Test fun fromTheLessonToTheVideoAndBack() {
         val vm = ViewModelProvider(rule.activity)[LessonViewModel::class.java]
         val lesson = vm.catalog.lessons.first { it.slug == "knn" }
@@ -83,7 +86,7 @@ class VideosTest {
         assertFalse(vm.videoHere)
         // A file of the right size in its place stands for a finished download.
         val v = vm.video!!
-        File(rule.activity.noBackupFilesDir, "videos/knn/codelab/${v.sha256.take(12)}/knn.mp4").run { parentFile!!.mkdirs(); java.io.RandomAccessFile(this, "rw").use { it.setLength(v.size) } }
+        downloaded(v)
         rule.runOnUiThread { vm.open(lesson); vm.moveTo("DETAIL") }
         rule.picture("video", "ready")
         rule.onNodeWithText("Video dekho").performScrollTo().performClick()
@@ -100,10 +103,32 @@ class VideosTest {
         rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
         rule.onNodeWithText("Ella se samjho").assertIsDisplayed()
         assertEquals("back closes the video, not the lesson", Screen.LessonOpen, vm.screen)
-        assertEquals(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED, rule.activity.requestedOrientation)
+        assertEquals("a phone lying flat is turned back upright", ActivityInfo.SCREEN_ORIENTATION_PORTRAIT, rule.activity.requestedOrientation)
+        rule.mainClock.advanceTimeBy(1_500)
+        rule.waitForIdle()
+        assertEquals("and may then turn freely", ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED, rule.activity.requestedOrientation)
         rule.onNodeWithText("Phone se hatao (${mb(v.size)} MB)").performScrollTo().performClick()
         rule.onNodeWithText("Video download karo (${mb(v.size)} MB)").assertIsDisplayed()
         rule.runOnUiThread { vm.open(vm.catalog.lessons.first { it.slug == "rl-kya-hai" }) }
         assertNull("a lesson without an explanation has none", vm.video)
+    }
+
+    @Test @Config(qualifiers = "w640dp-h360dp-land-xhdpi")
+    fun aPhoneHeldSidewaysStaysSideways() {
+        val vm = ViewModelProvider(rule.activity)[LessonViewModel::class.java]
+        if (!BuildConfig.INTERNET) return // that version opens videos in the browser
+        rule.runOnUiThread { vm.skipPath(); vm.open(vm.catalog.lessons.first { it.slug == "knn" }) }
+        downloaded(vm.video!!)
+        rule.runOnUiThread { vm.watch() }
+        rule.waitForIdle()
+        assertEquals(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE, rule.activity.requestedOrientation)
+        rule.runOnUiThread { vm.closeVideo() }
+        rule.waitForIdle()
+        assertEquals(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED, rule.activity.requestedOrientation)
+    }
+
+    @Test fun codeLettersAreAllEquallyWide() {
+        val paint = android.graphics.Paint().apply { textSize = 40f; typeface = androidx.core.content.res.ResourcesCompat.getFont(rule.activity, R.font.droid_sans_mono) }
+        assertEquals(1, "iW0O.=_ ".map { paint.measureText(it.toString()) }.toSet().size)
     }
 }

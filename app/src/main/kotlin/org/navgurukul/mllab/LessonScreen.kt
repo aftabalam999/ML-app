@@ -53,7 +53,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -212,7 +211,7 @@ fun Help(vm: LessonViewModel) {
 /** Shows what is between backticks as code. */
 internal fun withCode(text: String) = buildAnnotatedString {
     text.split('`').forEachIndexed { i, part ->
-        if (i % 2 == 0) append(part) else withStyle(SpanStyle(Ink.brandDeep, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold)) { append(part) }
+        if (i % 2 == 0) append(part) else withStyle(SpanStyle(Ink.brandDeep, fontFamily = CodeFont, fontWeight = FontWeight.Bold)) { append(part) }
     }
 }
 

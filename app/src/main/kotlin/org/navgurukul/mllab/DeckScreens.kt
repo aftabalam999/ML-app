@@ -44,7 +44,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 
 private fun colorOf(deck: Deck) = if (deck.id == "errors") Ink.miss else Ink.violet
@@ -136,7 +135,7 @@ private fun CardRow(vm: LessonViewModel, card: DeckCard, color: Color, open: Boo
             }
             card.code?.let {
                 Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Ink.code).horizontalScroll(rememberScrollState()).padding(12.dp)) {
-                    Text(it, color = Ink.codeText, style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace), softWrap = false)
+                    Text(it, color = Ink.codeText, style = MaterialTheme.typography.bodyMedium.copy(fontFamily = CodeFont), softWrap = false)
                 }
             }
             card.lesson?.let { lesson -> SideButton("Lesson: ${lesson.title}") { vm.open(lesson) } }

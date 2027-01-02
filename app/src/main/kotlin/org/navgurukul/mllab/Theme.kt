@@ -52,6 +52,8 @@ object Ink {
 
 @OptIn(ExperimentalTextApi::class)
 private fun baloo(weight: Int) = Font(R.font.baloo2, FontWeight(weight), variationSettings = FontVariation.Settings(FontVariation.weight(weight)))
+/** Our own, because some phones (OnePlus) show their normal font for FontFamily.Monospace, and code then loses its columns. */
+val CodeFont = FontFamily(Font(R.font.droid_sans_mono))
 val Baloo = FontFamily(baloo(500), baloo(700), baloo(800))
 
 private val colors = lightColorScheme(
@@ -67,7 +69,7 @@ private val type = Typography().run {
         headlineLarge = title(34), headlineSmall = title(26), titleLarge = title(22), titleMedium = title(18),
         labelLarge = labelLarge.copy(fontFamily = Baloo, fontWeight = FontWeight.Bold, fontSize = 16.sp),
         // Small capitals above a title, as on a label.
-        labelSmall = labelSmall.copy(fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 11.sp, letterSpacing = 1.2.sp),
+        labelSmall = labelSmall.copy(fontFamily = CodeFont, fontWeight = FontWeight.Bold, fontSize = 11.sp, letterSpacing = 1.2.sp),
         bodyLarge = bodyLarge.copy(fontSize = 16.sp, lineHeight = 25.sp, letterSpacing = 0.sp),
         bodyMedium = bodyMedium.copy(fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.sp),
     )

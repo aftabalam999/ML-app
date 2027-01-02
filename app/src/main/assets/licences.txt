@@ -6,6 +6,7 @@ NumPy, pandas, SciPy, scikit-learn, joblib, threadpoolctl: BSD 3-Clause License.
 python-dateutil: Apache License 2.0 and BSD 3-Clause License. pytz, six: MIT License. Sources: https://github.com/dateutil/dateutil, https://github.com/stub42/pytz, https://github.com/benjaminp/six
 AndroidX, Jetpack Compose, Material icons, Kotlin: Apache License 2.0. https://www.apache.org/licenses/LICENSE-2.0
 Baloo 2 font: SIL Open Font License 1.1. https://openfontlicense.org
+Droid Sans Mono Slashed font: copyright 2007 Google, slashed zero 2009 cosmix.org. Apache License 2.0. https://www.apache.org/licenses/LICENSE-2.0
 
 Data in the projects, under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). We renamed columns, rounded numbers and put days and months together. The sources do not endorse this app.
 Weather of Mumbai and 30 cities: Weather data by Open-Meteo.com, https://open-meteo.com/ (Historical Weather API; contains modified Copernicus Climate Change Service information).

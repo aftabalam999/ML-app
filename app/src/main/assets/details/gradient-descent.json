@@ -60,6 +60,9 @@
     {
      "example": "Step 1: saare andaze 0 hain, toh miss = -32, -41, -48, -62, -69, -81\nMSE = 3362.5\ndb = 2 * (-333 / 6) = -111\ndw = 2 * (-1337 / 6) = -445.67\nw = 0 + 0.02 * 445.67 = 8.91\nb = 0 + 0.02 * 111 = 2.22\n\nStep 2: ab MSE 492.1 hai\ndw = -159.76, db = -44.17\nw = 8.91 + 3.20 = 12.11\nb = 2.22 + 0.88 = 3.10\nAb MSE 118.0"
     },
+    {
+     "film": "line-chale"
+    },
     "Rate dono baar 0.02 hi tha, phir bhi w pehle 8.91 badha aur phir sirf 3.20. Ghaati ke neeche dhalaan halki hoti jaati hai, toh gradient chhota hota hai aur kadam apne aap chhote ho jaate hain. Dhyan do ki `dw` aur `db` dono purane w aur b se nikaalne hain, phir dono ko ek saath badalna hai.",
     "Aakhri jawab w = 9.8 aur b = 21.2 hai, jahan MSE 2.13 hai. w shuru mein 12 ke paar chala gaya tha, kyunki b abhi bahut chhota tha. b dheere-dheere badhta hai aur w wapas aata hai."
    ]
@@ -93,6 +96,9 @@
       ]
      }
     },
+    {
+     "film": "teen-rate"
+    },
     "Is data par rate 0.0626 se upar jaate hi error badhne lagta hai. Yeh seema har data ki alag hoti hai, isliye koi ek jaadui number nahi hai. Aam tareeka hai 0.1, 0.01, 0.001 try karna aur error ka graph dekhna.",
     "Kab rukna hai? Ya toh steps ki ginti pehle se tay karo, ya tab ruk jao jab error ka girna na ke barabar ho. Is rukne ko convergence kehte hain: aur kadam lene se ab kuch khaas nahi badal raha."
    ]
@@ -101,6 +107,9 @@
    "title": "Scaling se raasta chhota",
    "blocks": [
     "Ek feature 1 se 5 tak ho aur doosra 500 se 2500 tak, toh ghaati gol katori nahi rehti, lambi patli khaai ban jaati hai. Ek taraf dhalaan bahut tez hai aur doosri taraf bahut halki. Tez taraf ke darr se rate chhota rakhna padta hai, aur halki taraf ka safar lamba ho jaata hai.",
+    {
+     "film": "ghaati"
+    },
     {
      "example": "Yahi data, x ko scale kiye bina, rate 0.02:\n50 steps ke baad MSE 31.88\n\nx ko scale karke (average 0, std 1), rate 0.1:\n30 steps ke baad MSE 2.14\nSabse kam mumkin MSE 2.13 hai."
     },

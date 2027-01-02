@@ -20,7 +20,7 @@
       ],
       [
        "i",
-       "sin-cos ka kaunsa jodha"
+       "sin-cos ka kaunsa joda"
       ],
       [
        "d",
@@ -31,7 +31,10 @@
     {
      "example": "d = 4:\njagah 0: [0, 1, 0, 1]\njagah 1: [0.84, 0.54, 0.01, 1.00]\njagah 2: [0.91, -0.42, 0.02, 1.00]"
     },
-    "Ghadi ki tarah socho: pehla jodha second ki sui jaisa tez ghoomta hai, aakhri jodha ghante ki sui jaisa dheere. Milkar har jagah ka alag nishaan banta hai. Kai naye models yeh nishaan seekhte hain, ya doosra tareeka lagate hain, par zaroorat wahi hai."
+    "Ghadi ki tarah socho: pehla joda second ki sui jaisa tez ghoomta hai, aakhri joda ghante ki sui jaisa dheere. Milkar har jagah ka alag nishaan banta hai. Kai naye models yeh nishaan seekhte hain, ya doosra tareeka lagate hain, par zaroorat wahi hai.",
+    {
+     "film": "ghadi"
+    }
    ]
   },
   {
@@ -85,6 +88,9 @@
     },
     "Attention mein shabd aapas mein baat karte hain. FFN mein har shabd alag guzarta hai, par weights sabke liye wahi. Class mein pehle group discussion, phir sab apni copy mein likhte hain: kuch waisa hi.",
     {
+     "film": "block"
+    },
+    {
      "example": "Ek encoder block ke parameters (512, 8 heads, 2048):\nAttention: 4 x (512 x 512 + 512) = 10,50,624\nFFN: (512 x 2048 + 2048) + (2048 x 512 + 512) = 20,99,712\n2 LayerNorm: 2 x 1024 = 2,048\nKul: 31,52,384\n\nYaani lagbhag 67% weights FFN mein hain, attention mein nahi."
     }
    ]
@@ -96,6 +102,9 @@
     "Ilaaj: softmax se PEHLE aage wale shabdon ke score ko minus infinity bana do. e ki power minus infinity 0 hoti hai, toh unka dhyaan 0 aur row ka jod phir bhi 1.",
     {
      "example": "\"chai\" ke score (√2 ke baad): -0.71, 0, -0.71\nMask ke baad: -0.71, 0, -inf\nDhyaan: 0.33, 0.67, 0"
+    },
+    {
+     "film": "mask"
     },
     "Doosra hissa cross-attention hai. Yahan Query decoder se aati hai, Key aur Value encoder ke nateeje se. Yaani likhne wala poochhta hai: asli line mein mere kaam ka kaunsa shabd hai? Yahan future mask nahi lagta, kyunki andar wali line poori pata hai. Table chaukor hona zaroori nahi: 3 naye shabd aur 4 purane, toh 3 x 4. Teesra hissa FFN hai.",
     {

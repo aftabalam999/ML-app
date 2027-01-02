@@ -18,7 +18,10 @@
       "Ek door ka example line ko kheench leta hai. Is data mein 40 ghante padhne wala ek pass student jodo, toh line ka 0.5 wala point 5.5 ghante se khisak kar 6.7 par chala jaata hai."
      ]
     },
-    "Doosri dikkat ajeeb hai, kyunki 40 ghante wale ka pass hona koi nayi baat nahi thi. Phir bhi 6 ghante ke aas-paas walon ka faisla bigad gaya. Logistic regression par yahi student jodo toh uski had 5.5 par hi rehti hai."
+    "Doosri dikkat ajeeb hai, kyunki 40 ghante wale ka pass hona koi nayi baat nahi thi. Phir bhi 6 ghante ke aas-paas walon ka faisla bigad gaya. Logistic regression par yahi student jodo toh uski had 5.5 par hi rehti hai.",
+    {
+     "film": "line-se-s"
+    }
    ]
   },
   {
@@ -49,6 +52,9 @@
        "group 1 hone ka chance, hamesha 0 aur 1 ke beech"
       ]
      ]
+    },
+    {
+     "film": "sigmoid-dabaye"
     },
     {
      "table": {
@@ -124,6 +130,9 @@
      "example": "Asli jawab 1, model ne 0.9 bola: loss 0.105\nAsli jawab 1, model ne 0.5 bola: loss 0.693\nAsli jawab 1, model ne 0.01 bola: loss 4.605\nTeen students: asli 1, 0, 1. Model: 0.8, 0.3, 0.6\nLoss: 0.223, 0.357, 0.511. Average = 0.364"
     },
     "Pakke bharose se galat bolne ki saza sabse badi hai. Seekhna matlab w aur b ko gradient descent jaise tareeke se thoda-thoda badalna, jab tak average loss aur kam na ho.",
+    {
+     "film": "s-seekhe"
+    },
     "Squared error yahan isliye nahi lete ki sigmoid ke saath uska graph ubad-khabad ho jaata hai aur seekhna kisi chhote gaddhe mein atak sakta hai. Log loss ka graph ek katori jaisa hota hai, jise convex kehte hain. Usmein atkane wala koi chhota gaddha hota hi nahi."
    ]
   },

@@ -63,6 +63,9 @@
     {
      "example": "Har row ka wazan = 1/8 = 0.125\nStump ne 1 row galat ki: TE = 0.125\nsay = 0.5 * ln(0.875 / 0.125) = 0.5 * ln(7) = 0.973\n\nSahi row: 0.125 * e^(-0.973) = 0.047\nGalat row: 0.125 * e^(0.973) = 0.331\nJod = 7*0.047 + 0.331 = 0.661\n\nJod se bhaag do:\nsahi row = 0.071, galat row = 0.5"
     },
+    {
+     "film": "wazan-badhe"
+    },
     "Ek galat row ab akele aadha wazan rakhti hai, isliye agla stump usko theek karne ki poori koshish karega. TE 0.3 ho toh say 0.42 hoti hai. TE 0.5 ho toh say 0, kyunki woh stump sikka uchhalne jaisa hai.",
     "Aakhri jawab seedhe haath gin kar nahi, `say` jod kar aata hai. Ek stump 0.97 ke saath haan bole aur do stump 0.42 ke saath nahi, toh haan jeetega: 0.97 banaam 0.84. scikit-learn ka formula thoda alag likha hai (0.5 nahi lagata), par normalise karne ke baad do group mein rows ke wazan wahi nikalte hain."
    ]
@@ -86,6 +89,9 @@
     },
     {
      "example": "Kamre: 1, 2, 5, 6   Kiraya (sau mein): 20, 24, 40, 44\nShuru: sabka average = 32\nBachi galti: -12, -8, 8, 12   MSE = 104\n\nPed 1 (kamre <= 3.5?): -10 ya +10, rate 0.5\nAndaza: 27, 27, 37, 37\nBachi galti: -7, -3, 3, 7     MSE = 29\n\nPed 2: -5 ya +5\nAndaza: 24.5, 24.5, 39.5, 39.5\nBachi galti: -4.5, -0.5, 0.5, 4.5   MSE = 10.25"
+    },
+    {
+     "film": "bachi-galti"
     },
     "Classification mein bhi yahi hota hai. Wahan ped log loss ki bachi galti par bante hain, aur aakhri score sigmoid se chance ban jaata hai."
    ]

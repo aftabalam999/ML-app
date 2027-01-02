@@ -40,6 +40,9 @@
      ]
     },
     {
+     "film": "peeche-chalo"
+    },
+    {
      "example": "x = 2, w = 3, b = 1\ny = w*x + b = 7, loss = y*y = 49\n\ndL/dy = 2*y = 14\nw ka: dL/dy * x = 14 * 2 = 28\nx ka: dL/dy * w = 14 * 3 = 42\nb ka: dL/dy * 1 = 14"
     },
     "Har kadam ko sirf apna chhota derivative pata hona chahiye: guna ka derivative doosra number hai, jod ka 1. Baaki kaam chain mein guna karna hai. Isi wajah se PyTorch kisi bhi naye network ka gradient nikaal leta hai, chahe woh pehle kisi ne banaya hi na ho.",
@@ -60,6 +63,9 @@
    "title": "Saaf karna, rokna, kaatna",
    "blocks": [
     "`backward()` naya gradient purane mein jodta hai, usko badalta nahi. Yeh jaan-boojhkar hai: GPU ki memory kam ho toh kai chhote packets ke gradient jodkar ek bada kadam le sakte hain. Par aam training mein har kadam se pehle `zero_grad()` zaroori hai, warna purani dhalaan bhi saath chalti rahegi.",
+    {
+     "film": "jama-gradient"
+    },
     {
      "table": {
       "headers": [

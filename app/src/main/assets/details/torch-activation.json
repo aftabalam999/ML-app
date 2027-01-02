@@ -7,7 +7,10 @@
     {
      "example": "Layer 1: y = 2x + 1\nLayer 2: z = 3y - 2\nMilakar: z = 3(2x + 1) - 2 = 6x + 1\n\nJo kaam do layers ne kiya, wahi ek layer weight 6 aur bias 1 se kar deti. 100 layers par bhi yahi hoga."
     },
-    "Isliye har hidden layer ke baad ek non-linear function lagate hain, yaani jiska graph seedhi line nahi hai. Yahi activation function hai. Har neuron ek mod jodta hai, aur bahut saare mod milkar koi bhi tedha pattern bana sakte hain."
+    "Isliye har hidden layer ke baad ek non-linear function lagate hain, yaani jiska graph seedhi line nahi hai. Yahi activation function hai. Har neuron ek mod jodta hai, aur bahut saare mod milkar koi bhi tedha pattern bana sakte hain.",
+    {
+     "film": "mod-jodo"
+    }
    ]
   },
   {
@@ -64,6 +67,9 @@
     },
     "ReLU mein e ki power nahi nikaalni padti, bas dekhna hai ki number plus hai ya nahi, isliye yeh bahut sasta hai. Plus wale hisse par dhalaan poori 1 rehti hai, toh gradient chhota nahi hota. Theek 0 par dhalaan define nahi hai; PyTorch wahan 0 maan leta hai, aur kaam chal jaata hai.",
     {
+     "film": "dhalaan"
+    },
+    {
      "table": {
       "headers": [
        "Naam",
@@ -114,6 +120,9 @@
     "Backpropagation mein gradient har layer ki dhalaan se guna hota hua peeche jaata hai. Har dhalaan 1 se chhoti ho toh guna karte-karte number 0 ke paas pahunch jaata hai. Tab shuru ki layers ke weights almost hilte hi nahi. Ise vanishing gradient kehte hain.",
     {
      "example": "Sigmoid ki sabse badi dhalaan 0.25 hai. Weights 1 maan lo:\n2 layers: 0.25 x 0.25 = 0.0625\n5 layers: lagbhag 0.001\n10 layers: lagbhag 0.000001\nYeh sabse achhi haalat thi. z 0 se door ho toh isse bhi kam bachega."
+    },
+    {
+     "film": "gradient-ghate"
     },
     "Asli network mein har layer par weights bhi guna hote hain, toh asar unka bhi hota hai. Humne 10 Linear layers ka chhota network 20 alag random shuruaat se chalaya. Pehli layer ka gradient sigmoid ke saath lagbhag 0.0000000005 tha, ReLU ke saath lagbhag 0.000005, yaani hazaaron guna zyada.",
     "Dhyan do ki ReLU ke saath bhi woh kam hua. ReLU madad karta hai, jaadu nahi. Bahut gehre network mein sahi initialisation, BatchNorm aur skip connections bhi lagte hain."

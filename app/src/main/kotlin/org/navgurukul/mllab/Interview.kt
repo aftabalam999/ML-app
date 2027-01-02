@@ -100,7 +100,7 @@ private fun Asked(vm: LessonViewModel, run: MockInterview) {
     Panel {
         Label("Sawaal ${run.index + 1}", Ink.violet)
         Text(card.title, style = MaterialTheme.typography.headlineSmall)
-        if (!run.open) Text("Pehle zor se bolo: kya hai, kyun kaam aata hai, aur ek udaharan.", color = Ink.soft, style = MaterialTheme.typography.bodyLarge)
+        if (!run.open) Text("Pehle zor se bolo: kya hai, kyun kaam aata hai, aur ek example.", color = Ink.soft, style = MaterialTheme.typography.bodyLarge)
     }
     if (!run.open) return MainButton("Jawab dekho", color = Ink.violet, onClick = run::show)
     card.lines.forEachIndexed { i, (name, text) ->

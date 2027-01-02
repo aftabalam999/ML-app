@@ -40,6 +40,9 @@
     {
      "example": "\"woh\" ke score √d ke baad: Asha 2, chai 1, pi 0\ne^score: 7.39, 2.72, 1.00   jod 11.11\nDhyaan: Asha 0.67, chai 0.24, pi 0.09\n\n\"woh\" ka naya vector = 67% Asha + 24% chai + 9% pi"
     },
+    {
+     "film": "woh-ka-vector"
+    },
     "Ek line mein kai rishte hote hain, isliye kai attention saath chalte hain. Ise multi-head kehte hain. Har head kya dekhega, yeh training mein khud tay hota hai."
    ]
   },
@@ -47,6 +50,9 @@
    "title": "Causal mask aur teen parivaar",
    "blocks": [
     "LLM ka kaam agla token batana hai. Training mein poori line uske saamne hoti hai, toh agla token dekh lena aasaan hai. Causal mask aage wale score ko softmax se pehle minus infinity kar deta hai, aur unka dhyaan 0 ho jaata hai. Isse poori line ek saath train bhi hoti hai aur nakal bhi nahi hoti.",
+    {
+     "film": "mask"
+    },
     {
      "table": {
       "headers": [
@@ -82,6 +88,9 @@
     "Transformer ko tokens ki line chahiye, photo nahi. Vision Transformer photo ko chaukor tukdon (patch) mein kaatta hai. Har tukda ek token ban jaata hai.",
     {
      "example": "Photo 224 x 224, patch 16 x 16:\nek side par 224 / 16 = 14 tukde\nkul 14 x 14 = 196 tokens\nhar tukde mein 16 x 16 x 3 = 768 numbers\n\nPhoto 448 x 448 ho: 28 x 28 = 784 tokens\nSide double, tokens 4 guna."
+    },
+    {
+     "film": "photo-ke-tukde"
     },
     "Un 768 numbers par ek Linear layer chalti hai aur embedding ban jaati hai. Position bhi jodte hain, warna upar wala aasmaan aur neeche wali zameen ka pata na chale. CNN ke paas pados ki samajh pehle se hoti hai; Vision Transformer yeh data se seekhta hai, isliye use aksar zyada data chahiye.",
     {

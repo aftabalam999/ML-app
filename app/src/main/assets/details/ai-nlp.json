@@ -60,6 +60,9 @@
       "Model ko sikhao aur naye text par jaancho."
      ]
     },
+    {
+     "film": "safar"
+    },
     "Naye message par bhi bilkul yahi safai lagani hai. Train mein lowercase kiya aur baad mein bhool gaye, toh model ke liye 'Free' ek anjaana shabd hai.",
     "Safai kaam dekh kar karo. Emoji mein aksar mood chhupa hota hai, isliye review mein unhe hatana nuksaan kar sakta hai. Bade language models ko poora text chahiye: unke liye nishaan aur aam shabd mat hatao."
    ]
@@ -139,6 +142,9 @@
     },
     {
      "example": "Namoona: chai (1, 4), kaafi (1.4, 4.3), bus (4, 1)\nchai . kaafi = 1.4 + 17.2 = 18.6\ncosine = 18.6 / (4.12 x 4.52) = 0.998\nchai . bus = 4 + 4 = 8\ncosine = 8 / (4.12 x 4.12) = 0.47"
+    },
+    {
+     "film": "kona"
     },
     "Asli embeddings mein 2 nahi, aksar sainkdon numbers hote hain. Kisi ek number ka seedha matlab batana mushkil hota hai. Purane embeddings jaise word2vec har shabd ko ek hi vector dete hain. Transformer context dekhta hai, isliye 'sona' gold hai ya neend, dono mein vector alag ho sakta hai."
    ]

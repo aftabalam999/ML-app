@@ -52,6 +52,9 @@
      ]
     },
     {
+     "film": "jode"
+    },
+    {
      "example": "10 jode hain. l ke baad 3 jode: -log(1/3) = 1.10 har ek\no ke baad 2 jode: -log(1/2) = 0.69 har ek\nbaaki 5 jode: -log(1) = 0\n\nSabse kam loss = (3 x 1.10 + 2 x 0.69) / 10 = 0.47"
     },
     "Chalao mein bhi loss 0.47 par aakar rukta hai. Aur kitna bhi train karo, isse neeche nahi jaayega, kyunki l dekhkar koi nahi bata sakta ki kaunsa l hai. Loss ghatana ho toh zyada peeche dekhna hoga. GPT yahi karta hai: attention se hazaaron token peeche tak."
@@ -76,10 +79,16 @@
     {
      "example": "Score [2, 1, 0]:\nT = 0.5: 0.87, 0.12, 0.02\nT = 1:   0.67, 0.24, 0.09\nT = 2:   0.51, 0.31, 0.19"
     },
+    {
+     "film": "temperature"
+    },
     "Kam temperature par bada score aur bada lagta hai, toh jawab pakka aur ek jaisa. Zyada par sab kareeb aa jaate hain, toh jawab naya par kabhi bekaar. Factual kaam ke liye kam rakho, kahani ke liye thoda zyada.",
     "Top-k mein sirf upar ke k token rakhte hain. Top-p mein upar se jodte jaate hain jab tak jod p na ho jaaye. Chance 0.50, 0.20, 0.15, 0.10, 0.05 hon aur p = 0.8 ho, toh pehle teen rakhenge, kyunki unka jod 0.85 hai. Model pakka ho toh kam token bachte hain, uljhan mein ho toh zyada. Top-k yeh nahi kar sakta.",
     {
      "code": "import torch\nimport torch.nn.functional as F\nscore = torch.tensor([3.0, 2.0, 1.0, 0.0, -1.0])\nk, T = 3, 0.8\ntop, kaun = score.topk(k)            # upar ke 3\np = F.softmax(top / T, dim=-1)\nchuna = kaun[torch.multinomial(p, 1).item()]\nprint(p, chuna)"
+    },
+    {
+     "film": "top-p"
     }
    ]
   },

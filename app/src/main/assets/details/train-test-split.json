@@ -29,6 +29,9 @@
       "Andazon ko `y_test` ke asli jawab se milao aur score nikalo."
      ]
     },
+    {
+     "film": "phento-baanto"
+    },
     "Phentna kyun? Maan lo file mein ghar size ke hisaab se lage hain. Bina phente aakhiri 25% kaatoge toh test mein sirf bade ghar honge, jo model ne train mein dekhe hi nahi. Yeh imtihaan galat ho gaya.",
     "X aur y saath-saath phente jaate hain, isliye har ghar apni hi keemat ke saath rehta hai. Nateeje mein chaar hisse milte hain."
    ]
@@ -58,6 +61,9 @@
     "Upar wale 20 gharon ko humne 10 alag `random_state` se baanta. Model wahi, data wahi, sirf batwara alag.",
     {
      "example": "Test R2, random_state 0 se 9:\n0.981, 0.920, 0.968, 0.932, 0.995,\n0.951, 0.819, 0.956, 0.990, 0.957\n\nSabse kam 0.819, sabse zyada 0.995. Test mein sirf 5 ghar the, isliye ek ajeeb ghar bhi score hila deta hai."
+    },
+    {
+     "film": "batware-ki-kismat"
     },
     "Isse do baatein nikalti hain. Ek, chhote data mein ek hi split ke score ko aakhiri sach mat maano; agle lessons mein cross-validation isi ka ilaaj hai. Do, alag-alag `random_state` chala kar sabse achha score dikhana bemaani hai. Model behtar nahi hua, bas aasaan paper mil gaya."
    ]

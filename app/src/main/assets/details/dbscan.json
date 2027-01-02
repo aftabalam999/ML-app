@@ -4,6 +4,9 @@
    "title": "Jahan K-Means haar jaata hai",
    "blocks": [
     "K-Means har point ko sabse paas ke centre se jodta hai. Isliye uske group gol jhund jaise bante hain. Par sadak ke kinaare basa bazaar lamba hota hai, aur nadi ke saath basa sheher mudta hua. Lesson ke do chaand bhi aise hi the, aur K-Means ne dono ko beech se kaat diya.",
+    {
+     "film": "do-chaand"
+    },
     "Doosri dikkat: K-Means akele points ko bhi kisi na kisi group mein daal hi deta hai. DBSCAN dono ka ilaaj ek hi soch se karta hai. Woh centre nahi, bheed dekhta hai. Jahan points ghane hain wahan group hai, aur beech ki khaali jagah had hai.",
     "Poora naam hai Density-Based Spatial Clustering of Applications with Noise. Density matlab kitni ghani bheed hai, aur noise matlab akele points. K batana nahi padta, par do settings deni padti hain."
    ]
@@ -69,6 +72,9 @@
     {
      "example": "Kilometre: 1, 2, 3, 4, 8, 9, 10, 20\neps = 1, min_samples = 3 (khud ko gin kar)\n\n1: paas mein {1, 2} = 2 -> core nahi\n2: {1, 2, 3} = 3 -> core\n3: {2, 3, 4} = 3 -> core\n4: {3, 4} = 2 -> core nahi, par 3 ke paas: border\n8 aur 10: 2-2 points, 9 ke paas: border\n9: {8, 9, 10} = 3 -> core\n20: akela -> noise\n\nGroup A = {1, 2, 3, 4}, Group B = {8, 9, 10}, 20 = -1"
     },
+    {
+     "film": "sadak"
+    },
     "1 bhi border hai, kyunki woh core 2 ke paas hai. Ab eps = 4 kar do toh 4 aur 8 ek doosre ke padosi ban jaate hain, aur dono group jud kar ek ho jaate hain. eps = 0.5 karo toh kisi ka koi padosi nahi, sab noise. Ek hi setting se jawab poora badal gaya."
    ]
   },
@@ -111,6 +117,9 @@
        ]
       ]
      }
+    },
+    {
+     "film": "eps"
     },
     {
      "steps": [

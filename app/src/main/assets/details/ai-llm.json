@@ -21,6 +21,9 @@
      ]
     },
     {
+     "film": "ek-token"
+    },
+    {
      "formula": "P(line) = P(t1) x P(t2 | t1) x P(t3 | t1, t2) x ...",
      "where": [
       [
@@ -80,6 +83,9 @@
     "Badi mez hamesha behtar nahi. Aam attention mein har token pichhle tokens ko dekhta hai, toh line 2 guna ho toh hisaab lagbhag 4 guna. Aur lambe text mein beech ki baat kabhi-kabhi chhoot jaati hai. Kaam ka hissa hi do.",
     {
      "code": "def rakho(messages, had):\n    bache, kul = [], 0\n    for m in reversed(messages):       # naye se purane\n        kitne = len(m.split())         # asli mein tokenizer\n        if kul + kitne > had:\n            break\n        bache.append(m)\n        kul += kitne\n    return bache[::-1]\n\nchat = [\"mera naam Asha hai\", \"mausam kaisa hai\", \"chai banao\"]\nprint(rakho(chat, 5))    # ['mausam kaisa hai', 'chai banao']"
+    },
+    {
+     "film": "mez"
     }
    ]
   },

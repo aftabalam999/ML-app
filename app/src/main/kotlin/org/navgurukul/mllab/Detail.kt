@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.dp
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** The long explanation of a lesson, for the Detail step: Padho shows pictures, this says everything in words. From assets/details/. */
+/** The long explanation of a lesson, for the Detail step: everything in words, and films of how it works. From assets/details/ and assets/films/. */
 data class Detail(val parts: List<Part>) {
     data class Part(val title: String, val blocks: List<Block>)
 
@@ -44,19 +44,22 @@ data class Detail(val parts: List<Part>) {
         data class Mistake(val text: String) : Block
         /** Asked in interviews: question and answer. */
         data class Asked(val question: String, val answer: String) : Block
+        /** A moving picture of how it works. */
+        data class Moving(val film: Film) : Block
     }
 
     companion object {
-        fun parse(json: String): Detail {
+        /** [films]: the films this explanation names. */
+        fun parse(json: String, films: Map<String, Film> = emptyMap()): Detail {
             val parts = JSONObject(json).getJSONArray("parts")
             return Detail(List(parts.length()) { i ->
                 val p = parts.getJSONObject(i)
                 val blocks = p.getJSONArray("blocks")
-                Part(p.getString("title"), List(blocks.length()) { block(blocks.get(it)) })
+                Part(p.getString("title"), List(blocks.length()) { block(blocks.get(it), films) })
             })
         }
 
-        private fun block(o: Any): Block {
+        private fun block(o: Any, films: Map<String, Film>): Block {
             if (o is String) return Block.Words(o)
             o as JSONObject
             return when (val kind = o.keys().asSequence().first { it != "where" }) {
@@ -68,6 +71,7 @@ data class Detail(val parts: List<Part>) {
                 "table" -> o.getJSONObject(kind).let { t -> Block.Table(t.getJSONArray("headers").strings(), t.getJSONArray("rows").let { a -> List(a.length()) { a.getJSONArray(it).strings() } }) }
                 "mistake" -> Block.Mistake(o.getString(kind))
                 "asked" -> o.getJSONArray(kind).let { Block.Asked(it.getString(0), it.getString(1)) }
+                "film" -> Block.Moving(films.getValue(o.getString(kind)))
                 else -> throw IllegalArgumentException("no such block: $kind")
             }
         }
@@ -111,6 +115,7 @@ private fun BlockView(block: Detail.Block) {
         }
         is Detail.Block.Code -> Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Ink.code).horizontalScroll(rememberScrollState()).padding(12.dp)) { CodeText(block.text) }
         is Detail.Block.Table -> FigureView(Figure.Table(block.headers, block.rows, -1), "")
+        is Detail.Block.Moving -> FilmView(block.film)
         is Detail.Block.Mistake -> Tinted(Ink.missSoft) { Label("Aam galti", Ink.miss); Text(withCode(block.text), style = body) }
         is Detail.Block.Asked -> Tinted(Ink.violetSoft) {
             Label("Interview mein", Ink.violet)

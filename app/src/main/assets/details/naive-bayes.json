@@ -72,14 +72,23 @@
     {
      "example": "50 purane messages: 20 spam, 30 aam.\n'free': 12 spam mein, 3 aam mein. Link: 10 spam mein, 6 aam mein.\nNaye message mein 'free' bhi hai, link bhi.\nspam score = 20/50 x 12/20 x 10/20 = 0.4 x 0.6 x 0.5 = 0.12\naam score = 30/50 x 3/30 x 6/30 = 0.6 x 0.1 x 0.2 = 0.012\nspam ka chance = 0.12 / (0.12 + 0.012) = 0.91"
     },
+    {
+     "film": "suraag-jodo"
+    },
     "Ab maan lo message mein 'mummy' bhi hai, jo 20 spam mein ek baar bhi nahi aaya. 0/20 = 0 se multiply karte hi poora spam score 0 ho jaata hai, chahe baaki suraag kuch bhi kahein. Ek na dikha shabd itna bada faisla kyun kare?",
-    "Isliye har ginti mein thoda jod dete hain. Ise Laplace smoothing kehte hain: 0/20 ki jagah (0 + 1) / (20 + 2) = 0.045. Chance chhota raha, par zero nahi."
+    "Isliye har ginti mein thoda jod dete hain. Ise Laplace smoothing kehte hain: 0/20 ki jagah (0 + 1) / (20 + 2) = 0.045. Chance chhota raha, par zero nahi.",
+    {
+     "film": "zero-ka-jaal"
+    }
    ]
   },
   {
    "title": "Numbers ho toh: GaussianNB",
    "blocks": [
     "Umar ya wazan jaise number ko shabd ki tarah gin nahi sakte. GaussianNB maanta hai ki har group mein number ek pahaadi jaisa faila hai, jise normal distribution kehte hain. Woh har group ke har feature ka average aur failaav yaad rakhta hai. Naya number us pahaadi ki jitni oonchi jagah par pade, utna us group mein aam hai.",
+    {
+     "film": "do-pahaadi"
+    },
     {
      "example": "Lesson ka message: 2 'free', 1 link. Dono groups ka prior 0.5.\naam: 0.0089 x 0.311 x 0.5 = 0.0014\nspam: 0.122 x 0.156 x 0.5 = 0.0095\nspam ka chance = 0.0095 / (0.0095 + 0.0014) = 0.87"
     },

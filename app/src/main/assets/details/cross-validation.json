@@ -19,6 +19,9 @@
       "k score ka average lo. Saath mein dekho ki score kitne bikhre hain."
      ]
     },
+    {
+     "film": "paanch-baari"
+    },
     "30 ghar aur k = 5 ho toh har baar 24 ghar train mein aur 6 test mein hote hain. Har ghar theek ek baar test hota hai aur 4 baar train. Isse poora data jaanch ke kaam aata hai, kuch barbaad nahi hota.",
     "Yaad rakho, 5 alag model bante hain aur har ek khaali dimaag se shuru hota hai. Yeh paanchon sirf jaanch ke liye hain. Asli use ke liye aakhir mein ek model poore training data par dobara sikhate hain."
    ]
@@ -117,6 +120,9 @@
     },
     {
      "example": "20 rows, pehle 10 fail (0), phir 10 pass (1).\n\nKFold, 4 fold, bina phente:\npehla test fold = 0, 0, 0, 0, 0\nIsme koi pass hai hi nahi.\n\nStratifiedKFold, 4 fold:\npehla test fold = 0, 0, 0, 1, 1\nDono class har fold mein hain."
+    },
+    {
+     "film": "barabar-hissa"
     }
    ]
   },

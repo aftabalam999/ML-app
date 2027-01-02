@@ -115,7 +115,7 @@ fun CodeCell(vm: LessonViewModel, cell: Cell, onRemove: (() -> Unit)? = null) {
                 decorationBox = { field -> Box { if (own && value.text.isEmpty()) Text("Yahan Python likho", style = editor.copy(color = Ink.codeComment)); field() } },
             )
         }
-        if (tooLong) Text("Ek cell mein itna code nahi aata. Use do cells mein baanto.", color = Ink.miss, style = MaterialTheme.typography.bodyMedium)
+        if (tooLong) Text("Ek cell mein itna code nahi aata. Isko do cells mein baanto.", color = Ink.miss, style = MaterialTheme.typography.bodyMedium)
         if (focused) Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             KEYS.forEach { (insert, label) ->
                 Box(

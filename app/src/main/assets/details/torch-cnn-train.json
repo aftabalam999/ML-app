@@ -39,6 +39,9 @@
     },
     {
      "example": "Parameters ki ginti:\nConv2d: (5 x 5 x 1 + 1) x 8 = 208\nLinear: 8 x 2 + 2 = 18\nKul: 226"
+    },
+    {
+     "film": "nishaan-kahin"
     }
    ]
   },
@@ -58,7 +61,10 @@
     {
      "example": "Sahi class ki probability 0.60 hai: loss = -log(0.60) = 0.51\nSahi class ki probability 0.10 hai: loss = -log(0.10) = 2.30\nGalat jawab par bharosa jitna zyada, saza utni badi."
     },
-    "Ek filter ka weight photo ki har jagah par use hota hai. Isliye uska gradient bhi har jagah se aakar judta hai. Nishaan kone mein ho ya beech mein, dono photos usi filter ko sikhaati hain."
+    "Ek filter ka weight photo ki har jagah par use hota hai. Isliye uska gradient bhi har jagah se aakar judta hai. Nishaan kone mein ho ya beech mein, dono photos usi filter ko sikhaati hain.",
+    {
+     "film": "filter-seekhe"
+    }
    ]
   },
   {
@@ -97,6 +103,9 @@
    "title": "Overfitting pakdo aur roko",
    "blocks": [
     "Har epoch ke baad train aur validation, dono ka loss dekho. Dono gir rahe hain toh chalne do. Train girta rahe par validation badhne lage, toh model ratta laga raha hai: wahin ruko. Ise early stopping kehte hain.",
+    {
+     "film": "kahan-ruko"
+    },
     "`nn.Dropout(0.5)` bhi madad karta hai. Training ke har kadam par aadhe neurons ke output random 0 ho jaate hain, toh network kisi ek neuron ke bharose nahi reh paata. `model.eval()` ke baad sab neurons kaam karte hain.",
     {
      "code": "torch.manual_seed(0)\ndrop = nn.Dropout(0.5)\nx = torch.ones(1, 8)\nprint(drop(x))          # kuch 0, baaki 2 (ausat bacha rahe)\ndrop.eval()\nprint(drop(x))          # sab 1"

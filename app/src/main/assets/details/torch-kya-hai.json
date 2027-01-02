@@ -21,13 +21,19 @@
    "title": "Superpower 1: autograd",
    "blocks": [
     "Jab tum tensor par hisaab karte ho, PyTorch chupchaap likhta jaata hai ki kaunsa number kisse bana. Isi nakshe ko computational graph kehte hain. `backward()` bolte hi woh naksha ulta chalta hai aur har weight ka gradient nikaal deta hai. Gradient batata hai ki weight ko kis taraf aur kitna hilane se galti badlegi.",
-    "PyTorch ka naksha dynamic hai, yaani code chalne ke saath banta hai. Isliye model ke beech mein normal Python ka `if`, `for` aur `print` chalta hai, aur galti usi line par dikhti hai jahan hui. Purane TensorFlow mein pehle poora naksha banta tha, phir chalta tha, isliye galti dhoondhna mushkil tha. Naya TensorFlow bhi ab line by line chal sakta hai."
+    "PyTorch ka naksha dynamic hai, yaani code chalne ke saath banta hai. Isliye model ke beech mein normal Python ka `if`, `for` aur `print` chalta hai, aur galti usi line par dikhti hai jahan hui. Purane TensorFlow mein pehle poora naksha banta tha, phir chalta tha, isliye galti dhoondhna mushkil tha. Naya TensorFlow bhi ab line by line chal sakta hai.",
+    {
+     "film": "naksha-banta-hai"
+    }
    ]
   },
   {
    "title": "Superpower 2: GPU",
    "blocks": [
     "CPU mein kuch hi tez core hote hain, jo mushkil kaam ek ke baad ek nipta dete hain. GPU mein hazaaron chhote core hote hain. Neural network ka zyadatar kaam bade tables ka guna hai, jahan har guna baaki se alag hota hai, isliye sab ek saath ho sakte hain.",
+    {
+     "film": "cpu-gpu"
+    },
     {
      "example": "Ek photo mein 784 pixels aur pehli layer mein 128 neurons.\nEk photo ke guna: 784 x 128 = 100352\n64 photos ka packet: 64 x 100352 = 6422528\nYaani ek layer ke ek kadam mein 64 lakh se zyada guna. Inhe ek saath karna hi GPU ka fayda hai."
     },

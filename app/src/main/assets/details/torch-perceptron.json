@@ -47,7 +47,10 @@
       ]
      ]
     },
-    "Is niyam se AND 6 chakkar mein seekha gaya: aakhri numbers w = (2, 1) aur b = -2. OR 4 chakkar mein ho gaya. Jahan ek seedhi line se kaam ban sakta ho, wahan yeh niyam hamesha kahin na kahin sahi line tak pahunch jaata hai."
+    "Is niyam se AND 6 chakkar mein seekha gaya: aakhri numbers w = (2, 1) aur b = -2. OR 4 chakkar mein ho gaya. Jahan ek seedhi line se kaam ban sakta ho, wahan yeh niyam hamesha kahin na kahin sahi line tak pahunch jaata hai.",
+    {
+     "film": "line-seekhe"
+    }
    ]
   },
   {
@@ -62,7 +65,10 @@
       "Par dono switch 1 hone par w1 + w2 + b ko 0 ya kam hona tha. Yeh ek saath ho hi nahi sakta."
      ]
     },
-    "Ilaaj hai beech mein do neurons aur. Ek OR sunta hai, doosra AND, aur output kehta hai: OR haan ho aur AND naa, tab on. Beech ki isi layer ko hidden layer kehte hain, aur aise network ko ANN, yaani artificial neural network."
+    "Ilaaj hai beech mein do neurons aur. Ek OR sunta hai, doosra AND, aur output kehta hai: OR haan ho aur AND naa, tab on. Beech ki isi layer ko hidden layer kehte hain, aur aise network ko ANN, yaani artificial neural network.",
+    {
+     "film": "xor"
+    }
    ]
   },
   {
@@ -137,6 +143,9 @@
     },
     {
      "example": "x1 → h1: 0.5 - 0.5 x (-0.0870) = 0.5435\nh1 → output: 1 - 0.5 x (-0.3235) = 1.1617\nx1 → h2: -1 - 0.5 x 0.1106 = -1.0553\nBaaki weights aur bias bhi aise hi badle.\nDobara forward: p 0.5575 se 0.6802, loss 0.5843 se 0.3853."
+    },
+    {
+     "film": "aage-peeche"
     },
     "Ek hi kadam mein jawab 1 ke kaafi paas aa gaya. Asli training mein yahi forward, backward aur kadam hazaaron baar chalta hai, aur har baar alag examples ke saath."
    ]

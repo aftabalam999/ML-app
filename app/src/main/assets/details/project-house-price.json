@@ -76,7 +76,10 @@
    "title": "Baanto, aur ek aalsi andaza rakho",
    "blocks": [
     "80 mein se 60 ghar train mein aur 20 test mein gaye. `random_state=0` se har baar wahi bantwara hota hai, taaki kal bhi wahi result mile. Usse model behtar nahi hota. Ab test ko bhool jao, woh aakhri din khulega.",
-    "Model se pehle sabse aasaan andaza naapo: har ghar ke liye train ki average keemat bol do. `DummyRegressor` yahi karta hai. Train par cross-validation mein uski MAE 24.49 lakh aayi. Ab har model ko pehle isse harana hai."
+    "Model se pehle sabse aasaan andaza naapo: har ghar ke liye train ki average keemat bol do. `DummyRegressor` yahi karta hai. Train par cross-validation mein uski MAE 24.49 lakh aayi. Ab har model ko pehle isse harana hai.",
+    {
+     "film": "bantwara"
+    }
    ]
   },
   {
@@ -111,6 +114,9 @@
       ]
      }
     },
+    {
+     "film": "kaun-jeeta"
+    },
     "Linear train aur CV dono par lagbhag 3 hai, yaani usne rata nahi. Forest train par 1.62 aur CV mein 4.53 hai, toh usne kuch hissa rat liya. Sirf train dekhte toh galat model chunte. Lesson mein humne dono ko seedha test par bhi dekha tha aur wahan bhi linear jeeta. Asli project mein chunaav CV se karo."
    ]
   },
@@ -120,6 +126,9 @@
     "Tuning matlab woh settings badalna jo model khud nahi seekhta. Ridge mein `alpha` hai, forest mein trees ki ginti aur gehrai. `GridSearchCV` har combination ko cross-validation se jaanchta hai. Yahan ridge ke 5 alpha try kiye toh sabse achha alpha 0.01 nikla, MAE 3.14, yaani aam linear jitna hi. Forest ke 6 combinations mein sabse achha 4.40 aaya. Tuning se hamesha fayda nahi hota, aur yeh bhi ek result hai.",
     {
      "example": "Chuna: Linear. Test ek hi baar khola.\nMAE 3.03 lakh, RMSE 4.41 lakh, R2 0.972\nDost ki 5 lakh wali seema ke andar.\n\nSabse badi galti: 554 sq ft, 1 kamra, 26 saal purana\nAsli 24.9, andaza 9.8: 15 lakh door!"
+    },
+    {
+     "film": "badi-galti"
     },
     "Average achha hai, par chhote purane ghar par model bahut chook sakta hai. Report mein yeh baat bhi likho. Aur coefficients dekho: har sq ft 0.036 lakh, har kamra 4.1 lakh, har saal -0.46 lakh. Sab ki disha samajh aati hai, toh bharosa badhta hai."
    ]

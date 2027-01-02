@@ -91,6 +91,9 @@
     {
      "example": "Purani diary c = 0.9\nForget gate f = 0.1  (purana sheher lagbhag mitao)\nNayi baat g = -0.7\nInput gate i = 0.8  (nayi baat zaroori hai)\n\nc_naya = 0.1 x 0.9 + 0.8 x (-0.7) = 0.09 - 0.56 = -0.47\n\nOutput gate o = 0.6\nh_naya = 0.6 x tanh(-0.47) = 0.6 x (-0.438) = -0.263"
     },
+    {
+     "film": "diary"
+    },
     "Agle shabdon mein sheher ki baat na ho toh f 1 ke paas aur i 0 ke paas reh sakta hai. Tab diary bina badle aage chalti hai."
    ]
   },
@@ -100,6 +103,9 @@
     "RNN mein yaad har step par weights aur tanh se guzarti hai. LSTM ki diary sirf f se guna hoti hai aur usme kuch jud jaata hai. Gradient bhi isi raaste se peeche aata hai, aur har step par lagbhag f se hi guna hota hai.",
     {
      "example": "f = 0.99 ho: 50 step baad 0.99^50 = 0.61 bacha\nf = 0.90 ho: 50 step baad 0.90^50 = 0.005 bacha"
+    },
+    {
+     "film": "kitna-bacha"
     },
     "Yaani yaad tikti tabhi hai jab forget gate khula rehna seekh le. Vanishing gradient kam hota hai, jad se khatam nahi hota. Exploding gradient phir bhi aa sakta hai, aur LSTM bhi ek-ek shabd hi padhta hai, isliye dheema hai."
    ]
@@ -127,6 +133,9 @@
     },
     {
      "example": "Purani yaad h = 0.9, nayi baat n = -0.7\nz = 0.9: 0.9 x 0.9 + 0.1 x (-0.7) = 0.74   (purani bachi)\nz = 0.2: 0.2 x 0.9 + 0.8 x (-0.7) = -0.38  (nayi aa gayi)"
+    },
+    {
+     "film": "gru-z"
     },
     {
      "mistake": "z ka matlab ratna. PyTorch mein bada z purani yaad RAKHTA hai. Kai blogs mein formula ulta likha hota hai, h = (1 - z) x h + z x n, aur wahan bada z nayi baat LAATA hai. Dono chalte hain; jawab dete waqt apna formula bata do."
@@ -172,7 +181,7 @@
     },
     "Accuracy mein dono aksar paas-paas rehte hain, koi hamesha nahi jeetta. Kam data ya chhota device ho toh GRU se shuru karo, phir LSTM bhi aazma lo. Bidirectional version line ko dono taraf se padhta hai: poori line haath mein ho toh achha, live typing mein nahi.",
     {
-     "mistake": "`out, h_n = lstm(x)` likh kar `h_n[-1]` ko yaad samajhna. LSTM `(h_n, c_n)` ka jodha deta hai, isliye `h_n[-1]` asal mein c_n hoga. Likho `out, (h_n, c_n) = lstm(x)`."
+     "mistake": "`out, h_n = lstm(x)` likh kar `h_n[-1]` ko yaad samajhna. LSTM `(h_n, c_n)` ka joda deta hai, isliye `h_n[-1]` asal mein c_n hoga. Likho `out, (h_n, c_n) = lstm(x)`."
     }
    ]
   },

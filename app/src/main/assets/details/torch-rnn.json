@@ -55,6 +55,9 @@
     {
      "example": "h1 = tanh(0.5 x 1 + 0.8 x 0)     = 0.462\nh2 = tanh(0.5 x 0 + 0.8 x 0.462) = 0.354\nh3 = tanh(0.5 x 0 + 0.8 x 0.354) = 0.276\nh4 = tanh(0.5 x 0 + 0.8 x 0.276) = 0.217"
     },
+    {
+     "film": "yaad-fade"
+    },
     "Naya kuch nahi aaya, phir bhi yaad ghatti gayi. Yahi RNN ki taakat bhi hai aur kamzori bhi."
    ]
   },
@@ -132,6 +135,9 @@
     "Training mein galti ant se shuru hokar har step se hote hue peeche jaati hai. Ise backpropagation through time kehte hain. Har step par gradient ek number se guna hota hai, jo W2 aur tanh ki dhalaan (slope) se banta hai. tanh ki dhalaan zyada se zyada 1 hoti hai, aksar usse kam.",
     {
      "example": "Har step par guna 0.9 ho: 30 step baad 0.9^30 = 0.04\nHar step par guna 0.5 ho: 10 step baad 0.5^10 = 0.001\nHar step par guna 1.5 ho: 20 step baad 1.5^20 = 3,325"
+    },
+    {
+     "film": "gradient-peeche"
     },
     "Pehle do case vanishing gradient hain: shuru ke shabd ko sudhaar ka sandesh pahunchta hi nahi, isliye model door ki baat jodna nahi seekhta. Teesra exploding gradient hai: loss uchhalta hai ya `nan` ho jaata hai. Uska seedha ilaaj gradient clipping hai, yaani gradient ko ek had se bada na hone do.",
     "Ek dikkat aur hai: shabd 5 ke liye shabd 4 ka kaam poora hona chahiye. Isliye GPU poori line ek saath nahi chala paata aur RNN dheema rehta hai."

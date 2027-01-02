@@ -38,6 +38,9 @@
     },
     {
      "example": "ResNet-18 ki neev 512 features deti hai. 4 class ki nayi chhat:\n512 x 4 + 4 = 2,052 parameters\n\nTraining ko 1 crore 17 lakh ki jagah sirf 2,052 numbers seekhne hain. 200 photos se yeh ho sakta hai."
+    },
+    {
+     "film": "neev-chhat"
     }
    ]
   },
@@ -49,6 +52,9 @@
      "code": "import torch\nimport torch.nn as nn\nneev = nn.Sequential(nn.Linear(8, 16), nn.ReLU())\nchhat = nn.Linear(16, 3)\nopt = torch.optim.Adam(neev.parameters(), lr=0.00001)\nopt_chhat = torch.optim.Adam(chhat.parameters(), lr=0.001)\n# har kadam par dono: zero_grad() ... step()"
     },
     "Aam tareeka yeh hai: pehle neev jama kar chhat sikhao, phir aakhri block khol kar chhoti `lr` se thoda aur chalao. Shuru mein chhat random hoti hai, aur uske bade gradient seedhe neev ko hila dete hain.",
+    {
+     "film": "achhi-jagah"
+    },
     {
      "table": {
       "headers": [

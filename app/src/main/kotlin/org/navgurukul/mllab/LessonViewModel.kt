@@ -348,6 +348,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     var detail by mutableStateOf<Detail?>(null)
         private set
     private val details = app.assets.list("details").orEmpty().toSet()
+    private val films = app.assets.list("films").orEmpty().toSet()
 
     /** Puts [lesson] on the table: nothing run yet, and a clean Python. */
     private fun load(lesson: Lesson) {
@@ -358,7 +359,7 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         failed.clear()
         places.clear()
         this.lesson = lesson
-        detail = if ("${lesson.slug}.json" in details) Detail.parse(asset("details/${lesson.slug}.json")) else null
+        detail = if ("${lesson.slug}.json" in details) Detail.parse(asset("details/${lesson.slug}.json"), if ("${lesson.slug}.json" in films) Film.parseAll(asset("films/${lesson.slug}.json")) else emptyMap()) else null
         quiz = QuizRun(lesson.quiz)
         step = if (lesson.id in done) null else progress.getString("step/${lesson.id}", null)
         results.clear()
@@ -758,7 +759,8 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         labState = LabState.Ready
         val next = waiting
         waiting = null
-        if (next != null) runNow(next) else runningCell = null
+        runningCell = null
+        if (next != null) run(next) // not runNow: it may need pandas, which is asked for only now
     }
 
     override fun onLoadingPackage(runId: Int) { loadingPackage = true }

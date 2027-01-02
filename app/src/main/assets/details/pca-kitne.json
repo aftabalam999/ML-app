@@ -69,6 +69,9 @@
      }
     },
     "95% se 99% jaane ke liye 12 aur component lag gaye. Aakhri thodi si jaankari sabse mehngi padti hai. 90% ya 95% aam shuruaat hai, kanoon nahi.",
+    {
+     "film": "kitne"
+    },
     "Doosra tareeka scree plot hai. Har component ka ratio graph par rakho aur kohni dhoondo, jaise K-Means mein kiya tha. Digits mein 14.9, 13.6, 11.8, 8.4, 5.8 aur 4.9 aata hai. Girna dheere-dheere hai, kohni saaf nahi dikhti. Aisa asli data mein aksar hota hai.",
     "Teesra tareeka kaam ka hai: component badhate jao aur dekho ki aage wala model kitna achha chal raha hai. PCA kisi model ke liye kar rahe ho toh yahi sabse seedha jawab hai."
    ]
@@ -128,6 +131,9 @@
    "title": "Wapas kholo, shor dekho",
    "blocks": [
     "`inverse_transform` kam numbers se poori photo wapas banata hai. Wapas bani photo asli se jitni alag hai, utni jaankari gayi. Digits par har pixel ki average squared galti 2 component par 13.42, 10 par 4.91, 21 par 1.82 aur 29 par 0.85 hai.",
+    {
+     "film": "photo-kholo"
+    },
     "Kabhi thoda khona achha bhi hota hai. Asli pattern kai pixels mein saath dikhta hai, isliye bade components mein aata hai. Random shor har disha mein thoda-thoda bikhra hota hai. Chhote components hataane se shor ka kaafi hissa chala jaata hai, aur pattern zyadatar bach jaata hai.",
     "Par chhota component hamesha shor nahi hota. Koi kam dikhne wali cheez, jaise machine ki halki kharabi, chhote component mein bhi chhup sakti hai. Isliye hataane se pehle kaam wala score dekho."
    ]

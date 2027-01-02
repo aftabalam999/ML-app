@@ -48,6 +48,9 @@
     {
      "example": "Lesson ke 8 mail. Sawaal: kitne link se zyada ho toh spam?\nHumara andaza, 4 se zyada: 8 mein se 6 sahi\nData par har had aazmai: 2 se zyada par 8 mein se 8 sahi\nYahan seekhna bas itna hi tha: woh had dhoondho jo sabse kam galti kare."
     },
+    {
+     "film": "had-dhoondo"
+    },
     "Jo cheez seekh kar milti hai usko model kehte hain. Us par naya input do toh andaza milta hai."
    ]
   },
@@ -92,9 +95,15 @@
     {
      "example": "x = (1, 2), w = (0.5, 0.4), b = -0.2\nz = 0.5 + 0.8 - 0.2 = 1.1\nReLU ke baad: 1.1"
     },
+    {
+     "film": "neuron"
+    },
     "Kai layers hone par kaam bant jaata hai. Photo mein shuru ki layers aksar kinaare pakadti hain, beech wali kaan ya aankh jaise hisse, aur aakhri batati hai ki billi hai. Insaan ko yeh features batane nahi padte.",
     {
      "example": "Lesson wala network: 3 inputs, 4 neurons, 2 jawab\nWeights = 3 x 4 + 4 x 2 = 20, bias = 4 + 2 = 6\nKul 26 numbers seekhne hain."
+    },
+    {
+     "film": "26-numbers"
     },
     "Ek chhoti 224 x 224 rangeen photo mein hi 1,50,528 numbers hote hain. Isliye asli networks mein lakhon ya usse kahin zyada weights hote hain, aur unhe bahut data aur GPU chahiye."
    ]

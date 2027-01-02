@@ -39,6 +39,9 @@
      "code": "import numpy as np\nfrom sklearn.model_selection import (train_test_split,\n                                     cross_val_score)\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.tree import DecisionTreeClassifier\n\nrng = np.random.default_rng(7)\nhours = rng.uniform(0, 10, size=60)\natt = rng.uniform(40, 100, size=60)\nsleep = rng.uniform(4, 9, size=60)\nscore = (6 * hours + 0.4 * att + 2 * sleep\n         + rng.normal(scale=6, size=60))\nX = np.column_stack([hours, att, sleep])\ny = (score > 65).astype(int)      # 1 = pass\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.25, random_state=0)\n\nmodels = {\n  \"Logistic\": make_pipeline(StandardScaler(),\n                            LogisticRegression()),\n  \"KNN\": make_pipeline(StandardScaler(),\n                       KNeighborsClassifier(5)),\n  \"Tree\": DecisionTreeClassifier(max_depth=3,\n                                 random_state=0)}\nfor name, m in models.items():\n    s = cross_val_score(m, X_train, y_train, cv=5)\n    print(name, round(s.mean(), 3))  # 0.822 0.889 0.8"
     },
     "KNN ka 0.889 mein scaler ka bada haath hai. KNN doori naapta hai, aur attendance 40 se 100 tak jaati hai jabki ghante 0 se 10 tak. Scaler hata do toh attendance sab par haavi ho jaati hai aur KNN ka score 0.711 reh jaata hai. Tree ko scaling nahi chahiye, kyunki woh ek baar mein ek hi feature par sawaal poochhta hai.",
+    {
+     "film": "padosi"
+    },
     "Tree ka train score 0.978 hai aur CV 0.8: yahan ratne ki nishaani dikh rahi hai. Aur yaad rakho, 45 students par 0.889 aur 0.822 ka farq sirf 3 students ka hai. Itne chhote data par \"KNN jeeta\" thodi dheemi awaaz mein bolo."
    ]
   },
@@ -88,6 +91,9 @@
        ]
       ]
      }
+    },
+    {
+     "film": "seema"
     },
     "Yeh numbers train par cross-validation se hain, kyunki threshold bhi ek setting hai aur test se nahi chunte. Kaunsi row lein, yeh school tay karega: kitne extra students ko class de sakte hain?"
    ]

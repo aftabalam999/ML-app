@@ -18,6 +18,9 @@
       "Goal: margin ko jitna ho sake bada karna."
      ]
     },
+    {
+     "film": "sadak"
+    },
     "Door khade examples hata do toh line wahi rehti hai. Yeh baat linear regression se alag hai, jahan har ek point line ko thoda kheenchta hai."
    ]
   },
@@ -71,6 +74,9 @@
     "Ek group beech mein ho aur doosra charon taraf, toh koi seedhi line unhe alag nahi kar sakti. Ilaaj: ek naya feature jodo jo dono ko alag unchai par le jaaye.",
     {
      "example": "Naya feature z = x^2 + y^2, yaani beech se doori ka square.\nAndar wala point (0.5, 0.5): z = 0.5\nBahar wala point (1.5, 1): z = 3.25\nAb z = 1.5 par ek seedha kaagaz dono ko alag kar deta hai."
+    },
+    {
+     "film": "kernel-uthao"
     },
     "Bahut saare naye features sach mein banana mehenga hai. SVM ko asal mein sirf itna chahiye ki do examples kitne milte-julte hain. Kernel yeh number seedhe de deta hai, naye features banaye bina. Isi ko kernel trick kehte hain.",
     {

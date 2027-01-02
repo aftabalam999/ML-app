@@ -39,6 +39,9 @@
      ]
     },
     {
+     "film": "packet-banao"
+    },
+    {
      "example": "5 rows, har row mein 2 numbers, batch_size = 2\nPacket 1: X (2, 2), y (2,)\nPacket 2: X (2, 2), y (2,)\nPacket 3: X (1, 2), y (1,), bacha hua\n`drop_last=True` lagao toh sirf 2 packets, aakhri chhod diya."
     },
     {
@@ -61,6 +64,9 @@
    "title": "Shuffle kab, kab nahi",
    "blocks": [
     "Data aksar tarteeb se rakha hota hai: pehle saari billi, phir saare kutte. Bina shuffle ke ek packet mein sirf billi hogi, aur us kadam par model bas billi bolna seekhega. Agle packets usko kutte ki taraf kheenchenge. Shuffle se har packet poore data ka chhota namoona ban jaata hai.",
+    {
+     "film": "billi-kutta"
+    },
     {
      "table": {
       "headers": [

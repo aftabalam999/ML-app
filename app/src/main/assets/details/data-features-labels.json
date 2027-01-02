@@ -79,9 +79,15 @@
      ]
     },
     {
+     "film": "x-aur-y"
+    },
+    {
      "example": "4 ghar, 3 features.\nX ka shape (4, 3): 4 rows, 3 columns\ny ka shape (4,): 4 keematein\n\nHar row ka jawab usi number par hai: X ki row 2 (1200, 3, 5) ka jawab y ki value 2, yaani 52.\n\nFeatures ka average: size (800+1200+1500+2000) / 4 = 1375, kamre 3, umar 6.25."
     },
-    "X aur y mein rows ki ginti barabar honi chahiye aur kram bhi same. Agar tumne sirf X ko sort kar diya toh har ghar ko kisi aur ghar ki keemat mil jaayegi. Koi error nahi aayega, bas model ulti-seedhi baat seekhega."
+    "X aur y mein rows ki ginti barabar honi chahiye aur kram bhi same. Agar tumne sirf X ko sort kar diya toh har ghar ko kisi aur ghar ki keemat mil jaayegi. Koi error nahi aayega, bas model ulti-seedhi baat seekhega.",
+    {
+     "film": "kram-toota"
+    }
    ]
   },
   {

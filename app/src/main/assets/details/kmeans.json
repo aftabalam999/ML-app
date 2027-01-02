@@ -74,6 +74,9 @@
    "title": "Haath se: 6 logon ki umar",
    "blocks": [
     {
+     "film": "umar"
+    },
+    {
      "example": "Umar: 20, 25, 30, 60, 65, 70   K = 2\nShuru ke centre: 20 aur 25\n\nBaari 1: paas wale se judo\n{20} aur {25, 30, 60, 65, 70}\nNaye centre: 20 aur 250/5 = 50   inertia 1750\n\nBaari 2: 25 aur 30 ab 20 ke zyada paas hain\n{20, 25, 30} aur {60, 65, 70}\nNaye centre: 25 aur 65   inertia 100\n\nBaari 3: koi nahi hila. Kaam khatam."
     },
     "Dono shuru ke centre ek hi kone mein the, phir bhi do baari mein groups theek ho gaye. Inertia 100 aise aaya: har group mein doori 5, 0 aur 5 hai, toh 25 + 0 + 25 = 50, aur do group milakar 100."
@@ -107,6 +110,9 @@
       "Yeh gol aur lagbhag barabar phaile jhund maan kar chalta hai. Chaand ya ghere jaise jhund ko beech se kaat deta hai.",
       "Features ki naap alag ho toh badi naap wala column hi faisla karta hai."
      ]
+    },
+    {
+     "film": "outlier"
     },
     {
      "table": {

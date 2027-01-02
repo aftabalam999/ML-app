@@ -14,7 +14,7 @@ Machine learning seekhna hai, par English ki moti kitaabein samajh nahi aati? ML
 
 HAR LESSON MEIN
 • Padho: chhote cards aur pictures
-• Detail: zyadatar ML aur deep learning lessons mein poori baat, step by step, hisaab aur interview sawaalon ke saath
+• Detail: zyadatar ML aur deep learning lessons mein poori baat, step by step, hisaab, chalte hue chitra aur interview sawaalon ke saath
 • Quiz: 4 sawaal, turant jawab
 • Chalao: asli Python aur scikit-learn, phone par hi
 • Karo: ek challenge jise app khud check karta hai, hints ke saath

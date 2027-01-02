@@ -11,6 +11,9 @@
    "title": "Self-attention: line khud ko dekhti hai",
    "blocks": [
     "Pehle decoder encoder ko dekhta tha. Self-attention mein ek hi line ke shabd ek doosre ko dekhte hain. \"Meena ne Farah ko chhaata diya kyunki woh bheeg rahi thi\" mein \"woh\" Farah hai. Yeh samajhne ke liye \"woh\" ko \"Farah\" aur \"bheeg\" dono par dhyaan dena padega.",
+    {
+     "film": "woh-kaun"
+    },
     "Embedding mein \"sona\" ka ek hi vector hota hai, chahe neend ki baat ho ya gehne ki. Self-attention ke baad har shabd ke vector mein pados ki baat mil jaati hai. \"Sona mehnga hai\" wala sona ab \"sona chahiye, neend aa rahi hai\" wale se alag dikhta hai. Ise contextual embedding kehte hain."
    ]
   },
@@ -67,6 +70,9 @@
    "title": "Haath se: lesson wala example",
    "blocks": [
     "Do shabd, Q = K = [[1, 0], [0, 1]], aur V = [[10, 0], [0, 20]]. Yahan d = 2, toh √d = 1.414.",
+    {
+     "film": "char-kadam"
+    },
     {
      "example": "Shabd 1 ke score: [1, 0]\n√2 se bhaag: [0.71, 0]\ne^score: 2.03 aur 1.00, jod 3.03\nDhyaan: 0.67 aur 0.33\n\nNaya vector = 0.67 x [10, 0] + 0.33 x [0, 20]\n            = [6.7, 6.6]"
     },

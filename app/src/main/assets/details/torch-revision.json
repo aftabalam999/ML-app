@@ -29,6 +29,9 @@
     {
      "code": "import torch\nimport torch.nn as nn\ntorch.manual_seed(0)\nX, y = torch.randn(64, 4), torch.randint(0, 3, (64,))\nmodel = nn.Sequential(nn.Linear(4, 16), nn.ReLU(), nn.Linear(16, 3))\nopt = torch.optim.Adam(model.parameters(), lr=0.001)\nloss_fn = nn.CrossEntropyLoss()\n\nmodel.train()\nopt.zero_grad()                 # purane gradient saaf\nloss = loss_fn(model(X), y)     # andaza aur galti\nloss.backward()                 # gradient\nopt.step()                      # weights badlo"
     },
+    {
+     "film": "loop"
+    },
     "zero_grad kyun? PyTorch naye gradient ko purane mein JODTA hai. Saaf na karo toh har kadam pichhle saare kadam ka bojh lekar chalega."
    ]
   },
@@ -156,7 +159,10 @@
       ]
      }
     },
-    "Kahani bhi yaad rakho, interviewer isi par chalta hai. Linear network photo mein pados kho deta tha, toh CNN aaya. Order nahi samajhta tha, toh RNN aaya. RNN lambi baat bhoolta tha, toh LSTM aur GRU aaye. Ek context vector chhota pada, toh attention juda. RNN parallel nahi chalta tha, toh Transformer ne use hata hi diya."
+    "Kahani bhi yaad rakho, interviewer isi par chalta hai. Linear network photo mein pados kho deta tha, toh CNN aaya. Order nahi samajhta tha, toh RNN aaya. RNN lambi baat bhoolta tha, toh LSTM aur GRU aaye. Ek context vector chhota pada, toh attention juda. RNN parallel nahi chalta tha, toh Transformer ne use hata hi diya.",
+    {
+     "film": "kahani"
+    }
    ]
   },
   {

@@ -21,6 +21,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import java.io.File
 import kotlin.math.abs
 
 sealed interface LabState {
@@ -350,6 +351,69 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
     private val details = app.assets.list("details").orEmpty().toSet()
     private val films = app.assets.list("films").orEmpty().toSet()
 
+    // The video of the open lesson. A download goes on when the learner opens another lesson.
+    val videos = Videos(asset("videos.json"), app.noBackupFilesDir)
+    var video by mutableStateOf<Videos.Video?>(null)
+        private set
+    /** The open lesson's video is on the phone. */
+    var videoHere by mutableStateOf(false)
+        private set
+    /** The lesson whose video is downloading, and how much of it is there. */
+    var videoLoading by mutableStateOf<String?>(null)
+        private set
+    var videoBytes by mutableStateOf(0L)
+        private set
+    var videoProblem by mutableStateOf<String?>(null)
+        private set
+    /** The file on screen, or null. */
+    var watching by mutableStateOf<File?>(null)
+        private set
+    var watchedTo by mutableIntStateOf(0)
+    var videoPlaying by mutableStateOf(false)
+    private var videoJob: Job? = null
+    private val videoTurn = Mutex()
+
+    fun getVideo() {
+        val video = video ?: return
+        if (videoLoading == video.slug) return
+        videoJob?.cancel()
+        videoProblem = null
+        val loader = videos.loader(video)
+        videoLoading = video.slug
+        videoBytes = loader.downloadedBytes
+        // One at a time; a cancelled one may still be writing its last piece.
+        videoJob = viewModelScope.launch { videoTurn.withLock {
+            val failure = withContext(Dispatchers.IO) {
+                val job = coroutineContext
+                var shown = 0L
+                runCatching {
+                    loader.download({ bytes -> if (bytes - shown > 200_000) { shown = bytes; viewModelScope.launch { if (videoLoading == video.slug) videoBytes = bytes } } }, { job.isActive })
+                }.exceptionOrNull()
+            }
+            videoLoading = null
+            if (this@LessonViewModel.video == video) {
+                videoHere = videos.file(video) != null
+                if (!videoHere) videoProblem = if (failure is CodeLab.NoSpace) "Phone mein jagah kam hai. Kareeb ${mb(video.size) + 20} MB khaali karo, phir dobara try karo."
+                else "Download ruk gaya. Internet check karke dobara try karo, jitna ho chuka hai wahin se aage badhega."
+            }
+        } }
+    }
+
+    fun pauseVideo() { videoJob?.cancel(); videoLoading = null }
+
+    fun removeVideo() {
+        video?.let(videos::remove)
+        videoHere = false
+    }
+
+    fun watch() {
+        watchedTo = 0
+        videoPlaying = true
+        watching = video?.let(videos::file)
+    }
+
+    fun closeVideo() { watching = null; videoPlaying = false }
+
     /** Puts [lesson] on the table: nothing run yet, and a clean Python. */
     private fun load(lesson: Lesson) {
         if (runningCell != null) stop()
@@ -360,6 +424,9 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         places.clear()
         this.lesson = lesson
         detail = if ("${lesson.slug}.json" in details) Detail.parse(asset("details/${lesson.slug}.json"), if ("${lesson.slug}.json" in films) Film.parseAll(asset("films/${lesson.slug}.json")) else emptyMap()) else null
+        video = videos[lesson.slug].takeIf { detail != null }
+        videoHere = video?.let { videos.file(it) } != null
+        videoProblem = null
         quiz = QuizRun(lesson.quiz)
         step = if (lesson.id in done) null else progress.getString("step/${lesson.id}", null)
         results.clear()

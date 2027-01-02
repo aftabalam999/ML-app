@@ -1,0 +1,390 @@
+{
+ "title": "Text se Number: TF-IDF",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "2/10",
+   "answer": "0.2"
+  },
+  {
+   "calc": "4 - 1",
+   "answer": "3"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! तुमने लिखा, चाय गरम है. दोस्त झट से समझ गया. पर कंप्यूटर? उसको तो बस नंबर समझ आते हैं!",
+   "caption": "Namaste dosto! Tumne likha, chai garam hai. Dost jhat se samajh gaya. Par computer? Usko toh bas number samajh aate hain!",
+   "chapter": "Shabd se number",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "chai garam hai",
+     "color": "yellow",
+     "at": "chai garam"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Par computer",
+    "where": "right"
+   }
+  },
+  {
+   "say": "तो हर मैसेज को नंबरों की लिस्ट बनाना पड़ता है. सबसे आसान तरीका... शब्दों को गिन लो! इसका नाम है बैग ऑफ वर्ड्स.",
+   "caption": "Toh har message ko numbers ki list banana padta hai. Sabse aasaan tareeka... shabdon ko gin lo! Iska naam hai bag of words.",
+   "hop": "shabdon ko",
+   "add": [
+    {
+     "text": "Bag of words: shabd gino",
+     "color": "green",
+     "at": "shabdon ko"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Sabse aasaan",
+    "where": [
+     640,
+     370
+    ],
+    "size": 95
+   }
+  },
+  {
+   "say": "चलो करते हैं. ऊपर हमारा पहला मैसेज है. नीचे पाँच कॉलम हैं, हर अलग शब्द का अपना एक कॉलम.",
+   "caption": "Chalo karte hain. Upar hamara pehla message hai. Neeche 5 column hain, har alag shabd ka apna ek column.",
+   "chapter": "Bag of words",
+   "clear": true,
+   "film": "text-tfidf/ginti#0",
+   "film_at": "Upar"
+  },
+  {
+   "say": "अब हर शब्द अपने कॉलम में गिरा! शब्द आया तो एक, नहीं आया तो ज़ीरो. मैसेज बन गया, पाँच नंबर.",
+   "caption": "Ab har shabd apne column mein gira! Shabd aaya toh 1, nahi aaya toh 0. Message ban gaya, 5 number.",
+   "look": true,
+   "film": "text-tfidf/ginti#1",
+   "film_at": "apne column"
+  },
+  {
+   "say": "दूसरा मैसेज भी ऐसे ही भर गया. और तीसरा है, समोसा गरम गरम है. इसमें गरम दो बार आया!",
+   "caption": "Doosra message bhi aise hi bhar gaya. Aur teesra hai, samosa garam garam hai. Ismein garam 2 baar aaya!",
+   "film": "text-tfidf/ginti#3"
+  },
+  {
+   "say": "तो वहाँ दो लिख दिया. पर एक चीज़ खो गई. कौन सा शब्द पहले आया, ये अब पता नहीं चलता.",
+   "caption": "Toh wahan 2 likh diya. Par ek cheez kho gayi. Kaunsa shabd pehle aaya, yeh ab pata nahi chalta.",
+   "mood": "confused",
+   "film": "text-tfidf/ginti#4"
+  },
+  {
+   "say": "नया मैसेज आया, कॉफ़ी गरम है. पर कॉफ़ी का कॉलम तो है ही नहीं! तो मॉडल के लिए कॉफ़ी गायब.",
+   "caption": "Naya message aaya, coffee garam hai. Par coffee ka column toh hai hi nahi! Toh model ke liye coffee gaayab.",
+   "mood": "surprised",
+   "film": "text-tfidf/ginti#6",
+   "film_at": "Par coffee"
+  },
+  {
+   "say": "अब एक मज़ेदार मुश्किल. सर्विस बहुत अच्छी है. सर्विस अच्छी नहीं है. मतलब बिल्कुल उल्टा, है ना?",
+   "caption": "Ab ek mazedaar mushkil. Service bahut achhi hai. Service achhi nahi hai. Matlab bilkul ulta, hai na?",
+   "chapter": "Jodi aur TF-IDF",
+   "clear": true,
+   "film": "text-tfidf/jodi#0",
+   "film_at": "Service bahut",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "पर अकेले शब्द गिनो, तो चार में से तीन एक जैसे! मॉडल को तारीफ़ और शिकायत, दोनों मिलते जुलते लगते हैं.",
+   "caption": "Par akele shabd gino, toh 4 mein se 3 ek jaise! Model ko tareef aur shikayat, dono milte julte lagte hain.",
+   "mood": "confused",
+   "film": "text-tfidf/jodi#1",
+   "film_at": "toh 4"
+  },
+  {
+   "say": "हल ये है, दो दो शब्द साथ में लो. इसे बाइग्राम कहते हैं. देखो, अच्छी नहीं, अब खुद एक कॉलम है!",
+   "caption": "Hal yeh hai, do do shabd saath mein lo. Ise bigram kehte hain. Dekho, achhi nahi, ab khud ek column hai!",
+   "look": true,
+   "film": "text-tfidf/jodi#3",
+   "film_at": "Ise bigram",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब एक भी जोड़ी एक जैसी नहीं. मॉडल दोनों को अलग कर सकता है! बस एक कीमत है, कॉलम बहुत बढ़ जाते हैं.",
+   "caption": "Ab ek bhi jodi ek jaisi nahi. Model dono ko alag kar sakta hai! Bas ek keemat hai, column bahut badh jaate hain.",
+   "hop": "alag kar",
+   "film": "text-tfidf/jodi#4"
+  },
+  {
+   "say": "दूसरी दिक्कत. है जैसा शब्द हर मैसेज में आता है, पर कुछ बताता नहीं. खास शब्द को ज़्यादा वज़न दो. यही है टी एफ आई डी एफ!",
+   "caption": "Doosri dikkat. Hai jaisa shabd har message mein aata hai, par kuch batata nahi. Khaas shabd ko zyada wazan do. Yahi hai TF-IDF!",
+   "clear": true,
+   "add": [
+    {
+     "text": "TF: yahan kitna?",
+     "color": "blue",
+     "at": "Doosri"
+    },
+    {
+     "text": "IDF: baaki jagah kitna kam?",
+     "color": "violet",
+     "at": "par kuch"
+    },
+    {
+     "text": "wazan = TF × IDF",
+     "color": "green",
+     "at": "Yahi hai"
+    }
+   ]
+  },
+  {
+   "say": "वही तीसरा मैसेज लो, समोसा गरम गरम है. चार में से दो शब्द गरम हैं. तो गरम का टी एफ सबसे बड़ा.",
+   "caption": "Wahi teesra message lo, samosa garam garam hai. 4 mein se 2 shabd garam hain. Toh garam ka TF sabse bada.",
+   "clear": true,
+   "film": "text-tfidf/wazan#0",
+   "film_at": "4 mein"
+  },
+  {
+   "say": "अब देखो, कौन सा शब्द कितनी जगह है. है तीनों मैसेज में मिला. और समोसा... सिर्फ़ इसी एक में!",
+   "caption": "Ab dekho, kaunsa shabd kitni jagah hai. Hai teeno message mein mila. Aur samosa... sirf isi ek mein!",
+   "look": true,
+   "film": "text-tfidf/wazan#1"
+  },
+  {
+   "say": "जो शब्द जितनी कम जगह मिले, उसका आई डी एफ उतना बड़ा. हर जगह मिलने वाले शब्द का... ज़ीरो!",
+   "caption": "Jo shabd jitni kam jagah mile, uska IDF utna bada. Har jagah milne wale shabd ka... 0!",
+   "film": "text-tfidf/wazan#2",
+   "film_at": "uska IDF"
+  },
+  {
+   "say": "दोनों को गुणा करो. आम शब्द गायब! और समोसा, एक ही बार आकर भी, सबसे भारी. वही तो इस मैसेज की पहचान है!",
+   "caption": "Dono ko guna karo. Aam shabd gaayab! Aur samosa, ek hi baar aakar bhi, sabse bhaari. Wahi toh is message ki pehchaan hai!",
+   "hop": "sabse bhaari",
+   "film": "text-tfidf/wazan#4",
+   "film_at": "Aam shabd"
+  },
+  {
+   "say": "अब तुम्हारी बारी! एक मैसेज में दस शब्द हैं. ऑफर दो बार आया. ऑफर का टी एफ कितना?",
+   "caption": "Ab tumhari baari! Ek message mein 10 shabd hain. Offer 2 baar aaya. Offer ka TF kitna?",
+   "chapter": "Tumhari baari",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 1.5,
+   "add": [
+    {
+     "text": "Kul shabd: 10",
+     "color": "yellow",
+     "at": "Ek message"
+    },
+    {
+     "text": "offer: 2 baar",
+     "color": "white",
+     "at": "Offer 2"
+    },
+    {
+     "text": "TF =",
+     "color": "white",
+     "at": "Offer ka"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Offer ka",
+    "where": "right"
+   }
+  },
+  {
+   "say": "दो बटा दस... ज़ीरो पॉइंट दो! शाबाश! देखा, कितना आसान है?",
+   "caption": "2 bata 10... 0.2! Shabaash! Dekha, kitna aasaan hai?",
+   "extend": [
+    {
+     "line": 2,
+     "text": "2 / 10 = 0.2",
+     "color": "green",
+     "at": "0.2",
+     "arrow": false
+    }
+   ]
+  },
+  {
+   "say": "रुको, एक आम गलती! कॉलम सिर्फ़ ट्रेन डेटा से बनते हैं. टेस्ट पर दोबारा बनाए, तो कॉलमों का मतलब ही बदल जाएगा.",
+   "caption": "Ruko, ek aam galti! Column sirf train data se bante hain. Test par dobara banaye, toh columns ka matlab hi badal jaayega.",
+   "chapter": "Galti aur kab use karein",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "Train: fit aur transform",
+     "color": "green",
+     "at": "Column sirf"
+    },
+    {
+     "text": "Test: sirf transform",
+     "color": "yellow",
+     "at": "Test par"
+    }
+   ]
+  },
+  {
+   "say": "और ये देखो. आम शब्द हटाते समय, नॉट भी हट गया. नॉट गुड बन गया गुड! शिकायत तारीफ़ बन गई.",
+   "caption": "Aur yeh dekho. Aam shabd hatate samay, not bhi hat gaya. Not good ban gaya good! Shikayat tareef ban gayi.",
+   "clear": true,
+   "mood": "confused",
+   "add": [
+    {
+     "text": "not good: shikayat",
+     "color": "white",
+     "at": "Not good"
+    },
+    {
+     "text": "good: tareef ?!",
+     "color": "pink",
+     "at": "Shikayat"
+    }
+   ]
+  },
+  {
+   "say": "स्पैम या शिकायत पहचाननी हो, तो ये तेज़ है, और अक्सर काफ़ी अच्छा. पर अच्छा और बढ़िया का मिलता मतलब, ये नहीं समझता.",
+   "caption": "Spam ya shikayat pehchaanni ho, toh yeh tez hai, aur aksar kaafi achha. Par achha aur badhiya ka milta matlab, yeh nahi samajhta.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Spam, shikayat: achha",
+     "color": "green",
+     "at": "Spam"
+    },
+    {
+     "text": "Matlab nahi samajhta",
+     "color": "pink",
+     "at": "Par achha"
+    }
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "हाँ, कोड वाला फ़ॉर्मूला थोड़ा अलग होता है. तो हाथ का नंबर और कोड का नंबर अलग आए, तो घबराना मत!",
+   "caption": "Haan, code wala formula thoda alag hota hai. Toh haath ka number aur code ka number alag aaye, toh ghabrana mat!",
+   "add": [
+    {
+     "text": "Code ka formula thoda alag",
+     "color": "yellow",
+     "at": "code wala"
+    }
+   ],
+   "doodle": {
+    "kind": "smile",
+    "at": "toh ghabrana",
+    "where": [
+     1040,
+     310
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "चलो, प्रैक्टिस! वीडियो रोको, और तीनों सवाल खुद करो.",
+   "caption": "Chalo, practice! Video roko, aur teeno sawaal khud karo.",
+   "chapter": "Practice",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "laal laal neela: laal kitni baar?",
+     "color": "yellow"
+    },
+    {
+     "text": "Har message mein mile: IDF =",
+     "color": "yellow"
+    },
+    {
+     "text": "4 shabd se kitni jodi?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "khud",
+    "where": [
+     480,
+     400
+    ],
+    "size": 75
+   }
+  },
+  {
+   "say": "पहला, दो बार. दूसरा, ज़ीरो. तीसरा, तीन जोड़ियाँ! सब सही? तो ताली बजाओ अपने लिए!",
+   "caption": "Pehla, 2 baar. Doosra, 0. Teesra, 3 jodiyan! Sab sahi? Toh taali bajao apne liye!",
+   "clear": true,
+   "add": [
+    {
+     "text": "laal: 2 baar",
+     "color": "green",
+     "at": "2 baar"
+    },
+    {
+     "text": "IDF = 0",
+     "color": "green",
+     "at": "0."
+    },
+    {
+     "text": "4 − 1 = 3 jodi",
+     "color": "green",
+     "at": "3 jodiyan"
+    }
+   ],
+   "doodle": {
+    "kind": "confetti",
+    "at": "Sab sahi",
+    "where": "right"
+   }
+  },
+  {
+   "say": "अगले वीडियो में कल का अंदाज़ा लगाएँगे. एक हलवाई की सेल से सीखेंगे, टाइम सीरीज़!",
+   "caption": "Agle video mein kal ka andaza lagayenge. Ek halwai ki sale se seekhenge, time series!",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: time series",
+     "color": "yellow",
+     "at": "Agle"
+    }
+   ],
+   "doodle": {
+    "kind": "clock",
+    "at": "kal ka",
+    "where": [
+     1000,
+     300
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "तब तक... बाय बाय!",
+   "caption": "Tab tak... bye bye!",
+   "clear": true,
+   "hop": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   }
+  }
+ ],
+ "youtube": {
+  "search": "tf idf in hindi",
+  "title": "TF IDF in Hindi: text ko number kaise banayein, bag of words aur bigram | Machine Learning",
+  "description": "TF IDF in Hindi (टी एफ आई डी एफ): chai aur samose wale messages se seekho ki text number kaise banta hai, bigram kyun chahiye, aur khaas shabd ko zyada wazan kaise milta hai.\n\n#MachineLearning #TFIDF #MLinHindi",
+  "tags": [
+   "tf idf in hindi",
+   "tf idf",
+   "bag of words in hindi",
+   "bigram",
+   "text to numbers machine learning",
+   "nlp in hindi"
+  ]
+ }
+}

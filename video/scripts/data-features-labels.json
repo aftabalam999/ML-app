@@ -1,0 +1,414 @@
+{
+ "title": "Data: features aur label",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! दोस्त से पूछो, मेरा घर कितने का बिकेगा? वो पहले खुद सवाल पूछेगा!",
+   "caption": "Namaste dosto! Dost se poocho, mera ghar kitne ka bikega? Woh pehle khud sawaal poochhega!",
+   "chapter": "Dost ke sawaal",
+   "add": [
+    {
+     "text": "Mera ghar kitne ka?",
+     "color": "yellow",
+     "at": "mera ghar"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Woh pehle",
+    "where": "right"
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "कितना बड़ा है? कितने कमरे हैं? कितना पुराना है? जो वो पूछता है, वो फ़ीचर्स हैं. जो आखिर में बताता है, वो लेबल!",
+   "caption": "Kitna bada hai? Kitne kamre hain? Kitna purana hai? Jo woh poochhta hai, woh features hain. Jo aakhir mein batata hai, woh label!",
+   "add": [
+    {
+     "text": "Features: size, kamre, umar",
+     "color": "blue",
+     "at": "Jo woh"
+    },
+    {
+     "text": "Label: keemat",
+     "color": "orange",
+     "at": "Jo aakhir"
+    }
+   ]
+  },
+  {
+   "say": "मॉडल को भी यही चाहिए, एक टेबल में. देखो, चार घर हैं. उनका साइज़, कमरे, उम्र और कीमत.",
+   "caption": "Model ko bhi yahi chahiye, ek table mein. Dekho, 4 ghar hain. Unka size, kamre, umar aur keemat.",
+   "clear": true,
+   "chapter": "Table ko samjho",
+   "film": "data-features-labels/x-aur-y#0",
+   "film_at": "Dekho"
+  },
+  {
+   "say": "एक रो, यानी एक पूरा घर. जैसे ये वाला. बारह सौ स्क्वेयर फ़ुट, तीन कमरे, और कीमत बावन लाख.",
+   "caption": "Ek row, yaani ek poora ghar. Jaise yeh wala. 1200 sq ft, 3 kamre, aur keemat 52 lakh.",
+   "film": "data-features-labels/x-aur-y#1",
+   "film_at": "Ek row"
+  },
+  {
+   "say": "हमें बतानी है कीमत. तो कीमत वाला कॉलम है लेबल. बाकी तीनों कॉलम... फ़ीचर्स!",
+   "caption": "Humein batani hai keemat. Toh keemat wala column hai label. Baaki teeno column... features!",
+   "film": "data-features-labels/x-aur-y#2",
+   "film_at": "Toh keemat"
+  },
+  {
+   "say": "अब टेबल को दो हिस्सों में खोलो. फ़ीचर्स वाली टेबल का नाम एक्स. और लेबल वाली लिस्ट का नाम वाई.",
+   "caption": "Ab table ko 2 hisson mein kholo. Features wali table ka naam X. Aur label wali list ka naam y.",
+   "chapter": "X aur y",
+   "film": "data-features-labels/x-aur-y#3",
+   "film_at": "Ab table"
+  },
+  {
+   "say": "एक्स में चार रो और तीन कॉलम हैं. वाई में चार कीमतें. और दोनों का क्रम बिल्कुल एक जैसा है.",
+   "caption": "X mein 4 row aur 3 column hain. y mein 4 keematein. Aur dono ka kram bilkul ek jaisa hai.",
+   "doodle": {
+    "kind": "tick",
+    "at": "Aur dono",
+    "where": [
+     1090,
+     190
+    ],
+    "size": 75
+   },
+   "look": true
+  },
+  {
+   "say": "सीखते समय मॉडल दोनों देखता है. इस घर का जवाब ये, उस घर का जवाब वो. ऐसे ही रूल बनता है.",
+   "caption": "Seekhte samay model dono dekhta hai. Is ghar ka jawab yeh, us ghar ka jawab woh. Aise hi rule banta hai.",
+   "film": "data-features-labels/x-aur-y#4",
+   "film_at": "Is ghar"
+  },
+  {
+   "say": "पर नया घर आया, तो सिर्फ़ एक्स मिलता है. उसकी कीमत तो किसी को पता ही नहीं! वही मॉडल बताएगा.",
+   "caption": "Par naya ghar aaya, toh sirf X milta hai. Uski keemat toh kisi ko pata hi nahi! Wahi model batayega.",
+   "film": "data-features-labels/x-aur-y#5",
+   "film_at": "Par naya"
+  },
+  {
+   "say": "छोटे में लिखें, तो वाई बराबर एफ़ ऑफ़ एक्स. एक्स डालो, वाई निकलेगा. और ये एफ़? वही रूल, जो मॉडल सीखता है.",
+   "caption": "Chhote mein likhein, toh y = f(X). X daalo, y niklega. Aur yeh f? Wahi rule, jo model seekhta hai.",
+   "clear": true,
+   "add": [
+    {
+     "text": "y = f(X)",
+     "color": "yellow",
+     "at": "y = f"
+    },
+    {
+     "text": "X: jo pata hai",
+     "color": "white",
+     "at": "X daalo"
+    },
+    {
+     "text": "y: jo batana hai",
+     "color": "white",
+     "at": "y niklega"
+    },
+    {
+     "text": "f: seekha hua rule",
+     "color": "green",
+     "at": "Wahi rule"
+    }
+   ]
+  },
+  {
+   "say": "लेबल कौन है, ये टेबल नहीं बताती. तुम्हारा सवाल बताता है! घर की उम्र पूछो, तो उम्र ही लेबल बन जाएगी.",
+   "caption": "Label kaun hai, yeh table nahi batati. Tumhara sawaal batata hai! Ghar ki umar poocho, toh umar hi label ban jaayegi.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Sawaal badla, label badla",
+     "color": "yellow",
+     "at": "Tumhara"
+    },
+    {
+     "text": "Ghar ki umar kitni?",
+     "color": "white",
+     "at": "Ghar ki"
+    },
+    {
+     "text": "Label = umar",
+     "color": "orange",
+     "at": "umar hi"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Tumhara",
+    "where": [
+     1090,
+     190
+    ],
+    "size": 75
+   }
+  },
+  {
+   "say": "फ़ीचर्स कई तरह के होते हैं. साइज़ और कमरे नंबर हैं, सीधा दे दो. रंग और शहर नाम हैं, उन्हें पहले नंबर बनाना पड़ता है.",
+   "caption": "Features kai tarah ke hote hain. Size aur kamre number hain, seedha de do. Rang aur shehar naam hain, unhe pehle number banana padta hai.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Size, kamre: number",
+     "color": "blue",
+     "at": "Size aur"
+    },
+    {
+     "text": "Rang, shehar: naam",
+     "color": "orange",
+     "at": "Rang aur"
+    },
+    {
+     "text": "Naam ko pehle number banao",
+     "color": "white",
+     "at": "unhe pehle"
+    }
+   ]
+  },
+  {
+   "say": "और पिन कोड? दिखता नंबर है, पर है नाम! सोचो, दो पिन कोड का एवरेज... कोई मतलब ही नहीं.",
+   "caption": "Aur PIN code? Dikhta number hai, par hai naam! Socho, 2 PIN code ka average... koi matlab hi nahi.",
+   "add": [
+    {
+     "text": "PIN code: yeh bhi naam hai!",
+     "color": "pink",
+     "at": "par hai"
+    }
+   ],
+   "mood": "surprised"
+  },
+  {
+   "say": "अब तुम्हारी बारी! उसी घर वाली टेबल से बताना है, कमरे कितने होंगे. तो लेबल कौन, और फ़ीचर्स कौन?",
+   "caption": "Ab tumhari baari! Usi ghar wali table se batana hai, kamre kitne honge. Toh label kaun, aur features kaun?",
+   "clear": true,
+   "chapter": "Tumhari baari",
+   "add": [
+    {
+     "text": "size, kamre, umar, keemat",
+     "color": "white",
+     "at": "Usi"
+    },
+    {
+     "text": "Sawaal: kamre kitne?",
+     "color": "yellow",
+     "at": "kamre kitne"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Toh label",
+    "where": [
+     1090,
+     250
+    ],
+    "size": 75
+   },
+   "mood": "homeEager",
+   "pause": 1.5
+  },
+  {
+   "say": "जो बताना है, वही लेबल... यानी कमरे! और साइज़, उम्र, कीमत, तीनों फ़ीचर्स. शाबाश!",
+   "caption": "Jo batana hai, wahi label... yaani kamre! Aur size, umar, keemat, teeno features. Shabaash!",
+   "add": [
+    {
+     "text": "Label: kamre",
+     "color": "orange",
+     "at": "yaani"
+    },
+    {
+     "text": "Features: size, umar, keemat",
+     "color": "green",
+     "at": "Aur size"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "अब एक गलती, जो चुपके से होती है. देखो, यहाँ हर घर अपनी कीमत से जुड़ा है.",
+   "caption": "Ab ek galti, jo chupke se hoti hai. Dekho, yahan har ghar apni keemat se juda hai.",
+   "clear": true,
+   "chapter": "Kahan galti hoti hai",
+   "film": "data-features-labels/kram-toota#0",
+   "film_at": "Dekho",
+   "add": [
+    {
+     "text": "Chupke wali galti",
+     "color": "pink"
+    }
+   ]
+  },
+  {
+   "say": "किसी ने सिर्फ़ एक्स को उम्र के हिसाब से लगा दिया. वाई वहीं का वहीं. अरे, लकीरें उलझ गईं!",
+   "caption": "Kisi ne sirf X ko umar ke hisaab se laga diya. y wahin ka wahin. Arre, lakeerein ulajh gayin!",
+   "film": "data-features-labels/kram-toota#1",
+   "film_at": "Kisi ne",
+   "mood": "confused"
+  },
+  {
+   "say": "अब छियासठ लाख का घर, मॉडल को तीस लाख का लगेगा. और कोई एरर भी नहीं आएगा!",
+   "caption": "Ab 66 lakh ka ghar, model ko 30 lakh ka lagega. Aur koi error bhi nahi aayega!",
+   "film": "data-features-labels/kram-toota#2",
+   "film_at": "Ab 66",
+   "mood": "surprised"
+  },
+  {
+   "say": "सही तरीका ये है. पूरी टेबल को साथ में लगाओ, और एक्स और वाई बाद में अलग करो.",
+   "caption": "Sahi tareeka yeh hai. Poori table ko saath mein lagao, aur X aur y baad mein alag karo.",
+   "film": "data-features-labels/kram-toota#3",
+   "film_at": "Poori",
+   "extend": [
+    {
+     "line": 0,
+     "text": "poori table saath",
+     "color": "green",
+     "at": "Poori"
+    }
+   ]
+  },
+  {
+   "say": "फ़ीचर चुनते समय दो सवाल पूछो. क्या इससे जवाब बदलता है? और क्या ये अंदाज़े के समय पता होगा?",
+   "caption": "Feature chunte samay 2 sawaal poocho. Kya isse jawab badalta hai? Aur kya yeh andaze ke samay pata hoga?",
+   "clear": true,
+   "add": [
+    {
+     "text": "1. Isse jawab badalta hai?",
+     "color": "yellow",
+     "at": "Kya isse"
+    },
+    {
+     "text": "2. Andaze ke samay pata hoga?",
+     "color": "yellow",
+     "at": "Aur kya"
+    }
+   ]
+  },
+  {
+   "say": "जैसे रजिस्ट्री का टैक्स. वो तो घर बिकने के बाद पता चलता है! उसे फ़ीचर बनाया, तो जवाब पहले ही लीक हो गया.",
+   "caption": "Jaise registry ka tax. Woh toh ghar bikne ke baad pata chalta hai! Usse feature banaya, toh jawab pehle hi leak ho gaya.",
+   "add": [
+    {
+     "text": "Registry ka tax: baad mein pata",
+     "color": "white",
+     "at": "Woh toh"
+    },
+    {
+     "text": "Isko kehte hain data leakage",
+     "color": "pink",
+     "at": "toh jawab"
+    }
+   ]
+  },
+  {
+   "say": "अब प्रैक्टिस! वीडियो रोको, और तीनों के जवाब खुद सोचो.",
+   "caption": "Ab practice! Video roko, aur teeno ke jawab khud socho.",
+   "clear": true,
+   "chapter": "Practice",
+   "add": [
+    {
+     "text": "20 ghar, 5 features. X ka shape?",
+     "color": "yellow"
+    },
+    {
+     "text": "Malik ka naam feature banega?",
+     "color": "yellow"
+    },
+    {
+     "text": "Naye ghar par kya doge, X ya y?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "khud",
+    "where": [
+     1090,
+     370
+    ],
+    "size": 45
+   },
+   "mood": "homeEager",
+   "pause": 2
+  },
+  {
+   "say": "बीस रो, पाँच कॉलम. मालिक का नाम? नहीं, उससे कीमत नहीं बदलती. और नए घर पर... सिर्फ़ एक्स. वाह!",
+   "caption": "20 row, 5 column. Malik ka naam? Nahi, usse keemat nahi badalti. Aur naye ghar par... sirf X. Waah!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "(20, 5)",
+     "color": "green",
+     "arrow": false,
+     "at": "20 row"
+    },
+    {
+     "line": 1,
+     "text": "nahi",
+     "color": "green",
+     "arrow": false,
+     "at": "Nahi"
+    },
+    {
+     "line": 2,
+     "text": "X",
+     "color": "green",
+     "arrow": false,
+     "at": "sirf X"
+    }
+   ],
+   "hop": "Waah"
+  },
+  {
+   "say": "टेबल तैयार है! अब इससे पहला मॉडल बनाएँगे, एक सीधी लाइन वाला. अगला वीडियो, लीनियर रिग्रेशन.",
+   "caption": "Table taiyaar hai! Ab isse pehla model banayenge, ek seedhi line wala. Agla video, linear regression.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Agla: linear regression",
+     "color": "yellow",
+     "at": "Agla"
+    }
+   ],
+   "doodle": {
+    "kind": "star",
+    "at": "Agla",
+    "where": [
+     640,
+     330
+    ],
+    "size": 90
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "चलो, मिलते हैं. तब तक... बाय बाय!",
+   "caption": "Chalo, milte hain. Tab tak... bye bye!",
+   "clear": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "hop": "bye"
+  }
+ ],
+ "youtube": {
+  "search": "features and labels in machine learning",
+  "title": "Features and Labels in Machine Learning: X aur y ka matlab, Hindi mein",
+  "description": "Features and labels in machine learning, Hindi mein (फ़ीचर्स और लेबल): 4 ghar ki table se samjho row, column, X aur y, aur woh galti jo bina error ke model bigaad deti hai.\n\n#MachineLearning #MLinHindi #DataScience",
+  "tags": [
+   "features and labels in machine learning",
+   "features and labels",
+   "features and labels in ml",
+   "machine learning in hindi",
+   "x and y in machine learning",
+   "data leakage in hindi"
+  ]
+ }
+}

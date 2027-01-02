@@ -1,0 +1,367 @@
+{
+ "title": "Photo dekhkar line likho",
+ "subtitle": "PyTorch aur Deep Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "0.9 * 0.6 * 0.3",
+   "answer": "0.162"
+  },
+  {
+   "calc": "0.9 * 0.4 * 0.9",
+   "answer": "0.324"
+  },
+  {
+   "calc": "0.9 * 0.4",
+   "answer": "0.36"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! फोन को फोटो दिखाओ, और फोन खुद बोले, एक कुत्ता घास पर बैठा है. मज़ेदार है ना?",
+   "caption": "Namaste dosto! Phone ko photo dikhao, aur phone khud bole, ek kutta ghaas par baitha hai. Mazedaar hai na?",
+   "chapter": "Photo se line",
+   "mood": "homeEager",
+   "doodle": {
+    "kind": "stars",
+    "where": [
+     640,
+     330
+    ],
+    "at": "Mazedaar",
+    "size": 90
+   },
+   "add": [
+    {
+     "text": "Photo andar, line bahar",
+     "color": "yellow",
+     "at": "ek kutta"
+    }
+   ]
+  },
+  {
+   "say": "आज यही प्रोजेक्ट बनाएँगे! पहले मॉडल बस एक लेबल देता था, कुत्ता. अब पूरी लाइन चाहिए. चीज़ें, उनका रिश्ता, और सही ग्रामर.",
+   "caption": "Aaj yahi project banayenge! Pehle model bas ek label deta tha, kutta. Ab poori line chahiye. Cheezein, unka rishta, aur sahi grammar.",
+   "clear": true,
+   "hop": "Aaj",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Label: kutta",
+     "color": "blue",
+     "at": "bas ek"
+    },
+    {
+     "text": "Caption: ek kutta ghaas par hai",
+     "color": "green",
+     "at": "Ab poori"
+    }
+   ]
+  },
+  {
+   "say": "ढाँचा वही एनकोडर डिकोडर है! बस अंदर हिंदी लाइन की जगह... फोटो है.",
+   "caption": "Dhaancha wahi encoder-decoder hai! Bas andar Hindi line ki jagah... photo hai.",
+   "clear": true,
+   "doodle": {
+    "kind": "bulb",
+    "where": [
+     640,
+     370
+    ],
+    "at": "Bas andar",
+    "size": 85
+   },
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Encoder: photo ko samjho",
+     "color": "blue",
+     "at": "Dhaancha"
+    },
+    {
+     "text": "Decoder: line likho",
+     "color": "green",
+     "at": "photo hai"
+    }
+   ]
+  },
+  {
+   "say": "चलो, देखो! फोटो में कुत्ता घास पर खड़ा है. इससे हमें एक लाइन बनानी है.",
+   "caption": "Chalo, dekho! Photo mein kutta ghaas par khada hai. Isse humein ek line banani hai.",
+   "chapter": "Model ki nazar",
+   "clear": true,
+   "film": "project-caption/nazar#0",
+   "film_at": "Photo mein",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "एनकोडर फोटो को छोटे टुकड़ों में बाँटता है. हर टुकड़ा, नंबरों की एक लिस्ट बन जाता है.",
+   "caption": "Encoder photo ko chhote tukdon mein baantta hai. Har tukda, numbers ki ek list ban jaata hai.",
+   "film": "project-caption/nazar#1",
+   "film_at": "Encoder",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब डिकोडर लिखता है. कुत्ता लिखते वक्त उसकी नज़र कुत्ते वाले टुकड़ों पर गई!",
+   "caption": "Ab decoder likhta hai. Kutta likhte waqt uski nazar kutte wale tukdon par gayi!",
+   "film": "project-caption/nazar#2",
+   "look": true,
+   "film_at": "Kutta likhte",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अगला शब्द, घास. देखो, नज़र नीचे खिसक गई! फोटो वही है, बस ध्यान बदल गया.",
+   "caption": "Agla shabd, ghaas. Dekho, nazar neeche khisak gayi! Photo wahi hai, bas dhyaan badal gaya.",
+   "film": "project-caption/nazar#3",
+   "look": true,
+   "film_at": "Dekho",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "पर लिखने के लिए रिश्ता चाहिए. तो नज़र वहाँ गई, जहाँ कुत्ता और घास मिलते हैं. ये नज़र हमने समझाने के लिए बनाई है.",
+   "caption": "Par likhne ke liye rishta chahiye. Toh nazar wahan gayi, jahan kutta aur ghaas milte hain. Yeh nazar humne samjhane ke liye banayi hai.",
+   "film": "project-caption/nazar#4",
+   "film_at": "Toh nazar",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "और आखिर में, है. फिर एंड का निशान आया, और लाइन पूरी. वाह!",
+   "caption": "Aur aakhir mein, hai. Phir end ka nishaan aaya, aur line poori. Waah!",
+   "film": "project-caption/nazar#5",
+   "hop": "Waah",
+   "film_at": "Aur aakhir",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब असली खेल. हर शब्द का एक चांस होता है. पूरी लाइन का चांस, सबका गुणा!",
+   "caption": "Ab asli khel. Har shabd ka ek chance hota hai. Poori line ka chance, sabka guna!",
+   "chapter": "Greedy fans gaya",
+   "clear": true,
+   "film": "project-caption/do-raaste#0",
+   "film_at": "Har shabd",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "पहला तरीका है ग्रीडी, यानी लालची. वो हर मोड़ पर सबसे चौड़ी सड़क लेता है. तो उसने कुत्ता चुन लिया.",
+   "caption": "Pehla tareeka hai greedy, yaani laalchi. Woh har mod par sabse chaudi sadak leta hai. Toh usne kutta chun liya.",
+   "clear": true,
+   "film": "project-caption/do-raaste#1",
+   "film_at": "Toh usne",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "पर आगे जाम मिल गया! कुत्ता के बाद कोई शब्द पक्का नहीं था. लाइन का चांस बना... ज़ीरो पॉइंट एक छह दो.",
+   "caption": "Par aage jam mil gaya! Kutta ke baad koi shabd pakka nahi tha. Line ka chance bana... 0.162.",
+   "film": "project-caption/do-raaste#2",
+   "mood": "confused",
+   "film_at": "Par aage"
+  },
+  {
+   "say": "दूसरा तरीका, बीम सर्च. एक की जगह दो रास्ते साथ रखो. कुत्ता भी, और बिल्ली भी!",
+   "caption": "Doosra tareeka, beam search. Ek ki jagah 2 raaste saath rakho. Kutta bhi, aur billi bhi!",
+   "chapter": "Beam search",
+   "clear": true,
+   "film": "project-caption/do-raaste#3",
+   "film_at": "Kutta bhi",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "जो सबसे कमज़ोर है, उसको काट दो. सिर्फ ऊपर के दो ज़िंदा रहते हैं.",
+   "caption": "Jo sabse kamzor hai, usko kaat do. Sirf upar ke 2 zinda rehte hain.",
+   "film": "project-caption/do-raaste#4",
+   "film_at": "Jo sabse",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब दोनों को आगे बढ़ाओ. अब तुम्हारी बारी! इन सब में सबसे बड़ा नंबर किसका है?",
+   "caption": "Ab dono ko aage badhao. Ab tumhari baari! In sab mein sabse bada number kiska hai?",
+   "film": "project-caption/do-raaste#5",
+   "mood": "homeEager",
+   "pause": 1.5,
+   "film_at": "Ab dono"
+  },
+  {
+   "say": "एक बिल्ली सोई! चांस ज़ीरो पॉइंट तीन दो चार. ग्रीडी से पूरा दोगुना. शाबाश!",
+   "caption": "Ek billi soyi! Chance 0.324. Greedy se poora dugna. Shabaash!",
+   "film": "project-caption/do-raaste#6",
+   "film_at": "Ek billi",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "ये रहा पूरा हिसाब. कुत्ते वाली लाइन, और बिल्ली वाली लाइन. देखो, आखिरी नंबर ने खेल बदल दिया!",
+   "caption": "Yeh raha poora hisaab. Kutte wali line, aur billi wali line. Dekho, aakhri number ne khel badal diya!",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "0.9 × 0.6 × 0.3 = 0.162",
+     "color": "orange",
+     "at": "Kutte wali"
+    },
+    {
+     "text": "0.9 × 0.4 × 0.9 = 0.324",
+     "color": "green",
+     "at": "aur billi"
+    }
+   ]
+  },
+  {
+   "say": "लंबी लाइन में गुणा से नंबर बहुत छोटा हो जाता है. इसलिए कंप्यूटर लॉग लेता है. गुणा बना जोड़, और जीतने वाला वही.",
+   "caption": "Lambi line mein guna se number bahut chhota ho jaata hai. Isliye computer log leta hai. Guna bana jod, aur jeetne wala wahi.",
+   "mood": "headTilt",
+   "add": [
+    {
+     "text": "log: guna ki jagah jod",
+     "color": "blue",
+     "at": "Isliye"
+    }
+   ]
+  },
+  {
+   "say": "रुको, एक गलती मत करना! फोटो को खुद छोटा बड़ा करके मत दो. हर मॉडल का अपना प्रोसेसर होता है, वही यूज़ करो.",
+   "caption": "Ruko, ek galti mat karna! Photo ko khud chhota bada karke mat do. Har model ka apna processor hota hai, wahi use karo.",
+   "chapter": "Galti aur bharosa",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "Photo khud resize? Nahi!",
+     "color": "pink",
+     "at": "Photo ko"
+    },
+    {
+     "text": "Usi model ka processor",
+     "color": "green",
+     "at": "Har model"
+    }
+   ]
+  },
+  {
+   "say": "कभी कभी मॉडल वो भी लिख देता है, जो फोटो में है ही नहीं. तो किसी को रास्ता बताना हो, तो सिर्फ इस पर भरोसा मत करो.",
+   "caption": "Kabhi kabhi model woh bhi likh deta hai, jo photo mein hai hi nahi. Toh kisi ko raasta batana ho, toh sirf is par bharosa mat karo.",
+   "mood": "confused",
+   "add": [
+    {
+     "text": "Raasta batana? Akela bharosa nahi",
+     "color": "pink",
+     "at": "Toh kisi"
+    }
+   ]
+  },
+  {
+   "say": "बीम कब लें? जब अच्छी लाइन चाहिए, और थोड़ा ज़्यादा हिसाब चलेगा. जल्दी हो, तो ग्रीडी. सबसे अच्छी लाइन की गारंटी दोनों नहीं देते.",
+   "caption": "Beam kab lein? Jab achhi line chahiye, aur thoda zyada hisaab chalega. Jaldi ho, toh greedy. Sabse achhi line ki guarantee dono nahi dete.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Achhi line chahiye: beam",
+     "color": "green",
+     "at": "Jab achhi"
+    },
+    {
+     "text": "Jaldi chahiye: greedy",
+     "color": "orange",
+     "at": "Jaldi ho"
+    }
+   ]
+  },
+  {
+   "say": "दिमाग की कसरत! वीडियो रोको, और दोनों का जवाब निकालो.",
+   "caption": "Dimaag ki kasrat! Video roko, aur dono ka jawab nikaalo.",
+   "chapter": "Practice",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 2,
+   "doodle": {
+    "kind": "dots",
+    "where": [
+     640,
+     370
+    ],
+    "at": "Video roko",
+    "size": 85
+   },
+   "add": [
+    {
+     "text": "0.9 × 0.4 =",
+     "color": "yellow"
+    },
+    {
+     "text": "1 hi raasta rakho, kya bana?",
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "say": "पहला, ज़ीरो पॉइंट तीन छह. और एक ही रास्ता रखा, तो बीम बन गया... ग्रीडी!",
+   "caption": "Pehla, 0.36. Aur ek hi raasta rakha, toh beam ban gaya... greedy!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "0.36",
+     "color": "green",
+     "arrow": false,
+     "at": "0.36"
+    }
+   ],
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Greedy!",
+     "color": "green",
+     "at": "greedy!"
+    }
+   ]
+  },
+  {
+   "say": "बहुत बढ़िया, प्रोजेक्ट पूरा! अगले वीडियो में पूरे पाई टॉर्च का रिवीज़न करेंगे. इंटरव्यू की तैयारी!",
+   "caption": "Bahut badhiya, project poora! Agle video mein poore PyTorch ka revision karenge. Interview ki taiyaari!",
+   "clear": true,
+   "mood": "homeEager",
+   "doodle": {
+    "kind": "confetti",
+    "where": [
+     640,
+     340
+    ],
+    "at": "Bahut badhiya",
+    "size": 95
+   },
+   "add": [
+    {
+     "text": "Agla: PyTorch revision",
+     "color": "yellow",
+     "at": "Agle video"
+    }
+   ]
+  },
+  {
+   "say": "तब तक अपनी फोटो पर लाइन लिखो... बाय बाय!",
+   "caption": "Tab tak apni photo par line likho... bye bye!",
+   "hop": true,
+   "clear": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "mood": "homeHappy"
+  }
+ ],
+ "youtube": {
+  "search": "image captioning project",
+  "title": "Image Captioning Project in Hindi: photo dekhkar line likho | Beam Search vs Greedy",
+  "description": "Image captioning project in Hindi: model photo ke tukde dekhkar ek-ek shabd kaise likhta hai, aur beam search greedy se behtar line kaise dhoondta hai.\n\n#ImageCaptioning #DeepLearning #MLinHindi",
+  "tags": [
+   "image captioning project",
+   "image captioning",
+   "image captioning in hindi",
+   "beam search in hindi",
+   "greedy vs beam search",
+   "vision transformer",
+   "deep learning project in hindi"
+  ]
+ }
+}

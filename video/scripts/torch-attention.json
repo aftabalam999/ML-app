@@ -1,0 +1,431 @@
+{
+ "title": "Transformer aur Attention",
+ "subtitle": "PyTorch aur Deep Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "512 / 8",
+   "answer": "64"
+  },
+  {
+   "calc": "100 * 100",
+   "answer": "10000"
+  },
+  {
+   "calc": "1000 * 1000",
+   "answer": "1000000"
+  },
+  {
+   "calc": "10 * 10",
+   "answer": "100"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! एक लाइन सुनो. मीना ने फराह को छाता दिया, क्योंकि वो भीग रही थी.",
+   "caption": "Namaste dosto! Ek line suno. Meena ne Farah ko chhaata diya, kyunki woh bheeg rahi thi.",
+   "chapter": "Woh kaun?",
+   "mood": "homeEager",
+   "film": "torch-attention/woh-kaun#0",
+   "film_at": "Meena ne"
+  },
+  {
+   "say": "बताओ, यहाँ वो कौन है? मीना, या फराह? तुमने झट से समझ लिया, फराह! पर मशीन कैसे समझे?",
+   "caption": "Batao, yahan woh kaun hai? Meena, ya Farah? Tumne jhat se samajh liya, Farah! Par machine kaise samjhe?",
+   "film": "torch-attention/woh-kaun#1",
+   "doodle": {
+    "kind": "question",
+    "where": [
+     1090,
+     150
+    ],
+    "at": "Par machine",
+    "size": 75
+   },
+   "film_at": "woh kaun",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "हल है सेल्फ अटेंशन. लाइन का हर शब्द, बाकी सब शब्दों को सीधे देखता है. और पूछता है, मेरे काम का कौन?",
+   "caption": "Hal hai self-attention. Line ka har shabd, baaki sab shabdon ko seedhe dekhta hai. Aur poochhta hai, mere kaam ka kaun?",
+   "film": "torch-attention/woh-kaun#2",
+   "look": true,
+   "film_at": "Line ka",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "मोटी लकीर, मतलब ज़्यादा ध्यान. तो अब वो के अंदर, फराह और भीगने की बात मिल गई!",
+   "caption": "Moti lakeer, matlab zyada dhyaan. Toh ab woh ke andar, Farah aur bheegne ki baat mil gayi!",
+   "film": "torch-attention/woh-kaun#3",
+   "hop": "mil gayi",
+   "film_at": "Toh ab",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "पहले ये काम आर एन एन करता था, एक एक शब्द पढ़कर. दसवें शब्द से पहले, नौ शब्द पढ़ने ही पड़ते थे.",
+   "caption": "Pehle yeh kaam RNN karta tha, ek-ek shabd padhkar. Shabd 10 se pehle, 9 shabd padhne hi padte the.",
+   "clear": true,
+   "mood": "headTilt",
+   "add": [
+    {
+     "text": "RNN: ek-ek shabd, line mein",
+     "color": "pink",
+     "at": "ek-ek shabd"
+    }
+   ]
+  },
+  {
+   "say": "फिर एक पेपर ने कहा, आर एन एन हटा दो! सब शब्द एक साथ पढ़ो, बस अटेंशन रखो. यही बना... ट्रांसफॉर्मर!",
+   "caption": "Phir ek paper ne kaha, RNN hata do! Sab shabd ek saath padho, bas attention rakho. Yahi bana... Transformer!",
+   "doodle": {
+    "kind": "burst",
+    "where": [
+     640,
+     370
+    ],
+    "at": "Yahi bana",
+    "size": 95
+   },
+   "hop": "Transformer",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Transformer: sab shabd ek saath",
+     "color": "green",
+     "at": "Sab shabd"
+    }
+   ]
+  },
+  {
+   "say": "अब अंदर चलते हैं. लाइब्रेरी सोचो. तुम एक सवाल लेकर जाते हो. वो है क्वेरी.",
+   "caption": "Ab andar chalte hain. Library socho. Tum ek sawaal lekar jaate ho. Woh hai Query.",
+   "chapter": "Query, Key, Value",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Query: mujhe kya chahiye?",
+     "color": "orange",
+     "at": "Woh hai"
+    }
+   ]
+  },
+  {
+   "say": "हर किताब पर एक चिप्पी लगी है, वो है की. और किताब के अंदर का माल, वो है वैल्यू.",
+   "caption": "Har kitaab par ek chippi lagi hai, woh hai Key. Aur kitaab ke andar ka maal, woh hai Value.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Key: mere paas kya hai?",
+     "color": "blue",
+     "at": "Har kitaab"
+    },
+    {
+     "text": "Value: andar ki jaankari",
+     "color": "green",
+     "at": "Aur kitaab"
+    }
+   ]
+  },
+  {
+   "say": "हर शब्द के पास ये तीनों होते हैं. तीनों उसी के नंबरों से बनते हैं, तीन अलग टेबल से गुणा करके. वही टेबल ट्रेनिंग सीखती है.",
+   "caption": "Har shabd ke paas yeh teeno hote hain. Teeno usi ke numbers se bante hain, 3 alag table se guna karke. Wahi table training seekhti hai.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "3 table: training inhe seekhti hai",
+     "color": "yellow",
+     "at": "3 alag"
+    }
+   ]
+  },
+  {
+   "say": "चलो, हाथ से करके दिखाती हूँ! दो शब्द हैं. पहला शब्द अपनी क्वेरी लेकर आया. दोनों के पास अपनी की और वैल्यू है.",
+   "caption": "Chalo, haath se karke dikhati hoon! 2 shabd hain. Pehla shabd apni Query lekar aaya. Dono ke paas apni Key aur Value hai.",
+   "chapter": "Chaar kadam, haath se",
+   "clear": true,
+   "film": "torch-attention/char-kadam#0",
+   "film_at": "2 shabd",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "पहला कदम, स्कोर. क्वेरी को हर की से मिलाओ, गुणा करके जोड़ो. अपनी की से मिला एक, दूसरी से ज़ीरो.",
+   "caption": "Pehla kadam, score. Query ko har Key se milao, guna karke jodo. Apni Key se mila 1, doosri se 0.",
+   "film": "torch-attention/char-kadam#1",
+   "look": true,
+   "film_at": "Query ko",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "दूसरा कदम, छोटा करो. हर स्कोर को रूट टू से भाग दो. एक बन गया... ज़ीरो पॉइंट सात एक.",
+   "caption": "Doosra kadam, chhota karo. Har score ko root 2 se bhaag do. 1 ban gaya... 0.71.",
+   "film": "torch-attention/char-kadam#2",
+   "film_at": "1 ban",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "तीसरा कदम, सॉफ्टमैक्स. अब ये ध्यान बन गया. अपने ऊपर करीब सड़सठ परसेंट, दूसरे पर तैंतीस.",
+   "caption": "Teesra kadam, softmax. Ab yeh dhyaan ban gaya. Apne upar kareeb 67%, doosre par 33%.",
+   "film": "torch-attention/char-kadam#3",
+   "film_at": "Ab yeh",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "चौथा कदम, मिलाओ! हर वैल्यू को उसके ध्यान से गुणा करो, और जोड़ दो.",
+   "caption": "Chautha kadam, milao! Har Value ko uske dhyaan se guna karo, aur jod do.",
+   "film": "torch-attention/char-kadam#4",
+   "look": true,
+   "film_at": "Har Value",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "ये रहा शब्द का नया वेक्टर! अपनी बात ज़्यादा, पड़ोसी की थोड़ी. बस, यही है पूरा अटेंशन!",
+   "caption": "Yeh raha shabd ka naya vector! Apni baat zyada, padosi ki thodi. Bas, yahi hai poora attention!",
+   "film": "torch-attention/char-kadam#5",
+   "hop": "Bas",
+   "film_at": "Yeh raha",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "पर रूट से भाग क्यों दिया? बड़े स्कोर पर सॉफ्टमैक्स सारा ध्यान एक ही शब्द को दे देता है. फिर सीखना लगभग रुक जाता है.",
+   "caption": "Par root se bhaag kyun diya? Bade score par softmax saara dhyaan ek hi shabd ko de deta hai. Phir seekhna lagbhag ruk jaata hai.",
+   "clear": true,
+   "mood": "headTilt",
+   "add": [
+    {
+     "text": "softmax( Q × K / root d ) × V",
+     "color": "yellow"
+    },
+    {
+     "text": "root d: score ko chhota rakho",
+     "color": "blue",
+     "at": "Bade score"
+    }
+   ]
+  },
+  {
+   "say": "एक लाइन में कई रिश्ते होते हैं. इसलिए कई हेड साथ चलते हैं, हर एक कुछ अलग देखता है. पाँच सौ बारह नंबर, आठ हेड में बँटे.",
+   "caption": "Ek line mein kai rishte hote hain. Isliye kai heads saath chalte hain, har ek kuch alag dekhta hai. 512 numbers, 8 heads mein bante.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Multi-head: kai nazar ek saath",
+     "color": "green",
+     "at": "Isliye kai"
+    },
+    {
+     "text": "512 / 8 = 64 numbers har head",
+     "color": "white",
+     "at": "512 numbers"
+    }
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! सब शब्द एक साथ पढ़े, तो ऑर्डर खो गया. कुत्ते ने बिल्ली को भगाया, या बिल्ली ने कुत्ते को? मॉडल को कैसे बताओगे?",
+   "caption": "Ab tumhari baari! Sab shabd ek saath padhe, toh order kho gaya. Kutte ne billi ko bhagaya, ya billi ne kutte ko? Model ko kaise bataoge?",
+   "chapter": "Tumhari baari",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 1.5,
+   "doodle": {
+    "kind": "dots",
+    "where": "right",
+    "at": "Model ko"
+   },
+   "add": [
+    {
+     "text": "Kutte ne billi ko bhagaya",
+     "color": "blue",
+     "at": "Kutte ne"
+    },
+    {
+     "text": "Billi ne kutte ko bhagaya",
+     "color": "orange",
+     "at": "ya billi"
+    }
+   ]
+  },
+  {
+   "say": "हर जगह का एक निशान जोड़ दो! इसे कहते हैं पोज़िशनल एनकोडिंग. सही सोचा? शाबाश!",
+   "caption": "Har jagah ka ek nishaan jod do! Ise kehte hain positional encoding. Sahi socha? Shabaash!",
+   "good": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Shabd + jagah ka nishaan",
+     "color": "green",
+     "at": "Har jagah"
+    }
+   ]
+  },
+  {
+   "say": "एक आम गलती! लोग ध्यान के नंबरों को मॉडल के वेट समझ लेते हैं. नहीं! वो हर नई लाइन पर नए बनते हैं.",
+   "caption": "Ek aam galti! Log dhyaan ke numbers ko model ke weights samajh lete hain. Nahi! Woh har nayi line par naye bante hain.",
+   "chapter": "Galti aur kharcha",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "Dhyaan: har line par naya",
+     "color": "pink",
+     "at": "Nahi!"
+    },
+    {
+     "text": "Seekhta kaun hai? Q, K, V ki table",
+     "color": "green",
+     "at": "naye bante"
+    }
+   ]
+  },
+  {
+   "say": "और इसका खर्चा भी है. सौ शब्द की लाइन में दस हज़ार स्कोर. हज़ार शब्द हों, तो पूरे दस लाख!",
+   "caption": "Aur iska kharcha bhi hai. 100 shabd ki line mein 10,000 score. 1,000 shabd hon, toh poore 10 lakh!",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "100 × 100 = 10000",
+     "color": "white",
+     "at": "mein 10,000"
+    },
+    {
+     "text": "1000 × 1000 = 1000000",
+     "color": "pink",
+     "at": "1,000 shabd"
+    },
+    {
+     "text": "Line 10 guna, hisaab 100 guna",
+     "color": "yellow",
+     "at": "toh poore"
+    }
+   ]
+  },
+  {
+   "say": "तो कब लें? बहुत सारा डेटा हो, या पहले से ट्रेन किया मॉडल मिल जाए. डेटा बहुत कम हो, तो छोटा एल एस टी एम आज़माओ.",
+   "caption": "Toh kab lein? Bahut saara data ho, ya pehle se train kiya model mil jaaye. Data bahut kam ho, toh chhota LSTM aazmao.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Bada data: Transformer",
+     "color": "green",
+     "at": "Bahut saara"
+    },
+    {
+     "text": "Trained model mile: Transformer",
+     "color": "green",
+     "at": "ya pehle"
+    },
+    {
+     "text": "Bahut kam data: chhota LSTM",
+     "color": "blue",
+     "at": "Data bahut"
+    }
+   ]
+  },
+  {
+   "say": "अब ज़रा दिमाग चलाओ. तीन सवाल हैं, वीडियो रोककर सोचो!",
+   "caption": "Ab zara dimaag chalao. 3 sawaal hain, video rokkar socho!",
+   "chapter": "Practice",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 2,
+   "doodle": {
+    "kind": "dots",
+    "where": [
+     640,
+     400
+    ],
+    "at": "video rokkar",
+    "size": 80
+   },
+   "add": [
+    {
+     "text": "Sawaal kaun poochhta hai: Q, K ya V?",
+     "color": "yellow"
+    },
+    {
+     "text": "10 shabd ki line, kitne score?",
+     "color": "yellow"
+    },
+    {
+     "text": "Softmax ke baad row ka jod?",
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "say": "सवाल पूछती है क्वेरी. दस गुणा दस, सौ स्कोर. और हर रो का जोड़... एक!",
+   "caption": "Sawaal poochhti hai Query. 10 guna 10, 100 score. Aur har row ka jod... 1!",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "1. Query",
+     "color": "green",
+     "at": "Query. 10"
+    },
+    {
+     "text": "2. 10 × 10 = 100",
+     "color": "green",
+     "at": "10 guna"
+    },
+    {
+     "text": "3. Jod 1",
+     "color": "green",
+     "at": "Aur har"
+    }
+   ]
+  },
+  {
+   "say": "अरे वाह, कमाल! पर ट्रांसफॉर्मर में सिर्फ अटेंशन नहीं है. उसके बाकी पुर्ज़े अगले वीडियो में जोड़ेंगे.",
+   "caption": "Arre waah, kamaal! Par Transformer mein sirf attention nahi hai. Uske baaki purze agle video mein jodenge.",
+   "clear": true,
+   "mood": "homeEager",
+   "doodle": {
+    "kind": "stars",
+    "where": [
+     640,
+     330
+    ],
+    "at": "Arre waah",
+    "size": 90
+   },
+   "add": [
+    {
+     "text": "Agla: Transformer, ek-ek purza",
+     "color": "yellow",
+     "at": "Uske baaki"
+    }
+   ]
+  },
+  {
+   "say": "तब तक अपना ध्यान रखना... बाय बाय!",
+   "caption": "Tab tak apna dhyaan rakhna... bye bye!",
+   "hop": true,
+   "clear": true,
+   "doodle": {
+    "kind": "star",
+    "where": "center"
+   },
+   "mood": "homeHappy"
+  }
+ ],
+ "youtube": {
+  "search": "self attention in transformer in hindi",
+  "title": "Self Attention in Transformer in Hindi: Query, Key, Value haath se | Attention Mechanism",
+  "description": "Self attention in Transformer in Hindi (सेल्फ अटेंशन): ek shabd baaki shabdon ko kaise dekhta hai. Query, Key, Value, chaar kadam ka hisaab, multi-head aur positional encoding.\n\n#Transformer #Attention #MLinHindi",
+  "tags": [
+   "self attention in transformer in hindi",
+   "attention mechanism in hindi",
+   "query key value",
+   "self attention",
+   "transformer in hindi",
+   "multi head attention",
+   "positional encoding",
+   "deep learning in hindi"
+  ]
+ }
+}

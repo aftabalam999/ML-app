@@ -1,0 +1,447 @@
+{
+ "title": "Gradient descent: model seekhta kaise hai",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "0 - 0.02 * (-111)",
+   "answer": "2.22"
+  },
+  {
+   "calc": "5 - 0.1 * 10",
+   "answer": "4"
+  },
+  {
+   "calc": "8 - 0.5 * 2",
+   "answer": "7"
+  },
+  {
+   "calc": "10 - 0.1 * (-20)",
+   "answer": "12"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! सोचो, तुम पहाड़ पर हो, और चारों तरफ़ कोहरा है. कुछ दिख नहीं रहा. नीचे कैसे पहुँचोगे?",
+   "caption": "Namaste dosto! Socho, tum pahaad par ho, aur chaaron taraf kohra hai. Kuch dikh nahi raha. Neeche kaise pahunchoge?",
+   "chapter": "Pahaad aur kohra",
+   "add": [
+    {
+     "text": "Kohre mein neeche kaise?",
+     "color": "yellow",
+     "at": "Neeche"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Neeche",
+    "where": "right"
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "पैर से ढलान पहचानो. नीचे की तरफ़ एक छोटा कदम लो. फिर दोबारा! यही है... ग्रेडिएंट डिसेंट.",
+   "caption": "Pair se dhalaan pehchano. Neeche ki taraf ek chhota kadam lo. Phir dobara! Yahi hai... gradient descent.",
+   "add": [
+    {
+     "text": "1. Dhalaan dekho",
+     "color": "blue",
+     "at": "Pair se"
+    },
+    {
+     "text": "2. Chhota kadam neeche",
+     "color": "orange",
+     "at": "Neeche ki"
+    },
+    {
+     "text": "3. Dohrao",
+     "color": "green",
+     "at": "Phir"
+    }
+   ],
+   "hop": "Phir"
+  },
+  {
+   "say": "मॉडल की घाटी है, उसकी गलती. जितना नीचे, गलती उतनी कम. उसे ऐसे नंबर चाहिए, जिनसे गलती सबसे कम हो.",
+   "caption": "Model ki ghaati hai, uski galti. Jitna neeche, galti utni kam. Usse aise number chahiye, jinse galti sabse kam ho.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Ghaati = model ki galti (MSE)",
+     "color": "yellow",
+     "at": "Model ki"
+    },
+    {
+     "text": "Sabse neeche = sabse kam galti",
+     "color": "white",
+     "at": "Jitna"
+    }
+   ]
+  },
+  {
+   "say": "चलो लाइन को सीखते देखते हैं. शुरू में डब्ल्यू ज़ीरो, बी ज़ीरो. लाइन ज़मीन पर पड़ी है! गुलाबी लकीरें गलतियाँ हैं.",
+   "caption": "Chalo line ko seekhte dekhte hain. Shuru mein w zero, b zero. Line zameen par padi hai! Gulaabi lakeerein galtiyan hain.",
+   "clear": true,
+   "chapter": "Line seekhti hai",
+   "film": "gradient-descent/line-chale#0",
+   "film_at": "Shuru",
+   "film_hide": [
+    "y90"
+   ]
+  },
+  {
+   "say": "पहला कदम! गलती बड़ी थी, तो कदम भी बड़ा. लाइन एकदम ऊपर उठी, और गलती तीन हज़ार से पाँच सौ के नीचे आ गई.",
+   "caption": "Pehla kadam! Galti badi thi, toh kadam bhi bada. Line ekdum upar uthi, aur galti 3000 se 500 ke neeche aa gayi.",
+   "film": "gradient-descent/line-chale#1",
+   "film_at": "Line ekdum",
+   "film_hide": [
+    "y90"
+   ],
+   "mood": "surprised"
+  },
+  {
+   "say": "दूसरा कदम. ढलान हल्की हुई, तो कदम अपने आप छोटा हो गया. गलती अब एक सौ अठारह.",
+   "caption": "Doosra kadam. Dhalaan halki hui, toh kadam apne aap chhota ho gaya. Galti ab 118.",
+   "film": "gradient-descent/line-chale#2",
+   "film_at": "Dhalaan",
+   "film_hide": [
+    "y90"
+   ]
+  },
+  {
+   "say": "बीस कदम बाद लाइन काफ़ी पास है. गलती पचास से भी कम.",
+   "caption": "20 kadam baad line kaafi paas hai. Galti 50 se bhi kam.",
+   "film": "gradient-descent/line-chale#3",
+   "film_at": "20 kadam",
+   "film_hide": [
+    "y90"
+   ]
+  },
+  {
+   "say": "और बहुत सारे कदम बाद... लाइन डॉट्स के बीच बैठ गई! गलती बस दो पॉइंट एक तीन. इससे कम हो ही नहीं सकती.",
+   "caption": "Aur bahut saare kadam baad... line dots ke beech baith gayi! Galti bas 2.13. Isse kam ho hi nahi sakti.",
+   "film": "gradient-descent/line-chale#4",
+   "film_at": "line dots",
+   "film_hide": [
+    "y90"
+   ],
+   "hop": "line dots"
+  },
+  {
+   "say": "हर कदम का फ़ॉर्मूला एक ही है. नया डब्ल्यू, बराबर पुराना डब्ल्यू, माइनस रेट गुना ग्रेडिएंट. बी के लिए भी यही.",
+   "caption": "Har kadam ka formula ek hi hai. Naya w, barabar purana w, minus rate × gradient. b ke liye bhi yahi.",
+   "clear": true,
+   "chapter": "Kadam ka formula",
+   "add": [
+    {
+     "text": "naya w = w − rate × gradient",
+     "color": "yellow",
+     "at": "Naya w"
+    }
+   ]
+  },
+  {
+   "say": "ग्रेडिएंट बताता है, चढ़ाई किस तरफ़ है. हमें नीचे जाना है, इसलिए माइनस! और रेट बताता है, कदम कितना बड़ा.",
+   "caption": "Gradient batata hai, chadhai kis taraf hai. Humein neeche jaana hai, isliye minus! Aur rate batata hai, kadam kitna bada.",
+   "add": [
+    {
+     "text": "gradient: chadhai kis taraf",
+     "color": "blue",
+     "at": "Gradient"
+    },
+    {
+     "text": "minus: humein neeche jaana hai",
+     "color": "white",
+     "at": "isliye"
+    },
+    {
+     "text": "rate: kadam kitna bada",
+     "color": "orange",
+     "at": "Aur rate"
+    }
+   ]
+  },
+  {
+   "say": "पहला कदम हाथ से करें? बी ज़ीरो था. ग्रेडिएंट माइनस एक सौ ग्यारह. रेट ज़ीरो पॉइंट ज़ीरो दो.",
+   "caption": "Pehla kadam haath se karein? b zero tha. Gradient minus 111. Rate 0.02.",
+   "clear": true,
+   "add": [
+    {
+     "text": "b = 0",
+     "color": "white",
+     "at": "b zero"
+    },
+    {
+     "text": "gradient = −111",
+     "color": "white",
+     "at": "Gradient"
+    },
+    {
+     "text": "rate = 0.02",
+     "color": "white",
+     "at": "Rate"
+    }
+   ]
+  },
+  {
+   "say": "माइनस और माइनस मिलकर प्लस! तो बी बढ़कर हो गया... दो पॉइंट दो दो. बस, यही बार बार होता है.",
+   "caption": "Minus aur minus milkar plus! Toh b badhkar ho gaya... 2.22. Bas, yahi baar baar hota hai.",
+   "add": [
+    {
+     "text": "0 − 0.02 × (−111) = 2.22",
+     "color": "green",
+     "at": "2.22"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "पर रेट कितना रखें? तीन गेंदें हैं, एक जैसी घाटी में. फ़र्क सिर्फ़ रेट का है.",
+   "caption": "Par rate kitna rakhein? 3 gend hain, ek jaisi ghaati mein. Farq sirf rate ka hai.",
+   "clear": true,
+   "chapter": "Learning rate",
+   "film": "gradient-descent/teen-rate#0",
+   "film_at": "3 gend"
+  },
+  {
+   "say": "पहला कदम! बीच वाली लगभग नीचे पहुँच गई. पर बड़े रेट वाली तो घाटी के पार कूद गई!",
+   "caption": "Pehla kadam! Beech wali lagbhag neeche pahunch gayi. Par bade rate wali toh ghaati ke paar kood gayi!",
+   "film": "gradient-descent/teen-rate#1",
+   "film_at": "Beech",
+   "mood": "surprised"
+  },
+  {
+   "say": "आठ कदम बाद देखो. छोटा रेट, अभी भी रास्ते में. बड़ा रेट, हर बार और ऊपर! गलती घटने की जगह बढ़ रही है.",
+   "caption": "8 kadam baad dekho. Chhota rate, abhi bhi raaste mein. Bada rate, har baar aur upar! Galti ghatne ki jagah badh rahi hai.",
+   "film": "gradient-descent/teen-rate#5",
+   "film_at": "8 kadam",
+   "look": true
+  },
+  {
+   "say": "अब घाटी को ऊपर से देखो. फ़ीचर्स की नाप अलग अलग हो, तो घाटी लंबी और पतली हो जाती है.",
+   "caption": "Ab ghaati ko upar se dekho. Features ki naap alag alag ho, toh ghaati lambi aur patli ho jaati hai.",
+   "clear": true,
+   "film": "gradient-descent/ghaati#0",
+   "film_at": "Ab ghaati",
+   "add": [
+    {
+     "text": "Ghaati, upar se",
+     "color": "yellow",
+     "at": "Ab ghaati"
+    }
+   ]
+  },
+  {
+   "say": "छह कदम बाद, स्केलिंग वाली गेंद पहुँच गई. दूसरी अभी दीवारों से टकरा रही है! इसलिए, पहले स्केलिंग करो.",
+   "caption": "6 kadam baad, scaling wali gend pahunch gayi. Doosri abhi deewaron se takra rahi hai! Isliye, pehle scaling karo.",
+   "film": "gradient-descent/ghaati#3",
+   "film_at": "6 kadam",
+   "extend": [
+    {
+     "line": 0,
+     "text": "pehle scaling!",
+     "color": "green",
+     "at": "pehle scaling"
+    }
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! डब्ल्यू पाँच है, ग्रेडिएंट दस, और रेट ज़ीरो पॉइंट एक. नया डब्ल्यू कितना?",
+   "caption": "Ab tumhari baari! w 5 hai, gradient 10, aur rate 0.1. Naya w kitna?",
+   "clear": true,
+   "chapter": "Tumhari baari",
+   "add": [
+    {
+     "text": "w = 5, gradient = 10, rate = 0.1",
+     "color": "white",
+     "at": "w 5"
+    },
+    {
+     "text": "naya w = ?",
+     "color": "yellow",
+     "at": "Naya"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Naya",
+    "where": [
+     1090,
+     250
+    ],
+    "size": 75
+   },
+   "mood": "homeEager",
+   "pause": 1.5
+  },
+  {
+   "say": "रेट गुना ग्रेडिएंट, यानी एक. पाँच में से एक घटाओ... चार! शाबाश!",
+   "caption": "Rate × gradient, yaani 1. 5 mein se 1 ghatao... 4! Shabaash!",
+   "add": [
+    {
+     "text": "5 − 0.1 × 10 = 4",
+     "color": "green",
+     "at": "5 mein"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "अब आम गलती. गलती का ग्राफ़ ऊपर जा रहा हो, तो और कदम मत लो! रेट बड़ा है. उसे दस से भाग दो, और फिर चलाओ.",
+   "caption": "Ab aam galti. Error ka graph upar ja raha ho, toh aur kadam mat lo! Rate bada hai. Usse 10 se bhaag do, aur phir chalao.",
+   "clear": true,
+   "chapter": "Galti aur practice",
+   "add": [
+    {
+     "text": "Error badh raha hai?",
+     "color": "pink",
+     "at": "Error ka"
+    },
+    {
+     "text": "Aur kadam mat lo",
+     "color": "white",
+     "at": "toh aur"
+    },
+    {
+     "text": "rate / 10 karo, phir chalao",
+     "color": "green",
+     "at": "Usse 10"
+    }
+   ],
+   "mood": "surprised"
+  },
+  {
+   "say": "और इसे लेते कब हैं? जब लाखों नंबर सीखने हों, जैसे न्यूरल नेटवर्क में. वहाँ कोई सीधा फ़ॉर्मूला नहीं मिलता.",
+   "caption": "Aur isse lete kab hain? Jab lakhon number seekhne hon, jaise neural network mein. Wahan koi seedha formula nahi milta.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Lo: lakhon numbers seekhne hon",
+     "color": "green",
+     "at": "Jab lakhon"
+    },
+    {
+     "text": "Chhoti line: seedha formula bhi hai",
+     "color": "white",
+     "at": "Wahan"
+    }
+   ]
+  },
+  {
+   "say": "डेटा बहुत हो, तो हर कदम में थोड़ी रो लो, अक्सर बत्तीस से दो सौ छप्पन. इसे मिनी बैच कहते हैं.",
+   "caption": "Data bahut ho, toh har kadam mein thodi rows lo, aksar 32 se 256. Isse mini-batch kehte hain.",
+   "add": [
+    {
+     "text": "Mini-batch: 32 se 256 rows",
+     "color": "blue",
+     "at": "toh har"
+    }
+   ]
+  },
+  {
+   "say": "प्रैक्टिस करें? वीडियो रोको, और तीनों को हल करो.",
+   "caption": "Practice karein? Video roko, aur teeno ko hal karo.",
+   "clear": true,
+   "add": [
+    {
+     "text": "w 8, gradient 2, rate 0.5:",
+     "color": "yellow"
+    },
+    {
+     "text": "w 10, gradient −20, rate 0.1:",
+     "color": "yellow"
+    },
+    {
+     "text": "Error dheere gire, toh rate?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "aur teeno",
+    "where": [
+     1090,
+     370
+    ],
+    "size": 45
+   },
+   "mood": "homeEager",
+   "pause": 2
+  },
+  {
+   "say": "आठ माइनस एक... सात. दूसरे में माइनस माइनस प्लस, तो बारह. तीसरे में, रेट थोड़ा बढ़ाओ. ज़बरदस्त!",
+   "caption": "8 minus 1... 7. Doosre mein minus minus plus, toh 12. Teesre mein, rate thoda badhao. Zabardast!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "7",
+     "color": "green",
+     "arrow": false,
+     "at": "7. Doosre"
+    },
+    {
+     "line": 1,
+     "text": "12",
+     "color": "green",
+     "arrow": false,
+     "at": "12. Teesre"
+    },
+    {
+     "line": 2,
+     "text": "badhao",
+     "color": "green",
+     "arrow": false,
+     "at": "badhao"
+    }
+   ],
+   "hop": "Zabardast"
+  },
+  {
+   "say": "अब मॉडल सीख गया. पर वो कितना सही है? ये नापेंगे अगले वीडियो में.",
+   "caption": "Ab model seekh gaya. Par woh kitna sahi hai? Yeh naapenge agle video mein.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Agla: model kitna sahi hai?",
+     "color": "yellow",
+     "at": "Par woh"
+    }
+   ],
+   "doodle": {
+    "kind": "star",
+    "at": "agle",
+    "where": [
+     640,
+     330
+    ],
+    "size": 90
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "तब तक... बाय बाय!",
+   "caption": "Tab tak... bye bye!",
+   "clear": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "gradient descent in hindi",
+  "title": "Gradient Descent in Hindi: model kadam kadam par kaise seekhta hai | ML",
+  "description": "Gradient descent in Hindi (ग्रेडिएंट डिसेंट): pahaad se utarne jaisa idea, kadam ka formula, learning rate chhota ya bada ho toh kya hota hai, aur pehla kadam haath se.\n\n#GradientDescent #MachineLearning #MLinHindi",
+  "tags": [
+   "gradient descent in hindi",
+   "gradient descent",
+   "gradient descent in machine learning",
+   "learning rate in hindi",
+   "mini batch gradient descent in hindi",
+   "machine learning in hindi"
+  ]
+ }
+}

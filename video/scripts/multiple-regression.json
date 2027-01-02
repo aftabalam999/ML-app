@@ -1,0 +1,440 @@
+{
+ "title": "Kai features wala regression",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "9 * 0.9",
+   "answer": "8.1"
+  },
+  {
+   "calc": "3 * 2",
+   "answer": "6"
+  },
+  {
+   "calc": "4 * 10",
+   "answer": "40"
+  },
+  {
+   "calc": "2 * 4 + 5",
+   "answer": "13"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! दो घर हैं, दोनों तेरह सौ स्क्वेयर फ़ुट के. एक नया, और दूसरा पंद्रह साल पुराना. कीमत बराबर होगी?",
+   "caption": "Namaste dosto! 2 ghar hain, dono 1300 sq ft ke. Ek naya, aur doosra 15 saal purana. Keemat barabar hogi?",
+   "chapter": "Do ghar, ek size",
+   "add": [
+    {
+     "text": "Ghar 1: 1300 sq ft, naya",
+     "color": "white",
+     "at": "Ek naya"
+    },
+    {
+     "text": "Ghar 2: 1300 sq ft, 15 saal",
+     "color": "white",
+     "at": "aur doosra"
+    },
+    {
+     "text": "Keemat barabar?",
+     "color": "yellow",
+     "at": "Keemat"
+    }
+   ],
+   "mood": "homeEager"
+  },
+  {
+   "say": "नहीं ना! पर सिर्फ़ साइज़ देखने वाला मॉडल दोनों को एक ही कीमत बोलेगा. उसे और बातें भी बतानी पड़ेंगी.",
+   "caption": "Nahi na! Par sirf size dekhne wala model dono ko ek hi keemat bolega. Usse aur baatein bhi batani padengi.",
+   "add": [
+    {
+     "text": "Size + kamre + umar, teeno do!",
+     "color": "green",
+     "at": "Usse aur"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Usse aur",
+    "where": [
+     1090,
+     330
+    ],
+    "size": 55
+   }
+  },
+  {
+   "say": "इसे कहते हैं मल्टीपल लीनियर रिग्रेशन. हर फ़ीचर को अपना एक नंबर मिलता है. गुना करो, और सब जोड़ दो!",
+   "caption": "Isse kehte hain multiple linear regression. Har feature ko apna ek number milta hai. Guna karo, aur sab jod do!",
+   "clear": true,
+   "chapter": "Andaza kaise judta hai",
+   "add": [
+    {
+     "text": "Multiple linear regression",
+     "color": "green",
+     "at": "Isse kehte"
+    },
+    {
+     "text": "andaza = intercept",
+     "color": "white",
+     "at": "Har feature"
+    },
+    {
+     "text": "+ w1 × size",
+     "color": "blue",
+     "at": "Guna"
+    },
+    {
+     "text": "+ w2 × kamre",
+     "color": "orange",
+     "at": "aur sab"
+    },
+    {
+     "text": "+ w3 × umar",
+     "color": "pink",
+     "at": "jod do"
+    }
+   ]
+  },
+  {
+   "say": "मॉडल आठ घर देखकर ये नंबर सीख चुका है. अब एक नया घर जोड़ते हैं. शुरुआत इंटरसेप्ट से, तीन पॉइंट चार लाख.",
+   "caption": "Model 8 ghar dekhkar yeh number seekh chuka hai. Ab ek naya ghar jodte hain. Shuruaat intercept se, 3.4 lakh.",
+   "clear": true,
+   "film": "multiple-regression/hisse-judte#0",
+   "film_at": "Ab ek"
+  },
+  {
+   "say": "अब साइज़ का हिस्सा. ये सबसे लंबा है... चौवालीस पॉइंट चार लाख!",
+   "caption": "Ab size ka hissa. Yeh sabse lamba hai... 44.4 lakh!",
+   "film": "multiple-regression/hisse-judte#1",
+   "film_at": "Yeh sabse",
+   "look": true
+  },
+  {
+   "say": "फिर तीन कमरे आए. उन्होंने आठ पॉइंट छह लाख और जोड़ दिए.",
+   "caption": "Phir 3 kamre aaye. Unhone 8.6 lakh aur jod diye.",
+   "film": "multiple-regression/hisse-judte#2",
+   "film_at": "Unhone"
+  },
+  {
+   "say": "अब उम्र. इसका नंबर माइनस में है, तो ये कीमत को पीछे खींचती है. पर एक साल में बस ज़रा सा.",
+   "caption": "Ab umar. Iska number minus mein hai, toh yeh keemat ko peeche kheenchti hai. Par 1 saal mein bas zara sa.",
+   "film": "multiple-regression/hisse-judte#3",
+   "film_at": "toh yeh"
+  },
+  {
+   "say": "सब मिलाकर... पचपन पॉइंट चार लाख! यही है मॉडल का अंदाज़ा.",
+   "caption": "Sab milakar... 55.4 lakh! Yahi hai model ka andaza.",
+   "film": "multiple-regression/hisse-judte#4",
+   "film_at": "55.4",
+   "hop": "Yahi hai"
+  },
+  {
+   "say": "और वही घर पंद्रह साल पुराना हो तो? सिर्फ़ उम्र का हिस्सा बदला, और कीमत रह गई बयालीस पॉइंट नौ लाख.",
+   "caption": "Aur wahi ghar 15 saal purana ho toh? Sirf umar ka hissa badla, aur keemat reh gayi 42.9 lakh.",
+   "film": "multiple-regression/hisse-judte#5",
+   "film_at": "Sirf umar",
+   "mood": "surprised"
+  },
+  {
+   "say": "हर फ़ीचर के इस नंबर को कोएफ़िशिएंट कहते हैं. मतलब, ये फ़ीचर एक बढ़े, और बाकी सब वही रहें, तो जवाब कितना बदलेगा.",
+   "caption": "Har feature ke is number ko coefficient kehte hain. Matlab, yeh feature 1 badhe, aur baaki sab wahi rahein, toh jawab kitna badlega.",
+   "clear": true,
+   "chapter": "Coefficient ko padhna",
+   "add": [
+    {
+     "text": "Coefficient ka matlab:",
+     "color": "yellow",
+     "at": "Har feature"
+    },
+    {
+     "text": "yeh feature 1 badhe,",
+     "color": "white",
+     "at": "yeh feature"
+    },
+    {
+     "text": "baaki sab wahi rahein,",
+     "color": "white",
+     "at": "aur baaki"
+    },
+    {
+     "text": "toh jawab kitna badlega",
+     "color": "green",
+     "at": "toh jawab"
+    }
+   ]
+  },
+  {
+   "say": "अब एक मज़ेदार बात. दूसरे घर में तीन कमरे ज़्यादा हैं, और कीमत तिरसठ लाख ज़्यादा. पर वो घर बड़ा भी तो है!",
+   "caption": "Ab ek mazedaar baat. Doosre ghar mein 3 kamre zyada hain, aur keemat 63 lakh zyada. Par woh ghar bada bhi toh hai!",
+   "clear": true,
+   "film": "multiple-regression/credit#0",
+   "film_at": "Doosre"
+  },
+  {
+   "say": "मॉडल को सिर्फ़ कमरे दिखाओ, तो सारा क्रेडिट कमरे ले जाते हैं. एक कमरे के उन्नीस पॉइंट तीन लाख!",
+   "caption": "Model ko sirf kamre dikhao, toh saara credit kamre le jaate hain. Ek kamre ke 19.3 lakh!",
+   "film": "multiple-regression/credit#1",
+   "film_at": "toh saara",
+   "mood": "surprised"
+  },
+  {
+   "say": "अब साइज़ और उम्र भी बता दो. सच सामने आ गया! असली कमाल साइज़ का था. कमरे का नंबर तीन से भी कम रह गया.",
+   "caption": "Ab size aur umar bhi bata do. Sach saamne aa gaya! Asli kamaal size ka tha. Kamre ka number 3 se bhi kam reh gaya.",
+   "film": "multiple-regression/credit#2",
+   "film_at": "Sach saamne",
+   "film_hide": [
+    "un"
+   ],
+   "look": true
+  },
+  {
+   "say": "साइज़ और कमरे साथ साथ बढ़ते हैं, जुड़वा दोस्तों जैसे. तब ये पक्का नहीं पता चलता, कि असर किसका कितना है.",
+   "caption": "Size aur kamre saath saath badhte hain, judwa doston jaise. Tab yeh pakka nahi pata chalta, ki asar kiska kitna hai.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Size aur kamre: saath badhte hain",
+     "color": "orange",
+     "at": "Size aur"
+    },
+    {
+     "text": "Naam: multicollinearity",
+     "color": "white",
+     "at": "Tab yeh"
+    }
+   ]
+  },
+  {
+   "say": "तो सबसे ज़रूरी फ़ीचर कौन सा? नंबर देखो तो कमरे सबसे आगे. साइज़ तो दिखता भी नहीं!",
+   "caption": "Toh sabse zaroori feature kaunsa? Number dekho toh kamre sabse aage. Size toh dikhta bhi nahi!",
+   "clear": true,
+   "chapter": "Kaunsa feature bhaari",
+   "film": "multiple-regression/barabar-naap#0",
+   "film_at": "Number dekho",
+   "add": [
+    {
+     "text": "Sabse zaroori feature?",
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "say": "पर ये मुकाबला बराबर का नहीं है! एक स्क्वेयर फ़ुट तो ज़रा सी चीज़ है, और एक कमरा कितना बड़ा!",
+   "caption": "Par yeh muqabla barabar ka nahi hai! 1 sq ft toh zara si cheez hai, aur 1 kamra kitna bada!",
+   "film": "multiple-regression/barabar-naap#1",
+   "film_at": "Par yeh",
+   "mood": "confused"
+  },
+  {
+   "say": "तो सबको एक जैसी नाप पर लाओ, यानी स्केलिंग करो. और अब देखो... साइज़ सबसे भारी निकला!",
+   "caption": "Toh sabko ek jaisi naap par lao, yaani scaling karo. Aur ab dekho... size sabse bhaari nikla!",
+   "film": "multiple-regression/barabar-naap#2",
+   "film_at": "size sabse",
+   "extend": [
+    {
+     "line": 0,
+     "text": "size!",
+     "color": "green",
+     "at": "size sabse"
+    }
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! घर नौ साल और पुराना हो गया. हर साल कीमत लगभग ज़ीरो पॉइंट नौ लाख घटती है. कुल कितनी घटेगी?",
+   "caption": "Ab tumhari baari! Ghar 9 saal aur purana ho gaya. Har saal keemat lagbhag 0.9 lakh ghatti hai. Kul kitni ghategi?",
+   "clear": true,
+   "add": [
+    {
+     "text": "9 saal aur purana",
+     "color": "white",
+     "at": "Ghar 9"
+    },
+    {
+     "text": "har saal 0.9 lakh kam",
+     "color": "white",
+     "at": "Har saal"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Kul kitni",
+    "where": "right"
+   },
+   "mood": "homeEager",
+   "pause": 1.5
+  },
+  {
+   "say": "नौ गुना ज़ीरो पॉइंट नौ... आठ पॉइंट एक लाख! बाकी सब फ़ीचर्स वही रहे. शाबाश!",
+   "caption": "9 × 0.9... 8.1 lakh! Baaki sab features wahi rahe. Shabaash!",
+   "add": [
+    {
+     "text": "9 × 0.9 = 8.1 lakh kam",
+     "color": "green",
+     "at": "8.1 lakh"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "अब गलती वाली बात. ज़्यादा फ़ीचर्स मतलब बेहतर मॉडल? नहीं! मालिक का लकी नंबर जोड़ा, तो भी ट्रेन स्कोर आर स्क्वेयर बढ़ गया.",
+   "caption": "Ab galti wali baat. Zyada features matlab behtar model? Nahi! Malik ka lucky number joda, toh bhi train score R2 badh gaya.",
+   "clear": true,
+   "chapter": "Kahan galti hoti hai",
+   "add": [
+    {
+     "text": "Zyada features = behtar?",
+     "color": "pink",
+     "at": "Zyada"
+    },
+    {
+     "text": "+ lucky number",
+     "color": "white",
+     "at": "Malik ka"
+    },
+    {
+     "text": "R2: 0.9978 se 0.9980",
+     "color": "white",
+     "at": "toh bhi"
+    }
+   ],
+   "mood": "surprised"
+  },
+  {
+   "say": "पर एडजस्टेड आर स्क्वेयर गिर गया! वो हर नए फ़ीचर की थोड़ी फ़ीस काटता है, इसलिए बेकार फ़ीचर पकड़ा गया.",
+   "caption": "Par adjusted R2 gir gaya! Woh har naye feature ki thodi fees kaatta hai, isliye bekaar feature pakda gaya.",
+   "add": [
+    {
+     "text": "adjusted R2: 0.9962 se 0.9953",
+     "color": "green",
+     "at": "Par adjusted"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "तो ये मॉडल तब लो, जब जवाब कई चीज़ों से मिलकर बनता हो. और हर फ़ीचर के लिए कम से कम दस रो रखो.",
+   "caption": "Toh yeh model tab lo, jab jawab kai cheezon se milkar banta ho. Aur har feature ke liye kam se kam 10 row rakho.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Lo: jawab kai cheezon se bane",
+     "color": "green",
+     "at": "jab jawab"
+    },
+    {
+     "text": "Har feature par 10 rows, ya zyada",
+     "color": "white",
+     "at": "Aur har"
+    }
+   ]
+  },
+  {
+   "say": "प्रैक्टिस टाइम! तीन छोटे सवाल. पहले खुद सोचो, फिर जवाब देखेंगे.",
+   "caption": "Practice time! 3 chhote sawaal. Pehle khud socho, phir jawab dekhenge.",
+   "clear": true,
+   "chapter": "Practice",
+   "add": [
+    {
+     "text": "Coefficient 3, feature 2 badha:",
+     "color": "yellow"
+    },
+    {
+     "text": "4 features: kam se kam rows?",
+     "color": "yellow"
+    },
+    {
+     "text": "2 × 4 + intercept 5 =",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "khud",
+    "where": [
+     1090,
+     190
+    ],
+    "size": 75
+   },
+   "mood": "homeEager",
+   "pause": 2
+  },
+  {
+   "say": "तीन गुना दो, अंदाज़ा छह बढ़ा. चार फ़ीचर्स के लिए चालीस रो. और आठ प्लस पाँच... तेरह. कमाल!",
+   "caption": "3 × 2, andaza 6 badha. 4 features ke liye 40 row. Aur 8 plus 5... 13. Kamaal!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "6",
+     "color": "green",
+     "arrow": false,
+     "at": "6 badha"
+    },
+    {
+     "line": 1,
+     "text": "40",
+     "color": "green",
+     "arrow": false,
+     "at": "40 row"
+    },
+    {
+     "line": 2,
+     "text": "13",
+     "color": "green",
+     "arrow": false,
+     "at": "13. Kamaal"
+    }
+   ],
+   "hop": "Kamaal"
+  },
+  {
+   "say": "पर हर रिश्ता सीधा नहीं होता. कभी लाइन को मुड़ना भी पड़ता है! अगला वीडियो, पॉलिनोमियल रिग्रेशन.",
+   "caption": "Par har rishta seedha nahi hota. Kabhi line ko mudna bhi padta hai! Agla video, polynomial regression.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Agla: polynomial regression",
+     "color": "yellow",
+     "at": "Agla"
+    }
+   ],
+   "doodle": {
+    "kind": "burst",
+    "at": "Agla",
+    "where": [
+     640,
+     330
+    ],
+    "size": 80
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "तब तक... बाय बाय!",
+   "caption": "Tab tak... bye bye!",
+   "clear": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "multiple linear regression in hindi",
+  "title": "Multiple Linear Regression in Hindi: kai features se ghar ki keemat | ML",
+  "description": "Multiple linear regression in Hindi (मल्टीपल लीनियर रिग्रेशन): har feature ka hissa kaise judta hai, coefficient ko sahi kaise padhein, aur adjusted R2 kya pakadta hai.\n\n#MultipleLinearRegression #MachineLearning #MLinHindi",
+  "tags": [
+   "multiple linear regression in hindi",
+   "multiple linear regression",
+   "multiple linear regression machine learning",
+   "multicollinearity in hindi",
+   "adjusted r2 in hindi",
+   "machine learning in hindi"
+  ]
+ }
+}

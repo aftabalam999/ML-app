@@ -1,0 +1,408 @@
+{
+ "title": "Data cleaning",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "(40 + 45 + 50 + 500) / 4",
+   "answer": "158.75"
+  },
+  {
+   "calc": "(45 + 50) / 2",
+   "answer": "47.5"
+  },
+  {
+   "calc": "640 / 4",
+   "answer": "160"
+  },
+  {
+   "calc": "(5 + 7) / 2",
+   "answer": "6"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! सब्ज़ी लाए, और बिना धोए पका दी? नहीं ना! डेटा के साथ भी यही बात है.",
+   "caption": "Namaste dosto! Sabzi laaye, aur bina dhoye paka di? Nahi na! Data ke saath bhi yahi baat hai.",
+   "chapter": "Data dhona kyun",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Pehle dho, phir pakao",
+     "color": "yellow",
+     "at": "Nahi na"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "bina dhoye",
+    "where": "right"
+   }
+  },
+  {
+   "say": "गंदा डेटा दो तरह से तंग करता है. कभी मॉडल एरर देकर रुक जाता है. कभी चुपचाप गलत सीख लेता है... जैसे उम्र दो सौ पचास साल!",
+   "caption": "Ganda data 2 tarah se tang karta hai. Kabhi model error dekar ruk jaata hai. Kabhi chupchaap galat seekh leta hai... jaise umar 250 saal!",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "1. Error: model ruk gaya",
+     "color": "white",
+     "at": "Kabhi model"
+    },
+    {
+     "text": "2. Chupchaap galat seekha",
+     "color": "pink",
+     "at": "Kabhi chupchaap"
+    },
+    {
+     "text": "Umar: 250 saal?",
+     "color": "yellow",
+     "at": "jaise umar"
+    }
+   ],
+   "doodle": {
+    "kind": "burst",
+    "at": "250",
+    "where": [
+     1040,
+     300
+    ],
+    "size": 80
+   }
+  },
+  {
+   "say": "चलो, ये छोटी सी टेबल धोते हैं. पहले ढूँढो... क्या दो बार है? और क्या खाली है?",
+   "caption": "Chalo, yeh chhoti si table dhote hain. Pehle dhoondo... kya 2 baar hai? Aur kya khaali hai?",
+   "clear": true,
+   "chapter": "Ek gandi table",
+   "film": "data-cleaning/table-dhona#0",
+   "add": [
+    {
+     "text": "Gandi table",
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "say": "दिल्ली वाली रो दो बार है, बिल्कुल एक जैसी. यहाँ ये गलती है, तो एक ही रखेंगे.",
+   "caption": "Delhi wali row 2 baar hai, bilkul ek jaisi. Yahan yeh galti hai, toh ek hi rakhenge.",
+   "film": "data-cleaning/table-dhona#1",
+   "film_at": "2 baar"
+  },
+  {
+   "say": "अब स्पेलिंग. छोटे पी वाला पुणे, और बड़े पी वाला पुणे... मॉडल के लिए ये दो अलग शहर हैं! दोनों को एक जैसा करो.",
+   "caption": "Ab spelling. Chhote p wala pune, aur bade P wala Pune... model ke liye yeh 2 alag shehar hain! Dono ko ek jaisa karo.",
+   "film": "data-cleaning/table-dhona#2",
+   "film_at": "Dono ko"
+  },
+  {
+   "say": "बारह सौ यहाँ टेक्स्ट बनकर बैठा था. उसे नंबर बनाओ, तभी हिसाब होगा.",
+   "caption": "1200 yahan text bankar baitha tha. Usse number banao, tabhi hisaab hoga.",
+   "film": "data-cleaning/table-dhona#3",
+   "film_at": "Usse number"
+  },
+  {
+   "say": "अब खाली जगह. आठ सौ, बारह सौ, दो हज़ार. बीच वाला है बारह सौ. यही मीडियन है, इसी से भर दो.",
+   "caption": "Ab khaali jagah. 800, 1200, 2000. Beech wala hai 1200. Yahi median hai, isi se bhar do.",
+   "film": "data-cleaning/table-dhona#4",
+   "film_at": "Yahi median"
+  },
+  {
+   "say": "और शहर के नाम? हर शहर का अपना कॉलम, ज़ीरो या एक. अब मॉडल पूरी टेबल पढ़ सकता है!",
+   "caption": "Aur shehar ke naam? Har shehar ka apna column, 0 ya 1. Ab model poori table padh sakta hai!",
+   "hop": "Ab model",
+   "film": "data-cleaning/table-dhona#5",
+   "film_at": "Har shehar"
+  },
+  {
+   "say": "पर मीडियन ही क्यों, एवरेज क्यों नहीं? ये चार वैल्यू देखो. चालीस, पैंतालीस, पचास... और पाँच सौ!",
+   "caption": "Par median hi kyun, average kyun nahi? Yeh 4 value dekho. 40, 45, 50... aur 500!",
+   "clear": true,
+   "chapter": "Average ya median",
+   "add": [
+    {
+     "text": "40, 45, 50, 500",
+     "color": "yellow",
+     "at": "40"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "average kyun",
+    "where": "right"
+   }
+  },
+  {
+   "say": "एवरेज आया एक सौ साठ के आस पास. ये तो किसी जैसा नहीं लगता! मीडियन है सैंतालीस पॉइंट पाँच. ये सही लगता है.",
+   "caption": "Average aaya 160 ke aas-paas. Yeh toh kisi jaisa nahi lagta! Median hai 47.5. Yeh sahi lagta hai.",
+   "good": true,
+   "add": [
+    {
+     "text": "Average: 635 / 4 = 158.75",
+     "color": "pink",
+     "at": "Average"
+    },
+    {
+     "text": "Median: (45 + 50) / 2 = 47.5",
+     "color": "green",
+     "at": "Median"
+    }
+   ]
+  },
+  {
+   "say": "कुछ ही रो खाली हों, तो रो हटा दो. कॉलम का ज़्यादातर हिस्सा खाली हो, तो कॉलम हटा दो. नहीं तो मीडियन से भरो.",
+   "caption": "Kuch hi row khaali hon, toh row hata do. Column ka zyadatar hissa khaali ho, toh column hata do. Nahi toh median se bharo.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Thodi khaali: row hatao",
+     "color": "white",
+     "at": "Kuch hi"
+    },
+    {
+     "text": "Column khaali: column hatao",
+     "color": "orange",
+     "at": "Column ka"
+    },
+    {
+     "text": "Nahi toh: median bharo",
+     "color": "green",
+     "at": "Nahi toh"
+    }
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! पार्किंग का किराया खाली है, क्योंकि पार्किंग है ही नहीं. क्या भरोगे, एवरेज... या ज़ीरो?",
+   "caption": "Ab tumhari baari! Parking ka kiraya khaali hai, kyunki parking hai hi nahi. Kya bharoge, average... ya 0?",
+   "clear": true,
+   "pause": 1.5,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Parking ka kiraya: khaali",
+     "color": "yellow",
+     "at": "Parking ka"
+    },
+    {
+     "text": "Average ya 0?",
+     "color": "white",
+     "at": "Kya bharoge"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Kya bharoge",
+    "where": [
+     1060,
+     190
+    ],
+    "size": 80
+   }
+  },
+  {
+   "say": "ज़ीरो! पार्किंग नहीं, तो किराया भी नहीं. शाबाश! इसलिए पहले पूछो... खाली क्यों है?",
+   "caption": "0! Parking nahi, toh kiraya bhi nahi. Shabaash! Isliye pehle poocho... khaali kyun hai?",
+   "good": true,
+   "add": [
+    {
+     "text": "Pehle poocho: khaali kyun?",
+     "color": "green",
+     "at": "Isliye"
+    }
+   ],
+   "extend": [
+    {
+     "line": 1,
+     "text": "0!",
+     "color": "green",
+     "at": "0!",
+     "arrow": false
+    }
+   ]
+  },
+  {
+   "say": "रुको! एक गंदगी छुपकर बैठती है. छह लोगों की हाइट है, और दो की ज़ीरो लिखी है. ज़ीरो सेंटीमीटर का इंसान?",
+   "caption": "Ruko! Ek gandagi chhupkar baithti hai. 6 logon ki height hai, aur 2 ki 0 likhi hai. 0 cm ka insaan?",
+   "clear": true,
+   "chapter": "Chhupi hui gandagi",
+   "mood": "surprised",
+   "film": "data-cleaning/zero-khaali#0",
+   "film_at": "6 logon",
+   "add": [
+    {
+     "text": "Galti yahan hoti hai",
+     "color": "pink"
+    }
+   ]
+  },
+  {
+   "say": "सीधा एवरेज लिया, तो आया लगभग एक सौ सात. असली लोगों से बहुत नीचे! ज़ीरो ने उसे खींच लिया.",
+   "caption": "Seedha average liya, toh aaya lagbhag 107. Asli logon se bahut neeche! 0 ne usse kheench liya.",
+   "mood": "confused",
+   "film": "data-cleaning/zero-khaali#1",
+   "film_at": "toh aaya"
+  },
+  {
+   "say": "तो पहले सच लिखो. ज़ीरो को खाली बनाओ. अभी कुछ भरो मत.",
+   "caption": "Toh pehle sach likho. 0 ko khaali banao. Abhi kuch bharo mat.",
+   "film": "data-cleaning/zero-khaali#2",
+   "film_at": "0 ko"
+  },
+  {
+   "say": "अब चार असली लोगों का एवरेज लो. छह सौ चालीस भाग चार... एक सौ साठ! लाइन सही जगह आ गई.",
+   "caption": "Ab 4 asli logon ka average lo. 640 bhaag 4... 160! Line sahi jagah aa gayi.",
+   "film": "data-cleaning/zero-khaali#3",
+   "film_at": "160",
+   "extend": [
+    {
+     "line": 0,
+     "text": "640 / 4 = 160",
+     "color": "green",
+     "at": "640"
+    }
+   ]
+  },
+  {
+   "say": "इसी से खाली जगह भर दो. क्रम याद रखना. पहले ज़ीरो हटाओ, फिर एवरेज निकालो.",
+   "caption": "Isi se khaali jagah bhar do. Kram yaad rakhna. Pehle 0 hatao, phir average nikaalo.",
+   "film": "data-cleaning/zero-khaali#4"
+  },
+  {
+   "say": "अब बहुत दूर की वैल्यू, यानी आउटलायर. ये सात दिन का चाय का खर्च है. पचानवे सबसे अलग है, है ना?",
+   "caption": "Ab bahut door ki value, yaani outlier. Yeh 7 din ka chai ka kharch hai. 95 sabse alag hai, hai na?",
+   "clear": true,
+   "chapter": "Outlier",
+   "film": "data-cleaning/iqr-had#0",
+   "film_at": "Yeh 7",
+   "film_hide": [
+    "t2"
+   ],
+   "add": [
+    {
+     "text": "Outlier kaise pakdein?",
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "say": "बीच के पचास परसेंट का डिब्बा बनाओ. उसकी चौड़ाई को आई क्यू आर कहते हैं. यहाँ है चार पॉइंट पाँच.",
+   "caption": "Beech ke 50% ka dabba banao. Uski chaudai ko IQR kehte hain. Yahan hai 4.5.",
+   "film": "data-cleaning/iqr-had#1",
+   "film_at": "Beech ke",
+   "film_hide": [
+    "t2"
+   ]
+  },
+  {
+   "say": "इसका एक पॉइंट पाँच गुना लो. दोनों तरफ़ उतनी दूर दीवार खड़ी करो. पचानवे बाहर रह गया!",
+   "caption": "Iska 1.5 guna lo. Dono taraf utni door deewar khadi karo. 95 bahar reh gaya!",
+   "film": "data-cleaning/iqr-had#3",
+   "film_at": "Dono taraf",
+   "film_hide": [
+    "t2"
+   ]
+  },
+  {
+   "say": "पर हटाने से पहले जाँचो. टाइपिंग की गलती है, तो ठीक करो. उस दिन सच में पार्टी थी, तो रहने दो.",
+   "caption": "Par hataane se pehle jaancho. Typing ki galti hai, toh theek karo. Us din sach mein party thi, toh rehne do.",
+   "look": true
+  },
+  {
+   "say": "अब थोड़ी प्रैक्टिस! वीडियो रोको, और तीनों के जवाब सोचो.",
+   "caption": "Ab thodi practice! Video roko, aur teeno ke jawab socho.",
+   "clear": true,
+   "chapter": "Practice",
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "10, 20, 90 ka median =",
+     "color": "yellow"
+    },
+    {
+     "text": "3, 5, 7, 100 ka median =",
+     "color": "yellow"
+    },
+    {
+     "text": "Umar −5: sahi ya galat?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "teeno",
+    "where": [
+     1080,
+     190
+    ],
+    "size": 75
+   }
+  },
+  {
+   "say": "पहला, बीस. दूसरा, पाँच और सात के बीच... छह. और उम्र माइनस पाँच? गलत, ऐसा हो ही नहीं सकता!",
+   "caption": "Pehla, 20. Doosra, 5 aur 7 ke beech... 6. Aur umar minus 5? Galat, aisa ho hi nahi sakta!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "20",
+     "color": "green",
+     "at": "20",
+     "arrow": false
+    },
+    {
+     "line": 1,
+     "text": "6",
+     "color": "green",
+     "at": "6. Aur",
+     "arrow": false
+    },
+    {
+     "line": 2,
+     "text": "galat",
+     "color": "green",
+     "at": "Galat",
+     "arrow": false
+    }
+   ]
+  },
+  {
+   "say": "शाबाश! पर गंदगी दिखेगी कैसे, अगर डेटा को देखा ही नहीं? अगले वीडियो में सीखेंगे ई डी ए.",
+   "caption": "Shabaash! Par gandagi dikhegi kaise, agar data ko dekha hi nahi? Agle video mein seekhenge EDA.",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: EDA",
+     "color": "yellow",
+     "at": "EDA"
+    }
+   ]
+  },
+  {
+   "say": "तब तक... बाय बाय!",
+   "caption": "Tab tak... bye bye!",
+   "clear": true,
+   "hop": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   }
+  }
+ ],
+ "youtube": {
+  "search": "data cleaning in hindi",
+  "title": "Data Cleaning in Hindi: khaali, 0 aur outlier kaise theek karein | Machine Learning",
+  "description": "Data cleaning in Hindi (डेटा क्लीनिंग): ek gandi table ko kadam kadam dhona, khaali jagah median se bharna, chhupe hue 0 aur outlier pakadna.\n\n#DataCleaning #MachineLearning #MLinHindi",
+  "tags": [
+   "data cleaning in hindi",
+   "data cleaning",
+   "data cleaning in machine learning",
+   "missing values in hindi",
+   "outlier detection in hindi",
+   "machine learning in hindi"
+  ]
+ }
+}

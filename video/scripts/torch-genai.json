@@ -1,0 +1,398 @@
+{
+ "title": "Generative AI",
+ "subtitle": "PyTorch aur Deep Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "0.5 + 0.2 + 0.15",
+   "answer": "0.85"
+  },
+  {
+   "calc": "6 - 1",
+   "answer": "5"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! मोबाइल पर मैसेज लिखते हो, तो कीबोर्ड अगला शब्द खुद बता देता है. कैसे पता चलता है उसको?",
+   "caption": "Namaste dosto! Mobile par message likhte ho, toh keyboard agla shabd khud bata deta hai. Kaise pata chalta hai usko?",
+   "chapter": "Agla shabd kaun?",
+   "mood": "homeEager",
+   "doodle": {
+    "kind": "question",
+    "where": [
+     640,
+     330
+    ],
+    "at": "Kaise pata",
+    "size": 95
+   },
+   "add": [
+    {
+     "text": "subah garam ...",
+     "color": "yellow",
+     "at": "keyboard"
+    }
+   ]
+  },
+  {
+   "say": "वो अंदाज़ सीखता है, और अगला शब्द चुनता है. बड़े जनरेटिव मॉडल भी यही करते हैं. एक शब्द लिखो, जोड़ो, फिर अगला!",
+   "caption": "Woh andaaz seekhta hai, aur agla shabd chunta hai. Bade generative model bhi yahi karte hain. Ek shabd likho, jodo, phir agla!",
+   "doodle": {
+    "kind": "bulb",
+    "where": [
+     640,
+     420
+    ],
+    "at": "Woh andaaz",
+    "size": 80
+   },
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Likho, jodo, phir agla",
+     "color": "green",
+     "at": "Ek shabd"
+    }
+   ]
+  },
+  {
+   "say": "फर्क समझो. पहले वाले मॉडल पहचानते थे, फोटो में बिल्ली है या नहीं. जनरेटिव मॉडल नई चीज़ बनाता है. नई लाइन, नई फोटो, नई आवाज़.",
+   "caption": "Farak samjho. Pehle wale model pehchaante the, photo mein billi hai ya nahi. Generative model nayi cheez banata hai. Nayi line, nayi photo, nayi aawaaz.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Pehchaanna: billi hai ya nahi?",
+     "color": "blue",
+     "at": "Pehle wale"
+    },
+    {
+     "text": "Banana: nayi line, nayi photo",
+     "color": "green",
+     "at": "Generative model"
+    }
+   ]
+  },
+  {
+   "say": "इसके चार बड़े तरीके हैं. टेक्स्ट में सबसे ज़्यादा ऑटोरिग्रेसिव चलता है, एक एक टोकन वाला. टोकन मतलब, शब्द या उसका टुकड़ा.",
+   "caption": "Iske 4 bade tareeke hain. Text mein sabse zyada autoregressive chalta hai, ek-ek token wala. Token matlab, shabd ya uska tukda.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "1. Autoregressive: ek-ek token",
+     "color": "green",
+     "at": "Text mein"
+    }
+   ]
+  },
+  {
+   "say": "फोटो के लिए गैन है. एक नकली बनाता है, दूसरा पकड़ता है. वी ए ई, फोटो को छोटे कोड में बदलकर वापस बनाता है.",
+   "caption": "Photo ke liye GAN hai. Ek nakli banata hai, doosra pakadta hai. VAE, photo ko chhote code mein badalkar wapas banata hai.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "2. GAN: nakli bana, pakdo",
+     "color": "orange",
+     "at": "Photo ke"
+    },
+    {
+     "text": "3. VAE: photo, code, photo",
+     "color": "blue",
+     "at": "VAE"
+    }
+   ]
+  },
+  {
+   "say": "और डिफ्यूज़न, जो पूरे शोर से शुरू करके, कई कदम में साफ फोटो निकालता है. जादू जैसा है ना!",
+   "caption": "Aur diffusion, jo poore shor se shuru karke, kai kadam mein saaf photo nikaalta hai. Jaadu jaisa hai na!",
+   "hop": "Jaadu",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "4. Diffusion: shor se saaf photo",
+     "color": "yellow",
+     "at": "Aur diffusion"
+    }
+   ]
+  },
+  {
+   "say": "अब सबसे छोटा मॉडल बनाते हैं. डेटा है बस हेलो वर्ल्ड. हर अक्षर से एक ही सवाल, इसके बाद क्या आया?",
+   "caption": "Ab sabse chhota model banate hain. Data hai bas hello world. Har akshar se ek hi sawaal, iske baad kya aaya?",
+   "chapter": "Sabse chhota model",
+   "clear": true,
+   "film": "torch-genai/jode#0",
+   "film_at": "Data hai",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "किसी को लेबल लगाना नहीं पड़ा! लाइन खुद सवाल है, और अगला अक्षर खुद जवाब. अब एल को देखो, वो तीन बार आया.",
+   "caption": "Kisi ko label lagana nahi pada! Line khud sawaal hai, aur agla akshar khud jawab. Ab L ko dekho, woh 3 baar aaya.",
+   "film": "torch-genai/jode#1",
+   "look": true,
+   "film_at": "Ab L",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "उसके बाद एक बार एल, एक बार ओ, एक बार डी. तो तीनों का चांस बराबर, एक तिहाई. मॉडल इससे ज़्यादा पक्का हो ही नहीं सकता.",
+   "caption": "Uske baad ek baar L, ek baar O, ek baar D. Toh teeno ka chance barabar, 1/3. Model isse zyada pakka ho hi nahi sakta.",
+   "film": "torch-genai/jode#2",
+   "film_at": "Toh teeno",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "डब्ल्यू के बाद हमेशा ओ ही आया. तो चांस पूरा, और लॉस ज़ीरो!",
+   "caption": "W ke baad hamesha O hi aaya. Toh chance poora, aur loss 0!",
+   "film": "torch-genai/jode#4",
+   "film_at": "W ke",
+   "film_hide": [
+    "bt"
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "सबका एवरेज लॉस है... ज़ीरो पॉइंट चार सात. कितना भी ट्रेन करो, ये इससे नीचे नहीं जाएगा.",
+   "caption": "Sabka average loss hai... 0.47. Kitna bhi train karo, yeh isse neeche nahi jaayega.",
+   "film": "torch-genai/jode#5",
+   "mood": "confused",
+   "film_at": "Sabka"
+  },
+  {
+   "say": "क्यों? क्योंकि ये सिर्फ एक अक्षर पीछे देखता है. बड़े मॉडल अटेंशन से हज़ारों टोकन पीछे तक देखते हैं!",
+   "caption": "Kyun? Kyunki yeh sirf 1 akshar peeche dekhta hai. Bade model attention se hazaaron token peeche tak dekhte hain!",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Chhota model: 1 akshar peeche",
+     "color": "blue",
+     "at": "Kyunki"
+    },
+    {
+     "text": "Bada model: hazaaron token peeche",
+     "color": "green",
+     "at": "Bade model"
+    }
+   ]
+  },
+  {
+   "say": "चांस मिल गए, अब चुनना है. यहाँ एक नॉब है, टेम्परेचर. एक पर रखो, तो पियो का चांस करीब सड़सठ परसेंट.",
+   "caption": "Chance mil gaye, ab chunna hai. Yahan ek knob hai, temperature. 1 par rakho, toh piyo ka chance kareeb 67%.",
+   "chapter": "Temperature ka knob",
+   "clear": true,
+   "film": "torch-genai/temperature#0",
+   "film_at": "Yahan ek",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "नॉब ठंडा करो, तो बड़ा और बड़ा हो गया! जवाब पक्का, और लगभग हर बार एक जैसा.",
+   "caption": "Knob thanda karo, toh bada aur bada ho gaya! Jawab pakka, aur lagbhag har baar ek jaisa.",
+   "film": "torch-genai/temperature#2",
+   "look": true,
+   "film_at": "Knob",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब गरम करो! सब पास आ गए. जवाब नया मिलेगा, पर कभी कभी बेकार भी.",
+   "caption": "Ab garam karo! Sab paas aa gaye. Jawab naya milega, par kabhi kabhi bekaar bhi.",
+   "film": "torch-genai/temperature#3",
+   "mood": "surprised",
+   "film_at": "Ab garam"
+  },
+  {
+   "say": "अब तुम्हारी बारी! तुम्हें एक मज़ेदार कहानी लिखवानी है. टेम्परेचर थोड़ा ज़्यादा रखोगे, या बहुत कम?",
+   "caption": "Ab tumhari baari! Tumhein ek mazedaar kahani likhwani hai. Temperature thoda zyada rakhoge, ya bahut kam?",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 1.5,
+   "doodle": {
+    "kind": "dots",
+    "where": [
+     640,
+     330
+    ],
+    "at": "ya bahut",
+    "size": 85
+   },
+   "add": [
+    {
+     "text": "Kahani: garam ya thanda?",
+     "color": "yellow",
+     "at": "Temperature"
+    }
+   ]
+  },
+  {
+   "say": "थोड़ा ज़्यादा! कहानी में नयापन चाहिए. और सही जानकारी वाले काम में कम रखो. शाबाश!",
+   "caption": "Thoda zyada! Kahani mein nayapan chahiye. Aur sahi jaankari wale kaam mein kam rakho. Shabaash!",
+   "good": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Kahani: thoda garam",
+     "color": "orange",
+     "at": "Thoda zyada"
+    },
+    {
+     "text": "Jaankari: thanda",
+     "color": "blue",
+     "at": "Aur sahi"
+    }
+   ]
+  },
+  {
+   "say": "एक और तरीका है, टॉप पी. ऊपर से चांस जोड़ते जाओ, जब तक ज़ीरो पॉइंट आठ ना हो जाए.",
+   "caption": "Ek aur tareeka hai, top-p. Upar se chance jodte jao, jab tak 0.8 na ho jaaye.",
+   "chapter": "Top-p",
+   "clear": true,
+   "film": "torch-genai/top-p#1",
+   "film_at": "Upar se",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "सी को जोड़ा, तो लकीर पार! तीन टोकन रखे, बाकी दो बाहर. अब इन्हीं तीन में से एक चुनेंगे.",
+   "caption": "C ko joda, toh lakeer paar! 3 token rakhe, baaki 2 bahar. Ab inhi 3 mein se ek chunenge.",
+   "film": "torch-genai/top-p#2",
+   "look": true,
+   "film_at": "C ko",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "और मॉडल को पूरा भरोसा हो, तो सिर्फ एक टोकन बचता है. टॉप के ऐसा नहीं करता, वो हर बार उतने ही टोकन रखता है.",
+   "caption": "Aur model ko poora bharosa ho, toh sirf 1 token bachta hai. Top-k aisa nahi karta, woh har baar utne hi token rakhta hai.",
+   "film": "torch-genai/top-p#3",
+   "film_at": "Aur model",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब सबसे ज़रूरी बात. मॉडल वो लिखता है जो सुनने में सही लगे. सच है या नहीं, ये तुम्हें अलग से जाँचना पड़ेगा!",
+   "caption": "Ab sabse zaroori baat. Model woh likhta hai jo sunne mein sahi lage. Sach hai ya nahi, yeh tumhein alag se jaanchna padega!",
+   "chapter": "Kahan galti hoti hai",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "Sahi lagna, sach hona nahi",
+     "color": "pink",
+     "at": "Model woh"
+    },
+    {
+     "text": "Jawab hamesha jaancho",
+     "color": "green",
+     "at": "Sach hai"
+    }
+   ]
+  },
+  {
+   "say": "ट्रेनिंग में भी धोखा होता है. छोटे डेटा पर मॉडल लाइनें रट लेता है. इसलिए अलग रखी लाइनों पर लॉस देखो.",
+   "caption": "Training mein bhi dhokha hota hai. Chhote data par model lines rat leta hai. Isliye alag rakhi lines par loss dekho.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Alag rakhi lines par loss dekho",
+     "color": "blue",
+     "at": "Isliye alag"
+    }
+   ]
+  },
+  {
+   "say": "प्रैक्टिस का टाइम! वीडियो रोको, और इन दोनों का जवाब सोचो.",
+   "caption": "Practice ka time! Video roko, aur in dono ka jawab socho.",
+   "chapter": "Practice",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 2,
+   "doodle": {
+    "kind": "dots",
+    "where": [
+     640,
+     370
+    ],
+    "at": "Video roko",
+    "size": 85
+   },
+   "add": [
+    {
+     "text": "6 shabd ki line, kitne sawaal?",
+     "color": "yellow"
+    },
+    {
+     "text": "0.5 + 0.2 + 0.15 =",
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "say": "पहले शब्द से पहले कुछ नहीं था, तो छह शब्द से पाँच सवाल. और जोड़ है... ज़ीरो पॉइंट आठ पाँच.",
+   "caption": "Pehle shabd se pehle kuch nahi tha, toh 6 shabd se 5 sawaal. Aur jod hai... 0.85.",
+   "extend": [
+    {
+     "line": 0,
+     "text": "5",
+     "color": "green",
+     "arrow": false,
+     "at": "5 sawaal"
+    },
+    {
+     "line": 1,
+     "text": "0.85",
+     "color": "green",
+     "arrow": false,
+     "at": "0.85"
+    }
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "मस्त! तुमने मॉडल से लिखवाना सीख लिया. अब उसको फोटो दिखाएँगे, और वो लाइन लिखेगा. अगला वीडियो, हमारा प्रोजेक्ट!",
+   "caption": "Mast! Tumne model se likhwana seekh liya. Ab usko photo dikhayenge, aur woh line likhega. Agla video, hamara project!",
+   "clear": true,
+   "mood": "homeEager",
+   "doodle": {
+    "kind": "star",
+    "where": [
+     640,
+     340
+    ],
+    "at": "Mast",
+    "size": 90
+   },
+   "add": [
+    {
+     "text": "Agla: photo dekhkar line likho",
+     "color": "yellow",
+     "at": "Ab usko"
+    }
+   ]
+  },
+  {
+   "say": "तब तक कुछ नया बनाओ... बाय बाय!",
+   "caption": "Tab tak kuch naya banao... bye bye!",
+   "hop": true,
+   "clear": true,
+   "doodle": {
+    "kind": "stars",
+    "where": "center"
+   },
+   "mood": "homeHappy"
+  }
+ ],
+ "youtube": {
+  "search": "generative ai in hindi",
+  "title": "Generative AI in Hindi: model agla shabd kaise chunta hai | Temperature, Top-p, Top-k",
+  "description": "Generative AI in Hindi (जनरेटिव एआई): hello world se sabse chhota language model, phir temperature, top-k aur top-p ka khel. Har number board par.\n\n#GenerativeAI #LLM #MLinHindi",
+  "tags": [
+   "generative ai in hindi",
+   "generative ai",
+   "llm temperature",
+   "top p and top k",
+   "language model in hindi",
+   "bigram language model",
+   "gan vae diffusion",
+   "deep learning in hindi"
+  ]
+ }
+}

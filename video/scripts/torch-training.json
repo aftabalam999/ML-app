@@ -1,0 +1,417 @@
+{
+ "title": "Poori training",
+ "subtitle": "PyTorch aur Deep Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "48000 / 64",
+   "answer": "750"
+  },
+  {
+   "calc": "1000 / 100",
+   "answer": "10"
+  },
+  {
+   "calc": "600 / 20",
+   "answer": "30"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! एग्ज़ाम की तैयारी कैसे करते हो? पढ़ो, मॉक टेस्ट दो, गलती देखो, और फिर पढ़ो. है ना?",
+   "caption": "Namaste dosto! Exam ki taiyaari kaise karte ho? Padho, mock test do, galti dekho, aur phir padho. Hai na?",
+   "chapter": "Exam ki taiyaari",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Padho, test do, galti dekho",
+     "color": "yellow",
+     "at": "Padho"
+    },
+    {
+     "text": "...aur phir padho",
+     "color": "yellow",
+     "at": "aur phir"
+    }
+   ],
+   "doodle": {
+    "kind": "clock",
+    "at": "Exam",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "मॉडल की ट्रेनिंग भी बिल्कुल ऐसी है. पाँच छोटे कदम, जो बार-बार चलते हैं. चलो, एक चक्कर साथ में लगाते हैं!",
+   "caption": "Model ki training bhi bilkul aisi hai. 5 chhote kadam, jo baar-baar chalte hain. Chalo, ek chakkar saath mein lagate hain!",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Training = 5 kadam, baar-baar",
+     "color": "green",
+     "at": "5 chhote"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "5 chhote",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   },
+   "hop": "Chalo"
+  },
+  {
+   "say": "एक, दो और तीन किलो के दाम सीखने हैं. पहला कदम, पिछले चक्कर का ग्रेडिएंट साफ करो.",
+   "caption": "1, 2 aur 3 kilo ke daam seekhne hain. Pehla kadam, pichhle chakkar ka gradient saaf karo.",
+   "clear": true,
+   "chapter": "Ek poora chakkar",
+   "mood": "homeHappy",
+   "film": "torch-training/ek-chakkar#0",
+   "film_at": "Pehla"
+  },
+  {
+   "say": "दूसरा कदम, अंदाज़ा. मॉडल बोला पच्चीस, पैंतालीस, पैंसठ. पर सही दाम तो चालीस, सत्तर और सौ हैं!",
+   "caption": "Doosra kadam, andaza. Model bola 25, 45, 65. Par sahi daam toh 40, 70 aur 100 hain!",
+   "mood": "homeHappy",
+   "film": "torch-training/ek-chakkar#1",
+   "film_at": "Model bola"
+  },
+  {
+   "say": "तीसरा कदम, लॉस. सारी गलतियाँ मिलकर एक नंबर बन गईं, लगभग छह सौ बानवे. अभी कोई वेट नहीं बदला.",
+   "caption": "Teesra kadam, loss. Saari galtiyan milkar ek number ban gayin, lagbhag 692. Abhi koi weight nahi badla.",
+   "mood": "homeHappy",
+   "film": "torch-training/ek-chakkar#2",
+   "film_at": "lagbhag"
+  },
+  {
+   "say": "चौथा कदम, बैकवर्ड. हर वेट को उसका ग्रेडिएंट मिला. दोनों माइनस हैं, मतलब दोनों को बढ़ाना है.",
+   "caption": "Chautha kadam, backward. Har weight ko uska gradient mila. Dono minus hain, matlab dono ko badhana hai.",
+   "mood": "homeHappy",
+   "film": "torch-training/ek-chakkar#3",
+   "film_at": "Har weight"
+  },
+  {
+   "say": "पाँचवाँ कदम, स्टेप! अब जाकर वेट्स सच में बदले. बीस से हुआ पच्चीस पॉइंट छह सात.",
+   "caption": "Paanchva kadam, step! Ab jaakar weights sach mein badle. 20 se hua 25.67.",
+   "mood": "homeHappy",
+   "film": "torch-training/ek-chakkar#4",
+   "film_at": "Ab jaakar",
+   "look": true
+  },
+  {
+   "say": "फिर ऊपर से वही चक्कर. और देखो, लॉस छह सौ बानवे से सीधा... एक सौ सैंतीस!",
+   "caption": "Phir upar se wahi chakkar. Aur dekho, loss 692 se seedha... 137!",
+   "mood": "homeHappy",
+   "film": "torch-training/ek-chakkar#5",
+   "film_at": "Aur dekho",
+   "hop": "137"
+  },
+  {
+   "say": "गिनती भी समझ लो. सारा ट्रेन डेटा एक बार देख लिया, तो हुआ एक एपॉक.",
+   "caption": "Ginti bhi samajh lo. Saara train data ek baar dekh liya, toh hua ek epoch.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "1 epoch = saara data ek baar",
+     "color": "green",
+     "at": "Saara train"
+    }
+   ]
+  },
+  {
+   "say": "अड़तालीस हज़ार फोटो हैं, और एक पैकेट में चौंसठ. तो एक एपॉक में... सात सौ पचास कदम!",
+   "caption": "48000 photos hain, aur ek packet mein 64. Toh ek epoch mein... 750 kadam!",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "48000 / 64 = 750 kadam",
+     "color": "white",
+     "at": "Toh ek epoch"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "डेटा के तीन हिस्से करो. ट्रेन से मॉडल सीखता है, जैसे किताब. वैलिडेशन से तुम सेटिंग चुनते हो, जैसे मॉक टेस्ट.",
+   "caption": "Data ke 3 hisse karo. Train se model seekhta hai, jaise kitaab. Validation se tum setting chunte ho, jaise mock test.",
+   "clear": true,
+   "chapter": "Data ke 3 hisse",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Train: kitaab",
+     "color": "blue",
+     "at": "Train se"
+    },
+    {
+     "text": "Validation: mock test",
+     "color": "orange",
+     "at": "Validation se"
+    }
+   ]
+  },
+  {
+   "say": "और टेस्ट है असली एग्ज़ाम. सिर्फ एक बार, सबसे आखिर में. तभी सच पता चलेगा.",
+   "caption": "Aur test hai asli exam. Sirf ek baar, sabse aakhir mein. Tabhi sach pata chalega.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Test: asli exam, ek baar",
+     "color": "green",
+     "at": "Aur test"
+    }
+   ],
+   "doodle": {
+    "kind": "star",
+    "at": "Tabhi",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "अब सवाल, रुकें कब? नीली लाइन ट्रेन का लॉस है, नारंगी वैलिडेशन का. शुरू में दोनों गिरते हैं. चलने दो.",
+   "caption": "Ab sawaal, rukein kab? Neeli line train ka loss hai, orange validation ka. Shuru mein dono girte hain. Chalne do.",
+   "clear": true,
+   "chapter": "Training kab rokein",
+   "mood": "homeHappy",
+   "film": "torch-training/kab-rukein#1",
+   "film_at": "Neeli"
+  },
+  {
+   "say": "फिर देखो! ट्रेन का लॉस गिरता रहा, पर वैलिडेशन ऊपर मुड़ गया. मॉडल अब रट्टा मार रहा है. इसे ओवरफिटिंग कहते हैं.",
+   "caption": "Phir dekho! Train ka loss girta raha, par validation upar mud gaya. Model ab ratta maar raha hai. Ise overfitting kehte hain.",
+   "mood": "surprised",
+   "film": "torch-training/kab-rukein#3",
+   "film_at": "Train ka loss girta"
+  },
+  {
+   "say": "एपॉक तिहत्तर पर वैलिडेशन सबसे कम था. उसी जगह के वेट्स याद रखो. यही है अर्ली स्टॉपिंग.",
+   "caption": "Epoch 73 par validation sabse kam tha. Usi jagah ke weights yaad rakho. Yahi hai early stopping.",
+   "mood": "homeHappy",
+   "film": "torch-training/kab-rukein#4",
+   "film_at": "Epoch 73"
+  },
+  {
+   "say": "रट्टा दिखता कैसा है? अच्छा मॉडल लहर के साथ चलता है. कुछ डॉट्स छूट जाते हैं, और ये ठीक है.",
+   "caption": "Ratta dikhta kaisa hai? Achha model lehar ke saath chalta hai. Kuch dots chhoot jaate hain, aur yeh theek hai.",
+   "clear": true,
+   "mood": "homeHappy",
+   "film": "torch-training/lehar-ya-ratna#2",
+   "film_at": "Achha model"
+  },
+  {
+   "say": "और रट्टू मॉडल? हर डॉट को छूने के लिए टेढ़ा-मेढ़ा भागता है! तभी नए डेटा पर गलती बढ़ जाती है.",
+   "caption": "Aur rattu model? Har dot ko chhoone ke liye tedha-medha bhaagta hai! Tabhi naye data par galti badh jaati hai.",
+   "mood": "confused",
+   "film": "torch-training/lehar-ya-ratna#3",
+   "film_at": "Har dot"
+  },
+  {
+   "say": "अब तुम्हारी बारी! एक हज़ार फोटो हैं, एक पैकेट में सौ. एक एपॉक में कितने कदम?",
+   "caption": "Ab tumhari baari! 1000 photos hain, ek packet mein 100. Ek epoch mein kitne kadam?",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 1.5,
+   "add": [
+    {
+     "text": "1000 photos, packet 100",
+     "color": "white",
+     "at": "1000 photos"
+    },
+    {
+     "text": "1 epoch mein kadam =",
+     "color": "yellow",
+     "at": "Ek epoch"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Ek epoch",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "एक हज़ार को सौ से भाग दो... दस कदम! शाबाश, एकदम सही.",
+   "caption": "1000 ko 100 se bhaag do... 10 kadam! Shabaash, ekdum sahi.",
+   "mood": "homeHappy",
+   "extend": [
+    {
+     "line": 1,
+     "text": "10",
+     "color": "green",
+     "arrow": false,
+     "at": "10 kadam"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "एक चीज़ लोग अक्सर भूलते हैं. जाँच से पहले इवैल मोड, और नो ग्रैड. ताकि ड्रॉपआउट बंद रहे, और मेमोरी बचे.",
+   "caption": "Ek cheez log aksar bhoolte hain. Jaanch se pehle eval mode, aur no grad. Taaki Dropout band rahe, aur memory bache.",
+   "clear": true,
+   "chapter": "Yeh mat bhoolna",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Jaanch: eval + no grad",
+     "color": "blue",
+     "at": "Jaanch se"
+    }
+   ]
+  },
+  {
+   "say": "और अगले एपॉक से पहले वापस ट्रेन मोड! वरना ड्रॉपआउट बंद ही रह जाएगा.",
+   "caption": "Aur agle epoch se pehle wapas train mode! Warna Dropout band hi reh jaayega.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Phir wapas: train mode",
+     "color": "orange",
+     "at": "wapas train"
+    }
+   ],
+   "doodle": {
+    "kind": "tick",
+    "at": "wapas train",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "और लॉस देखकर समझो. दोनों लॉस ज़्यादा हों, तो मॉडल बड़ा करो. सिर्फ वैलिडेशन ज़्यादा हो, तो जल्दी रुको, या डेटा बढ़ाओ.",
+   "caption": "Aur loss dekhkar samjho. Dono loss zyada hon, toh model bada karo. Sirf validation zyada ho, toh jaldi ruko, ya data badhao.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Dono zyada: model bada karo",
+     "color": "pink",
+     "at": "Dono loss"
+    },
+    {
+     "text": "Validation zyada: jaldi ruko",
+     "color": "yellow",
+     "at": "Sirf validation"
+    }
+   ]
+  },
+  {
+   "say": "चलो, प्रैक्टिस! तीन सवाल, वीडियो रोककर जवाब सोचो.",
+   "caption": "Chalo, practice! 3 sawaal, video rokkar jawab socho.",
+   "clear": true,
+   "chapter": "Practice",
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "600 photos, packet 20: kadam?",
+     "color": "yellow"
+    },
+    {
+     "text": "Weights kaun badalta hai?",
+     "color": "yellow"
+    },
+    {
+     "text": "Test data kab dekhein?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "video",
+    "where": [
+     1085,
+     325
+    ],
+    "size": 82
+   }
+  },
+  {
+   "say": "पहला, तीस कदम. वेट्स बदलता है... स्टेप. और टेस्ट डेटा, सिर्फ आखिर में!",
+   "caption": "Pehla, 30 kadam. Weights badalta hai... step. Aur test data, sirf aakhir mein!",
+   "mood": "homeHappy",
+   "extend": [
+    {
+     "line": 0,
+     "text": "30",
+     "color": "green",
+     "arrow": false,
+     "at": "30"
+    },
+    {
+     "line": 1,
+     "text": "step",
+     "color": "green",
+     "arrow": false,
+     "at": "step"
+    },
+    {
+     "line": 2,
+     "text": "aakhir mein",
+     "color": "green",
+     "arrow": false,
+     "at": "aakhir mein"
+    }
+   ],
+   "hop": "aakhir mein"
+  },
+  {
+   "say": "बहुत खूब! पर लाखों फोटो हों, तो पैकेट बनाएगा कौन? उसके लिए है डेटालोडर. अगले वीडियो में!",
+   "caption": "Bahut khoob! Par lakhon photos hon, toh packet banayega kaun? Uske liye hai DataLoader. Agle video mein!",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: Dataset aur DataLoader",
+     "color": "yellow",
+     "at": "Uske liye"
+    }
+   ]
+  },
+  {
+   "say": "पढ़ते रहो... बाय बाय!",
+   "caption": "Padhte raho... bye bye!",
+   "clear": true,
+   "mood": "homeHappy",
+   "doodle": {
+    "kind": "star",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "pytorch training loop",
+  "title": "PyTorch Training Loop in Hindi: 5 kadam, train, validation, test",
+  "description": "PyTorch training loop in Hindi (ट्रेनिंग लूप): zero_grad se step tak paanch kadam numbers ke saath, train, validation aur test ka farq, aur training kab rokni hai.\n\n#PyTorch #DeepLearning #MLinHindi",
+  "tags": [
+   "pytorch training loop",
+   "pytorch training loop in hindi",
+   "pytorch training loop explained",
+   "pytorch training model",
+   "early stopping deep learning",
+   "overfitting in hindi",
+   "pytorch in hindi"
+  ]
+ }
+}

@@ -1,0 +1,417 @@
+{
+ "title": "PyTorch Interview Revision",
+ "subtitle": "PyTorch aur Deep Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "2 + 0.01 * 18",
+   "answer": "2.18"
+  },
+  {
+   "calc": "1000 / 50",
+   "answer": "20"
+  },
+  {
+   "calc": "784 * 128 + 128",
+   "answer": "100480"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! सोचो, कल तुम्हारा इंटरव्यू है. सामने वाला पूछता है, मॉडल सीखता कैसे है? क्या बोलोगे?",
+   "caption": "Namaste dosto! Socho, kal tumhara interview hai. Saamne wala poochhta hai, model seekhta kaise hai? Kya bologe?",
+   "chapter": "Interview ki taiyaari",
+   "mood": "homeEager",
+   "doodle": {
+    "kind": "question",
+    "where": [
+     640,
+     340
+    ],
+    "at": "Kya bologe",
+    "size": 95
+   },
+   "add": [
+    {
+     "text": "Model seekhta kaise hai?",
+     "color": "yellow",
+     "at": "model seekhta"
+    }
+   ]
+  },
+  {
+   "say": "घबराओ मत! आज पूरे पाई टॉर्च को एक बार दोहराते हैं. हर जवाब में चार चीज़ें बोलो. क्या है, क्यों चाहिए, एक एग्ज़ाम्पल, और एक गलती.",
+   "caption": "Ghabrao mat! Aaj poore PyTorch ko ek baar dohrate hain. Har jawab mein 4 cheezein bolo. Kya hai, kyun chahiye, ek example, aur ek galti.",
+   "clear": true,
+   "hop": "Ghabrao",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "1. Kya hai?",
+     "color": "white",
+     "at": "Kya hai"
+    },
+    {
+     "text": "2. Kyun chahiye?",
+     "color": "blue",
+     "at": "kyun chahiye"
+    },
+    {
+     "text": "3. Ek example",
+     "color": "green",
+     "at": "ek example"
+    },
+    {
+     "text": "4. Ek aam galti",
+     "color": "pink",
+     "at": "aur ek galti"
+    }
+   ]
+  },
+  {
+   "say": "पहले दो शब्द. टेंसर, यानी नंबरों की टेबल, जो जी पी यू पर चल सकती है. और ऑटोग्रैड, जो हर हिसाब याद रखकर ग्रेडिएंट निकालता है.",
+   "caption": "Pehle 2 shabd. Tensor, yaani numbers ki table, jo GPU par chal sakti hai. Aur autograd, jo har hisaab yaad rakhkar gradient nikaalta hai.",
+   "chapter": "Training loop",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Tensor: numbers ki table",
+     "color": "blue",
+     "at": "Tensor"
+    },
+    {
+     "text": "Autograd: gradient khud nikaale",
+     "color": "green",
+     "at": "Aur autograd"
+    }
+   ]
+  },
+  {
+   "say": "अब ट्रेनिंग के चार कदम. ये गेंद बताती है, वेट अभी कहाँ है. पहला कदम, ज़ीरो ग्रैड. पुराने ग्रेडिएंट साफ करो!",
+   "caption": "Ab training ke 4 kadam. Yeh gend batati hai, weight abhi kahan hai. Pehla kadam, zero grad. Purane gradient saaf karo!",
+   "clear": true,
+   "film": "torch-revision/loop#0",
+   "film_at": "Yeh gend",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "दूसरा, अंदाज़ा लगाओ और लॉस निकालो. गेंद जितनी ऊपर, गलती उतनी बड़ी. अभी लॉस है नौ.",
+   "caption": "Doosra, andaza lagao aur loss nikaalo. Gend jitni upar, galti utni badi. Abhi loss hai 9.",
+   "film": "torch-revision/loop#1",
+   "film_at": "Gend",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "तीसरा, बैकवर्ड. इसने ढलान बताई, माइनस अठारह. मतलब वेट बढ़ाओगे, तो लॉस घटेगा.",
+   "caption": "Teesra, backward. Isne dhalaan batayi, minus 18. Matlab weight badhaoge, toh loss ghatega.",
+   "film": "torch-revision/loop#2",
+   "look": true,
+   "film_at": "Isne",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "चौथा, स्टेप! वेट खिसका, और लॉस नौ से घटकर करीब छह हो गया.",
+   "caption": "Chautha, step! Weight khiska, aur loss 9 se ghatkar kareeb 6 ho gaya.",
+   "film": "torch-revision/loop#3",
+   "hop": "Chautha",
+   "film_at": "Weight",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "बस यही चार कदम, बार बार. बीस चक्कर बाद गेंद लगभग नीचे पहुँच गई!",
+   "caption": "Bas yahi 4 kadam, baar baar. 20 chakkar baad gend lagbhag neeche pahunch gayi!",
+   "film": "torch-revision/loop#5",
+   "film_at": "20 chakkar",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "हिसाब भी देख लो. नया वेट है, पुराना वेट माइनस छोटा कदम गुणा ग्रेडिएंट. दो से हुआ... दो पॉइंट एक आठ.",
+   "caption": "Hisaab bhi dekh lo. Naya weight hai, purana weight minus chhota kadam guna gradient. 2 se hua... 2.18.",
+   "clear": true,
+   "good": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "naya w = w − lr × gradient",
+     "color": "yellow",
+     "at": "Naya weight"
+    },
+    {
+     "text": "2 + 0.01 × 18 = 2.18",
+     "color": "green",
+     "at": "2 se hua"
+    }
+   ]
+  },
+  {
+   "say": "अब सबसे मज़ेदार कहानी. कौन सा नेटवर्क क्यों आया? पहले था लीनियर. सब सबसे जुड़े हैं. वेट बहुत, और पड़ोस का कोई मतलब नहीं.",
+   "caption": "Ab sabse mazedaar kahani. Kaunsa network kyun aaya? Pehle tha Linear. Sab sabse jude hain. Weights bahut, aur pados ka koi matlab nahi.",
+   "chapter": "Networks ki kahani",
+   "clear": true,
+   "film": "torch-revision/kahani#0",
+   "film_at": "Pehle tha",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "फोटो में पड़ोस ज़रूरी है, तो आया सी एन एन. हर कोई सिर्फ अपना पड़ोस देखता है. और वही वेट हर जगह काम आते हैं.",
+   "caption": "Photo mein pados zaroori hai, toh aaya CNN. Har koi sirf apna pados dekhta hai. Aur wahi weights har jagah kaam aate hain.",
+   "film": "torch-revision/kahani#1",
+   "look": true,
+   "film_at": "toh aaya",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "लाइन में ऑर्डर ज़रूरी है, तो आया आर एन एन. याद एक से दूसरे तक जाती है. पर लंबी लाइन में शुरू की बात धुंधली पड़ती है.",
+   "caption": "Line mein order zaroori hai, toh aaya RNN. Yaad ek se doosre tak jaati hai. Par lambi line mein shuru ki baat dhundhli padti hai.",
+   "film": "torch-revision/kahani#2",
+   "film_at": "toh aaya",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "इसलिए एल एस टी एम ने साथ में एक डायरी रख ली! अब बात ज़्यादा दूर तक टिकती है.",
+   "caption": "Isliye LSTM ne saath mein ek diary rakh li! Ab baat zyada door tak tikti hai.",
+   "film": "torch-revision/kahani#3",
+   "film_at": "Isliye",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "फिर अटेंशन जुड़ा. अब आखिरी शब्द सबको सीधे देख लेता है. पर याद अब भी एक एक कदम चलती है, इसलिए धीमा.",
+   "caption": "Phir attention juda. Ab aakhri shabd sabko seedhe dekh leta hai. Par yaad ab bhi ek-ek kadam chalti hai, isliye dheema.",
+   "film": "torch-revision/kahani#4",
+   "look": true,
+   "film_at": "Ab aakhri",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "और फिर ट्रांसफॉर्मर ने वो चेन ही हटा दी! सब एक साथ, सबको देखते हैं. ये लकीरें हर लाइन के लिए नई बनती हैं.",
+   "caption": "Aur phir Transformer ne woh chain hi hata di! Sab ek saath, sabko dekhte hain. Yeh lakeerein har line ke liye nayi banti hain.",
+   "film": "torch-revision/kahani#5",
+   "hop": "Sab ek",
+   "film_at": "Aur phir",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "तो कब क्या लें? छोटी टेबल हो, तो लीनियर. फोटो हो, तो सी एन एन. छोटी लाइन, तो एल एस टी एम. टेक्स्ट हो, तो ट्रांसफॉर्मर.",
+   "caption": "Toh kab kya lein? Chhoti table ho, toh Linear. Photo ho, toh CNN. Chhoti line, toh LSTM. Text ho, toh Transformer.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Table: Linear",
+     "color": "white",
+     "at": "Chhoti table"
+    },
+    {
+     "text": "Photo: CNN",
+     "color": "blue",
+     "at": "Photo ho"
+    },
+    {
+     "text": "Chhoti line: LSTM, GRU",
+     "color": "orange",
+     "at": "Chhoti line"
+    },
+    {
+     "text": "Text: Transformer",
+     "color": "green",
+     "at": "Text ho"
+    }
+   ]
+  },
+  {
+   "say": "अब लॉस की जोड़ी. एक नंबर बताना हो, तो एम एस ई. हाँ या ना, तो बी सी ई. कई में से एक क्लास, तो क्रॉस एंट्रॉपी.",
+   "caption": "Ab loss ki jodi. Ek number batana ho, toh MSE. Haan ya na, toh BCE. Kai mein se ek class, toh cross entropy.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Ek number: MSELoss",
+     "color": "white",
+     "at": "Ek number"
+    },
+    {
+     "text": "Haan ya na: BCEWithLogitsLoss",
+     "color": "blue",
+     "at": "Haan ya"
+    },
+    {
+     "text": "Ek class: CrossEntropyLoss",
+     "color": "green",
+     "at": "Kai mein"
+    }
+   ]
+  },
+  {
+   "say": "रुको, यहीं गलती होती है! क्रॉस एंट्रॉपी के अंदर सॉफ्टमैक्स पहले से है. तुमने फिर लगाया, तो दो बार लग गया. कोई एरर भी नहीं आएगा!",
+   "caption": "Ruko, yahin galti hoti hai! Cross entropy ke andar softmax pehle se hai. Tumne phir lagaya, toh 2 baar lag gaya. Koi error bhi nahi aayega!",
+   "chapter": "Kahan galti hoti hai",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "Softmax + CrossEntropy? Nahi!",
+     "color": "pink",
+     "at": "Cross entropy"
+    },
+    {
+     "text": "Kachche score hi do",
+     "color": "green",
+     "at": "Koi error"
+    }
+   ]
+  },
+  {
+   "say": "दूसरी गलती. जाँच से पहले ईवैल लगाना भूल गए, तो ड्रॉपआउट चालू रहेगा. और स्कोर हर बार बदलेगा.",
+   "caption": "Doosri galti. Jaanch se pehle eval lagana bhool gaye, toh dropout chaalu rahega. Aur score har baar badlega.",
+   "mood": "confused",
+   "add": [
+    {
+     "text": "Jaanch se pehle: model.eval()",
+     "color": "yellow",
+     "at": "Jaanch se"
+    }
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! मॉडल सीख ही नहीं रहा. सबसे पहले क्या करोगे? मॉडल बड़ा करोगे, या बस पाँच एग्ज़ाम्पल पर चलाओगे?",
+   "caption": "Ab tumhari baari! Model seekh hi nahi raha. Sabse pehle kya karoge? Model bada karoge, ya bas 5 examples par chalaoge?",
+   "chapter": "Tumhari baari",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 1.5,
+   "doodle": {
+    "kind": "dots",
+    "where": [
+     640,
+     370
+    ],
+    "at": "ya bas",
+    "size": 85
+   },
+   "add": [
+    {
+     "text": "Model bada karein?",
+     "color": "blue",
+     "at": "Model bada"
+    },
+    {
+     "text": "Ya bas 5 examples par chalayein?",
+     "color": "orange",
+     "at": "ya bas"
+    }
+   ]
+  },
+  {
+   "say": "पाँच एग्ज़ाम्पल! इतने से डेटा पर भी लॉस ज़ीरो के पास ना आए, तो कोड में गड़बड़ है. शाबाश!",
+   "caption": "5 examples! Itne se data par bhi loss 0 ke paas na aaye, toh code mein gadbad hai. Shabaash!",
+   "good": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Loss 0 ke paas nahi? Code dekho",
+     "color": "green",
+     "at": "loss 0"
+    }
+   ]
+  },
+  {
+   "say": "अब इंटरव्यू वाले हिसाब. वीडियो रोको, और दोनों खुद करके देखो!",
+   "caption": "Ab interview wale hisaab. Video roko, aur dono khud karke dekho!",
+   "chapter": "Practice",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 2,
+   "doodle": {
+    "kind": "dots",
+    "where": [
+     640,
+     370
+    ],
+    "at": "Video roko",
+    "size": 85
+   },
+   "add": [
+    {
+     "text": "1000 rows, batch 50: kadam?",
+     "color": "yellow"
+    },
+    {
+     "text": "Linear(784, 128): parameters?",
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "say": "हज़ार भाग पचास, बीस कदम का एक चक्कर. और दूसरे में हर जोड़ी का वेट, साथ में बायस. करीब एक लाख!",
+   "caption": "1,000 bhaag 50, 20 kadam ka ek chakkar. Aur doosre mein har jodi ka weight, saath mein bias. Kareeb 1 lakh!",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "1000 / 50 = 20",
+     "color": "green",
+     "at": "1,000 bhaag"
+    },
+    {
+     "text": "784 × 128 + 128 = 100480",
+     "color": "green",
+     "at": "Aur doosre"
+    }
+   ]
+  },
+  {
+   "say": "कमाल कर दिया! इसी के साथ पाई टॉर्च वाला पूरा ट्रैक खत्म. अब अगला ट्रैक, ए आई इंजीनियर!",
+   "caption": "Kamaal kar diya! Isi ke saath PyTorch wala poora track khatam. Ab agla track, AI Engineer!",
+   "clear": true,
+   "mood": "homeEager",
+   "doodle": {
+    "kind": "confetti",
+    "where": [
+     640,
+     400
+    ],
+    "at": "Kamaal",
+    "size": 85
+   },
+   "add": [
+    {
+     "text": "PyTorch track poora!",
+     "color": "green",
+     "at": "Isi ke"
+    },
+    {
+     "text": "Agla track: AI Engineer",
+     "color": "yellow",
+     "at": "Ab agla"
+    }
+   ]
+  },
+  {
+   "say": "वहाँ मिलते हैं... बाय बाय!",
+   "caption": "Wahan milte hain... bye bye!",
+   "hop": true,
+   "clear": true,
+   "doodle": {
+    "kind": "star",
+    "where": "center"
+   },
+   "mood": "homeHappy"
+  }
+ ],
+ "youtube": {
+  "search": "pytorch interview questions",
+  "title": "PyTorch Interview Questions in Hindi: poora revision ek video mein | Deep Learning",
+  "description": "PyTorch interview questions ka revision Hindi mein (पाई टॉर्च): training loop ke chaar kadam, kaunsa network kyun, kaunsa loss kab, aur woh galtiyan jo aksar hoti hain.\n\n#PyTorch #DeepLearning #InterviewQuestions",
+  "tags": [
+   "pytorch interview questions",
+   "pytorch interview questions in hindi",
+   "pytorch in hindi",
+   "pytorch revision",
+   "deep learning interview questions",
+   "training loop pytorch",
+   "cnn vs rnn vs transformer"
+  ]
+ }
+}

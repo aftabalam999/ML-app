@@ -1,0 +1,435 @@
+{
+ "title": "Feature engineering",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "12000 / 30000",
+   "answer": "0.4"
+  },
+  {
+   "calc": "600 / 3",
+   "answer": "200"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! दो लोग हैं. दोनों को हर महीने बीस हज़ार की ई एम आई भरनी है. किसके लिए ज़्यादा मुश्किल है?",
+   "caption": "Namaste dosto! 2 log hain. Dono ko har mahine 20,000 ki EMI bharni hai. Kiske liye zyada mushkil hai?",
+   "chapter": "EMI ka bojh",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "EMI: 20,000 aur 20,000",
+     "color": "yellow",
+     "at": "20,000"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Kiske liye",
+    "where": [
+     1080,
+     190
+    ],
+    "size": 75
+   }
+  },
+  {
+   "say": "कमाई जाने बिना कैसे बताओगे! पहले की कमाई अट्ठावन हज़ार है... और दूसरे की पैंतीस हज़ार. अब समझ आया ना?",
+   "caption": "Kamai jaane bina kaise bataoge! Pehle ki kamai 58,000 hai... aur doosre ki 35,000. Ab samajh aaya na?",
+   "add": [
+    {
+     "text": "Kamai: 58,000 aur 35,000",
+     "color": "white",
+     "at": "Pehle ki"
+    }
+   ]
+  },
+  {
+   "say": "तुम समझ गए, पर मॉडल को ये सीधा नहीं दिखता. तो अपनी समझ एक नए कॉलम में लिख दो. यही है... फीचर इंजीनियरिंग!",
+   "caption": "Tum samajh gaye, par model ko yeh seedha nahi dikhta. Toh apni samajh ek naye column mein likh do. Yahi hai... feature engineering!",
+   "add": [
+    {
+     "text": "Apni samajh = naya column",
+     "color": "green",
+     "at": "Toh apni"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Yahi hai",
+    "where": [
+     1040,
+     310
+    ],
+    "size": 80
+   }
+  },
+  {
+   "say": "नया कॉलम है बोझ. ई एम आई भाग कमाई. पहले का बोझ ज़ीरो पॉइंट तीन चार. दूसरे का... ज़ीरो पॉइंट पाँच सात!",
+   "caption": "Naya column hai bojh. EMI bhaag kamai. Pehle ka bojh 0.34. Doosre ka... 0.57!",
+   "clear": true,
+   "chapter": "Naya column: bojh",
+   "add": [
+    {
+     "text": "bojh = EMI / kamai",
+     "color": "yellow",
+     "at": "EMI bhaag"
+    },
+    {
+     "text": "20,000 / 58,000 = 0.34",
+     "color": "blue",
+     "at": "Pehle ka"
+    },
+    {
+     "text": "20,000 / 35,000 = 0.57",
+     "color": "orange",
+     "at": "Doosre ka"
+    }
+   ]
+  },
+  {
+   "say": "अब साठ लोगों पर देखो. ये हमारा बनाया हुआ डेटा है. सिर्फ़ कमाई देखो, तो दोनों रंग हर जगह मिले हुए हैं.",
+   "caption": "Ab 60 logon par dekho. Yeh humara banaya hua data hai. Sirf kamai dekho, toh dono rang har jagah mile hue hain.",
+   "clear": true,
+   "film": "feature-engineering/bojh#0",
+   "film_hide": [
+    "c"
+   ]
+  },
+  {
+   "say": "अब ई एम आई भी जोड़ो, ऊपर की तरफ़. अरे वाह, रंग अलग होने लगे!",
+   "caption": "Ab EMI bhi jodo, upar ki taraf. Arre waah, rang alag hone lage!",
+   "film": "feature-engineering/bojh#1",
+   "film_at": "EMI bhi"
+  },
+  {
+   "say": "सफ़ेद घेरे में हमारे वही दोनों लोग हैं. ई एम आई बराबर है. पर नीले वाले ने टाइम पर दी, नारंगी वाले से देर हो गई.",
+   "caption": "Safed ghere mein humare wahi dono log hain. EMI barabar hai. Par neele wale ne time par di, narangi wale se der ho gayi.",
+   "film": "feature-engineering/bojh#2"
+  },
+  {
+   "say": "इस हरी लाइन पर ई एम आई, कमाई का ज़ीरो पॉइंट चार हिस्सा है. लाइन के ऊपर वालों पर बोझ ज़्यादा है.",
+   "caption": "Is hari line par EMI, kamai ka 0.4 hissa hai. Line ke upar walon par bojh zyada hai.",
+   "film": "feature-engineering/bojh#3"
+  },
+  {
+   "say": "अब बस एक कॉलम रखो, बोझ. एक हद लगाई... और साठ में से पचास लोग सही तरफ़ आ गए!",
+   "caption": "Ab bas ek column rakho, bojh. Ek had lagayi... aur 60 mein se 50 log sahi taraf aa gaye!",
+   "hop": "sahi taraf",
+   "film": "feature-engineering/bojh#4",
+   "film_at": "bas ek",
+   "film_hide": [
+    "c"
+   ]
+  },
+  {
+   "say": "देखा? कमाई अकेली बेकार लग रही थी. पर उसे फेंक देते, तो बोझ बनता ही नहीं! इसलिए जल्दी मत फेंको.",
+   "caption": "Dekha? Kamai akeli bekaar lag rahi thi. Par usse phenk dete, toh bojh banta hi nahi! Isliye jaldi mat phenko.",
+   "clear": true,
+   "add": [
+    {
+     "text": "kamai akeli: bekaar lagi",
+     "color": "pink",
+     "at": "Kamai akeli"
+    },
+    {
+     "text": "EMI / kamai: kaam aayi!",
+     "color": "green",
+     "at": "toh bojh"
+    }
+   ]
+  },
+  {
+   "say": "तारीख में भी बहुत कुछ छुपा है. उससे महीना निकालो, हफ़्ते का दिन निकालो. त्योहार के महीने में बिक्री अलग होती है ना!",
+   "caption": "Tareekh mein bhi bahut kuch chhupa hai. Usse mahina nikaalo, hafte ka din nikaalo. Tyohaar ke mahine mein bikri alag hoti hai na!",
+   "add": [
+    {
+     "text": "Tareekh se: mahina, din",
+     "color": "yellow",
+     "at": "mahina"
+    }
+   ]
+  },
+  {
+   "say": "अब नाम वाले कॉलम. खेती, दुकान, नौकरी. इनमें कोई छोटा बड़ा नहीं. पर मॉडल को नंबर चाहिए.",
+   "caption": "Ab naam wale column. Kheti, dukaan, naukri. Inmein koi chhota bada nahi. Par model ko number chahiye.",
+   "clear": true,
+   "chapter": "Naam se number",
+   "film": "feature-engineering/jhootha-order#0",
+   "film_at": "Kheti",
+   "add": [
+    {
+     "text": "Naam ko number banao",
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "say": "चलो, खेती को ज़ीरो, दुकान को एक, नौकरी को दो दे दिया. ठीक है ना?",
+   "caption": "Chalo, kheti ko 0, dukaan ko 1, naukri ko 2 de diya. Theek hai na?",
+   "film": "feature-engineering/jhootha-order#1",
+   "film_at": "kheti ko"
+  },
+  {
+   "say": "अरे नहीं! अब मॉडल को लगता है, नौकरी खेती से दुगनी दूर है. ये झूठा ऑर्डर हमने ही बना दिया!",
+   "caption": "Arre nahi! Ab model ko lagta hai, naukri kheti se dugni door hai. Yeh jhootha order humne hi bana diya!",
+   "mood": "surprised",
+   "film": "feature-engineering/jhootha-order#2",
+   "film_at": "naukri kheti"
+  },
+  {
+   "say": "इलाज है वन हॉट. हर नाम का अपना कॉलम, जिसमें ज़ीरो या एक. अब सब बराबर दूर हैं!",
+   "caption": "Ilaaj hai one-hot. Har naam ka apna column, jismein 0 ya 1. Ab sab barabar door hain!",
+   "film": "feature-engineering/jhootha-order#3",
+   "film_at": "Har naam",
+   "extend": [
+    {
+     "line": 0,
+     "text": "one-hot",
+     "color": "green",
+     "at": "one-hot"
+    }
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! पढ़ाई का कॉलम है. दसवीं, बारहवीं, ग्रेजुएट. यहाँ ज़ीरो, एक, दो लिखना सही है... या गलत?",
+   "caption": "Ab tumhari baari! Padhai ka column hai. Dasvi, barahvi, graduate. Yahan 0, 1, 2 likhna sahi hai... ya galat?",
+   "clear": true,
+   "pause": 1.5,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Dasvi, barahvi, graduate",
+     "color": "yellow",
+     "at": "Dasvi"
+    },
+    {
+     "text": "0, 1, 2: sahi ya galat?",
+     "color": "white",
+     "at": "Yahan"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "ya galat",
+    "where": [
+     1080,
+     190
+    ],
+    "size": 75
+   }
+  },
+  {
+   "say": "सही है! पढ़ाई में सच में ऑर्डर है. शाबाश! ऑर्डर असली हो तो नंबर... नहीं तो वन हॉट.",
+   "caption": "Sahi hai! Padhai mein sach mein order hai. Shabaash! Order asli ho toh number... nahi toh one-hot.",
+   "add": [
+    {
+     "text": "Order asli: 0, 1, 2",
+     "color": "green",
+     "at": "Order asli"
+    },
+    {
+     "text": "Order nahi: one-hot",
+     "color": "blue",
+     "at": "nahi toh"
+    }
+   ],
+   "extend": [
+    {
+     "line": 1,
+     "text": "sahi!",
+     "color": "green",
+     "at": "Sahi hai",
+     "arrow": false
+    }
+   ]
+  },
+  {
+   "say": "अब चुनना सीखो. हमारे डेटा पर सात फीचर से स्कोर आया ज़ीरो पॉइंट सात सात. और बस एक अच्छे फीचर से... ज़ीरो पॉइंट नौ!",
+   "caption": "Ab chunna seekho. Humare data par 7 feature se score aaya 0.77. Aur bas ek achhe feature se... 0.9!",
+   "clear": true,
+   "chapter": "Kaunse column rakhein",
+   "add": [
+    {
+     "text": "7 feature: score 0.77",
+     "color": "white",
+     "at": "7 feature"
+    },
+    {
+     "text": "1 feature: score 0.9",
+     "color": "green",
+     "at": "Aur bas"
+    }
+   ]
+  },
+  {
+   "say": "छोटे डेटा में फालतू कॉलम बस शोर बढ़ाते हैं. तो बनाओ... जाँचो... फिर रखो या हटाओ.",
+   "caption": "Chhote data mein faltu column bas shor badhaate hain. Toh banao... jaancho... phir rakho ya hatao.",
+   "add": [
+    {
+     "text": "Banao, jaancho, rakho ya hatao",
+     "color": "yellow",
+     "at": "Toh banao"
+    }
+   ]
+  },
+  {
+   "say": "रुको, अब एक मीठा धोखा! हमने एक कॉलम जोड़ा, वसूली के फ़ोन. स्कोर पूरा एक आ गया! कमाल... या गड़बड़?",
+   "caption": "Ruko, ab ek meetha dhokha! Humne ek column joda, vasooli ke phone. Score poora 1 aa gaya! Kamaal... ya gadbad?",
+   "clear": true,
+   "chapter": "Leakage ka dhokha",
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "Vasooli ke phone joda",
+     "color": "white",
+     "at": "Humne"
+    },
+    {
+     "text": "Score = 1 ?",
+     "color": "pink",
+     "at": "Score poora"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Kamaal",
+    "where": [
+     1060,
+     190
+    ],
+    "size": 80
+   }
+  },
+  {
+   "say": "गड़बड़! ये फ़ोन तो देर होने के बाद जाते हैं. नए इंसान के लिए ये कॉलम खाली होगा. इसे कहते हैं लीकेज.",
+   "caption": "Gadbad! Yeh phone toh der hone ke baad jaate hain. Naye insaan ke liye yeh column khaali hoga. Ise kehte hain leakage.",
+   "add": [
+    {
+     "text": "Leakage: jawab pehle hi dikha",
+     "color": "pink",
+     "at": "Ise kehte"
+    }
+   ]
+  },
+  {
+   "say": "तो हर कॉलम से एक सवाल पूछो. फैसला लेते वक्त... क्या ये मुझे पता होगा?",
+   "caption": "Toh har column se ek sawaal poocho. Faisla lete waqt... kya yeh mujhe pata hoga?",
+   "good": true,
+   "add": [
+    {
+     "text": "Us waqt pata hoga?",
+     "color": "green",
+     "at": "Faisla"
+    }
+   ]
+  },
+  {
+   "say": "प्रैक्टिस का टाइम! वीडियो रोको, और तीनों करके देखो.",
+   "caption": "Practice ka time! Video roko, aur teeno karke dekho.",
+   "clear": true,
+   "chapter": "Practice",
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "EMI 12,000, kamai 30,000: bojh =",
+     "color": "yellow"
+    },
+    {
+     "text": "3 baar mein 600: ek baar ka =",
+     "color": "yellow"
+    },
+    {
+     "text": "Pune, Delhi, Jaipur: kaise?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "teeno",
+    "where": [
+     1090,
+     310
+    ],
+    "size": 70
+   }
+  },
+  {
+   "say": "बोझ है ज़ीरो पॉइंट चार. एक बार का खर्च, दो सौ. और शहरों में ऑर्डर नहीं, तो वन हॉट!",
+   "caption": "Bojh hai 0.4. Ek baar ka kharch, 200. Aur shehron mein order nahi, toh one-hot!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "0.4",
+     "color": "green",
+     "at": "0.4",
+     "arrow": false
+    },
+    {
+     "line": 1,
+     "text": "200",
+     "color": "green",
+     "at": "200",
+     "arrow": false
+    },
+    {
+     "line": 2,
+     "text": "one-hot",
+     "color": "green",
+     "at": "one-hot",
+     "arrow": false
+    }
+   ]
+  },
+  {
+   "say": "कमाल कर दिया! पर क्या एक बार का स्कोर भरोसे लायक है? अगला वीडियो है, क्रॉस वैलिडेशन.",
+   "caption": "Kamaal kar diya! Par kya ek baar ka score bharose laayak hai? Agla video hai, cross-validation.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Agla: cross-validation",
+     "color": "yellow",
+     "at": "Agla"
+    }
+   ],
+   "doodle": {
+    "kind": "star",
+    "at": "Kamaal",
+    "where": [
+     640,
+     380
+    ],
+    "size": 90
+   }
+  },
+  {
+   "say": "तब तक... बाय बाय!",
+   "caption": "Tab tak... bye bye!",
+   "clear": true,
+   "hop": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   }
+  }
+ ],
+ "youtube": {
+  "search": "feature engineering in hindi",
+  "title": "Feature Engineering in Hindi: naya column, one-hot aur leakage | Machine Learning",
+  "description": "Feature engineering in Hindi (फीचर इंजीनियरिंग): EMI aur kamai se bojh banana, naam ko number banana, kaam ke column chunna, aur leakage se bachna.\n\n#FeatureEngineering #MachineLearning #MLinHindi",
+  "tags": [
+   "feature engineering in hindi",
+   "feature engineering",
+   "feature engineering in machine learning",
+   "one hot encoding in hindi",
+   "feature selection in hindi",
+   "data leakage",
+   "machine learning in hindi"
+  ]
+ }
+}

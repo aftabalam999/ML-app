@@ -1,0 +1,455 @@
+{
+ "title": "PCA: kitne components rakhein?",
+ "subtitle": "Unsupervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "50 + 30",
+   "answer": "80"
+  },
+  {
+   "calc": "80 + 15",
+   "answer": "95"
+  },
+  {
+   "calc": "41 - 29",
+   "answer": "12"
+  },
+  {
+   "calc": "60 + 25",
+   "answer": "85"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! सफ़र पर जाना है, और सूटकेस छोटा है. ज़रूरी सामान पहले रख दिया. अब बताओ, कहाँ रुकोगे?",
+   "caption": "Namaste dosto! Safar par jaana hai, aur suitcase chhota hai. Zaroori saamaan pehle rakh diya. Ab batao, kahan rukoge?",
+   "chapter": "Kahan rukein?",
+   "add": [
+    {
+     "text": "Kahan rukein?",
+     "color": "yellow",
+     "at": "Ab batao"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Ab batao",
+    "where": "right"
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "पीसीए में भी यही सवाल है. उसने नए कॉलम बना दिए, सबसे काम वाले पहले. पर कितने रखने हैं... ये वो नहीं बताता.",
+   "caption": "PCA mein bhi yahi sawaal hai. Usne naye column bana diye, sabse kaam wale pehle. Par kitne rakhne hain... yeh woh nahi batata.",
+   "add": [
+    {
+     "text": "PCA: kitne component rakhein?",
+     "color": "green",
+     "at": "Par kitne"
+    }
+   ]
+  },
+  {
+   "say": "हमारे पास हाथ से लिखे अंकों की फोटो हैं. हर फोटो में चौंसठ पिक्सल, यानी चौंसठ नंबर. तो चौंसठ कॉम्पोनेंट बनेंगे.",
+   "caption": "Humare paas haath se likhe ankon ki photo hain. Har photo mein 64 pixel, yaani 64 number. Toh 64 component banenge.",
+   "clear": true,
+   "add": [
+    {
+     "text": "1 photo = 64 number",
+     "color": "yellow",
+     "at": "Har photo"
+    },
+    {
+     "text": "PCA: 64 component",
+     "color": "white",
+     "at": "Toh 64"
+    }
+   ]
+  },
+  {
+   "say": "पहला कॉम्पोनेंट चौदह पॉइंट नौ परसेंट फैलाव रखता है. दूसरा भी जोड़ो, तो अट्ठाईस पॉइंट पाँच. हर अगला थोड़ा और जोड़ता है.",
+   "caption": "Pehla component 14.9% phailaav rakhta hai. Doosra bhi jodo, toh 28.5. Har agla thoda aur jodta hai.",
+   "clear": true,
+   "chapter": "Tareeka 1: had tay karo",
+   "film": "pca-kitne/kitne#0"
+  },
+  {
+   "say": "सारे चौंसठ जोड़ो, तो सौ परसेंट. देखो, लाइन पहले तेज़ चढ़ती है, फिर लगभग सीधी हो जाती है.",
+   "caption": "Saare 64 jodo, toh 100%. Dekho, line pehle tez chadhti hai, phir lagbhag seedhi ho jaati hai.",
+   "film": "pca-kitne/kitne#1",
+   "look": true
+  },
+  {
+   "say": "पहला तरीका, हद तय करो. अस्सी परसेंट बचाना है? तो बाईं तरफ़ अस्सी से लाइन तक जाओ, फिर नीचे. तेरह कॉम्पोनेंट काफ़ी हैं!",
+   "caption": "Pehla tareeka, had tay karo. 80% bachana hai? Toh baayein taraf 80 se line tak jao, phir neeche. 13 component kaafi hain!",
+   "clear": true,
+   "film": "pca-kitne/kitne#2",
+   "film_at": "Toh baayein",
+   "film_hide": [
+    "s"
+   ],
+   "add": [
+    {
+     "text": "80%: 13",
+     "color": "green",
+     "at": "13 component"
+    }
+   ]
+  },
+  {
+   "say": "पचानवे परसेंट चाहिए, तो उनतीस. ये चौंसठ के आधे से भी कम है!",
+   "caption": "95% chahiye, toh 29. Yeh 64 ke aadhe se bhi kam hai!",
+   "film": "pca-kitne/kitne#3",
+   "film_hide": [
+    "s"
+   ],
+   "extend": [
+    {
+     "line": 0,
+     "text": "95%: 29",
+     "color": "green",
+     "at": "toh 29"
+    }
+   ]
+  },
+  {
+   "say": "और निन्यानवे परसेंट? इकतालीस! बस थोड़ा सा और बचाने में, बारह कॉम्पोनेंट और लग गए.",
+   "caption": "Aur 99%? 41! Bas thoda sa aur bachane mein, 12 component aur lag gaye.",
+   "film": "pca-kitne/kitne#4",
+   "film_hide": [
+    "s"
+   ],
+   "extend": [
+    {
+     "line": 0,
+     "text": "99%: 41",
+     "color": "green",
+     "at": "41"
+    }
+   ],
+   "mood": "surprised"
+  },
+  {
+   "say": "यानी आखिरी जानकारी सबसे महँगी पड़ती है. नब्बे या पचानवे परसेंट अच्छी शुरुआत है. पर ये कोई पक्का कानून नहीं.",
+   "caption": "Yaani aakhri jaankari sabse mehngi padti hai. 90 ya 95% achhi shuruaat hai. Par yeh koi pakka kanoon nahi.",
+   "clear": true,
+   "add": [
+    {
+     "text": "41 − 29 = 12 zyada",
+     "color": "pink"
+    },
+    {
+     "text": "Shuruaat: 90% ya 95%",
+     "color": "green",
+     "at": "90 ya"
+    }
+   ],
+   "doodle": {
+    "kind": "coin",
+    "at": "sabse mehngi",
+    "where": [
+     1060,
+     200
+    ],
+    "size": 85
+   },
+   "mood": "homeHappy"
+  },
+  {
+   "say": "दूसरा तरीका, कोहनी ढूँढो, जैसे के मीन्स में की थी. पर इन फोटो में गिरना धीरे धीरे है, तो कोहनी साफ़ नहीं दिखती.",
+   "caption": "Doosra tareeka, kohni dhoondo, jaise K-Means mein ki thi. Par in photo mein girna dheere-dheere hai, toh kohni saaf nahi dikhti.",
+   "clear": true,
+   "chapter": "Tareeka 2 aur 3",
+   "add": [
+    {
+     "text": "2. Kohni dhoondo",
+     "color": "yellow",
+     "at": "kohni dhoondo"
+    },
+    {
+     "text": "14.9, 13.6, 11.8, 8.4, 5.8 ...",
+     "color": "white",
+     "at": "Par in"
+    }
+   ]
+  },
+  {
+   "say": "तीसरा तरीका, काम से जाँचो! इन फोटो पर एक मॉडल चलाया. सिर्फ़ दस कॉम्पोनेंट से ही... चौरानवे परसेंट जवाब सही!",
+   "caption": "Teesra tareeka, kaam se jaancho! In photo par ek model chalaya. Sirf 10 component se hi... 94% jawab sahi!",
+   "clear": true,
+   "film": "pca-kitne/kitne#5",
+   "film_at": "Sirf 10",
+   "film_hide": [
+    "ka"
+   ],
+   "add": [
+    {
+     "text": "10 component: 94% sahi",
+     "color": "orange",
+     "at": "94%"
+    }
+   ]
+  },
+  {
+   "say": "और पूरे चौंसठ रखे, तो छियानवे परसेंट. बस दो परसेंट ज़्यादा! मॉडल के लिए यही तरीका सबसे सीधा है.",
+   "caption": "Aur poore 64 rakhe, toh 96%. Bas 2% zyada! Model ke liye yahi tareeka sabse seedha hai.",
+   "extend": [
+    {
+     "line": 0,
+     "text": "64: 96%",
+     "color": "white",
+     "at": "96%"
+    }
+   ],
+   "mood": "proud"
+  },
+  {
+   "say": "अब आँख से देखो. बाईं तरफ़ असली फोटो है, एक तीन. दाईं तरफ़ दो कॉम्पोनेंट से बनी फोटो... कुछ साफ़ नहीं दिखता!",
+   "caption": "Ab aankh se dekho. Baayein taraf asli photo hai, ek 3. Daayein taraf 2 component se bani photo... kuch saaf nahi dikhta!",
+   "clear": true,
+   "chapter": "Photo wapas kholo",
+   "film": "pca-kitne/photo-kholo#1",
+   "film_hide": [
+    "e"
+   ]
+  },
+  {
+   "say": "दस कॉम्पोनेंट! अभी धुंधला है, पर तीन पहचान में आने लगा.",
+   "caption": "10 component! Abhi dhundhla hai, par 3 pehchaan mein aane laga.",
+   "film": "pca-kitne/photo-kholo#3",
+   "film_hide": [
+    "e"
+   ],
+   "look": true
+  },
+  {
+   "say": "और उनतीस पर? लगभग असली जैसा! आधे से भी कम नंबर में काम हो गया.",
+   "caption": "Aur 29 par? Lagbhag asli jaisa! Aadhe se bhi kam number mein kaam ho gaya.",
+   "film": "pca-kitne/photo-kholo#4",
+   "film_hide": [
+    "e"
+   ],
+   "hop": "Lagbhag"
+  },
+  {
+   "say": "और कभी थोड़ा खोना अच्छा है. फोटो का शोर हर दिशा में बिखरा होता है. छोटे कॉम्पोनेंट हटाओ, तो काफ़ी शोर भी चला जाता है.",
+   "caption": "Aur kabhi thoda khona achha hai. Photo ka shor har disha mein bikhra hota hai. Chhote component hatao, toh kaafi shor bhi chala jaata hai.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Chhote component hatao,",
+     "color": "white",
+     "at": "Chhote"
+    },
+    {
+     "text": "kaafi shor bhi gaya",
+     "color": "green",
+     "at": "toh kaafi"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Aur kabhi",
+    "where": [
+     1060,
+     200
+    ],
+    "size": 80
+   }
+  },
+  {
+   "say": "अब तुम्हारी बारी! चार कॉम्पोनेंट हैं. पचास, तीस, पंद्रह, और पाँच परसेंट. कम से कम नब्बे परसेंट बचाना है. कितने रखोगे?",
+   "caption": "Ab tumhari baari! 4 component hain. 50, 30, 15, aur 5%. Kam se kam 90% bachana hai. Kitne rakhoge?",
+   "clear": true,
+   "chapter": "Tumhari baari",
+   "add": [
+    {
+     "text": "50%, 30%, 15%, 5%",
+     "color": "white",
+     "at": "50, 30"
+    },
+    {
+     "text": "90% bachana hai",
+     "color": "yellow",
+     "at": "Kam se kam"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Kitne",
+    "where": "right"
+   },
+   "pause": 1.5,
+   "mood": "homeEager"
+  },
+  {
+   "say": "पचास और तीस, अस्सी. अभी कम है. पंद्रह और जोड़ो... पचानवे! तो तीन रखो. शाबाश!",
+   "caption": "50 aur 30, 80. Abhi kam hai. 15 aur jodo... 95! Toh 3 rakho. Shabaash!",
+   "add": [
+    {
+     "text": "50 + 30 = 80",
+     "color": "white",
+     "at": "50 aur"
+    },
+    {
+     "text": "80 + 15 = 95",
+     "color": "white",
+     "at": "15 aur"
+    },
+    {
+     "text": "3 component",
+     "color": "green",
+     "at": "Toh 3"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "रुको, सबसे आम गलती! पचानवे परसेंट फैलाव का मतलब, पचानवे परसेंट सही जवाब नहीं है. दोनों अलग चीज़ें हैं.",
+   "caption": "Ruko, sabse aam galti! 95% phailaav ka matlab, 95% sahi jawab nahi hai. Dono alag cheezein hain.",
+   "clear": true,
+   "chapter": "Galti aur practice",
+   "add": [
+    {
+     "text": "95% phailaav",
+     "color": "white",
+     "at": "95% phailaav"
+    },
+    {
+     "text": "95% sahi jawab? Nahi!",
+     "color": "pink",
+     "at": "95% sahi"
+    }
+   ],
+   "mood": "surprised"
+  },
+  {
+   "say": "तो याद रखो. ग्राफ बनाना है, तो दो या तीन रखो. मॉडल के लिए, स्कोर देखकर चुनो.",
+   "caption": "Toh yaad rakho. Graph banana hai, toh 2 ya 3 rakho. Model ke liye, score dekhkar chuno.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Graph: 2 ya 3",
+     "color": "blue",
+     "at": "Graph"
+    },
+    {
+     "text": "Model: score dekhkar",
+     "color": "orange",
+     "at": "Model"
+    }
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब प्रैक्टिस! वीडियो रोककर, खुद जोड़ो.",
+   "caption": "Ab practice! Video rokkar, khud jodo.",
+   "clear": true,
+   "add": [
+    {
+     "text": "60% aur 25% rakhe: kul",
+     "color": "yellow"
+    },
+    {
+     "text": "80% ke liye kitne?",
+     "color": "yellow"
+    },
+    {
+     "text": "Saare 64: data chhota?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "clock",
+    "at": "Video",
+    "where": [
+     1085,
+     350
+    ],
+    "size": 65
+   },
+   "pause": 2,
+   "mood": "homeEager"
+  },
+  {
+   "say": "साठ और पच्चीस... पचासी परसेंट. तो अस्सी के लिए दो काफ़ी हैं. और सारे रख लिए, तो कुछ छोटा हुआ ही नहीं!",
+   "caption": "60 aur 25... 85%. Toh 80 ke liye 2 kaafi hain. Aur saare rakh liye, toh kuch chhota hua hi nahi!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "85%",
+     "color": "green",
+     "arrow": false,
+     "at": "85%"
+    },
+    {
+     "line": 1,
+     "text": "2",
+     "color": "green",
+     "arrow": false,
+     "at": "2 kaafi"
+    },
+    {
+     "line": 2,
+     "text": "nahi",
+     "color": "green",
+     "arrow": false,
+     "at": "hi nahi"
+    }
+   ]
+  },
+  {
+   "say": "वाह! अनसुपरवाइज़्ड लर्निंग का ये सफ़र यहाँ पूरा हुआ. अब नया सफ़र... पाई टॉर्च और डीप लर्निंग!",
+   "caption": "Waah! Unsupervised learning ka yeh safar yahan poora hua. Ab naya safar... PyTorch aur deep learning!",
+   "clear": true,
+   "add": [
+    {
+     "text": "Unsupervised: poora!",
+     "color": "green",
+     "at": "yahan poora"
+    },
+    {
+     "text": "Agla: PyTorch",
+     "color": "yellow",
+     "at": "PyTorch"
+    }
+   ],
+   "doodle": {
+    "kind": "confetti",
+    "at": "Waah",
+    "where": [
+     640,
+     400
+    ],
+    "size": 95
+   }
+  },
+  {
+   "say": "मिलते हैं वहाँ... बाय बाय!",
+   "caption": "Milte hain wahan... bye bye!",
+   "clear": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "pca explained variance in hindi",
+  "title": "PCA Explained Variance in Hindi: kitne components rakhein? 3 tareeke",
+  "description": "PCA explained variance in Hindi (पीसीए): kitne component rakhein, yeh tay karne ke 3 tareeke: had, kohni aur model ka score. Haath se likhe ankon ki photo ke saath.\n\n#MachineLearning #PCA #MLinHindi",
+  "tags": [
+   "pca explained variance in hindi",
+   "pca explained variance",
+   "how many principal components",
+   "scree plot",
+   "pca in hindi",
+   "principal component analysis",
+   "machine learning in hindi"
+  ]
+ }
+}

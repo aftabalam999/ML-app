@@ -1,0 +1,372 @@
+{
+ "title": "Generative AI, LLM aur SLM",
+ "subtitle": "AI Engineer · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "7 * 0.5",
+   "answer": "3.5"
+  },
+  {
+   "calc": "6500 / 130",
+   "answer": "50"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! इस लाइन को पूरा करो. गरम चाय... क्या? पियो! देखा, तुमने भी अगला शब्द बता दिया.",
+   "caption": "Namaste dosto! Is line ko poora karo. Garam chai... kya? Piyo! Dekha, tumne bhi agla shabd bata diya.",
+   "chapter": "Agla shabd batao",
+   "mood": "homeEager",
+   "doodle": {
+    "kind": "bulb",
+    "where": [
+     640,
+     340
+    ],
+    "at": "Dekha",
+    "size": 95
+   },
+   "add": [
+    {
+     "text": "garam chai ___",
+     "color": "yellow",
+     "at": "Garam chai"
+    }
+   ]
+  },
+  {
+   "say": "एल एल एम, यानी लार्ज लैंग्वेज मॉडल, बस यही एक काम करता है. अब तक का टेक्स्ट देखो, अगला टोकन बताओ. जवाब, समरी, कोड, सब इसी से!",
+   "caption": "LLM, yaani Large Language Model, bas yahi ek kaam karta hai. Ab tak ka text dekho, agla token batao. Jawab, summary, code, sab isi se!",
+   "clear": true,
+   "hop": "sab isi",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "LLM: agla token batao",
+     "color": "green",
+     "at": "Ab tak"
+    }
+   ]
+  },
+  {
+   "say": "टोकन मतलब, टेक्स्ट का टुकड़ा. आम शब्द अक्सर एक टोकन होता है. अनजाना शब्द कई टुकड़ों में टूट जाता है.",
+   "caption": "Token matlab, text ka tukda. Aam shabd aksar ek token hota hai. Anjaana shabd kai tukdon mein toot jaata hai.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Token: text ka tukda",
+     "color": "blue",
+     "at": "Token matlab"
+    }
+   ]
+  },
+  {
+   "say": "अब देखो जवाब कैसे बनता है. लाइन है गरम चाय. ये मॉडल के अंदर गई.",
+   "caption": "Ab dekho jawab kaise banta hai. Line hai garam chai. Yeh model ke andar gayi.",
+   "chapter": "Jawab kaise banta hai",
+   "clear": true,
+   "film": "ai-llm/ek-token#0",
+   "film_at": "Line hai",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "मॉडल ने हर टोकन को एक स्कोर दिया. यहाँ तीन दिख रहे हैं, असली में हज़ारों होते हैं.",
+   "caption": "Model ne har token ko ek score diya. Yahan 3 dikh rahe hain, asli mein hazaaron hote hain.",
+   "film": "ai-llm/ek-token#1",
+   "film_at": "Model ne",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "फिर सॉफ्टमैक्स ने स्कोर को चांस में बदला. पियो सबसे आगे, करीब सड़सठ परसेंट!",
+   "caption": "Phir softmax ne score ko chance mein badla. Piyo sabse aage, kareeb 67%!",
+   "film": "ai-llm/ek-token#2",
+   "look": true,
+   "film_at": "Phir softmax",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब चांस के हिसाब से एक टोकन चुना. इस बार पियो निकला. कभी दो भी निकल सकता है. इसीलिए वही सवाल पूछो, तो जवाब बदल सकता है.",
+   "caption": "Ab chance ke hisaab se ek token chuna. Is baar piyo nikla. Kabhi do bhi nikal sakta hai. Isiliye wahi sawaal poochho, toh jawab badal sakta hai.",
+   "film": "ai-llm/ek-token#3",
+   "film_at": "Is baar",
+   "film_hide": [
+    "c"
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "पियो लाइन में जुड़ गया. और ये नई लाइन फिर से मॉडल में गई!",
+   "caption": "Piyo line mein jud gaya. Aur yeh nayi line phir se model mein gayi!",
+   "film": "ai-llm/ek-token#4",
+   "hop": "phir se",
+   "film_at": "Piyo line",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "यही चक्कर चलता रहता है, जब तक रुकने वाला टोकन ना आ जाए. इसीलिए जवाब शब्द शब्द करके आता दिखता है.",
+   "caption": "Yahi chakkar chalta rehta hai, jab tak rukne wala token na aa jaaye. Isiliye jawab shabd-shabd karke aata dikhta hai.",
+   "film": "ai-llm/ek-token#5",
+   "film_at": "jab tak",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "पर इसने इतना सीखा कैसे? पहला कदम, बहुत सारा टेक्स्ट पढ़कर अगला टोकन बताना. लेबल नहीं चाहिए, अगला शब्द खुद जवाब है.",
+   "caption": "Par isne itna seekha kaise? Pehla kadam, bahut saara text padhkar agla token batana. Label nahi chahiye, agla shabd khud jawab hai.",
+   "chapter": "Training ke teen kadam",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "1. Bahut saara text padho",
+     "color": "blue",
+     "at": "Pehla kadam"
+    }
+   ]
+  },
+  {
+   "say": "दूसरा, सवाल और अच्छे जवाब के जोड़े. तीसरा, लोग दो जवाबों में से बेहतर चुनते हैं, और मॉडल वैसा बोलना सीखता है.",
+   "caption": "Doosra, sawaal aur achhe jawab ke jode. Teesra, log 2 jawabon mein se behtar chunte hain, aur model waisa bolna seekhta hai.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "2. Sawaal aur achhe jawab",
+     "color": "orange",
+     "at": "Doosra"
+    },
+    {
+     "text": "3. Logon ki pasand",
+     "color": "green",
+     "at": "Teesra"
+    }
+   ]
+  },
+  {
+   "say": "उसके बाद वेट जम जाते हैं. तुमसे चैट करके मॉडल खुद नहीं सीखता. कल की खबर उसको तभी पता होगी, जब तुम दो, या वो सर्च करे.",
+   "caption": "Uske baad weights jam jaate hain. Tumse chat karke model khud nahi seekhta. Kal ki khabar usko tabhi pata hogi, jab tum do, ya woh search kare.",
+   "mood": "headTilt",
+   "add": [
+    {
+     "text": "Chat se model nahi seekhta",
+     "color": "pink",
+     "at": "Tumse chat"
+    }
+   ]
+  },
+  {
+   "say": "अब मॉडल की याद को एक मेज़ समझो. इस छोटी मेज़ पर सिर्फ पाँच शब्द आते हैं. पहला मैसेज, मेरा नाम आशा है.",
+   "caption": "Ab model ki yaad ko ek mez samjho. Is chhoti mez par sirf 5 shabd aate hain. Pehla message, mera naam Asha hai.",
+   "chapter": "Context: model ki mez",
+   "clear": true,
+   "film": "ai-llm/mez#0",
+   "film_at": "Is chhoti",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "तीन शब्द और आए. जगह कम पड़ी, तो सबसे पुराना मैसेज मेज़ से गिर गया!",
+   "caption": "3 shabd aur aaye. Jagah kam padi, toh sabse purana message mez se gir gaya!",
+   "film": "ai-llm/mez#1",
+   "mood": "surprised",
+   "film_at": "Jagah kam"
+  },
+  {
+   "say": "अब तुम्हारी बारी! आगे बात चलती रही, और तुमने पूछा, मेरा नाम क्या है? मॉडल बता पाएगा?",
+   "caption": "Ab tumhari baari! Aage baat chalti rahi, aur tumne poochha, mera naam kya hai? Model bata paayega?",
+   "film": "ai-llm/mez#3",
+   "mood": "homeEager",
+   "pause": 1.5,
+   "film_at": "aur tumne"
+  },
+  {
+   "say": "नहीं! मॉडल भूला नहीं, उसको नाम दिखा ही नहीं. ज़रूरी बात दोबारा लिख दो. समझ गए? शाबाश!",
+   "caption": "Nahi! Model bhoola nahi, usko naam dikha hi nahi. Zaroori baat dobara likh do. Samajh gaye? Shabaash!",
+   "film": "ai-llm/mez#4",
+   "film_at": "Nahi!",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "इस मेज़ को कॉन्टेक्स्ट लेंथ कहते हैं. नियम, पुरानी चैट, फाइल, सवाल, और अक्सर जवाब भी, सब इसी में आते हैं.",
+   "caption": "Is mez ko context length kehte hain. Niyam, purani chat, file, sawaal, aur aksar jawab bhi, sab isi mein aate hain.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Context length = mez",
+     "color": "yellow",
+     "at": "Is mez"
+    },
+    {
+     "text": "Niyam + chat + sawaal + jawab",
+     "color": "white",
+     "at": "Niyam"
+    }
+   ]
+  },
+  {
+   "say": "अब एस एल एम. ये छोटा भाई है, कम वेट वाला. सात अरब वेट, हर एक आधा बाइट. तो मेमोरी लगी... तीन पॉइंट पाँच जी बी.",
+   "caption": "Ab SLM. Yeh chhota bhai hai, kam weights wala. 7 arab weights, har ek aadha byte. Toh memory lagi... 3.5 GB.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "7 arab × 0.5 byte = 3.5 GB",
+     "color": "blue",
+     "at": "Toh memory"
+    }
+   ]
+  },
+  {
+   "say": "एक तय काम हो, और डेटा फोन से बाहर नहीं भेजना, तो एस एल एम. हर तरह का मुश्किल काम हो, तो एल एल एम.",
+   "caption": "Ek tay kaam ho, aur data phone se bahar nahi bhejna, toh SLM. Har tarah ka mushkil kaam ho, toh LLM.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "SLM: ek kaam, phone par, sasta",
+     "color": "green",
+     "at": "Ek tay"
+    },
+    {
+     "text": "LLM: har kaam, aksar server par",
+     "color": "orange",
+     "at": "Har tarah"
+    }
+   ]
+  },
+  {
+   "say": "मॉडल वही लिखता है जो ठीक लगे. जो उसको नहीं पता, उसका भी सुंदर जवाब बना देता है! इसे कहते हैं हैलुसिनेशन.",
+   "caption": "Model wahi likhta hai jo theek lage. Jo usko nahi pata, uska bhi sundar jawab bana deta hai! Ise kehte hain hallucination.",
+   "chapter": "Kahan chookta hai",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "Hallucination: sundar, par galat",
+     "color": "pink",
+     "at": "Ise kehte"
+    }
+   ]
+  },
+  {
+   "say": "इसलिए भरोसे वाली आवाज़ से सच मत नापो. सही डॉक्यूमेंट साथ दो. हिसाब कैलकुलेटर से. और बड़ा फैसला, इंसान से जाँच कराओ.",
+   "caption": "Isliye bharose wali aawaaz se sach mat naapo. Sahi document saath do. Hisaab calculator se. Aur bada faisla, insaan se jaanch karao.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Facts: document saath do",
+     "color": "green",
+     "at": "Sahi document"
+    },
+    {
+     "text": "Hisaab: calculator",
+     "color": "blue",
+     "at": "Hisaab"
+    },
+    {
+     "text": "Bada faisla: insaan",
+     "color": "yellow",
+     "at": "Aur bada"
+    }
+   ]
+  },
+  {
+   "say": "अब ज़रा हिसाब लगाओ! मेज़ पर छह हज़ार पाँच सौ टोकन की जगह बची है. हर मैसेज एक सौ तीस टोकन. वीडियो रोको!",
+   "caption": "Ab zara hisaab lagao! Mez par 6,500 token ki jagah bachi hai. Har message 130 token. Video roko!",
+   "chapter": "Practice",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 2,
+   "doodle": {
+    "kind": "dots",
+    "where": [
+     640,
+     380
+    ],
+    "at": "Video roko",
+    "size": 85
+   },
+   "add": [
+    {
+     "text": "6500 / 130 =",
+     "color": "yellow",
+     "at": "6,500"
+    },
+    {
+     "text": "Chat se model seekhta hai?",
+     "color": "yellow",
+     "at": "Video roko"
+    }
+   ]
+  },
+  {
+   "say": "पचास मैसेज आएँगे. और चैट से मॉडल खुद... नहीं सीखता!",
+   "caption": "50 message aayenge. Aur chat se model khud... nahi seekhta!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "50",
+     "color": "green",
+     "arrow": false,
+     "at": "50"
+    },
+    {
+     "line": 1,
+     "text": "Nahi",
+     "color": "green",
+     "arrow": false,
+     "at": "nahi seekhta"
+    }
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "बहुत खूब! पर कंप्यूटर शब्दों को नंबर में बदलता कैसे है? वो राज़ अगले वीडियो में खुलेगा, एन एल पी!",
+   "caption": "Bahut khoob! Par computer shabdon ko number mein badalta kaise hai? Woh raaz agle video mein khulega, NLP!",
+   "clear": true,
+   "mood": "homeEager",
+   "doodle": {
+    "kind": "stars",
+    "where": [
+     640,
+     340
+    ],
+    "at": "Bahut khoob",
+    "size": 90
+   },
+   "add": [
+    {
+     "text": "Agla: NLP, shabd se number",
+     "color": "yellow",
+     "at": "Woh raaz"
+    }
+   ]
+  },
+  {
+   "say": "तब तक गरम चाय पियो... बाय बाय!",
+   "caption": "Tab tak garam chai piyo... bye bye!",
+   "hop": true,
+   "clear": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "mood": "homeHappy"
+  }
+ ],
+ "youtube": {
+  "search": "llm kya hota hai",
+  "title": "LLM kya hota hai? Hindi mein: jawab ek-ek token karke kaise banta hai | LLM vs SLM",
+  "description": "LLM kya hota hai (एलएलएम क्या है), Hindi mein: garam chai se dekho agla token kaise chuna jaata hai. Saath mein training, context length, SLM aur hallucination.\n\n#LLM #GenerativeAI #AIinHindi",
+  "tags": [
+   "llm kya hota hai",
+   "llm kya hai in hindi",
+   "what is llm in hindi",
+   "large language model",
+   "llm vs slm",
+   "context length",
+   "hallucination in ai",
+   "generative ai in hindi"
+  ]
+ }
+}

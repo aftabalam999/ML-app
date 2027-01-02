@@ -8,3 +8,7 @@ local.properties
 # Signing keys never go into the repo.
 *.keystore
 *.jks
+
+# Made videos and voices (video/make.py)
+video/out/
+__pycache__/

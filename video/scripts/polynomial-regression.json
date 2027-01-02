@@ -1,0 +1,487 @@
+{
+ "title": "Polynomial regression: tedhi line",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "0.9 + 2.9 + 22.6",
+   "answer": "26.4"
+  },
+  {
+   "calc": "2 + 3 * 2 + 2 ** 2",
+   "answer": "12"
+  },
+  {
+   "calc": "5 ** 2",
+   "answer": "25"
+  },
+  {
+   "calc": "10 ** 2",
+   "answer": "100"
+  },
+  {
+   "calc": "20 ** 2",
+   "answer": "400"
+  },
+  {
+   "calc": "30 ** 2",
+   "answer": "900"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! गाड़ी की स्पीड दोगुनी कर दो. तो ब्रेक लगाकर रुकने की दूरी भी दोगुनी होगी क्या?",
+   "caption": "Namaste dosto! Gaadi ki speed doguni kar do. Toh brake lagakar rukne ki doori bhi doguni hogi kya?",
+   "chapter": "Gaadi ka brake",
+   "add": [
+    {
+     "text": "Speed × 2, toh doori?",
+     "color": "yellow",
+     "at": "Toh brake"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Toh brake",
+    "where": "right"
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "नहीं! बीस की स्पीड पर आठ मीटर लगते हैं. और चालीस पर... छब्बीस मीटर! तीन गुना से भी ज़्यादा.",
+   "caption": "Nahi! 20 ki speed par 8 metre lagte hain. Aur 40 par... 26 metre! 3 guna se bhi zyada.",
+   "add": [
+    {
+     "text": "20 km/h: 8 metre",
+     "color": "white",
+     "at": "20 ki"
+    },
+    {
+     "text": "40 km/h: 26 metre",
+     "color": "pink",
+     "at": "26 metre"
+    }
+   ],
+   "mood": "surprised"
+  },
+  {
+   "say": "ग्राफ़ में देखो. डॉट्स सीधे नहीं जाते. वो ऊपर की तरफ़ मुड़ रहे हैं.",
+   "caption": "Graph mein dekho. Dots seedhe nahi jaate. Woh upar ki taraf mud rahe hain.",
+   "clear": true,
+   "chapter": "Seedhi line haar gayi",
+   "film": "polynomial-regression/line-mudi#0",
+   "film_at": "Dots",
+   "look": true
+  },
+  {
+   "say": "सीधी लाइन लगाई तो? किनारों पर डॉट्स ऊपर रह गए, और बीच में नीचे. गलती में ऐसा पैटर्न दिखे, तो लाइन की शेप ही गलत है.",
+   "caption": "Seedhi line lagayi toh? Kinaron par dots upar reh gaye, aur beech mein neeche. Galti mein aisa pattern dikhe, toh line ki shape hi galat hai.",
+   "film": "polynomial-regression/line-mudi#1",
+   "film_at": "Seedhi line",
+   "mood": "confused"
+  },
+  {
+   "say": "तो अब क्या करें? बस एक छोटा सा जुगाड़! स्पीड का स्क्वेयर निकालो, और उसे नया कॉलम बना दो.",
+   "caption": "Toh ab kya karein? Bas ek chhota sa jugaad! Speed ka square nikaalo, aur usse naya column bana do.",
+   "clear": true,
+   "chapter": "Jugaad: naya column",
+   "add": [
+    {
+     "text": "speed: 10, 20, 30",
+     "color": "blue",
+     "at": "Speed ka"
+    },
+    {
+     "text": "speed²: 100, 400, 900",
+     "color": "green",
+     "at": "aur usse"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Bas ek",
+    "where": [
+     1090,
+     190
+    ],
+    "size": 75
+   }
+  },
+  {
+   "say": "मॉडल वही पुराना, लीनियर रिग्रेशन. बस अब उसके पास दो कॉलम हैं. इसे कहते हैं पॉलिनोमियल रिग्रेशन.",
+   "caption": "Model wahi purana, linear regression. Bas ab uske paas 2 column hain. Isse kehte hain polynomial regression.",
+   "add": [
+    {
+     "text": "Model: wahi linear regression",
+     "color": "white",
+     "at": "Model wahi"
+    },
+    {
+     "text": "Naam: polynomial regression",
+     "color": "yellow",
+     "at": "Isse kehte"
+    }
+   ]
+  },
+  {
+   "say": "और अब देखो जादू! लाइन मुड़ गई, और सारे डॉट्स पर आराम से बैठ गई.",
+   "caption": "Aur ab dekho jaadu! Line mud gayi, aur saare dots par aaram se baith gayi.",
+   "clear": true,
+   "film": "polynomial-regression/line-mudi#2",
+   "film_at": "Line mud",
+   "hop": "Line mud"
+  },
+  {
+   "say": "इसका फ़ॉर्मूला है, ए, प्लस बी एक्स, प्लस सी एक्स स्क्वेयर. सी वाला हिस्सा ही लाइन को मोड़ता है.",
+   "caption": "Iska formula hai, a, plus b x, plus c x². c wala hissa hi line ko modta hai.",
+   "clear": true,
+   "chapter": "Formula aur hisaab",
+   "add": [
+    {
+     "text": "andaza = a + b × x + c × x²",
+     "color": "yellow",
+     "at": "a, plus"
+    },
+    {
+     "text": "c wala hissa line ko modta hai",
+     "color": "orange",
+     "at": "c wala"
+    }
+   ]
+  },
+  {
+   "say": "अगर सी ज़ीरो हो, तो लाइन फिर से सीधी. और जैसे जैसे एक्स बढ़ता है, स्क्वेयर वाला हिस्सा सब पर भारी पड़ जाता है.",
+   "caption": "Agar c zero ho, toh line phir se seedhi. Aur jaise jaise x badhta hai, square wala hissa sab par bhaari pad jaata hai.",
+   "add": [
+    {
+     "text": "c = 0: line seedhi",
+     "color": "white",
+     "at": "Agar c"
+    }
+   ]
+  },
+  {
+   "say": "चालीस की स्पीड पर करके देखें? पहला हिस्सा ज़ीरो पॉइंट नौ. दूसरा, दो पॉइंट नौ. और स्क्वेयर वाला... बाईस पॉइंट छह!",
+   "caption": "40 ki speed par karke dekhein? Pehla hissa 0.9. Doosra, 2.9. Aur square wala... 22.6!",
+   "clear": true,
+   "add": [
+    {
+     "text": "Speed 40",
+     "color": "yellow",
+     "at": "40 ki"
+    },
+    {
+     "text": "a = 0.9",
+     "color": "white",
+     "at": "Pehla"
+    },
+    {
+     "text": "b × 40 = 2.9",
+     "color": "white",
+     "at": "Doosra"
+    },
+    {
+     "text": "c × 1600 = 22.6",
+     "color": "orange",
+     "at": "22.6"
+    }
+   ]
+  },
+  {
+   "say": "जोड़ो तो छब्बीस पॉइंट चार मीटर. असली दूरी थी छब्बीस. कितना पास, है ना?",
+   "caption": "Jodo toh 26.4 metre. Asli doori thi 26. Kitna paas, hai na?",
+   "add": [
+    {
+     "text": "0.9 + 2.9 + 22.6 = 26.4",
+     "color": "green",
+     "at": "Jodo"
+    }
+   ],
+   "good": true,
+   "hop": "Kitna"
+  },
+  {
+   "say": "अब सवाल, लाइन को कितना मोड़ें? सबसे बड़ी पावर को डिग्री कहते हैं. डिग्री एक, सीधी लाइन. डिग्री दो, एक मोड़.",
+   "caption": "Ab sawaal, line ko kitna modein? Sabse badi power ko degree kehte hain. Degree 1, seedhi line. Degree 2, ek mod.",
+   "clear": true,
+   "chapter": "Degree kitni rakhein",
+   "add": [
+    {
+     "text": "Degree = sabse badi power",
+     "color": "yellow",
+     "at": "Sabse badi"
+    },
+    {
+     "text": "Degree 1: seedhi line",
+     "color": "white",
+     "at": "Degree 1"
+    },
+    {
+     "text": "Degree 2: ek mod",
+     "color": "blue",
+     "at": "Degree 2"
+    }
+   ]
+  },
+  {
+   "say": "डेटा अस्सी की स्पीड तक है. उसके आगे क्या होगा? डिग्री एक तो सीधी निकल गई, मोड़ पकड़ा ही नहीं.",
+   "caption": "Data 80 ki speed tak hai. Uske aage kya hoga? Degree 1 toh seedhi nikal gayi, mod pakda hi nahi.",
+   "clear": true,
+   "film": "polynomial-regression/data-ke-bahar#0",
+   "film_at": "Data 80",
+   "film_hide": [
+    "ot",
+    "y300"
+   ]
+  },
+  {
+   "say": "डिग्री दो, डॉट्स पर ठीक बैठी. और आगे भी उसी रास्ते पर चली.",
+   "caption": "Degree 2, dots par theek baithi. Aur aage bhi usi raaste par chali.",
+   "film": "polynomial-regression/data-ke-bahar#1",
+   "film_at": "Degree 2",
+   "film_hide": [
+    "ot",
+    "y300"
+   ],
+   "look": true
+  },
+  {
+   "say": "डिग्री पाँच, डॉट्स पर तो वैसी ही दिखती है. पर अस्सी के बाद ऊपर भागने लगी!",
+   "caption": "Degree 5, dots par toh waisi hi dikhti hai. Par 80 ke baad upar bhaagne lagi!",
+   "film": "polynomial-regression/data-ke-bahar#2",
+   "film_at": "Degree 5",
+   "film_hide": [
+    "ot",
+    "y300"
+   ],
+   "mood": "confused"
+  },
+  {
+   "say": "और डिग्री छह? एक सौ बीस की स्पीड पर पाँच सौ दस मीटर! आधा किलोमीटर! ये तो पागल हो गई.",
+   "caption": "Aur degree 6? 120 ki speed par 510 metre! Aadha kilometre! Yeh toh pagal ho gayi.",
+   "film": "polynomial-regression/data-ke-bahar#3",
+   "film_at": "120 ki",
+   "film_hide": [
+    "ot",
+    "y300"
+   ],
+   "mood": "surprised"
+  },
+  {
+   "say": "तो चुनें कैसे? एक डॉट छुपाओ, बाकी से सीखो, और छुपे डॉट पर गलती देखो. हर डॉट के साथ यही करो.",
+   "caption": "Toh chunein kaise? Ek dot chhupao, baaki se seekho, aur chhupe dot par galti dekho. Har dot ke saath yahi karo.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Chhupe dot par average galti",
+     "color": "yellow",
+     "at": "Ek dot"
+    }
+   ]
+  },
+  {
+   "say": "डिग्री एक की गलती, आठ मीटर. डिग्री छह की भी, लगभग उतनी ही! और डिग्री दो? एक मीटर से भी कम. वही चुनो!",
+   "caption": "Degree 1 ki galti, 8 metre. Degree 6 ki bhi, lagbhag utni hi! Aur degree 2? 1 metre se bhi kam. Wahi chuno!",
+   "add": [
+    {
+     "text": "Degree 1: 8.01 m",
+     "color": "white",
+     "at": "Degree 1"
+    },
+    {
+     "text": "Degree 6: 7.62 m",
+     "color": "pink",
+     "at": "Degree 6"
+    },
+    {
+     "text": "Degree 2: 0.19 m",
+     "color": "green",
+     "at": "1 metre se"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "अब तुम्हारी बारी! फ़ॉर्मूला है, दो, प्लस तीन एक्स, प्लस एक्स स्क्वेयर. एक्स दो हो, तो जवाब?",
+   "caption": "Ab tumhari baari! Formula hai, 2, plus 3x, plus x². x 2 ho, toh jawab?",
+   "clear": true,
+   "add": [
+    {
+     "text": "2 + 3 × x + x²",
+     "color": "white",
+     "at": "2, plus"
+    },
+    {
+     "text": "x = 2, toh jawab?",
+     "color": "yellow",
+     "at": "x 2 ho"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "x 2 ho",
+    "where": "right"
+   },
+   "mood": "homeEager",
+   "pause": 1.5
+  },
+  {
+   "say": "दो, प्लस छह, प्लस चार... बारह! एकदम सही, शाबाश!",
+   "caption": "2, plus 6, plus 4... 12! Ekdum sahi, Shabaash!",
+   "add": [
+    {
+     "text": "2 + 6 + 4 = 12",
+     "color": "green",
+     "at": "2, plus"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "एक गलती मत करना. ट्रेन स्कोर देखकर डिग्री मत चुनो! डिग्री बढ़ाओ, तो वो चढ़ता ही रहता है, चाहे मॉडल रट रहा हो.",
+   "caption": "Ek galti mat karna. Train score dekhkar degree mat chuno! Degree badhao, toh woh chadhta hi rehta hai, chahe model rat raha ho.",
+   "clear": true,
+   "chapter": "Galti aur practice",
+   "add": [
+    {
+     "text": "Train score se degree mat chuno",
+     "color": "pink",
+     "at": "Train score"
+    },
+    {
+     "text": "Chhupe data par galti dekho",
+     "color": "white",
+     "at": "chahe model"
+    }
+   ],
+   "mood": "surprised"
+  },
+  {
+   "say": "ये तब लो, जब ग्राफ़ में एक दो मोड़ साफ़ दिखें. फ़ीचर्स बहुत हों, या डेटा के बाहर का अंदाज़ा चाहिए, तो मत लो.",
+   "caption": "Yeh tab lo, jab graph mein 1-2 mod saaf dikhein. Features bahut hon, ya data ke bahar ka andaza chahiye, toh mat lo.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Lo: graph mein ek ya do mod",
+     "color": "green",
+     "at": "jab graph"
+    },
+    {
+     "text": "Mat lo: features bahut hon",
+     "color": "pink",
+     "at": "Features bahut"
+    },
+    {
+     "text": "Mat lo: data ke bahar jaana ho",
+     "color": "pink",
+     "at": "ya data"
+    }
+   ]
+  },
+  {
+   "say": "चलो प्रैक्टिस! वीडियो रोककर सोचो.",
+   "caption": "Chalo practice! Video rokkar socho.",
+   "clear": true,
+   "add": [
+    {
+     "text": "x = 5, toh x² wala column =",
+     "color": "yellow"
+    },
+    {
+     "text": "c = 0, toh line kaisi?",
+     "color": "yellow"
+    },
+    {
+     "text": "Degree 2, 3 barabar. Kaunsi lo?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Video",
+    "where": [
+     1090,
+     370
+    ],
+    "size": 45
+   },
+   "mood": "homeEager",
+   "pause": 2
+  },
+  {
+   "say": "पहला, पच्चीस. दूसरा, सीधी लाइन. तीसरा, छोटी वाली, यानी डिग्री दो. बहुत खूब!",
+   "caption": "Pehla, 25. Doosra, seedhi line. Teesra, chhoti wali, yaani degree 2. Bahut khoob!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "25",
+     "color": "green",
+     "arrow": false,
+     "at": "25. Doosra"
+    },
+    {
+     "line": 1,
+     "text": "seedhi",
+     "color": "green",
+     "arrow": false,
+     "at": "seedhi line"
+    },
+    {
+     "line": 2,
+     "text": "2",
+     "color": "green",
+     "arrow": false,
+     "at": "degree 2"
+    }
+   ],
+   "hop": "Bahut"
+  },
+  {
+   "say": "पर मॉडल ये ए, बी, सी ढूँढता कैसे है? एक मज़ेदार तरीका है, ग्रेडिएंट डिसेंट. अगले वीडियो में!",
+   "caption": "Par model yeh a, b, c dhoondhta kaise hai? Ek mazedaar tareeka hai, gradient descent. Agle video mein!",
+   "clear": true,
+   "add": [
+    {
+     "text": "Agla: gradient descent",
+     "color": "yellow",
+     "at": "gradient"
+    }
+   ],
+   "doodle": {
+    "kind": "stars",
+    "at": "gradient",
+    "where": [
+     640,
+     330
+    ],
+    "size": 85
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "तब तक... बाय बाय!",
+   "caption": "Tab tak... bye bye!",
+   "clear": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "polynomial regression in machine learning",
+  "title": "Polynomial Regression in Machine Learning: line ko kaise modein, Hindi mein",
+  "description": "Polynomial regression in machine learning, Hindi mein (पॉलिनोमियल रिग्रेशन): x ka square jodte hi line kaise mudti hai, aur degree kaise chunte hain, gaadi ke brake ke example se.\n\n#PolynomialRegression #MachineLearning #MLinHindi",
+  "tags": [
+   "polynomial regression in machine learning",
+   "polynomial regression",
+   "polynomial regression in hindi",
+   "polynomial regression in machine learning example",
+   "degree of polynomial in machine learning",
+   "machine learning in hindi"
+  ]
+ }
+}

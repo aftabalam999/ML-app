@@ -1,0 +1,425 @@
+{
+ "title": "CNN",
+ "subtitle": "PyTorch aur Deep Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "200 * 200 * 3",
+   "answer": "120000"
+  },
+  {
+   "calc": "(28 - 3 + 2) / 1 + 1",
+   "answer": "28"
+  },
+  {
+   "calc": "(28 - 3) / 1 + 1",
+   "answer": "26"
+  },
+  {
+   "calc": "(3 * 3 * 1 + 1) * 32",
+   "answer": "320"
+  },
+  {
+   "calc": "(5 - 3) / 2 + 1",
+   "answer": "2"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! मेले की भीड़ में अपने दोस्त को कैसे ढूँढते हो? एक-एक चेहरा देखते हुए, है ना?",
+   "caption": "Namaste dosto! Mele ki bheed mein apne dost ko kaise dhoondhte ho? Ek-ek chehra dekhte hue, hai na?",
+   "chapter": "Bheed mein dost",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Bheed mein dost kahan?",
+     "color": "yellow",
+     "at": "Mele ki"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Ek-ek",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "सी एन एन भी फोटो ऐसे ही देखता है. एक छोटी सी खिड़की, जो पूरी फोटो पर सरकती है!",
+   "caption": "CNN bhi photo aise hi dekhta hai. Ek chhoti si khidki, jo poori photo par sarakti hai!",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "CNN = sarakti hui khidki",
+     "color": "green",
+     "at": "Ek chhoti"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Ek chhoti",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   },
+   "hop": "Ek chhoti"
+  },
+  {
+   "say": "आम लीनियर लेयर क्यों नहीं? दो सौ गुणा दो सौ की रंगीन फोटो में एक लाख बीस हज़ार नंबर! और एक लंबी लाइन में पड़ोस की बात भी खो जाती है.",
+   "caption": "Aam Linear layer kyun nahi? 200 guna 200 ki rangeen photo mein 120000 numbers! Aur ek lambi line mein pados ki baat bhi kho jaati hai.",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "200 × 200 × 3 = 120000",
+     "color": "white",
+     "at": "200 guna"
+    },
+    {
+     "text": "Pados ki baat kho gayi",
+     "color": "pink",
+     "at": "Aur ek lambi"
+    }
+   ]
+  },
+  {
+   "say": "तो खिड़की वाला तरीका देखो. ये रही फोटो. ऊपर अंधेरा है, नीचे रोशनी. और ये छोटी टेबल है फिल्टर.",
+   "caption": "Toh khidki wala tareeka dekho. Yeh rahi photo. Upar andhera hai, neeche roshni. Aur yeh chhoti table hai filter.",
+   "clear": true,
+   "chapter": "Khidki ka kaam",
+   "mood": "homeHappy",
+   "film": "torch-cnn/khidki#0",
+   "film_at": "Yeh rahi"
+  },
+  {
+   "say": "फिल्टर को कोने पर रखो. ऊपर-नीचे पड़े नंबरों को गुणा करो, फिर सब जोड़ दो. मिला... पाँच सौ सत्तर!",
+   "caption": "Filter ko kone par rakho. Upar-neeche pade numbers ko guna karo, phir sab jod do. Mila... 570!",
+   "mood": "homeHappy",
+   "film": "torch-cnn/khidki#1",
+   "film_at": "Mila",
+   "look": true
+  },
+  {
+   "say": "अब खिड़की सरकाओ, और वही हिसाब फिर से. देखो, दो लाइनें भर गईं!",
+   "caption": "Ab khidki sarkao, aur wahi hisaab phir se. Dekho, 2 lines bhar gayin!",
+   "mood": "homeHappy",
+   "film": "torch-cnn/khidki#3",
+   "film_at": "Dekho"
+  },
+  {
+   "say": "सबसे नीचे चलो. यहाँ खिड़की में सब एक जैसा है. प्लस और माइनस कट गए, तो जवाब... ज़ीरो!",
+   "caption": "Sabse neeche chalo. Yahan khidki mein sab ek jaisa hai. Plus aur minus kat gaye, toh jawab... 0!",
+   "mood": "homeHappy",
+   "film": "torch-cnn/khidki#4",
+   "film_at": "Yahan"
+  },
+  {
+   "say": "मतलब, बड़ा नंबर बोलता है, किनारा यहाँ है! इस नई टेबल को फीचर मैप कहते हैं.",
+   "caption": "Matlab, bada number bolta hai, kinara yahan hai! Is nayi table ko feature map kehte hain.",
+   "mood": "homeHappy",
+   "film": "torch-cnn/khidki#5",
+   "film_at": "bada number",
+   "hop": "kinara"
+  },
+  {
+   "say": "फिल्टर के नंबर हम नहीं लिखते, ट्रेनिंग सिखाती है. पहली लेयर अक्सर किनारे सीखती है. आगे वाली आकार, फिर पूरी चीज़.",
+   "caption": "Filter ke numbers hum nahi likhte, training sikhati hai. Pehli layer aksar kinare seekhti hai. Aage wali aakaar, phir poori cheez.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Pehli layer: kinare",
+     "color": "blue",
+     "at": "Pehli layer"
+    },
+    {
+     "text": "Aage: aakaar",
+     "color": "orange",
+     "at": "Aage wali"
+    },
+    {
+     "text": "Phir: poori cheez",
+     "color": "green",
+     "at": "phir poori"
+    }
+   ]
+  },
+  {
+   "say": "अब दो दिक्कतें. एक, मैप छोटा हो गया. दो, बीच का पिक्सल नौ खिड़कियों में आता है, पर कोने वाला सिर्फ एक में.",
+   "caption": "Ab 2 dikkat. Ek, map chhota ho gaya. Do, beech ka pixel 9 khidkiyon mein aata hai, par kone wala sirf 1 mein.",
+   "clear": true,
+   "chapter": "Padding aur stride",
+   "mood": "homeHappy",
+   "film": "torch-cnn/padding-stride#1",
+   "film_at": "Ek, map",
+   "film_hide": [
+    "top"
+   ]
+  },
+  {
+   "say": "हल है पैडिंग. चारों तरफ ज़ीरो की पट्टी लगा दो. अब मैप पूरा पाँच गुणा पाँच, और कोना चार खिड़कियों में!",
+   "caption": "Hal hai padding. Chaaron taraf 0 ki patti laga do. Ab map poora 5 guna 5, aur kona 4 khidkiyon mein!",
+   "mood": "homeHappy",
+   "film": "torch-cnn/padding-stride#2",
+   "film_at": "Chaaron",
+   "film_hide": [
+    "top"
+   ]
+  },
+  {
+   "say": "और स्ट्राइड मतलब, खिड़की एक बार में कितना सरके. दो खाने सरकाओ, तो मैप और छोटा हो जाता है.",
+   "caption": "Aur stride matlab, khidki ek baar mein kitna sarke. 2 khaane sarkao, toh map aur chhota ho jaata hai.",
+   "mood": "homeHappy",
+   "film": "torch-cnn/padding-stride#3",
+   "film_at": "2 khaane"
+  },
+  {
+   "say": "साइज़ का फॉर्मूला. फोटो में से फिल्टर घटाओ, दोनों तरफ की पैडिंग जोड़ो. स्ट्राइड से भाग दो, और एक जोड़ दो.",
+   "caption": "Size ka formula. Photo mein se filter ghatao, dono taraf ki padding jodo. Stride se bhaag do, aur 1 jod do.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "side = (W − K + 2P) / S + 1",
+     "color": "yellow",
+     "at": "Photo mein"
+    }
+   ]
+  },
+  {
+   "say": "जैसे फोटो अट्ठाईस की, फिल्टर तीन का, पैडिंग एक, स्ट्राइड एक. जवाब अट्ठाईस. साइज़ वही रहा!",
+   "caption": "Jaise photo 28 ki, filter 3 ka, padding 1, stride 1. Jawab 28. Size wahi raha!",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "(28 − 3 + 2) / 1 + 1 = 28",
+     "color": "white",
+     "at": "Jawab"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "अब पूलिंग. मैप को छोटे-छोटे टुकड़ों में बाँटो. नौ मतलब, पैटर्न यहाँ पक्का मिला.",
+   "caption": "Ab pooling. Map ko chhote-chhote tukdon mein baanto. 9 matlab, pattern yahan pakka mila.",
+   "clear": true,
+   "chapter": "Pooling",
+   "mood": "homeHappy",
+   "film": "torch-cnn/pool#0",
+   "film_at": "Map ko"
+  },
+  {
+   "say": "हर टुकड़े का सिर्फ सबसे बड़ा नंबर रखो. सोलह नंबर थे, बचे सिर्फ चार. और कोई वेट भी नहीं लगा!",
+   "caption": "Har tukde ka sirf sabse bada number rakho. 16 number the, bache sirf 4. Aur koi weight bhi nahi laga!",
+   "mood": "homeHappy",
+   "film": "torch-cnn/pool#1",
+   "film_at": "bache"
+  },
+  {
+   "say": "चीज़ एक पिक्सल खिसक गई? नतीजा फिर भी नौ. पर ज़्यादा खिसके, तो नतीजा बदल सकता है.",
+   "caption": "Cheez ek pixel khisak gayi? Nateeja phir bhi 9. Par zyada khiske, toh nateeja badal sakta hai.",
+   "mood": "homeHappy",
+   "film": "torch-cnn/pool#2",
+   "film_at": "Cheez",
+   "look": true
+  },
+  {
+   "say": "अब तुम्हारी बारी! फोटो अट्ठाईस की, फिल्टर तीन का. पैडिंग ज़ीरो, स्ट्राइड एक. मैप कितने का बनेगा?",
+   "caption": "Ab tumhari baari! Photo 28 ki, filter 3 ka. Padding 0, stride 1. Map kitne ka banega?",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 1.5,
+   "add": [
+    {
+     "text": "W = 28, K = 3, P = 0, S = 1",
+     "color": "white",
+     "at": "Photo 28"
+    },
+    {
+     "text": "side =",
+     "color": "yellow",
+     "at": "Map kitne"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Map kitne",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "अट्ठाईस में से तीन गए, पच्चीस. एक जोड़ा... छब्बीस! शाबाश!",
+   "caption": "28 mein se 3 gaye, 25. 1 joda... 26! Shabaash!",
+   "mood": "homeHappy",
+   "extend": [
+    {
+     "line": 1,
+     "text": "(28 − 3) / 1 + 1 = 26",
+     "color": "green",
+     "arrow": false,
+     "at": "28 mein"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "यहाँ लोग उलझते हैं. इसमें बत्तीस फिल्टर हैं, और हर फिल्टर तीन गुणा तीन का. ये दो अलग बातें हैं!",
+   "caption": "Yahan log ulajhte hain. Isme 32 filter hain, aur har filter 3 guna 3 ka. Yeh 2 alag baatein hain!",
+   "clear": true,
+   "chapter": "Yahan log ulajhte hain",
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "Conv2d(1, 32, 3)",
+     "color": "pink",
+     "at": "Yahan"
+    },
+    {
+     "text": "32 filter, har ek 3 × 3",
+     "color": "white",
+     "at": "32 filter"
+    }
+   ]
+  },
+  {
+   "say": "हर फिल्टर के नौ वेट्स और एक बायस, यानी दस. बत्तीस फिल्टर के... तीन सौ बीस. फोटो कितनी भी बड़ी हो, इतने ही!",
+   "caption": "Har filter ke 9 weights aur 1 bias, yaani 10. 32 filter ke... 320. Photo kitni bhi badi ho, itne hi!",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "(3 × 3 × 1 + 1) × 32 = 320",
+     "color": "green",
+     "at": "Har filter"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "कब लगाएँ? जहाँ पड़ोस मायने रखता है. जैसे फोटो, या एक्स-रे. उम्र और सैलरी की टेबल में नहीं.",
+   "caption": "Kab lagayein? Jahan pados maayne rakhta hai. Jaise photo, ya X-ray. Umar aur salary ki table mein nahi.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Photo, X-ray: CNN",
+     "color": "green",
+     "at": "Jaise photo"
+    },
+    {
+     "text": "Umar, salary ki table: nahi",
+     "color": "pink",
+     "at": "Umar"
+    }
+   ]
+  },
+  {
+   "say": "प्रैक्टिस करें? वीडियो रोको, और तीनों हल करो.",
+   "caption": "Practice karein? Video roko, aur teeno hal karo.",
+   "clear": true,
+   "chapter": "Practice",
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "W = 5, K = 3, P = 0, S = 2: side =",
+     "color": "yellow"
+    },
+    {
+     "text": "4, 1, 0, 3 ka MaxPool =",
+     "color": "yellow"
+    },
+    {
+     "text": "Pooling mein weights =",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "teeno",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "पहला, दो. दूसरा, सबसे बड़ा, यानी चार. और पूलिंग में वेट्स... ज़ीरो!",
+   "caption": "Pehla, 2. Doosra, sabse bada, yaani 4. Aur pooling mein weights... 0!",
+   "mood": "homeHappy",
+   "extend": [
+    {
+     "line": 0,
+     "text": "2",
+     "color": "green",
+     "arrow": false,
+     "at": "2. Doosra"
+    },
+    {
+     "line": 1,
+     "text": "4",
+     "color": "green",
+     "arrow": false,
+     "at": "4. Aur"
+    },
+    {
+     "line": 2,
+     "text": "0",
+     "color": "green",
+     "arrow": false,
+     "at": "0!"
+    }
+   ],
+   "hop": "0!"
+  },
+  {
+   "say": "कमाल कर दिया! अगले वीडियो में इस सी एन एन को ट्रेन करेंगे. प्लस है या क्रॉस?",
+   "caption": "Kamaal kar diya! Agle video mein is CNN ko train karenge. Plus hai ya cross?",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: CNN ko train karo",
+     "color": "yellow",
+     "at": "Agle video"
+    }
+   ]
+  },
+  {
+   "say": "तब तक... बाय बाय!",
+   "caption": "Tab tak... bye bye!",
+   "clear": true,
+   "mood": "homeHappy",
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "cnn in deep learning",
+  "title": "CNN in Deep Learning, Hindi: filter, padding, stride, pooling",
+  "description": "CNN in deep learning, Hindi mein (सी एन एन): filter photo par kaise chalta hai, 570 kaise aaya, padding, stride aur pooling, sab chalti tasveer ke saath.\n\n#CNN #DeepLearning #MLinHindi",
+  "tags": [
+   "cnn in deep learning",
+   "cnn in hindi",
+   "convolutional neural network in hindi",
+   "cnn filter padding stride",
+   "max pooling in cnn",
+   "cnn in machine learning",
+   "deep learning in hindi"
+  ]
+ }
+}

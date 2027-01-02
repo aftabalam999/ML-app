@@ -1,0 +1,443 @@
+{
+ "title": "Random forest",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "(10 + 20 + 60) / 3",
+   "answer": "30"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! बीमारी समझ ना आए, तो एक ही डॉक्टर से पूछोगे... या तीन चार से?",
+   "caption": "Namaste dosto! Beemari samajh na aaye, toh ek hi doctor se poochhoge... ya 3-4 se?",
+   "chapter": "Kai pedon ki rai",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "1 doctor ya kai doctor?",
+     "color": "yellow",
+     "at": "ek hi"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "ya 3-4",
+    "where": [
+     1060,
+     190
+    ],
+    "size": 80
+   }
+  },
+  {
+   "say": "कई से ना! एक गलत हो सकता है, पर सब एक साथ गलत हों, ऐसा कम होता है. रैंडम फॉरेस्ट भी यही है, कई पेड़ों की राय!",
+   "caption": "Kai se na! Ek galat ho sakta hai, par sab ek saath galat hon, aisa kam hota hai. Random forest bhi yahi hai, kai pedon ki rai!",
+   "hop": "kai pedon",
+   "add": [
+    {
+     "text": "Random forest: kai pedon ki rai",
+     "color": "green",
+     "at": "Random forest"
+    }
+   ]
+  },
+  {
+   "say": "अकेले पेड़ की दिक्कत याद है? वो डेटा को रट लेता है. और डेटा थोड़ा बदला, तो पूरा पेड़ बदल सकता है.",
+   "caption": "Akele ped ki dikkat yaad hai? Woh data ko rat leta hai. Aur data thoda badla, toh poora ped badal sakta hai.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Ek ped: rat leta hai",
+     "color": "pink",
+     "at": "Woh data"
+    },
+    {
+     "text": "Ek ped: jaldi badal jaata hai",
+     "color": "pink",
+     "at": "Aur data"
+    }
+   ]
+  },
+  {
+   "say": "अब एक खेल. मान लो पाँच पेड़ हैं, और दस सवाल. हर पेड़ ने तीन गलत किए. पर सबकी गलतियाँ अलग अलग जगह हैं.",
+   "caption": "Ab ek khel. Maan lo 5 ped hain, aur 10 sawaal. Har ped ne 3 galat kiye. Par sabki galtiyan alag alag jagah hain.",
+   "clear": true,
+   "chapter": "Vote ka kamaal",
+   "film": "random-forest/vote-bachaye#0",
+   "film_at": "Maan lo",
+   "film_hide": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "vp"
+   ],
+   "add": [
+    {
+     "text": "Har ped: 7 sahi",
+     "color": "yellow",
+     "at": "Har ped ne"
+    }
+   ]
+  },
+  {
+   "say": "हर सवाल पर पाँचों का वोट लो. एक दो गलत हों, तो बाकी उन्हें दबा देते हैं. नतीजा... दस में से नौ सही!",
+   "caption": "Har sawaal par paanchon ka vote lo. 1-2 galat hon, toh baaki unhe daba dete hain. Nateeja... 10 mein se 9 sahi!",
+   "hop": "Nateeja",
+   "film": "random-forest/vote-bachaye#1",
+   "film_at": "paanchon",
+   "film_hide": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "vp"
+   ],
+   "extend": [
+    {
+     "line": 0,
+     "text": "vote: 9 sahi!",
+     "color": "green",
+     "at": "9 sahi"
+    }
+   ]
+  },
+  {
+   "say": "बस एक सवाल पर हारे. क्योंकि वहाँ पाँच में से तीन पेड़ एक साथ गलत थे.",
+   "caption": "Bas ek sawaal par haare. Kyunki wahan 5 mein se 3 ped ek saath galat the.",
+   "look": true,
+   "film": "random-forest/vote-bachaye#2",
+   "film_hide": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "vp"
+   ]
+  },
+  {
+   "say": "और सारे पेड़ एक जैसे हों तो? गलतियाँ भी एक ही जगह. वोट वापस सात पर आ गया. कोई फ़ायदा नहीं!",
+   "caption": "Aur saare ped ek jaise hon toh? Galtiyan bhi ek hi jagah. Vote wapas 7 par aa gaya. Koi fayda nahi!",
+   "clear": true,
+   "mood": "surprised",
+   "film": "random-forest/vote-bachaye#3",
+   "film_at": "Galtiyan",
+   "film_hide": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "vp"
+   ],
+   "add": [
+    {
+     "text": "Ek jaise ped: vote bhi 7",
+     "color": "pink",
+     "at": "Vote wapas"
+    }
+   ]
+  },
+  {
+   "say": "तो राज़ ये है... पेड़ एक दूसरे से अलग होने चाहिए! और उन्हें अलग बनाने के दो तरीके हैं.",
+   "caption": "Toh raaz yeh hai... ped ek doosre se alag hone chahiye! Aur unhe alag banane ke 2 tareeke hain.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Ped alag alag hone chahiye",
+     "color": "yellow",
+     "at": "ped ek"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Aur unhe",
+    "where": [
+     640,
+     330
+    ],
+    "size": 95
+   }
+  },
+  {
+   "say": "पहला तरीका, हर पेड़ का अपना डेटा. ये दस स्टूडेंट हैं. एक पर्ची निकालो, नाम लिखो, और पर्ची वापस डाल दो. ऐसा दस बार!",
+   "caption": "Pehla tareeka, har ped ka apna data. Yeh 10 student hain. Ek parchi nikaalo, naam likho, aur parchi wapas daal do. Aisa 10 baar!",
+   "clear": true,
+   "chapter": "Har ped ka apna data",
+   "film": "random-forest/parchi#0",
+   "film_at": "Yeh 10"
+  },
+  {
+   "say": "पहले पेड़ को ये मिला. पाँच, छह और आठ दो बार आ गए. और तीन स्टूडेंट तो आए ही नहीं!",
+   "caption": "Pehle ped ko yeh mila. 5, 6 aur 8 do baar aa gaye. Aur 3 student toh aaye hi nahi!",
+   "mood": "surprised",
+   "film": "random-forest/parchi#1"
+  },
+  {
+   "say": "बाकी पेड़ों के लिए फिर से पर्ची निकाली. सबका डेटा थोड़ा अलग, तो पेड़ भी अलग! इसे बैगिंग कहते हैं.",
+   "caption": "Baaki pedon ke liye phir se parchi nikaali. Sabka data thoda alag, toh ped bhi alag! Ise bagging kehte hain.",
+   "film": "random-forest/parchi#2"
+  },
+  {
+   "say": "स्टूडेंट नंबर दो को देखो. पहले दोनों पेड़ों ने उसे देखा ही नहीं. तो उसकी जाँच इन्हीं से करो. मुफ़्त का टेस्ट डेटा!",
+   "caption": "Student number 2 ko dekho. Pehle dono pedon ne usse dekha hi nahi. Toh uski jaanch inhi se karo. Muft ka test data!",
+   "film": "random-forest/parchi#3",
+   "film_at": "Pehle dono"
+  },
+  {
+   "say": "दूसरा तरीका. हर सवाल पर पेड़ को सारे फीचर मत दिखाओ, बस कुछ रैंडम वाले. नहीं तो सब पेड़ एक ही तगड़े फीचर से शुरू होंगे.",
+   "caption": "Doosra tareeka. Har sawaal par ped ko saare feature mat dikhao, bas kuch random wale. Nahi toh sab ped ek hi tagde feature se shuru honge.",
+   "clear": true,
+   "chapter": "Random features",
+   "add": [
+    {
+     "text": "1. Random rows",
+     "color": "blue"
+    },
+    {
+     "text": "2. Random features",
+     "color": "orange",
+     "at": "Har sawaal"
+    }
+   ]
+  },
+  {
+   "say": "नया डेटा आए, तो सब पेड़ों से पूछो. ग्रुप बताना हो, तो वोट. नंबर बताना हो, तो एवरेज.",
+   "caption": "Naya data aaye, toh sab pedon se poocho. Group bataana ho, toh vote. Number bataana ho, toh average.",
+   "add": [
+    {
+     "text": "Group: vote",
+     "color": "green",
+     "at": "Group bataana"
+    },
+    {
+     "text": "Number: average",
+     "color": "green",
+     "at": "Number bataana"
+    }
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! पाँच पेड़ों ने बोला. पास... फेल... पास... पास... फेल. तो जंगल का जवाब क्या होगा?",
+   "caption": "Ab tumhari baari! 5 pedon ne bola. Pass... fail... pass... pass... fail. Toh jungle ka jawab kya hoga?",
+   "clear": true,
+   "pause": 1.5,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "pass, fail, pass, pass, fail",
+     "color": "yellow",
+     "at": "Pass..."
+    },
+    {
+     "text": "Jungle ka jawab = ?",
+     "color": "white",
+     "at": "Toh jungle"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Toh jungle",
+    "where": [
+     1060,
+     200
+    ],
+    "size": 80
+   }
+  },
+  {
+   "say": "तीन पेड़ पास बोले, दो फेल. तो जवाब है... पास! शाबाश!",
+   "caption": "3 ped pass bole, 2 fail. Toh jawab hai... pass! Shabaash!",
+   "good": true,
+   "add": [
+    {
+     "text": "3 pass, 2 fail = pass!",
+     "color": "green",
+     "at": "3 ped"
+    }
+   ]
+  },
+  {
+   "say": "अब हिसाब. हर पेड़ सत्तर परसेंट सही हो, और गलतियाँ बिल्कुल अलग हों. तो पाँच पेड़ पर चौरासी... और ग्यारह पर बानवे परसेंट!",
+   "caption": "Ab hisaab. Har ped 70% sahi ho, aur galtiyan bilkul alag hon. Toh 5 ped par 84... aur 11 par 92%!",
+   "clear": true,
+   "chapter": "Fayda aur galti",
+   "add": [
+    {
+     "text": "1 ped: 70%",
+     "color": "white",
+     "at": "Har ped"
+    },
+    {
+     "text": "5 ped: 84%",
+     "color": "orange",
+     "at": "Toh 5"
+    },
+    {
+     "text": "11 ped: 92%",
+     "color": "green",
+     "at": "aur 11"
+    }
+   ]
+  },
+  {
+   "say": "पर सच में सब पेड़ एक ही डेटा से निकले हैं, तो गलतियाँ इतनी अलग नहीं होतीं. असली फ़ायदा इससे कम होता है.",
+   "caption": "Par sach mein sab ped ek hi data se nikle hain, toh galtiyan itni alag nahi hoti. Asli fayda isse kam hota hai.",
+   "add": [
+    {
+     "text": "Asli fayda isse kam",
+     "color": "pink",
+     "at": "Asli fayda"
+    }
+   ]
+  },
+  {
+   "say": "एक आम गलती. लोग सोचते हैं, ज़्यादा पेड़ लगाए तो जंगल रटने लगेगा. आम तौर पर नहीं! स्कोर बस एक जगह टिक जाता है.",
+   "caption": "Ek aam galti. Log sochte hain, zyada ped lagaye toh jungle ratne lagega. Aam taur par nahi! Score bas ek jagah tik jaata hai.",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "Zyada ped = zyada ratna?",
+     "color": "yellow",
+     "at": "zyada ped"
+    },
+    {
+     "text": "Nahi, score tik jaata hai",
+     "color": "green",
+     "at": "Aam taur"
+    }
+   ]
+  },
+  {
+   "say": "रटना रोकना हो, तो पेड़ों की गिनती मत घटाओ. हर पेड़ को छोटा करो.",
+   "caption": "Ratna rokna ho, toh pedon ki ginti mat ghatao. Har ped ko chhota karo.",
+   "add": [
+    {
+     "text": "Ratna rokna: chhote ped",
+     "color": "orange",
+     "at": "Har ped"
+    }
+   ]
+  },
+  {
+   "say": "टेबल वाले डेटा पर ये बहुत अच्छी पहली कोशिश है. पर फैसला समझाना मुश्किल है, और एक पेड़ से ज़्यादा टाइम लगता है.",
+   "caption": "Table wale data par yeh bahut achhi pehli koshish hai. Par faisla samjhana mushkil hai, aur ek ped se zyada time lagta hai.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Achha: table wala data",
+     "color": "green",
+     "at": "Table"
+    },
+    {
+     "text": "Mushkil: faisla samjhana",
+     "color": "pink",
+     "at": "Par faisla"
+    }
+   ]
+  },
+  {
+   "say": "अब प्रैक्टिस! वीडियो रोको, और तीनों के जवाब सोचो.",
+   "caption": "Ab practice! Video roko, aur teeno ke jawab socho.",
+   "clear": true,
+   "chapter": "Practice",
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "7 ped haan, 4 ped na: jawab?",
+     "color": "yellow"
+    },
+    {
+     "text": "Andaze 10, 20, 60: average =",
+     "color": "yellow"
+    },
+    {
+     "text": "Ped ek jaise hon: fayda?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "teeno",
+    "where": [
+     1100,
+     300
+    ],
+    "size": 65
+   }
+  },
+  {
+   "say": "सात वोट हाँ के, तो जवाब हाँ. नब्बे भाग तीन, तीस. और पेड़ एक जैसे हों... तो कोई फ़ायदा नहीं!",
+   "caption": "7 vote haan ke, toh jawab haan. 90 bhaag 3, 30. Aur ped ek jaise hon... toh koi fayda nahi!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "haan",
+     "color": "green",
+     "at": "jawab haan",
+     "arrow": false
+    },
+    {
+     "line": 1,
+     "text": "30",
+     "color": "green",
+     "at": "30. Aur",
+     "arrow": false
+    },
+    {
+     "line": 2,
+     "text": "nahi!",
+     "color": "green",
+     "at": "toh koi",
+     "arrow": false
+    }
+   ]
+  },
+  {
+   "say": "ज़बरदस्त! यहाँ सब पेड़ अलग अलग सीखे. पर हर नया पेड़ पिछले की गलती सुधारे तो? वो है, बूस्टिंग. अगले वीडियो में!",
+   "caption": "Zabardast! Yahan sab ped alag alag seekhe. Par har naya ped pichhle ki galti sudhaare toh? Woh hai, boosting. Agle video mein!",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: boosting",
+     "color": "yellow",
+     "at": "boosting"
+    }
+   ]
+  },
+  {
+   "say": "तब तक... बाय बाय!",
+   "caption": "Tab tak... bye bye!",
+   "clear": true,
+   "hop": true,
+   "doodle": {
+    "kind": "star",
+    "where": "center"
+   }
+  }
+ ],
+ "youtube": {
+  "search": "random forest in hindi",
+  "title": "Random Forest in Hindi: kai pedon ka vote kaise jeet-ta hai | Machine Learning",
+  "description": "Random forest in Hindi (रैंडम फॉरेस्ट): 5 pedon ka vote, parchi se har ped ka apna data, random features, aur zyada ped wali galatfehmi.\n\n#RandomForest #MachineLearning #MLinHindi",
+  "tags": [
+   "random forest in hindi",
+   "random forest",
+   "random forest algorithm",
+   "random forest in machine learning",
+   "bagging in hindi",
+   "ensemble learning in hindi",
+   "machine learning in hindi"
+  ]
+ }
+}

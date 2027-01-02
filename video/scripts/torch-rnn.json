@@ -1,0 +1,412 @@
+{
+ "title": "RNN",
+ "subtitle": "PyTorch aur Deep Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "0.5 * 0.5 * 0.5",
+   "answer": "0.125"
+  },
+  {
+   "calc": "0.5 * 0.5",
+   "answer": "0.25"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! आशा ने रवि को बुलाया. रवि ने आशा को बुलाया. शब्द वही हैं... पर बात पूरी उलट गई!",
+   "caption": "Namaste dosto! Asha ne Ravi ko bulaya. Ravi ne Asha ko bulaya. Shabd wahi hain... par baat poori ulat gayi!",
+   "chapter": "Asha aur Ravi",
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "Asha ne Ravi ko bulaya",
+     "color": "blue",
+     "at": "Asha ne"
+    },
+    {
+     "text": "Ravi ne Asha ko bulaya",
+     "color": "orange",
+     "at": "Ravi ne"
+    }
+   ]
+  },
+  {
+   "say": "यानी शब्दों का ऑर्डर ज़रूरी है. और ऑर्डर समझने के लिए पिछली बात याद रखनी पड़ती है. यही करता है... आर एन एन!",
+   "caption": "Yaani shabdon ka order zaroori hai. Aur order samajhne ke liye pichhli baat yaad rakhni padti hai. Yahi karta hai... RNN!",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "RNN = yaaddasht wala network",
+     "color": "green",
+     "at": "Yahi karta"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Yahi karta",
+    "where": [
+     600,
+     450
+    ],
+    "size": 80
+   },
+   "hop": "RNN"
+  },
+  {
+   "say": "आम नेटवर्क यहाँ अटक जाता है. उसके इनपुट की गिनती फिक्स है. पर एक रिव्यू चार शब्द का, दूसरा चालीस का!",
+   "caption": "Aam network yahan atak jaata hai. Uske input ki ginti fix hai. Par ek review 4 shabd ka, doosra 40 ka!",
+   "clear": true,
+   "mood": "confused",
+   "add": [
+    {
+     "text": "Review 1: 4 shabd",
+     "color": "white",
+     "at": "Par ek"
+    },
+    {
+     "text": "Review 2: 40 shabd",
+     "color": "white",
+     "at": "doosra 40"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "doosra 40",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "आर एन एन एक-एक शब्द पढ़ता है. हर बार नए शब्द को पुरानी याद से मिलाता है, और नई याद बनाता है.",
+   "caption": "RNN ek-ek shabd padhta hai. Har baar naye shabd ko purani yaad se milata hai, aur nayi yaad banata hai.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Naya shabd + purani yaad",
+     "color": "blue",
+     "at": "Har baar"
+    },
+    {
+     "text": "= nayi yaad",
+     "color": "green",
+     "at": "aur nayi"
+    }
+   ]
+  },
+  {
+   "say": "जैसे फोन पर कोई रास्ता बताए. स्टेशन से सीधे, फिर दूसरा लेफ्ट. तुम दिमाग में एक छोटा नक्शा रखते हो, और बदलते जाते हो.",
+   "caption": "Jaise phone par koi raasta bataye. Station se seedhe, phir doosra left. Tum dimaag mein ek chhota naksha rakhte ho, aur badalte jaate ho.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Jaise dimaag mein naksha",
+     "color": "yellow",
+     "at": "Tum dimaag"
+    }
+   ]
+  },
+  {
+   "say": "चलो, हाथ से चलाते हैं. चार कदम की लाइन है. पहला इनपुट एक, बाकी सब ज़ीरो. याद अभी खाली है.",
+   "caption": "Chalo, haath se chalate hain. 4 kadam ki line hai. Pehla input 1, baaki sab 0. Yaad abhi khaali hai.",
+   "clear": true,
+   "chapter": "Yaad kaise chalti hai",
+   "mood": "homeHappy",
+   "film": "torch-rnn/yaad-fade#0",
+   "film_at": "4 kadam"
+  },
+  {
+   "say": "पहला कदम. सेल ने एक पढ़ा, और याद बनी लगभग ज़ीरो पॉइंट चार छह.",
+   "caption": "Pehla kadam. Cell ne 1 padha, aur yaad bani lagbhag 0.46.",
+   "mood": "homeHappy",
+   "film": "torch-rnn/yaad-fade#1",
+   "film_at": "Cell ne"
+  },
+  {
+   "say": "दूसरा कदम. नया इनपुट तो ज़ीरो है, पर पिछली याद भी अंदर आती है. नई याद, ज़ीरो पॉइंट तीन पाँच.",
+   "caption": "Doosra kadam. Naya input toh 0 hai, par pichhli yaad bhi andar aati hai. Nayi yaad, 0.35.",
+   "mood": "homeHappy",
+   "film": "torch-rnn/yaad-fade#2",
+   "film_at": "par pichhli",
+   "look": true
+  },
+  {
+   "say": "हर कदम पर वही सेल है, वही वेट्स. इसलिए लाइन पाँच शब्द की हो या पाँच सौ की, सीखने के नंबर नहीं बढ़ते.",
+   "caption": "Har kadam par wahi cell hai, wahi weights. Isliye line 5 shabd ki ho ya 500 ki, seekhne ke number nahi badhte.",
+   "mood": "homeHappy",
+   "film": "torch-rnn/yaad-fade#3",
+   "film_at": "wahi cell"
+  },
+  {
+   "say": "चौथे कदम तक याद बची ज़ीरो पॉइंट दो दो. नया कुछ नहीं आया, फिर भी पहली बात धुंधली होती गई!",
+   "caption": "Chauthe kadam tak yaad bachi 0.22. Naya kuch nahi aaya, phir bhi pehli baat dhundhli hoti gayi!",
+   "mood": "confused",
+   "film": "torch-rnn/yaad-fade#4",
+   "film_at": "yaad bachi"
+  },
+  {
+   "say": "फॉर्मूला भी यही कहता है. नया शब्द गुणा उसका वेट, जोड़ पुरानी याद गुणा उसका वेट. फिर टैन एच से दबा दो.",
+   "caption": "Formula bhi yahi kehta hai. Naya shabd guna uska weight, jod purani yaad guna uska weight. Phir tanh se daba do.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "W1 × shabd + W2 × purani yaad",
+     "color": "white",
+     "at": "Naya shabd"
+    },
+    {
+     "text": "phir tanh: −1 se 1 mein",
+     "color": "yellow",
+     "at": "Phir tanh"
+    }
+   ]
+  },
+  {
+   "say": "पर शब्द तो नंबर नहीं हैं! इसलिए हर शब्द को एक आई डी दो. फिर एम्बेडिंग उसको सीखे हुए नंबरों में बदल देती है.",
+   "caption": "Par shabd toh number nahi hain! Isliye har shabd ko ek ID do. Phir embedding usko seekhe hue numbers mein badal deti hai.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "chai: ID 2",
+     "color": "blue",
+     "at": "Isliye har"
+    },
+    {
+     "text": "embedding: ID se numbers",
+     "color": "green",
+     "at": "Phir embedding"
+    }
+   ]
+  },
+  {
+   "say": "अब कमज़ोरी देखो. सीखते वक्त गलती आखिर से पीछे चलती है, और हर कदम पर गुणा होती है. यहाँ ज़ीरो पॉइंट नौ से.",
+   "caption": "Ab kamzori dekho. Seekhte waqt galti aakhir se peeche chalti hai, aur har kadam par guna hoti hai. Yahan 0.9 se.",
+   "clear": true,
+   "chapter": "RNN ki kamzori",
+   "mood": "homeHappy",
+   "film": "torch-rnn/gradient-peeche#0",
+   "film_at": "Seekhte waqt"
+  },
+  {
+   "say": "ज़ीरो पॉइंट पाँच से गुणा हो, तो पहले शब्द तक लगभग कुछ नहीं पहुँचता. वो सीखेगा कैसे? ये है वैनिशिंग ग्रेडिएंट.",
+   "caption": "0.5 se guna ho, toh pehle shabd tak lagbhag kuch nahi pahunchta. Woh seekhega kaise? Yeh hai vanishing gradient.",
+   "mood": "homeHappy",
+   "film": "torch-rnn/gradient-peeche#1",
+   "film_at": "0.5 se"
+  },
+  {
+   "say": "और एक पॉइंट पाँच से गुणा हो, तो उल्टा! एक बढ़कर अड़तीस से भी ऊपर. ये है एक्सप्लोडिंग ग्रेडिएंट.",
+   "caption": "Aur 1.5 se guna ho, toh ulta! 1 badhkar 38 se bhi upar. Yeh hai exploding gradient.",
+   "mood": "surprised",
+   "film": "torch-rnn/gradient-peeche#2",
+   "film_at": "1 badhkar"
+  },
+  {
+   "say": "इसका इलाज है क्लिपिंग. ग्रेडिएंट को एक हद से बड़ा मत होने दो. पर वैनिशिंग इससे ठीक नहीं होता.",
+   "caption": "Iska ilaaj hai clipping. Gradient ko ek had se bada mat hone do. Par vanishing isse theek nahi hota.",
+   "mood": "homeHappy",
+   "film": "torch-rnn/gradient-peeche#3",
+   "film_at": "Gradient ko"
+  },
+  {
+   "say": "अब तुम्हारी बारी! एक से शुरू करो. हर कदम पर ज़ीरो पॉइंट पाँच से गुणा. तीन कदम बाद कितना बचा?",
+   "caption": "Ab tumhari baari! 1 se shuru karo. Har kadam par 0.5 se guna. 3 kadam baad kitna bacha?",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 1.5,
+   "add": [
+    {
+     "text": "1 se shuru, har kadam × 0.5",
+     "color": "white",
+     "at": "1 se"
+    },
+    {
+     "text": "3 kadam baad =",
+     "color": "yellow",
+     "at": "3 kadam"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "3 kadam",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "आधा, फिर उसका आधा, फिर उसका भी आधा. बचा... ज़ीरो पॉइंट एक दो पाँच! शाबाश!",
+   "caption": "Aadha, phir uska aadha, phir uska bhi aadha. Bacha... 0.125! Shabaash!",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "0.5 × 0.5 × 0.5 = 0.125",
+     "color": "green",
+     "at": "Bacha"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "अब एक आम गलती. लाइनें बराबर करने के लिए ज़ीरो भरते हैं. ज़ीरो पीछे लगाए, तो आखिरी याद में वो भी मिल जाते हैं.",
+   "caption": "Ab ek aam galti. Lines barabar karne ke liye 0 bharte hain. 0 peeche lagaye, toh aakhri yaad mein woh bhi mil jaate hain.",
+   "clear": true,
+   "chapter": "Zero kahan lagayein",
+   "mood": "confused",
+   "add": [
+    {
+     "text": "chai achhi thi 0 0",
+     "color": "pink",
+     "at": "0 peeche"
+    }
+   ]
+  },
+  {
+   "say": "इसलिए ज़ीरो आगे लगाओ. अब आखिरी याद असली शब्द के ठीक बाद वाली है.",
+   "caption": "Isliye 0 aage lagao. Ab aakhri yaad asli shabd ke theek baad wali hai.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "0 0 chai achhi thi",
+     "color": "green",
+     "at": "0 aage"
+    }
+   ],
+   "doodle": {
+    "kind": "tick",
+    "at": "Ab aakhri",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "कब लगाएँ? छोटी लाइन या सेंसर के नंबर हों, तो आर एन एन चल जाता है. टेक्स्ट के बड़े काम अब ज़्यादातर ट्रांसफॉर्मर करता है.",
+   "caption": "Kab lagayein? Chhoti line ya sensor ke number hon, toh RNN chal jaata hai. Text ke bade kaam ab zyadatar Transformer karta hai.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Chhoti line, sensor: RNN",
+     "color": "green",
+     "at": "Chhoti line"
+    },
+    {
+     "text": "Bada text: Transformer",
+     "color": "orange",
+     "at": "Text ke"
+    }
+   ]
+  },
+  {
+   "say": "प्रैक्टिस की बारी! वीडियो रोको, सोचो, फिर चलाओ.",
+   "caption": "Practice ki baari! Video roko, socho, phir chalao.",
+   "clear": true,
+   "chapter": "Practice",
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "0.5 × 0.5 =",
+     "color": "yellow"
+    },
+    {
+     "text": "Har kadam naye weights?",
+     "color": "yellow"
+    },
+    {
+     "text": "Clipping kiska ilaaj?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Video",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "पहला, ज़ीरो पॉइंट दो पाँच. दूसरा, नहीं, वेट्स वही रहते हैं. और क्लिपिंग इलाज है... एक्सप्लोडिंग का!",
+   "caption": "Pehla, 0.25. Doosra, nahi, weights wahi rehte hain. Aur clipping ilaaj hai... exploding ka!",
+   "mood": "homeHappy",
+   "extend": [
+    {
+     "line": 0,
+     "text": "0.25",
+     "color": "green",
+     "arrow": false,
+     "at": "0.25"
+    },
+    {
+     "line": 1,
+     "text": "nahi",
+     "color": "green",
+     "arrow": false,
+     "at": "nahi, weights"
+    },
+    {
+     "line": 2,
+     "text": "exploding",
+     "color": "green",
+     "arrow": false,
+     "at": "exploding"
+    }
+   ],
+   "hop": "exploding"
+  },
+  {
+   "say": "वाह! पर इसकी याद तो जल्दी धुंधली हो जाती है. लंबी याद के लिए है एल एस टी एम. अगले वीडियो में!",
+   "caption": "Waah! Par iski yaad toh jaldi dhundhli ho jaati hai. Lambi yaad ke liye hai LSTM. Agle video mein!",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: LSTM, lambi yaaddasht",
+     "color": "yellow",
+     "at": "Lambi yaad"
+    }
+   ]
+  },
+  {
+   "say": "याद रखना मुझे... बाय बाय!",
+   "caption": "Yaad rakhna mujhe... bye bye!",
+   "clear": true,
+   "mood": "homeHappy",
+   "doodle": {
+    "kind": "star",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "rnn in deep learning",
+  "title": "RNN in Deep Learning, Hindi: yaaddasht wala network, haath se",
+  "description": "RNN in deep learning, Hindi mein (आर एन एन): hidden state kya hai, yaad step dar step kaise ghatti hai, aur vanishing aur exploding gradient kya hain.\n\n#RNN #DeepLearning #MLinHindi",
+  "tags": [
+   "rnn in deep learning",
+   "rnn in hindi",
+   "recurrent neural network in hindi",
+   "rnn in pytorch",
+   "vanishing gradient problem",
+   "hidden state in rnn",
+   "deep learning in hindi"
+  ]
+ }
+}

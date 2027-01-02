@@ -1,0 +1,416 @@
+{
+ "title": "Ridge aur Lasso: model ko seedha rakhna",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "1 + 4 + 9",
+   "answer": "14"
+  },
+  {
+   "calc": "14 / (14 + 14)",
+   "answer": "0.5"
+  },
+  {
+   "calc": "10 / (10 + 10)",
+   "answer": "0.5"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! एक दोस्त है, जिसे हर आवाज़ में गाना सुनाई देता है. पंखे में भी! कुछ मॉडल भी ऐसे ही होते हैं.",
+   "caption": "Namaste dosto! Ek dost hai, jise har awaaz mein gaana sunai deta hai. Pankhe mein bhi! Kuch model bhi aise hi hote hain.",
+   "chapter": "Shor ko gaana samajhna",
+   "add": [
+    {
+     "text": "Shor mein bhi pattern?",
+     "color": "yellow",
+     "at": "Kuch model"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Kuch model",
+    "where": "right"
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "मान लो छह फ़ीचर्स हैं, और काम का सिर्फ़ एक. बाकी पाँच बस शोर हैं. आम लीनियर रिग्रेशन क्या करेगी?",
+   "caption": "Maan lo 6 features hain, aur kaam ka sirf 1. Baaki 5 bas shor hain. Aam linear regression kya karegi?",
+   "add": [
+    {
+     "text": "1 feature kaam ka",
+     "color": "green",
+     "at": "aur kaam"
+    },
+    {
+     "text": "5 features bas shor",
+     "color": "pink",
+     "at": "Baaki 5"
+    }
+   ]
+  },
+  {
+   "say": "उसने शोर को भी वज़न दे दिया! देखो, एफ़ वन काम का है. पर बाकी पाँचों भी हिस्सा माँग रहे हैं.",
+   "caption": "Usne shor ko bhi wazan de diya! Dekho, f1 kaam ka hai. Par baaki paanchon bhi hissa maang rahe hain.",
+   "clear": true,
+   "film": "ridge-lasso/chhe-wazan#0",
+   "film_at": "Usne",
+   "mood": "surprised"
+  },
+  {
+   "say": "ट्रेन पर गलती थी बस ज़ीरो पॉइंट एक पाँच. नए डेटा पर... चार पॉइंट तीन दो! यानी मॉडल ने शोर भी रट लिया.",
+   "caption": "Train par galti thi bas 0.15. Naye data par... 4.32! Yaani model ne shor bhi rat liya.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Train par galti: 0.15",
+     "color": "green",
+     "at": "Train"
+    },
+    {
+     "text": "Naye data par: 4.32",
+     "color": "pink",
+     "at": "4.32"
+    },
+    {
+     "text": "Shor bhi rat liya",
+     "color": "white",
+     "at": "Yaani"
+    }
+   ]
+  },
+  {
+   "say": "इलाज? मॉडल से कहो, गलती कम करो, पर वज़न भी छोटे रखो. बड़ा वज़न लोगे, तो सज़ा मिलेगी!",
+   "caption": "Ilaaj? Model se kaho, galti kam karo, par wazan bhi chhote rakho. Bada wazan loge, toh saza milegi!",
+   "clear": true,
+   "chapter": "Galti + saza",
+   "add": [
+    {
+     "text": "kam karo: galti + saza",
+     "color": "yellow",
+     "at": "Bada wazan"
+    },
+    {
+     "text": "Naam: regularization",
+     "color": "white",
+     "at": "saza milegi"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Ilaaj",
+    "where": [
+     1090,
+     190
+    ],
+    "size": 75
+   }
+  },
+  {
+   "say": "सज़ा दो तरह की है. रिज, वज़न का स्क्वेयर लेता है. लासो, बस वज़न का साइज़ लेता है, माइनस हटाकर.",
+   "caption": "Saza do tarah ki hai. Ridge, wazan ka square leta hai. Lasso, bas wazan ka size leta hai, minus hatakar.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Ridge: galti + alpha × w²",
+     "color": "blue",
+     "at": "Ridge"
+    },
+    {
+     "text": "Lasso: galti + alpha × w ka size",
+     "color": "orange",
+     "at": "Lasso"
+    }
+   ]
+  },
+  {
+   "say": "और ये अल्फ़ा? सज़ा कितनी सख्त हो, ये तुम चुनते हो. ज़ीरो रखा, तो कोई सज़ा नहीं.",
+   "caption": "Aur yeh alpha? Saza kitni sakht ho, yeh tum chunte ho. Zero rakha, toh koi saza nahi.",
+   "add": [
+    {
+     "text": "alpha: saza kitni sakht",
+     "color": "white",
+     "at": "Saza kitni"
+    },
+    {
+     "text": "alpha = 0: koi saza nahi",
+     "color": "white",
+     "at": "Zero"
+    }
+   ]
+  },
+  {
+   "say": "अब तीन डॉट वाला छोटा सा डेटा लो, और एक ही वज़न, डब्ल्यू. सज़ा ज़ीरो है, तो दोनों एक पर हैं.",
+   "caption": "Ab 3 dot wala chhota sa data lo, aur ek hi wazan, w. Saza zero hai, toh dono 1 par hain.",
+   "clear": true,
+   "chapter": "Saza badhao, dekho",
+   "film": "ridge-lasso/zero-tak#0",
+   "film_at": "Saza zero"
+  },
+  {
+   "say": "अल्फ़ा एक किया. दोनों थोड़े नीचे आए. लासो थोड़ा ज़्यादा.",
+   "caption": "Alpha 1 kiya. Dono thode neeche aaye. Lasso thoda zyada.",
+   "film": "ridge-lasso/zero-tak#1",
+   "film_at": "Dono"
+  },
+  {
+   "say": "अल्फ़ा चार. लासो सीधा नीचे गिरता जा रहा है! रिज की चाल धीमी पड़ रही है.",
+   "caption": "Alpha 4. Lasso seedha neeche girta ja raha hai! Ridge ki chaal dheemi pad rahi hai.",
+   "film": "ridge-lasso/zero-tak#2",
+   "film_at": "Lasso",
+   "look": true
+  },
+  {
+   "say": "अल्फ़ा पाँच... और लासो पूरा ज़ीरो! मतलब वो फ़ीचर मॉडल से बाहर. रिज अभी भी टिका है.",
+   "caption": "Alpha 5... aur lasso poora zero! Matlab woh feature model se bahar. Ridge abhi bhi tika hai.",
+   "film": "ridge-lasso/zero-tak#3",
+   "film_at": "aur lasso",
+   "mood": "surprised"
+  },
+  {
+   "say": "अल्फ़ा चौदह पर भी रिज आधा ही हुआ, ज़ीरो नहीं. याद रखो, रिज दबाता है, लासो हटा भी देता है.",
+   "caption": "Alpha 14 par bhi ridge aadha hi hua, zero nahi. Yaad rakho, ridge dabata hai, lasso hata bhi deta hai.",
+   "film": "ridge-lasso/zero-tak#4",
+   "film_at": "Alpha 14"
+  },
+  {
+   "say": "ऐसा क्यों? इस डेटा में रिज चौदह को, चौदह प्लस अल्फ़ा से भाग देता है. भाग देने से चीज़ छोटी होती है, ज़ीरो नहीं.",
+   "caption": "Aisa kyun? Is data mein ridge 14 ko, 14 plus alpha se bhaag deta hai. Bhaag dene se cheez chhoti hoti hai, zero nahi.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Ridge: w = 14 / (14 + alpha)",
+     "color": "blue",
+     "at": "ridge 14"
+    },
+    {
+     "text": "14 / (14 + 14) = 0.5",
+     "color": "white",
+     "at": "Bhaag dene"
+    }
+   ]
+  },
+  {
+   "say": "और लासो? वो हर बार बराबर हिस्सा काटता है. काटते काटते... एक जगह सब खत्म!",
+   "caption": "Aur lasso? Woh har baar barabar hissa kaatta hai. Kaatte kaatte... ek jagah sab khatam!",
+   "add": [
+    {
+     "text": "Lasso: barabar hissa kaato, phir 0",
+     "color": "orange",
+     "at": "Woh har"
+    }
+   ]
+  },
+  {
+   "say": "अब वापस छह फ़ीचर्स पर. रिज ने ज़्यादातर वज़न दबा दिए, पर पूरा ज़ीरो कोई नहीं. गलती थोड़ी घटी.",
+   "caption": "Ab wapas 6 features par. Ridge ne zyadatar wazan daba diye, par poora zero koi nahi. Galti thodi ghati.",
+   "clear": true,
+   "chapter": "Kaun jeeta",
+   "film": "ridge-lasso/chhe-wazan#1",
+   "film_at": "Ridge ne"
+  },
+  {
+   "say": "और लासो ने शोर वाले पाँचों को सीधा ज़ीरो कर दिया! गलती रह गई सिर्फ़ एक पॉइंट पाँच तीन. यहाँ लासो जीता!",
+   "caption": "Aur lasso ne shor wale paanchon ko seedha zero kar diya! Galti reh gayi sirf 1.53. Yahan lasso jeeta!",
+   "film": "ridge-lasso/chhe-wazan#2",
+   "film_at": "seedha zero",
+   "hop": "Yahan"
+  },
+  {
+   "say": "पर सज़ा बहुत ज़्यादा कर दी तो? अरे, एफ़ वन भी दब गया! गलती बीस से ऊपर. इसे कहते हैं अंडरफ़िटिंग.",
+   "caption": "Par saza bahut zyada kar di toh? Arre, f1 bhi dab gaya! Galti 20 se upar. Isse kehte hain underfitting.",
+   "film": "ridge-lasso/chhe-wazan#3",
+   "film_at": "Arre",
+   "mood": "surprised"
+  },
+  {
+   "say": "अब तुम्हारी बारी! सौ फ़ीचर्स हैं, पर काम के बस दो तीन. रिज लोगे, या लासो?",
+   "caption": "Ab tumhari baari! 100 features hain, par kaam ke bas 2-3. Ridge loge, ya lasso?",
+   "clear": true,
+   "chapter": "Tumhari baari",
+   "add": [
+    {
+     "text": "100 features, kaam ke 2 ya 3",
+     "color": "white",
+     "at": "100"
+    },
+    {
+     "text": "Ridge ya lasso?",
+     "color": "yellow",
+     "at": "Ridge loge"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Ridge loge",
+    "where": [
+     1090,
+     250
+    ],
+    "size": 75
+   },
+   "mood": "homeEager",
+   "pause": 1.5
+  },
+  {
+   "say": "लासो! वो बेकार फ़ीचर्स को ज़ीरो कर सकता है. शाबाश!",
+   "caption": "Lasso! Woh bekaar features ko zero kar sakta hai. Shabaash!",
+   "add": [
+    {
+     "text": "Lasso: bekaar features 0",
+     "color": "green",
+     "at": "Lasso"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "और अगर ज़्यादातर फ़ीचर्स थोड़े थोड़े काम के हों, तो रिज लो. वो सबको रखता है, बस छोटा करके.",
+   "caption": "Aur agar zyadatar features thode thode kaam ke hon, toh ridge lo. Woh sabko rakhta hai, bas chhota karke.",
+   "add": [
+    {
+     "text": "Ridge: sab thode kaam ke",
+     "color": "blue",
+     "at": "toh ridge"
+    }
+   ]
+  },
+  {
+   "say": "एक गलती से बचना. मॉडल पहले से बहुत सीधा हो, तो सज़ा मत बढ़ाओ! वो और कमज़ोर हो जाएगा.",
+   "caption": "Ek galti se bachna. Model pehle se bahut seedha ho, toh saza mat badhao! Woh aur kamzor ho jaayega.",
+   "clear": true,
+   "chapter": "Galti aur practice",
+   "add": [
+    {
+     "text": "Underfitting mein saza mat badhao",
+     "color": "pink",
+     "at": "Model pehle"
+    }
+   ],
+   "mood": "confused"
+  },
+  {
+   "say": "और दो बातें. पहले सब फ़ीचर्स को एक नाप पर लाओ. फिर अल्फ़ा को क्रॉस वैलिडेशन से चुनो, टेस्ट से नहीं.",
+   "caption": "Aur 2 baatein. Pehle sab features ko ek naap par lao. Phir alpha ko cross-validation se chuno, test se nahi.",
+   "add": [
+    {
+     "text": "1. Pehle scaling",
+     "color": "white",
+     "at": "Pehle sab"
+    },
+    {
+     "text": "2. alpha: cross-validation se",
+     "color": "white",
+     "at": "Phir alpha"
+    }
+   ]
+  },
+  {
+   "say": "प्रैक्टिस का टाइम! वीडियो रोको, और तीनों के जवाब सोचो.",
+   "caption": "Practice ka time! Video roko, aur teeno ke jawab socho.",
+   "clear": true,
+   "add": [
+    {
+     "text": "alpha 0 ho, toh kitni saza?",
+     "color": "yellow"
+    },
+    {
+     "text": "Kaun wazan 0 kar deta hai?",
+     "color": "yellow"
+    },
+    {
+     "text": "10 / (10 + alpha), alpha 10:",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "aur teeno",
+    "where": [
+     1090,
+     370
+    ],
+    "size": 45
+   },
+   "mood": "homeEager",
+   "pause": 2
+  },
+  {
+   "say": "अल्फ़ा ज़ीरो, तो कोई सज़ा नहीं. पूरा ज़ीरो करता है, लासो. और दस भाग बीस... ज़ीरो पॉइंट पाँच. कमाल!",
+   "caption": "Alpha zero, toh koi saza nahi. Poora zero karta hai, lasso. Aur 10 bhaag 20... 0.5. Kamaal!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "koi nahi",
+     "color": "green",
+     "arrow": false,
+     "at": "koi saza"
+    },
+    {
+     "line": 1,
+     "text": "lasso",
+     "color": "green",
+     "arrow": false,
+     "at": "lasso"
+    },
+    {
+     "line": 2,
+     "text": "0.5",
+     "color": "green",
+     "arrow": false,
+     "at": "0.5"
+    }
+   ],
+   "hop": "Kamaal"
+  },
+  {
+   "say": "पर नए डेटा पर जाँच कैसे करते हैं? अगले वीडियो में, मॉडल का इम्तिहान!",
+   "caption": "Par naye data par jaanch kaise karte hain? Agle video mein, model ka imtihaan!",
+   "clear": true,
+   "add": [
+    {
+     "text": "Agla: train aur test",
+     "color": "yellow",
+     "at": "Agle"
+    }
+   ],
+   "doodle": {
+    "kind": "star",
+    "at": "Agle",
+    "where": [
+     640,
+     330
+    ],
+    "size": 90
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "तब तक के लिए, दोस्तों... बाय बाय!",
+   "caption": "Tab tak ke liye, dosto... bye bye!",
+   "clear": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "ridge and lasso regression in hindi",
+  "title": "Ridge and Lasso Regression in Hindi: model par lagaam kaise lagti hai | ML",
+  "description": "Ridge and lasso regression in Hindi (रिज और लासो): regularization kyun chahiye, alpha badhane par wazan kaise ghatte hain, aur lasso poora 0 kyun kar deta hai.\n\n#MachineLearning #MLinHindi #Regularization",
+  "tags": [
+   "ridge and lasso regression in hindi",
+   "ridge and lasso regression",
+   "ridge and lasso",
+   "regularization in machine learning in hindi",
+   "l1 and l2 regularization in hindi",
+   "machine learning in hindi"
+  ]
+ }
+}

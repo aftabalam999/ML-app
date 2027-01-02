@@ -1,0 +1,414 @@
+{
+ "title": "Time Series",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "2*12",
+   "answer": "24"
+  },
+  {
+   "calc": "30-1",
+   "answer": "29"
+  },
+  {
+   "calc": "30-12",
+   "answer": "18"
+  },
+  {
+   "calc": "3*12",
+   "answer": "36"
+  },
+  {
+   "calc": "100+20-5",
+   "answer": "115"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! एक हलवाई सोच रहा है, अगले महीने कितनी मिठाई बनाऊँ? कम बनी तो ग्राहक लौटेंगे, ज़्यादा बनी तो बचेगी!",
+   "caption": "Namaste dosto! Ek halwai soch raha hai, agle mahine kitni mithai banaun? Kam bani toh grahak lautenge, zyada bani toh bachegi!",
+   "chapter": "Halwai ka sawaal",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agle mahine kitni mithai?",
+     "color": "yellow",
+     "at": "agle mahine"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Kam bani",
+    "where": "right"
+   }
+  },
+  {
+   "say": "उसने छह साल की सेल लिख रखी है, महीना दर महीना. समय के क्रम वाले डेटा को टाइम सीरीज़ कहते हैं. यहाँ क्रम ही सब कुछ है!",
+   "caption": "Usne 6 saal ki sale likh rakhi hai, mahina dar mahina. Time ke kram wale data ko time series kehte hain. Yahan kram hi sab kuch hai!",
+   "hop": "Yahan kram",
+   "add": [
+    {
+     "text": "Time series: kram wala data",
+     "color": "green",
+     "at": "Time ke kram"
+    }
+   ],
+   "doodle": {
+    "kind": "clock",
+    "at": "Yahan kram",
+    "where": [
+     640,
+     380
+    ],
+    "size": 90
+   }
+  },
+  {
+   "say": "ये रही सेल, समझाने के लिए बनाया हुआ डेटा. लाइन ऊपर भी जा रही है, और लहरा भी रही है. ऐसा क्यों?",
+   "caption": "Yeh rahi sale, samjhane ke liye banaya hua data. Line upar bhi ja rahi hai, aur lehra bhi rahi hai. Aisa kyun?",
+   "chapter": "Trend, season, shor",
+   "clear": true,
+   "film": "time-series/teen-hisse#0"
+  },
+  {
+   "say": "इसके अंदर तीन चीज़ें छुपी हैं. पहली, ट्रेंड. यानी लंबे समय का रुख. हर महीने दो हज़ार की बढ़त.",
+   "caption": "Iske andar 3 cheezein chhupi hain. Pehli, trend. Yaani lambe time ka rukh. Har mahine 2 hazaar ki badhat.",
+   "film": "time-series/teen-hisse#1",
+   "film_at": "Pehli"
+  },
+  {
+   "say": "दूसरी, सीज़न. ट्रेंड हटाओ तो दिखता है, हर बारह महीने में वही लहर. जैसे हर साल त्योहार पर मिठाई ज़्यादा बिके.",
+   "caption": "Doosri, season. Trend hatao toh dikhta hai, har 12 mahine mein wahi lehar. Jaise har saal tyohaar par mithai zyada bike.",
+   "look": true,
+   "film": "time-series/teen-hisse#3",
+   "film_at": "Trend hatao"
+  },
+  {
+   "say": "और जो बच गया, वो है शोर. कभी प्लस, कभी माइनस, कोई पैटर्न नहीं. तीनों को जोड़ो, तो वही सेल वापस!",
+   "caption": "Aur jo bach gaya, woh hai shor. Kabhi plus, kabhi minus, koi pattern nahi. Teeno ko jodo, toh wahi sale wapas!",
+   "film": "time-series/teen-hisse#4"
+  },
+  {
+   "say": "तो फ़ॉर्मूला सीधा है. सेल बराबर ट्रेंड, जोड़ सीज़न, जोड़ शोर. हर महीने दो हज़ार, तो साल में चौबीस हज़ार की बढ़त.",
+   "caption": "Toh formula seedha hai. Sale barabar trend, jod season, jod shor. Har mahine 2 hazaar, toh saal mein 24 hazaar ki badhat.",
+   "clear": true,
+   "add": [
+    {
+     "text": "sale = trend + season + shor",
+     "color": "yellow",
+     "at": "Sale barabar"
+    },
+    {
+     "text": "Saal ki badhat: 2 × 12 = 24 hazaar",
+     "color": "white",
+     "at": "toh saal"
+    }
+   ]
+  },
+  {
+   "say": "अब अंदाज़ा लगाते हैं. सवाल वाले महीने की सेल बतानी है. हमारे पास सिर्फ़ पुराने महीने हैं. कौन से काम आएँगे?",
+   "caption": "Ab andaza lagate hain. Sawaal wale mahine ki sale batani hai. Hamare paas sirf purane mahine hain. Kaun se kaam aayenge?",
+   "chapter": "Purani sale se andaza",
+   "clear": true,
+   "film": "time-series/lag#0",
+   "film_hide": [
+    "h"
+   ]
+  },
+  {
+   "say": "दो चुनते हैं. पिछला महीना, इसे लैग एक कहते हैं. और पिछले साल का यही महीना, यानी लैग बारह.",
+   "caption": "Do chunte hain. Pichhla mahina, ise lag 1 kehte hain. Aur pichhle saal ka yahi mahina, yaani lag 12.",
+   "look": true,
+   "film": "time-series/lag#1",
+   "film_at": "Pichhla mahina",
+   "film_hide": [
+    "h"
+   ]
+  },
+  {
+   "say": "मॉडल ने सीखा, कि पिछले साल को ज़्यादा वज़न देना है. सब जोड़ा तो आया... लगभग दो सौ पच्चीस हज़ार.",
+   "caption": "Model ne seekha, ki pichhle saal ko zyada wazan dena hai. Sab joda toh aaya... lagbhag 225 hazaar.",
+   "film": "time-series/lag#2",
+   "film_at": "Sab joda",
+   "film_hide": [
+    "h"
+   ]
+  },
+  {
+   "say": "असली सेल निकली दो सौ बीस हज़ार. गलती बस पाँच हज़ार के आसपास. वाह, हलवाई खुश!",
+   "caption": "Asli sale nikli 220 hazaar. Galti bas 5 hazaar ke aas-paas. Waah, halwai khush!",
+   "hop": "Waah",
+   "film": "time-series/lag#3",
+   "film_hide": [
+    "va",
+    "h"
+   ]
+  },
+  {
+   "say": "फिर खिड़की एक महीना आगे खिसकाओ. वही वेट, नए लैग. और अगले महीने का अंदाज़ा तैयार!",
+   "caption": "Phir khidki ek mahina aage khiskao. Wahi weight, naye lag. Aur agle mahine ka andaza taiyaar!",
+   "film": "time-series/lag#4",
+   "film_at": "ek mahina",
+   "film_hide": [
+    "h"
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! महीना नंबर तीस का अंदाज़ा लगाना है. लैग एक कौन सा महीना होगा? और लैग बारह?",
+   "caption": "Ab tumhari baari! Mahina number 30 ka andaza lagana hai. Lag 1 kaunsa mahina hoga? Aur lag 12?",
+   "chapter": "Tumhari baari",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 1.5,
+   "add": [
+    {
+     "text": "Mahina 30 ka andaza",
+     "color": "yellow",
+     "at": "Mahina number"
+    },
+    {
+     "text": "Lag 1 =",
+     "color": "white",
+     "at": "Lag 1"
+    },
+    {
+     "text": "Lag 12 =",
+     "color": "white",
+     "at": "Aur lag"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Aur lag",
+    "where": "right"
+   }
+  },
+  {
+   "say": "लैग एक है उनतीस. तीस में से बारह घटाओ, तो लैग बारह है... अठारह! शाबाश!",
+   "caption": "Lag 1 hai 29. 30 mein se 12 ghatao, toh lag 12 hai... 18! Shabaash!",
+   "extend": [
+    {
+     "line": 1,
+     "text": "30 − 1 = 29",
+     "color": "green",
+     "at": "29",
+     "arrow": false
+    },
+    {
+     "line": 2,
+     "text": "30 − 12 = 18",
+     "color": "green",
+     "at": "18!",
+     "arrow": false
+    }
+   ]
+  },
+  {
+   "say": "अब सबसे बड़ी गलती देखो. डेटा को ताश की तरह फेंटकर बाँट दिया! टेस्ट वाले महीने, ट्रेन के बीच में फँस गए.",
+   "caption": "Ab sabse badi galti dekho. Data ko taash ki tarah phentkar baant diya! Test wale mahine, train ke beech mein phans gaye.",
+   "chapter": "Kahan galti hoti hai",
+   "clear": true,
+   "mood": "surprised",
+   "film": "time-series/batwara#0",
+   "film_at": "Data ko",
+   "film_hide": [
+    "n"
+   ],
+   "add": [
+    {
+     "text": "Phentkar mat baanto!",
+     "color": "pink",
+     "at": "phentkar"
+    }
+   ]
+  },
+  {
+   "say": "मॉडल तो दिसंबर देखकर नवंबर बता रहा है! असली ज़िंदगी में आगे का पता नहीं होता. इसलिए स्कोर झूठा अच्छा दिखता है.",
+   "caption": "Model toh December dekhkar November bata raha hai! Asli zindagi mein aage ka pata nahi hota. Isliye score jhootha achha dikhta hai.",
+   "mood": "confused",
+   "film": "time-series/batwara#1",
+   "film_hide": [
+    "n"
+   ]
+  },
+  {
+   "say": "सही तरीका ये है. पुराने महीने ट्रेन में, उनके बाद वाले टेस्ट में. आगे के महीने अभी छुपे रहेंगे.",
+   "caption": "Sahi tareeka yeh hai. Purane mahine train mein, unke baad wale test mein. Aage ke mahine abhi chhupe rahenge.",
+   "clear": true,
+   "film": "time-series/batwara#2",
+   "film_at": "Purane",
+   "add": [
+    {
+     "text": "Time se baanto",
+     "color": "green",
+     "at": "Sahi"
+    }
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "फिर ट्रेन बढ़ाते जाओ, और हर बार अगले दस महीनों पर जाँचो. ऐसे पाँच बार करके, स्कोर का एवरेज लो.",
+   "caption": "Phir train badhate jao, aur har baar agle 10 mahinon par jaancho. Aise 5 baar karke, score ka average lo.",
+   "look": true,
+   "film": "time-series/batwara#4"
+  },
+  {
+   "say": "मॉडल अच्छा है या नहीं? उसको आसान अंदाज़े से मिलाओ, जैसे पिछला साल और साल भर की बढ़त. तभी असली जीत दिखेगी.",
+   "caption": "Model achha hai ya nahi? Usko aasaan andaze se milao, jaise pichhla saal aur saal bhar ki badhat. Tabhi asli jeet dikhegi.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Aasaan andaza: galti 7.1 hazaar",
+     "color": "white",
+     "at": "Usko aasaan"
+    },
+    {
+     "text": "Model: galti 5.8 hazaar",
+     "color": "green",
+     "at": "Tabhi"
+    }
+   ],
+   "doodle": {
+    "kind": "star",
+    "at": "Tabhi",
+    "where": [
+     1040,
+     300
+    ],
+    "size": 80
+   }
+  },
+  {
+   "say": "जितनी दूर का अंदाज़ा, उतना कम पक्का. इसलिए एक नंबर की जगह रेंज दो. और नया डेटा जोड़कर मॉडल को दोबारा सिखाओ.",
+   "caption": "Jitni door ka andaza, utna kam pakka. Isliye ek number ki jagah range do. Aur naya data jodkar model ko dobara sikhao.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Door ka andaza: kam pakka",
+     "color": "pink",
+     "at": "Jitni door"
+    },
+    {
+     "text": "Range do: 220 se 235 hazaar",
+     "color": "yellow",
+     "at": "range do"
+    },
+    {
+     "text": "Naya data, dobara train",
+     "color": "green",
+     "at": "Aur naya"
+    }
+   ]
+  },
+  {
+   "say": "प्रैक्टिस का समय! वीडियो रोको, और अपने जवाब सोचो.",
+   "caption": "Practice ka time! Video roko, aur apne jawab socho.",
+   "chapter": "Practice",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "Trend +3 har mahine. 1 saal mein =",
+     "color": "yellow"
+    },
+    {
+     "text": "Test mein purane ya naye mahine?",
+     "color": "yellow"
+    },
+    {
+     "text": "Trend 100, season 20, shor −5: sale =",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "apne jawab",
+    "where": [
+     480,
+     400
+    ],
+    "size": 75
+   }
+  },
+  {
+   "say": "पहला, छत्तीस. दूसरा, नए महीने. और तीसरा, ट्रेंड, सीज़न और शोर जोड़कर... एक सौ पंद्रह!",
+   "caption": "Pehla, 36. Doosra, naye mahine. Aur teesra, trend, season aur shor jodkar... 115!",
+   "clear": true,
+   "add": [
+    {
+     "text": "3 × 12 = 36",
+     "color": "green",
+     "at": "36"
+    },
+    {
+     "text": "Test mein naye mahine",
+     "color": "green",
+     "at": "naye mahine"
+    },
+    {
+     "text": "100 + 20 − 5 = 115",
+     "color": "green",
+     "at": "115!"
+    }
+   ],
+   "doodle": {
+    "kind": "tick",
+    "at": "115!",
+    "where": [
+     1060,
+     330
+    ],
+    "size": 75
+   }
+  },
+  {
+   "say": "बहुत खूब! अब सब कुछ मिलाकर एक असली प्रोजेक्ट करेंगे. अगला वीडियो, घर की कीमत!",
+   "caption": "Bahut khoob! Ab sab kuch milakar ek asli project karenge. Agla video, ghar ki keemat!",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: project, ghar ki keemat",
+     "color": "yellow",
+     "at": "Agla video"
+    }
+   ],
+   "doodle": {
+    "kind": "burst",
+    "at": "ek asli",
+    "where": [
+     1000,
+     300
+    ],
+    "size": 80
+   }
+  },
+  {
+   "say": "तब तक मिठाई खाओ, और... बाय बाय!",
+   "caption": "Tab tak mithai khao, aur... bye bye!",
+   "clear": true,
+   "hop": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   }
+  }
+ ],
+ "youtube": {
+  "search": "time series in hindi",
+  "title": "Time Series in Hindi: trend, season, lag aur kal ka andaza | Machine Learning",
+  "description": "Time series in Hindi (टाइम सीरीज़): halwai ki sale se samjho trend, season aur shor, purani sale se agla andaza, aur data ko phentkar kyun nahi baantte.\n\n#MachineLearning #TimeSeries #MLinHindi",
+  "tags": [
+   "time series in hindi",
+   "time series forecasting in hindi",
+   "time series analysis",
+   "trend and seasonality",
+   "machine learning in hindi",
+   "sales forecasting in hindi"
+  ]
+ }
+}

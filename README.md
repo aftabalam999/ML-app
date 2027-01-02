@@ -173,6 +173,18 @@ app uses, and fails if a lesson breaks or an answer in a file is wrong (`--write
     npm i pyodide@314.0.8        # once, in any folder
     node <repo>/tools/check_lessons.mjs          # --only=slug,slug for a few
 
+## Lesson videos
+
+Every lesson with a long explanation has a video of 3 to 4 minutes: Ella at a blackboard, with the lesson's own moving pictures
+drawn in chalk. They are made with NavGurukul's `chalk-video` kit and its public Hindi voice (navgurukul/hindi-english-voice).
+
+- `video/scripts/<slug>.json`: what is said, written and drawn. `video/series.json`: the videos in order.
+- `python video/make_all.py <kit folder>` makes what is missing or older than its script, into `video/out/` (not in the repo).
+  `python video/listen.py` lists the lines a speech recogniser heard differently, for a person to listen to.
+- `tools/videos.py list` writes their sizes and checksums for the app; `tools/videos.py upload` puts the files in the GitHub release
+  the app downloads them from. Upload **before** releasing an app that names them. Files that are public are never changed:
+  old apps check them against their own list. Videos made again go to a new release (`RELEASE` in that file).
+
 ## Updates for installed apps
 
 The `direct` version updates itself. The home screen has one button, "Update check karo". It reads
@@ -255,6 +267,7 @@ The Python runner is tested in Chromium with the app's own address, headers and 
 | `Updater.kt` | Finds, downloads and installs a newer version |
 | `Detail.kt` | The long explanation of a lesson: its parts and how they look |
 | `Film.kt` | The moving pictures in it: reading, moving and drawing them |
+| `Videos.kt`, `VideoScreen.kt` | The video of a lesson: downloading, keeping and playing it |
 | `Figure.kt`, `Figures.kt` | The pictures in lesson cards: their data and how they are drawn |
 | `Theme.kt`, `Components.kt` | Colours, fonts and the shared cards, top bar and progress bar |
 | `StartScreen.kt` | "How much Python do you know?" and the path that follows |
@@ -282,10 +295,11 @@ and `tools/play_build.sh` start with it and stop if anything fails. Once the app
 | Login | Google login, if a client id is set | none |
 | Updates | "Update check karo" (`Updater.kt`) | by Play |
 | Python | downloaded once (40 MB) | inside the app (`fetchPython` in `app/build.gradle.kts`) |
+| Lesson videos | downloaded one by one, played in the app | open in the browser |
 | Internet permission | yes | **no** |
 | Signed with | this Mac's debug key; must never change | an upload key, then Google's |
 
-The differences are `BuildConfig.LOGIN`, `SELF_UPDATE` and `PYTHON_INSIDE`, and the folders `app/src/direct` and `app/src/play`.
+The differences are `BuildConfig.LOGIN`, `SELF_UPDATE`, `PYTHON_INSIDE` and `INTERNET`, and the folders `app/src/direct` and `app/src/play`.
 `PlayVersionTest` keeps the promises made on Play.
 
     ./gradlew testDirectDebugUnitTest assembleDirectRelease

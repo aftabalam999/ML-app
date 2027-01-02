@@ -1,0 +1,423 @@
+{
+ "title": "Dataset aur DataLoader",
+ "subtitle": "PyTorch aur Deep Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "100 / 32",
+   "answer": "3.125"
+  },
+  {
+   "calc": "10 / 4",
+   "answer": "2.5"
+  },
+  {
+   "calc": "80 / 16",
+   "answer": "5"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! शादी में पाँच सौ मेहमान आए. सारा खाना एक ही थाली में परोसोगे?",
+   "caption": "Namaste dosto! Shaadi mein 500 mehmaan aaye. Saara khaana ek hi thaali mein parosoge?",
+   "chapter": "Shaadi ka khaana",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "500 mehmaan, 1 thaali?",
+     "color": "yellow",
+     "at": "500"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Saara",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "नहीं ना! रसोई में खाना रहता है, और परोसने वाला थोड़ा-थोड़ा लाता है. पाइटॉर्च में भी यही दो लोग हैं!",
+   "caption": "Nahi na! Rasoi mein khaana rehta hai, aur parosne wala thoda-thoda laata hai. PyTorch mein bhi yahi 2 log hain!",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Rasoi = Dataset",
+     "color": "blue",
+     "at": "PyTorch mein"
+    },
+    {
+     "text": "Parosne wala = DataLoader",
+     "color": "orange",
+     "at": "yahi 2"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "PyTorch mein",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   },
+   "hop": "yahi 2"
+  },
+  {
+   "say": "सारा डेटा एक साथ क्यों नहीं? दस लाख रंगीन फोटो, मेमोरी में लगभग छह सौ जीबी! आम कंप्यूटर में आएगा ही नहीं.",
+   "caption": "Saara data ek saath kyun nahi? 10 lakh rangeen photos, memory mein lagbhag 600 GB! Aam computer mein aayega hi nahi.",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "10 lakh photos: lagbhag 600 GB",
+     "color": "pink",
+     "at": "10 lakh"
+    }
+   ]
+  },
+  {
+   "say": "डेटासेट को बस दो बातें पता होनी चाहिए. कुल कितने एग्ज़ाम्पल हैं. और कोई एक नंबर बोलो, तो वो वाला एग्ज़ाम्पल लाकर दे.",
+   "caption": "Dataset ko bas 2 baatein pata honi chahiye. Kul kitne example hain. Aur koi ek number bolo, toh woh wala example laakar de.",
+   "clear": true,
+   "chapter": "Dataset ke 2 kaam",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Dataset ke 2 kaam",
+     "color": "white",
+     "at": "Dataset ko"
+    },
+    {
+     "text": "1. Kul kitne hain",
+     "color": "blue",
+     "at": "Kul kitne"
+    },
+    {
+     "text": "2. Number bolo, example lo",
+     "color": "green",
+     "at": "Aur koi"
+    }
+   ]
+  },
+  {
+   "say": "फोटो हों, तो शुरू में सिर्फ उनके नाम रखो. फोटो तभी खोलो, जब उसकी बारी आए. मेमोरी बची रहेगी!",
+   "caption": "Photos hon, toh shuru mein sirf unke naam rakho. Photo tabhi kholo, jab uski baari aaye. Memory bachi rahegi!",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Photo tabhi kholo jab baari aaye",
+     "color": "yellow",
+     "at": "Photo tabhi"
+    }
+   ]
+  },
+  {
+   "say": "अब डेटालोडर का कमाल देखो. ये पाँच रो हैं. हर रो में एक्स और वाई. गोल नंबर उस रो का पता है.",
+   "caption": "Ab DataLoader ka kamaal dekho. Yeh 5 row hain. Har row mein X aur y. Gol number us row ka pata hai.",
+   "clear": true,
+   "chapter": "Packet kaise bante hain",
+   "mood": "homeHappy",
+   "film": "torch-dataloader/packet-banao#0",
+   "film_at": "Yeh 5"
+  },
+  {
+   "say": "पहला काम, शफल! सब मिल गया. पर देखो, पूरी रो साथ चली, तो एक्स और वाई का जोड़ नहीं टूटा.",
+   "caption": "Pehla kaam, shuffle! Sab mil gaya. Par dekho, poori row saath chali, toh X aur y ka jod nahi toota.",
+   "mood": "homeHappy",
+   "film": "torch-dataloader/packet-banao#1",
+   "film_at": "shuffle",
+   "look": true
+  },
+  {
+   "say": "दूसरा काम, पैकेट बनाओ. दो-दो के टुकड़े किए. पाँच में से एक अकेला बचा, तो बने तीन पैकेट.",
+   "caption": "Doosra kaam, packet banao. 2-2 ke tukde kiye. 5 mein se ek akela bacha, toh bane 3 packet.",
+   "mood": "homeHappy",
+   "film": "torch-dataloader/packet-banao#2",
+   "film_at": "2-2 ke"
+  },
+  {
+   "say": "तीसरा काम, जोड़ना. हर पैकेट के सारे एक्स एक टेंसर में, सारे वाई दूसरे में. मॉडल को यही मिलता है.",
+   "caption": "Teesra kaam, jodna. Har packet ke saare X ek tensor mein, saare y doosre mein. Model ko yahi milta hai.",
+   "mood": "homeHappy",
+   "film": "torch-dataloader/packet-banao#3",
+   "film_at": "Har packet"
+  },
+  {
+   "say": "आखिरी अधूरा पैकेट नहीं चाहिए? तो ड्रॉप लास्ट लगा दो. अगली बार नया शफल होगा, तो अक्सर कोई और छूटेगा.",
+   "caption": "Aakhri adhoora packet nahi chahiye? Toh drop last laga do. Agli baar naya shuffle hoga, toh aksar koi aur chhootega.",
+   "mood": "homeHappy",
+   "film": "torch-dataloader/packet-banao#4",
+   "film_at": "Toh drop"
+  },
+  {
+   "say": "पैकेट कितने बनेंगे? सौ एग्ज़ाम्पल को बत्तीस से भाग दो. तीन से थोड़ा ज़्यादा. ऊपर गोल करो... चार पैकेट!",
+   "caption": "Packet kitne banenge? 100 example ko 32 se bhaag do. 3 se thoda zyada. Upar gol karo... 4 packet!",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "100 / 32 = 3.125",
+     "color": "white",
+     "at": "100 example"
+    },
+    {
+     "text": "Upar gol: 4 packet",
+     "color": "green",
+     "at": "Upar gol"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "अब शफल क्यों ज़रूरी है? डेटा अक्सर लाइन से रखा होता है. पहले सारी बिल्लियाँ, फिर सारे कुत्ते. हर लाइन एक पैकेट है.",
+   "caption": "Ab shuffle kyun zaroori hai? Data aksar line se rakha hota hai. Pehle saari billiyan, phir saare kutte. Har line ek packet hai.",
+   "clear": true,
+   "chapter": "Shuffle kyun",
+   "mood": "homeHappy",
+   "film": "torch-dataloader/billi-kutta#0",
+   "film_at": "Pehle saari"
+  },
+  {
+   "say": "पहले दो पैकेट बोले, बिल्ली बोलो! अगले दो बोले, नहीं, कुत्ता बोलो! मॉडल बेचारा इधर-उधर खिंचता रहा.",
+   "caption": "Pehle 2 packet bole, billi bolo! Agle 2 bole, nahi, kutta bolo! Model bechara idhar-udhar khinchta raha.",
+   "mood": "confused",
+   "film": "torch-dataloader/billi-kutta#1",
+   "film_at": "billi bolo"
+  },
+  {
+   "say": "अब शफल किया. लगभग हर पैकेट में दोनों हैं. खिंचाव बहुत कम हो गया! हर पैकेट अब पूरे डेटा का छोटा नमूना है.",
+   "caption": "Ab shuffle kiya. Lagbhag har packet mein dono hain. Khinchaav bahut kam ho gaya! Har packet ab poore data ka chhota namoona hai.",
+   "mood": "homeHappy",
+   "film": "torch-dataloader/billi-kutta#3",
+   "film_at": "Lagbhag har",
+   "hop": "Khinchaav"
+  },
+  {
+   "say": "ट्रेन में शफल करो. जाँच वाले डेटा में ज़रूरत नहीं, वहाँ मॉडल सीखता ही नहीं. और टाइम वाला डेटा हो, तो सोचकर.",
+   "caption": "Train mein shuffle karo. Jaanch wale data mein zaroorat nahi, wahan model seekhta hi nahi. Aur time wala data ho, toh sochkar.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Train: shuffle haan",
+     "color": "green",
+     "at": "Train mein"
+    },
+    {
+     "text": "Validation, test: nahi",
+     "color": "blue",
+     "at": "Jaanch wale"
+    },
+    {
+     "text": "Time wala data: sochkar",
+     "color": "orange",
+     "at": "Aur time"
+    }
+   ]
+  },
+  {
+   "say": "पैकेट कितना बड़ा रखें? बत्तीस या चौंसठ से शुरू करो. मेमोरी भर जाए, तो आधा कर दो. जगह बची हो, तो बढ़ाओ.",
+   "caption": "Packet kitna bada rakhein? 32 ya 64 se shuru karo. Memory bhar jaaye, toh aadha kar do. Jagah bachi ho, toh badhao.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Shuru: 32 ya 64",
+     "color": "yellow",
+     "at": "32 ya 64"
+    },
+    {
+     "text": "Memory bhar gayi: aadha",
+     "color": "pink",
+     "at": "Memory bhar"
+    },
+    {
+     "text": "Jagah bachi: badhao",
+     "color": "green",
+     "at": "Jagah bachi"
+    }
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! दस रो हैं, और हर पैकेट में चार. कुल कितने पैकेट बनेंगे?",
+   "caption": "Ab tumhari baari! 10 row hain, aur har packet mein 4. Kul kitne packet banenge?",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 1.5,
+   "add": [
+    {
+     "text": "10 row, packet mein 4",
+     "color": "yellow",
+     "at": "10 row"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Kul kitne",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "दस को चार से भाग दो, दो पॉइंट पाँच. ऊपर गोल करो... तीन! शाबाश, आखिरी पैकेट में सिर्फ दो रो होंगी.",
+   "caption": "10 ko 4 se bhaag do, 2.5. Upar gol karo... 3! Shabaash, aakhri packet mein sirf 2 row hongi.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "10 / 4 = 2.5",
+     "color": "white",
+     "at": "10 ko 4"
+    },
+    {
+     "text": "Upar gol: 3 packet",
+     "color": "green",
+     "at": "Upar gol"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "एक गलती से बचना. अलग-अलग साइज़ की फोटो एक पैकेट में नहीं जुड़तीं, एरर आ जाता है.",
+   "caption": "Ek galti se bachna. Alag-alag size ki photos ek packet mein nahi judtin, error aa jaata hai.",
+   "clear": true,
+   "chapter": "Yeh galti mat karna",
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "28 × 28 aur 32 × 32: error!",
+     "color": "pink",
+     "at": "Alag-alag"
+    }
+   ]
+  },
+  {
+   "say": "इसलिए पहले हर फोटो को एक ही साइज़ में लाओ, फिर पैकेट बनाओ. बस, काम हो गया!",
+   "caption": "Isliye pehle har photo ko ek hi size mein laao, phir packet banao. Bas, kaam ho gaya!",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Pehle sab ek size mein",
+     "color": "green",
+     "at": "ek hi size"
+    }
+   ],
+   "doodle": {
+    "kind": "tick",
+    "at": "Bas",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "अब प्रैक्टिस! वीडियो रोको, और तीनों के जवाब ढूँढो.",
+   "caption": "Ab practice! Video roko, aur teeno ke jawab dhoondho.",
+   "clear": true,
+   "chapter": "Practice",
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "80 row, packet 16 =",
+     "color": "yellow"
+    },
+    {
+     "text": "10 row, packet 4, drop last =",
+     "color": "yellow"
+    },
+    {
+     "text": "Kaunse data mein shuffle?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "teeno",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "पहला, पाँच पैकेट. दूसरे में अधूरा पैकेट छूट गया, तो दो. और शफल... ट्रेन डेटा में!",
+   "caption": "Pehla, 5 packet. Doosre mein adhoora packet chhoot gaya, toh 2. Aur shuffle... train data mein!",
+   "mood": "homeHappy",
+   "extend": [
+    {
+     "line": 0,
+     "text": "5",
+     "color": "green",
+     "arrow": false,
+     "at": "5 packet"
+    },
+    {
+     "line": 1,
+     "text": "2",
+     "color": "green",
+     "arrow": false,
+     "at": "toh 2"
+    },
+    {
+     "line": 2,
+     "text": "train",
+     "color": "green",
+     "arrow": false,
+     "at": "train data"
+    }
+   ],
+   "hop": "train data"
+  },
+  {
+   "say": "वाह, डेटा तैयार है! अब फोटो समझने वाला नेटवर्क बनाएँगे, सी एन एन. अगले वीडियो में!",
+   "caption": "Waah, data taiyaar hai! Ab photo samajhne wala network banayenge, CNN. Agle video mein!",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: CNN, photo wala network",
+     "color": "yellow",
+     "at": "Ab photo"
+    }
+   ]
+  },
+  {
+   "say": "जल्दी मिलेंगे... बाय बाय!",
+   "caption": "Jaldi milenge... bye bye!",
+   "clear": true,
+   "mood": "homeHappy",
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "pytorch dataloader",
+  "title": "PyTorch DataLoader in Hindi: Dataset, batch aur shuffle",
+  "description": "PyTorch DataLoader in Hindi (डेटालोडर): Dataset kya karta hai, packet kaise bante hain, shuffle kyun zaroori hai, aur batch size kaise chunein.\n\n#PyTorch #DataLoader #MLinHindi",
+  "tags": [
+   "pytorch dataloader",
+   "pytorch dataloader in hindi",
+   "pytorch dataloader explained",
+   "pytorch dataset class",
+   "batch size in deep learning",
+   "pytorch in hindi",
+   "deep learning in hindi"
+  ]
+ }
+}

@@ -1,0 +1,444 @@
+{
+ "title": "Voting aur Stacking",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "0.9 + 0.4 + 0.45",
+   "answer": "1.75"
+  },
+  {
+   "calc": "(0.6 + 0.6 + 0) / 3",
+   "answer": "0.4"
+  },
+  {
+   "calc": "1.2/3",
+   "answer": "0.4"
+  },
+  {
+   "calc": "(0.9 + 0.5) / 2",
+   "answer": "0.7"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! गाँव में कोई बड़ा फैसला लेना हो. एक आदमी की सुनोगे, या पूरी पंचायत की?",
+   "caption": "Namaste dosto! Gaon mein koi bada faisla lena ho. Ek aadmi ki sunoge, ya poori panchayat ki?",
+   "chapter": "Panchayat ka faisla",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Ek aadmi, ya panchayat?",
+     "color": "yellow",
+     "at": "Ek aadmi"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "ya poori",
+    "where": "right"
+   }
+  },
+  {
+   "say": "पंचायत की ना! मॉडल के साथ भी यही कर सकते हैं. अलग अलग मॉडल मिलकर वोट दें, इसे वोटिंग कहते हैं.",
+   "caption": "Panchayat ki na! Model ke saath bhi yahi kar sakte hain. Alag alag model milkar vote dein, ise voting kehte hain.",
+   "hop": "ise voting",
+   "add": [
+    {
+     "text": "Voting: kai model, ek faisla",
+     "color": "green",
+     "at": "ise voting"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Model ke",
+    "where": [
+     640,
+     370
+    ],
+    "size": 95
+   }
+  },
+  {
+   "say": "मिलो हमारे तीन पंचों से. एक लाइन खींचता है, एक पड़ोसी देखता है, और एक पेड़ की तरह सवाल पूछता है.",
+   "caption": "Milo hamare 3 panchon se. Ek line kheenchta hai, ek padosi dekhta hai, aur ek ped ki tarah sawaal poochta hai.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Line: logistic regression",
+     "color": "blue",
+     "at": "Ek line"
+    },
+    {
+     "text": "Padosi: KNN",
+     "color": "orange",
+     "at": "ek padosi"
+    },
+    {
+     "text": "Ped: decision tree",
+     "color": "green",
+     "at": "aur ek ped"
+    }
+   ]
+  },
+  {
+   "say": "बस एक शर्त है. इनकी गलतियाँ अलग अलग जगह हों. तब एक चूके, तो बाकी दो सँभाल लेते हैं.",
+   "caption": "Bas ek shart hai. Inki galtiyan alag alag jagah hon. Tab ek chooke, toh baaki do sambhal lete hain.",
+   "add": [
+    {
+     "text": "Shart: galtiyan alag alag",
+     "color": "pink",
+     "at": "Inki"
+    }
+   ],
+   "doodle": {
+    "kind": "star",
+    "at": "Tab ek",
+    "where": [
+     1100,
+     200
+    ],
+    "size": 75
+   }
+  },
+  {
+   "say": "अब सवाल आया, क्या ग्राहक दोबारा आएगा? लाइन बहुत पक्की है, नब्बे परसेंट. बाकी दो आधे से थोड़ा नीचे हैं.",
+   "caption": "Ab sawaal aaya, kya grahak dobara aayega? Line bahut pakki hai, 90%. Baaki do aadhe se thoda neeche hain.",
+   "chapter": "Hard aur soft voting",
+   "clear": true,
+   "film": "voting-stacking/hard-soft#0",
+   "film_at": "Line bahut",
+   "add": [
+    {
+     "text": "Grahak dobara aayega?",
+     "color": "yellow",
+     "at": "kya grahak"
+    }
+   ]
+  },
+  {
+   "say": "हार्ड वोटिंग में सिर्फ़ हाथ गिनते हैं. एक हाँ, दो ना. तो जवाब है... ना!",
+   "caption": "Hard voting mein sirf haath ginte hain. 1 haan, 2 nahi. Toh jawab hai... nahi!",
+   "look": true,
+   "film": "voting-stacking/hard-soft#1",
+   "film_at": "1 haan"
+  },
+  {
+   "say": "पर रुको! लाइन कितनी पक्की थी, ये तो किसी ने देखा ही नहीं. सॉफ्ट वोटिंग यही देखती है. वो चांस का एवरेज लेती है.",
+   "caption": "Par ruko! Line kitni pakki thi, yeh toh kisi ne dekha hi nahi. Soft voting yahi dekhti hai. Woh chance ka average leti hai.",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "Soft: chance ka average",
+     "color": "violet",
+     "at": "Soft voting"
+    },
+    {
+     "text": "0.9 + 0.4 + 0.45 = 1.75",
+     "color": "white",
+     "at": "chance ka"
+    },
+    {
+     "text": "1.75 / 3 = 0.58 (lagbhag)",
+     "color": "yellow",
+     "at": "average leti"
+    }
+   ]
+  },
+  {
+   "say": "देखो, तीनों को बराबर किया तो आधे से ऊपर निकले. जवाब है... हाँ! मॉडल वही, फैसला उल्टा!",
+   "caption": "Dekho, teeno ko barabar kiya toh aadhe se upar nikle. Jawab hai... haan! Model wahi, faisla ulta!",
+   "clear": true,
+   "hop": "haan",
+   "film": "voting-stacking/hard-soft#2",
+   "film_at": "teeno",
+   "add": [
+    {
+     "text": "Soft voting",
+     "color": "violet"
+    }
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "किसी पर ज़्यादा भरोसा हो, तो उसको ज़्यादा वज़न दो. यहाँ लाइन का वज़न दो है, बाकी का एक एक.",
+   "caption": "Kisi par zyada bharosa ho, toh usko zyada wazan do. Yahan line ka wazan 2 hai, baaki ka 1-1.",
+   "film": "voting-stacking/hard-soft#3",
+   "film_at": "Yahan line",
+   "film_hide": [
+    "n1",
+    "n2"
+   ]
+  },
+  {
+   "say": "अब एवरेज और ऊपर चला गया. पर ये वज़न मन से मत रखो. क्रॉस वैलिडेशन से आज़माकर चुनो.",
+   "caption": "Ab average aur upar chala gaya. Par yeh wazan man se mat rakho. Cross-validation se aazmakar chuno.",
+   "film": "voting-stacking/hard-soft#4",
+   "film_hide": [
+    "n1",
+    "n2"
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! दो मॉडल कहते हैं ज़ीरो पॉइंट छह. तीसरा कहता है सीधा ज़ीरो. हार्ड क्या बोलेगा, और सॉफ्ट क्या?",
+   "caption": "Ab tumhari baari! Do model kehte hain 0.6. Teesra kehta hai seedha 0. Hard kya bolega, aur soft kya?",
+   "chapter": "Tumhari baari",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 1.5,
+   "add": [
+    {
+     "text": "Chance: 0.6, 0.6, 0",
+     "color": "yellow",
+     "at": "Do model"
+    },
+    {
+     "text": "Hard =",
+     "color": "white",
+     "at": "Hard kya"
+    },
+    {
+     "text": "Soft =",
+     "color": "white",
+     "at": "aur soft"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "aur soft",
+    "where": "right"
+   }
+  },
+  {
+   "say": "हार्ड में दो हाँ, तो हाँ. सॉफ्ट का एवरेज है ज़ीरो पॉइंट चार, आधे से कम, तो ना! शाबाश!",
+   "caption": "Hard mein 2 haan, toh haan. Soft ka average hai 0.4, aadhe se kam, toh nahi! Shabaash!",
+   "extend": [
+    {
+     "line": 1,
+     "text": "haan",
+     "color": "green",
+     "at": "toh haan",
+     "arrow": false
+    },
+    {
+     "line": 2,
+     "text": "1.2 / 3 = 0.4, nahi",
+     "color": "green",
+     "at": "0.4",
+     "arrow": false
+    }
+   ]
+  },
+  {
+   "say": "वोटिंग में वज़न तुम देते हो. स्टैकिंग में ये काम एक और मॉडल सीखता है. वो है हमारा सरपंच, यानी मेटा मॉडल!",
+   "caption": "Voting mein wazan tum dete ho. Stacking mein yeh kaam ek aur model seekhta hai. Woh hai hamara sarpanch, yaani meta model!",
+   "chapter": "Stacking: sarpanch seekhta hai",
+   "clear": true,
+   "hop": "Woh hai",
+   "add": [
+    {
+     "text": "Voting: wazan tum do",
+     "color": "blue",
+     "at": "Voting"
+    },
+    {
+     "text": "Stacking: wazan model seekhe",
+     "color": "green",
+     "at": "Stacking"
+    },
+    {
+     "text": "Sarpanch = meta model",
+     "color": "yellow",
+     "at": "Woh hai"
+    }
+   ]
+  },
+  {
+   "say": "सरपंच को सिखाने के लिए सच्चे अंदाज़े चाहिए. तो ट्रेन डेटा की एक हज़ार रो को पाँच हिस्सों में बाँट दो.",
+   "caption": "Sarpanch ko sikhane ke liye sachche andaze chahiye. Toh train data ki 1000 rows ko 5 hisson mein baant do.",
+   "clear": true,
+   "film": "voting-stacking/chhoota-hissa#0",
+   "film_at": "Toh train"
+  },
+  {
+   "say": "पेड़ चार हिस्सों से सीखता है, और छूटे हुए हिस्से पर अंदाज़ा देता है. वो रो उसने देखी ही नहीं!",
+   "caption": "Ped 4 hisson se seekhta hai, aur chhoote hue hisse par andaza deta hai. Woh rows usne dekhi hi nahi!",
+   "look": true,
+   "film": "voting-stacking/chhoota-hissa#1"
+  },
+  {
+   "say": "पाँच बार ऐसा करो, हर बार नया हिस्सा छोड़ो. लो, पूरे एक हज़ार सच्चे अंदाज़े मिल गए!",
+   "caption": "5 baar aisa karo, har baar naya hissa chhodo. Lo, poore 1000 sachche andaze mil gaye!",
+   "film": "voting-stacking/chhoota-hissa#3",
+   "film_at": "Lo, poore"
+  },
+  {
+   "say": "बाकी दो के साथ भी यही करो. फिर सरपंच इस टेबल और असली जवाब से सीखता है, कि किसकी कितनी सुननी है.",
+   "caption": "Baaki do ke saath bhi yahi karo. Phir sarpanch is table aur asli jawab se seekhta hai, ki kiski kitni sunni hai.",
+   "film": "voting-stacking/chhoota-hissa#5",
+   "film_at": "Phir sarpanch"
+  },
+  {
+   "say": "अब सबसे आम गलती! पेड़ ने ट्रेन डेटा रट लिया था. उसी डेटा पर पूछा, तो सरपंच ने उसको सबसे ज़्यादा वज़न दे दिया.",
+   "caption": "Ab sabse aam galti! Ped ne train data rat liya tha. Usi data par poocha, toh sarpanch ne usko sabse zyada wazan de diya.",
+   "chapter": "Kahan galti hoti hai",
+   "clear": true,
+   "mood": "surprised",
+   "film": "voting-stacking/rattu-ped#0",
+   "film_at": "Usi data",
+   "add": [
+    {
+     "text": "Ratta dekh kar dhokha",
+     "color": "pink",
+     "at": "Ped ne"
+    }
+   ]
+  },
+  {
+   "say": "अनदेखी रो पर पूछा, तो पेड़ की पोल खुल गई! उसका वज़न गिर गया. लाइन और पड़ोसी आगे आ गए.",
+   "caption": "Andekhi rows par poocha, toh ped ki pol khul gayi! Uska wazan gir gaya. Line aur padosi aage aa gaye.",
+   "film": "voting-stacking/rattu-ped#1",
+   "film_at": "toh ped",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "और टेस्ट स्कोर? लगभग अठहत्तर से बढ़कर... चौरासी परसेंट! इसलिए सरपंच को हमेशा अनदेखी रो के अंदाज़े दो.",
+   "caption": "Aur test score? Lagbhag 78 se badhkar... 84%! Isliye sarpanch ko hamesha andekhi rows ke andaze do.",
+   "film": "voting-stacking/rattu-ped#2",
+   "film_at": "84%"
+  },
+  {
+   "say": "फ़ायदा कब नहीं होता? जब सब मॉडल एक जैसे हों, या जवाब तुरंत चाहिए. पहले एक अच्छा मॉडल बनाओ, फिर जोड़ो.",
+   "caption": "Fayda kab nahi hota? Jab sab model ek jaise hon, ya jawab turant chahiye. Pehle ek achha model banao, phir jodo.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Sab ek jaise: fayda nahi",
+     "color": "pink",
+     "at": "Jab sab"
+    },
+    {
+     "text": "Jawab turant chahiye: mushkil",
+     "color": "pink",
+     "at": "ya jawab"
+    },
+    {
+     "text": "Pehle ek achha model",
+     "color": "green",
+     "at": "Pehle ek"
+    }
+   ]
+  },
+  {
+   "say": "चलो, थोड़ी प्रैक्टिस! वीडियो रोककर खुद करो.",
+   "caption": "Chalo, thodi practice! Video rokkar khud karo.",
+   "chapter": "Practice",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "Haan, haan, nahi. Hard vote =",
+     "color": "yellow"
+    },
+    {
+     "text": "Soft: (0.9 + 0.5) / 2 =",
+     "color": "yellow"
+    },
+    {
+     "text": "Sarpanch: dekhi ya andekhi rows?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "khud",
+    "where": [
+     480,
+     400
+    ],
+    "size": 75
+   }
+  },
+  {
+   "say": "पहला, हाँ. दूसरा, ज़ीरो पॉइंट सात. तीसरा, अनदेखी रो. तीनों सही? कमाल हो तुम!",
+   "caption": "Pehla, haan. Doosra, 0.7. Teesra, andekhi rows. Teeno sahi? Kamaal ho tum!",
+   "clear": true,
+   "add": [
+    {
+     "text": "Hard vote = haan",
+     "color": "green",
+     "at": "haan"
+    },
+    {
+     "text": "(0.9 + 0.5) / 2 = 0.7",
+     "color": "green",
+     "at": "0.7"
+    },
+    {
+     "text": "Andekhi rows",
+     "color": "green",
+     "at": "andekhi"
+    }
+   ],
+   "doodle": {
+    "kind": "tick",
+    "at": "Teeno",
+    "where": [
+     1040,
+     320
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "अब तक के मॉडल तुमने देख लिए. अगले वीडियो में मिलेंगे छोटे से न्यूरल नेटवर्क से!",
+   "caption": "Ab tak ke model tumne dekh liye. Agle video mein milenge chhote se neural network se!",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: neural network",
+     "color": "yellow",
+     "at": "Agle"
+    }
+   ],
+   "doodle": {
+    "kind": "burst",
+    "at": "chhote",
+    "where": [
+     1000,
+     300
+    ],
+    "size": 80
+   }
+  },
+  {
+   "say": "तब तक अपना ख़याल रखना... बाय बाय!",
+   "caption": "Tab tak apna khayal rakhna... bye bye!",
+   "clear": true,
+   "hop": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   }
+  }
+ ],
+ "youtube": {
+  "search": "voting and stacking in hindi",
+  "title": "Voting and Stacking in Hindi: hard vote, soft vote aur meta model | Machine Learning",
+  "description": "Voting and stacking in Hindi (वोटिंग और स्टैकिंग): teen models ka hard vote aur soft vote haath se, aur stacking mein meta model ko sachche andaze kaise dete hain.\n\n#MachineLearning #EnsembleLearning #MLinHindi",
+  "tags": [
+   "voting and stacking in hindi",
+   "stacking in machine learning",
+   "voting classifier",
+   "hard voting soft voting",
+   "ensemble learning in hindi",
+   "machine learning in hindi"
+  ]
+ }
+}

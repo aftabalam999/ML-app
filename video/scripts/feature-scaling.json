@@ -1,0 +1,421 @@
+{
+ "title": "Feature scaling: sabko ek naap par laana",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "(800 + 1200 + 1500 + 2000 + 2500) / 5",
+   "answer": "1600"
+  },
+  {
+   "calc": "(20 - 10) / (30 - 10)",
+   "answer": "0.5"
+  },
+  {
+   "calc": "(70 - 50) / 10",
+   "answer": "2"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! जल्दी बताओ, क्या ज़्यादा है? पाँच किलो, या चार हज़ार ग्राम?",
+   "caption": "Namaste dosto! Jaldi batao, kya zyada hai? 5 kilo, ya 4000 gram?",
+   "chapter": "5 kilo ya 4000 gram?",
+   "add": [
+    {
+     "text": "5 kilo ya 4000 gram?",
+     "color": "yellow",
+     "at": "5 kilo"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "ya 4000",
+    "where": "right"
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "सिर्फ़ नंबर देखोगे, तो चार हज़ार बोलोगे, और गलत हो जाओगे! मॉडल भी यही करता है. उसे यूनिट नहीं पता, बस नंबर दिखते हैं.",
+   "caption": "Sirf number dekhoge, toh 4000 bologe, aur galat ho jaoge! Model bhi yahi karta hai. Usse unit nahi pata, bas number dikhte hain.",
+   "add": [
+    {
+     "text": "Model ko unit nahi pata!",
+     "color": "pink",
+     "at": "Usse unit"
+    }
+   ],
+   "mood": "surprised"
+  },
+  {
+   "say": "घर का साइज़ हज़ारों में है, और कमरे बस दो से पाँच. तो साइज़ की आवाज़ सबसे ऊँची! कमरों को कोई सुनता ही नहीं.",
+   "caption": "Ghar ka size hazaaron mein hai, aur kamre bas 2 se 5. Toh size ki awaaz sabse oonchi! Kamron ko koi sunta hi nahi.",
+   "clear": true,
+   "add": [
+    {
+     "text": "size: 800 se 2500",
+     "color": "blue",
+     "at": "Ghar ka"
+    },
+    {
+     "text": "kamre: 2 se 5",
+     "color": "orange",
+     "at": "aur kamre"
+    }
+   ]
+  },
+  {
+   "say": "इसलिए सबको एक जैसी नाप पर लाओ. इसे कहते हैं फ़ीचर स्केलिंग. बड़ा घर बड़ा ही रहता है, बस नाप बदलती है.",
+   "caption": "Isliye sabko ek jaisi naap par lao. Isse kehte hain feature scaling. Bada ghar bada hi rehta hai, bas naap badalti hai.",
+   "add": [
+    {
+     "text": "Feature scaling: sab ek naap par",
+     "color": "green",
+     "at": "Isse kehte"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Isse kehte",
+    "where": [
+     640,
+     370
+    ],
+    "size": 60
+   }
+  },
+  {
+   "say": "के एन एन मॉडल से समझो. वो सबसे पास वाला घर ढूँढता है. नए घर में पाँच कमरे हैं, पर बिना स्केलिंग, सब एक ही लाइन पर!",
+   "caption": "KNN model se samjho. Woh sabse paas wala ghar dhoondhta hai. Naye ghar mein 5 kamre hain, par bina scaling, sab ek hi line par!",
+   "clear": true,
+   "chapter": "Bina scaling kya hota hai",
+   "film": "feature-scaling/paas-kaun#0",
+   "film_at": "Woh sabse",
+   "film_hide": [
+    "k1",
+    "axl",
+    "t2"
+   ]
+  },
+  {
+   "say": "सबसे पास निकला बारह सौ वाला, जिसमें तीन ही कमरे हैं. दो कमरों का फ़र्क मॉडल ने लगभग गिना ही नहीं!",
+   "caption": "Sabse paas nikla 1200 wala, jismein 3 hi kamre hain. 2 kamron ka farq model ne lagbhag gina hi nahi!",
+   "film": "feature-scaling/paas-kaun#1",
+   "film_at": "Sabse paas",
+   "film_hide": [
+    "k1",
+    "axl",
+    "t2"
+   ],
+   "mood": "confused"
+  },
+  {
+   "say": "अब स्केलिंग की. देखो, घर ऊपर नीचे फैल गए! अब कमरों का फ़र्क भी दिख रहा है.",
+   "caption": "Ab scaling ki. Dekho, ghar upar neeche phail gaye! Ab kamron ka farq bhi dikh raha hai.",
+   "film": "feature-scaling/paas-kaun#2",
+   "film_at": "Dekho",
+   "film_hide": [
+    "k1",
+    "axl",
+    "t2"
+   ],
+   "look": true
+  },
+  {
+   "say": "और अब पास कौन है? दो हज़ार वाला! तो जवाब सस्ते इलाके से बदलकर महँगा हो गया. डेटा वही, बस नाप नई.",
+   "caption": "Aur ab paas kaun hai? 2000 wala! Toh jawab saste ilaake se badalkar mehenga ho gaya. Data wahi, bas naap nayi.",
+   "film": "feature-scaling/paas-kaun#3",
+   "film_at": "2000 wala",
+   "film_hide": [
+    "k1",
+    "axl",
+    "t2"
+   ],
+   "hop": "2000 wala"
+  },
+  {
+   "say": "पर नाप बदलते कैसे हैं? पाँच घरों का साइज़ लो, आठ सौ से पच्चीस सौ तक.",
+   "caption": "Par naap badalte kaise hain? 5 gharon ka size lo, 800 se 2500 tak.",
+   "clear": true,
+   "chapter": "Average 0, failaav 1",
+   "film": "feature-scaling/patti-badli#0",
+   "film_at": "5 gharon",
+   "add": [
+    {
+     "text": "5 ghar ka size",
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "say": "पहले एवरेज निकालो. आया सोलह सौ. यही नई पट्टी का ज़ीरो बनेगा.",
+   "caption": "Pehle average nikaalo. Aaya 1600. Yahi nayi patti ka zero banega.",
+   "film": "feature-scaling/patti-badli#1",
+   "film_at": "Aaya",
+   "extend": [
+    {
+     "line": 0,
+     "text": "8000 / 5 = 1600",
+     "color": "orange",
+     "at": "Aaya"
+    }
+   ]
+  },
+  {
+   "say": "हर साइज़ से एवरेज घटाओ. आठ सौ बन गया माइनस आठ सौ. पच्चीस सौ बन गया प्लस नौ सौ.",
+   "caption": "Har size se average ghatao. 800 ban gaya minus 800. 2500 ban gaya plus 900.",
+   "film": "feature-scaling/patti-badli#2",
+   "film_at": "Har size"
+  },
+  {
+   "say": "अब फैलाव देखो. मतलब, साइज़ एवरेज से आम तौर पर कितना दूर रहते हैं. यहाँ लगभग छह सौ.",
+   "caption": "Ab failaav dekho. Matlab, size average se aam taur par kitna door rehte hain. Yahan lagbhag 600.",
+   "film": "feature-scaling/patti-badli#3",
+   "film_at": "Yahan"
+  },
+  {
+   "say": "फैलाव से भाग दो, बस हो गया! आठ सौ बना माइनस एक पॉइंट तीन चार. एक भी डॉट हिला नहीं, सिर्फ़ पट्टी बदली.",
+   "caption": "Failaav se bhaag do, bas ho gaya! 800 bana minus 1.34. Ek bhi dot hila nahi, sirf patti badli.",
+   "film": "feature-scaling/patti-badli#4",
+   "film_at": "Failaav se",
+   "hop": "bas ho gaya"
+  },
+  {
+   "say": "फ़ॉर्मूला यही है. एक्स माइनस एवरेज, भाग फैलाव. इसका नाम है ज़ेड स्कोर, और इसे करने वाला, स्टैंडर्ड स्केलर.",
+   "caption": "Formula yahi hai. x minus average, bhaag failaav. Iska naam hai z-score, aur isse karne wala, StandardScaler.",
+   "clear": true,
+   "add": [
+    {
+     "text": "z = (x − average) / failaav",
+     "color": "yellow",
+     "at": "x minus"
+    },
+    {
+     "text": "Code mein: StandardScaler",
+     "color": "white",
+     "at": "aur isse"
+    }
+   ]
+  },
+  {
+   "say": "दूसरा तरीका, मिन मैक्स. सबसे छोटी वैल्यू ज़ीरो, सबसे बड़ी एक. बाकी सब बीच में.",
+   "caption": "Doosra tareeka, min-max. Sabse chhoti value 0, sabse badi 1. Baaki sab beech mein.",
+   "clear": true,
+   "chapter": "Min-max aur robust",
+   "film": "feature-scaling/kone-mein#0",
+   "film_at": "Sabse chhoti"
+  },
+  {
+   "say": "पर एक चार सौ आ गया, तो? वही एक बन गया, और बाकी चारों बेचारे कोने में चिपक गए!",
+   "caption": "Par ek 400 aa gaya, toh? Wahi 1 ban gaya, aur baaki chaaron bechare kone mein chipak gaye!",
+   "film": "feature-scaling/kone-mein#1",
+   "film_at": "Wahi 1",
+   "mood": "surprised"
+  },
+  {
+   "say": "तब रोबस्ट स्केलर लो. वो बीच वाले डेटा से नापता है, इसलिए चारों फिर से फैल गए.",
+   "caption": "Tab RobustScaler lo. Woh beech wale data se naapta hai, isliye chaaron phir se phail gaye.",
+   "film": "feature-scaling/kone-mein#2",
+   "film_at": "Woh beech"
+  },
+  {
+   "say": "अब तुम्हारी बारी! मिन मैक्स लगाओ. सबसे छोटा दस, सबसे बड़ा तीस. तो बीस का क्या बनेगा?",
+   "caption": "Ab tumhari baari! Min-max lagao. Sabse chhota 10, sabse bada 30. Toh 20 ka kya banega?",
+   "clear": true,
+   "chapter": "Tumhari baari",
+   "add": [
+    {
+     "text": "min = 10, max = 30",
+     "color": "white",
+     "at": "Sabse chhota"
+    },
+    {
+     "text": "x = 20 ka scaled?",
+     "color": "yellow",
+     "at": "Toh 20"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Toh 20",
+    "where": "right"
+   },
+   "mood": "homeEager",
+   "pause": 1.5
+  },
+  {
+   "say": "बीस माइनस दस, यानी दस. भाग तीस माइनस दस, यानी बीस. तो ज़ीरो पॉइंट पाँच, एकदम बीच में! शाबाश!",
+   "caption": "20 minus 10, yaani 10. Bhaag 30 minus 10, yaani 20. Toh 0.5, ekdum beech mein! Shabaash!",
+   "add": [
+    {
+     "text": "(20 − 10) / (30 − 10)",
+     "color": "white",
+     "at": "20 minus"
+    },
+    {
+     "text": "10 / 20 = 0.5",
+     "color": "green",
+     "at": "Toh 0.5"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "अब वो गलती, जो बहुत लोग करते हैं. टेस्ट पर स्केलर को दोबारा मत सिखाओ! टेस्ट की नाप अलग हो जाएगी.",
+   "caption": "Ab woh galti, jo bahut log karte hain. Test par scaler ko dobara mat sikhao! Test ki naap alag ho jaayegi.",
+   "clear": true,
+   "chapter": "Galti aur practice",
+   "add": [
+    {
+     "text": "Test par dobara mat sikhao",
+     "color": "pink",
+     "at": "Test par"
+    }
+   ],
+   "mood": "confused"
+  },
+  {
+   "say": "पहले बाँटो. स्केलर सिर्फ़ ट्रेन से सीखे. फिर वही नाप टेस्ट पर लगाओ.",
+   "caption": "Pehle baanto. Scaler sirf train se seekhe. Phir wahi naap test par lagao.",
+   "add": [
+    {
+     "text": "1. Train aur test baanto",
+     "color": "white",
+     "at": "Pehle"
+    },
+    {
+     "text": "2. Scaler train se seekhe",
+     "color": "white",
+     "at": "Scaler"
+    },
+    {
+     "text": "3. Wahi naap test par lagao",
+     "color": "green",
+     "at": "Phir wahi"
+    }
+   ]
+  },
+  {
+   "say": "स्केलिंग किसे चाहिए? के एन एन, के मीन्स, और न्यूरल नेटवर्क को. डिसीज़न ट्री और रैंडम फ़ॉरेस्ट को नहीं चाहिए.",
+   "caption": "Scaling kise chahiye? KNN, K-Means, aur neural network ko. Decision tree aur random forest ko nahi chahiye.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Haan: KNN, K-Means, neural network",
+     "color": "green",
+     "at": "KNN"
+    },
+    {
+     "text": "Nahi: decision tree, random forest",
+     "color": "pink",
+     "at": "Decision"
+    }
+   ]
+  },
+  {
+   "say": "प्रैक्टिस की बारी! वीडियो रोको, और खुद सोचो.",
+   "caption": "Practice ki baari! Video roko, aur khud socho.",
+   "clear": true,
+   "add": [
+    {
+     "text": "x 70, average 50, failaav 10:",
+     "color": "yellow"
+    },
+    {
+     "text": "Min-max mein sabse chhota =",
+     "color": "yellow"
+    },
+    {
+     "text": "Random forest ko scaling?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "aur khud",
+    "where": [
+     1090,
+     190
+    ],
+    "size": 75
+   },
+   "mood": "homeEager",
+   "pause": 2
+  },
+  {
+   "say": "सत्तर माइनस पचास, भाग दस... दो. मिन मैक्स में सबसे छोटा, ज़ीरो. और रैंडम फ़ॉरेस्ट को... नहीं चाहिए. बहुत बढ़िया!",
+   "caption": "70 minus 50, bhaag 10... 2. Min-max mein sabse chhota, zero. Aur random forest ko... nahi chahiye. Bahut badhiya!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "2",
+     "color": "green",
+     "arrow": false,
+     "at": "2. Min"
+    },
+    {
+     "line": 1,
+     "text": "0",
+     "color": "green",
+     "arrow": false,
+     "at": "zero"
+    },
+    {
+     "line": 2,
+     "text": "nahi",
+     "color": "green",
+     "arrow": false,
+     "at": "nahi chahiye"
+    }
+   ],
+   "hop": "Bahut"
+  },
+  {
+   "say": "पर डेटा में खाली जगह हो, या गलत एंट्री, तो? अगले वीडियो में डेटा की सफ़ाई करेंगे.",
+   "caption": "Par data mein khaali jagah ho, ya galat entry, toh? Agle video mein data ki safai karenge.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Agla: data saaf karna",
+     "color": "yellow",
+     "at": "Agle"
+    }
+   ],
+   "doodle": {
+    "kind": "stars",
+    "at": "Agle",
+    "where": [
+     640,
+     330
+    ],
+    "size": 85
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "तब तक के लिए, दोस्तों... बाय बाय!",
+   "caption": "Tab tak ke liye, dosto... bye bye!",
+   "clear": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "feature scaling in machine learning",
+  "title": "Feature Scaling in Machine Learning: standardization aur min-max, Hindi mein",
+  "description": "Feature scaling in machine learning, Hindi mein (फ़ीचर स्केलिंग): bada number model ko kaise behkata hai, z-score aur min-max ka hisaab, aur scaler ko sirf train par kyun sikhate hain.\n\n#FeatureScaling #MachineLearning #MLinHindi",
+  "tags": [
+   "feature scaling in machine learning",
+   "feature scaling",
+   "feature scaling in hindi",
+   "normalization and standardization in hindi",
+   "standardscaler in hindi",
+   "machine learning in hindi"
+  ]
+ }
+}

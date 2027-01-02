@@ -1,0 +1,473 @@
+{
+ "title": "Hyperparameter Tuning",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "4*3",
+   "answer": "12"
+  },
+  {
+   "calc": "12*5",
+   "answer": "60"
+  },
+  {
+   "calc": "10*20*10",
+   "answer": "2000"
+  },
+  {
+   "calc": "2000*5",
+   "answer": "10000"
+  },
+  {
+   "calc": "3*2*5",
+   "answer": "30"
+  },
+  {
+   "calc": "20*5",
+   "answer": "100"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! पुराना रेडियो देखा है? साफ सुनने के लिए बटन घुमाते हैं. थोड़ा इधर, थोड़ा उधर... और गाना साफ!",
+   "caption": "Namaste dosto! Purana radio dekha hai? Saaf sunne ke liye button ghumate hain. Thoda idhar, thoda udhar... aur gaana saaf!",
+   "chapter": "Radio ka button",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Button ghumao, gaana saaf",
+     "color": "yellow",
+     "at": "button"
+    }
+   ],
+   "doodle": {
+    "kind": "burst",
+    "at": "aur gaana",
+    "where": "right"
+   }
+  },
+  {
+   "say": "मॉडल में भी ऐसे बटन होते हैं. इनको कहते हैं हाइपरपैरामीटर. सही जगह घुमाओ, तो मॉडल अच्छा चलता है.",
+   "caption": "Model mein bhi aise button hote hain. Inko kehte hain hyperparameter. Sahi jagah ghumao, toh model achha chalta hai.",
+   "hop": "Inko",
+   "add": [
+    {
+     "text": "Hyperparameter = model ka button",
+     "color": "green",
+     "at": "Inko"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Sahi jagah",
+    "where": [
+     640,
+     370
+    ],
+    "size": 95
+   }
+  },
+  {
+   "say": "दो शब्द मत मिलाना. पैरामीटर मॉडल खुद सीखता है. हाइपरपैरामीटर तुम पहले से देते हो, जैसे के एन एन का के.",
+   "caption": "Do shabd mat milana. Parameter model khud seekhta hai. Hyperparameter tum pehle se dete ho, jaise KNN ka K.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Parameter: model khud seekhe",
+     "color": "blue",
+     "at": "Parameter model"
+    },
+    {
+     "text": "Hyperparameter: tum do",
+     "color": "orange",
+     "at": "Hyperparameter tum"
+    },
+    {
+     "text": "Jaise KNN ka K, ped ki gehrai",
+     "color": "white",
+     "at": "jaise"
+    }
+   ]
+  },
+  {
+   "say": "देखो, एक बटन क्या कर सकता है! बीच में नया डॉट है. पास में पाँच पड़ोसी, दो हाँ वाले और तीन ना वाले.",
+   "caption": "Dekho, ek button kya kar sakta hai! Beech mein naya dot hai. Paas mein 5 padosi, 2 haan wale aur 3 na wale.",
+   "chapter": "Ek setting, ulta jawab",
+   "clear": true,
+   "film": "hyperparameter-tuning/k-badla#0",
+   "film_at": "Beech mein",
+   "film_hide": [
+    "ring",
+    "k"
+   ],
+   "add": [
+    {
+     "text": "Naya dot?",
+     "color": "yellow",
+     "at": "Beech mein"
+    }
+   ]
+  },
+  {
+   "say": "के को तीन रखा. पास के तीन में दो हाँ, एक ना. जवाब आया... हाँ!",
+   "caption": "K ko 3 rakha. Paas ke 3 mein 2 haan, 1 na. Jawab aaya... haan!",
+   "look": true,
+   "film": "hyperparameter-tuning/k-badla#2",
+   "film_at": "Paas ke 3",
+   "film_hide": [
+    "ring",
+    "k"
+   ],
+   "extend": [
+    {
+     "line": 0,
+     "text": "K = 3: haan",
+     "color": "green",
+     "at": "haan!"
+    }
+   ]
+  },
+  {
+   "say": "अब के को पाँच किया. दो हाँ, तीन ना. जवाब पलटकर ना हो गया! डेटा वही, बस बटन बदला.",
+   "caption": "Ab K ko 5 kiya. 2 haan, 3 na. Jawab palatkar na ho gaya! Data wahi, bas button badla.",
+   "mood": "surprised",
+   "film": "hyperparameter-tuning/k-badla#3",
+   "film_at": "2 haan",
+   "film_hide": [
+    "ring",
+    "k"
+   ],
+   "extend": [
+    {
+     "line": 0,
+     "text": "K = 5: na",
+     "color": "pink",
+     "at": "palatkar"
+    }
+   ]
+  },
+  {
+   "say": "तो सही के कौन सा? एक डॉट से पता नहीं चलेगा. हर सेटिंग को क्रॉस वैलिडेशन से स्कोर दो, फिर सबसे अच्छी चुनो.",
+   "caption": "Toh sahi K kaunsa? Ek dot se pata nahi chalega. Har setting ko cross-validation se score do, phir sabse achhi chuno.",
+   "clear": true,
+   "add": [
+    {
+     "text": "1. Har setting ko score do",
+     "color": "white",
+     "at": "Har setting"
+    },
+    {
+     "text": "2. Cross-validation se",
+     "color": "yellow",
+     "at": "cross-validation"
+    },
+    {
+     "text": "3. Sabse achhi chuno",
+     "color": "green",
+     "at": "phir sabse"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Toh sahi",
+    "where": [
+     1040,
+     300
+    ],
+    "size": 85
+   },
+   "mood": "homeHappy"
+  },
+  {
+   "say": "पहला तरीका, ग्रिड सर्च. के की पाँच वैल्यू, वेट के दो तरीके. हर डिब्बा एक सेटिंग है. और टेस्ट डेटा ताले में!",
+   "caption": "Pehla tareeka, grid search. K ki 5 values, weight ke 2 tareeke. Har dabba ek setting hai. Aur test data taale mein!",
+   "chapter": "Grid search aur random search",
+   "clear": true,
+   "film": "hyperparameter-tuning/grid#0",
+   "film_at": "K ki 5"
+  },
+  {
+   "say": "पहली सेटिंग को ट्रेन के पाँच टुकड़ों पर जाँचा. पाँच स्कोर आए. उनका एवरेज डिब्बे में लिख दिया.",
+   "caption": "Pehli setting ko train ke 5 tukdon par jaancha. 5 score aaye. Unka average dabbe mein likh diya.",
+   "look": true,
+   "film": "hyperparameter-tuning/grid#1",
+   "film_at": "5 tukdon"
+  },
+  {
+   "say": "बाकी डिब्बे भी ऐसे ही भर दिए. दस डिब्बे, हर एक में पाँच मॉडल. यानी कुल... पचास मॉडल!",
+   "caption": "Baaki dabbe bhi aise hi bhar diye. 10 dabbe, har ek mein 5 model. Yaani kul... 50 model!",
+   "film": "hyperparameter-tuning/grid#2"
+  },
+  {
+   "say": "अब सबसे बड़ा नंबर ढूँढो. मिला! के बराबर तीन जीत गया. और टेस्ट डेटा को अभी तक किसी ने छुआ नहीं.",
+   "caption": "Ab sabse bada number dhoondo. Mila! K = 3 jeet gaya. Aur test data ko abhi tak kisi ne chhua nahi.",
+   "hop": "Mila!",
+   "film": "hyperparameter-tuning/grid#3",
+   "film_at": "Mila!"
+  },
+  {
+   "say": "इस सेटिंग से पूरे ट्रेन डेटा पर दोबारा सिखाओ. फिर ताला खोलो, बस एक बार... पंद्रह में से तेरह सही!",
+   "caption": "Is setting se poore train data par dobara sikhao. Phir taala kholo, bas ek baar... 15 mein se 13 sahi!",
+   "film": "hyperparameter-tuning/grid#5",
+   "film_at": "Phir taala"
+  },
+  {
+   "say": "अब तुम्हारी बारी! एक सेटिंग की चार वैल्यू हैं, दूसरी की तीन. और पाँच फोल्ड. कुल कितने मॉडल बनेंगे?",
+   "caption": "Ab tumhari baari! Ek setting ki 4 values hain, doosri ki 3. Aur 5 fold. Kul kitne model banenge?",
+   "chapter": "Tumhari baari",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 1.5,
+   "add": [
+    {
+     "text": "4 values aur 3 values",
+     "color": "yellow",
+     "at": "4 values"
+    },
+    {
+     "text": "5 fold",
+     "color": "white",
+     "at": "Aur 5"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Kul",
+    "where": "right"
+   }
+  },
+  {
+   "say": "चार गुणा तीन, बारह सेटिंग. बारह गुणा पाँच... साठ मॉडल! शाबाश!",
+   "caption": "4 guna 3, 12 setting. 12 guna 5... 60 model! Shabaash!",
+   "good": true,
+   "add": [
+    {
+     "text": "4 × 3 = 12 setting",
+     "color": "white",
+     "at": "12 setting"
+    },
+    {
+     "text": "12 × 5 = 60 model",
+     "color": "green",
+     "at": "60 model"
+    }
+   ]
+  },
+  {
+   "say": "पर सेटिंग बढ़ती जाएँ तो? दस, बीस, और दस वैल्यू. पाँच फोल्ड के साथ... दस हज़ार मॉडल! कंप्यूटर भी थक जाए!",
+   "caption": "Par setting badhti jaayein toh? 10, 20, aur 10 values. 5 fold ke saath... 10000 model! Computer bhi thak jaaye!",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "10 × 20 × 10 = 2000",
+     "color": "white",
+     "at": "10, 20"
+    },
+    {
+     "text": "2000 × 5 = 10000 model",
+     "color": "pink",
+     "at": "10000"
+    }
+   ],
+   "doodle": {
+    "kind": "clock",
+    "at": "Computer",
+    "where": [
+     1040,
+     320
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "तब काम आता है रैंडम सर्च. मान लो, सेटिंग एक का असर बहुत है, और सेटिंग दो का बहुत कम.",
+   "caption": "Tab kaam aata hai random search. Maan lo, setting 1 ka asar bahut hai, aur setting 2 ka bahut kam.",
+   "clear": true,
+   "film": "hyperparameter-tuning/random#0",
+   "film_at": "Maan lo",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "ग्रिड ने नौ कोशिश की. पर सेटिंग एक की सिर्फ़ तीन वैल्यू देखीं. ऊपर वाली चोटी बीच में छूट गई!",
+   "caption": "Grid ne 9 koshish ki. Par setting 1 ki sirf 3 values dekhin. Upar wali choti beech mein chhoot gayi!",
+   "mood": "confused",
+   "film": "hyperparameter-tuning/random#1"
+  },
+  {
+   "say": "रैंडम ने भी नौ कोशिश की, पर नौ अलग वैल्यू देखीं. एक चोटी के बहुत पास निकली! हाँ, इसकी गारंटी नहीं होती.",
+   "caption": "Random ne bhi 9 koshish ki, par 9 alag values dekhin. Ek choti ke bahut paas nikli! Haan, iski guarantee nahi hoti.",
+   "look": true,
+   "film": "hyperparameter-tuning/random#3",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब गलती वाली बात. ट्रेन का स्कोर देखकर मत चुनो. के एक हो, तो हर डॉट का सबसे पास वाला पड़ोसी वो खुद है!",
+   "caption": "Ab galti wali baat. Train ka score dekhkar mat chuno. K = 1 ho, toh har dot ka sabse paas wala padosi woh khud hai!",
+   "chapter": "Kahan galti hoti hai",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "K = 1: train score 100%",
+     "color": "pink",
+     "at": "K = 1"
+    },
+    {
+     "text": "Par yeh toh ratta hai!",
+     "color": "white",
+     "at": "woh khud"
+    }
+   ]
+  },
+  {
+   "say": "और टेस्ट देख देखकर भी बटन मत घुमाओ. चुनना क्रॉस वैलिडेशन से, और टेस्ट आखिर में... बस एक बार.",
+   "caption": "Aur test dekh dekhkar bhi button mat ghumao. Chunna cross-validation se, aur test aakhir mein... bas ek baar.",
+   "add": [
+    {
+     "text": "Chuno: cross-validation se",
+     "color": "yellow",
+     "at": "Chunna"
+    },
+    {
+     "text": "Test: aakhir mein, ek baar",
+     "color": "green",
+     "at": "aur test aakhir"
+    }
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "सेटिंग कम हों, तो ग्रिड सर्च. बहुत ज़्यादा हों, तो रैंडम सर्च. और पहले बिना छेड़े वाला स्कोर लिख लो.",
+   "caption": "Setting kam hon, toh grid search. Bahut zyada hon, toh random search. Aur pehle bina chhede wala score likh lo.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Kam settings: grid",
+     "color": "blue",
+     "at": "toh grid"
+    },
+    {
+     "text": "Zyada settings: random",
+     "color": "orange",
+     "at": "toh random"
+    },
+    {
+     "text": "Pehle default ka score likho",
+     "color": "green",
+     "at": "Aur pehle"
+    }
+   ]
+  },
+  {
+   "say": "चलो, हाथ आज़माओ! वीडियो रोको और तीनों सवाल सोचो.",
+   "caption": "Chalo, haath aazmao! Video roko aur teeno sawaal socho.",
+   "chapter": "Practice",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "3 × 2 setting, 5 fold: model =",
+     "color": "yellow"
+    },
+    {
+     "text": "Random: 20 koshish × 5 fold =",
+     "color": "yellow"
+    },
+    {
+     "text": "Ped ki gehrai: kaun deta hai?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "teeno",
+    "where": [
+     480,
+     400
+    ],
+    "size": 75
+   }
+  },
+  {
+   "say": "पहला, तीस. दूसरा, सौ. तीसरा, तुम देते हो, तो वो हाइपरपैरामीटर है!",
+   "caption": "Pehla, 30. Doosra, 100. Teesra, tum dete ho, toh woh hyperparameter hai!",
+   "clear": true,
+   "add": [
+    {
+     "text": "3 × 2 × 5 = 30",
+     "color": "green",
+     "at": "30"
+    },
+    {
+     "text": "20 × 5 = 100",
+     "color": "green",
+     "at": "100"
+    },
+    {
+     "text": "Gehrai: tum, hyperparameter",
+     "color": "green",
+     "at": "tum dete"
+    }
+   ],
+   "doodle": {
+    "kind": "tick",
+    "at": "toh woh",
+    "where": [
+     1060,
+     330
+    ],
+    "size": 75
+   }
+  },
+  {
+   "say": "बहुत बढ़िया! अगले वीडियो में देखेंगे, हर हद पर मॉडल कैसा है. आर ओ सी कर्व और ए यू सी!",
+   "caption": "Bahut badhiya! Agle video mein dekhenge, har had par model kaisa hai. ROC curve aur AUC!",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: ROC curve aur AUC",
+     "color": "yellow",
+     "at": "Agle"
+    }
+   ],
+   "doodle": {
+    "kind": "star",
+    "at": "Bahut",
+    "where": [
+     1000,
+     300
+    ],
+    "size": 80
+   }
+  },
+  {
+   "say": "तब तक बटन घुमाते रहो... बाय बाय!",
+   "caption": "Tab tak button ghumate raho... bye bye!",
+   "clear": true,
+   "hop": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   }
+  }
+ ],
+ "youtube": {
+  "search": "hyperparameter tuning in hindi",
+  "title": "Hyperparameter Tuning in Hindi: grid search aur random search, haath ke hisaab se | ML",
+  "description": "Hyperparameter tuning in Hindi (हाइपरपैरामीटर ट्यूनिंग): K badalne se jawab kaise palat jaata hai, grid search kitne model banata hai, aur random search kab lagana hai.\n\n#MachineLearning #HyperparameterTuning #MLinHindi",
+  "tags": [
+   "hyperparameter tuning in hindi",
+   "hyperparameter tuning",
+   "grid search",
+   "random search",
+   "gridsearchcv in hindi",
+   "machine learning in hindi"
+  ]
+ }
+}

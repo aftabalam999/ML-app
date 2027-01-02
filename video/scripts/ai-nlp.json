@@ -1,0 +1,381 @@
+{
+ "title": "NLP: shabdon se numbers tak",
+ "subtitle": "AI Engineer · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "4 + 2",
+   "answer": "6"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! कोई बोले, क्या बात है, बिजली फिर चली गई! ये तारीफ है, या ताना?",
+   "caption": "Namaste dosto! Koi bole, kya baat hai, bijli phir chali gayi! Yeh taareef hai, ya taana?",
+   "chapter": "Bhasha mushkil kyun",
+   "mood": "homeEager",
+   "doodle": {
+    "kind": "question",
+    "where": [
+     640,
+     340
+    ],
+    "at": "Yeh taareef",
+    "size": 95
+   },
+   "add": [
+    {
+     "text": "Kya baat hai! Taareef ya taana?",
+     "color": "yellow",
+     "at": "kya baat"
+    }
+   ]
+  },
+  {
+   "say": "ताना! तुम झट से समझ गए. पर कंप्यूटर को सिर्फ नंबर समझ आते हैं. इस दूरी को भरता है... एन एल पी!",
+   "caption": "Taana! Tum jhat se samajh gaye. Par computer ko sirf numbers samajh aate hain. Is doori ko bharta hai... NLP!",
+   "clear": true,
+   "doodle": {
+    "kind": "bulb",
+    "where": [
+     640,
+     340
+    ],
+    "at": "Is doori",
+    "size": 90
+   },
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "NLP: machine hamari bhasha samjhe",
+     "color": "green",
+     "at": "Is doori"
+    }
+   ]
+  },
+  {
+   "say": "ये तुम रोज़ देखते हो. स्पैम पकड़ना, रिव्यू का मूड समझना, ट्रांसलेशन, और सर्च. सब एन एल पी है.",
+   "caption": "Yeh tum roz dekhte ho. Spam pakadna, review ka mood samajhna, translation, aur search. Sab NLP hai.",
+   "hop": "Sab NLP",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Spam, review ka mood",
+     "color": "blue",
+     "at": "Spam"
+    },
+    {
+     "text": "Translation, search, chatbot",
+     "color": "orange",
+     "at": "translation"
+    }
+   ]
+  },
+  {
+   "say": "चलो, एक मैसेज को नंबर बनाते हैं! ये जैसा आया, वैसा है. बड़ा सी, चिपका हुआ निशान, और एक लिंक.",
+   "caption": "Chalo, ek message ko number banate hain! Yeh jaisa aaya, waisa hai. Bada C, chipka hua nishaan, aur ek link.",
+   "chapter": "Text se number tak",
+   "clear": true,
+   "film": "ai-nlp/safar#0",
+   "film_at": "Yeh jaisa",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "पहला कदम, सब छोटे अक्षर. नहीं तो बड़े सी वाली चाय और छोटे सी वाली चाय, दो अलग शब्द गिने जाते!",
+   "caption": "Pehla kadam, sab chhote akshar. Nahi toh bade C wali chai aur chhote C wali chai, 2 alag shabd gine jaate!",
+   "film": "ai-nlp/safar#1",
+   "look": true,
+   "film_at": "sab chhote",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "दूसरा, लिंक हटाओ. यहाँ लिंक से कुछ नहीं सीखना. काम अलग हो, तो सफाई भी अलग होगी.",
+   "caption": "Doosra, link hatao. Yahan link se kuch nahi seekhna. Kaam alag ho, toh safai bhi alag hogi.",
+   "film": "ai-nlp/safar#2",
+   "film_at": "link hatao",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "तीसरा, टुकड़े करो. इसे कहते हैं टोकनाइज़ेशन. निशान भी अलग हो गया, तो बने चार टोकन.",
+   "caption": "Teesra, tukde karo. Ise kehte hain tokenization. Nishaan bhi alag ho gaya, toh bane 4 tokens.",
+   "film": "ai-nlp/safar#3",
+   "look": true,
+   "film_at": "tukde karo",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब मॉडल की लिस्ट देखो. हर शब्द की अपनी जगह है. ये छह शब्द की छोटी लिस्ट हमने बनाई है.",
+   "caption": "Ab model ki list dekho. Har shabd ki apni jagah hai. Yeh 6 shabd ki chhoti list humne banayi hai.",
+   "film": "ai-nlp/safar#4",
+   "film_at": "Ab model",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "जो शब्द आया, उसके नीचे एक. बाकी पर ज़ीरो. लो, टेक्स्ट बन गया नंबर!",
+   "caption": "Jo shabd aaya, uske neeche 1. Baaki par 0. Lo, text ban gaya number!",
+   "film": "ai-nlp/safar#5",
+   "hop": "Lo",
+   "film_at": "Jo shabd",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "कभी शब्द को छोटा भी करते हैं. प्ले, प्लेड, प्लेइंग, सब एक ही बात. तो तीनों को एक शब्द गिनो.",
+   "caption": "Kabhi shabd ko chhota bhi karte hain. Play, played, playing, sab ek hi baat. Toh teeno ko ek shabd gino.",
+   "chapter": "Shabd ka mool roop",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "play, played, playing = play",
+     "color": "yellow",
+     "at": "Play"
+    }
+   ]
+  },
+  {
+   "say": "इसके दो तरीके हैं. स्टेमिंग बस पूँछ काटता है, तेज़ है. लेमेटाइज़ेशन डिक्शनरी देखता है, और सही शब्द देता है.",
+   "caption": "Iske 2 tareeke hain. Stemming bas poonchh kaatta hai, tez hai. Lemmatization dictionary dekhta hai, aur sahi shabd deta hai.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Stemming: studies = studi",
+     "color": "orange",
+     "at": "Stemming"
+    },
+    {
+     "text": "Lemmatization: studies = study",
+     "color": "green",
+     "at": "Lemmatization"
+    }
+   ]
+  },
+  {
+   "say": "पर गिनती में एक कमी है. चाय और कॉफी के अलग खाने हैं, तो उनका रिश्ता दिखता ही नहीं. हल है, एम्बेडिंग!",
+   "caption": "Par ginti mein ek kami hai. Chai aur kaafi ke alag khaane hain, toh unka rishta dikhta hi nahi. Hal hai, embedding!",
+   "chapter": "Embedding: matlab paas",
+   "clear": true,
+   "mood": "headTilt",
+   "add": [
+    {
+     "text": "Ginti: chai aur kaafi, koi rishta nahi",
+     "color": "pink",
+     "at": "Chai aur"
+    },
+    {
+     "text": "Embedding: milte shabd paas",
+     "color": "green",
+     "at": "Hal hai"
+    }
+   ]
+  },
+  {
+   "say": "इसमें हर शब्द एक तीर बन जाता है. ये रहा चाय का तीर. नंबर समझाने के लिए बनाए हैं, असली में सैकड़ों होते हैं.",
+   "caption": "Isme har shabd ek teer ban jaata hai. Yeh raha chai ka teer. Numbers samjhane ke liye banaye hain, asli mein sainkdon hote hain.",
+   "clear": true,
+   "film": "ai-nlp/kona#0",
+   "film_at": "Yeh raha",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "कॉफी का तीर लगभग उसी तरफ गया! क्यों? दोनों के साथी एक जैसे हैं. गरम चाय पियो, गरम कॉफी पियो.",
+   "caption": "Kaafi ka teer lagbhag usi taraf gaya! Kyun? Dono ke saathi ek jaise hain. Garam chai piyo, garam kaafi piyo.",
+   "film": "ai-nlp/kona#1",
+   "film_at": "Kaafi ka",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "दोनों के बीच का कोना बहुत छोटा है. इसे नापते हैं कोसाइन से. एक के पास मतलब, बहुत मिलते जुलते.",
+   "caption": "Dono ke beech ka kona bahut chhota hai. Ise naapte hain cosine se. 1 ke paas matlab, bahut milte-julte.",
+   "film": "ai-nlp/kona#2",
+   "look": true,
+   "film_at": "Dono ke",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब तुम्हारी बारी! तीसरा शब्द है बस, जिसमें सफर करते हैं. उसका तीर चाय के पास होगा, या दूर?",
+   "caption": "Ab tumhari baari! Teesra shabd hai bus, jismein safar karte hain. Uska teer chai ke paas hoga, ya door?",
+   "mood": "homeEager",
+   "pause": 1.5,
+   "doodle": {
+    "kind": "dots",
+    "where": [
+     640,
+     330
+    ],
+    "at": "ya door",
+    "size": 75
+   }
+  },
+  {
+   "say": "दूर! बस का कोना बड़ा है, और कोसाइन करीब आधा ही रह गया. सही पकड़ा, शाबाश!",
+   "caption": "Door! Bus ka kona bada hai, aur cosine kareeb aadha hi reh gaya. Sahi pakda, Shabaash!",
+   "film": "ai-nlp/kona#3",
+   "film_at": "Bus ka",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "और देखो, बस का तीर आधा कर दिया, कोसाइन फिर भी वही! वो लंबाई नहीं, सिर्फ दिशा देखता है.",
+   "caption": "Aur dekho, bus ka teer aadha kar diya, cosine phir bhi wahi! Woh lambai nahi, sirf disha dekhta hai.",
+   "film": "ai-nlp/kona#4",
+   "look": true,
+   "film_at": "bus ka",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब एक गलती से बचो. कई लोग आम शब्द हटा देते हैं. पर नॉट गुड में से नॉट हटाया, तो बचा गुड! मतलब ही पलट गया.",
+   "caption": "Ab ek galti se bacho. Kai log aam shabd hata dete hain. Par not good mein se not hataya, toh bacha good! Matlab hi palat gaya.",
+   "chapter": "Safai mein galti",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "not good",
+     "color": "white",
+     "at": "Par not"
+    },
+    {
+     "text": "not hataya: good",
+     "color": "pink",
+     "at": "toh bacha"
+    }
+   ]
+  },
+  {
+   "say": "और बड़े ट्रांसफॉर्मर मॉडल को पूरा टेक्स्ट चाहिए. उनके लिए ना निशान हटाओ, ना शब्द काटो.",
+   "caption": "Aur bade Transformer model ko poora text chahiye. Unke liye na nishaan hatao, na shabd kaato.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Bade model: poora text do",
+     "color": "green",
+     "at": "Aur bade"
+    }
+   ]
+  },
+  {
+   "say": "तो कब क्या? फोन नंबर ढूँढना हो, तो एक नियम काफी. छोटा काम, जैसे स्पैम, तो एम एल. ट्रांसलेशन या चैट, तो ट्रांसफॉर्मर.",
+   "caption": "Toh kab kya? Phone number dhoondhna ho, toh ek niyam kaafi. Chhota kaam, jaise spam, toh ML. Translation ya chat, toh Transformer.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Phone number: ek niyam",
+     "color": "white",
+     "at": "Phone number"
+    },
+    {
+     "text": "Spam: ginti + ML",
+     "color": "blue",
+     "at": "Chhota kaam"
+    },
+    {
+     "text": "Translation, chat: Transformer",
+     "color": "green",
+     "at": "Translation"
+    }
+   ]
+  },
+  {
+   "say": "अब दो सवाल तुम्हारे लिए. निशान को अलग टोकन गिनना. वीडियो रोको, सोचो!",
+   "caption": "Ab 2 sawaal tumhare liye. Nishaan ko alag token ginna. Video roko, socho!",
+   "chapter": "Practice",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 2,
+   "doodle": {
+    "kind": "dots",
+    "where": [
+     640,
+     410
+    ],
+    "at": "Video roko",
+    "size": 80
+   },
+   "add": [
+    {
+     "text": "Arre, chai garam hai!",
+     "color": "white"
+    },
+    {
+     "text": "Kitne tokens?",
+     "color": "yellow"
+    },
+    {
+     "text": "Cosine 1 ke paas matlab?",
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "say": "चार शब्द, और दो निशान, तो छह टोकन. और कोसाइन एक के पास, मतलब दोनों शब्द मिलते जुलते!",
+   "caption": "4 shabd, aur 2 nishaan, toh 6 tokens. Aur cosine 1 ke paas, matlab dono shabd milte-julte!",
+   "extend": [
+    {
+     "line": 1,
+     "text": "4 + 2 = 6",
+     "color": "green",
+     "arrow": false,
+     "at": "toh 6"
+    },
+    {
+     "line": 2,
+     "text": "milte shabd",
+     "color": "green",
+     "arrow": false,
+     "at": "milte-julte"
+    }
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "क्या बात है, और इस बार सच में तारीफ है! अगले वीडियो में फोटो भी टोकन बनेगी. ट्रांसफॉर्मर और मल्टीमोडल ए आई.",
+   "caption": "Kya baat hai, aur is baar sach mein taareef hai! Agle video mein photo bhi token banegi. Transformer aur multimodal AI.",
+   "clear": true,
+   "mood": "homeEager",
+   "doodle": {
+    "kind": "stars",
+    "where": [
+     640,
+     340
+    ],
+    "at": "Kya baat",
+    "size": 90
+   },
+   "add": [
+    {
+     "text": "Agla: photo bhi token!",
+     "color": "yellow",
+     "at": "Agle video"
+    }
+   ]
+  },
+  {
+   "say": "फिर मिलेंगे... बाय बाय!",
+   "caption": "Phir milenge... bye bye!",
+   "hop": true,
+   "clear": true,
+   "doodle": {
+    "kind": "star",
+    "where": "center"
+   },
+   "mood": "homeHappy"
+  }
+ ],
+ "youtube": {
+  "search": "nlp in hindi",
+  "title": "NLP in Hindi: shabdon se numbers tak | Tokenization, Stemming, Embedding, Cosine",
+  "description": "NLP in Hindi (नेचुरल लैंग्वेज प्रोसेसिंग): ek message ko saaf karke number banao, phir dekho embedding mein chai aur kaafi paas kyun hote hain.\n\n#NLP #ArtificialIntelligence #AIinHindi",
+  "tags": [
+   "nlp in hindi",
+   "nlp kya hai",
+   "natural language processing in hindi",
+   "tokenization in nlp",
+   "stemming and lemmatization",
+   "word embedding in hindi",
+   "cosine similarity",
+   "ai in hindi"
+  ]
+ }
+}

@@ -1,0 +1,411 @@
+{
+ "title": "Encoder-Decoder",
+ "subtitle": "PyTorch aur Deep Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "10 * 10",
+   "answer": "100"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! कोई तुमसे हिंदी में कुछ बोले, और तुम्हें वही बात इंग्लिश में बतानी हो. क्या पहला शब्द सुनते ही बोलने लगोगे?",
+   "caption": "Namaste dosto! Koi tumse Hindi mein kuch bole, aur tumhein wahi baat English mein batani ho. Kya pehla shabd sunte hi bolne lagoge?",
+   "chapter": "Translator ka raaz",
+   "mood": "homeEager",
+   "doodle": {
+    "kind": "question",
+    "where": "right",
+    "at": "Kya pehla"
+   },
+   "add": [
+    {
+     "text": "Hindi se English",
+     "color": "yellow",
+     "at": "Hindi"
+    }
+   ]
+  },
+  {
+   "say": "नहीं ना! पहले पूरी बात सुनोगे, फिर बोलोगे. मशीन में भी यही होता है. इसका नाम है... एनकोडर डिकोडर!",
+   "caption": "Nahi na! Pehle poori baat sunoge, phir bologe. Machine mein bhi yahi hota hai. Iska naam hai... encoder-decoder!",
+   "hop": "Iska naam",
+   "doodle": {
+    "kind": "bulb",
+    "where": [
+     600,
+     450
+    ],
+    "at": "Machine",
+    "size": 75
+   },
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Encoder: pehle poora padho",
+     "color": "blue",
+     "at": "Pehle poori"
+    },
+    {
+     "text": "Decoder: phir ek-ek shabd likho",
+     "color": "green",
+     "at": "phir bologe"
+    }
+   ]
+  },
+  {
+   "say": "आशा चाय पीती है, चार शब्द. इंग्लिश में, आशा ड्रिंक्स टी, सिर्फ तीन! और चाय आखिर में चली गई. तो शब्द के बदले शब्द नहीं चलेगा.",
+   "caption": "Asha chai peeti hai, 4 shabd. English mein, Asha drinks tea, sirf 3! Aur chai aakhir mein chali gayi. Toh shabd ke badle shabd nahi chalega.",
+   "clear": true,
+   "look": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Asha chai peeti hai = 4 shabd",
+     "color": "blue"
+    },
+    {
+     "text": "Asha drinks tea = 3 shabd",
+     "color": "green",
+     "at": "English mein"
+    },
+    {
+     "text": "Shabd ke badle shabd? Nahi!",
+     "color": "pink",
+     "at": "Toh shabd"
+    }
+   ]
+  },
+  {
+   "say": "अब एनकोडर को देखो. उसके पास एक याद है, जो अभी खाली है. याद मतलब, कुछ नंबर.",
+   "caption": "Ab encoder ko dekho. Uske paas ek yaad hai, jo abhi khaali hai. Yaad matlab, kuch numbers.",
+   "chapter": "Encoder padhe, decoder likhe",
+   "clear": true,
+   "film": "torch-encoder-decoder/padho-likho#0",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "उसने आशा पढ़ा, और याद बदल गई. वो अभी कुछ लिखता नहीं, सिर्फ पढ़ता है.",
+   "caption": "Usne Asha padha, aur yaad badal gayi. Woh abhi kuch likhta nahi, sirf padhta hai.",
+   "film": "torch-encoder-decoder/padho-likho#1",
+   "film_at": "Usne",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "चारों शब्द पढ़ लिए! आखिरी याद में पूरी लाइन का निचोड़ है. इसे कहते हैं... कॉन्टेक्स्ट वेक्टर.",
+   "caption": "Chaaron shabd padh liye! Aakhri yaad mein poori line ka nichod hai. Ise kehte hain... context vector.",
+   "film": "torch-encoder-decoder/padho-likho#2",
+   "look": true,
+   "film_at": "Chaaron",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब डिकोडर की बारी. वो इसी याद से शुरू करता है. उसको स्टार्ट का निशान दिया, तो उसने लिखा... आशा!",
+   "caption": "Ab decoder ki baari. Woh isi yaad se shuru karta hai. Usko start ka nishaan diya, toh usne likha... Asha!",
+   "clear": true,
+   "film": "torch-encoder-decoder/padho-likho#3",
+   "film_at": "Usko start",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब उसका अपना लिखा आशा ही अगला इनपुट बन गया. और निकला... ड्रिंक्स!",
+   "caption": "Ab uska apna likha Asha hi agla input ban gaya. Aur nikla... drinks!",
+   "film": "torch-encoder-decoder/padho-likho#4",
+   "look": true,
+   "film_at": "agla input",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "फिर ड्रिंक्स अंदर गया, और निकली टी! देखो, चाय अपने आप सही जगह पहुँच गई.",
+   "caption": "Phir drinks andar gaya, aur nikli tea! Dekho, chai apne aap sahi jagah pahunch gayi.",
+   "film": "torch-encoder-decoder/padho-likho#5",
+   "hop": "Dekho",
+   "film_at": "Phir drinks",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "टी के बाद निकला एंड का निशान. मतलब, अब रुक जाओ. इसीलिए लंबाई पहले से बतानी नहीं पड़ती!",
+   "caption": "Tea ke baad nikla end ka nishaan. Matlab, ab ruk jao. Isiliye lambai pehle se batani nahi padti!",
+   "film": "torch-encoder-decoder/padho-likho#6",
+   "film_at": "Tea ke",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "पर वो शब्द चुनता कैसे है? उसको जितने शब्द आते हैं, हर एक को स्कोर देता है. फिर सॉफ्टमैक्स उन्हें चांस में बदलता है.",
+   "caption": "Par woh shabd chunta kaise hai? Usko jitne shabd aate hain, har ek ko score deta hai. Phir softmax unhein chance mein badalta hai.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "1. Har shabd ka score",
+     "color": "yellow",
+     "at": "har ek ko"
+    },
+    {
+     "text": "2. Softmax se chance",
+     "color": "blue",
+     "at": "Phir softmax"
+    },
+    {
+     "text": "3. Ek shabd chuno, aage badho",
+     "color": "green",
+     "at": "chance mein"
+    }
+   ]
+  },
+  {
+   "say": "अब ट्रेनिंग देखते हैं. शुरू में मॉडल बहुत गलत लिखता है. मान लो, आशा की जगह उसने लिख दिया... डॉग!",
+   "caption": "Ab training dekhte hain. Shuru mein model bahut galat likhta hai. Maan lo, Asha ki jagah usne likh diya... Dog!",
+   "chapter": "Teacher forcing",
+   "clear": true,
+   "film": "torch-encoder-decoder/teacher-forcing#0",
+   "mood": "surprised",
+   "film_at": "Maan lo"
+  },
+  {
+   "say": "अब यही डॉग अगला इनपुट बना, तो आगे भी सब गलत! एक गलती पूरी लाइन में फैल गई.",
+   "caption": "Ab yahi Dog agla input bana, toh aage bhi sab galat! Ek galti poori line mein phail gayi.",
+   "film": "torch-encoder-decoder/teacher-forcing#2",
+   "mood": "confused",
+   "film_at": "Ab yahi"
+  },
+  {
+   "say": "इलाज है टीचर फोर्सिंग! ट्रेनिंग में अगला इनपुट हमेशा सही शब्द दो. डॉग की गलती गिनी जाएगी, पर आगे नहीं फैलेगी.",
+   "caption": "Ilaaj hai teacher forcing! Training mein agla input hamesha sahi shabd do. Dog ki galti gini jaayegi, par aage nahi phailegi.",
+   "film": "torch-encoder-decoder/teacher-forcing#4",
+   "look": true,
+   "film_at": "Training mein",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "पर रुको, एक गलती यहाँ होती है! जाँच के वक्त भी सही लाइन दे दी, तो स्कोर अच्छा दिखेगा, पर झूठा होगा.",
+   "caption": "Par ruko, ek galti yahan hoti hai! Jaanch ke waqt bhi sahi line de di, toh score achha dikhega, par jhootha hoga.",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "Jaanch mein sahi line = jhootha score",
+     "color": "pink",
+     "at": "Jaanch ke"
+    }
+   ]
+  },
+  {
+   "say": "असली काम में सही लाइन होती ही नहीं. वहाँ मॉडल को अपना लिखा खुद पढ़ना पड़ता है. जाँच भी वैसे ही करो.",
+   "caption": "Asli kaam mein sahi line hoti hi nahi. Wahan model ko apna likha khud padhna padta hai. Jaanch bhi waise hi karo.",
+   "film": "torch-encoder-decoder/teacher-forcing#5",
+   "clear": true,
+   "film_at": "Asli kaam",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "एक दिक्कत और है. छोटी लाइन हो या बहुत लंबी, सब कुछ एक ही याद में भरना है. जैसे पूरी किताब, एक मैसेज में!",
+   "caption": "Ek dikkat aur hai. Chhoti line ho ya bahut lambi, sab kuch ek hi yaad mein bharna hai. Jaise poori kitaab, ek message mein!",
+   "chapter": "Attention ka ilaaj",
+   "clear": true,
+   "film": "torch-encoder-decoder/dhyaan#0",
+   "mood": "confused",
+   "film_at": "sab kuch"
+  },
+  {
+   "say": "इलाज है अटेंशन! सारी यादें रखो. ड्रिंक्स लिखते वक्त डिकोडर हर शब्द से पूछता है, तुम मेरे काम के हो?",
+   "caption": "Ilaaj hai attention! Saari yaadein rakho. Drinks likhte waqt decoder har shabd se poochhta hai, tum mere kaam ke ho?",
+   "clear": true,
+   "film": "torch-encoder-decoder/dhyaan#1",
+   "film_at": "Drinks likhte",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "जितना स्कोर, उतना ध्यान. सॉफ्टमैक्स के बाद पीती को मिला सबसे ज़्यादा... ज़ीरो पॉइंट छह एक.",
+   "caption": "Jitna score, utna dhyaan. Softmax ke baad peeti ko mila sabse zyada... 0.61.",
+   "clear": true,
+   "look": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Score: 0, 0, 2, 1",
+     "color": "white",
+     "at": "Jitna score"
+    },
+    {
+     "text": "Dhyaan: 0.08, 0.08, 0.61, 0.22",
+     "color": "green",
+     "at": "Softmax ke"
+    }
+   ]
+  },
+  {
+   "say": "देखो, सबसे मोटी लकीर पीती पर. अब तुम्हारी बारी! अगला शब्द है टी. ध्यान किस हिंदी शब्द पर जाएगा?",
+   "caption": "Dekho, sabse moti lakeer peeti par. Ab tumhari baari! Agla shabd hai tea. Dhyaan kis Hindi shabd par jaayega?",
+   "clear": true,
+   "film": "torch-encoder-decoder/dhyaan#2",
+   "mood": "homeEager",
+   "pause": 1.5,
+   "doodle": {
+    "kind": "dots",
+    "where": [
+     1090,
+     200
+    ],
+    "at": "Dhyaan kis",
+    "size": 75
+   },
+   "film_at": "sabse moti",
+   "film_hide": [
+    "s0",
+    "s1",
+    "s2",
+    "s3",
+    "c"
+   ]
+  },
+  {
+   "say": "चाय पर! शाबाश! हर नए शब्द के लिए ध्यान नई जगह जाता है. इसीलिए उल्टा ऑर्डर भी मुश्किल नहीं.",
+   "caption": "Chai par! Shabaash! Har naye shabd ke liye dhyaan nayi jagah jaata hai. Isiliye ulta order bhi mushkil nahi.",
+   "film": "torch-encoder-decoder/dhyaan#3",
+   "film_at": "Chai par",
+   "film_hide": [
+    "s0",
+    "s1",
+    "s2",
+    "s3",
+    "c"
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "कब काम आता है? जब एक लाइन अंदर जाए, और दूसरी लंबाई की लाइन बाहर आए. जैसे ट्रांसलेशन, समरी, और चैट.",
+   "caption": "Kab kaam aata hai? Jab ek line andar jaaye, aur doosri lambai ki line bahar aaye. Jaise translation, summary, aur chat.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Ek line andar, nayi line bahar",
+     "color": "yellow",
+     "at": "Jab ek"
+    },
+    {
+     "text": "Translation, summary, chat",
+     "color": "blue",
+     "at": "Jaise"
+    },
+    {
+     "text": "Lambi line? Attention lagao",
+     "color": "green",
+     "at": "aur chat"
+    }
+   ]
+  },
+  {
+   "say": "चलो, छोटी सी प्रैक्टिस. दस शब्द अंदर, दस शब्द बाहर. वीडियो रोको और गिनो!",
+   "caption": "Chalo, chhoti si practice. 10 shabd andar, 10 shabd bahar. Video roko aur gino!",
+   "chapter": "Practice",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 2,
+   "doodle": {
+    "kind": "dots",
+    "where": [
+     1090,
+     190
+    ],
+    "at": "Video roko",
+    "size": 75
+   },
+   "add": [
+    {
+     "text": "Encoder likhta hai ya padhta?",
+     "color": "yellow"
+    },
+    {
+     "text": "Rukne ka nishaan?",
+     "color": "yellow"
+    },
+    {
+     "text": "Dhyaan ke weights: 10 × 10 =",
+     "color": "yellow",
+     "at": "10 shabd andar"
+    }
+   ]
+  },
+  {
+   "say": "एनकोडर सिर्फ पढ़ता है. रुकने का निशान है एंड. और हर जोड़ी का एक ध्यान, तो कुल... सौ!",
+   "caption": "Encoder sirf padhta hai. Rukne ka nishaan hai end. Aur har jodi ka ek dhyaan, toh kul... 100!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "padhta",
+     "color": "green",
+     "arrow": false,
+     "at": "padhta hai"
+    },
+    {
+     "line": 1,
+     "text": "end",
+     "color": "green",
+     "arrow": false,
+     "at": "end. Aur"
+    },
+    {
+     "line": 2,
+     "text": "100",
+     "color": "green",
+     "arrow": false,
+     "at": "100!"
+    }
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "बढ़िया! अब सोचो, अगर अटेंशन इतना अच्छा है, तो क्या बाकी सब हटा दें? वही है ट्रांसफॉर्मर, अगले वीडियो में.",
+   "caption": "Badhiya! Ab socho, agar attention itna achha hai, toh kya baaki sab hata dein? Wahi hai Transformer, agle video mein.",
+   "clear": true,
+   "mood": "homeEager",
+   "doodle": {
+    "kind": "stars",
+    "where": [
+     640,
+     330
+    ],
+    "at": "Badhiya",
+    "size": 90
+   },
+   "add": [
+    {
+     "text": "Agla: Transformer aur attention",
+     "color": "yellow",
+     "at": "Wahi hai"
+    }
+   ]
+  },
+  {
+   "say": "तब तक... बाय बाय!",
+   "caption": "Tab tak... bye bye!",
+   "hop": true,
+   "clear": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "mood": "homeHappy"
+  }
+ ],
+ "youtube": {
+  "search": "encoder decoder in hindi",
+  "title": "Encoder Decoder in Hindi: Asha chai peeti hai se Asha drinks tea tak | Seq2Seq, Attention",
+  "description": "Encoder decoder in Hindi (एनकोडर डिकोडर): dekho ki model pehle poori line kaise padhta hai, phir ek-ek shabd kaise likhta hai. Saath mein teacher forcing, context vector aur attention.\n\n#DeepLearning #Seq2Seq #MLinHindi",
+  "tags": [
+   "encoder decoder in hindi",
+   "encoder decoder",
+   "seq2seq model",
+   "seq2seq in hindi",
+   "teacher forcing",
+   "attention mechanism",
+   "deep learning in hindi",
+   "pytorch in hindi"
+  ]
+ }
+}

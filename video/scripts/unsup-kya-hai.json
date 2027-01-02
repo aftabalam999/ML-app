@@ -1,0 +1,399 @@
+{
+ "title": "Unsupervised Learning",
+ "subtitle": "Unsupervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "20/50",
+   "answer": "0.4"
+  },
+  {
+   "calc": "20*100/50",
+   "answer": "40"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! घर में पुराने बटनों का एक डिब्बा है. किसी ने नहीं बताया कि कितने तरह के हैं. फिर भी, अलग कर लोगे ना?",
+   "caption": "Namaste dosto! Ghar mein purane buttons ka ek dabba hai. Kisi ne nahi bataya ki kitne tarah ke hain. Phir bhi, alag kar loge na?",
+   "chapter": "Buttons ka dabba",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Buttons ka dabba",
+     "color": "yellow",
+     "at": "purane"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Phir bhi",
+    "where": "right"
+   }
+  },
+  {
+   "say": "बड़े एक तरफ़, छोटे एक तरफ़, चमकने वाले अलग. पैटर्न तुमने खुद पकड़ा! अनसुपरवाइज़्ड लर्निंग भी यही करती है.",
+   "caption": "Bade ek taraf, chhote ek taraf, chamakne wale alag. Pattern tumne khud pakda! Unsupervised learning bhi yahi karti hai.",
+   "hop": "Pattern tumne",
+   "add": [
+    {
+     "text": "Unsupervised: pattern khud pakdo",
+     "color": "green",
+     "at": "Unsupervised"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Pattern",
+    "where": [
+     640,
+     370
+    ],
+    "size": 95
+   }
+  },
+  {
+   "say": "अब तक डेटा के साथ सही जवाब भी मिलता था, यानी लेबल. यहाँ लेबल है ही नहीं. सिर्फ़ डेटा दो, पैटर्न मॉडल ढूँढेगा.",
+   "caption": "Ab tak data ke saath sahi jawab bhi milta tha, yaani label. Yahan label hai hi nahi. Sirf data do, pattern model dhoondega.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Supervised: data aur jawab",
+     "color": "blue",
+     "at": "Ab tak"
+    },
+    {
+     "text": "Unsupervised: sirf data",
+     "color": "orange",
+     "at": "Sirf data"
+    }
+   ]
+  },
+  {
+   "say": "ये दुकान के अठारह ग्राहक हैं. सुपरवाइज़्ड में हर ग्राहक का ग्रुप पहले से लिखा होता है. हर रंग, एक जवाब.",
+   "caption": "Yeh dukaan ke 18 grahak hain. Supervised mein har grahak ka group pehle se likha hota hai. Har rang, ek jawab.",
+   "chapter": "Bina jawab ke group",
+   "clear": true,
+   "film": "unsup-kya-hai/label-nahi#0"
+  },
+  {
+   "say": "पर असली दुकान के बिल पर जवाब नहीं लिखा होता! बस इतना पता है, कितनी बार आए, और कितना खर्च किया.",
+   "caption": "Par asli dukaan ke bill par jawab nahi likha hota! Bas itna pata hai, kitni baar aaye, aur kitna kharch kiya.",
+   "mood": "confused",
+   "film": "unsup-kya-hai/label-nahi#1"
+  },
+  {
+   "say": "फिर भी ध्यान से देखो. कुछ डॉट पास पास बैठे हैं! मॉडल यही दूरी नापकर पैटर्न पकड़ता है.",
+   "caption": "Phir bhi dhyaan se dekho. Kuch dot paas paas baithe hain! Model yahi doori naapkar pattern pakadta hai.",
+   "look": true,
+   "film": "unsup-kya-hai/label-nahi#2",
+   "film_at": "Kuch dot",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "हमने तीन ग्रुप माँगे, मॉडल ने तीन बना दिए. ज़ीरो, एक, दो... ये बस नंबर हैं. इनका अपना कोई मतलब नहीं.",
+   "caption": "Humne 3 group maange, model ne 3 bana diye. 0, 1, 2... yeh bas number hain. Inka apna koi matlab nahi.",
+   "film": "unsup-kya-hai/label-nahi#3",
+   "film_at": "model ne"
+  },
+  {
+   "say": "मतलब तुम निकालोगे! हर ग्रुप का एवरेज देखो. कितनी बार आते हैं, और कितना खर्च करते हैं.",
+   "caption": "Matlab tum nikaaloge! Har group ka average dekho. Kitni baar aate hain, aur kitna kharch karte hain.",
+   "film": "unsup-kya-hai/label-nahi#4",
+   "film_at": "Har group"
+  },
+  {
+   "say": "अब नाम दो. रोज़ आने वाले, कभी कभी वाले, और कम बार पर बड़ा खर्चा. ग्रुप मॉडल ने ढूँढे, मतलब तुमने समझा!",
+   "caption": "Ab naam do. Roz aane wale, kabhi-kabhi wale, aur kam baar par bada kharcha. Group model ne dhoonde, matlab tumne samjha!",
+   "hop": "matlab tumne",
+   "film": "unsup-kya-hai/label-nahi#5"
+  },
+  {
+   "say": "इसके चार बड़े काम हैं. ग्रुप बनाना. कॉलम कम करना. अजीब चीज़ पकड़ना, जैसे चोरी वाला पेमेंट. और रिश्ते ढूँढना.",
+   "caption": "Iske 4 bade kaam hain. Group banana. Column kam karna. Ajeeb cheez pakadna, jaise chori wala payment. Aur rishte dhoondna.",
+   "chapter": "Chaar bade kaam",
+   "clear": true,
+   "add": [
+    {
+     "text": "1. Group banana",
+     "color": "blue",
+     "at": "Group banana"
+    },
+    {
+     "text": "2. Column kam karna",
+     "color": "orange",
+     "at": "Column kam"
+    },
+    {
+     "text": "3. Ajeeb cheez pakadna",
+     "color": "pink",
+     "at": "Ajeeb"
+    },
+    {
+     "text": "4. Rishte dhoondna",
+     "color": "green",
+     "at": "Aur rishte"
+    }
+   ]
+  },
+  {
+   "say": "रिश्ते वाला काम देखो. मान लो सौ बिल हैं. नीले में चाय है, नारंगी निशान में बिस्किट. मिले जुले में कुछ दिखता नहीं.",
+   "caption": "Rishte wala kaam dekho. Maan lo 100 bill hain. Neele mein chai hai, naarangi nishaan mein biscuit. Mile jule mein kuch dikhta nahi.",
+   "clear": true,
+   "film": "unsup-kya-hai/chai-biscuit#1",
+   "film_at": "Maan lo"
+  },
+  {
+   "say": "अब चाय वाले बिल एक तरफ़ कर दो. अरे वाह! इनमें से आधे में बिस्किट भी है.",
+   "caption": "Ab chai wale bill ek taraf kar do. Arre waah! Inmein se aadhe mein biscuit bhi hai.",
+   "mood": "surprised",
+   "film": "unsup-kya-hai/chai-biscuit#2"
+  },
+  {
+   "say": "सारे बिलों में बिस्किट बस तीस परसेंट है. पर चाय वालों में पचास! यानी चाय और बिस्किट साथ चलते हैं.",
+   "caption": "Saare billon mein biscuit bas 30% hai. Par chai walon mein 50! Yaani chai aur biscuit saath chalte hain.",
+   "look": true,
+   "film": "unsup-kya-hai/chai-biscuit#4",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब तुम्हारी बारी! पचास बिल में चाय है. उनमें से बीस में समोसा भी है. चाय वालों में समोसा कितने परसेंट?",
+   "caption": "Ab tumhari baari! 50 bill mein chai hai. Unmein se 20 mein samosa bhi hai. Chai walon mein samosa kitne percent?",
+   "chapter": "Tumhari baari",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 1.5,
+   "add": [
+    {
+     "text": "Chai: 50 bill",
+     "color": "yellow",
+     "at": "50 bill"
+    },
+    {
+     "text": "Chai aur samosa: 20 bill",
+     "color": "white",
+     "at": "20 mein"
+    },
+    {
+     "text": "20 / 50 =",
+     "color": "white",
+     "at": "Chai walon"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Chai walon",
+    "where": [
+     1060,
+     190
+    ],
+    "size": 80
+   }
+  },
+  {
+   "say": "बीस बटा पचास... यानी चालीस परसेंट! शाबाश, दुकानदार तुमसे खुश हो जाएगा!",
+   "caption": "20 bata 50... yaani 40%! Shabaash, dukaandaar tumse khush ho jaayega!",
+   "extend": [
+    {
+     "line": 2,
+     "text": "0.4 = 40%",
+     "color": "green",
+     "at": "40%",
+     "arrow": false
+    }
+   ]
+  },
+  {
+   "say": "अब एक धोखा दिखाती हूँ. ये डॉट बस यूँ ही बिखरे हुए हैं. इनमें कोई असली ग्रुप है ही नहीं.",
+   "caption": "Ab ek dhokha dikhati hoon. Yeh dot bas yun hi bikhre hue hain. Inmein koi asli group hai hi nahi.",
+   "chapter": "Kahan dhokha hota hai",
+   "clear": true,
+   "film": "unsup-kya-hai/bikhra#0",
+   "film_at": "Yeh dot",
+   "film_hide": [
+    "h"
+   ],
+   "add": [
+    {
+     "text": "Group mila, par asli hai?",
+     "color": "pink",
+     "at": "Ab ek"
+    }
+   ]
+  },
+  {
+   "say": "फिर भी तीन ग्रुप माँगे, तो मॉडल ने तीन बना दिए! और देखने में एकदम ठीक लगते हैं.",
+   "caption": "Phir bhi 3 group maange, toh model ne 3 bana diye! Aur dekhne mein ekdum theek lagte hain.",
+   "mood": "surprised",
+   "film": "unsup-kya-hai/bikhra#1",
+   "film_at": "toh model",
+   "film_hide": [
+    "h"
+   ]
+  },
+  {
+   "say": "पाँच माँगो, तो पाँच दे देगा! वो कभी नहीं कहेगा, कि भाई, यहाँ तो ग्रुप है ही नहीं.",
+   "caption": "5 maango, toh 5 de dega! Woh kabhi nahi kahega, ki bhai, yahan toh group hai hi nahi.",
+   "mood": "confused",
+   "film": "unsup-kya-hai/bikhra#2",
+   "film_at": "toh 5",
+   "film_hide": [
+    "h"
+   ]
+  },
+  {
+   "say": "तो परखो. ग्रुप साफ अलग हैं या नहीं? दोबारा चलाओ, तो वही रहते हैं? और सबसे ज़रूरी, किसी काम के हैं?",
+   "caption": "Toh parkho. Group saaf alag hain ya nahi? Dobara chalao, toh wahi rehte hain? Aur sabse zaroori, kisi kaam ke hain?",
+   "clear": true,
+   "add": [
+    {
+     "text": "1. Saaf alag hain?",
+     "color": "blue",
+     "at": "Group saaf"
+    },
+    {
+     "text": "2. Dobara bhi wahi?",
+     "color": "orange",
+     "at": "Dobara"
+    },
+    {
+     "text": "3. Kisi kaam ke hain?",
+     "color": "green",
+     "at": "kisi kaam"
+    }
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अच्छे लेबल हों और सवाल सीधा हो, तो सुपरवाइज़्ड ही लो. जवाब किसी को पता ही न हो, तब अनसुपरवाइज़्ड.",
+   "caption": "Achhe label hon aur sawaal seedha ho, toh supervised hi lo. Jawab kisi ko pata hi na ho, tab unsupervised.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Label hain: supervised",
+     "color": "blue",
+     "at": "toh supervised"
+    },
+    {
+     "text": "Label nahi: unsupervised",
+     "color": "orange",
+     "at": "tab unsupervised"
+    }
+   ],
+   "doodle": {
+    "kind": "star",
+    "at": "tab unsupervised",
+    "where": [
+     1060,
+     300
+    ],
+    "size": 80
+   }
+  },
+  {
+   "say": "चलो, जल्दी से प्रैक्टिस! वीडियो रोको, और सोचो.",
+   "caption": "Chalo, jaldi se practice! Video roko, aur socho.",
+   "chapter": "Practice",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "Spam ya nahi, label ke saath?",
+     "color": "yellow"
+    },
+    {
+     "text": "Grahakon ke group, bina label?",
+     "color": "yellow"
+    },
+    {
+     "text": "Group 2, group 1 se achha?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "aur socho",
+    "where": [
+     480,
+     400
+    ],
+    "size": 75
+   }
+  },
+  {
+   "say": "पहला, सुपरवाइज़्ड. दूसरा, अनसुपरवाइज़्ड. तीसरा, नहीं! ग्रुप का नंबर बस नाम है, रैंक नहीं.",
+   "caption": "Pehla, supervised. Doosra, unsupervised. Teesra, nahi! Group ka number bas naam hai, rank nahi.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Supervised",
+     "color": "green",
+     "at": "supervised"
+    },
+    {
+     "text": "Unsupervised",
+     "color": "green",
+     "at": "unsupervised"
+    },
+    {
+     "text": "Nahi, bas number hai",
+     "color": "green",
+     "at": "nahi!"
+    }
+   ],
+   "doodle": {
+    "kind": "tick",
+    "at": "Group ka",
+    "where": "right"
+   }
+  },
+  {
+   "say": "बहुत अच्छे! पर मॉडल ने वो ग्रुप बनाए कैसे? अगले वीडियो में खुद करके देखेंगे, के मीन्स!",
+   "caption": "Bahut achhe! Par model ne woh group banaye kaise? Agle video mein khud karke dekhenge, K-Means!",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: K-Means",
+     "color": "yellow",
+     "at": "Agle"
+    }
+   ],
+   "doodle": {
+    "kind": "burst",
+    "at": "Par model",
+    "where": [
+     1000,
+     300
+    ],
+    "size": 80
+   }
+  },
+  {
+   "say": "तब तक बटन छाँटते रहो... बाय बाय!",
+   "caption": "Tab tak button chhaante raho... bye bye!",
+   "clear": true,
+   "hop": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   }
+  }
+ ],
+ "youtube": {
+  "search": "unsupervised learning in hindi",
+  "title": "Unsupervised Learning in Hindi: bina jawab ke pattern kaise milta hai | Machine Learning",
+  "description": "Unsupervised learning in Hindi (अनसुपरवाइज़्ड लर्निंग): supervised se farq, 18 grahakon ke group, chai aur biscuit ka rishta, aur bikhre data ka dhokha.\n\n#MachineLearning #UnsupervisedLearning #MLinHindi",
+  "tags": [
+   "unsupervised learning in hindi",
+   "unsupervised learning",
+   "supervised vs unsupervised learning in hindi",
+   "clustering in hindi",
+   "machine learning in hindi",
+   "association rules"
+  ]
+ }
+}

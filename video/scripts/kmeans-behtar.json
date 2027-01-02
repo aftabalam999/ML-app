@@ -1,0 +1,432 @@
+{
+ "title": "K-Means ko behtar banana",
+ "subtitle": "Unsupervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "6 * 6",
+   "answer": "36"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! सोचो, कोहरे में पहाड़ से उतर रहे हो. एक छोटा सा गड्ढा आया, और तुम वहीं रुक गए. पर असली घाटी तो आगे थी!",
+   "caption": "Namaste dosto! Socho, kohre mein pahaad se utar rahe ho. Ek chhota sa gaddha aaya, aur tum wahin ruk gaye. Par asli ghaati toh aage thi!",
+   "chapter": "Galat jagah rukna",
+   "add": [
+    {
+     "text": "Gaddha ya ghaati?",
+     "color": "yellow",
+     "at": "Par asli"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Ek chhota",
+    "where": "center"
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "के मीन्स के साथ भी ऐसा होता है. गलत जगह रुक जाता है. आज उसको बेहतर बनाएँगे... चार तरीकों से!",
+   "caption": "K-Means ke saath bhi aisa hota hai. Galat jagah ruk jaata hai. Aaj usko behtar banayenge... 4 tareekon se!",
+   "clear": true,
+   "add": [
+    {
+     "text": "K-Means ko behtar banao",
+     "color": "green",
+     "at": "Aaj usko"
+    },
+    {
+     "text": "4 tareeke",
+     "color": "white",
+     "at": "4 tareekon"
+    }
+   ],
+   "hop": "4 tareekon"
+  },
+  {
+   "say": "देखो, यहाँ पाँच साफ़ झुंड हैं. तो हर झुंड को अपना एक सेंटर मिलना चाहिए.",
+   "caption": "Dekho, yahan 5 saaf jhund hain. Toh har jhund ko apna ek centre milna chahiye.",
+   "clear": true,
+   "film": "kmeans-behtar/atka#0",
+   "add": [
+    {
+     "text": "5 jhund, K = 5",
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "say": "सेंटर कहीं भी रख दिए. अरे! एक झुंड में दो सेंटर आ गए, और एक झुंड खाली रह गया.",
+   "caption": "Centre kahin bhi rakh diye. Arre! Ek jhund mein 2 centre aa gaye, aur ek jhund khaali reh gaya.",
+   "film": "kmeans-behtar/atka#1",
+   "film_at": "Ek jhund",
+   "mood": "surprised"
+  },
+  {
+   "say": "के मीन्स चला, और रुक गया. पर देखो, एक सेंटर दो झुंड के बीच अटका है! इनर्शिया, यानी बिखराव... छह सौ उनतालीस.",
+   "caption": "K-Means chala, aur ruk gaya. Par dekho, ek centre 2 jhund ke beech atka hai! Inertia, yaani bikhraav... 639.",
+   "film": "kmeans-behtar/atka#3",
+   "film_hide": [
+    "i"
+   ],
+   "look": true,
+   "extend": [
+    {
+     "line": 0,
+     "text": "inertia 639",
+     "color": "pink",
+     "at": "639"
+    }
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब दोबारा शुरू करो. इस बार सेंटर दूर दूर रखो, हर झुंड में एक.",
+   "caption": "Ab dobara shuru karo. Is baar centre door-door rakho, har jhund mein ek.",
+   "clear": true,
+   "film": "kmeans-behtar/atka#4",
+   "film_at": "Is baar",
+   "add": [
+    {
+     "text": "Door-door shuruaat",
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "say": "वही डेटा, वही के. और इनर्शिया सिर्फ़... चौरानवे! फर्क बस शुरुआत का था.",
+   "caption": "Wahi data, wahi K. Aur inertia sirf... 94! Farq bas shuruaat ka tha.",
+   "film": "kmeans-behtar/atka#5",
+   "film_hide": [
+    "i"
+   ],
+   "extend": [
+    {
+     "line": 0,
+     "text": "inertia 94",
+     "color": "green",
+     "at": "94"
+    }
+   ],
+   "mood": "proud"
+  },
+  {
+   "say": "ये दूर दूर रखने का तरीका है, के मीन्स प्लस प्लस. छह उम्र लो. पहला सेंटर बीस पर है. अब दूसरा कहाँ?",
+   "caption": "Yeh door-door rakhne ka tareeka hai, K-Means++. 6 umar lo. Pehla centre 20 par hai. Ab doosra kahan?",
+   "clear": true,
+   "chapter": "K-Means++ kaise chunta hai",
+   "film": "kmeans-behtar/plus-plus#0",
+   "film_at": "6 umar",
+   "add": [
+    {
+     "text": "1. K-Means++",
+     "color": "yellow",
+     "at": "K-Means++"
+    }
+   ]
+  },
+  {
+   "say": "पहले सेंटर से हर उम्र की दूरी नापो. पच्चीस तो बस पाँच दूर है. और सत्तर... पूरे पचास दूर!",
+   "caption": "Pehle centre se har umar ki doori naapo. 25 toh bas 5 door hai. Aur 70... poore 50 door!",
+   "film": "kmeans-behtar/plus-plus#1"
+  },
+  {
+   "say": "अब दूरी का स्क्वेयर करो. जितना बड़ा स्क्वेयर, चुने जाने का उतना ज़्यादा चांस. सत्तर का चांस... चालीस परसेंट!",
+   "caption": "Ab doori ka square karo. Jitna bada square, chune jaane ka utna zyada chance. 70 ka chance... 40%!",
+   "film": "kmeans-behtar/plus-plus#2",
+   "film_at": "Jitna bada",
+   "film_hide": [
+    "v1"
+   ],
+   "look": true
+  },
+  {
+   "say": "तीनों दूर वाले मिलाकर... अट्ठानवे परसेंट! यानी दूसरा सेंटर लगभग पक्का दूसरे झुंड में गिरेगा.",
+   "caption": "Teenon door wale milakar... 98%! Yaani doosra centre lagbhag pakka doosre jhund mein girega.",
+   "film": "kmeans-behtar/plus-plus#3",
+   "film_hide": [
+    "v1"
+   ]
+  },
+  {
+   "say": "तो सीधा सबसे दूर वाला क्यों नहीं लेते? क्योंकि वो अक्सर आउटलायर होता है. चांस से चुनो, तो झुंड वालों को भी मौका मिलता है.",
+   "caption": "Toh seedha sabse door wala kyun nahi lete? Kyunki woh aksar outlier hota hai. Chance se chuno, toh jhund walon ko bhi mauka milta hai.",
+   "film": "kmeans-behtar/plus-plus#4",
+   "film_at": "Chance se",
+   "film_hide": [
+    "v1"
+   ]
+  },
+  {
+   "say": "दूसरा तरीका... कई बार खेलो! हर बार नई शुरुआत करो, और सबसे कम इनर्शिया वाला जवाब रख लो.",
+   "caption": "Doosra tareeka... kai baar khelo! Har baar nayi shuruaat karo, aur sabse kam inertia wala jawab rakh lo.",
+   "clear": true,
+   "chapter": "Kai baar, scaling, MiniBatch",
+   "add": [
+    {
+     "text": "2. Kai baar chalao",
+     "color": "yellow",
+     "at": "kai baar"
+    },
+    {
+     "text": "sabse kam inertia rakho",
+     "color": "white",
+     "at": "sabse kam"
+    }
+   ]
+  },
+  {
+   "say": "मान लो, छह में से एक कोशिश खराब जाती है. तो दो बार चलाने पर, दोनों खराब होने का चांस... थर्टी सिक्स में बस एक!",
+   "caption": "Maan lo, 6 mein se 1 koshish kharab jaati hai. Toh 2 baar chalane par, dono kharab hone ka chance... 36 mein bas 1!",
+   "add": [
+    {
+     "text": "1/6 × 1/6 = 1/36",
+     "color": "green",
+     "at": "36 mein"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "तीसरा तरीका, स्केलिंग. ये दस घर हैं. साइज़ के नंबर इतने बड़े हैं, कि कमरों का फर्क दिखता ही नहीं.",
+   "caption": "Teesra tareeka, scaling. Yeh 10 ghar hain. Size ke number itne bade hain, ki kamron ka farq dikhta hi nahi.",
+   "clear": true,
+   "film": "kmeans-behtar/scaling#0",
+   "film_at": "Yeh 10",
+   "film_hide": [
+    "ab",
+    "ac"
+   ],
+   "add": [
+    {
+     "text": "3. Scaling",
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "say": "ए में एक कमरा है, सी में छह. फिर भी सी ही ए के ज़्यादा पास लग रहा है! गड़बड़ है ना?",
+   "caption": "A mein 1 kamra hai, C mein 6. Phir bhi C hi A ke zyada paas lag raha hai! Gadbad hai na?",
+   "film": "kmeans-behtar/scaling#1",
+   "film_at": "Phir bhi",
+   "mood": "confused"
+  },
+  {
+   "say": "स्केलिंग के बाद दोनों कॉलम को बराबर मौका मिला. अब बी पास है, और सी दूर. यही सही है!",
+   "caption": "Scaling ke baad dono column ko barabar mauka mila. Ab B paas hai, aur C door. Yahi sahi hai!",
+   "film": "kmeans-behtar/scaling#3",
+   "doodle": {
+    "kind": "tick",
+    "at": "Yahi sahi",
+    "where": [
+     1090,
+     190
+    ],
+    "size": 75
+   },
+   "mood": "homeHappy"
+  },
+  {
+   "say": "चौथा तरीका, मिनी बैच. लाखों लाइन का डेटा हो, तो हर कदम पर थोड़ी सी लाइनें ही उठाओ. तेज़ चलेगा, और जवाब अक्सर लगभग वही आता है.",
+   "caption": "Chautha tareeka, MiniBatch. Lakhon line ka data ho, toh har kadam par thodi si lines hi uthao. Tez chalega, aur jawab aksar lagbhag wahi aata hai.",
+   "clear": true,
+   "add": [
+    {
+     "text": "4. MiniBatch",
+     "color": "yellow"
+    },
+    {
+     "text": "bada data, chhote tukde",
+     "color": "white",
+     "at": "thodi si"
+    }
+   ],
+   "doodle": {
+    "kind": "clock",
+    "at": "Tez",
+    "where": [
+     1060,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "अब तुम्हारी बारी! वही डेटा, वही के. पहली बार इनर्शिया आया छह सौ उनतालीस, दूसरी बार चौरानवे. कौन सा जवाब रखोगे?",
+   "caption": "Ab tumhari baari! Wahi data, wahi K. Pehli baar inertia aaya 639, doosri baar 94. Kaunsa jawab rakhoge?",
+   "clear": true,
+   "chapter": "Tumhari baari",
+   "add": [
+    {
+     "text": "Pehli baar: 639",
+     "color": "white",
+     "at": "639"
+    },
+    {
+     "text": "Doosri baar: 94",
+     "color": "white",
+     "at": "94"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Kaunsa",
+    "where": "right"
+   },
+   "pause": 1.5,
+   "mood": "homeEager"
+  },
+  {
+   "say": "चौरानवे वाला! क्योंकि उसमें ग्रुप ज़्यादा कसे हुए हैं. वाह, शाबाश!",
+   "caption": "94 wala! Kyunki usmein group zyada kase hue hain. Waah, Shabaash!",
+   "extend": [
+    {
+     "line": 1,
+     "text": "yeh wala!",
+     "color": "green",
+     "at": "94 wala"
+    }
+   ]
+  },
+  {
+   "say": "पर रुको! के अलग हो, या स्केलिंग अलग हो, तो इनर्शिया को कंपेयर मत करना. वहाँ तो नाप ही बदल जाता है.",
+   "caption": "Par ruko! K alag ho, ya scaling alag ho, toh inertia ko compare mat karna. Wahan toh naap hi badal jaata hai.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Inertia tabhi milao jab:",
+     "color": "pink",
+     "at": "Par ruko"
+    },
+    {
+     "text": "data, K, scaling teenon same",
+     "color": "white",
+     "at": "toh inertia"
+    }
+   ],
+   "mood": "surprised"
+  },
+  {
+   "say": "और एक बात. झुंड चाँद जैसे हों, तो सौ शुरुआत भी मदद नहीं करेंगी. देखो, चाँद बीच से कट गए! वहाँ डीबी स्कैन लेना.",
+   "caption": "Aur ek baat. Jhund chaand jaise hon, toh 100 shuruaat bhi madad nahi karengi. Dekho, chaand beech se kat gaye! Wahan DBSCAN lena.",
+   "clear": true,
+   "film": "dbscan/do-chaand#1",
+   "film_at": "Dekho",
+   "add": [
+    {
+     "text": "Chaand par K-Means nahi",
+     "color": "pink",
+     "at": "Jhund chaand"
+    }
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब थोड़ी प्रैक्टिस! वीडियो रोककर सोचो.",
+   "caption": "Ab thodi practice! Video rokkar socho.",
+   "clear": true,
+   "chapter": "Practice",
+   "add": [
+    {
+     "text": "Doori 3 ya 10: kiska chance zyada?",
+     "color": "yellow"
+    },
+    {
+     "text": "Lakhon rows: kaunsa?",
+     "color": "yellow"
+    },
+    {
+     "text": "Size 1000, kamre 6: pehle kya?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Video",
+    "where": [
+     1085,
+     330
+    ],
+    "size": 70
+   },
+   "pause": 2,
+   "mood": "homeEager"
+  },
+  {
+   "say": "दस वाले का चांस ज़्यादा है. लाखों लाइन हों, तो मिनी बैच. और साइज़ के साथ कमरे हों... तो पहले स्केलिंग!",
+   "caption": "10 wale ka chance zyada hai. Lakhon line hon, toh MiniBatch. Aur size ke saath kamre hon... toh pehle scaling!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "10",
+     "color": "green",
+     "arrow": false,
+     "at": "10 wale"
+    },
+    {
+     "line": 1,
+     "text": "MiniBatch",
+     "color": "green",
+     "arrow": false,
+     "at": "MiniBatch"
+    },
+    {
+     "line": 2,
+     "text": "scaling",
+     "color": "green",
+     "arrow": false,
+     "at": "pehle scaling"
+    }
+   ]
+  },
+  {
+   "say": "कमाल कर दिया! अगले वीडियो में ग्रुप का पूरा पेड़ बनाएँगे, जिसमें के पहले से बताना ही नहीं पड़ता!",
+   "caption": "Kamaal kar diya! Agle video mein group ka poora ped banayenge, jismein K pehle se batana hi nahi padta!",
+   "clear": true,
+   "add": [
+    {
+     "text": "Agla: rishton ka ped",
+     "color": "yellow",
+     "at": "Agle video"
+    }
+   ],
+   "doodle": {
+    "kind": "star",
+    "at": "Kamaal",
+    "where": [
+     640,
+     370
+    ],
+    "size": 90
+   }
+  },
+  {
+   "say": "तब तक दूर दूर से शुरू करो... बाय बाय!",
+   "caption": "Tab tak door-door se shuru karo... bye bye!",
+   "clear": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "k means++ in hindi",
+  "title": "K-Means++ in Hindi: galat shuruaat ka ilaaj | n_init, Scaling, MiniBatch",
+  "description": "K-Means++ in Hindi (के-मीन्स प्लस प्लस): K-Means galat jagah kyun atakta hai, aur use behtar banane ke 4 tareeke: achhi shuruaat, kai koshish, scaling aur MiniBatch.\n\n#MachineLearning #KMeans #MLinHindi",
+  "tags": [
+   "k means++ in hindi",
+   "k means++ algorithm",
+   "k means++ initialization",
+   "mini batch k means",
+   "k means clustering",
+   "feature scaling",
+   "machine learning in hindi"
+  ]
+ }
+}

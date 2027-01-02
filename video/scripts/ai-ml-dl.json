@@ -1,0 +1,400 @@
+{
+ "title": "AI, ML aur Deep Learning",
+ "subtitle": "AI Engineer · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "2 * 0.5 + 1 * 0.4",
+   "answer": "1.4"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! फोन चेहरा देखकर खुल जाता है. मेल खुद स्पैम पकड़ लेता है. ये ए आई है, एम एल है, या डीप लर्निंग?",
+   "caption": "Namaste dosto! Phone chehra dekhkar khul jaata hai. Mail khud spam pakad leta hai. Yeh AI hai, ML hai, ya deep learning?",
+   "chapter": "Teen naam, ek kahani",
+   "mood": "homeEager",
+   "doodle": {
+    "kind": "question",
+    "where": [
+     640,
+     340
+    ],
+    "at": "Yeh AI",
+    "size": 95
+   },
+   "add": [
+    {
+     "text": "AI? ML? Deep Learning?",
+     "color": "yellow",
+     "at": "Yeh AI"
+    }
+   ]
+  },
+  {
+   "say": "इसे डब्बे के अंदर डब्बा समझो. सबसे बड़ा डब्बा, ए आई. मशीन ऐसा काम करे, जिसमें समझदारी लगती है.",
+   "caption": "Ise dabbe ke andar dabba samjho. Sabse bada dabba, AI. Machine aisa kaam kare, jismein samajhdaari lagti hai.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "AI: samajhdaari wala kaam",
+     "color": "yellow",
+     "at": "Sabse bada"
+    }
+   ]
+  },
+  {
+   "say": "उसके अंदर है एम एल, जो डेटा से सीखता है. और उसके भी अंदर डीप लर्निंग, जो कई परत वाले न्यूरल नेटवर्क से सीखती है.",
+   "caption": "Uske andar hai ML, jo data se seekhta hai. Aur uske bhi andar deep learning, jo kai parat wale neural network se seekhti hai.",
+   "hop": "Aur uske",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "   ML: data se seekhe",
+     "color": "blue",
+     "at": "Uske andar"
+    },
+    {
+     "text": "      Deep Learning: kai layers",
+     "color": "green",
+     "at": "Aur uske"
+    }
+   ]
+  },
+  {
+   "say": "तो हर एम एल, ए आई है. पर हर ए आई, एम एल नहीं! पुराना शतरंज वाला प्रोग्राम लिखे हुए नियम पर चलता था, खुद सीखा नहीं.",
+   "caption": "Toh har ML, AI hai. Par har AI, ML nahi! Purana chess program likhe hue niyam par chalta tha, khud seekha nahi.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Likhe niyam wala chess: AI, ML nahi",
+     "color": "orange",
+     "at": "Purana chess"
+    }
+   ]
+  },
+  {
+   "say": "अब असली फर्क. आम प्रोग्राम में नियम तुम लिखते हो. एम एल में तुम डेटा और सही जवाब देते हो, और नियम मशीन निकालती है!",
+   "caption": "Ab asli farak. Aam program mein niyam tum likhte ho. ML mein tum data aur sahi jawab dete ho, aur niyam machine nikaalti hai!",
+   "clear": true,
+   "doodle": {
+    "kind": "bulb",
+    "where": [
+     640,
+     400
+    ],
+    "at": "aur niyam",
+    "size": 80
+   },
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Program: niyam + data = jawab",
+     "color": "white",
+     "at": "Aam program"
+    },
+    {
+     "text": "ML: data + jawab = niyam",
+     "color": "green",
+     "at": "ML mein"
+    }
+   ]
+  },
+  {
+   "say": "चलो, करके देखते हैं. ये आठ मेल हैं. नंबर बताता है, उसमें कितने लिंक हैं. नीचे लिखा है, असली या स्पैम.",
+   "caption": "Chalo, karke dekhte hain. Yeh 8 mail hain. Number batata hai, usme kitne link hain. Neeche likha hai, asli ya spam.",
+   "chapter": "Machine ne had dhoondi",
+   "clear": true,
+   "film": "ai-ml-dl/had-dhoondo#0",
+   "film_at": "Yeh 8",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "पहले इंसान का अंदाज़ा. चार से ज़्यादा लिंक, तो स्पैम. अरे, दो स्पैम निकल गईं! आठ में से छह सही.",
+   "caption": "Pehle insaan ka andaza. 4 se zyada link, toh spam. Arre, 2 spam nikal gayi! 8 mein se 6 sahi.",
+   "film": "ai-ml-dl/had-dhoondo#1",
+   "mood": "confused",
+   "film_at": "4 se"
+  },
+  {
+   "say": "अब मशीन की बारी. वो एक एक हद आज़माती है. ज़ीरो से ज़्यादा रखा, तो सिर्फ पाँच सही.",
+   "caption": "Ab machine ki baari. Woh ek-ek had aazmati hai. 0 se zyada rakha, toh sirf 5 sahi.",
+   "film": "ai-ml-dl/had-dhoondo#2",
+   "film_at": "0 se",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "दो से ज़्यादा रखा... पूरे आठ सही! पर मशीन रुकी नहीं, वो आगे भी देखेगी.",
+   "caption": "2 se zyada rakha... poore 8 sahi! Par machine ruki nahi, woh aage bhi dekhegi.",
+   "film": "ai-ml-dl/had-dhoondo#4",
+   "look": true,
+   "film_at": "2 se",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "आगे गलतियाँ फिर बढ़ गईं. तो उसने सबसे ऊँचा वाला चुना. ये हद किसी ने लिखी नहीं, डेटा से निकली. यही सीखना है!",
+   "caption": "Aage galtiyan phir badh gayi. Toh usne sabse ooncha wala chuna. Yeh had kisi ne likhi nahi, data se nikli. Yahi seekhna hai!",
+   "film": "ai-ml-dl/had-dhoondo#6",
+   "hop": "Yahi",
+   "film_at": "Toh usne",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "एम एल तीन तरह से सीखता है. जवाब के साथ, सुपरवाइज़्ड. बिना जवाब, अनसुपरवाइज़्ड. और इनाम या सज़ा से, रीइन्फोर्समेंट.",
+   "caption": "ML 3 tarah se seekhta hai. Jawab ke saath, supervised. Bina jawab, unsupervised. Aur inaam ya saza se, reinforcement.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Supervised: jawab ke saath",
+     "color": "blue",
+     "at": "Jawab ke"
+    },
+    {
+     "text": "Unsupervised: bina jawab",
+     "color": "orange",
+     "at": "Bina jawab"
+    },
+    {
+     "text": "Reinforcement: inaam ya saza",
+     "color": "green",
+     "at": "Aur inaam"
+    }
+   ]
+  },
+  {
+   "say": "अब डीप लर्निंग के अंदर झाँको. ये है एक न्यूरॉन. दो इनपुट आए, एक और दो. हर रास्ते पर एक वेट बैठा है. मोटा रास्ता, बड़ा वेट.",
+   "caption": "Ab deep learning ke andar jhaanko. Yeh hai ek neuron. 2 input aaye, 1 aur 2. Har raaste par ek weight baitha hai. Mota raasta, bada weight.",
+   "chapter": "Ek neuron ke andar",
+   "clear": true,
+   "film": "ai-ml-dl/neuron#0",
+   "film_at": "Yeh hai",
+   "film_hide": [
+    "w0",
+    "w1"
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "हर इनपुट को वेट से गुणा करो, और जोड़ दो. बना... एक पॉइंट तीन.",
+   "caption": "Har input ko weight se guna karo, aur jod do. Bana... 1.3.",
+   "film": "ai-ml-dl/neuron#2",
+   "look": true,
+   "film_at": "aur jod",
+   "film_hide": [
+    "l0",
+    "l1"
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब बायस मिलाओ, हुआ एक पॉइंट एक. आखिर में रेलू. ज़ीरो से ऊपर है, तो वैसे ही जाने दो!",
+   "caption": "Ab bias milao, hua 1.1. Aakhir mein ReLU. 0 se upar hai, toh waise hi jaane do!",
+   "film": "ai-ml-dl/neuron#4",
+   "film_at": "Ab bias",
+   "film_hide": [
+    "l0",
+    "l1"
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "और जोड़ ज़ीरो से नीचे हो, तो रेलू भेजता है ज़ीरो. यानी न्यूरॉन चुप!",
+   "caption": "Aur jod 0 se neeche ho, toh ReLU bhejta hai 0. Yaani neuron chup!",
+   "film": "ai-ml-dl/neuron#5",
+   "film_at": "Aur jod",
+   "film_hide": [
+    "l0",
+    "l1"
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "ऐसे कई न्यूरॉन जोड़ो, तो नेटवर्क बना. देखो, ऊपर वाले न्यूरॉन में तीन लकीरें आईं. तीन वेट और एक बायस, चार नंबर.",
+   "caption": "Aise kai neuron jodo, toh network bana. Dekho, upar wale neuron mein 3 lakeerein aayi. 3 weights aur 1 bias, 4 numbers.",
+   "chapter": "26 numbers",
+   "clear": true,
+   "film": "ai-ml-dl/26-numbers#1",
+   "film_at": "Aise kai",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "पूरे नेटवर्क में ऐसे कुल... छब्बीस नंबर! ट्रेनिंग में बस यही बदलते हैं. असली नेटवर्क में ये लाखों होते हैं, या उससे भी कहीं ज़्यादा.",
+   "caption": "Poore network mein aise kul... 26 numbers! Training mein bas yahi badalte hain. Asli network mein yeh lakhon hote hain, ya usse bhi kahin zyada.",
+   "film": "ai-ml-dl/26-numbers#3",
+   "look": true,
+   "film_at": "Poore network",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब तुम्हारी बारी! तुम्हारे पास पाँच सौ लाइन की छोटी सी टेबल है. आम एम एल लोगे, या डीप लर्निंग?",
+   "caption": "Ab tumhari baari! Tumhare paas 500 line ki chhoti si table hai. Aam ML loge, ya deep learning?",
+   "chapter": "Tumhari baari",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 1.5,
+   "doodle": {
+    "kind": "dots",
+    "where": [
+     640,
+     370
+    ],
+    "at": "Aam ML",
+    "size": 85
+   },
+   "add": [
+    {
+     "text": "500 rows ki table",
+     "color": "yellow",
+     "at": "500 line"
+    },
+    {
+     "text": "Aam ML ya Deep Learning?",
+     "color": "white",
+     "at": "Aam ML"
+    }
+   ]
+  },
+  {
+   "say": "आम एम एल! शाबाश! छोटी टेबल पर वो अक्सर उतना ही अच्छा चलता है, और समझाना भी आसान है.",
+   "caption": "Aam ML! Shabaash! Chhoti table par woh aksar utna hi achha chalta hai, aur samjhana bhi aasaan hai.",
+   "good": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Aam ML: kam data, aasaan",
+     "color": "green",
+     "at": "Aam ML"
+    }
+   ]
+  },
+  {
+   "say": "यही आम गलती है. लोग सोचते हैं, डीप लर्निंग हर जगह बेहतर है. नहीं! कम डेटा पर बड़ा नेटवर्क रट सकता है.",
+   "caption": "Yahi aam galti hai. Log sochte hain, deep learning har jagah behtar hai. Nahi! Kam data par bada network rat sakta hai.",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "Deep Learning har jagah? Nahi!",
+     "color": "pink",
+     "at": "Nahi!"
+    }
+   ]
+  },
+  {
+   "say": "फोटो, आवाज़, या टेक्स्ट हो, और डेटा बहुत हो, तब डीप लर्निंग लो. नहीं तो पहले छोटा मॉडल बनाओ.",
+   "caption": "Photo, aawaaz, ya text ho, aur data bahut ho, tab deep learning lo. Nahi toh pehle chhota model banao.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Photo, aawaaz, text: Deep Learning",
+     "color": "green",
+     "at": "Photo"
+    },
+    {
+     "text": "Table: pehle chhota model",
+     "color": "blue",
+     "at": "Nahi toh"
+    }
+   ]
+  },
+  {
+   "say": "अब प्रैक्टिस! वीडियो रोको, और दोनों सोचो.",
+   "caption": "Ab practice! Video roko, aur dono socho.",
+   "chapter": "Practice",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 2,
+   "doodle": {
+    "kind": "dots",
+    "where": [
+     640,
+     370
+    ],
+    "at": "Video roko",
+    "size": 85
+   },
+   "add": [
+    {
+     "text": "Niyam insaan ne likhe: ML hai?",
+     "color": "yellow"
+    },
+    {
+     "text": "2 × 0.5 + 1 × 0.4 =",
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "say": "नहीं, वो ए आई हो सकता है, पर एम एल नहीं. और दूसरा... एक पॉइंट चार!",
+   "caption": "Nahi, woh AI ho sakta hai, par ML nahi. Aur doosra... 1.4!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "Nahi",
+     "color": "green",
+     "arrow": false,
+     "at": "Nahi, woh"
+    },
+    {
+     "line": 1,
+     "text": "1.4",
+     "color": "green",
+     "arrow": false,
+     "at": "1.4"
+    }
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "वाह, नींव पक्की हो गई! अब वो ए आई, जिससे सब बात करते हैं. अगला वीडियो, एल एल एम!",
+   "caption": "Waah, neev pakki ho gayi! Ab woh AI, jisse sab baat karte hain. Agla video, LLM!",
+   "clear": true,
+   "mood": "homeEager",
+   "doodle": {
+    "kind": "stars",
+    "where": [
+     640,
+     340
+    ],
+    "at": "Waah",
+    "size": 90
+   },
+   "add": [
+    {
+     "text": "Agla: Generative AI aur LLM",
+     "color": "yellow",
+     "at": "Agla video"
+    }
+   ]
+  },
+  {
+   "say": "तब तक अपने आसपास ए आई ढूँढो... बाय बाय!",
+   "caption": "Tab tak apne aas-paas AI dhoondo... bye bye!",
+   "hop": true,
+   "clear": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "mood": "homeHappy"
+  }
+ ],
+ "youtube": {
+  "search": "ai vs ml vs deep learning",
+  "title": "AI vs ML vs Deep Learning in Hindi: teeno ka farak ek example se | AI Engineer",
+  "description": "AI vs ML vs deep learning Hindi mein (एआई, एमएल और डीप लर्निंग): 8 mail se dekho machine niyam khud kaise dhoondti hai, aur ek neuron ke andar kya hota hai.\n\n#AI #MachineLearning #DeepLearning",
+  "tags": [
+   "ai vs ml vs deep learning",
+   "ai vs ml vs dl",
+   "ai ml deep learning in hindi",
+   "difference between ai and ml",
+   "machine learning in hindi",
+   "neural network in hindi",
+   "what is ai in hindi"
+  ]
+ }
+}

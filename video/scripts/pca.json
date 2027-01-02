@@ -1,0 +1,381 @@
+{
+ "title": "PCA: sahi kone se photo",
+ "subtitle": "Unsupervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "4.5 / 5 * 100",
+   "answer": "90"
+  },
+  {
+   "calc": "8 / (8 + 2) * 100",
+   "answer": "80"
+  },
+  {
+   "calc": "3 / 4 * 100",
+   "answer": "75"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! शादी में पूरे परिवार की फोटो लेनी है. किस कोने से लोगे, कि सब साफ़ साफ़ दिखें?",
+   "caption": "Namaste dosto! Shaadi mein poore parivaar ki photo leni hai. Kis kone se loge, ki sab saaf-saaf dikhein?",
+   "chapter": "Sahi kone se photo",
+   "add": [
+    {
+     "text": "Photo kis kone se?",
+     "color": "yellow",
+     "at": "Kis kone"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "ki sab",
+    "where": "right"
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "सामने से ना! साइड से लोगे, तो सब एक के पीछे एक छुप जाएँगे. पीसीए भी डेटा के लिए, सबसे अच्छा कोना ढूँढता है.",
+   "caption": "Saamne se na! Side se loge, toh sab ek ke peeche ek chhup jaayenge. PCA bhi data ke liye, sabse achha kona dhoondta hai.",
+   "add": [
+    {
+     "text": "PCA: data ka sabse achha kona",
+     "color": "green",
+     "at": "PCA bhi"
+    }
+   ]
+  },
+  {
+   "say": "पर इसकी ज़रूरत क्यों? दो कॉलम का ग्राफ बना सकते हो. सौ कॉलम का? नहीं! और मॉडल का काम भी भारी हो जाता है.",
+   "caption": "Par iski zaroorat kyun? 2 column ka graph bana sakte ho. 100 column ka? Nahi! Aur model ka kaam bhi bhaari ho jaata hai.",
+   "clear": true,
+   "add": [
+    {
+     "text": "2 column: graph banta hai",
+     "color": "white",
+     "at": "2 column"
+    },
+    {
+     "text": "100 column: nahi banta",
+     "color": "pink",
+     "at": "100 column"
+    }
+   ]
+  },
+  {
+   "say": "और कई कॉलम तो लगभग एक ही बात बोलते हैं. जैसे मैथ्स, फिज़िक्स और केमिस्ट्री के मार्क्स, साथ साथ बढ़ें. तो उन्हें मिला दें?",
+   "caption": "Aur kai column toh lagbhag ek hi baat bolte hain. Jaise maths, physics aur chemistry ke marks, saath-saath badhein. Toh unhe mila dein?",
+   "add": [
+    {
+     "text": "3 milte-julte column = 1 naya",
+     "color": "green",
+     "at": "Toh unhe"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Toh unhe",
+    "where": [
+     640,
+     420
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "ये पाँच पॉइंट हैं. हमें एक लाइन चाहिए. ऐसी, कि पॉइंट उस पर गिराएँ, तो भी उनका फर्क दिखता रहे.",
+   "caption": "Yeh 5 points hain. Humein ek line chahiye. Aisi, ki points us par giraayein, toh bhi unka farq dikhta rahe.",
+   "clear": true,
+   "chapter": "PC1 dhoondna",
+   "film": "pca/ghoomti-line#0",
+   "film_hide": [
+    "l"
+   ]
+  },
+  {
+   "say": "ये लाइन लो, और सबकी छाया इस पर गिराओ. अरे, छाया तो सब पास पास आ गईं! फैलाव बस ज़ीरो पॉइंट पाँच.",
+   "caption": "Yeh line lo, aur sabki chhaya is par giraao. Arre, chhaya toh sab paas-paas aa gayi! Phailaav bas 0.5.",
+   "film": "pca/ghoomti-line#1",
+   "mood": "confused"
+  },
+  {
+   "say": "लाइन को घुमाओ. छाया थोड़ी फैली. फैलाव हो गया, दो पॉइंट पाँच.",
+   "caption": "Line ko ghumao. Chhaya thodi phaili. Phailaav ho gaya, 2.5.",
+   "film": "pca/ghoomti-line#2",
+   "look": true,
+   "mood": "homeHappy"
+  },
+  {
+   "say": "थोड़ा और घुमाओ... वाह! यहाँ फैलाव सबसे ज़्यादा है, चार पॉइंट पाँच. यही है पीसी वन, यानी पहला कॉम्पोनेंट.",
+   "caption": "Thoda aur ghumao... waah! Yahan phailaav sabse zyada hai, 4.5. Yahi hai PC1, yaani pehla component.",
+   "film": "pca/ghoomti-line#3",
+   "mood": "proud"
+  },
+  {
+   "say": "पीसी टू इसके ठीक नब्बे डिग्री पर होता है. उसके हिस्से में बचा हुआ थोड़ा सा फैलाव आता है.",
+   "caption": "PC2 iske theek 90 degree par hota hai. Uske hisse mein bacha hua thoda sa phailaav aata hai.",
+   "film": "pca/ghoomti-line#4"
+  },
+  {
+   "say": "फैलाव इतना ज़रूरी क्यों है? सोचो, सब पॉइंट एक ही जगह गिर जाएँ, तो उन्हें अलग कैसे पहचानोगे? इसलिए, फैलाव ही जानकारी है.",
+   "caption": "Phailaav itna zaroori kyun hai? Socho, sab points ek hi jagah gir jaayein, toh unhe alag kaise pehchaanoge? Isliye, phailaav hi jaankari hai.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Phailaav = jaankari",
+     "color": "yellow",
+     "at": "phailaav hi"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Isliye",
+    "where": [
+     640,
+     370
+    ],
+    "size": 90
+   }
+  },
+  {
+   "say": "चलो, हिसाब करते हैं. हर पॉइंट के दो नंबर हैं. पूरे डेटा का बीच, यानी एवरेज, तीन और तीन पर है.",
+   "caption": "Chalo, hisaab karte hain. Har point ke 2 number hain. Poore data ka beech, yaani average, 3 aur 3 par hai.",
+   "clear": true,
+   "chapter": "Haath se PCA",
+   "film": "pca/giraana#0",
+   "film_at": "Har point"
+  },
+  {
+   "say": "पहला कदम, एवरेज घटाओ. पूरा डेटा खिसककर ज़ीरो के पास आ गया. शक्ल वही रही.",
+   "caption": "Pehla kadam, average ghatao. Poora data khisakkar 0 ke paas aa gaya. Shakal wahi rahi.",
+   "film": "pca/giraana#1",
+   "film_at": "Poora data"
+  },
+  {
+   "say": "दूसरा कदम, सबसे ज़्यादा फैलाव वाली दिशा निकालो. ये रही, पीसी वन!",
+   "caption": "Doosra kadam, sabse zyada phailaav wali disha nikaalo. Yeh rahi, PC1!",
+   "film": "pca/giraana#2",
+   "film_at": "Yeh rahi"
+  },
+  {
+   "say": "तीसरा कदम, हर पॉइंट को इस लाइन पर गिरा दो. गुलाबी लकीरें वो छोटा सा फर्क हैं, जो खो गया.",
+   "caption": "Teesra kadam, har point ko is line par gira do. Gulaabi lakeerein woh chhota sa farq hain, jo kho gaya.",
+   "film": "pca/giraana#3",
+   "film_at": "har point"
+  },
+  {
+   "say": "अब लाइन को सीधा कर दो. देखो, हर पॉइंट का बस एक ही नंबर बचा! दो कॉलम से, एक कॉलम.",
+   "caption": "Ab line ko seedha kar do. Dekho, har point ka bas ek hi number bacha! 2 column se, 1 column.",
+   "film": "pca/giraana#4",
+   "hop": "Dekho"
+  },
+  {
+   "say": "कितनी जानकारी बची? पीसी वन का फैलाव चार पॉइंट पाँच था. कुल फैलाव पाँच. तो बच गई... नब्बे परसेंट!",
+   "caption": "Kitni jaankari bachi? PC1 ka phailaav 4.5 tha. Kul phailaav 5. Toh bach gayi... 90%!",
+   "clear": true,
+   "add": [
+    {
+     "text": "PC1 ka phailaav: 4.5",
+     "color": "white",
+     "at": "PC1 ka"
+    },
+    {
+     "text": "Kul phailaav: 5",
+     "color": "white",
+     "at": "Kul"
+    },
+    {
+     "text": "4.5 / 5 = 90%",
+     "color": "green",
+     "at": "Toh bach"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "अब तुम्हारी बारी! मान लो, पीसी वन का फैलाव आठ है, और पीसी टू का दो. सिर्फ़ पीसी वन रखा, तो कितनी जानकारी बचेगी?",
+   "caption": "Ab tumhari baari! Maan lo, PC1 ka phailaav 8 hai, aur PC2 ka 2. Sirf PC1 rakha, toh kitni jaankari bachegi?",
+   "clear": true,
+   "chapter": "Tumhari baari",
+   "add": [
+    {
+     "text": "PC1: 8",
+     "color": "white",
+     "at": "PC1 ka"
+    },
+    {
+     "text": "PC2: 2",
+     "color": "white",
+     "at": "PC2 ka"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "toh kitni",
+    "where": "right"
+   },
+   "pause": 1.5,
+   "mood": "homeEager"
+  },
+  {
+   "say": "कुल हुआ आठ और दो, दस. आठ भाग दस... अस्सी परसेंट! शाबाश!",
+   "caption": "Kul hua 8 aur 2, 10. 8 bhaag 10... 80%! Shabaash!",
+   "add": [
+    {
+     "text": "8 / 10 = 80%",
+     "color": "green",
+     "at": "8 bhaag"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "रुको! लोग सोचते हैं, पीसीए सबसे अच्छे कॉलम चुन लेता है. नहीं! वो सब कॉलम को मिलाकर नया बनाता है. तो नापने तो सब पड़ेंगे.",
+   "caption": "Ruko! Log sochte hain, PCA sabse achhe column chun leta hai. Nahi! Woh sab column ko milakar naya banata hai. Toh naapne toh sab padenge.",
+   "clear": true,
+   "chapter": "Galti aur scaling",
+   "add": [
+    {
+     "text": "PCA chunta nahi, milata hai",
+     "color": "pink",
+     "at": "Woh sab"
+    }
+   ],
+   "mood": "surprised"
+  },
+  {
+   "say": "और नाप अलग हो, तो पहले स्केलिंग करो! वज़न ग्राम में हो, ऊँचाई मीटर में, तो पीसी वन पूरा वज़न ही बन जाता है.",
+   "caption": "Aur naap alag ho, toh pehle scaling karo! Wazan gram mein ho, oonchai metre mein, toh PC1 poora wazan hi ban jaata hai.",
+   "add": [
+    {
+     "text": "Naap alag? Pehle scaling",
+     "color": "green",
+     "at": "toh pehle"
+    }
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "कॉलम आपस में जुड़े हों, या ग्राफ बनाना हो, तो पीसीए लो. पर बताना हो कि जवाब किस कॉलम से आया, तो मत लो.",
+   "caption": "Column aapas mein jude hon, ya graph banana ho, toh PCA lo. Par batana ho ki jawab kis column se aaya, toh mat lo.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Lo: jude hue column, graph",
+     "color": "green",
+     "at": "Column aapas"
+    },
+    {
+     "text": "Mat lo: jab wajah batani ho",
+     "color": "pink",
+     "at": "Par batana"
+    }
+   ]
+  },
+  {
+   "say": "प्रैक्टिस टाइम! वीडियो रोको, और तीनों सोचो.",
+   "caption": "Practice time! Video roko, aur teenon socho.",
+   "clear": true,
+   "add": [
+    {
+     "text": "PC2, PC1 se kitne degree par?",
+     "color": "yellow"
+    },
+    {
+     "text": "PC1 = 3, kul 4. Kitna bacha?",
+     "color": "yellow"
+    },
+    {
+     "text": "Average ghatana: kab?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Video",
+    "where": [
+     1090,
+     190
+    ],
+    "size": 65
+   },
+   "pause": 2,
+   "mood": "homeEager"
+  },
+  {
+   "say": "पीसी टू नब्बे डिग्री पर. तीन भाग चार... पचहत्तर परसेंट. और एवरेज घटाना, सबसे पहला कदम!",
+   "caption": "PC2 90 degree par. 3 bhaag 4... 75%. Aur average ghatana, sabse pehla kadam!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "90",
+     "color": "green",
+     "arrow": false,
+     "at": "90 degree"
+    },
+    {
+     "line": 1,
+     "text": "75%",
+     "color": "green",
+     "arrow": false,
+     "at": "75%"
+    },
+    {
+     "line": 2,
+     "text": "sabse pehle",
+     "color": "green",
+     "arrow": false,
+     "at": "pehla"
+    }
+   ]
+  },
+  {
+   "say": "बहुत खूब! पर कितने कॉम्पोनेंट रखें? एक, दो, या दस? ये देखेंगे अगले वीडियो में.",
+   "caption": "Bahut khoob! Par kitne component rakhein? 1, 2, ya 10? Yeh dekhenge agle video mein.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Kitne component rakhein?",
+     "color": "yellow",
+     "at": "Par kitne"
+    }
+   ],
+   "doodle": {
+    "kind": "stars",
+    "at": "Bahut",
+    "where": [
+     640,
+     370
+    ],
+    "size": 90
+   }
+  },
+  {
+   "say": "तब तक, सही कोने से फोटो लेना... बाय बाय!",
+   "caption": "Tab tak, sahi kone se photo lena... bye bye!",
+   "clear": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "pca in hindi",
+  "title": "PCA in Hindi: 5 points se haath se samjho | Principal Component Analysis",
+  "description": "PCA in Hindi (पीसीए), yaani principal component analysis: PC1 kaise milta hai, points ko line par kaise giraate hain, aur kitni jaankari bachti hai.\n\n#MachineLearning #PCA #MLinHindi",
+  "tags": [
+   "pca in hindi",
+   "principal component analysis in hindi",
+   "principal component analysis",
+   "pca in machine learning",
+   "dimensionality reduction",
+   "pca step by step",
+   "machine learning in hindi"
+  ]
+ }
+}

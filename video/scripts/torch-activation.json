@@ -1,0 +1,406 @@
+{
+ "title": "Activation functions",
+ "subtitle": "PyTorch aur Deep Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "3 * (2 * 1 + 1) - 2",
+   "answer": "7"
+  },
+  {
+   "calc": "6 * 1 + 1",
+   "answer": "7"
+  },
+  {
+   "calc": "0.25 * 0.25",
+   "answer": "0.0625"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! एक सीधी स्केल लो, और उससे सड़क का मोड़ बनाओ. बनेगा?",
+   "caption": "Namaste dosto! Ek seedhi scale lo, aur usse sadak ka mod banao. Banega?",
+   "chapter": "Seedhi scale, tedhi sadak",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Seedhi scale se tedha mod?",
+     "color": "yellow",
+     "at": "Ek seedhi"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Banega",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "नहीं ना! न्यूरल नेटवर्क भी सिर्फ गुणा और जोड़ से सीधी लाइन ही बनाता है. मोड़ लाता है... एक्टिवेशन फंक्शन!",
+   "caption": "Nahi na! Neural network bhi sirf guna aur jod se seedhi line hi banata hai. Mod laata hai... activation function!",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Activation = line mein mod",
+     "color": "green",
+     "at": "Mod laata"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Mod laata",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   },
+   "hop": "activation function"
+  },
+  {
+   "say": "देखो, ये एक लीनियर लेयर है. एक्स को दो से गुणा किया, एक जोड़ा. बनी एक सीधी लाइन.",
+   "caption": "Dekho, yeh ek Linear layer hai. x ko 2 se guna kiya, 1 joda. Bani ek seedhi line.",
+   "clear": true,
+   "chapter": "Activation ke bina",
+   "mood": "homeHappy",
+   "film": "torch-activation/mod-jodo#0",
+   "film_at": "yeh ek"
+  },
+  {
+   "say": "उसके ऊपर दूसरी लेयर लगाई. ढलान तो बदल गई... पर लाइन फिर भी सीधी ही रही!",
+   "caption": "Uske upar doosri layer lagayi. Dhalaan toh badal gayi... par line phir bhi seedhi hi rahi!",
+   "mood": "confused",
+   "film": "torch-activation/mod-jodo#1",
+   "film_at": "doosri layer"
+  },
+  {
+   "say": "एक नंबर डालकर देखो. एक्स एक हो, तो दो लेयर्स से आया सात. और अकेली एक लेयर से भी... सात!",
+   "caption": "Ek number daalkar dekho. x = 1 ho, toh 2 layers se aaya 7. Aur akeli ek layer se bhi... 7!",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "x = 1",
+     "color": "yellow",
+     "at": "x = 1"
+    },
+    {
+     "text": "2 layers: 3 × (2 × 1 + 1) − 2 = 7",
+     "color": "blue",
+     "at": "toh 2 layers"
+    },
+    {
+     "text": "1 layer: 6 × 1 + 1 = 7",
+     "color": "green",
+     "at": "Aur akeli"
+    }
+   ]
+  },
+  {
+   "say": "यानी सौ लेयर्स भी एक ही लाइन रहेंगी. और सीखना है ये टेढ़ा पैटर्न! सीधी लाइन इससे ज़्यादा पास नहीं आ सकती.",
+   "caption": "Yaani 100 layers bhi ek hi line rahengi. Aur seekhna hai yeh tedha pattern! Seedhi line isse zyada paas nahi aa sakti.",
+   "clear": true,
+   "mood": "homeHappy",
+   "film": "torch-activation/mod-jodo#2",
+   "film_at": "Aur seekhna"
+  },
+  {
+   "say": "अब बीच में एक रेलू न्यूरॉन लगाओ. वो देखो... लाइन में एक मोड़ आ गया!",
+   "caption": "Ab beech mein ek ReLU neuron lagao. Woh dekho... line mein ek mod aa gaya!",
+   "mood": "homeHappy",
+   "film": "torch-activation/mod-jodo#3",
+   "film_at": "Woh dekho",
+   "look": true
+  },
+  {
+   "say": "न्यूरॉन बढ़ाओ, तो मोड़ बढ़ेंगे. आठ न्यूरॉन, आठ मोड़. और लाइन पैटर्न पर लगभग बैठ गई!",
+   "caption": "Neuron badhao, toh mod badhenge. 8 neuron, 8 mod. Aur line pattern par lagbhag baith gayi!",
+   "mood": "homeHappy",
+   "film": "torch-activation/mod-jodo#5",
+   "film_at": "8 neuron",
+   "hop": "lagbhag"
+  },
+  {
+   "say": "अब पुराना वाला, सिग्मॉइड. ये हर नंबर को ज़ीरो और एक के बीच ले आता है. नारंगी लकीर उसकी ढलान है.",
+   "caption": "Ab purana wala, sigmoid. Yeh har number ko 0 aur 1 ke beech le aata hai. Orange lakeer uski dhalaan hai.",
+   "clear": true,
+   "chapter": "Sigmoid, tanh aur ReLU",
+   "mood": "homeHappy",
+   "film": "torch-activation/dhalaan#0",
+   "film_at": "Yeh har"
+  },
+  {
+   "say": "अब पाँच पर जाओ. ग्राफ सपाट हो गया, ढलान लगभग ज़ीरो! ढलान नहीं, तो सीखना भी नहीं.",
+   "caption": "Ab 5 par jaao. Graph flat ho gaya, dhalaan lagbhag 0! Dhalaan nahi, toh seekhna bhi nahi.",
+   "mood": "confused",
+   "film": "torch-activation/dhalaan#1",
+   "film_at": "Graph flat"
+  },
+  {
+   "say": "टैन एच भी ऐसा ही है, बस माइनस एक से एक तक जाता है. किनारों पर वो भी सपाट हो जाता है.",
+   "caption": "tanh bhi aisa hi hai, bas -1 se 1 tak jaata hai. Kinaron par woh bhi flat ho jaata hai.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "sigmoid: 0 se 1",
+     "color": "blue",
+     "at": "aisa hi"
+    },
+    {
+     "text": "tanh: −1 se 1",
+     "color": "orange",
+     "at": "bas -1"
+    },
+    {
+     "text": "Dono kinaron par flat",
+     "color": "pink",
+     "at": "Kinaron"
+    }
+   ]
+  },
+  {
+   "say": "और ये है रेलू! माइनस आए तो ज़ीरो, प्लस आए तो जैसा है वैसा. पाँच पर इसकी ढलान पूरी एक है.",
+   "caption": "Aur yeh hai ReLU! Minus aaye toh 0, plus aaye toh jaisa hai waisa. 5 par iski dhalaan poori 1 hai.",
+   "clear": true,
+   "mood": "homeHappy",
+   "film": "torch-activation/dhalaan#2",
+   "film_at": "yeh hai"
+  },
+  {
+   "say": "ढलान इतनी ज़रूरी क्यों है? क्योंकि गलती का इशारा पीछे चलता है, और हर लेयर की ढलान से गुणा होता है.",
+   "caption": "Dhalaan itni zaroori kyun hai? Kyunki galti ka ishaara peeche chalta hai, aur har layer ki dhalaan se guna hota hai.",
+   "clear": true,
+   "chapter": "Vanishing gradient",
+   "mood": "homeHappy",
+   "film": "torch-activation/gradient-ghate#0",
+   "film_at": "Kyunki"
+  },
+  {
+   "say": "सिग्मॉइड की सबसे अच्छी ढलान भी ज़ीरो पॉइंट दो पाँच है. हर लेयर पर इशारा चार गुना घटता गया.",
+   "caption": "Sigmoid ki sabse achhi dhalaan bhi 0.25 hai. Har layer par ishaara 4 guna ghatta gaya.",
+   "mood": "homeHappy",
+   "film": "torch-activation/gradient-ghate#2",
+   "film_at": "Har layer",
+   "look": true
+  },
+  {
+   "say": "पहली लेयर तक पहुँचा बस ज़ीरो पॉइंट ज़ीरो ज़ीरो एक. वो बेचारी सीखेगी कैसे? इसे कहते हैं वैनिशिंग ग्रेडिएंट.",
+   "caption": "Pehli layer tak pahuncha bas 0.001. Woh bechari seekhegi kaise? Ise kehte hain vanishing gradient.",
+   "mood": "surprised",
+   "film": "torch-activation/gradient-ghate#3",
+   "film_at": "bas 0.001"
+  },
+  {
+   "say": "रेलू में प्लस वाली ढलान एक है, तो यहाँ कुछ नहीं घटा. असली नेटवर्क में वेट्स भी गुणा होते हैं, तो ये मदद है, जादू नहीं.",
+   "caption": "ReLU mein plus wali dhalaan 1 hai, toh yahan kuch nahi ghata. Asli network mein weights bhi guna hote hain, toh yeh madad hai, jaadu nahi.",
+   "mood": "homeHappy",
+   "film": "torch-activation/gradient-ghate#4",
+   "film_at": "toh yahan"
+  },
+  {
+   "say": "अब तुम्हारी बारी! रेलू में माइनस तीन डालो. फिर पाँच डालो. क्या-क्या निकलेगा?",
+   "caption": "Ab tumhari baari! ReLU mein -3 daalo. Phir 5 daalo. Kya-kya niklega?",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 1.5,
+   "add": [
+    {
+     "text": "ReLU(−3) =",
+     "color": "yellow",
+     "at": "ReLU mein"
+    },
+    {
+     "text": "ReLU(5) =",
+     "color": "yellow",
+     "at": "Phir 5"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Kya-kya",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "माइनस तीन का बना ज़ीरो. और पाँच का... पाँच ही! शाबाश, रेलू इतना ही आसान है.",
+   "caption": "-3 ka bana 0. Aur 5 ka... 5 hi! Shabaash, ReLU itna hi aasaan hai.",
+   "mood": "homeHappy",
+   "extend": [
+    {
+     "line": 0,
+     "text": "0",
+     "color": "green",
+     "arrow": false,
+     "at": "0. Aur"
+    },
+    {
+     "line": 1,
+     "text": "5",
+     "color": "green",
+     "arrow": false,
+     "at": "5 hi"
+    }
+   ]
+  },
+  {
+   "say": "पर रेलू की भी एक बीमारी है. हर इनपुट पर माइनस आए, तो ढलान ज़ीरो. वो न्यूरॉन हमेशा के लिए चुप हो सकता है.",
+   "caption": "Par ReLU ki bhi ek bimari hai. Har input par minus aaye, toh dhalaan 0. Woh neuron hamesha ke liye chup ho sakta hai.",
+   "clear": true,
+   "chapter": "ReLU ki bimari",
+   "mood": "surprised",
+   "film": "torch-activation/dhalaan#3",
+   "film_at": "Har input"
+  },
+  {
+   "say": "इलाज? लर्निंग रेट कम करो. या लीकी रेलू लगाओ. वो माइनस में भी ज़रा सी ढलान रखता है, तो न्यूरॉन वापस आ सकता है.",
+   "caption": "Ilaaj? Learning rate kam karo. Ya Leaky ReLU lagao. Woh minus mein bhi zara si dhalaan rakhta hai, toh neuron wapas aa sakta hai.",
+   "mood": "homeHappy",
+   "film": "torch-activation/dhalaan#4",
+   "film_at": "Ya Leaky"
+  },
+  {
+   "say": "तो कौन सा कहाँ? बीच की लेयर्स में रेलू से शुरू करो. जवाब हाँ या ना हो, तो आखिर में सिग्मॉइड.",
+   "caption": "Toh kaunsa kahan? Beech ki layers mein ReLU se shuru karo. Jawab haan ya naa ho, toh aakhir mein sigmoid.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Beech ki layers: ReLU",
+     "color": "green",
+     "at": "Beech ki"
+    },
+    {
+     "text": "Haan ya naa: sigmoid",
+     "color": "blue",
+     "at": "Jawab haan"
+    }
+   ]
+  },
+  {
+   "say": "कई में से एक चुनना हो, तो सॉफ्टमैक्स. और दाम जैसा नंबर बताना हो, तो आखिर में कुछ मत लगाओ.",
+   "caption": "Kai mein se ek chunna ho, toh softmax. Aur daam jaisa number batana ho, toh aakhir mein kuch mat lagao.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Kai mein se ek: softmax",
+     "color": "orange",
+     "at": "Kai mein"
+    },
+    {
+     "text": "Daam jaisa number: kuch nahi",
+     "color": "white",
+     "at": "Aur daam"
+    }
+   ]
+  },
+  {
+   "say": "अब प्रैक्टिस! तीन छोटे सवाल. वीडियो रोककर सोच लो.",
+   "caption": "Ab practice! 3 chhote sawaal. Video rokkar soch lo.",
+   "clear": true,
+   "chapter": "Practice",
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "ReLU(−7) =",
+     "color": "yellow"
+    },
+    {
+     "text": "0.25 × 0.25 =",
+     "color": "yellow"
+    },
+    {
+     "text": "Spam ya nahi: aakhir mein?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Video",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "पहला, ज़ीरो. दूसरा, लगभग ज़ीरो पॉइंट ज़ीरो छह. और स्पैम है या नहीं, उसके लिए... सिग्मॉइड!",
+   "caption": "Pehla, 0. Doosra, lagbhag 0.06. Aur spam hai ya nahi, uske liye... sigmoid!",
+   "mood": "homeHappy",
+   "extend": [
+    {
+     "line": 0,
+     "text": "0",
+     "color": "green",
+     "arrow": false,
+     "at": "0. Doosra"
+    },
+    {
+     "line": 1,
+     "text": "0.0625",
+     "color": "green",
+     "arrow": false,
+     "at": "lagbhag"
+    },
+    {
+     "line": 2,
+     "text": "sigmoid",
+     "color": "green",
+     "arrow": false,
+     "at": "sigmoid"
+    }
+   ],
+   "hop": "sigmoid"
+  },
+  {
+   "say": "बहुत बढ़िया! मॉडल ने जवाब तो दे दिया. पर कितना गलत दिया? वो नापता है लॉस. अगले वीडियो में!",
+   "caption": "Bahut badhiya! Model ne jawab toh de diya. Par kitna galat diya? Woh naapta hai loss. Agle video mein!",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: loss, kitna galat?",
+     "color": "yellow",
+     "at": "Woh naapta"
+    }
+   ]
+  },
+  {
+   "say": "मिलते हैं... बाय बाय!",
+   "caption": "Milte hain... bye bye!",
+   "clear": true,
+   "mood": "homeHappy",
+   "doodle": {
+    "kind": "star",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "activation function in neural network",
+  "title": "Activation Function in Neural Network, Hindi: ReLU, sigmoid, tanh",
+  "description": "Activation function in neural network, Hindi mein (एक्टिवेशन फंक्शन): iske bina network seedhi line kyun reh jaata hai, aur ReLU, sigmoid, softmax kahan lagte hain.\n\n#DeepLearning #ActivationFunction #MLinHindi",
+  "tags": [
+   "activation function in neural network",
+   "activation function in deep learning",
+   "activation function in hindi",
+   "relu activation function",
+   "sigmoid function in hindi",
+   "vanishing gradient problem",
+   "deep learning in hindi"
+  ]
+ }
+}

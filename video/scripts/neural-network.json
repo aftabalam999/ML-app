@@ -1,0 +1,409 @@
+{
+ "title": "Neural Network",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "4*0.8 + 1.5*(-0.6) - 1",
+   "answer": "1.3"
+  },
+  {
+   "calc": "3.2 - 0.9 - 1",
+   "answer": "1.3"
+  },
+  {
+   "calc": "2*8",
+   "answer": "16"
+  },
+  {
+   "calc": "2*3 + 1*4 - 5",
+   "answer": "5"
+  },
+  {
+   "calc": "3*4",
+   "answer": "12"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! फ़ोन तुम्हारा चेहरा देखता है, और खुल जाता है. कभी सोचा, वो तुम्हें पहचानता कैसे है?",
+   "caption": "Namaste dosto! Phone tumhara chehra dekhta hai, aur khul jaata hai. Kabhi socha, woh tumhe pehchaanta kaise hai?",
+   "chapter": "Phone ne kaise pehchaana?",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Phone ne kaise pehchaana?",
+     "color": "yellow",
+     "at": "Kabhi"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "woh tumhe",
+    "where": "right"
+   }
+  },
+  {
+   "say": "ऐसे काम अक्सर न्यूरल नेटवर्क करता है. उसमें छोटे छोटे कैलकुलेटर होते हैं, जो मिलकर सोचते हैं. हर एक है... एक न्यूरॉन!",
+   "caption": "Aise kaam aksar neural network karta hai. Usmein chhote chhote calculator hote hain, jo milkar sochte hain. Har ek hai... ek neuron!",
+   "hop": "ek neuron",
+   "add": [
+    {
+     "text": "Neuron: ek chhota calculator",
+     "color": "green",
+     "at": "Usmein"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "jo milkar",
+    "where": [
+     640,
+     370
+    ],
+    "size": 95
+   }
+  },
+  {
+   "say": "चलो, एक न्यूरॉन के अंदर चलते हैं. एक स्टूडेंट है. पढ़ाई चार घंटे, मोबाइल एक पॉइंट पाँच घंटे.",
+   "caption": "Chalo, ek neuron ke andar chalte hain. Ek student hai. Padhai 4 ghante, mobile 1.5 ghante.",
+   "chapter": "Ek neuron ke andar",
+   "clear": true,
+   "film": "neural-network/ek-neuron#0",
+   "film_at": "Ek student"
+  },
+  {
+   "say": "हर नंबर अपने वेट से गुणा होता है. पढ़ाई का वेट प्लस है, तो चांस बढ़ा. मोबाइल का वेट माइनस, तो चांस घटा.",
+   "caption": "Har number apne weight se guna hota hai. Padhai ka weight plus hai, toh chance badha. Mobile ka weight minus, toh chance ghata.",
+   "film": "neural-network/ek-neuron#1"
+  },
+  {
+   "say": "फिर सब जोड़ दो, और साथ में एक बायस भी. यहाँ बायस है माइनस एक. टोटल आया... एक पॉइंट तीन.",
+   "caption": "Phir sab jod do, aur saath mein ek bias bhi. Yahan bias hai −1. Total aaya... 1.3.",
+   "film": "neural-network/ek-neuron#2",
+   "film_at": "Yahan bias"
+  },
+  {
+   "say": "अब सिग्मॉइड इस टोटल को ज़ीरो और एक के बीच ले आता है. पास होने का चांस, लगभग सेवेंटी नाइन परसेंट!",
+   "caption": "Ab sigmoid is total ko 0 aur 1 ke beech le aata hai. Pass hone ka chance, lagbhag 79%!",
+   "look": true,
+   "film": "neural-network/ek-neuron#3",
+   "film_at": "Pass hone"
+  },
+  {
+   "say": "दूसरा स्टूडेंट. पढ़ाई एक घंटा, मोबाइल पाँच घंटे. वेट वही हैं, पर चांस... सिर्फ़ चार परसेंट! ओहो!",
+   "caption": "Doosra student. Padhai 1 ghanta, mobile 5 ghante. Weight wahi hain, par chance... sirf 4%! Oho!",
+   "mood": "surprised",
+   "film": "neural-network/ek-neuron#4",
+   "film_at": "Padhai 1"
+  },
+  {
+   "say": "तो न्यूरॉन बस इतना करता है. गुणा करो, जोड़ो, बायस मिलाओ... और आखिर में एक्टिवेशन से मोड़ दो.",
+   "caption": "Toh neuron bas itna karta hai. Guna karo, jodo, bias milao... aur aakhir mein activation se mod do.",
+   "clear": true,
+   "add": [
+    {
+     "text": "z = input × weight + bias",
+     "color": "yellow",
+     "at": "Guna"
+    },
+    {
+     "text": "3.2 − 0.9 − 1 = 1.3",
+     "color": "white",
+     "at": "bias milao"
+    },
+    {
+     "text": "jawab = activation(z)",
+     "color": "green",
+     "at": "aur aakhir"
+    }
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "पर अकेला न्यूरॉन हर काम नहीं कर सकता. ये चार कोने देखो. एक और ज़ीरो को, एक सीधी लाइन से अलग करना है.",
+   "caption": "Par akela neuron har kaam nahi kar sakta. Yeh 4 kone dekho. 1 aur 0 ko, ek seedhi line se alag karna hai.",
+   "chapter": "Hidden layer ka jaadu",
+   "clear": true,
+   "film": "neural-network/char-kone#0",
+   "film_at": "Yeh 4"
+  },
+  {
+   "say": "लाइन को जितना चाहो घुमा लो. चार में से ज़्यादा से ज़्यादा तीन सही. एक सीधी लाइन यहाँ हार गई!",
+   "caption": "Line ko jitna chaho ghuma lo. 4 mein se zyada se zyada 3 sahi. Ek seedhi line yahan haar gayi!",
+   "mood": "confused",
+   "film": "neural-network/char-kone#2",
+   "film_at": "4 mein"
+  },
+  {
+   "say": "तो बीच में दो न्यूरॉन लगाओ. ये है हिडन लेयर. ये दो नए नंबर बनाते हैं. और रेलू हर माइनस को ज़ीरो कर देता है.",
+   "caption": "Toh beech mein 2 neuron lagao. Yeh hai hidden layer. Yeh 2 naye number banate hain. Aur ReLU har minus ko 0 kar deta hai.",
+   "film": "neural-network/char-kone#3",
+   "film_at": "Yeh 2 naye",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब कोनों को नए नंबरों की जगह पर रखो. देखो! दोनों ज़ीरो साथ आ गए, और एक वाले दूर चले गए.",
+   "caption": "Ab konon ko naye numbers ki jagah par rakho. Dekho! Dono 0 saath aa gaye, aur 1 wale door chale gaye.",
+   "film": "neural-network/char-kone#4",
+   "film_at": "Dekho"
+  },
+  {
+   "say": "और अब? एक ही सीधी लाइन, चार में से चार सही! हिडन लेयर ने मुश्किल सवाल आसान कर दिया.",
+   "caption": "Aur ab? Ek hi seedhi line, 4 mein se 4 sahi! Hidden layer ne mushkil sawaal aasaan kar diya.",
+   "hop": "4 sahi",
+   "film": "neural-network/char-kone#5",
+   "film_at": "Ek hi"
+  },
+  {
+   "say": "पूरा नेटवर्क ऐसा दिखता है. इनपुट लेयर डेटा लाती है. हिडन लेयर पैटर्न पकड़ती है. आउटपुट लेयर जवाब देती है.",
+   "caption": "Poora network aisa dikhta hai. Input layer data laati hai. Hidden layer pattern pakadti hai. Output layer jawab deti hai.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Input: data laati hai",
+     "color": "blue",
+     "at": "Input"
+    },
+    {
+     "text": "Hidden: pattern pakadti hai",
+     "color": "orange",
+     "at": "Hidden"
+    },
+    {
+     "text": "Output: jawab deti hai",
+     "color": "green",
+     "at": "Output"
+    }
+   ]
+  },
+  {
+   "say": "पर सही वेट आते कहाँ से हैं? जवाब दो, गलती नापो, गलती पीछे भेजो, और हर वेट थोड़ा सुधारो. बार बार!",
+   "caption": "Par sahi weight aate kahan se hain? Jawab do, galti naapo, galti peeche bhejo, aur har weight thoda sudharo. Baar baar!",
+   "chapter": "Network seekhta kaise hai",
+   "clear": true,
+   "add": [
+    {
+     "text": "1. Jawab do",
+     "color": "white",
+     "at": "Jawab do"
+    },
+    {
+     "text": "2. Galti naapo: loss",
+     "color": "pink",
+     "at": "galti naapo"
+    },
+    {
+     "text": "3. Galti peeche bhejo: backprop",
+     "color": "yellow",
+     "at": "galti peeche"
+    },
+    {
+     "text": "4. Weight thoda sudharo",
+     "color": "green",
+     "at": "aur har"
+    }
+   ]
+  },
+  {
+   "say": "शुरू में वेट रैंडम हैं. तो नेटवर्क को हर जगह एक ही ग्रुप दिखता है. बेचारा!",
+   "caption": "Shuru mein weight random hain. Toh network ko har jagah ek hi group dikhta hai. Bechara!",
+   "clear": true,
+   "film": "neural-network/naksha-badla#0"
+  },
+  {
+   "say": "पूरा डेटा एक बार देखना, एक एपॉक है. चालीस एपॉक बाद देखो... छियानवे परसेंट सही!",
+   "caption": "Poora data ek baar dekhna, ek epoch hai. 40 epoch baad dekho... 96% sahi!",
+   "film": "neural-network/naksha-badla#2",
+   "film_at": "40 epoch"
+  },
+  {
+   "say": "एक हज़ार एपॉक बाद, चारों कोने साफ अलग! ये सीमा हमने नहीं बताई. नेटवर्क ने खुद सीखी.",
+   "caption": "1000 epoch baad, charon kone saaf alag! Yeh seema humne nahi batayi. Network ne khud seekhi.",
+   "hop": "Network ne",
+   "film": "neural-network/naksha-badla#4"
+  },
+  {
+   "say": "अब तुम्हारी बारी! इनपुट दो हैं, और हिडन न्यूरॉन आठ. हर इनपुट हर न्यूरॉन से जुड़ा है. तो बीच में कितने वेट?",
+   "caption": "Ab tumhari baari! Input 2 hain, aur hidden neuron 8. Har input har neuron se juda hai. Toh beech mein kitne weight?",
+   "chapter": "Tumhari baari",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 1.5,
+   "add": [
+    {
+     "text": "Input 2, hidden neuron 8",
+     "color": "yellow",
+     "at": "Input 2"
+    },
+    {
+     "text": "Kitne weight?",
+     "color": "white",
+     "at": "Toh beech"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Toh beech",
+    "where": [
+     1080,
+     190
+    ],
+    "size": 75
+   }
+  },
+  {
+   "say": "दो गुणा आठ... सोलह वेट! शाबाश! और हर न्यूरॉन का एक बायस अलग से.",
+   "caption": "2 guna 8... 16 weight! Shabaash! Aur har neuron ka ek bias alag se.",
+   "good": true,
+   "add": [
+    {
+     "text": "2 × 8 = 16",
+     "color": "green",
+     "at": "16 weight"
+    }
+   ]
+  },
+  {
+   "say": "रुको, ये गलती मत करना! बिना स्केलिंग के डेटा दे दिया, तो बड़े नंबर वाला कॉलम सब पर हावी हो जाता है.",
+   "caption": "Ruko, yeh galti mat karna! Bina scaling ke data de diya, toh bade number wala column sab par haavi ho jaata hai.",
+   "chapter": "Galti aur kab use karein",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "Bina scaling: 47% sahi",
+     "color": "pink",
+     "at": "Bina scaling"
+    },
+    {
+     "text": "Scaling ke saath: 96% sahi",
+     "color": "green",
+     "at": "toh bade"
+    }
+   ]
+  },
+  {
+   "say": "फोटो, आवाज़, और बहुत सारे डेटा में ये कमाल है. छोटी टेबल में रैंडम फॉरेस्ट अक्सर काफ़ी होता है.",
+   "caption": "Photo, aawaaz, aur bahut saare data mein yeh kamaal hai. Chhoti table mein random forest aksar kaafi hota hai.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Photo, aawaaz: neural network",
+     "color": "green",
+     "at": "Photo"
+    },
+    {
+     "text": "Chhoti table: random forest",
+     "color": "yellow",
+     "at": "Chhoti"
+    }
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "प्रैक्टिस का टाइम! वीडियो रोको, कॉपी उठाओ, और तीनों सवाल करो.",
+   "caption": "Practice ka time! Video roko, copy uthao, aur teeno sawaal karo.",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "2 × 3 + 1 × 4 − 5 =",
+     "color": "yellow"
+    },
+    {
+     "text": "Input 3, hidden 4. Weight =",
+     "color": "yellow"
+    },
+    {
+     "text": "ReLU(−2) =",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "aur teeno",
+    "where": [
+     1060,
+     190
+    ],
+    "size": 75
+   }
+  },
+  {
+   "say": "पहला, पाँच. दूसरा, बारह. और तीसरा, ज़ीरो! रेलू ने माइनस को हटा दिया.",
+   "caption": "Pehla, 5. Doosra, 12. Aur teesra, 0! ReLU ne minus ko hata diya.",
+   "extend": [
+    {
+     "line": 0,
+     "text": "5",
+     "color": "green",
+     "at": "5.",
+     "arrow": false
+    },
+    {
+     "line": 1,
+     "text": "12",
+     "color": "green",
+     "at": "12.",
+     "arrow": false
+    },
+    {
+     "line": 2,
+     "text": "0",
+     "color": "green",
+     "at": "0!",
+     "arrow": false
+    }
+   ]
+  },
+  {
+   "say": "वाह! पर कितने न्यूरॉन रखें, ये कौन बताए? अगले वीडियो में सीखेंगे, सही सेटिंग ढूँढना.",
+   "caption": "Waah! Par kitne neuron rakhein, yeh kaun bataye? Agle video mein seekhenge, sahi setting dhoondhna.",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: sahi setting dhoondhna",
+     "color": "yellow",
+     "at": "Agle"
+    }
+   ],
+   "doodle": {
+    "kind": "star",
+    "at": "Waah",
+    "where": [
+     1000,
+     300
+    ],
+    "size": 80
+   }
+  },
+  {
+   "say": "तब तक... बाय बाय!",
+   "caption": "Tab tak... bye bye!",
+   "clear": true,
+   "hop": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   }
+  }
+ ],
+ "youtube": {
+  "search": "neural network in hindi",
+  "title": "Neural Network in Hindi: ek neuron se hidden layer tak, haath ke hisaab se | Machine Learning",
+  "description": "Neural network in Hindi (न्यूरल नेटवर्क): ek neuron ke andar number kaise chalta hai, hidden layer kyun chahiye, aur network apne weights kaise seekhta hai.\n\n#MachineLearning #NeuralNetwork #MLinHindi",
+  "tags": [
+   "neural network in hindi",
+   "neural network",
+   "neural network kya hai",
+   "hidden layer",
+   "deep learning in hindi",
+   "machine learning in hindi"
+  ]
+ }
+}

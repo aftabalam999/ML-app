@@ -50,12 +50,19 @@ def upload():
     if gh("view", RELEASE).returncode:
         r = gh("create", RELEASE, "--title", "Lesson videos", "--latest=false", "--notes", "The videos of the lessons in ML Lab. The app downloads them from here, one at a time. The voice is made with AI.")
         assert r.returncode == 0, r.stderr
-    there = {a["name"] for a in json.loads(gh("view", RELEASE, "--json", "assets").stdout)["assets"]}
-    missing = [str(made(s)) for s in data["videos"] if f"{s}.mp4" not in there]
-    for i in range(0, len(missing), 8):
-        r = gh("upload", RELEASE, *missing[i:i + 8])
-        assert r.returncode == 0, r.stderr
-        print(f"uploaded {min(i + 8, len(missing))} of {len(missing)}", flush=True)
+    there = {a["name"] for a in json.loads(gh("view", RELEASE, "--json", "assets").stdout)["assets"] if a["state"] == "uploaded"}
+    missing = [s for s in data["videos"] if f"{s}.mp4" not in there]
+
+    def send(slug):
+        # GitHub drops an upload that stalls, and keeps an empty place for it: --clobber clears that.
+        for _ in range(6):
+            r = gh("upload", RELEASE, str(made(slug)), "--clobber")
+            if r.returncode == 0:
+                print(f"uploaded {slug}", flush=True)
+                return
+        raise SystemExit(f"{slug}: {r.stderr}")
+    with ThreadPoolExecutor(2) as pool:  # more at once stall each other on a slow line
+        list(pool.map(send, missing))
 
     def check(item):
         slug, v = item

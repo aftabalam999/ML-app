@@ -1,8 +1,8 @@
 {
-  "versionCode": 26,
-  "versionName": "0.26",
-  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v26/ML-Lab-0.26.apk",
-  "sha256": "aa8dc933b1c8aa9d98c97e85e78af5a936b8dc8f29e78a13064f9558a4d3ae8d",
-  "size": 3688894,
-  "notes": "Detail mein ab chalte hue chitra: Play dabao aur dekho ki K-Means, gradient descent, CNN ya attention kadam dar kadam kaise kaam karta hai. 66 lessons mein 167 chitra. Kuch galtiyan bhi theek ki hain."
+  "versionCode": 27,
+  "versionName": "0.27",
+  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v27/ML-Lab-0.27.apk",
+  "sha256": "59fb6da6e886f6616b02d870eeae5bc9cd72893815e82c6fcd83b4303c2c6f2c",
+  "size": 3725634,
+  "notes": "66 lessons mein ab Ella ki video hai: lesson ke Detail tab mein \"Ella se samjho\" kholein. Ek baar download karein, phir bina internet ke dekhein. Har video lagbhag 9 MB ki hai."
 }

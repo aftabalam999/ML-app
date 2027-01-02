@@ -1,8 +1,8 @@
 {
-  "versionCode": 25,
-  "versionName": "0.25",
-  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v25/ML-Lab-0.25.apk",
-  "sha256": "ccffed4f9ff22937c131f9a70f01052f2644d418f1f9998c4fb26cea24334eb1",
-  "size": 3468680,
-  "notes": "Ab har ML aur deep learning lesson mein Detail: poori baat step by step, hisaab aur interview sawaalon ke saath. Naya: pandas, Bharat ke asli data par projects, Khaali notebook, Mock interview, aur track poora karne par certificate."
+  "versionCode": 26,
+  "versionName": "0.26",
+  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v26/ML-Lab-0.26.apk",
+  "sha256": "aa8dc933b1c8aa9d98c97e85e78af5a936b8dc8f29e78a13064f9558a4d3ae8d",
+  "size": 3688894,
+  "notes": "Detail mein ab chalte hue chitra: Play dabao aur dekho ki K-Means, gradient descent, CNN ya attention kadam dar kadam kaise kaam karta hai. 66 lessons mein 167 chitra. Kuch galtiyan bhi theek ki hain."
 }

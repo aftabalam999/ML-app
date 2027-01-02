@@ -1,8 +1,12 @@
 package org.navgurukul.mllab
 
 import android.app.Activity
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ActivityInfo
+import android.media.AudioManager
 import android.net.Uri
 import android.view.accessibility.AccessibilityManager
 import android.widget.VideoView
@@ -48,6 +52,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -116,6 +121,12 @@ fun VideoScreen(vm: LessonViewModel) {
         onDispose { if (vm.watching == null) activity?.sideways(false) }
     }
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { if (activity?.isChangingConfigurations != true) play(false) }
+    // Headphones pulled out: stop, or the phone's speaker would go on aloud.
+    DisposableEffect(context) {
+        val unplugged = object : BroadcastReceiver() { override fun onReceive(c: Context, intent: Intent) = play(false) }
+        ContextCompat.registerReceiver(context, unplugged, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY), ContextCompat.RECEIVER_NOT_EXPORTED)
+        onDispose { context.unregisterReceiver(unplugged) }
+    }
     LaunchedEffect(ready, playing) {
         while (ready && playing) {
             player?.let { if (it.isPlaying) vm.watchedTo = it.currentPosition }
@@ -133,7 +144,6 @@ fun VideoScreen(vm: LessonViewModel) {
     ) {
         AndroidView({ c ->
             VideoView(c).apply {
-                keepScreenOn = true
                 setOnPreparedListener {
                     length = it.duration
                     ready = true
@@ -150,7 +160,8 @@ fun VideoScreen(vm: LessonViewModel) {
                 setVideoPath(file.path)
                 player = this
             }
-        }, Modifier.aspectRatio(16f / 9f), onRelease = { it.stopPlayback() })
+        }, Modifier.aspectRatio(16f / 9f), update = { it.keepScreenOn = playing }, // a paused video must not drain the battery
+            onRelease = { it.stopPlayback() })
         if (broken) Text("Yeh video is phone par nahi chala. Ise hatakar dobara download karo.", Modifier.padding(32.dp), color = Color.White, style = MaterialTheme.typography.titleMedium)
         if (buttons) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.35f)).safeDrawingPadding().padding(8.dp)) {
             IconButton(vm::closeVideo, Modifier.align(Alignment.TopStart).size(56.dp)) { Icon(Icons.Rounded.Close, "Video band karo", tint = Color.White) }

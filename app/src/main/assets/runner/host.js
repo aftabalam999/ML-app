@@ -7,7 +7,24 @@ const LOAD_LIMIT_MS = 300000;
 const FROM_WORKER = ["status", "loading_package", "stdout", "draw", "done", "error", "fatal"];
 let worker = null, timer = null, running = null;
 
-const tell = (m) => window.Host.onMessage(JSON.stringify(m));
+// A loop can print thousands of lines at once. The app gets them together, a few times a second: one message for each
+// would keep a cheap phone busy long after the code is done. Held here and not in the worker, where a stuck loop would keep them.
+const PRINT_GAP_MS = 50;
+let held = null, heldTimer = null;
+const send = (m) => window.Host.onMessage(JSON.stringify(m));
+function sendHeld() {
+  clearTimeout(heldTimer);
+  heldTimer = null;
+  const m = held;
+  held = null;
+  if (m) send(m);
+}
+function hold(m) {
+  if (held && held.runId !== m.runId) sendHeld();
+  if (held) held.text += m.text; else held = { type: "stdout", runId: m.runId, text: String(m.text) };
+  if (heldTimer === null) heldTimer = setTimeout(sendHeld, PRINT_GAP_MS);
+}
+const tell = (m) => { sendHeld(); send(m); };
 
 function dispose() {
   clearTimeout(timer);
@@ -25,6 +42,7 @@ window.runner = {
       const m = e.data;
       // Learner code can post messages too, so only pass on known shapes for the current run.
       if (!m || !FROM_WORKER.includes(m.type)) return;
+      if (m.type === "stdout") return hold(m);
       if (m.type === "loading_package" && m.runId === running) {
         clearTimeout(timer);
         timer = setTimeout(() => this.stop("timeout"), LOAD_LIMIT_MS);

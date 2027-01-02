@@ -1,6 +1,12 @@
 package org.navgurukul.mllab
 
+import android.content.Intent
 import android.content.pm.ActivityInfo
+import android.media.AudioManager
+import android.os.Looper
+import android.view.View
+import android.view.ViewGroup
+import android.widget.VideoView
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -8,6 +14,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.core.view.children
 import androidx.lifecycle.ViewModelProvider
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -83,6 +90,13 @@ class VideosTest {
         rule.onNodeWithContentDescription("Roko").assertIsDisplayed()
         assertTrue("the lesson is not behind it", rule.onAllNodesWithText("Ella se samjho").fetchSemanticsNodes().isEmpty())
         assertEquals(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE, rule.activity.requestedOrientation)
+        fun player(v: View = rule.activity.window.decorView): VideoView? = v as? VideoView ?: (v as? ViewGroup)?.children?.firstNotNullOfOrNull(::player)
+        assertTrue("the screen stays on while it plays", player()!!.keepScreenOn)
+        rule.activity.sendBroadcast(Intent(AudioManager.ACTION_AUDIO_BECOMING_NOISY))
+        shadowOf(Looper.getMainLooper()).idle()
+        rule.onNodeWithContentDescription("Chalao").assertIsDisplayed()
+        assertFalse("it stops when the headphones are pulled out", vm.videoPlaying)
+        assertFalse("a paused video lets the phone sleep", player()!!.keepScreenOn)
         rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
         rule.onNodeWithText("Ella se samjho").assertIsDisplayed()
         assertEquals("back closes the video, not the lesson", Screen.LessonOpen, vm.screen)

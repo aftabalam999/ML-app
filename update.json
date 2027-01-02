@@ -1,8 +1,8 @@
 {
-  "versionCode": 27,
-  "versionName": "0.27",
-  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v27/ML-Lab-0.27.apk",
-  "sha256": "59fb6da6e886f6616b02d870eeae5bc9cd72893815e82c6fcd83b4303c2c6f2c",
-  "size": 3725634,
-  "notes": "66 lessons mein ab Ella ki video hai: lesson ke Detail tab mein \"Ella se samjho\" kholein. Ek baar download karein, phir bina internet ke dekhein. Har video lagbhag 9 MB ki hai."
+  "versionCode": 28,
+  "versionName": "0.28",
+  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v28/ML-Lab-0.28.apk",
+  "sha256": "3134d546144dc4c10ad160c070f43fa595d79e45b274e849e364703c501b436d",
+  "size": 3725914,
+  "notes": "Video rokne par ab phone ki screen band ho sakti hai, isliye battery bachegi. Headphone nikalte hi video ruk jaata hai. Bahut saari lines print karne wala code ab phone ko kam dheema karta hai."
 }

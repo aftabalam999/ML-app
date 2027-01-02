@@ -29,12 +29,14 @@ android {
             // address; the second is a public mirror of the repo that can lag.
             buildConfigField("String", "UPDATE_URLS", "\"https://raw.githubusercontent.com/aftabalam999/ML-app/main/update.json https://cdn.jsdelivr.net/gh/aftabalam999/ML-app@main/update.json\"")
             buildConfigField("boolean", "PYTHON_INSIDE", "false")
+            buildConfigField("boolean", "INTERNET", "true")
         }
         create("play") {
             buildConfigField("boolean", "LOGIN", "false")
             buildConfigField("boolean", "SELF_UPDATE", "false")
             buildConfigField("String", "UPDATE_URLS", "\"\"")
             buildConfigField("boolean", "PYTHON_INSIDE", "true")
+            buildConfigField("boolean", "INTERNET", "false")
         }
     }
     signingConfigs {

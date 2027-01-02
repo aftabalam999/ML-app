@@ -1,0 +1,439 @@
+{
+ "title": "Model kitna sahi hai? MAE, MSE, R2",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "(3 + 1 + 3 + 5 + 6) / 5",
+   "answer": "3.6"
+  },
+  {
+   "calc": "9 + 1 + 9 + 25 + 36",
+   "answer": "80"
+  },
+  {
+   "calc": "80 / 5",
+   "answer": "16"
+  },
+  {
+   "calc": "4 ** 2",
+   "answer": "16"
+  },
+  {
+   "calc": "1 - 80 / 1385",
+   "answer": "0.9422"
+  },
+  {
+   "calc": "(2 + 4 + 6) / 3",
+   "answer": "4"
+  },
+  {
+   "calc": "(1 + 1 + 4) / 3",
+   "answer": "2"
+  },
+  {
+   "calc": "(1 + 1 + 16) / 3",
+   "answer": "6"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! घर की असली कीमत बावन लाख. मॉडल ने बोला इक्यावन पॉइंट आठ. तो क्या मॉडल गलत है?",
+   "caption": "Namaste dosto! Ghar ki asli keemat 52 lakh. Model ne bola 51.8. Toh kya model galat hai?",
+   "chapter": "Sahi ya galat?",
+   "add": [
+    {
+     "text": "Asli: 52 lakh",
+     "color": "white",
+     "at": "Ghar ki"
+    },
+    {
+     "text": "Andaza: 51.8 lakh",
+     "color": "yellow",
+     "at": "Model ne"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Toh kya",
+    "where": "right"
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "यहाँ सही या गलत नहीं पूछते. पूछते हैं, कितना दूर? गलती मतलब, असली माइनस अंदाज़ा.",
+   "caption": "Yahan sahi ya galat nahi poochhte. Poochhte hain, kitna door? Galti matlab, asli minus andaza.",
+   "add": [
+    {
+     "text": "galti = asli − andaza",
+     "color": "green",
+     "at": "Galti matlab"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "ये पाँच घर देखो. ऊपर असली कीमत है, और नीचे मॉडल का अंदाज़ा.",
+   "caption": "Yeh 5 ghar dekho. Upar asli keemat hai, aur neeche model ka andaza.",
+   "clear": true,
+   "chapter": "MAE, MSE aur RMSE",
+   "add": [
+    {
+     "text": "Asli: 30, 45, 52, 61, 80",
+     "color": "white",
+     "at": "Upar"
+    },
+    {
+     "text": "Andaza: 33, 44, 49, 66, 74",
+     "color": "blue",
+     "at": "aur neeche"
+    }
+   ]
+  },
+  {
+   "say": "हर घर की गलती निकालो, और माइनस हटा दो. हमें बस दूरी चाहिए. तीन, एक, तीन, पाँच और छह.",
+   "caption": "Har ghar ki galti nikaalo, aur minus hata do. Humein bas doori chahiye. 3, 1, 3, 5 aur 6.",
+   "add": [
+    {
+     "text": "Doori: 3, 1, 3, 5, 6",
+     "color": "orange",
+     "at": "3, 1"
+    }
+   ]
+  },
+  {
+   "say": "अब इनका एवरेज. कुल अठारह, भाग पाँच... तीन पॉइंट छह लाख. ये है एम ए ई. समझाने में सबसे आसान!",
+   "caption": "Ab inka average. Kul 18, bhaag 5... 3.6 lakh. Yeh hai MAE. Samjhane mein sabse aasaan!",
+   "add": [
+    {
+     "text": "MAE = 18 / 5 = 3.6 lakh",
+     "color": "green",
+     "at": "Kul 18"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "दूसरा तरीका, हर गलती का स्क्वेयर करो. सब जोड़ो तो अस्सी. पाँच से भाग दो... सोलह. ये है एम एस ई.",
+   "caption": "Doosra tareeka, har galti ka square karo. Sab jodo toh 80. 5 se bhaag do... 16. Yeh hai MSE.",
+   "clear": true,
+   "add": [
+    {
+     "text": "9 + 1 + 9 + 25 + 36 = 80",
+     "color": "white",
+     "at": "har galti"
+    },
+    {
+     "text": "MSE = 80 / 5 = 16",
+     "color": "yellow",
+     "at": "5 se"
+    }
+   ]
+  },
+  {
+   "say": "पर सोलह लाख स्क्वेयर? ये नाप तो अजीब है! तो स्क्वेयर रूट ले लो... चार लाख. ये है आर एम एस ई.",
+   "caption": "Par 16 lakh square? Yeh naap toh ajeeb hai! Toh square root le lo... 4 lakh. Yeh hai RMSE.",
+   "add": [
+    {
+     "text": "RMSE = root of 16 = 4 lakh",
+     "color": "green",
+     "at": "Toh square"
+    }
+   ],
+   "good": true,
+   "mood": "confused"
+  },
+  {
+   "say": "अब दो मॉडल देखो. पी हर बार चार से चूका. क्यू चार बार सिर्फ़ एक से, पर एक बार... सोलह से!",
+   "caption": "Ab 2 model dekho. P har baar 4 se chooka. Q chaar baar sirf 1 se, par ek baar... 16 se!",
+   "clear": true,
+   "chapter": "Ek badi galti",
+   "film": "regression-metrics/do-model#0",
+   "film_at": "P har"
+  },
+  {
+   "say": "एम ए ई दोनों का चार आया. यानी एम ए ई को दोनों एक जैसे लगते हैं.",
+   "caption": "MAE dono ka 4 aaya. Yaani MAE ko dono ek jaise lagte hain.",
+   "film": "regression-metrics/do-model#1",
+   "film_at": "MAE dono"
+  },
+  {
+   "say": "अब स्क्वेयर बनाओ. सोलह का स्क्वेयर... दो सौ छप्पन! एक ही गलती सब पर भारी पड़ गई.",
+   "caption": "Ab square banao. 16 ka square... 256! Ek hi galti sab par bhaari pad gayi.",
+   "film": "regression-metrics/do-model#2",
+   "film_at": "16 ka",
+   "mood": "surprised"
+  },
+  {
+   "say": "अब आर एम एस ई, पी का चार, और क्यू का सात पॉइंट दो. बड़ी गलती आर एम एस ई से छुप नहीं पाती.",
+   "caption": "Ab RMSE, P ka 4, aur Q ka 7.2. Badi galti RMSE se chhup nahi paati.",
+   "film": "regression-metrics/do-model#3",
+   "film_at": "P ka 4",
+   "look": true
+  },
+  {
+   "say": "अब तीसरा नाप, आर स्क्वेयर. इसके लिए एक आलसी मॉडल चाहिए, जो हर घर पर बस एवरेज बोल दे.",
+   "caption": "Ab teesra naap, R2. Iske liye ek aalsi model chahiye, jo har ghar par bas average bol de.",
+   "clear": true,
+   "chapter": "R2: aalsi se muqabla",
+   "film": "regression-metrics/aalsi-se-muqabla#0",
+   "film_at": "Iske"
+  },
+  {
+   "say": "आलसी मॉडल की गलतियाँ, ये गुलाबी लकीरें. इनके स्क्वेयर का टोटल, लगभग तेरह सौ पचासी.",
+   "caption": "Aalsi model ki galtiyan, yeh gulaabi lakeerein. Inke square ka total, lagbhag 1385.",
+   "film": "regression-metrics/aalsi-se-muqabla#1",
+   "film_at": "Aalsi"
+  },
+  {
+   "say": "अब तुम्हारा मॉडल. हर पट्टी डॉट के पास है. टोटल सिर्फ़ अस्सी! देखो, कितना छोटा सा बार.",
+   "caption": "Ab tumhara model. Har patti dot ke paas hai. Total sirf 80! Dekho, kitna chhota sa bar.",
+   "film": "regression-metrics/aalsi-se-muqabla#2",
+   "film_at": "Har patti",
+   "film_hide": [
+    "r",
+    "totl"
+   ],
+   "hop": "Total"
+  },
+  {
+   "say": "और ये खराब मॉडल? आलसी से भी बुरा निकला! ऐसे में आर स्क्वेयर माइनस में चला जाता है.",
+   "caption": "Aur yeh kharab model? Aalsi se bhi bura nikla! Aise mein R2 minus mein chala jaata hai.",
+   "film": "regression-metrics/aalsi-se-muqabla#3",
+   "film_at": "Aur yeh",
+   "mood": "surprised"
+  },
+  {
+   "say": "तो तुम्हारे मॉडल का आर स्क्वेयर. एक माइनस, अस्सी भाग तेरह सौ पचासी. लगभग ज़ीरो पॉइंट नाइन फ़ोर!",
+   "caption": "Toh tumhare model ka R2. 1 minus, 80 bhaag 1385. Lagbhag 0.94!",
+   "clear": true,
+   "add": [
+    {
+     "text": "R2 = 1 − 80 / 1385 = 0.9422",
+     "color": "yellow",
+     "at": "1 minus"
+    }
+   ]
+  },
+  {
+   "say": "एक मतलब सारे अंदाज़े सही. ज़ीरो मतलब आलसी मॉडल जितना. और माइनस मतलब, उससे भी बुरा.",
+   "caption": "1 matlab saare andaze sahi. 0 matlab aalsi model jitna. Aur minus matlab, usse bhi bura.",
+   "add": [
+    {
+     "text": "1: saare andaze sahi",
+     "color": "green",
+     "at": "1 matlab"
+    },
+    {
+     "text": "0: aalsi model jitna",
+     "color": "white",
+     "at": "0 matlab"
+    },
+    {
+     "text": "minus: usse bhi bura",
+     "color": "pink",
+     "at": "Aur minus"
+    }
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! गलतियाँ हैं दो, चार और छह. एम ए ई कितना?",
+   "caption": "Ab tumhari baari! Galtiyan hain 2, 4 aur 6. MAE kitna?",
+   "clear": true,
+   "add": [
+    {
+     "text": "Galtiyan: 2, 4, 6",
+     "color": "white",
+     "at": "Galtiyan"
+    },
+    {
+     "text": "MAE = ?",
+     "color": "yellow",
+     "at": "MAE"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "MAE",
+    "where": "right"
+   },
+   "mood": "homeEager",
+   "pause": 1.5
+  },
+  {
+   "say": "जोड़ा तो बारह. तीन से भाग दिया तो... चार! शाबाश!",
+   "caption": "Joda toh 12. 3 se bhaag diya toh... 4! Shabaash!",
+   "add": [
+    {
+     "text": "(2 + 4 + 6) / 3 = 4",
+     "color": "green",
+     "at": "Joda"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "रुको, ये गलती बहुत लोग करते हैं. आर स्क्वेयर ज़ीरो पॉइंट नौ चार, मतलब चौरानवे परसेंट जवाब सही? बिल्कुल नहीं!",
+   "caption": "Ruko, yeh galti bahut log karte hain. R2 0.94, matlab 94% jawab sahi? Bilkul nahi!",
+   "clear": true,
+   "chapter": "Galti aur practice",
+   "add": [
+    {
+     "text": "R2 0.94 = 94% jawab sahi",
+     "color": "white",
+     "at": "R2 0.94"
+    }
+   ],
+   "mood": "surprised",
+   "draw": [
+    {
+     "strike": 0,
+     "at": "Bilkul"
+    }
+   ]
+  },
+  {
+   "say": "मतलब ये, कि कीमत में जो उतार चढ़ाव है, उसका चौरानवे परसेंट मॉडल ने समझा दिया.",
+   "caption": "Matlab yeh, ki keemat mein jo utaar chadhaav hai, uska 94% model ne samjha diya.",
+   "add": [
+    {
+     "text": "94% utaar-chadhaav samjhaya",
+     "color": "green",
+     "at": "uska"
+    }
+   ]
+  },
+  {
+   "say": "किसी को समझाना हो, तो एम ए ई. बड़ी गलती महँगी हो, तो आर एम एस ई. मॉडल का मुकाबला हो, तो आर स्क्वेयर.",
+   "caption": "Kisi ko samjhana ho, toh MAE. Badi galti mehngi ho, toh RMSE. Model ka muqabla ho, toh R2.",
+   "clear": true,
+   "add": [
+    {
+     "text": "MAE: kisi ko samjhana ho",
+     "color": "blue",
+     "at": "Kisi ko"
+    },
+    {
+     "text": "RMSE: badi galti mehngi ho",
+     "color": "orange",
+     "at": "Badi galti"
+    },
+    {
+     "text": "R2: models ka muqabla ho",
+     "color": "green",
+     "at": "Model ka"
+    }
+   ]
+  },
+  {
+   "say": "प्रैक्टिस! गलतियाँ हैं एक, एक और चार. वीडियो रोककर निकालो.",
+   "caption": "Practice! Galtiyan hain 1, 1 aur 4. Video rokkar nikaalo.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Galtiyan: 1, 1, 4",
+     "color": "white",
+     "at": "Galtiyan"
+    },
+    {
+     "text": "MAE =",
+     "color": "yellow"
+    },
+    {
+     "text": "MSE =",
+     "color": "yellow"
+    },
+    {
+     "text": "Bas average bole, toh R2 =",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Video",
+    "where": [
+     1090,
+     190
+    ],
+    "size": 75
+   },
+   "mood": "homeEager",
+   "pause": 2
+  },
+  {
+   "say": "एम ए ई, छह भाग तीन, दो. एम एस ई, अठारह भाग तीन, छह. और बस एवरेज बोले, तो आर स्क्वेयर ज़ीरो. वाह!",
+   "caption": "MAE, 6 bhaag 3, 2. MSE, 18 bhaag 3, 6. Aur bas average bole, toh R2 zero. Waah!",
+   "extend": [
+    {
+     "line": 1,
+     "text": "6 / 3 = 2",
+     "color": "green",
+     "arrow": false,
+     "at": "6 bhaag"
+    },
+    {
+     "line": 2,
+     "text": "18 / 3 = 6",
+     "color": "green",
+     "arrow": false,
+     "at": "18 bhaag"
+    },
+    {
+     "line": 3,
+     "text": "0",
+     "color": "green",
+     "arrow": false,
+     "at": "zero"
+    }
+   ],
+   "hop": "Waah"
+  },
+  {
+   "say": "पर कुछ मॉडल शोर में भी पैटर्न ढूँढ लेते हैं! उन्हें सीधा रखेंगे अगले वीडियो में, रिज और लासो से.",
+   "caption": "Par kuch model shor mein bhi pattern dhoondh lete hain! Unhe seedha rakhenge agle video mein, ridge aur lasso se.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Agla: ridge aur lasso",
+     "color": "yellow",
+     "at": "ridge"
+    }
+   ],
+   "doodle": {
+    "kind": "star",
+    "at": "ridge",
+    "where": [
+     640,
+     330
+    ],
+    "size": 90
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "तब तक... बाय बाय!",
+   "caption": "Tab tak... bye bye!",
+   "clear": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "mae mse rmse r2 in machine learning",
+  "title": "MAE, MSE, RMSE, R2 in Machine Learning: haath se hisaab, Hindi mein",
+  "description": "MAE, MSE, RMSE aur R2 in machine learning, Hindi mein: 5 gharon ke andaze se chaaron naap haath se nikaalo, aur jaano ki kaunsa kab dekhna hai.\n\n#MachineLearning #MLinHindi #DataScience",
+  "tags": [
+   "mae mse rmse r2 in machine learning",
+   "mae mse rmse",
+   "mae mse rmse r2",
+   "r2 score in hindi",
+   "regression metrics in hindi",
+   "machine learning in hindi"
+  ]
+ }
+}

@@ -1,0 +1,428 @@
+{
+ "title": "EDA",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "(4 + 6 + 20) / 3",
+   "answer": "10"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! किराए का घर लेने से पहले, तुम नल खोलकर देखते हो ना? पड़ोसी से भी पूछते हो!",
+   "caption": "Namaste dosto! Kiraye ka ghar lene se pehle, tum nal khol kar dekhte ho na? Padosi se bhi poochhte ho!",
+   "chapter": "Pehle dekho",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Ghar lene se pehle: dekho!",
+     "color": "yellow",
+     "at": "nal khol"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Padosi",
+    "where": [
+     1080,
+     190
+    ],
+    "size": 75
+   }
+  },
+  {
+   "say": "डेटा के साथ भी यही करो. मॉडल बनाने से पहले, डेटा को अच्छे से देखो. इसी को कहते हैं... ई डी ए!",
+   "caption": "Data ke saath bhi yahi karo. Model banane se pehle, data ko achhe se dekho. Isi ko kehte hain... EDA!",
+   "add": [
+    {
+     "text": "EDA = data ko pehle dekhna",
+     "color": "green",
+     "at": "Isi ko"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Isi ko",
+    "where": [
+     640,
+     370
+    ],
+    "size": 95
+   }
+  },
+  {
+   "say": "समझाने के लिए हमने सोलह किराए के घर बनाए हैं. पहला कदम, हर कॉलम का टाइप देखो. उम्र नंबर होनी थी, पर निकली टेक्स्ट!",
+   "caption": "Samjhane ke liye humne 16 kiraye ke ghar banaye hain. Pehla kadam, har column ka type dekho. Umar number honi thi, par nikli text!",
+   "clear": true,
+   "chapter": "Type aur hisaab",
+   "add": [
+    {
+     "text": "1. Type dekho",
+     "color": "yellow",
+     "at": "Pehla kadam"
+    },
+    {
+     "text": "umar: number nahi, text!",
+     "color": "pink",
+     "at": "Umar number"
+    }
+   ]
+  },
+  {
+   "say": "क्यों? क्योंकि एक जगह किसी ने नंबर की जगह... नया लिख दिया था! एक ही शब्द ने पूरा कॉलम टेक्स्ट बना दिया.",
+   "caption": "Kyun? Kyunki ek jagah kisi ne number ki jagah... naya likh diya tha! Ek hi shabd ne poora column text bana diya.",
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "ek row mein likha tha: naya",
+     "color": "white",
+     "at": "naya likh"
+    }
+   ]
+  },
+  {
+   "say": "दूसरा कदम, हर कॉलम का हिसाब. सबसे छोटा साइज़ निकला... ज़ीरो! ज़ीरो साइज़ का घर होता है क्या?",
+   "caption": "Doosra kadam, har column ka hisaab. Sabse chhota size nikla... 0! 0 size ka ghar hota hai kya?",
+   "clear": true,
+   "add": [
+    {
+     "text": "2. Hisaab dekho",
+     "color": "yellow",
+     "at": "Doosra kadam"
+    },
+    {
+     "text": "size ka min = 0?",
+     "color": "pink",
+     "at": "0! 0"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "0 size",
+    "where": [
+     1040,
+     190
+    ],
+    "size": 90
+   }
+  },
+  {
+   "say": "तीसरा कदम, देखो कि वैल्यू कैसे फैली हैं. हर बिंदु एक घर का किराया है. पर सब एक दूसरे पर चढ़े हैं!",
+   "caption": "Teesra kadam, dekho ki value kaise phaili hain. Har bindu ek ghar ka kiraya hai. Par sab ek doosre par chadhe hain!",
+   "clear": true,
+   "chapter": "Data ki shakal",
+   "film": "eda/dabbe#0",
+   "film_at": "Har bindu",
+   "add": [
+    {
+     "text": "3. Shakal dekho",
+     "color": "yellow",
+     "at": "Teesra"
+    }
+   ]
+  },
+  {
+   "say": "अब बराबर चौड़े डिब्बे बनाओ, और बिंदु उनमें गिरने दो. देखो, शक्ल दिखने लगी! यही है हिस्टोग्राम.",
+   "caption": "Ab barabar chaude dabbe banao, aur bindu unmein girne do. Dekho, shakal dikhne lagi! Yahi hai histogram.",
+   "film": "eda/dabbe#1",
+   "film_at": "aur bindu",
+   "extend": [
+    {
+     "line": 0,
+     "text": "histogram",
+     "color": "green",
+     "at": "histogram"
+    }
+   ]
+  },
+  {
+   "say": "पंद्रह घर एक तरफ़... और एक घर अड़तालीस हज़ार पर अकेला! दाईं तरफ़ लंबी पूँछ. इसे राइट स्क्यूड कहते हैं.",
+   "caption": "15 ghar ek taraf... aur ek ghar 48,000 par akela! Daayin taraf lambi poonch. Ise right skewed kehte hain.",
+   "film": "eda/dabbe#2",
+   "film_at": "aur ek ghar"
+  },
+  {
+   "say": "बीच का घर, यानी मीडियन, नौ हज़ार पर है. पर एवरेज लगभग ग्यारह हज़ार छह सौ! एक बड़े घर ने उसे खींच लिया.",
+   "caption": "Beech ka ghar, yaani median, 9,000 par hai. Par average lagbhag 11,600! Ek bade ghar ne usse kheench liya.",
+   "film": "eda/dabbe#3",
+   "film_at": "yaani median"
+  },
+  {
+   "say": "हद सोलह हज़ार सात सौ पचास है. अड़तालीस हज़ार तो बहुत बाहर है! पर वो बड़ा, नया घर है. सच लगता है, तो हटाओ मत.",
+   "caption": "Had 16,750 hai. 48,000 toh bahut bahar hai! Par woh bada, naya ghar hai. Sach lagta hai, toh hatao mat.",
+   "film": "eda/dabbe#5"
+  },
+  {
+   "say": "चौथा कदम, लेबल से रिश्ता. इसे आर से नापते हैं. एक के पास, दोनों साथ बढ़ते हैं. माइनस एक के पास, एक बढ़े तो दूसरा घटे.",
+   "caption": "Chautha kadam, label se rishta. Ise r se naapte hain. 1 ke paas, dono saath badhte hain. Minus 1 ke paas, ek badhe toh doosra ghate.",
+   "clear": true,
+   "chapter": "Chhupa hua rishta",
+   "add": [
+    {
+     "text": "4. Rishta: r",
+     "color": "yellow",
+     "at": "Chautha"
+    },
+    {
+     "text": "r = 1: dono saath badhe",
+     "color": "green",
+     "at": "1 ke paas"
+    },
+    {
+     "text": "r = −1: ek badhe, doosra ghate",
+     "color": "orange",
+     "at": "Minus 1"
+    }
+   ]
+  },
+  {
+   "say": "साइज़ और किराया साथ में देखो. आर है ज़ीरो पॉइंट आठ सात. अच्छा है... पर ध्यान से देखो!",
+   "caption": "Size aur kiraya saath mein dekho. r hai 0.87. Achha hai... par dhyaan se dekho!",
+   "clear": true,
+   "look": true,
+   "film": "eda/chhupa-rishta#0"
+  },
+  {
+   "say": "ये रहा वो ज़ीरो साइज़ वाला घर! इसका साइज़ लिखना रह गया था.",
+   "caption": "Yeh raha woh 0 size wala ghar! Iska size likhna reh gaya tha.",
+   "mood": "surprised",
+   "film": "eda/chhupa-rishta#1"
+  },
+  {
+   "say": "उसे हटाया, तो आर बढ़कर ज़ीरो पॉइंट नौ चार हो गया. एक गलत वैल्यू ने रिश्ता छुपा रखा था!",
+   "caption": "Usse hataya, toh r badhkar 0.94 ho gaya. Ek galat value ne rishta chhupa rakha tha!",
+   "film": "eda/chhupa-rishta#2",
+   "film_at": "Usse hataya"
+  },
+  {
+   "say": "अब बड़े घर को अलग रखकर, पास से देखो. आर बस ज़ीरो पॉइंट पाँच चार. क्या साइज़ काम का ही नहीं?",
+   "caption": "Ab bade ghar ko alag rakhkar, paas se dekho. r bas 0.54. Kya size kaam ka hi nahi?",
+   "mood": "confused",
+   "film": "eda/chhupa-rishta#4",
+   "film_at": "paas se"
+  },
+  {
+   "say": "पाँचवाँ कदम, ग्रुप बनाकर देखो. हर इलाके को उसका रंग दो... अब कुछ दिखा?",
+   "caption": "Paanchva kadam, group banakar dekho. Har ilaake ko uska rang do... ab kuch dikha?",
+   "mood": "homeEager",
+   "film": "eda/chhupa-rishta#5",
+   "film_at": "Har ilaake"
+  },
+  {
+   "say": "हर इलाके की अपनी सीधी लाइन है! वहाँ आर ज़ीरो पॉइंट नौ छह, या उससे भी ऊपर. तो मॉडल को साइज़ और इलाका, दोनों दो.",
+   "caption": "Har ilaake ki apni seedhi line hai! Wahan r 0.96, ya usse bhi upar. Toh model ko size aur ilaaka, dono do.",
+   "hop": "Toh model",
+   "film": "eda/chhupa-rishta#6",
+   "film_hide": [
+    "nBazaar"
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! मैंने खाली जगह गिनी, तो गिनती आई ज़ीरो. तो क्या डेटा साफ है?",
+   "caption": "Ab tumhari baari! Maine khaali jagah gini, toh ginti aayi 0. Toh kya data saaf hai?",
+   "clear": true,
+   "pause": 1.5,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Khaali jagah = 0",
+     "color": "yellow",
+     "at": "Maine"
+    },
+    {
+     "text": "Data saaf hai?",
+     "color": "white",
+     "at": "Toh kya"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Toh kya",
+    "where": [
+     1040,
+     190
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "ज़रूरी नहीं! अलग स्पेलिंग, या ज़ीरो बनकर बैठी खाली वैल्यू, इस गिनती में नहीं आती. सोचा था ना? शाबाश!",
+   "caption": "Zaroori nahi! Alag spelling, ya 0 bankar baithi khaali value, is ginti mein nahi aati. Socha tha na? Shabaash!",
+   "good": true,
+   "add": [
+    {
+     "text": "min, max aur naam bhi dekho",
+     "color": "green",
+     "at": "Alag spelling"
+    }
+   ],
+   "extend": [
+    {
+     "line": 1,
+     "text": "Zaroori nahi!",
+     "color": "green",
+     "at": "Zaroori",
+     "arrow": false
+    }
+   ]
+  },
+  {
+   "say": "एक आम गलती. आर ज़ीरो पॉइंट तीन है, तो तीस परसेंट रिश्ता? नहीं! आर परसेंट नहीं होता.",
+   "caption": "Ek aam galti. r 0.3 hai, toh 30% rishta? Nahi! r percent nahi hota.",
+   "clear": true,
+   "chapter": "Galti se bacho",
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "r = 0.3: 30% rishta?",
+     "color": "yellow",
+     "at": "r 0.3"
+    },
+    {
+     "text": "Nahi! r percent nahi hota",
+     "color": "green",
+     "at": "Nahi!"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "30%",
+    "where": [
+     1090,
+     300
+    ],
+    "size": 70
+   }
+  },
+  {
+   "say": "और आर ज़्यादा हो, तब भी ये सबूत नहीं... कि एक चीज़ दूसरी की वजह है.",
+   "caption": "Aur r zyada ho, tab bhi yeh saboot nahi... ki ek cheez doosri ki wajah hai.",
+   "add": [
+    {
+     "text": "Rishta hai, wajah nahi",
+     "color": "pink",
+     "at": "ki ek cheez"
+    }
+   ]
+  },
+  {
+   "say": "आखिर में, जो मिला उसके सामने फैसला लिखो. और टेस्ट की रो पहले ही अलग रखो. बारीक देखना सिर्फ़ ट्रेन पर.",
+   "caption": "Aakhir mein, jo mila uske saamne faisla likho. Aur test ki row pehle hi alag rakho. Baareek dekhna sirf train par.",
+   "clear": true,
+   "add": [
+    {
+     "text": "size 0: khaali maano",
+     "color": "white",
+     "at": "jo mila"
+    },
+    {
+     "text": "Station, station: ek karo",
+     "color": "white",
+     "at": "faisla likho"
+    },
+    {
+     "text": "Test ki row pehle se alag",
+     "color": "green",
+     "at": "Aur test"
+    }
+   ]
+  },
+  {
+   "say": "अब प्रैक्टिस! वीडियो रोको, और तीनों खुद करके देखो.",
+   "caption": "Ab practice! Video roko, aur teeno khud karke dekho.",
+   "clear": true,
+   "chapter": "Practice",
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "4, 6, 20 ka average =",
+     "color": "yellow"
+    },
+    {
+     "text": "4, 6, 20 ka median =",
+     "color": "yellow"
+    },
+    {
+     "text": "r = −0.9: x badhe toh y?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "teeno",
+    "where": [
+     1080,
+     190
+    ],
+    "size": 75
+   }
+  },
+  {
+   "say": "एवरेज है दस, पर मीडियन छह. बीस ने उसे खींचा ना! और आखिरी में, एक्स बढ़े तो वाई घटेगा.",
+   "caption": "Average hai 10, par median 6. 20 ne usse kheencha na! Aur aakhiri mein, x badhe toh y ghatega.",
+   "extend": [
+    {
+     "line": 0,
+     "text": "10",
+     "color": "green",
+     "at": "10",
+     "arrow": false
+    },
+    {
+     "line": 1,
+     "text": "6",
+     "color": "green",
+     "at": "6. 20",
+     "arrow": false
+    },
+    {
+     "line": 2,
+     "text": "ghatega",
+     "color": "green",
+     "at": "ghatega",
+     "arrow": false
+    }
+   ]
+  },
+  {
+   "say": "बहुत बढ़िया! अगले वीडियो में अपने दिमाग से नए कॉलम बनाएँगे. यानी... फीचर इंजीनियरिंग!",
+   "caption": "Bahut badhiya! Agle video mein apne dimaag se naye column banayenge. Yaani... feature engineering!",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: feature engineering",
+     "color": "yellow",
+     "at": "feature"
+    }
+   ]
+  },
+  {
+   "say": "तब तक डेटा को देखते रहो... बाय बाय!",
+   "caption": "Tab tak data ko dekhte raho... bye bye!",
+   "clear": true,
+   "hop": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   }
+  }
+ ],
+ "youtube": {
+  "search": "exploratory data analysis in hindi",
+  "title": "Exploratory Data Analysis in Hindi (EDA): 5 kadam, 16 ghar | Machine Learning",
+  "description": "Exploratory data analysis in Hindi (ई डी ए): type, hisaab, histogram, correlation aur group, 16 kiraye ke gharon ke namoona data par.\n\n#EDA #MachineLearning #MLinHindi",
+  "tags": [
+   "exploratory data analysis in hindi",
+   "eda in hindi",
+   "exploratory data analysis",
+   "eda in machine learning",
+   "correlation in hindi",
+   "machine learning in hindi"
+  ]
+ }
+}

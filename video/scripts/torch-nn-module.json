@@ -1,0 +1,444 @@
+{
+ "title": "nn.Module",
+ "subtitle": "PyTorch aur Deep Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "10 * 2",
+   "answer": "20"
+  },
+  {
+   "calc": "3 * 2 + 2",
+   "answer": "8"
+  },
+  {
+   "calc": "4 * 1 + 1",
+   "answer": "5"
+  },
+  {
+   "calc": "3 * 4 + 4",
+   "answer": "16"
+  },
+  {
+   "calc": "100 * 50 + 50",
+   "answer": "5050"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! सोचो, बीस चाबियाँ जेब में अलग-अलग पड़ी हैं. एक ना एक तो खो ही जाएगी, है ना?",
+   "caption": "Namaste dosto! Socho, 20 chaabiyan jeb mein alag-alag padi hain. Ek na ek toh kho hi jaayegi, hai na?",
+   "chapter": "Chaabiyon wali dikkat",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "20 alag-alag chaabiyan",
+     "color": "yellow",
+     "at": "20"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Ek na ek",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "नेटवर्क में भी यही होता है. दस लेयर्स हों, तो वेट और बायस के बीस डब्बे सँभालो. एक भी छूटा, तो मॉडल गलत सीखेगा.",
+   "caption": "Network mein bhi yahi hota hai. 10 layers hon, toh weight aur bias ke 20 dabbe sambhalo. Ek bhi chhoota, toh model galat seekhega.",
+   "mood": "confused",
+   "add": [
+    {
+     "text": "10 layers × 2 = 20 dabbe",
+     "color": "white",
+     "at": "10 layers"
+    }
+   ]
+  },
+  {
+   "say": "इसका हल है... एन एन मॉड्यूल! एक बेस प्लेट, जिस पर सारी लेयर्स लेगो की तरह लग जाती हैं.",
+   "caption": "Iska hal hai... nn.Module! Ek base plate, jis par saari layers Lego ki tarah lag jaati hain.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "nn.Module = layers ki base plate",
+     "color": "green",
+     "at": "nn.Module"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Ek base plate",
+    "where": [
+     1085,
+     325
+    ],
+    "size": 82
+   },
+   "hop": "nn.Module"
+  },
+  {
+   "say": "ये सारे वेट्स की लिस्ट खुद रखता है. तो सबको एक साथ सुधारो, एक साथ सेव करो, एक साथ जी पी यू पर भेजो.",
+   "caption": "Yeh saare weights ki list khud rakhta hai. Toh sabko ek saath sudhaaro, ek saath save karo, ek saath GPU par bhejo.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Ek saath sudhaaro",
+     "color": "white",
+     "at": "ek saath sudhaaro"
+    },
+    {
+     "text": "Ek saath save karo",
+     "color": "white",
+     "at": "ek saath save"
+    },
+    {
+     "text": "Ek saath GPU par bhejo",
+     "color": "white",
+     "at": "ek saath GPU"
+    }
+   ]
+  },
+  {
+   "say": "अब अंदर झाँकते हैं. ये है लीनियर लेयर. तीन नंबर अंदर आते हैं, दो न्यूरॉन बाहर. हर इनपुट हर न्यूरॉन से जुड़ा है.",
+   "caption": "Ab andar jhaankte hain. Yeh hai Linear layer. 3 number andar aate hain, 2 neuron bahar. Har input har neuron se juda hai.",
+   "clear": true,
+   "chapter": "Linear layer ke andar",
+   "mood": "homeHappy",
+   "film": "torch-nn-module/linear-andar#0",
+   "film_at": "Yeh hai"
+  },
+  {
+   "say": "पहला न्यूरॉन हर इनपुट को उसके वेट से गुणा करता है, सब जोड़ता है, फिर बायस मिलाता है. जवाब... दो पॉइंट पाँच!",
+   "caption": "Pehla neuron har input ko uske weight se guna karta hai, sab jodta hai, phir bias milata hai. Jawab... 2.5!",
+   "mood": "homeHappy",
+   "film": "torch-nn-module/linear-andar#1",
+   "film_at": "har input",
+   "film_hide": [
+    "w0",
+    "w1",
+    "w2"
+   ],
+   "look": true
+  },
+  {
+   "say": "दूसरे न्यूरॉन के इनपुट वही हैं, पर वेट्स उसके अपने. इसलिए उसका जवाब अलग है... ज़ीरो!",
+   "caption": "Doosre neuron ke input wahi hain, par weights uske apne. Isliye uska jawab alag hai... 0!",
+   "mood": "homeHappy",
+   "film": "torch-nn-module/linear-andar#2",
+   "film_at": "Isliye",
+   "film_hide": [
+    "w0",
+    "w1",
+    "w2"
+   ]
+  },
+  {
+   "say": "तो इस लेयर को कितने नंबर सीखने हैं? छह लाइनों के छह वेट्स, और दो बायस. कुल हुए... आठ!",
+   "caption": "Toh is layer ko kitne number seekhne hain? 6 lines ke 6 weights, aur 2 bias. Kul hue... 8!",
+   "mood": "homeHappy",
+   "film": "torch-nn-module/linear-andar#3",
+   "film_at": "6 lines"
+  },
+  {
+   "say": "गिनने का तरीका याद रखो. अंदर गुणा बाहर, और हर बाहर वाले का एक बायस. तीन गुणा दो, जोड़ दो... आठ!",
+   "caption": "Ginne ka tareeka yaad rakho. Andar guna bahar, aur har bahar wale ka ek bias. 3 guna 2, jod 2... 8!",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "andar × bahar + bahar",
+     "color": "yellow",
+     "at": "Andar guna"
+    },
+    {
+     "text": "3 × 2 + 2 = 8",
+     "color": "white",
+     "at": "3 guna"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "अब अपना मॉडल लिखते हैं. इसके दो हिस्से हैं. इनिट में लेयर्स एक बार बनती हैं. फॉरवर्ड में डेटा का रास्ता लिखते हो.",
+   "caption": "Ab apna model likhte hain. Iske 2 hisse hain. Init mein layers ek baar banti hain. Forward mein data ka raasta likhte ho.",
+   "clear": true,
+   "chapter": "Apna model likhna",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "init: layers banao",
+     "color": "blue",
+     "at": "Init mein"
+    },
+    {
+     "text": "forward: data ka raasta",
+     "color": "orange",
+     "at": "Forward mein"
+    }
+   ]
+  },
+  {
+   "say": "और बैकवर्ड? वो लिखना ही नहीं पड़ता! ऑटोग्रैड तुम्हारे फॉरवर्ड को देखकर खुद निकाल लेता है.",
+   "caption": "Aur backward? Woh likhna hi nahi padta! Autograd tumhare forward ko dekhkar khud nikaal leta hai.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "backward: khud ho jaata hai",
+     "color": "green",
+     "at": "Woh likhna"
+    }
+   ],
+   "doodle": {
+    "kind": "tick",
+    "at": "khud nikaal",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "एक नियम और. एक लेयर से जितने नंबर बाहर निकलें, अगली में उतने ही अंदर जाएँ. जैसे यहाँ, दोनों जगह एक सौ अट्ठाईस.",
+   "caption": "Ek niyam aur. Ek layer se jitne number bahar niklein, agli mein utne hi andar jaayein. Jaise yahan, dono jagah 128.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Linear(784, 128)",
+     "color": "white",
+     "at": "Ek layer se"
+    },
+    {
+     "text": "Linear(128, 64)",
+     "color": "white",
+     "at": "agli mein"
+    },
+    {
+     "text": "128 bahar, 128 andar",
+     "color": "green",
+     "at": "Jaise yahan"
+    }
+   ]
+  },
+  {
+   "say": "रास्ता एकदम सीधा हो, तो छोटा तरीका है, सीक्वेंशियल. बीच में मोड़ना या जोड़ना हो, तो अपनी क्लास लिखो.",
+   "caption": "Raasta ekdum seedha ho, toh chhota tareeka hai, Sequential. Beech mein modna ya jodna ho, toh apni class likho.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Seedha raasta: Sequential",
+     "color": "blue",
+     "at": "Raasta"
+    },
+    {
+     "text": "Mod ya jod: apni class",
+     "color": "orange",
+     "at": "Beech mein"
+    }
+   ]
+  },
+  {
+   "say": "कुछ लेयर्स सीखते वक्त अलग चलती हैं, जाँच में अलग. ये है ड्रॉपआउट. इसमें आठ नंबर जा रहे हैं, सब एक.",
+   "caption": "Kuch layers seekhte waqt alag chalti hain, jaanch mein alag. Yeh hai Dropout. Isme 8 number ja rahe hain, sab 1.",
+   "clear": true,
+   "chapter": "Train aur eval mode",
+   "mood": "homeHappy",
+   "film": "torch-nn-module/dropout#0",
+   "film_at": "Yeh hai"
+  },
+  {
+   "say": "ट्रेनिंग में ये कुछ नंबरों को ज़ीरो कर देता है, और बचे हुओं को दो से गुणा करता है.",
+   "caption": "Training mein yeh kuch numbers ko 0 kar deta hai, aur bache huon ko 2 se guna karta hai.",
+   "mood": "homeHappy",
+   "film": "torch-nn-module/dropout#1",
+   "film_at": "kuch numbers",
+   "look": true
+  },
+  {
+   "say": "अगली बार कोई और बंद होंगे. तो नेटवर्क किसी एक न्यूरॉन के भरोसे नहीं बैठता, और रट्टा कम मारता है.",
+   "caption": "Agli baar koi aur band honge. Toh network kisi ek neuron ke bharose nahi baithta, aur ratta kam maarta hai.",
+   "mood": "homeHappy",
+   "film": "torch-nn-module/dropout#2",
+   "film_at": "koi aur"
+  },
+  {
+   "say": "पर जाँच के वक्त, यानी इवैल मोड में, ड्रॉपआउट कुछ नहीं करता. सब वैसा का वैसा निकलता है.",
+   "caption": "Par jaanch ke waqt, yaani eval mode mein, Dropout kuch nahi karta. Sab waisa ka waisa nikalta hai.",
+   "mood": "homeHappy",
+   "film": "torch-nn-module/dropout#4",
+   "film_at": "yaani eval"
+  },
+  {
+   "say": "अब तुम्हारी बारी! एक लीनियर लेयर है, चार अंदर, एक बाहर. इसमें कुल कितने नंबर सीखने हैं?",
+   "caption": "Ab tumhari baari! Ek Linear layer hai, 4 andar, 1 bahar. Isme kul kitne number seekhne hain?",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 1.5,
+   "add": [
+    {
+     "text": "Linear(4, 1)",
+     "color": "yellow",
+     "at": "Ek Linear"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Isme kul",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "चार गुणा एक, चार वेट्स. और एक बायस. कुल हुए... पाँच! शाबाश!",
+   "caption": "4 guna 1, 4 weights. Aur 1 bias. Kul hue... 5! Shabaash!",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "4 × 1 + 1 = 5",
+     "color": "green",
+     "at": "4 guna"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "अब वो गलती, जो चुपचाप होती है. दो मॉडल, दोनों में दो लेयर्स. पर नीचे वाले ने उन्हें साधारण लिस्ट में रख दिया.",
+   "caption": "Ab woh galti, jo chupchaap hoti hai. 2 model, dono mein 2 layers. Par neeche wale ne unhe normal list mein rakh diya.",
+   "clear": true,
+   "chapter": "Chupchaap wali galti",
+   "mood": "surprised",
+   "film": "torch-nn-module/list-mein-chhupi#0",
+   "film_at": "2 model"
+  },
+  {
+   "say": "अब पैरामीटर्स गिनो. ऊपर मिले चालीस. और नीचे... ज़ीरो! मॉड्यूल साधारण लिस्ट के अंदर देखता ही नहीं.",
+   "caption": "Ab parameters gino. Upar mile 40. Aur neeche... 0! Module normal list ke andar dekhta hi nahi.",
+   "mood": "confused",
+   "film": "torch-nn-module/list-mein-chhupi#1",
+   "film_at": "Upar mile"
+  },
+  {
+   "say": "जो लिस्ट में छुपी रह गई, वो लेयर कभी नहीं सीखेगी. इसलिए लेयर्स को मॉड्यूल लिस्ट में रखो.",
+   "caption": "Jo list mein chhupi reh gayi, woh layer kabhi nahi seekhegi. Isliye layers ko ModuleList mein rakho.",
+   "mood": "homeHappy",
+   "film": "torch-nn-module/list-mein-chhupi#2",
+   "film_at": "woh layer"
+  },
+  {
+   "say": "थोड़ी प्रैक्टिस हो जाए! तीन सवाल हैं. वीडियो रोको, और खुद करके देखो.",
+   "caption": "Thodi practice ho jaaye! 3 sawaal hain. Video roko, aur khud karke dekho.",
+   "clear": true,
+   "chapter": "Practice",
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "Linear(3, 4) =",
+     "color": "yellow"
+    },
+    {
+     "text": "Linear(100, 50) =",
+     "color": "yellow"
+    },
+    {
+     "text": "eval mein Dropout?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "khud karke",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "पहले में सोलह. दूसरे में पाँच हज़ार पचास. और इवैल मोड में ड्रॉपआउट... कुछ नहीं करता!",
+   "caption": "Pehle mein 16. Doosre mein 5050. Aur eval mode mein Dropout... kuch nahi karta!",
+   "mood": "homeHappy",
+   "extend": [
+    {
+     "line": 0,
+     "text": "16",
+     "color": "green",
+     "arrow": false,
+     "at": "16"
+    },
+    {
+     "line": 1,
+     "text": "5050",
+     "color": "green",
+     "arrow": false,
+     "at": "5050"
+    },
+    {
+     "line": 2,
+     "text": "kuch nahi karta",
+     "color": "green",
+     "arrow": false,
+     "at": "kuch nahi"
+    }
+   ],
+   "hop": "kuch nahi"
+  },
+  {
+   "say": "वाह! अब दो लीनियर लेयर्स के बीच में क्या लगाएँ? वो है एक्टिवेशन फंक्शन. अगले वीडियो में!",
+   "caption": "Waah! Ab 2 Linear layers ke beech mein kya lagayein? Woh hai activation function. Agle video mein!",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Linear + ? + Linear",
+     "color": "white",
+     "at": "2 Linear"
+    },
+    {
+     "text": "Agla: activation function",
+     "color": "yellow",
+     "at": "Woh hai"
+    }
+   ]
+  },
+  {
+   "say": "तब तक... बाय बाय!",
+   "caption": "Tab tak... bye bye!",
+   "clear": true,
+   "mood": "homeHappy",
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "pytorch nn module",
+  "title": "PyTorch nn.Module in Hindi: layers jodo, apna network banao",
+  "description": "PyTorch nn.Module in Hindi (एन एन मॉड्यूल): Linear layer andar se kaise chalti hai, parameters kaise gine jaate hain, aur train aur eval mode mein kya farq hai.\n\n#PyTorch #DeepLearning #MLinHindi",
+  "tags": [
+   "pytorch nn module",
+   "pytorch nn module in hindi",
+   "nn.module pytorch",
+   "pytorch in hindi",
+   "nn linear pytorch",
+   "deep learning in hindi",
+   "neural network in hindi"
+  ]
+ }
+}

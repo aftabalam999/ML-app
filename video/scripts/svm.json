@@ -1,0 +1,374 @@
+{
+ "title": "SVM",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "-3.25 + 3.5 + 0.75",
+   "answer": "1"
+  },
+  {
+   "calc": "1 ** 2 + 2 ** 2",
+   "answer": "5"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! दो मोहल्लों के बीच एक सड़क बनानी है. पतली गली बनाओगे... या खूब चौड़ी सड़क?",
+   "caption": "Namaste dosto! 2 mohallon ke beech ek sadak banani hai. Patli gali banaoge... ya khoob chaudi sadak?",
+   "chapter": "Sadak kyun",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Patli gali ya chaudi sadak?",
+     "color": "yellow",
+     "at": "Patli"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "ya khoob",
+    "where": [
+     1080,
+     300
+    ],
+    "size": 80
+   }
+  },
+  {
+   "say": "चौड़ी ना, ताकि कोई टकराए नहीं! एस वी एम मॉडल भी यही चाहता है. दो ग्रुप के बीच... सबसे चौड़ी सड़क.",
+   "caption": "Chaudi na, taaki koi takraaye nahi! SVM model bhi yahi chahta hai. 2 group ke beech... sabse chaudi sadak.",
+   "add": [
+    {
+     "text": "SVM = sabse chaudi sadak",
+     "color": "green",
+     "at": "SVM"
+    }
+   ]
+  },
+  {
+   "say": "नीचे सेब हैं, ऊपर संतरे. ये तीन लाइन हैं, और तीनों दोनों को सही अलग करती हैं. तो कौन सी चुनें?",
+   "caption": "Neeche seb hain, upar santre. Yeh 3 line hain, aur teeno dono ko sahi alag karti hain. Toh kaunsi chunein?",
+   "clear": true,
+   "chapter": "Sabse chaudi sadak",
+   "film": "svm/sadak#0"
+  },
+  {
+   "say": "ये वाली तो सेबों से चिपकी है. नया फल आया, सेब जैसा ही... बस ज़रा सा ऊपर. और संतरों की तरफ़ गिर गया. गलत!",
+   "caption": "Yeh wali toh sebon se chipki hai. Naya phal aaya, seb jaisa hi... bas zara sa upar. Aur santron ki taraf gir gaya. Galat!",
+   "mood": "confused",
+   "film": "svm/sadak#1"
+  },
+  {
+   "say": "अब बीच वाली लाइन लो. उसे दोनों तरफ़ बराबर चौड़ा करते जाओ, जैसे सड़क बन रही हो.",
+   "caption": "Ab beech wali line lo. Usse dono taraf barabar chauda karte jaao, jaise sadak ban rahi ho.",
+   "film": "svm/sadak#2",
+   "film_at": "beech wali"
+  },
+  {
+   "say": "सड़क तब तक फैली, जब तक किसी फल से ना टकराई. चौड़ाई हुई चार. और नया फल अब सेब की तरफ़ है, सही!",
+   "caption": "Sadak tab tak phaili, jab tak kisi phal se na takraayi. Chaudai hui 4. Aur naya phal ab seb ki taraf hai, sahi!",
+   "hop": "sahi!",
+   "film": "svm/sadak#3"
+  },
+  {
+   "say": "किनारे को छूने वाले ये तीन फल देखो. इन्हें सपोर्ट वेक्टर कहते हैं. पूरी सड़क इन्हीं पर टिकी है.",
+   "caption": "Kinaare ko chhoone wale yeh 3 phal dekho. Inhein support vector kehte hain. Poori sadak inhi par tiki hai.",
+   "film": "svm/sadak#4",
+   "film_at": "yeh 3"
+  },
+  {
+   "say": "बाकी सब फल हटा दो... सड़क बिल्कुल वही! दूर वालों से कोई फ़र्क नहीं पड़ता.",
+   "caption": "Baaki sab phal hata do... sadak bilkul wahi! Door walon se koi farq nahi padta.",
+   "mood": "surprised",
+   "film": "svm/sadak#5"
+  },
+  {
+   "say": "फैसला एक स्कोर से होता है. हर फीचर को उसके वज़न से गुना करो, और जोड़ दो. प्लस आया तो संतरा... माइनस आया तो सेब.",
+   "caption": "Faisla ek score se hota hai. Har feature ko uske weight se guna karo, aur jod do. Plus aaya toh santra... minus aaya toh seb.",
+   "clear": true,
+   "chapter": "Score se faisla",
+   "add": [
+    {
+     "text": "Score = w1 × x1 + w2 × x2 + b",
+     "color": "yellow",
+     "at": "Har feature"
+    },
+    {
+     "text": "Plus: santra",
+     "color": "orange",
+     "at": "Plus"
+    },
+    {
+     "text": "Minus: seb",
+     "color": "blue",
+     "at": "minus aaya"
+    }
+   ]
+  },
+  {
+   "say": "एक फल लो. एक सौ तीस ग्राम का, और खुरदुरापन सात. सब हिस्से जोड़े, तो स्कोर आया... एक. यानी संतरा!",
+   "caption": "Ek phal lo. 130 gram ka, aur khurdurapan 7. Sab hisse jode, toh score aaya... 1. Yaani santra!",
+   "clear": true,
+   "good": true,
+   "add": [
+    {
+     "text": "130 gram, khurdurapan 7",
+     "color": "white",
+     "at": "130 gram"
+    },
+    {
+     "text": "−3.25 + 3.5 + 0.75 = 1",
+     "color": "orange",
+     "at": "Sab hisse"
+    }
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! एक और फल का स्कोर आया, माइनस ज़ीरो पॉइंट एक. ये सेब है... या संतरा?",
+   "caption": "Ab tumhari baari! Ek aur phal ka score aaya, minus 0.1. Yeh seb hai... ya santra?",
+   "clear": true,
+   "pause": 1.5,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Score = −0.1",
+     "color": "yellow",
+     "at": "minus 0.1"
+    },
+    {
+     "text": "Seb ya santra?",
+     "color": "white",
+     "at": "Yeh seb"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "ya santra",
+    "where": "right"
+   }
+  },
+  {
+   "say": "माइनस है, तो सेब. शाबाश! पर ज़ीरो के बहुत पास है, यानी बीच की लाइन के बिल्कुल किनारे. थोड़ा संभलकर!",
+   "caption": "Minus hai, toh seb. Shabaash! Par 0 ke bahut paas hai, yaani beech ki line ke bilkul kinaare. Thoda sambhalkar!",
+   "add": [
+    {
+     "text": "0 ke paas: pakka nahi",
+     "color": "pink",
+     "at": "Par 0"
+    }
+   ],
+   "extend": [
+    {
+     "line": 1,
+     "text": "Seb!",
+     "color": "green",
+     "at": "toh seb",
+     "arrow": false
+    }
+   ]
+  },
+  {
+   "say": "असली डेटा में कोई संतरा सेबों के बीच भी मिल जाता है. तो थोड़ी गलती माफ़ करनी पड़ती है. कितनी सज़ा दें, ये बताता है सी.",
+   "caption": "Asli data mein koi santra sebon ke beech bhi mil jaata hai. Toh thodi galti maaf karni padti hai. Kitni saza dein, yeh bataata hai C.",
+   "clear": true,
+   "chapter": "Thodi galti maaf",
+   "add": [
+    {
+     "text": "C = galti ki saza",
+     "color": "yellow",
+     "at": "Kitni saza"
+    }
+   ]
+  },
+  {
+   "say": "सी एक रखा, तो चौड़ाई चार. सी बहुत छोटा किया, तो चौड़ाई दस से भी ऊपर! पर ज़्यादा फल सड़क पर आ गए.",
+   "caption": "C 1 rakha, toh chaudai 4. C bahut chhota kiya, toh chaudai 10 se bhi upar! Par zyada phal sadak par aa gaye.",
+   "add": [
+    {
+     "text": "C = 1: chaudai 4",
+     "color": "white",
+     "at": "C 1"
+    },
+    {
+     "text": "C = 0.01: chaudai 10.8",
+     "color": "orange",
+     "at": "C bahut"
+    }
+   ]
+  },
+  {
+   "say": "अब मुश्किल सवाल. एक ग्रुप बीच में है, और दूसरा उसके चारों तरफ़. सीधी लाइन कहाँ खींचोगे?",
+   "caption": "Ab mushkil sawaal. Ek group beech mein hai, aur doosra uske chaaron taraf. Seedhi line kahan kheenchoge?",
+   "clear": true,
+   "chapter": "Kernel ka jaadu",
+   "mood": "homeEager",
+   "film": "svm/kernel-uthao#0",
+   "film_at": "Ek group"
+  },
+  {
+   "say": "कहीं भी खींचो, बीच वालों के साथ बाहर वाले भी आ जाते हैं. सीधी लाइन फेल!",
+   "caption": "Kahin bhi kheencho, beech walon ke saath bahar wale bhi aa jaate hain. Seedhi line fail!",
+   "mood": "confused",
+   "film": "svm/kernel-uthao#1"
+  },
+  {
+   "say": "तो एक नया फीचर जोड़ो. बीच से दूरी का स्क्वेयर. अब साइड से देखो... दूर वाले ऊपर उठ गए!",
+   "caption": "Toh ek naya feature jodo. Beech se doori ka square. Ab side se dekho... door wale upar uth gaye!",
+   "film": "svm/kernel-uthao#2",
+   "film_at": "Ab side"
+  },
+  {
+   "say": "अब एक सीधी लाइन काफ़ी है! अंदर वाले नीचे, बाहर वाले ऊपर. जादू है ना?",
+   "caption": "Ab ek seedhi line kaafi hai! Andar wale neeche, bahar wale upar. Jaadu hai na?",
+   "hop": "Jaadu",
+   "film": "svm/kernel-uthao#3"
+  },
+  {
+   "say": "वापस ऊपर से देखो. वही लाइन गोल घेरा बन गई! कर्नल यही काम, नए फीचर बनाए बिना कर देता है.",
+   "caption": "Wapas upar se dekho. Wahi line gol ghera ban gayi! Kernel yahi kaam, naye feature banaye bina kar deta hai.",
+   "film": "svm/kernel-uthao#4"
+  },
+  {
+   "say": "एक आम गलती. गामा नाम की सेटिंग बहुत बड़ी रख दी. ट्रेन में स्कोर पूरा एक... पर नए डेटा पर ज़ीरो पॉइंट सात नौ. मॉडल रट गया!",
+   "caption": "Ek aam galti. Gamma naam ki setting bahut badi rakh di. Train mein score poora 1... par naye data par 0.79. Model rat gaya!",
+   "clear": true,
+   "chapter": "Galti aur use",
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "gamma bahut bada",
+     "color": "yellow",
+     "at": "Gamma"
+    },
+    {
+     "text": "Train: 1",
+     "color": "green",
+     "at": "Train mein"
+    },
+    {
+     "text": "Naya data: 0.79",
+     "color": "pink",
+     "at": "par naye"
+    }
+   ]
+  },
+  {
+   "say": "और स्केलिंग ज़रूर करना, ये दूरी पर चलता है. छोटे या बीच के डेटा पर अच्छा है. लाखों रो हों, तो बहुत टाइम लेता है.",
+   "caption": "Aur scaling zaroor karna, yeh doori par chalta hai. Chhote ya beech ke data par achha hai. Laakhon row hon, toh bahut time leta hai.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Scaling zaroor karo",
+     "color": "yellow",
+     "at": "scaling"
+    },
+    {
+     "text": "Chhota, beech ka data: achha",
+     "color": "green",
+     "at": "Chhote"
+    },
+    {
+     "text": "Laakhon row: dheema",
+     "color": "pink",
+     "at": "Laakhon"
+    }
+   ]
+  },
+  {
+   "say": "प्रैक्टिस का वक्त! वीडियो रोको, और जवाब सोचो.",
+   "caption": "Practice ka waqt! Video roko, aur jawab socho.",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "Score = 3: seb ya santra?",
+     "color": "yellow"
+    },
+    {
+     "text": "Door ka phal hata: sadak badli?",
+     "color": "yellow"
+    },
+    {
+     "text": "x = 1, y = 2: x² + y² =",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "aur jawab",
+    "where": [
+     1090,
+     300
+    ],
+    "size": 70
+   }
+  },
+  {
+   "say": "प्लस है, तो संतरा. दूर का फल हटाने से सड़क नहीं बदलेगी. और एक जमा चार... पाँच!",
+   "caption": "Plus hai, toh santra. Door ka phal hataane se sadak nahi badlegi. Aur 1 jama 4... 5!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "santra",
+     "color": "green",
+     "at": "toh santra",
+     "arrow": false
+    },
+    {
+     "line": 1,
+     "text": "nahi",
+     "color": "green",
+     "at": "nahi",
+     "arrow": false
+    },
+    {
+     "line": 2,
+     "text": "5",
+     "color": "green",
+     "at": "5!",
+     "arrow": false
+    }
+   ]
+  },
+  {
+   "say": "बहुत खूब! पर मॉडल कितना सही है, और गलती किस तरह की है? अगला वीडियो, कन्फ्यूज़न मैट्रिक्स.",
+   "caption": "Bahut khoob! Par model kitna sahi hai, aur galti kis tarah ki hai? Agla video, confusion matrix.",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: confusion matrix",
+     "color": "yellow",
+     "at": "confusion"
+    }
+   ]
+  },
+  {
+   "say": "तब तक... बाय बाय!",
+   "caption": "Tab tak... bye bye!",
+   "clear": true,
+   "hop": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   }
+  }
+ ],
+ "youtube": {
+  "search": "svm in hindi",
+  "title": "SVM in Hindi: sabse chaudi sadak, support vector aur kernel | Machine Learning",
+  "description": "SVM in Hindi (सपोर्ट वेक्टर मशीन): 2 group ke beech sabse chaudi sadak, support vectors, C ka matlab, aur kernel ka gol ghera.\n\n#SVM #MachineLearning #MLinHindi",
+  "tags": [
+   "svm in hindi",
+   "support vector machine in hindi",
+   "svm in machine learning",
+   "support vector machine",
+   "kernel trick in hindi",
+   "machine learning in hindi"
+  ]
+ }
+}

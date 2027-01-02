@@ -1,0 +1,391 @@
+{
+ "title": "K-Means",
+ "subtitle": "Unsupervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "25 + 30 + 60 + 65 + 70",
+   "answer": "250"
+  },
+  {
+   "calc": "250 / 5",
+   "answer": "50"
+  },
+  {
+   "calc": "35 - 25",
+   "answer": "10"
+  },
+  {
+   "calc": "65 - 35",
+   "answer": "30"
+  },
+  {
+   "calc": "(20 + 25 + 30 + 35 + 390) / 5",
+   "answer": "100"
+  },
+  {
+   "calc": "(4 + 6 + 8) / 3",
+   "answer": "6"
+  },
+  {
+   "calc": "(10 + 20 + 60) / 3",
+   "answer": "30"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! सोचो, तुम्हारी दुकान में पाँच सौ ग्राहक आते हैं. हर एक के लिए अलग ऑफर बना पाओगे?",
+   "caption": "Namaste dosto! Socho, tumhari dukaan mein 500 grahak aate hain. Har ek ke liye alag offer bana paoge?",
+   "mood": "homeEager",
+   "chapter": "Dukaan ka sawaal",
+   "add": [
+    {
+     "text": "500 grahak",
+     "color": "yellow",
+     "at": "500"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Har ek",
+    "where": "right"
+   }
+  },
+  {
+   "say": "नहीं ना! पर अगर वो तीन चार ग्रुप में बँट जाएँ, तो हर ग्रुप के लिए एक ही ऑफर काफ़ी है. यही काम करता है... के मीन्स!",
+   "caption": "Nahi na! Par agar woh 3-4 group mein bant jaayein, toh har group ke liye ek hi offer kaafi hai. Yahi kaam karta hai... K-Means!",
+   "add": [
+    {
+     "text": "K-Means: ek jaise log, ek group",
+     "color": "green",
+     "at": "Yahi kaam"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Yahi kaam",
+    "where": [
+     640,
+     370
+    ],
+    "size": 95
+   },
+   "hop": "K-Means"
+  },
+  {
+   "say": "चलो, करके दिखाती हूँ! ये छह लोगों की उम्र है. बीस, पच्चीस, तीस... और साठ, पैंसठ, सत्तर.",
+   "caption": "Chalo, karke dikhati hoon! Yeh 6 logon ki umar hai. 20, 25, 30... aur 60, 65, 70.",
+   "clear": true,
+   "chapter": "K-Means kaise chalta hai",
+   "film": "kmeans/umar#0",
+   "add": [
+    {
+     "text": "6 umar, 2 group",
+     "color": "yellow"
+    }
+   ],
+   "film_hide": [
+    "i"
+   ]
+  },
+  {
+   "say": "हमें दो ग्रुप चाहिए, तो के बराबर दो. अब दो सेंटर कहीं भी रख दो. मैंने रखे बीस और पच्चीस पर.",
+   "caption": "Humein 2 group chahiye, toh K = 2. Ab 2 centre kahin bhi rakh do. Maine rakhe 20 aur 25 par.",
+   "film": "kmeans/umar#1",
+   "film_at": "Maine",
+   "extend": [
+    {
+     "line": 0,
+     "text": "K = 2",
+     "color": "green",
+     "at": "K = 2"
+    }
+   ],
+   "film_hide": [
+    "i"
+   ]
+  },
+  {
+   "say": "पहला कदम, जुड़ो! हर उम्र अपने सबसे पास वाले सेंटर से जुड़ जाती है. देखो, बीस बेचारा अकेला रह गया!",
+   "caption": "Pehla kadam, judo! Har umar apne sabse paas wale centre se jud jaati hai. Dekho, 20 bechara akela reh gaya!",
+   "film": "kmeans/umar#2",
+   "film_at": "Har umar",
+   "look": true,
+   "film_hide": [
+    "i"
+   ]
+  },
+  {
+   "say": "दूसरा कदम, खिसको! हर सेंटर अपने ग्रुप के एवरेज पर चला जाता है. वो देखो, चला!",
+   "caption": "Doosra kadam, khisko! Har centre apne group ke average par chala jaata hai. Woh dekho, chala!",
+   "film": "kmeans/umar#3",
+   "film_at": "Woh dekho",
+   "look": true,
+   "film_hide": [
+    "i"
+   ]
+  },
+  {
+   "say": "पचास कैसे आया? पाँचों उम्र जोड़ो, हुआ ढाई सौ. पाँच से भाग दो... पचास!",
+   "caption": "50 kaise aaya? Paanchon umar jodo, hua 250. 5 se bhaag do... 50!",
+   "clear": true,
+   "add": [
+    {
+     "text": "25 + 30 + 60 + 65 + 70 = 250",
+     "color": "white",
+     "at": "Paanchon"
+    },
+    {
+     "text": "250 / 5 = 50",
+     "color": "yellow",
+     "at": "5 se bhaag"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "अब वही दो कदम दोबारा. पच्चीस और तीस के लिए अब नीला सेंटर ज़्यादा पास है. तो उन्होंने ग्रुप बदल लिया!",
+   "caption": "Ab wahi 2 kadam dobara. 25 aur 30 ke liye ab neela centre zyada paas hai. Toh unhone group badal liya!",
+   "clear": true,
+   "film": "kmeans/umar#4",
+   "add": [
+    {
+     "text": "Dobara: judo, phir khisko",
+     "color": "yellow"
+    }
+   ],
+   "film_hide": [
+    "i"
+   ]
+  },
+  {
+   "say": "सेंटर फिर खिसके. एक पच्चीस पर, एक पैंसठ पर. अब ग्रुप कितने साफ दिख रहे हैं, है ना?",
+   "caption": "Centre phir khiske. Ek 25 par, ek 65 par. Ab group kitne saaf dikh rahe hain, hai na?",
+   "film": "kmeans/umar#5",
+   "film_at": "Centre",
+   "film_hide": [
+    "i"
+   ]
+  },
+  {
+   "say": "एक बार और नापते हैं... कोई नहीं हिला! मतलब काम खत्म. बस इतना ही!",
+   "caption": "Ek baar aur naapte hain... Koi nahi hila! Matlab kaam khatam. Bas itna hi!",
+   "film": "kmeans/umar#6",
+   "doodle": {
+    "kind": "tick",
+    "at": "Koi nahi",
+    "where": [
+     1090,
+     190
+    ],
+    "size": 80
+   },
+   "hop": "Bas itna",
+   "film_hide": [
+    "i"
+   ]
+  },
+  {
+   "say": "तो याद रखो. जुड़ो... खिसको... और दोहराओ, जब तक सब रुक ना जाएँ.",
+   "caption": "Toh yaad rakho. Judo... khisko... aur dohrao, jab tak sab ruk na jaayein.",
+   "clear": true,
+   "add": [
+    {
+     "text": "1. Judo: paas wala centre",
+     "color": "blue",
+     "at": "Judo"
+    },
+    {
+     "text": "2. Khisko: group ka average",
+     "color": "orange",
+     "at": "khisko"
+    },
+    {
+     "text": "3. Dohrao: jab tak sab ruk jaayein",
+     "color": "green",
+     "at": "dohrao"
+    }
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! एक नया इंसान आया, उम्र पैंतीस. सेंटर हैं पच्चीस और पैंसठ. वो किस ग्रुप में जाएगा?",
+   "caption": "Ab tumhari baari! Ek naya insaan aaya, umar 35. Centre hain 25 aur 65. Woh kis group mein jaayega?",
+   "clear": true,
+   "chapter": "Tumhari baari",
+   "mood": "homeEager",
+   "pause": 1.5,
+   "add": [
+    {
+     "text": "Nayi umar: 35",
+     "color": "yellow",
+     "at": "umar 35"
+    },
+    {
+     "text": "Centre: 25 aur 65",
+     "color": "white",
+     "at": "Centre hain"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Woh kis",
+    "where": "right"
+   }
+  },
+  {
+   "say": "पच्चीस से दूरी है दस. पैंसठ से दूरी है तीस. तो वो जाएगा... पच्चीस वाले ग्रुप में! शाबाश!",
+   "caption": "25 se doori hai 10. 65 se doori hai 30. Toh woh jaayega... 25 wale group mein! Shabaash!",
+   "add": [
+    {
+     "text": "35 − 25 = 10",
+     "color": "green",
+     "at": "25 se"
+    },
+    {
+     "text": "65 − 35 = 30",
+     "color": "white",
+     "at": "65 se"
+    },
+    {
+     "text": "25 wala group!",
+     "color": "green",
+     "at": "25 wale"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "रुको! अब एक ज़रूरी बात. ये पाँच उम्र हैं, बीस से चालीस तक. सेंटर तीस पर है. सब ठीक.",
+   "caption": "Ruko! Ab ek zaroori baat. Yeh 5 umar hain, 20 se 40 tak. Centre 30 par hai. Sab theek.",
+   "clear": true,
+   "chapter": "Kahan galti hoti hai",
+   "mood": "surprised",
+   "film": "kmeans/outlier#0",
+   "film_at": "Yeh 5",
+   "add": [
+    {
+     "text": "Galti yahan hoti hai",
+     "color": "pink"
+    }
+   ]
+  },
+  {
+   "say": "अब किसी ने गलती से चालीस की जगह... तीन सौ नब्बे लिख दिया!",
+   "caption": "Ab kisi ne galti se 40 ki jagah... 390 likh diya!",
+   "film": "kmeans/outlier#1",
+   "film_at": "390",
+   "mood": "surprised"
+  },
+  {
+   "say": "अरे! सेंटर खिंचकर सौ पर चला गया. वहाँ तो कोई इंसान है ही नहीं! इसलिए, डेटा पहले साफ करो.",
+   "caption": "Arre! Centre kheenchkar 100 par chala gaya. Wahan toh koi insaan hai hi nahi! Isliye, data pehle saaf karo.",
+   "film": "kmeans/outlier#2",
+   "film_at": "Centre",
+   "mood": "confused",
+   "extend": [
+    {
+     "line": 0,
+     "text": "500 / 5 = 100",
+     "color": "white",
+     "at": "100 par"
+    }
+   ]
+  },
+  {
+   "say": "अब थोड़ी प्रैक्टिस! वीडियो रोको, और पहले खुद सोचो.",
+   "caption": "Ab thodi practice! Video roko, aur pehle khud socho.",
+   "clear": true,
+   "chapter": "Practice",
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "4, 6, 8 ka centre =",
+     "color": "yellow"
+    },
+    {
+     "text": "10, 20, 60 ka centre =",
+     "color": "yellow"
+    },
+    {
+     "text": "Centre 5 aur 20. 9 kahan?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "pehle khud",
+    "where": [
+     1080,
+     190
+    ],
+    "size": 75
+   }
+  },
+  {
+   "say": "चार, छह, आठ का सेंटर है छह. दस, बीस, साठ का... तीस. और नौ जाएगा पाँच के पास!",
+   "caption": "4, 6, 8 ka centre hai 6. 10, 20, 60 ka... 30. Aur 9 jaayega 5 ke paas!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "6",
+     "color": "green",
+     "arrow": false,
+     "at": "hai 6"
+    },
+    {
+     "line": 1,
+     "text": "30",
+     "color": "green",
+     "arrow": false,
+     "at": "30. Aur"
+    },
+    {
+     "line": 2,
+     "text": "5 ke paas",
+     "color": "green",
+     "arrow": false,
+     "at": "5 ke paas"
+    }
+   ]
+  },
+  {
+   "say": "शाबाश! पर ये के कितना रखें, कैसे पता चले? वो अगले वीडियो में.",
+   "caption": "Shabaash! Par yeh K kitna rakhein, kaise pata chale? Woh agle video mein.",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "K kitna rakhein?",
+     "color": "yellow",
+     "at": "Par yeh"
+    }
+   ]
+  },
+  {
+   "say": "तब तक... बाय बाय!",
+   "caption": "Tab tak... bye bye!",
+   "hop": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "clear": true
+  }
+ ],
+ "youtube": {
+  "search": "k means clustering in hindi",
+  "title": "K-Means Clustering in Hindi: 6 umar, 2 group, haath se hisaab | Machine Learning",
+  "description": "K-Means clustering in Hindi (के-मीन्स क्लस्टरिंग): dekho ki K-Means do kadam mein group kaise banata hai, aur ek galat value centre ko kaise kheench leti hai.\n\n#MachineLearning #KMeans #MLinHindi",
+  "tags": [
+   "k means clustering in hindi",
+   "k means clustering",
+   "k means algorithm",
+   "machine learning in hindi",
+   "unsupervised learning in hindi",
+   "clustering in machine learning"
+  ]
+ }
+}

@@ -1,0 +1,409 @@
+{
+ "title": "Optimizer",
+ "subtitle": "PyTorch aur Deep Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "5 - 0.1 * 2",
+   "answer": "4.8"
+  },
+  {
+   "calc": "1 - 0.1 * (-4)",
+   "answer": "1.4"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! सोचो, घने कोहरे में पहाड़ से उतर रहे हो. दूर का कुछ नहीं दिखता. नीचे कैसे पहुँचोगे?",
+   "caption": "Namaste dosto! Socho, ghane kohre mein pahaad se utar rahe ho. Door ka kuch nahi dikhta. Neeche kaise pahunchoge?",
+   "chapter": "Kohre mein pahaad",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Kohra, pahaad, aur tum",
+     "color": "yellow",
+     "at": "Socho"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Neeche",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "पैर के नीचे की ढलान देखो, और उतरते जाओ! मॉडल भी यही करता है. और हर कदम कैसा हो, ये तय करता है... ऑप्टिमाइज़र!",
+   "caption": "Pair ke neeche ki dhalaan dekho, aur utarte jaao! Model bhi yahi karta hai. Aur har kadam kaisa ho, yeh tay karta hai... optimizer!",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Optimizer = agla kadam kaisa ho",
+     "color": "green",
+     "at": "yeh tay"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "yeh tay",
+    "where": [
+     1085,
+     325
+    ],
+    "size": 82
+   },
+   "hop": "optimizer"
+  },
+  {
+   "say": "फॉर्मूला बस इतना है. नया वेट, यानी पुराना वेट, माइनस, लर्निंग रेट गुणा ग्रेडिएंट.",
+   "caption": "Formula bas itna hai. Naya weight, yaani purana weight, minus, learning rate guna gradient.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "naya w = purana w − lr × gradient",
+     "color": "yellow",
+     "at": "Naya weight"
+    }
+   ]
+  },
+  {
+   "say": "ग्रेडिएंट बताता है ढलान किधर है. और लर्निंग रेट बताता है कदम कितना बड़ा है.",
+   "caption": "Gradient batata hai dhalaan kidhar hai. Aur learning rate batata hai kadam kitna bada hai.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "gradient: dhalaan",
+     "color": "white",
+     "at": "Gradient"
+    },
+    {
+     "text": "lr: kadam kitna bada",
+     "color": "blue",
+     "at": "Aur learning"
+    }
+   ]
+  },
+  {
+   "say": "ये है लॉस की घाटी. सबसे नीचे पहुँचना है, तीन पर. अभी हम ज़ीरो पर खड़े हैं. यहाँ ढलान माइनस छह है.",
+   "caption": "Yeh hai loss ki ghaati. Sabse neeche pahunchna hai, 3 par. Abhi hum 0 par khade hain. Yahan dhalaan -6 hai.",
+   "clear": true,
+   "chapter": "Minus ka nishaan",
+   "mood": "homeHappy",
+   "film": "torch-optimizer/minus-ka-nishaan#0",
+   "film_at": "Yeh hai"
+  },
+  {
+   "say": "लर्निंग रेट ज़ीरो पॉइंट एक लिया. माइनस और माइनस मिलकर प्लस! तो वेट बढ़कर... ज़ीरो पॉइंट छह हुआ.",
+   "caption": "Learning rate 0.1 liya. Minus aur minus milkar plus! Toh weight badhkar... 0.6 hua.",
+   "mood": "homeHappy",
+   "film": "torch-optimizer/minus-ka-nishaan#1",
+   "film_at": "Toh weight",
+   "look": true
+  },
+  {
+   "say": "और आगे चलो. ढलान हल्की होती गई, तो हर कदम अपने आप छोटा होता गया. नीचे की पट्टियाँ देखो!",
+   "caption": "Aur aage chalo. Dhalaan halki hoti gayi, toh har kadam apne aap chhota hota gaya. Neeche ki pattiyan dekho!",
+   "mood": "homeHappy",
+   "film": "torch-optimizer/minus-ka-nishaan#3",
+   "film_at": "Dhalaan"
+  },
+  {
+   "say": "अब दूसरी तरफ से शुरू करो, छह से. यहाँ ढलान उल्टी है, यानी प्लस छह.",
+   "caption": "Ab doosri taraf se shuru karo, 6 se. Yahan dhalaan ulti hai, yaani plus 6.",
+   "mood": "homeHappy",
+   "film": "torch-optimizer/minus-ka-nishaan#4",
+   "film_at": "doosri taraf"
+  },
+  {
+   "say": "इस बार वेट घट गया! यानी वो एक माइनस का निशान, दोनों तरफ से सही रास्ता दिखाता है. कमाल है ना?",
+   "caption": "Is baar weight ghat gaya! Yaani woh ek minus ka nishaan, dono taraf se sahi raasta dikhata hai. Kamaal hai na?",
+   "mood": "homeHappy",
+   "film": "torch-optimizer/minus-ka-nishaan#5",
+   "film_at": "Is baar",
+   "hop": "Kamaal"
+  },
+  {
+   "say": "अब सबसे ज़रूरी सेटिंग, लर्निंग रेट. बहुत छोटा रखा, तो पहुँचने में बहुत देर लगेगी. और बहुत बड़ा रखा तो?",
+   "caption": "Ab sabse zaroori setting, learning rate. Bahut chhota rakha, toh pahunchne mein bahut der lagegi. Aur bahut bada rakha toh?",
+   "clear": true,
+   "chapter": "Learning rate",
+   "mood": "homeHappy",
+   "film": "torch-transfer/achhi-jagah#2",
+   "film_at": "Aur bahut"
+  },
+  {
+   "say": "अरे! हर कदम घाटी के पार कूद गया. लॉस घटने की जगह बढ़ गया! ऐसा हो, तो लर्निंग रेट दस गुना छोटा करो.",
+   "caption": "Arre! Har kadam ghaati ke paar kood gaya. Loss ghatne ki jagah badh gaya! Aisa ho, toh learning rate 10 guna chhota karo.",
+   "mood": "surprised",
+   "film": "torch-transfer/achhi-jagah#3",
+   "film_at": "Har kadam"
+  },
+  {
+   "say": "एक कदम कितने डेटा पर? सारा डेटा लो, तो हर कदम महँगा. एक ही फोटो लो, तो रास्ता डगमगाता है.",
+   "caption": "Ek kadam kitne data par? Saara data lo, toh har kadam mehnga. Ek hi photo lo, toh raasta dagmagata hai.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Saara data: mehnga",
+     "color": "pink",
+     "at": "Saara data"
+    },
+    {
+     "text": "1 photo: raasta hile",
+     "color": "orange",
+     "at": "Ek hi photo"
+    }
+   ]
+  },
+  {
+   "say": "इसलिए बीच का रास्ता, मिनी बैच. जैसे एक बार में सौ फोटो. आज लगभग सब यही करते हैं.",
+   "caption": "Isliye beech ka raasta, mini-batch. Jaise ek baar mein 100 photos. Aaj lagbhag sab yahi karte hain.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Mini-batch: jaise 100 photos",
+     "color": "green",
+     "at": "mini-batch"
+    }
+   ],
+   "doodle": {
+    "kind": "tick",
+    "at": "Aaj",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "अब मज़ेदार चीज़, मोमेंटम. एक ही घाटी, दो गेंदें. रास्ते में एक छोटा गड्ढा है. असली नीचे वाली जगह उसके आगे है.",
+   "caption": "Ab mazedaar cheez, momentum. Ek hi ghaati, 2 gend. Raaste mein ek chhota gaddha hai. Asli neeche wali jagah uske aage hai.",
+   "clear": true,
+   "chapter": "Momentum: pichhla josh",
+   "mood": "homeHappy",
+   "film": "torch-optimizer/chhota-gaddha#0",
+   "film_at": "Ek hi"
+  },
+  {
+   "say": "नीचे वाली गेंद अपना पुराना जोश साथ रखती है. ढलान एक ही तरफ रही, तो उसकी स्पीड बढ़ती गई!",
+   "caption": "Neeche wali gend apna purana josh saath rakhti hai. Dhalaan ek hi taraf rahi, toh uski speed badhti gayi!",
+   "mood": "homeHappy",
+   "film": "torch-optimizer/chhota-gaddha#1",
+   "film_at": "toh uski"
+  },
+  {
+   "say": "दो सौ कदम बाद देखो. ऊपर वाली गड्ढे में अटक गई. नीचे वाली पार निकल गई! पर हर गड्ढे से निकलना पक्का नहीं होता.",
+   "caption": "200 kadam baad dekho. Upar wali gaddhe mein atak gayi. Neeche wali paar nikal gayi! Par har gaddhe se nikalna pakka nahi hota.",
+   "mood": "homeHappy",
+   "film": "torch-optimizer/chhota-gaddha#5",
+   "film_at": "Upar wali",
+   "look": true
+  },
+  {
+   "say": "अगला आइडिया, हर वेट का अपना कदम. एडाग्रैड पुराने ग्रेडिएंट के स्क्वेयर जोड़ता रहता है, इसलिए उसका कदम घटता जाता है.",
+   "caption": "Agla idea, har weight ka apna kadam. Adagrad purane gradient ke square jodta rehta hai, isliye uska kadam ghatta jaata hai.",
+   "clear": true,
+   "chapter": "Adagrad se Adam",
+   "mood": "homeHappy",
+   "film": "torch-optimizer/adagrad-thakta#2",
+   "film_at": "Adagrad"
+  },
+  {
+   "say": "एडम सिर्फ हाल के ग्रेडिएंट देखता है, और मोमेंटम भी मिलाता है. पचास कदम बाद देखो, कौन थका और कौन चल रहा है!",
+   "caption": "Adam sirf haal ke gradient dekhta hai, aur momentum bhi milata hai. 50 kadam baad dekho, kaun thaka aur kaun chal raha hai!",
+   "mood": "homeHappy",
+   "film": "torch-optimizer/adagrad-thakta#4",
+   "film_at": "50 kadam"
+  },
+  {
+   "say": "अब तुम्हारी बारी! वेट है पाँच, ग्रेडिएंट दो, और लर्निंग रेट ज़ीरो पॉइंट एक. नया वेट क्या होगा?",
+   "caption": "Ab tumhari baari! Weight hai 5, gradient 2, aur learning rate 0.1. Naya weight kya hoga?",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 1.5,
+   "add": [
+    {
+     "text": "w = 5, gradient = 2, lr = 0.1",
+     "color": "white",
+     "at": "Weight hai"
+    },
+    {
+     "text": "naya w =",
+     "color": "yellow",
+     "at": "Naya weight"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Naya weight",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "ज़ीरो पॉइंट एक गुणा दो, यानी ज़ीरो पॉइंट दो. पाँच में से घटाओ... चार पॉइंट आठ! शाबाश!",
+   "caption": "0.1 guna 2, yaani 0.2. 5 mein se ghatao... 4.8! Shabaash!",
+   "mood": "homeHappy",
+   "extend": [
+    {
+     "line": 1,
+     "text": "5 − 0.1 × 2 = 4.8",
+     "color": "green",
+     "arrow": false,
+     "at": "5 mein se"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "एक छुपी हुई गलती! मॉडल में नई लेयर लगाई, पर ऑप्टिमाइज़र पुराना? वो लेयर कभी नहीं सीखेगी, और एरर भी नहीं आएगा. ऑप्टिमाइज़र भी नया बनाओ.",
+   "caption": "Ek chhupi hui galti! Model mein nayi layer lagayi, par optimizer purana? Woh layer kabhi nahi seekhegi, aur error bhi nahi aayega. Optimizer bhi naya banao.",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "Nayi layer + purana optimizer",
+     "color": "pink",
+     "at": "Model mein"
+    },
+    {
+     "text": "Seekhegi nahi, error bhi nahi",
+     "color": "white",
+     "at": "Woh layer"
+    },
+    {
+     "text": "Nayi layer + naya optimizer",
+     "color": "green",
+     "at": "Optimizer bhi"
+    }
+   ]
+  },
+  {
+   "say": "तो कौन सा चुनें? पहली कोशिश एडम से करो. फोटो वाले नेटवर्क में, सही सेटिंग के साथ, मोमेंटम वाला भी बहुत अच्छा चलता है.",
+   "caption": "Toh kaunsa chunein? Pehli koshish Adam se karo. Photo wale network mein, sahi setting ke saath, momentum wala bhi bahut achha chalta hai.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Pehli koshish: Adam, lr 0.001",
+     "color": "green",
+     "at": "Pehli koshish"
+    },
+    {
+     "text": "Photo: SGD + momentum bhi",
+     "color": "blue",
+     "at": "Photo wale"
+    }
+   ]
+  },
+  {
+   "say": "प्रैक्टिस का टाइम! तीनों के जवाब सोचो. वीडियो रोक लो.",
+   "caption": "Practice ka time! Teeno ke jawab socho. Video rok lo.",
+   "clear": true,
+   "chapter": "Practice",
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "1 − 0.1 × (−4) =",
+     "color": "yellow"
+    },
+    {
+     "text": "Loss upar-neeche koode: lr?",
+     "color": "yellow"
+    },
+    {
+     "text": "Loss bahut dheere gire: lr?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Video rok",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "पहला, एक पॉइंट चार. लॉस कूदे, तो लर्निंग रेट छोटा करो. बहुत धीरे गिरे, तो थोड़ा बड़ा!",
+   "caption": "Pehla, 1.4. Loss koode, toh learning rate chhota karo. Bahut dheere gire, toh thoda bada!",
+   "mood": "homeHappy",
+   "extend": [
+    {
+     "line": 0,
+     "text": "1.4",
+     "color": "green",
+     "arrow": false,
+     "at": "1.4"
+    },
+    {
+     "line": 1,
+     "text": "chhota",
+     "color": "green",
+     "arrow": false,
+     "at": "chhota"
+    },
+    {
+     "line": 2,
+     "text": "bada",
+     "color": "green",
+     "arrow": false,
+     "at": "bada"
+    }
+   ],
+   "hop": "bada"
+  },
+  {
+   "say": "शानदार! अब सारे टुकड़े तैयार हैं. अगले वीडियो में उन्हें जोड़कर पूरी ट्रेनिंग चलाएँगे.",
+   "caption": "Shaandaar! Ab saare tukde taiyaar hain. Agle video mein unhe jodkar poori training chalayenge.",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: poori training",
+     "color": "yellow",
+     "at": "Agle video"
+    }
+   ]
+  },
+  {
+   "say": "तब तक मज़े करो... बाय बाय!",
+   "caption": "Tab tak maze karo... bye bye!",
+   "clear": true,
+   "mood": "homeHappy",
+   "doodle": {
+    "kind": "star",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "optimizer in deep learning in hindi",
+  "title": "Optimizer in Deep Learning in Hindi: SGD, momentum aur Adam",
+  "description": "Optimizer in deep learning in Hindi (ऑप्टिमाइज़र): learning rate, momentum aur Adam, ghaati aur gend ke saath, aur kaunsa kab lena hai.\n\n#DeepLearning #Optimizer #MLinHindi",
+  "tags": [
+   "optimizer in deep learning in hindi",
+   "optimizer in deep learning",
+   "adam optimizer in deep learning",
+   "learning rate in hindi",
+   "momentum optimizer in deep learning",
+   "sgd optimizer",
+   "gradient descent in hindi"
+  ]
+ }
+}

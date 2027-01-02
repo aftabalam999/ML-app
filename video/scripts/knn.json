@@ -1,0 +1,391 @@
+{
+ "title": "KNN",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "5 ** 2 + 4 ** 2",
+   "answer": "41"
+  },
+  {
+   "calc": "5 + 4",
+   "answer": "9"
+  },
+  {
+   "calc": "27000 / 3",
+   "answer": "9000"
+  },
+  {
+   "calc": "(3 ** 2 + 4 ** 2) / 5",
+   "answer": "5"
+  },
+  {
+   "calc": "3 + 4",
+   "answer": "7"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! नए शहर में अच्छा ढाबा ढूँढना है. क्या करोगे? आसपास के तीन चार लोगों से पूछोगे ना!",
+   "caption": "Namaste dosto! Naye shehar mein achha dhaba dhoondna hai. Kya karoge? Aas-paas ke 3-4 logon se poochhoge na!",
+   "chapter": "Padosi se poocho",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Achha dhaba kahan?",
+     "color": "yellow",
+     "at": "achha dhaba"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Kya karoge",
+    "where": "right"
+   }
+  },
+  {
+   "say": "और जो नाम ज़्यादा लोग लें, वहीं चल दोगे. के एन एन मॉडल भी ठीक यही करता है. पास वालों से पूछो... और वोट लो!",
+   "caption": "Aur jo naam zyada log lein, wahin chal doge. KNN model bhi theek yahi karta hai. Paas walon se poocho... aur vote lo!",
+   "add": [
+    {
+     "text": "KNN: paas wale K se vote lo",
+     "color": "green",
+     "at": "KNN"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Paas walon",
+    "where": [
+     640,
+     370
+    ],
+    "size": 90
+   }
+  },
+  {
+   "say": "ये दस पुराने फल हैं. नीले वाले सेब, नारंगी वाले संतरे. और सवाल के निशान वाला... नया फल. ये क्या है?",
+   "caption": "Yeh 10 purane phal hain. Neele wale seb, narangi wale santre. Aur sawaal ke nishaan wala... naya phal. Yeh kya hai?",
+   "clear": true,
+   "chapter": "K = 1, 3, 5",
+   "film": "knn/padosi-vote#0"
+  },
+  {
+   "say": "दाईं तरफ़ वज़न बढ़ता है, ऊपर खुरदुरापन. पहला कदम, नए फल से हर पुराने फल की दूरी नापो.",
+   "caption": "Daayin taraf wazan badhta hai, upar khurdurapan. Pehla kadam, naye phal se har purane phal ki doori naapo.",
+   "film": "knn/padosi-vote#1",
+   "film_at": "naye phal"
+  },
+  {
+   "say": "के बराबर एक रखा, तो सिर्फ़ सबसे पास वाला बोलेगा. वो सेब है, तो जवाब सेब. पर एक ही पड़ोसी पर इतना भरोसा?",
+   "caption": "K = 1 rakha, toh sirf sabse paas wala bolega. Woh seb hai, toh jawab seb. Par ek hi padosi par itna bharosa?",
+   "film": "knn/padosi-vote#2",
+   "film_at": "Woh seb"
+  },
+  {
+   "say": "अब के बराबर तीन. घेरा बड़ा हुआ. दो संतरे, एक सेब. अरे, जवाब पलट गया... संतरा!",
+   "caption": "Ab K = 3. Ghera bada hua. 2 santre, 1 seb. Arre, jawab palat gaya... santra!",
+   "mood": "surprised",
+   "film": "knn/padosi-vote#3",
+   "film_at": "Ghera"
+  },
+  {
+   "say": "के बराबर पाँच. तीन संतरे, दो सेब. जवाब अब भी संतरा. यानी ये फैसला ज़्यादा टिका हुआ है.",
+   "caption": "K = 5. 3 santre, 2 seb. Jawab ab bhi santra. Yaani yeh faisla zyada tika hua hai.",
+   "film": "knn/padosi-vote#4",
+   "film_at": "3 santre"
+  },
+  {
+   "say": "बस, तीन कदम याद रखो. दूरी नापो... सबसे पास वाले चुनो... और वोट लो!",
+   "caption": "Bas, 3 kadam yaad rakho. Doori naapo... sabse paas wale chuno... aur vote lo!",
+   "clear": true,
+   "hop": "aur vote",
+   "add": [
+    {
+     "text": "1. Doori naapo",
+     "color": "blue",
+     "at": "Doori"
+    },
+    {
+     "text": "2. Sabse paas wale K chuno",
+     "color": "orange",
+     "at": "sabse paas"
+    },
+    {
+     "text": "3. Vote lo",
+     "color": "green",
+     "at": "aur vote"
+    }
+   ]
+  },
+  {
+   "say": "दूरी नापें कैसे? मान लो दो फल हैं. वज़न में फ़र्क है पाँच, और खुरदुरेपन में फ़र्क है चार.",
+   "caption": "Doori naapein kaise? Maan lo 2 phal hain. Wazan mein farq hai 5, aur khurdurepan mein farq hai 4.",
+   "clear": true,
+   "chapter": "Doori ka hisaab",
+   "add": [
+    {
+     "text": "Farq: 5 aur 4",
+     "color": "yellow",
+     "at": "farq hai 5"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Doori",
+    "where": "right"
+   }
+  },
+  {
+   "say": "सीधी दूरी, जैसे चिड़िया उड़ती है. पच्चीस जमा सोलह, इकतालीस. उसका रूट... लगभग छह पॉइंट चार!",
+   "caption": "Seedhi doori, jaise chidiya udti hai. 25 jama 16, 41. Uska root... lagbhag 6.4!",
+   "add": [
+    {
+     "text": "5² + 4² = 25 + 16 = 41",
+     "color": "white",
+     "at": "25 jama"
+    },
+    {
+     "text": "41 ka root = 6.4",
+     "color": "green",
+     "at": "Uska root"
+    }
+   ]
+  },
+  {
+   "say": "और गली गली चलकर जाओ, तो बस जोड़ दो. पाँच जमा चार, नौ. इसे मैनहैटन दूरी कहते हैं.",
+   "caption": "Aur gali gali chalkar jaao, toh bas jod do. 5 jama 4, 9. Ise Manhattan doori kehte hain.",
+   "add": [
+    {
+     "text": "Gali gali: 5 + 4 = 9",
+     "color": "orange",
+     "at": "5 jama"
+    }
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! तुम्हारे घर जैसे तीन घर हैं. किराया है आठ हज़ार, नौ हज़ार, और दस हज़ार. तुम्हारे घर का अंदाज़ा?",
+   "caption": "Ab tumhari baari! Tumhare ghar jaise 3 ghar hain. Kiraya hai 8000, 9000, aur 10000. Tumhare ghar ka andaza?",
+   "clear": true,
+   "pause": 1.5,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "8000, 9000, 10000",
+     "color": "yellow",
+     "at": "8000"
+    },
+    {
+     "text": "Tumhara ghar = ?",
+     "color": "white",
+     "at": "Tumhare ghar ka"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "andaza",
+    "where": [
+     1040,
+     190
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "जवाब नंबर हो, तो वोट नहीं, एवरेज लेते हैं. सत्ताईस हज़ार भाग तीन... नौ हज़ार! शाबाश!",
+   "caption": "Jawab number ho, toh vote nahi, average lete hain. 27000 bhaag 3... 9000! Shabaash!",
+   "good": true,
+   "add": [
+    {
+     "text": "27000 / 3 = 9000",
+     "color": "green",
+     "at": "27000"
+    }
+   ]
+  },
+  {
+   "say": "रुको, सबसे बड़ी गलती अब आएगी! वज़न तो एक सौ दस से एक सौ सत्तर तक फैला है. पर खुरदुरापन बस नौ तक. देखो, वो दब गया!",
+   "caption": "Ruko, sabse badi galti ab aayegi! Wazan toh 110 se 170 tak phaila hai. Par khurdurapan bas 9 tak. Dekho, woh dab gaya!",
+   "clear": true,
+   "chapter": "Scaling ki galti",
+   "mood": "surprised",
+   "film": "knn/scaling-palte#0",
+   "film_at": "Wazan toh",
+   "add": [
+    {
+     "text": "Scaling bhool gaye!",
+     "color": "pink"
+    }
+   ]
+  },
+  {
+   "say": "के तीन रखा. सबसे पास दो सेब, और एक संतरा. तो जवाब आया... सेब.",
+   "caption": "K 3 rakha. Sabse paas 2 seb, aur 1 santra. Toh jawab aaya... seb.",
+   "film": "knn/scaling-palte#1",
+   "film_at": "Sabse paas"
+  },
+  {
+   "say": "अब स्केलिंग की. दोनों फीचर एक जैसे नाप पर आ गए. देखो, तस्वीर खुल गई!",
+   "caption": "Ab scaling ki. Dono feature ek jaise naap par aa gaye. Dekho, tasveer khul gayi!",
+   "film": "knn/scaling-palte#2",
+   "film_at": "Dono feature",
+   "extend": [
+    {
+     "line": 0,
+     "text": "ab kar di",
+     "color": "green",
+     "at": "Ab scaling"
+    }
+   ]
+  },
+  {
+   "say": "फिर से तीन पड़ोसी लो. अब दो संतरे, एक सेब. फल वही, के वही... पर जवाब पलट गया!",
+   "caption": "Phir se 3 padosi lo. Ab 2 santre, 1 seb. Phal wahi, K wahi... par jawab palat gaya!",
+   "look": true,
+   "film": "knn/scaling-palte#3",
+   "film_at": "Ab 2"
+  },
+  {
+   "say": "के कितना रखें? बहुत छोटा, तो शोर भी सीख लेगा. बहुत बड़ा, तो दूर वाले भी वोट देंगे.",
+   "caption": "K kitna rakhein? Bahut chhota, toh shor bhi seekh lega. Bahut bada, toh door wale bhi vote denge.",
+   "clear": true,
+   "chapter": "K kitna, kab use karein",
+   "add": [
+    {
+     "text": "Chhota K: shor bhi seekha",
+     "color": "pink",
+     "at": "Bahut chhota"
+    },
+    {
+     "text": "Bada K: door walon ka vote",
+     "color": "orange",
+     "at": "Bahut bada"
+    }
+   ]
+  },
+  {
+   "say": "सही के क्रॉस वैलिडेशन से चुनो. और दो ग्रुप हों, तो के ऑड रखो, जैसे तीन या पाँच. तब वोट बराबर नहीं होगा.",
+   "caption": "Sahi K cross-validation se chuno. Aur 2 group hon, toh K odd rakho, jaise 3 ya 5. Tab vote barabar nahi hoga.",
+   "add": [
+    {
+     "text": "2 group: K = 3, 5, 7",
+     "color": "green",
+     "at": "K odd"
+    }
+   ]
+  },
+  {
+   "say": "के एन एन पहले से कुछ नहीं सीखता. हर सवाल पर पूरा डेटा देखता है. तो छोटे डेटा पर अच्छा, बहुत बड़े डेटा पर धीमा.",
+   "caption": "KNN pehle se kuch nahi seekhta. Har sawaal par poora data dekhta hai. Toh chhote data par achha, bahut bade data par dheema.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Chhota data: achha",
+     "color": "green",
+     "at": "Toh chhote"
+    },
+    {
+     "text": "Bahut bada data: dheema",
+     "color": "pink",
+     "at": "bahut bade"
+    }
+   ]
+  },
+  {
+   "say": "अब प्रैक्टिस! वीडियो रोको, और पहले खुद करो.",
+   "caption": "Ab practice! Video roko, aur pehle khud karo.",
+   "clear": true,
+   "chapter": "Practice",
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "3 seb, 2 santre. K = 5: jawab?",
+     "color": "yellow"
+    },
+    {
+     "text": "Farq 3 aur 4. Seedhi doori =",
+     "color": "yellow"
+    },
+    {
+     "text": "Farq 3 aur 4. Gali gali =",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "pehle khud",
+    "where": [
+     1100,
+     300
+    ],
+    "size": 65
+   }
+  },
+  {
+   "say": "तीन वोट सेब के, तो जवाब सेब. सीधी दूरी, पच्चीस का रूट... पाँच. और गली गली, सात!",
+   "caption": "3 vote seb ke, toh jawab seb. Seedhi doori, 25 ka root... 5. Aur gali gali, 7!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "seb",
+     "color": "green",
+     "at": "jawab seb",
+     "arrow": false
+    },
+    {
+     "line": 1,
+     "text": "5",
+     "color": "green",
+     "at": "5. Aur",
+     "arrow": false
+    },
+    {
+     "line": 2,
+     "text": "7",
+     "color": "green",
+     "at": "7!",
+     "arrow": false
+    }
+   ]
+  },
+  {
+   "say": "एकदम सही! अगला मॉडल सुराग जोड़कर जासूसी करता है. मैसेज स्पैम है या नहीं? नाम है, नाइव बेज़.",
+   "caption": "Ekdum sahi! Agla model suraag jodkar jaasoosi karta hai. Message spam hai ya nahi? Naam hai, Naive Bayes.",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: Naive Bayes",
+     "color": "yellow",
+     "at": "Naive Bayes"
+    }
+   ]
+  },
+  {
+   "say": "तब तक... बाय बाय!",
+   "caption": "Tab tak... bye bye!",
+   "clear": true,
+   "hop": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   }
+  }
+ ],
+ "youtube": {
+  "search": "knn algorithm in hindi",
+  "title": "KNN Algorithm in Hindi: padosi se poocho, vote lo | Machine Learning",
+  "description": "KNN algorithm in Hindi (के एन एन): K = 1, 3 aur 5 par jawab kaise badalta hai, doori kaise naapte hain, aur scaling kyun zaroori hai.\n\n#KNN #MachineLearning #MLinHindi",
+  "tags": [
+   "knn algorithm in hindi",
+   "knn algorithm",
+   "k nearest neighbour in hindi",
+   "knn in machine learning",
+   "euclidean distance in hindi",
+   "machine learning in hindi"
+  ]
+ }
+}

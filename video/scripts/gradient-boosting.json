@@ -1,0 +1,431 @@
+{
+ "title": "Boosting",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "32 - 0.5*10",
+   "answer": "27"
+  },
+  {
+   "calc": "32 + 0.5*10",
+   "answer": "37"
+  },
+  {
+   "calc": "40 - 37",
+   "answer": "3"
+  },
+  {
+   "calc": "50 + 0.1*10",
+   "answer": "51"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! सोचो, टीचर ने तुम्हारी कॉपी जाँची और गलत सवालों पर घेरा लगा दिया. अगली बार तुम किस पर मेहनत करोगे?",
+   "caption": "Namaste dosto! Socho, teacher ne tumhari copy jaanchi aur galat sawaalon par ghera laga diya. Agli baar tum kis par mehnat karoge?",
+   "chapter": "Copy ke galat sawaal",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Galat sawaal par ghera",
+     "color": "pink",
+     "at": "galat"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Agli baar",
+    "where": "right"
+   }
+  },
+  {
+   "say": "उन्हीं पर ना! बूस्टिंग भी यही करता है. हर नया मॉडल पिछली गलती पर मेहनत करता है.",
+   "caption": "Unhi par na! Boosting bhi yahi karta hai. Har naya model pichhli galti par mehnat karta hai.",
+   "hop": "Boosting",
+   "add": [
+    {
+     "text": "Boosting: pichhli galti se seekho",
+     "color": "green",
+     "at": "Boosting"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Har naya",
+    "where": [
+     640,
+     370
+    ],
+    "size": 95
+   }
+  },
+  {
+   "say": "इसमें छोटे छोटे पेड़ एक के बाद एक बनते हैं. हर एक अकेला कमज़ोर है... पर सब मिलकर एक तगड़ा मॉडल!",
+   "caption": "Ismein chhote chhote ped ek ke baad ek bante hain. Har ek akela kamzor hai... par sab milkar ek tagda model!",
+   "clear": true,
+   "add": [
+    {
+     "text": "ped 1 + ped 2 + ped 3 + ...",
+     "color": "white",
+     "at": "chhote"
+    },
+    {
+     "text": "= tagda model!",
+     "color": "green",
+     "at": "sab milkar"
+    }
+   ],
+   "doodle": {
+    "kind": "star",
+    "at": "tagda model",
+    "where": [
+     1000,
+     300
+    ],
+    "size": 80
+   }
+  },
+  {
+   "say": "पहला तरीका है एडाबूस्ट. ये आठ गोले हैं, कुछ प्लस, कुछ माइनस. शुरू में सबका वज़न बराबर है.",
+   "caption": "Pehla tareeka hai AdaBoost. Yeh 8 gole hain, kuch plus, kuch minus. Shuru mein sabka wazan barabar hai.",
+   "chapter": "AdaBoost: galat ka wazan badhao",
+   "clear": true,
+   "film": "gradient-boosting/wazan-badhe#0",
+   "film_at": "Yeh 8"
+  },
+  {
+   "say": "पहला पेड़ सिर्फ़ एक सवाल पूछता है. ऐसे छोटे पेड़ को स्टंप कहते हैं. देखो, एक प्लस गलत तरफ़ रह गया!",
+   "caption": "Pehla ped sirf ek sawaal poochta hai. Aise chhote ped ko stump kehte hain. Dekho, ek plus galat taraf reh gaya!",
+   "look": true,
+   "film": "gradient-boosting/wazan-badhe#1",
+   "film_at": "sirf ek",
+   "film_hide": [
+    "r0"
+   ]
+  },
+  {
+   "say": "इस स्टंप की बात कितनी मानी जाए? जितनी कम गलती, उतनी ज़्यादा बात. यहाँ निकला... ज़ीरो पॉइंट नौ सात.",
+   "caption": "Is stump ki baat kitni maani jaaye? Jitni kam galti, utni zyada baat. Yahan nikla... 0.97.",
+   "film": "gradient-boosting/wazan-badhe#1",
+   "film_at": "Yahan"
+  },
+  {
+   "say": "अब जादू देखो! गलत वाले का वज़न बढ़ा दो. गोला कितना बड़ा हो गया, अब वो सबसे ज़रूरी है.",
+   "caption": "Ab jaadu dekho! Galat wale ka wazan badha do. Gola kitna bada ho gaya, ab woh sabse zaroori hai.",
+   "mood": "surprised",
+   "film": "gradient-boosting/wazan-badhe#2",
+   "film_at": "Galat wale"
+  },
+  {
+   "say": "तो दूसरा स्टंप इसी बड़े गोले को सही करता है. अब ऊपर एक माइनस गलत हो गया. तो अब उसका वज़न बढ़ेगा.",
+   "caption": "Toh doosra stump isi bade gole ko sahi karta hai. Ab upar ek minus galat ho gaya. Toh ab uska wazan badhega.",
+   "film": "gradient-boosting/wazan-badhe#3",
+   "film_at": "isi bade",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "तीसरा स्टंप उस माइनस को भी सही कर देता है. हाँ, दो छोटे गोले अब भी गलत हैं. पर रुको!",
+   "caption": "Teesra stump us minus ko bhi sahi kar deta hai. Haan, do chhote gole ab bhi galat hain. Par ruko!",
+   "film": "gradient-boosting/wazan-badhe#4",
+   "film_at": "us minus"
+  },
+  {
+   "say": "आखिरी जवाब में तीनों की बात जुड़ती है. अकेले हर एक कहीं गलत था. साथ में... आठ में से आठ सही!",
+   "caption": "Aakhri jawab mein teeno ki baat judti hai. Akele har ek kahin galat tha. Saath mein... 8 mein se 8 sahi!",
+   "hop": "8 sahi",
+   "film": "gradient-boosting/wazan-badhe#5",
+   "film_at": "Saath mein"
+  },
+  {
+   "say": "दूसरा तरीका है ग्रेडिएंट बूस्टिंग. ये वज़न नहीं बदलता. हर नया पेड़ सीधे बची हुई गलती सीखता है.",
+   "caption": "Doosra tareeka hai gradient boosting. Yeh wazan nahi badalta. Har naya ped seedhe bachi hui galti seekhta hai.",
+   "chapter": "Gradient boosting: bachi galti",
+   "clear": true,
+   "add": [
+    {
+     "text": "Gradient boosting",
+     "color": "yellow",
+     "at": "gradient"
+    },
+    {
+     "text": "Bachi galti = asli − andaza",
+     "color": "pink",
+     "at": "bachi hui"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Har naya",
+    "where": [
+     640,
+     380
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "ये चार घर हैं. नीचे कमरे, ऊपर किराया. पहला अंदाज़ा सबके लिए एवरेज, यानी बत्तीस. खड़ी लाइनें बची गलती हैं.",
+   "caption": "Yeh 4 ghar hain. Neeche kamre, upar kiraya. Pehla andaza sabke liye average, yaani 32. Khadi lines bachi galti hain.",
+   "clear": true,
+   "film": "gradient-boosting/bachi-galti#0",
+   "film_hide": [
+    "e",
+    "axxl"
+   ]
+  },
+  {
+   "say": "पहला पेड़ इन्हीं गलतियों को सीखता है. बाईं तरफ़ माइनस दस, दाईं तरफ़ प्लस दस. पर हम उसका आधा ही जोड़ते हैं.",
+   "caption": "Pehla ped inhi galtiyon ko seekhta hai. Baayi taraf minus 10, daayi taraf plus 10. Par hum uska aadha hi jodte hain.",
+   "look": true,
+   "film": "gradient-boosting/bachi-galti#1",
+   "film_at": "Par hum",
+   "film_hide": [
+    "e",
+    "axxl"
+   ]
+  },
+  {
+   "say": "ये आधा है लर्निंग रेट. बत्तीस में से पाँच घटाओ, सत्ताईस. बत्तीस में पाँच जोड़ो, सैंतीस. ये नए अंदाज़े हैं.",
+   "caption": "Yeh aadha hai learning rate. 32 mein se 5 ghatao, 27. 32 mein 5 jodo, 37. Yeh naye andaze hain.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Naya = purana + rate × ped",
+     "color": "yellow",
+     "at": "learning rate"
+    },
+    {
+     "text": "32 − 0.5 × 10 = 27",
+     "color": "white",
+     "at": "32 mein se"
+    },
+    {
+     "text": "32 + 0.5 × 10 = 37",
+     "color": "white",
+     "at": "32 mein 5"
+    }
+   ]
+  },
+  {
+   "say": "दूसरा पेड़ फिर बची हुई गलती देखता है, और फिर आधा जोड़ता है. देखो, खड़ी लाइनें और छोटी हो गईं!",
+   "caption": "Doosra ped phir bachi hui galti dekhta hai, aur phir aadha jodta hai. Dekho, khadi lines aur chhoti ho gayin!",
+   "clear": true,
+   "film": "gradient-boosting/bachi-galti#2",
+   "film_hide": [
+    "e",
+    "axxl"
+   ]
+  },
+  {
+   "say": "और दस पेड़ों के बाद? सीढ़ियाँ हर घर के बिल्कुल पास आ गईं. छोटे छोटे कदम, पर कमाल का काम!",
+   "caption": "Aur 10 pedon ke baad? Seedhiyan har ghar ke bilkul paas aa gayin. Chhote chhote kadam, par kamaal ka kaam!",
+   "hop": "kamaal",
+   "film": "gradient-boosting/bachi-galti#4",
+   "film_at": "Seedhiyan",
+   "film_hide": [
+    "e",
+    "axxl"
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! असली किराया चालीस है, और अंदाज़ा सैंतीस. बची हुई गलती कितनी?",
+   "caption": "Ab tumhari baari! Asli kiraya 40 hai, aur andaza 37. Bachi hui galti kitni?",
+   "chapter": "Tumhari baari",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 1.5,
+   "add": [
+    {
+     "text": "Asli: 40",
+     "color": "yellow",
+     "at": "Asli"
+    },
+    {
+     "text": "Andaza: 37",
+     "color": "white",
+     "at": "andaza"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Bachi hui",
+    "where": "right"
+   }
+  },
+  {
+   "say": "असली में से अंदाज़ा घटाओ. जवाब है... तीन! शाबाश! अगला पेड़ यही तीन सीखेगा.",
+   "caption": "Asli mein se andaza ghatao. Jawab hai... 3! Shabaash! Agla ped yahi 3 seekhega.",
+   "good": true,
+   "add": [
+    {
+     "text": "40 − 37 = 3",
+     "color": "green",
+     "at": "Jawab hai"
+    }
+   ]
+  },
+  {
+   "say": "रुको, एक गलती से बचना! ज़्यादा पेड़ मतलब हमेशा बेहतर... ऐसा नहीं है. साठ पेड़ पर टेस्ट एरर कम था, तीन सौ पर बढ़ गया!",
+   "caption": "Ruko, ek galti se bachna! Zyada ped matlab hamesha behtar... aisa nahi hai. 60 ped par test error kam tha, 300 par badh gaya!",
+   "chapter": "Kahan galti hoti hai",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "60 ped: test error 2.69",
+     "color": "green",
+     "at": "60 ped"
+    },
+    {
+     "text": "300 ped: test error 4.07",
+     "color": "pink",
+     "at": "300 par"
+    }
+   ]
+  },
+  {
+   "say": "क्योंकि पेड़ ट्रेन डेटा रटने लगते हैं. कब रुकना है, ये वैलिडेशन डेटा से तय करो. टेस्ट डेटा को आखिर के लिए छोड़ो.",
+   "caption": "Kyunki ped train data ratne lagte hain. Kab rukna hai, yeh validation data se tay karo. Test data ko aakhir ke liye chhodo.",
+   "add": [
+    {
+     "text": "Validation data se tay karo",
+     "color": "yellow",
+     "at": "Kab rukna"
+    }
+   ],
+   "doodle": {
+    "kind": "tick",
+    "at": "yeh validation",
+    "where": [
+     1100,
+     300
+    ],
+    "size": 75
+   },
+   "mood": "homeHappy"
+  },
+  {
+   "say": "टेबल वाले डेटा पर बूस्टिंग अक्सर बहुत अच्छा चलता है. पर लेबल गलत हों, या समय कम हो, तो पहले रैंडम फॉरेस्ट लगाओ.",
+   "caption": "Table wale data par boosting aksar bahut achha chalta hai. Par label galat hon, ya time kam ho, toh pehle random forest lagao.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Table wala data: boosting",
+     "color": "green",
+     "at": "boosting"
+    },
+    {
+     "text": "Gande label: random forest",
+     "color": "yellow",
+     "at": "label galat"
+    }
+   ]
+  },
+  {
+   "say": "अब थोड़ी प्रैक्टिस! वीडियो रोको, और तीनों के जवाब खुद सोचो.",
+   "caption": "Ab thodi practice! Video roko, aur teeno ke jawab khud socho.",
+   "chapter": "Practice",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "50 + 0.1 × 10 =",
+     "color": "yellow"
+    },
+    {
+     "text": "Ped ek saath, ya ek ke baad ek?",
+     "color": "yellow"
+    },
+    {
+     "text": "AdaBoost kiska wazan badhata hai?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "khud",
+    "where": [
+     480,
+     400
+    ],
+    "size": 75
+   }
+  },
+  {
+   "say": "पहला, इक्यावन. दूसरा, एक के बाद एक. और तीसरा, गलत वालों का वज़न!",
+   "caption": "Pehla, 51. Doosra, ek ke baad ek. Aur teesra, galat walon ka wazan!",
+   "clear": true,
+   "add": [
+    {
+     "text": "50 + 0.1 × 10 = 51",
+     "color": "green",
+     "at": "51"
+    },
+    {
+     "text": "Ped ek ke baad ek",
+     "color": "green",
+     "at": "ek ke baad"
+    },
+    {
+     "text": "Galat walon ka wazan",
+     "color": "green",
+     "at": "galat walon"
+    }
+   ],
+   "doodle": {
+    "kind": "tick",
+    "at": "galat walon",
+    "where": "right"
+   }
+  },
+  {
+   "say": "मज़ा आया ना? अब सोचो, अगर अलग अलग मॉडल मिलकर वोट दें तो? वो अगले वीडियो में, वोटिंग और स्टैकिंग!",
+   "caption": "Maza aaya na? Ab socho, agar alag alag model milkar vote dein toh? Woh agle video mein, voting aur stacking!",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: voting aur stacking",
+     "color": "yellow",
+     "at": "Woh agle"
+    }
+   ],
+   "doodle": {
+    "kind": "star",
+    "at": "Maza",
+    "where": [
+     1000,
+     300
+    ],
+    "size": 80
+   }
+  },
+  {
+   "say": "तब तक... बाय बाय!",
+   "caption": "Tab tak... bye bye!",
+   "clear": true,
+   "hop": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   }
+  }
+ ],
+ "youtube": {
+  "search": "gradient boosting in hindi",
+  "title": "Gradient Boosting in Hindi: galtiyon se seekhne wale ped (AdaBoost bhi) | Machine Learning",
+  "description": "Gradient boosting in Hindi (ग्रेडिएंट बूस्टिंग): dekho ki AdaBoost galat rows ka wazan kaise badhata hai, aur gradient boosting bachi hui galti par ped kaise banata hai, haath ke hisaab ke saath.\n\n#MachineLearning #GradientBoosting #MLinHindi",
+  "tags": [
+   "gradient boosting in hindi",
+   "gradient boosting",
+   "adaboost in hindi",
+   "boosting in machine learning",
+   "machine learning in hindi",
+   "adaboost algorithm"
+  ]
+ }
+}

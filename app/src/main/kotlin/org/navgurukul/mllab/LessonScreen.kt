@@ -112,6 +112,7 @@ fun LessonScreen(vm: LessonViewModel) {
                     val parts = detail?.parts.orEmpty()
                     var ready by remember(vm.lesson.id) { mutableIntStateOf(if (scroll.value > 0) parts.size else 2) }
                     LaunchedEffect(vm.lesson.id) { while (ready < parts.size) withFrameNanos { ready++ } }
+                    VideoCard(vm)
                     parts.take(ready).forEachIndexed { i, part -> SelectionContainer { DetailPart(part, i + 1) } }
                     MainButton(if (points != null) "Ab graph ke saath khelo" else "Ab chhota quiz") { go(step + 1) }
                 }

@@ -1,0 +1,383 @@
+{
+ "title": "Logistic regression",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "0.906 * 6 - 4.983",
+   "answer": "0.453"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! परीक्षा के बाद दिल में एक ही सवाल होता है. पास होंगे... या फेल?",
+   "caption": "Namaste dosto! Pariksha ke baad dil mein ek hi sawaal hota hai. Pass honge... ya fail?",
+   "chapter": "Haan ya na",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Pass ya fail?",
+     "color": "yellow",
+     "at": "Pass honge"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "ya fail",
+    "where": "right"
+   }
+  },
+  {
+   "say": "यहाँ जवाब नंबर नहीं, हाँ या ना है. लॉजिस्टिक रिग्रेशन पहले चांस बताता है... फिर फैसला करता है.",
+   "caption": "Yahan jawab number nahi, haan ya na hai. Logistic regression pehle chance bataata hai... phir faisla karta hai.",
+   "add": [
+    {
+     "text": "Pehle chance, phir faisla",
+     "color": "green",
+     "at": "pehle chance"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "pehle chance",
+    "where": [
+     640,
+     370
+    ],
+    "size": 90
+   }
+  },
+  {
+   "say": "ये दस स्टूडेंट देखो. नीचे वाले फेल, यानी ज़ीरो. ऊपर वाले पास, यानी एक. दाईं तरफ़ जाओ, तो पढ़ाई के घंटे बढ़ते हैं.",
+   "caption": "Yeh 10 student dekho. Neeche wale fail, yaani 0. Upar wale pass, yaani 1. Daayin taraf jaao, toh padhai ke ghante badhte hain.",
+   "clear": true,
+   "chapter": "Seedhi line kyun nahi",
+   "film": "logistic-regression/line-se-s#0",
+   "add": [
+    {
+     "text": "Seedhi line chalegi?",
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "say": "सीधी लाइन लगाई, तो गड़बड़ हो गई! कहीं चांस ज़ीरो से नीचे है, कहीं एक से ऊपर. ऐसा चांस होता ही नहीं!",
+   "caption": "Seedhi line lagayi, toh gadbad ho gayi! Kahin chance 0 se neeche hai, kahin 1 se upar. Aisa chance hota hi nahi!",
+   "mood": "surprised",
+   "film": "logistic-regression/line-se-s#1"
+  },
+  {
+   "say": "फिर भी, जहाँ लाइन आधे को काटती है, वहाँ हद लगा दी. पाँच पॉइंट पाँच घंटे. यहाँ तक चल जाएगा.",
+   "caption": "Phir bhi, jahan line aadhe ko kaatti hai, wahan had laga di. 5.5 ghante. Yahan tak chal jaayega.",
+   "film": "logistic-regression/line-se-s#2",
+   "film_at": "wahan had"
+  },
+  {
+   "say": "अब चालीस घंटे पढ़ने वाला एक स्टूडेंट आया, और वो पास है. अरे! लाइन झुक गई, और हद छह पॉइंट सात पर खिसक गई.",
+   "caption": "Ab 40 ghante padhne wala ek student aaya, aur woh pass hai. Arre! Line jhuk gayi, aur had 6.7 par khisak gayi.",
+   "mood": "confused",
+   "film": "logistic-regression/line-se-s#3",
+   "film_at": "Arre"
+  },
+  {
+   "say": "इलाज है ये एस वाला कर्व. ये हमेशा ज़ीरो और एक के बीच रहता है. और हद भी वापस पाँच पॉइंट पाँच पर!",
+   "caption": "Ilaaj hai yeh S wala curve. Yeh hamesha 0 aur 1 ke beech rehta hai. Aur had bhi wapas 5.5 par!",
+   "hop": "Aur had",
+   "film": "logistic-regression/line-se-s#4",
+   "film_at": "yeh S",
+   "extend": [
+    {
+     "line": 0,
+     "text": "S curve!",
+     "color": "green",
+     "at": "yeh S"
+    }
+   ]
+  },
+  {
+   "say": "ये एस बनता कैसे है? लाइन से पहले एक स्कोर निकलता है, जिसे ज़ेड कहते हैं. ये माइनस में भी हो सकता है.",
+   "caption": "Yeh S banta kaise hai? Line se pehle ek score nikalta hai, jise z kehte hain. Yeh minus mein bhi ho sakta hai.",
+   "clear": true,
+   "chapter": "Sigmoid",
+   "film": "logistic-regression/sigmoid-dabaye#0",
+   "film_at": "Line se",
+   "add": [
+    {
+     "text": "Score se chance",
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "say": "अब सिगमॉइड आता है, और सबको दबाकर ज़ीरो और एक के बीच ले आता है. ज़ेड ज़ीरो हो, तो चांस ठीक आधा!",
+   "caption": "Ab sigmoid aata hai, aur sabko dabakar 0 aur 1 ke beech le aata hai. z 0 ho, toh chance theek aadha!",
+   "film": "logistic-regression/sigmoid-dabaye#1",
+   "film_at": "aur sabko",
+   "extend": [
+    {
+     "line": 0,
+     "text": "sigmoid",
+     "color": "green",
+     "at": "sigmoid"
+    }
+   ]
+  },
+  {
+   "say": "अब ज़ेड को चार से सात कर दो. चांस थोड़ा सा ही बढ़ा. एक के पार वो कभी नहीं जाता!",
+   "caption": "Ab z ko 4 se 7 kar do. Chance thoda sa hi badha. 1 ke paar woh kabhi nahi jaata!",
+   "film": "logistic-regression/sigmoid-dabaye#3",
+   "film_at": "4 se"
+  },
+  {
+   "say": "हिसाब करके देखें? ज़ेड बराबर डब्ल्यू गुना एक्स, जमा बी. डब्ल्यू और बी मॉडल ने डेटा से सीखे हैं.",
+   "caption": "Hisaab karke dekhein? z = w guna x, jama b. w aur b model ne data se seekhe hain.",
+   "clear": true,
+   "chapter": "Haath se hisaab",
+   "add": [
+    {
+     "text": "z = w × x + b",
+     "color": "yellow",
+     "at": "z = w"
+    },
+    {
+     "text": "w = 0.906, b = −4.983",
+     "color": "white",
+     "at": "w aur b"
+    }
+   ]
+  },
+  {
+   "say": "छह घंटे पढ़े, तो स्कोर आया लगभग ज़ीरो पॉइंट चार पाँच. सिगमॉइड से निकला चांस... इकसठ परसेंट. यानी पास!",
+   "caption": "6 ghante padhe, toh score aaya lagbhag 0.45. Sigmoid se nikla chance... 61%. Yaani pass!",
+   "good": true,
+   "add": [
+    {
+     "text": "0.906 × 6 − 4.983 = 0.453",
+     "color": "blue",
+     "at": "6 ghante"
+    },
+    {
+     "text": "Chance = 61%: pass",
+     "color": "green",
+     "at": "61%"
+    }
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! चार घंटे पढ़ने वाले का चांस निकला बीस परसेंट. हद है पचास परसेंट. पास बोलोगे... या फेल?",
+   "caption": "Ab tumhari baari! 4 ghante padhne wale ka chance nikla 20%. Had hai 50%. Pass bologe... ya fail?",
+   "clear": true,
+   "pause": 1.5,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "4 ghante: chance 20%",
+     "color": "yellow",
+     "at": "4 ghante"
+    },
+    {
+     "text": "Had: 50%",
+     "color": "white",
+     "at": "Had hai"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Pass bologe",
+    "where": [
+     1060,
+     190
+    ],
+    "size": 80
+   }
+  },
+  {
+   "say": "बीस, पचास से कम है. तो जवाब है... फेल! शाबाश!",
+   "caption": "20, 50 se kam hai. Toh jawab hai... fail! Shabaash!",
+   "good": true,
+   "add": [
+    {
+     "text": "20% kam hai: fail",
+     "color": "green",
+     "at": "fail!"
+    }
+   ]
+  },
+  {
+   "say": "पर मॉडल ये कर्व ढूँढता कैसे है? शुरू में सबको आधा चांस देता है. ये लकीरें बताती हैं, अंदाज़ा असली जवाब से कितना दूर है.",
+   "caption": "Par model yeh curve dhoondhta kaise hai? Shuru mein sabko aadha chance deta hai. Yeh lakeerein batati hain, andaza asli jawab se kitna door hai.",
+   "clear": true,
+   "chapter": "Model kaise seekhta hai",
+   "film": "logistic-regression/s-seekhe#0",
+   "film_at": "Shuru mein",
+   "add": [
+    {
+     "text": "Chhote kadam se seekhna",
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "say": "फिर छोटे छोटे कदम लेता है. दाईं तरफ़ ऊपर, बाईं तरफ़ नीचे. देखो, लकीरें छोटी हो रही हैं!",
+   "caption": "Phir chhote chhote kadam leta hai. Daayin taraf upar, baayin taraf neeche. Dekho, lakeerein chhoti ho rahi hain!",
+   "look": true,
+   "film": "logistic-regression/s-seekhe#2",
+   "film_at": "Daayin"
+  },
+  {
+   "say": "और बहुत सारे कदम के बाद... लॉस सबसे कम, और हमारा एस कर्व तैयार!",
+   "caption": "Aur bahut saare kadam ke baad... loss sabse kam, aur humara S curve taiyaar!",
+   "hop": "taiyaar",
+   "film": "logistic-regression/s-seekhe#3",
+   "film_at": "loss sabse"
+  },
+  {
+   "say": "इस लॉस को लॉग लॉस कहते हैं. असली जवाब एक हो, और मॉडल पक्के भरोसे से ज़ीरो बोले... तो सज़ा सबसे बड़ी!",
+   "caption": "Is loss ko log loss kehte hain. Asli jawab 1 ho, aur model pakke bharose se 0 bole... toh saza sabse badi!",
+   "clear": true,
+   "add": [
+    {
+     "text": "Asli 1, bola 0.9: loss 0.105",
+     "color": "green",
+     "at": "Is loss"
+    },
+    {
+     "text": "Asli 1, bola 0.01: loss 4.605",
+     "color": "pink",
+     "at": "aur model"
+    }
+   ]
+  },
+  {
+   "say": "एक आम गलती. पचास परसेंट की हद को पक्का नियम मान लेना. बीमारी की जाँच में बीस परसेंट पर भी अलर्ट देना सही हो सकता है.",
+   "caption": "Ek aam galti. 50% ki had ko pakka niyam maan lena. Beemari ki jaanch mein 20% par bhi alert dena sahi ho sakta hai.",
+   "clear": true,
+   "chapter": "Galti aur use",
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "Had hamesha 50%? Nahi!",
+     "color": "pink",
+     "at": "50% ki"
+    },
+    {
+     "text": "Beemari: 20% par bhi alert",
+     "color": "green",
+     "at": "Beemari ki"
+    }
+   ]
+  },
+  {
+   "say": "हाँ या ना वाले सवाल में पहला मॉडल अक्सर यही बनाओ. पर ग्रुप के बीच की हद टेढ़ी हो, तो ये कमज़ोर पड़ता है.",
+   "caption": "Haan ya na wale sawaal mein pehla model aksar yahi banao. Par group ke beech ki had tedhi ho, toh yeh kamzor padta hai.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Achha: haan ya na, tez model",
+     "color": "green",
+     "at": "Haan ya"
+    },
+    {
+     "text": "Kamzor: had tedhi ho",
+     "color": "orange",
+     "at": "Par group"
+    }
+   ]
+  },
+  {
+   "say": "प्रैक्टिस करें? वीडियो रोको, और तीनों के जवाब दो.",
+   "caption": "Practice karein? Video roko, aur teeno ke jawab do.",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "z = 0: chance =",
+     "color": "yellow"
+    },
+    {
+     "text": "z bahut bada: chance kiske paas?",
+     "color": "yellow"
+    },
+    {
+     "text": "Kitna kiraya: logistic ya linear?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "teeno",
+    "where": [
+     1100,
+     300
+    ],
+    "size": 65
+   }
+  },
+  {
+   "say": "ज़ेड ज़ीरो, तो चांस ज़ीरो पॉइंट पाँच. ज़ेड बहुत बड़ा, तो एक के पास. और किराया तो नंबर है... तो लीनियर!",
+   "caption": "z 0, toh chance 0.5. z bahut bada, toh 1 ke paas. Aur kiraya toh number hai... toh linear!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "0.5",
+     "color": "green",
+     "at": "0.5",
+     "arrow": false
+    },
+    {
+     "line": 1,
+     "text": "1",
+     "color": "green",
+     "at": "1 ke paas",
+     "arrow": false
+    },
+    {
+     "line": 2,
+     "text": "linear",
+     "color": "green",
+     "at": "linear",
+     "arrow": false
+    }
+   ]
+  },
+  {
+   "say": "शाबाश! अगला मॉडल तो कोई फॉर्मूला सीखता ही नहीं. बस पड़ोसियों से पूछता है! उसका नाम है... के एन एन.",
+   "caption": "Shabaash! Agla model toh koi formula seekhta hi nahi. Bas padosiyon se poochhta hai! Uska naam hai... KNN.",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: KNN",
+     "color": "yellow",
+     "at": "KNN"
+    }
+   ]
+  },
+  {
+   "say": "फिर मिलते हैं... बाय बाय!",
+   "caption": "Phir milte hain... bye bye!",
+   "clear": true,
+   "hop": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   }
+  }
+ ],
+ "youtube": {
+  "search": "logistic regression in hindi",
+  "title": "Logistic Regression in Hindi: pass ya fail, S curve aur sigmoid | Machine Learning",
+  "description": "Logistic regression in Hindi (लॉजिस्टिक रिग्रेशन): seedhi line kyun nahi chalti, sigmoid chance kaise banata hai, aur haath se ek hisaab.\n\n#LogisticRegression #MachineLearning #MLinHindi",
+  "tags": [
+   "logistic regression in hindi",
+   "logistic regression",
+   "sigmoid function in hindi",
+   "logistic regression in machine learning",
+   "classification in machine learning",
+   "machine learning in hindi"
+  ]
+ }
+}

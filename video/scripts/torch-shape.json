@@ -1,0 +1,381 @@
+{
+ "title": "Shape badalna aur jodna",
+ "subtitle": "PyTorch aur Deep Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "6 / 3",
+   "answer": "2"
+  },
+  {
+   "calc": "28 * 28",
+   "answer": "784"
+  },
+  {
+   "calc": "6 / 2",
+   "answer": "3"
+  },
+  {
+   "calc": "12 / 4",
+   "answer": "3"
+  },
+  {
+   "calc": "2 + 5",
+   "answer": "7"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! अंडे की ट्रे देखी है? छह अंडे, दो लाइन में रखो, या तीन लाइन में. अंडे कितने रहेंगे? छह ही ना!",
+   "caption": "Namaste dosto! Ande ki tray dekhi hai? 6 ande, 2 line mein rakho, ya 3 line mein. Ande kitne rahenge? 6 hi na!",
+   "chapter": "Ande ki tray",
+   "add": [
+    {
+     "text": "6 ande: 2 line ya 3 line",
+     "color": "yellow",
+     "at": "6 ande"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Ande kitne",
+    "where": [
+     1060,
+     250
+    ],
+    "size": 85
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "टेंसर में भी नंबर वही रहते हैं, बस ट्रे बदलती है. ये ज़रूरी है, क्योंकि हर लेयर अपनी तय शेप माँगती है. गलत शेप दी, तो एरर!",
+   "caption": "Tensor mein bhi number wahi rehte hain, bas tray badalti hai. Yeh zaroori hai, kyunki har layer apni tay shape maangti hai. Galat shape di, toh error!",
+   "add": [
+    {
+     "text": "Number wahi, tray nayi",
+     "color": "green",
+     "at": "bas tray"
+    },
+    {
+     "text": "Galat shape: error",
+     "color": "pink",
+     "at": "Galat shape"
+    }
+   ]
+  },
+  {
+   "say": "मेमोरी में सारे नंबर एक लंबी लाइन में रखे होते हैं. शेप बस ये बताती है, कि लाइन को कहाँ मोड़ना है.",
+   "caption": "Memory mein saare number ek lambi line mein rakhe hote hain. Shape bas yeh batati hai, ki line ko kahan modna hai.",
+   "clear": true,
+   "chapter": "reshape kaise chalta hai",
+   "film": "torch-shape/tray-badlo#0"
+  },
+  {
+   "say": "हर तीन नंबर के बाद मोड़ो. बनीं दो रो और तीन कॉलम. ये शेप है दो, तीन.",
+   "caption": "Har 3 number ke baad modo. Bani 2 row aur 3 column. Yeh shape hai 2, 3.",
+   "film": "torch-shape/tray-badlo#1",
+   "look": true
+  },
+  {
+   "say": "अब हमें चाहिए तीन, दो. पाई टॉर्च पहले नंबरों को लाइन से पढ़ता है, एक से छह तक.",
+   "caption": "Ab humein chahiye 3, 2. PyTorch pehle numbers ko line se padhta hai, 1 se 6 tak.",
+   "film": "torch-shape/tray-badlo#2",
+   "film_at": "PyTorch"
+  },
+  {
+   "say": "फिर उसी ऑर्डर में नई ट्रे भरता है, हर दो के बाद नई रो. ऑर्डर नहीं बदला, बस मोड़ बदला!",
+   "caption": "Phir usi order mein nayi tray bharta hai, har 2 ke baad nayi row. Order nahi badla, bas mod badla!",
+   "film": "torch-shape/tray-badlo#3"
+  },
+  {
+   "say": "और अगर चार, दो माँग लिया? आठ जगह हैं, पर नंबर सिर्फ़ छह! दो जगह खाली रहीं, तो एरर.",
+   "caption": "Aur agar 4, 2 maang liya? 8 jagah hain, par number sirf 6! 2 jagah khaali rahi, toh error.",
+   "film": "torch-shape/tray-badlo#4",
+   "mood": "surprised"
+  },
+  {
+   "say": "एक काम की ट्रिक! एक जगह माइनस एक लिख दो. वो साइज़ पाई टॉर्च खुद निकाल लेगा. छह भाग दो... तीन!",
+   "caption": "Ek kaam ki trick! Ek jagah minus 1 likh do. Woh size PyTorch khud nikaal lega. 6 bhaag 2... 3!",
+   "clear": true,
+   "add": [
+    {
+     "text": "reshape(−1, 2)",
+     "color": "yellow",
+     "at": "Ek jagah"
+    },
+    {
+     "text": "6 / 2 = 3, toh (3, 2)",
+     "color": "green",
+     "at": "6 bhaag"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Ek kaam",
+    "where": [
+     1060,
+     330
+    ],
+    "size": 80
+   },
+   "mood": "homeHappy"
+  },
+  {
+   "say": "रीशेप का एक भाई है, व्यू. वो कॉपी नहीं बनाता. इसलिए व्यू में नंबर बदला, तो असली टेंसर में भी बदल जाएगा!",
+   "caption": "Reshape ka ek bhai hai, view. Woh copy nahi banata. Isliye view mein number badla, toh asli tensor mein bhi badal jaayega!",
+   "clear": true,
+   "add": [
+    {
+     "text": "view: wahi memory, copy nahi",
+     "color": "orange",
+     "at": "Woh copy"
+    }
+   ]
+  },
+  {
+   "say": "फ्लैटन सब कुछ एक लाइन बना देता है. अट्ठाईस गुणा अट्ठाईस की फोटो... सात सौ चौरासी नंबर की लाइन बन गई!",
+   "caption": "Flatten sab kuch ek line bana deta hai. 28 guna 28 ki photo... 784 number ki line ban gayi!",
+   "add": [
+    {
+     "text": "flatten: 28 × 28 = 784",
+     "color": "blue",
+     "at": "28 guna"
+    }
+   ]
+  },
+  {
+   "say": "मॉडल हमेशा पैकेट माँगता है, चाहे फोटो एक ही हो. तो अनस्क्वीज़ आगे एक लगा देता है. और स्क्वीज़ उसको वापस हटा देता है.",
+   "caption": "Model hamesha packet maangta hai, chahe photo ek hi ho. Toh unsqueeze aage 1 laga deta hai. Aur squeeze usko wapas hata deta hai.",
+   "clear": true,
+   "add": [
+    {
+     "text": "(3, 32, 32)",
+     "color": "white",
+     "at": "chahe photo"
+    },
+    {
+     "text": "unsqueeze(0): (1, 3, 32, 32)",
+     "color": "yellow",
+     "at": "Toh unsqueeze"
+    },
+    {
+     "text": "squeeze(0): (3, 32, 32)",
+     "color": "orange",
+     "at": "Aur squeeze"
+    }
+   ]
+  },
+  {
+   "say": "अब सबसे ज़रूरी फर्क. दोनों तरफ़ एक ही टेंसर है. दोनों को तीन, दो बनाना है, पर दो अलग तरीकों से.",
+   "caption": "Ab sabse zaroori farq. Dono taraf ek hi tensor hai. Dono ko 3, 2 banana hai, par 2 alag tareekon se.",
+   "clear": true,
+   "chapter": "Shape sahi, number galat",
+   "film": "torch-shape/ulta-ya-tray#0",
+   "film_at": "Dono taraf"
+  },
+  {
+   "say": "बाईं तरफ़ ट्रांसपोज़ किया. पहली रो खड़ी होकर, पहला कॉलम बन गई.",
+   "caption": "Baayein taraf transpose kiya. Pehli row khadi hokar, pehla column ban gayi.",
+   "film": "torch-shape/ulta-ya-tray#1",
+   "film_at": "Pehli row"
+  },
+  {
+   "say": "दाईं तरफ़ रीशेप किया. नंबर उसी ऑर्डर में हैं, बस दो दो करके नई रो बनी.",
+   "caption": "Daayein taraf reshape kiya. Number usi order mein hain, bas 2-2 karke nayi row bani.",
+   "film": "torch-shape/ulta-ya-tray#2",
+   "film_at": "Number"
+  },
+  {
+   "say": "शेप दोनों की तीन, दो है. पर देखो, चार नंबर अलग जगह पर हैं! और एरर भी नहीं आता. इसलिए ये गलती छुप जाती है.",
+   "caption": "Shape dono ki 3, 2 hai. Par dekho, 4 number alag jagah par hain! Aur error bhi nahi aata. Isliye yeh galti chhup jaati hai.",
+   "film": "torch-shape/ulta-ya-tray#3",
+   "film_at": "Par dekho",
+   "mood": "surprised"
+  },
+  {
+   "say": "तो रुको! फोटो के रंग आगे लाने हों, तो रीशेप मत करना. पिक्सल उलट पलट हो जाएँगे. वहाँ परम्यूट लगाओ.",
+   "caption": "Toh ruko! Photo ke rang aage laane hon, toh reshape mat karna. Pixel ulat-palat ho jaayenge. Wahan permute lagao.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Sirf tray badlo: reshape",
+     "color": "blue",
+     "at": "toh reshape"
+    },
+    {
+     "text": "Jagah badlo: permute",
+     "color": "green",
+     "at": "Wahan"
+    }
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब दो टेंसर जोड़ते हैं. ए और बी, दोनों में दो रो, तीन कॉलम.",
+   "caption": "Ab 2 tensor jodte hain. A aur B, dono mein 2 row, 3 column.",
+   "clear": true,
+   "chapter": "cat aur stack",
+   "film": "torch-shape/cat-stack#0"
+  },
+  {
+   "say": "कैट, डिम ज़ीरो पर. बी, ए के नीचे चिपक गया. अब चार रो हो गईं.",
+   "caption": "cat, dim 0 par. B, A ke neeche chipak gaya. Ab 4 row ho gayi.",
+   "film": "torch-shape/cat-stack#1"
+  },
+  {
+   "say": "कैट, डिम एक पर. इस बार बी दाईं तरफ़ चिपका. अब छह कॉलम!",
+   "caption": "cat, dim 1 par. Is baar B daayein taraf chipka. Ab 6 column!",
+   "film": "torch-shape/cat-stack#2"
+  },
+  {
+   "say": "और स्टैक? दोनों चिपके नहीं, ताश के पत्तों जैसे एक के पीछे एक रखे हैं. आगे एक नया डायमेंशन आ गया!",
+   "caption": "Aur stack? Dono chipke nahi, taash ke patton jaise ek ke peeche ek rakhe hain. Aage ek naya dimension aa gaya!",
+   "film": "torch-shape/cat-stack#3",
+   "film_at": "Dono chipke",
+   "film_hide": [
+    "a5"
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! बारह नंबर हैं. तुमने लिखा, रीशेप माइनस एक, चार. तो रो कितनी बनेंगी?",
+   "caption": "Ab tumhari baari! 12 number hain. Tumne likha, reshape minus 1, 4. Toh row kitni banengi?",
+   "clear": true,
+   "chapter": "Tumhari baari",
+   "add": [
+    {
+     "text": "12 number",
+     "color": "white",
+     "at": "12 number"
+    },
+    {
+     "text": "reshape(−1, 4)",
+     "color": "yellow",
+     "at": "reshape"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Toh row",
+    "where": "right"
+   },
+   "pause": 1.5,
+   "mood": "homeEager"
+  },
+  {
+   "say": "हर रो में चार नंबर. बारह भाग चार... तीन रो! शाबाश!",
+   "caption": "Har row mein 4 number. 12 bhaag 4... 3 row! Shabaash!",
+   "add": [
+    {
+     "text": "12 / 4 = 3 row",
+     "color": "green",
+     "at": "12 bhaag"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "प्रैक्टिस के तीन सवाल. वीडियो रोको, और जवाब लिखो.",
+   "caption": "Practice ke 3 sawaal. Video roko, aur jawab likho.",
+   "clear": true,
+   "add": [
+    {
+     "text": "10 number, (3, 4) chalega?",
+     "color": "yellow"
+    },
+    {
+     "text": "8 alag photo: cat ya stack?",
+     "color": "yellow"
+    },
+    {
+     "text": "cat: 2 row + 5 row =",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "clock",
+    "at": "Video",
+    "where": [
+     1000,
+     350
+    ],
+    "size": 65
+   },
+   "pause": 2,
+   "mood": "homeEager"
+  },
+  {
+   "say": "बारह जगह, पर नंबर दस. तो नहीं चलेगा. अलग अलग फोटो का पैकेट, स्टैक से. और दो रो में पाँच रो जोड़ीं... सात!",
+   "caption": "12 jagah, par number 10. Toh nahi chalega. Alag-alag photo ka packet, stack se. Aur 2 row mein 5 row jodi... 7!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "nahi",
+     "color": "green",
+     "arrow": false,
+     "at": "Toh nahi"
+    },
+    {
+     "line": 1,
+     "text": "stack",
+     "color": "green",
+     "arrow": false,
+     "at": "stack"
+    },
+    {
+     "line": 2,
+     "text": "7",
+     "color": "green",
+     "arrow": false,
+     "at": "7!"
+    }
+   ]
+  },
+  {
+   "say": "शेप के उस्ताद बन गए तुम तो! अगले वीडियो में ऑटोग्रैड. गलती का हिसाब, पाई टॉर्च खुद कैसे करता है.",
+   "caption": "Shape ke ustaad ban gaye tum toh! Agle video mein autograd. Galti ka hisaab, PyTorch khud kaise karta hai.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Agla: autograd",
+     "color": "yellow",
+     "at": "Agle"
+    }
+   ],
+   "doodle": {
+    "kind": "star",
+    "at": "Shape ke",
+    "where": [
+     640,
+     370
+    ],
+    "size": 90
+   }
+  },
+  {
+   "say": "तब तक, ट्रे संभालकर रखना... बाय बाय!",
+   "caption": "Tab tak, tray sambhaalkar rakhna... bye bye!",
+   "clear": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "pytorch reshape in hindi",
+  "title": "PyTorch Reshape in Hindi: view, permute, cat aur stack ka farq",
+  "description": "PyTorch reshape in Hindi (रीशेप): tensor ki tray kaise badalti hai, view, flatten, unsqueeze, permute, aur cat aur stack mein kya farq hai.\n\n#PyTorch #DeepLearning #MLinHindi",
+  "tags": [
+   "pytorch reshape in hindi",
+   "pytorch reshape",
+   "pytorch view vs reshape",
+   "pytorch permute",
+   "torch cat vs stack",
+   "pytorch tutorial in hindi",
+   "deep learning in hindi"
+  ]
+ }
+}

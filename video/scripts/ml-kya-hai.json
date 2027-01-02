@@ -1,0 +1,380 @@
+{
+ "title": "Machine learning kya hai?",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "9.8 * 4 + 21.2",
+   "answer": "60.4"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! आम को देखते ही तुम पहचान लेते हो. पर क्या उसका रूल लिख पाओगे?",
+   "caption": "Namaste dosto! Aam ko dekhte hi tum pehchaan lete ho. Par kya uska rule likh paoge?",
+   "chapter": "Aam ka rule likho",
+   "add": [
+    {
+     "text": "Aam ka rule = ?",
+     "color": "yellow",
+     "at": "Par kya"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Par kya",
+    "where": "right"
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "पीला और गोल लिखोगे, तो नींबू भी आम बन जाएगा! कुछ रूल हम बोलकर बता ही नहीं सकते.",
+   "caption": "Peela aur gol likhoge, toh nimbu bhi aam ban jaayega! Kuch rule hum bolkar bata hi nahi sakte.",
+   "add": [
+    {
+     "text": "Peela + gol = aam?",
+     "color": "white",
+     "at": "Peela"
+    },
+    {
+     "text": "Nimbu bhi peela aur gol!",
+     "color": "pink",
+     "at": "toh nimbu"
+    }
+   ],
+   "mood": "confused"
+  },
+  {
+   "say": "बच्चा रूल नहीं पढ़ता. वो कई आम देखता है, और सीख जाता है. कंप्यूटर भी ऐसे ही सीखे... तो वो है मशीन लर्निंग!",
+   "caption": "Bachcha rule nahi padhta. Woh kai aam dekhta hai, aur seekh jaata hai. Computer bhi aise hi seekhe... toh woh hai machine learning!",
+   "clear": true,
+   "add": [
+    {
+     "text": "Machine learning =",
+     "color": "green",
+     "at": "toh woh hai"
+    },
+    {
+     "text": "examples dekhkar seekhna",
+     "color": "white",
+     "at": "toh woh hai"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "toh woh hai",
+    "where": [
+     640,
+     350
+    ],
+    "size": 90
+   },
+   "hop": "toh woh hai"
+  },
+  {
+   "say": "पहले नॉर्मल प्रोग्राम देखो. मान लो बस का किराया है, हर किलोमीटर के दो रुपये. ये रूल तुमने लिखा, और डेटा दिया पाँच किलोमीटर.",
+   "caption": "Pehle normal program dekho. Maan lo bus ka kiraya hai, har km ke 2 rupaye. Yeh rule tumne likha, aur data diya 5 km.",
+   "clear": true,
+   "chapter": "Program aur ML ka farq",
+   "film": "ml-kya-hai/adla-badli#0",
+   "film_at": "Maan lo",
+   "add": [
+    {
+     "text": "Andar kya, bahar kya?",
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "say": "कंप्यूटर ने रूल लगाया, और जवाब बाहर आया... दस रुपये! सोचा तुमने, हिसाब उसने किया.",
+   "caption": "Computer ne rule lagaya, aur jawab bahar aaya... 10 rupaye! Socha tumne, hisaab usne kiya.",
+   "film": "ml-kya-hai/adla-badli#1",
+   "film_at": "aur jawab",
+   "look": true
+  },
+  {
+   "say": "अब मशीन लर्निंग, यहाँ जगह बदल गई! डेटा और सही जवाब, दोनों अंदर जाते हैं. रूल किसी को नहीं पता.",
+   "caption": "Ab machine learning, yahan jagah badal gayi! Data aur sahi jawab, dono andar jaate hain. Rule kisi ko nahi pata.",
+   "film": "ml-kya-hai/adla-badli#2",
+   "film_at": "Data aur",
+   "mood": "surprised"
+  },
+  {
+   "say": "ऐसे छह स्टूडेंट देखकर, कंप्यूटर ने रूल खुद निकाल लिया! इसी सीखे हुए रूल को... मॉडल कहते हैं.",
+   "caption": "Aise 6 student dekhkar, computer ne rule khud nikaal liya! Isi seekhe hue rule ko... model kehte hain.",
+   "film": "ml-kya-hai/adla-badli#3",
+   "film_at": "computer ne",
+   "extend": [
+    {
+     "line": 0,
+     "text": "rule = model",
+     "color": "green",
+     "at": "model kehte"
+    }
+   ]
+  },
+  {
+   "say": "अब मॉडल को नया डेटा दो. कोई आठ घंटे पढ़े तो? मॉडल का अंदाज़ा है... निन्यानवे पॉइंट छह नंबर.",
+   "caption": "Ab model ko naya data do. Koi 8 ghante padhe toh? Model ka andaza hai... 99.6 marks.",
+   "film": "ml-kya-hai/adla-badli#4",
+   "film_at": "Ab model"
+  },
+  {
+   "say": "पर ये सीखा कैसे? चलो अंदर झाँकते हैं. हर डॉट एक स्टूडेंट है. जितने ज़्यादा घंटे, उतने ज़्यादा नंबर.",
+   "caption": "Par yeh seekha kaise? Chalo andar jhaankte hain. Har dot ek student hai. Jitne zyada ghante, utne zyada marks.",
+   "clear": true,
+   "chapter": "Model seekhta kaise hai",
+   "film": "ml-kya-hai/line-seekhi#0",
+   "film_at": "Har dot"
+  },
+  {
+   "say": "शुरू में मॉडल ने सबको एक ही नंबर बोल दिया. ये गुलाबी लकीरें उसकी गलतियाँ हैं. काफ़ी बड़ी हैं ना?",
+   "caption": "Shuru mein model ne sabko ek hi number bol diya. Yeh gulaabi lakeerein uski galtiyan hain. Kaafi badi hain na?",
+   "film": "ml-kya-hai/line-seekhi#1",
+   "film_at": "Shuru",
+   "look": true
+  },
+  {
+   "say": "फिर लाइन घूमी, और डॉट्स के बीच बैठ गई. गलतियाँ लगभग गायब! इसी को कहते हैं फ़िट, यानी सीखना.",
+   "caption": "Phir line ghoomi, aur dots ke beech baith gayi. Galtiyan lagbhag gayab! Isi ko kehte hain fit, yaani seekhna.",
+   "film": "ml-kya-hai/line-seekhi#2",
+   "film_at": "Phir line"
+  },
+  {
+   "say": "अब आठ घंटे से सीधा ऊपर जाओ, और लाइन पर जवाब पढ़ लो. इसको कहते हैं प्रेडिक्ट, यानी अंदाज़ा लगाना.",
+   "caption": "Ab 8 ghante se seedha upar jaao, aur line par jawab padh lo. Isko kehte hain predict, yaani andaza lagana.",
+   "film": "ml-kya-hai/line-seekhi#3",
+   "film_at": "Ab 8"
+  },
+  {
+   "say": "चार घंटे पर मॉडल बोलता है साठ पॉइंट चार. असली नंबर थे बासठ. मतलब उसने रटा नहीं, पैटर्न पकड़ा!",
+   "caption": "4 ghante par model bolta hai 60.4. Asli marks the 62. Matlab usne rata nahi, pattern pakda!",
+   "clear": true,
+   "add": [
+    {
+     "text": "marks = 9.8 × ghante + 21.2",
+     "color": "white"
+    },
+    {
+     "text": "9.8 × 4 + 21.2 = 60.4",
+     "color": "yellow",
+     "at": "60.4"
+    },
+    {
+     "text": "asli marks: 62",
+     "color": "white",
+     "at": "Asli"
+    },
+    {
+     "text": "Rata nahi, pattern pakda!",
+     "color": "green",
+     "at": "Matlab"
+    }
+   ]
+  },
+  {
+   "say": "मशीन लर्निंग के तीन टाइप हैं. पहला, सुपरवाइज़्ड. यहाँ डेटा के साथ सही जवाब भी मिलता है, जैसे घर की कीमत.",
+   "caption": "Machine learning ke 3 type hain. Pehla, supervised. Yahan data ke saath sahi jawab bhi milta hai, jaise ghar ki keemat.",
+   "clear": true,
+   "chapter": "ML ke 3 type",
+   "add": [
+    {
+     "text": "Supervised: sahi jawab ke saath",
+     "color": "blue",
+     "at": "Pehla"
+    }
+   ]
+  },
+  {
+   "say": "दूसरा, अनसुपरवाइज़्ड. जवाब नहीं, बस डेटा. ग्रुप खुद बनाओ! तीसरा, रीइन्फ़ोर्समेंट. अच्छा किया तो इनाम, जैसे गेम में.",
+   "caption": "Doosra, unsupervised. Jawab nahi, bas data. Group khud banao! Teesra, reinforcement. Achha kiya toh inaam, jaise game mein.",
+   "add": [
+    {
+     "text": "Unsupervised: bina jawab ke",
+     "color": "orange",
+     "at": "Doosra"
+    },
+    {
+     "text": "Reinforcement: inaam se",
+     "color": "green",
+     "at": "Teesra"
+    }
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! तुम्हें सिंपल इंटरेस्ट निकालना है, और फ़ॉर्मूला पता है. मशीन लर्निंग लगाओगे, या सीधा प्रोग्राम लिखोगे?",
+   "caption": "Ab tumhari baari! Tumhein simple interest nikaalna hai, aur formula pata hai. Machine learning lagaoge, ya seedha program likhoge?",
+   "clear": true,
+   "add": [
+    {
+     "text": "Simple interest",
+     "color": "yellow",
+     "at": "Tumhein"
+    },
+    {
+     "text": "ML ya program?",
+     "color": "white",
+     "at": "Machine"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Machine",
+    "where": "right"
+   },
+   "mood": "homeEager",
+   "pause": 1.5
+  },
+  {
+   "say": "सीधा प्रोग्राम! फ़ॉर्मूला पक्का है, तो सिखाने की ज़रूरत ही नहीं. शाबाश!",
+   "caption": "Seedha program! Formula pakka hai, toh sikhane ki zaroorat hi nahi. Shabaash!",
+   "add": [
+    {
+     "text": "Program: rule pakka hai",
+     "color": "green",
+     "at": "Seedha"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "अब एक गलती से बचना. उसी लाइन से बीस घंटे का पूछो, तो वो बोलेगी... दो सौ सत्रह! जबकि नंबर सौ से ऊपर होते ही नहीं.",
+   "caption": "Ab ek galti se bachna. Usi line se 20 ghante ka poocho, toh woh bolegi... 217! Jabki marks 100 se upar hote hi nahi.",
+   "clear": true,
+   "chapter": "Galti kahan hoti hai",
+   "film": "ml-kya-hai/line-seekhi#4",
+   "film_at": "toh woh",
+   "mood": "surprised"
+  },
+  {
+   "say": "मॉडल ने सिर्फ़ एक से छह घंटे देखे थे. जो उसने देखा ही नहीं, उस पर भरोसा मत करो.",
+   "caption": "Model ne sirf 1 se 6 ghante dekhe the. Jo usne dekha hi nahi, us par bharosa mat karo."
+  },
+  {
+   "say": "तो मशीन लर्निंग कब लें? जब रूल लिखना मुश्किल हो, और एग्ज़ाम्पल बहुत हों. रूल आसान हो, तो खुद लिख दो.",
+   "caption": "Toh machine learning kab lein? Jab rule likhna mushkil ho, aur example bahut hon. Rule aasaan ho, toh khud likh do.",
+   "clear": true,
+   "add": [
+    {
+     "text": "ML: rule mushkil, examples bahut",
+     "color": "green",
+     "at": "Jab rule"
+    },
+    {
+     "text": "Program: rule saaf aur aasaan",
+     "color": "white",
+     "at": "Rule aasaan"
+    }
+   ]
+  },
+  {
+   "say": "थोड़ी प्रैक्टिस! स्पैम मेल पकड़ना, जी एस टी का हिसाब, और बिना जवाब के ग्रुप बनाना. किसमें क्या लगेगा?",
+   "caption": "Thodi practice! Spam mail pakadna, GST ka hisaab, aur bina jawab ke group banana. Kismein kya lagega?",
+   "clear": true,
+   "chapter": "Practice",
+   "add": [
+    {
+     "text": "1. Spam mail:",
+     "color": "yellow",
+     "at": "Spam"
+    },
+    {
+     "text": "2. GST ka hisaab:",
+     "color": "yellow",
+     "at": "GST"
+    },
+    {
+     "text": "3. Bina jawab ke group:",
+     "color": "yellow",
+     "at": "aur bina"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Kismein",
+    "where": [
+     1080,
+     190
+    ],
+    "size": 75
+   },
+   "mood": "homeEager",
+   "pause": 2
+  },
+  {
+   "say": "स्पैम मेल... मशीन लर्निंग. जी एस टी... सीधा प्रोग्राम. और ग्रुप बनाना... अनसुपरवाइज़्ड लर्निंग. बहुत बढ़िया!",
+   "caption": "Spam mail... machine learning. GST... seedha program. Aur group banana... unsupervised learning. Bahut badhiya!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "ML",
+     "color": "green",
+     "arrow": false,
+     "at": "machine"
+    },
+    {
+     "line": 1,
+     "text": "program",
+     "color": "green",
+     "arrow": false,
+     "at": "seedha"
+    },
+    {
+     "line": 2,
+     "text": "unsupervised",
+     "color": "green",
+     "arrow": false,
+     "at": "unsupervised"
+    }
+   ],
+   "hop": "Bahut"
+  },
+  {
+   "say": "अब सवाल ये है, मॉडल को डेटा किस रूप में दें? अगले वीडियो में मिलेंगे फ़ीचर्स और लेबल से.",
+   "caption": "Ab sawaal yeh hai, model ko data kis roop mein dein? Agle video mein milenge features aur label se.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Agla: features aur label",
+     "color": "yellow",
+     "at": "Agle"
+    }
+   ],
+   "doodle": {
+    "kind": "star",
+    "at": "Agle",
+    "where": [
+     640,
+     330
+    ],
+    "size": 90
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "तब तक... बाय बाय!",
+   "caption": "Tab tak... bye bye!",
+   "clear": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "machine learning kya hai",
+  "title": "Machine Learning Kya Hai? Computer khud rule kaise seekhta hai | ML in Hindi",
+  "description": "Machine learning kya hai (मशीन लर्निंग क्या है): normal program aur ML ka farq, model kaise seekhta hai, aur ML ke 3 type, ek chhote example se.\n\n#MachineLearning #MLinHindi #AI",
+  "tags": [
+   "machine learning kya hai",
+   "machine learning in hindi",
+   "machine learning kya hai in hindi",
+   "what is machine learning in hindi",
+   "supervised and unsupervised learning in hindi",
+   "ml for beginners in hindi"
+  ]
+ }
+}

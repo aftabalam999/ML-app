@@ -1,0 +1,434 @@
+{
+ "title": "Transfer learning",
+ "subtitle": "PyTorch aur Deep Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "512 * 4 + 4",
+   "answer": "2052"
+  },
+  {
+   "calc": "512 * 10 + 10",
+   "answer": "5130"
+  },
+  {
+   "calc": "512 * 2 + 2",
+   "answer": "1026"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! जिसे साइकिल चलानी आती है, वो स्कूटी कितनी जल्दी सीख लेता है! बैलेंस तो पहले से आता है, है ना?",
+   "caption": "Namaste dosto! Jise cycle chalani aati hai, woh scooty kitni jaldi seekh leta hai! Balance toh pehle se aata hai, hai na?",
+   "chapter": "Cycle se scooty",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Cycle aati hai? Scooty aasaan!",
+     "color": "yellow",
+     "at": "Jise cycle"
+    }
+   ],
+   "doodle": {
+    "kind": "stars",
+    "at": "Balance",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "मॉडल भी यही कर सकता है! पुराने काम का हुनर उधार लो, और नए काम में लगाओ. यही है... ट्रांसफर लर्निंग!",
+   "caption": "Model bhi yahi kar sakta hai! Purane kaam ka hunar udhaar lo, aur naye kaam mein lagao. Yahi hai... transfer learning!",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Transfer learning = hunar udhaar",
+     "color": "green",
+     "at": "Yahi hai"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Yahi hai",
+    "where": [
+     1085,
+     325
+    ],
+    "size": 82
+   },
+   "hop": "transfer learning"
+  },
+  {
+   "say": "मान लो आम के पत्ते की बीमारी पहचाननी है. फोटो मिलीं सिर्फ दो सौ. और मॉडल में सीखने के नंबर? एक करोड़ से ज़्यादा!",
+   "caption": "Maan lo aam ke patte ki bimari pehchanni hai. Photos milin sirf 200. Aur model mein seekhne ke number? 1 crore se zyada!",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "Photos: 200",
+     "color": "white",
+     "at": "Photos milin"
+    },
+    {
+     "text": "Seekhne ke numbers: 1 crore +",
+     "color": "pink",
+     "at": "Aur model"
+    }
+   ]
+  },
+  {
+   "say": "इतनी कम फोटो का तो मॉडल रट्टा मार लेगा. इसलिए ऐसा मॉडल लो, जो लाखों फोटो पहले ही देख चुका है.",
+   "caption": "Itni kam photos ka toh model ratta maar lega. Isliye aisa model lo, jo lakhon photos pehle hi dekh chuka hai.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Lo: lakhon photos dekha hua model",
+     "color": "green",
+     "at": "Isliye"
+    }
+   ]
+  },
+  {
+   "say": "उस मॉडल के दो हिस्से समझो. नींव, जो फोटो से किनारे, रंग और आकार निकालती है. और छत, जो उनसे क्लास चुनती है.",
+   "caption": "Us model ke 2 hisse samjho. Neev, jo photo se kinare, rang aur aakaar nikaalti hai. Aur chhat, jo unse class chunti hai.",
+   "clear": true,
+   "chapter": "Neev aur chhat",
+   "mood": "homeHappy",
+   "film": "torch-transfer/neev-chhat#0",
+   "film_at": "Neev"
+  },
+  {
+   "say": "किनारे और आकार तो पत्ते में भी होते हैं! तो नींव को जमा दो, यानी फ्रीज़. अब उसके वेट्स नहीं बदलेंगे.",
+   "caption": "Kinare aur aakaar toh patte mein bhi hote hain! Toh neev ko jama do, yaani freeze. Ab uske weights nahi badlenge.",
+   "mood": "homeHappy",
+   "film": "torch-transfer/neev-chhat#1",
+   "film_at": "Toh neev"
+  },
+  {
+   "say": "पुरानी छत हटा दो. उसकी हज़ार क्लास में तुम्हारी बीमारी है ही नहीं!",
+   "caption": "Purani chhat hata do. Uski 1000 class mein tumhari bimari hai hi nahi!",
+   "mood": "homeHappy",
+   "film": "torch-transfer/neev-chhat#2",
+   "film_at": "Purani"
+  },
+  {
+   "say": "और अपनी नई छत लगाओ, चार बीमारियों वाली. अभी इसके वेट्स रैंडम हैं, इसे कुछ नहीं आता.",
+   "caption": "Aur apni nayi chhat lagao, 4 bimariyon wali. Abhi iske weights random hain, ise kuch nahi aata.",
+   "mood": "homeHappy",
+   "film": "torch-transfer/neev-chhat#3",
+   "film_at": "apni nayi"
+  },
+  {
+   "say": "अब ट्रेन करो. सिर्फ छत सीखेगी! एक करोड़ से ज़्यादा की जगह, बस दो हज़ार बावन नंबर. दो सौ फोटो से ये हो सकता है.",
+   "caption": "Ab train karo. Sirf chhat seekhegi! 1 crore se zyada ki jagah, bas 2052 number. 200 photos se yeh ho sakta hai.",
+   "mood": "homeHappy",
+   "film": "torch-transfer/neev-chhat#4",
+   "film_at": "Sirf chhat",
+   "hop": "bas 2052"
+  },
+  {
+   "say": "दो हज़ार बावन कैसे? नींव पाँच सौ बारह नंबर देती है. उसको चार क्लास से गुणा करो, और चार बायस जोड़ो.",
+   "caption": "2052 kaise? Neev 512 number deti hai. Usko 4 class se guna karo, aur 4 bias jodo.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "512 × 4 + 4 = 2052",
+     "color": "white",
+     "at": "Neev 512"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "डेटा थोड़ा ज़्यादा हो, तो एक कदम आगे. नींव का आखिरी हिस्सा भी खोल दो, और उसको हल्का सा सीखने दो. ये है फाइन ट्यूनिंग.",
+   "caption": "Data thoda zyada ho, toh ek kadam aage. Neev ka aakhri hissa bhi khol do, aur usko halka sa seekhne do. Yeh hai fine-tuning.",
+   "clear": true,
+   "chapter": "Fine-tuning",
+   "mood": "homeHappy",
+   "film": "torch-transfer/neev-chhat#5",
+   "film_at": "Neev ka"
+  },
+  {
+   "say": "पर उसकी लर्निंग रेट बहुत छोटी रखो. क्यों? देखो, सीखा हुआ मॉडल पहले से नीचे के पास खड़ा है. रैंडम वाला बहुत ऊपर.",
+   "caption": "Par uski learning rate bahut chhoti rakho. Kyun? Dekho, seekha hua model pehle se neeche ke paas khada hai. Random wala bahut upar.",
+   "clear": true,
+   "mood": "homeHappy",
+   "film": "torch-transfer/achhi-jagah#0",
+   "film_at": "Dekho"
+  },
+  {
+   "say": "छह छोटे कदम बाद, सीखा हुआ मॉडल लगभग तले में पहुँच गया. रैंडम वाला अभी पीछे है.",
+   "caption": "6 chhote kadam baad, seekha hua model lagbhag tale mein pahunch gaya. Random wala abhi peeche hai.",
+   "mood": "homeHappy",
+   "film": "torch-transfer/achhi-jagah#1",
+   "film_at": "seekha hua"
+  },
+  {
+   "say": "पर कदम बड़े कर दिए तो? अरे, ये तो घाटी के पार कूद गया! सारा सीखा हुआ बिगड़ गया.",
+   "caption": "Par kadam bade kar diye toh? Arre, yeh toh ghaati ke paar kood gaya! Saara seekha hua bigad gaya.",
+   "mood": "surprised",
+   "film": "torch-transfer/achhi-jagah#3",
+   "film_at": "Arre"
+  },
+  {
+   "say": "हमने छोटा सा टेस्ट किया, सिर्फ सोलह पॉइंट्स से. पुरानी नींव के साथ छियानवे परसेंट सही. शुरू से सिखाया, तो तिहत्तर!",
+   "caption": "Humne chhota sa test kiya, sirf 16 points se. Purani neev ke saath 96% sahi. Shuru se sikhaya, toh 73!",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Sirf 16 points",
+     "color": "white",
+     "at": "sirf 16"
+    },
+    {
+     "text": "Purani neev: 96%",
+     "color": "green",
+     "at": "Purani neev"
+    },
+    {
+     "text": "Shuru se: 73%",
+     "color": "pink",
+     "at": "Shuru se"
+    }
+   ],
+   "doodle": {
+    "kind": "star",
+    "at": "Shuru se",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "अब तुम्हारी बारी! नींव पाँच सौ बारह नंबर देती है. इस बार क्लास दस हैं. नई छत में कितने नंबर?",
+   "caption": "Ab tumhari baari! Neev 512 number deti hai. Is baar class 10 hain. Nayi chhat mein kitne number?",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 1.5,
+   "add": [
+    {
+     "text": "Neev 512, class 10",
+     "color": "white",
+     "at": "Neev 512"
+    },
+    {
+     "text": "Nayi chhat =",
+     "color": "yellow",
+     "at": "Nayi chhat"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Nayi chhat",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "पाँच सौ बारह गुणा दस, और दस बायस. कुल... पाँच हज़ार एक सौ तीस! शाबाश!",
+   "caption": "512 guna 10, aur 10 bias. Kul... 5130! Shabaash!",
+   "mood": "homeHappy",
+   "extend": [
+    {
+     "line": 1,
+     "text": "512 × 10 + 10 = 5130",
+     "color": "green",
+     "arrow": false,
+     "at": "512 guna"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "यहाँ ऑर्डर का ध्यान रखना! पहले नई छत लगाई, फिर सब फ्रीज़ किया? तो नई छत भी जम गई, और कुछ नहीं सीखेगी.",
+   "caption": "Yahan order ka dhyan rakhna! Pehle nayi chhat lagayi, phir sab freeze kiya? Toh nayi chhat bhi jam gayi, aur kuch nahi seekhegi.",
+   "clear": true,
+   "chapter": "Order ka dhyan",
+   "mood": "confused",
+   "add": [
+    {
+     "text": "Chhat, phir freeze: sab jam gaya",
+     "color": "pink",
+     "at": "Pehle nayi"
+    }
+   ]
+  },
+  {
+   "say": "सही तरीका, पहले फ्रीज़, फिर नई छत. और फोटो उसी साइज़ और स्केल में दो, जैसी पुराने मॉडल ने देखी थीं.",
+   "caption": "Sahi tareeka, pehle freeze, phir nayi chhat. Aur photos usi size aur scale mein do, jaisi purane model ne dekhi thin.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Pehle freeze, phir nayi chhat",
+     "color": "green",
+     "at": "Sahi"
+    },
+    {
+     "text": "Photo: wahi size, wahi scale",
+     "color": "blue",
+     "at": "Aur photos"
+    }
+   ],
+   "doodle": {
+    "kind": "tick",
+    "at": "phir nayi",
+    "where": [
+     1085,
+     325
+    ],
+    "size": 82
+   }
+  },
+  {
+   "say": "ये कब अच्छा है? जब डेटा कम हो, और दोनों काम मिलते-जुलते हों. काम बिल्कुल अलग हो, तो नुकसान भी हो सकता है.",
+   "caption": "Yeh kab achha hai? Jab data kam ho, aur dono kaam milte-julte hon. Kaam bilkul alag ho, toh nuksaan bhi ho sakta hai.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Data kam, kaam milta-julta: haan",
+     "color": "green",
+     "at": "Jab data"
+    },
+    {
+     "text": "Kaam bilkul alag: sambhalkar",
+     "color": "pink",
+     "at": "Kaam bilkul"
+    }
+   ]
+  },
+  {
+   "say": "और ये नींव कई काम आती है. फोटो में क्या है? चीज़ कहाँ है? कौन सा पिक्सल किसका है? सब में!",
+   "caption": "Aur yeh neev kai kaam aati hai. Photo mein kya hai? Cheez kahan hai? Kaunsa pixel kiska hai? Sab mein!",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Classification: kya hai",
+     "color": "blue",
+     "at": "Photo mein"
+    },
+    {
+     "text": "Detection: kahan hai",
+     "color": "orange",
+     "at": "Cheez kahan"
+    },
+    {
+     "text": "Segmentation: har pixel kiska",
+     "color": "green",
+     "at": "Kaunsa pixel"
+    }
+   ]
+  },
+  {
+   "say": "प्रैक्टिस टाइम! वीडियो रोको, और तीनों के जवाब दो.",
+   "caption": "Practice time! Video roko, aur teeno ke jawab do.",
+   "clear": true,
+   "chapter": "Practice",
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "512 × 2 + 2 =",
+     "color": "yellow"
+    },
+    {
+     "text": "Data kam: kya sikhayein?",
+     "color": "yellow"
+    },
+    {
+     "text": "Fine-tuning mein lr?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "teeno",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "पहला, एक हज़ार छब्बीस. डेटा कम, तो सिर्फ छत. और फाइन ट्यूनिंग में लर्निंग रेट... बहुत छोटी!",
+   "caption": "Pehla, 1026. Data kam, toh sirf chhat. Aur fine-tuning mein learning rate... bahut chhoti!",
+   "mood": "homeHappy",
+   "extend": [
+    {
+     "line": 0,
+     "text": "1026",
+     "color": "green",
+     "arrow": false,
+     "at": "1026"
+    },
+    {
+     "line": 1,
+     "text": "sirf chhat",
+     "color": "green",
+     "arrow": false,
+     "at": "sirf chhat"
+    },
+    {
+     "line": 2,
+     "text": "bahut chhoti",
+     "color": "green",
+     "arrow": false,
+     "at": "bahut chhoti"
+    }
+   ],
+   "hop": "bahut chhoti"
+  },
+  {
+   "say": "ज़बरदस्त! फोटो तो हो गई. पर बातें, यानी शब्दों की लाइन कैसे समझें? उसके लिए है आर एन एन, अगले वीडियो में.",
+   "caption": "Zabardast! Photo toh ho gayi. Par baatein, yaani shabdon ki line kaise samjhein? Uske liye hai RNN, agle video mein.",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: RNN, yaaddasht wala",
+     "color": "yellow",
+     "at": "Uske liye"
+    }
+   ]
+  },
+  {
+   "say": "चलो फिर... बाय बाय!",
+   "caption": "Chalo phir... bye bye!",
+   "clear": true,
+   "mood": "homeHappy",
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "transfer learning in deep learning",
+  "title": "Transfer Learning in Deep Learning, Hindi: kam photos se model",
+  "description": "Transfer learning in deep learning, Hindi mein (ट्रांसफर लर्निंग): sirf 200 photos se model kaise banayein, neev freeze karna, nayi chhat lagana aur fine-tuning.\n\n#TransferLearning #DeepLearning #MLinHindi",
+  "tags": [
+   "transfer learning in deep learning",
+   "transfer learning in hindi",
+   "transfer learning in pytorch",
+   "fine tuning in deep learning",
+   "feature extraction",
+   "transfer learning in computer vision",
+   "deep learning in hindi"
+  ]
+ }
+}

@@ -1,0 +1,399 @@
+{
+ "title": "Naive Bayes",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "0.4 * 0.6 * 0.5",
+   "answer": "0.12"
+  },
+  {
+   "calc": "0.6 * 0.1 * 0.2",
+   "answer": "0.012"
+  },
+  {
+   "calc": "0.3 / (0.3 + 0.1)",
+   "answer": "0.75"
+  },
+  {
+   "calc": "0.5 * 0.8",
+   "answer": "0.4"
+  },
+  {
+   "calc": "0.08 / (0.08 + 0.02)",
+   "answer": "0.8"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! फ़ोन पर मैसेज आया. उसमें लिखा है, फ्री! और साथ में एक लिंक भी. तुम्हें शक हुआ ना?",
+   "caption": "Namaste dosto! Phone par message aaya. Usmein likha hai, free! Aur saath mein ek link bhi. Tumhein shak hua na?",
+   "chapter": "Message ka suraag",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "free + link = spam?",
+     "color": "yellow",
+     "at": "free!"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Tumhein",
+    "where": "right"
+   }
+  },
+  {
+   "say": "एक शब्द से पक्का नहीं कह सकते. पर हर सुराग से शक बदलता है. नाइव बेज़ इन्हीं सुरागों को चांस में जोड़ता है.",
+   "caption": "Ek shabd se pakka nahi keh sakte. Par har suraag se shak badalta hai. Naive Bayes inhi suraagon ko chance mein jodta hai.",
+   "add": [
+    {
+     "text": "Naive Bayes: suraag jodo",
+     "color": "green",
+     "at": "Naive Bayes"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Naive Bayes",
+    "where": [
+     640,
+     370
+    ],
+    "size": 90
+   }
+  },
+  {
+   "say": "चलो, जासूस बनते हैं! ये पचास पुराने मैसेज हैं. बीस स्पैम, और तीस आम. कुछ पढ़ने से पहले तो आम ही आगे है.",
+   "caption": "Chalo, jaasoos bante hain! Yeh 50 purane message hain. 20 spam, aur 30 aam. Kuch padhne se pehle toh aam hi aage hai.",
+   "clear": true,
+   "chapter": "Suraag jodte hain",
+   "film": "naive-bayes/suraag-jodo#0",
+   "film_at": "20 spam"
+  },
+  {
+   "say": "अब फ्री दिखा. बीस स्पैम में ये बारह बार था. तीस आम में बस तीन बार. गुना किया... तो आम का स्कोर एकदम गिरा!",
+   "caption": "Ab free dikha. 20 spam mein yeh 12 baar tha. 30 aam mein bas 3 baar. Guna kiya... toh aam ka score ekdum gira!",
+   "mood": "surprised",
+   "film": "naive-bayes/suraag-jodo#1",
+   "film_at": "Guna"
+  },
+  {
+   "say": "फिर लिंक भी दिखा. आधे स्पैम में लिंक था, पर आम में बहुत कम. फिर गुना किया. देखो, आम का स्कोर लगभग गायब!",
+   "caption": "Phir link bhi dikha. Aadhe spam mein link tha, par aam mein bahut kam. Phir guna kiya. Dekho, aam ka score lagbhag gaayab!",
+   "look": true,
+   "film": "naive-bayes/suraag-jodo#2",
+   "film_at": "Phir guna"
+  },
+  {
+   "say": "अब दोनों स्कोर को उनके जोड़ से भाग दो, तो चांस मिल जाता है. स्पैम का चांस... इक्यानवे परसेंट! पकड़ लिया!",
+   "caption": "Ab dono score ko unke jod se bhaag do, toh chance mil jaata hai. Spam ka chance... 91%! Pakad liya!",
+   "hop": "Pakad",
+   "film": "naive-bayes/suraag-jodo#3",
+   "film_at": "toh chance"
+  },
+  {
+   "say": "हिसाब बस इतना था. ग्रुप का चांस लो, और हर सुराग से गुना करो. ये रहा स्पैम का... और ये आम का. जो बड़ा, वही जवाब!",
+   "caption": "Hisaab bas itna tha. Group ka chance lo, aur har suraag se guna karo. Yeh raha spam ka... aur yeh aam ka. Jo bada, wahi jawab!",
+   "clear": true,
+   "chapter": "Bayes aur bhola",
+   "add": [
+    {
+     "text": "Score = group × suraag × suraag",
+     "color": "yellow",
+     "at": "Group ka"
+    },
+    {
+     "text": "Spam: 0.4 × 0.6 × 0.5 = 0.12",
+     "color": "pink",
+     "at": "Yeh raha"
+    },
+    {
+     "text": "Aam: 0.6 × 0.1 × 0.2 = 0.012",
+     "color": "green",
+     "at": "aur yeh"
+    }
+   ]
+  },
+  {
+   "say": "असल में हमने सवाल पलटा है. पता ये था, कि स्पैम में फ्री कितना आता है. निकाला ये, कि फ्री दिखे तो स्पैम का चांस कितना.",
+   "caption": "Asal mein humne sawaal palta hai. Pata yeh tha, ki spam mein free kitna aata hai. Nikaala yeh, ki free dikhe toh spam ka chance kitna.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Pata tha: spam mein free kitna",
+     "color": "white",
+     "at": "Pata yeh"
+    },
+    {
+     "text": "Nikaala: free dikha, spam hai?",
+     "color": "green",
+     "at": "Nikaala"
+    },
+    {
+     "text": "Yahi hai Bayes ka formula",
+     "color": "yellow",
+     "at": 0.9
+    }
+   ]
+  },
+  {
+   "say": "और नाइव क्यों? नाइव मतलब भोला! ये मान लेता है, कि सुराग आपस में जुड़े नहीं हैं. जबकि फ्री और लिंक अक्सर साथ आते हैं.",
+   "caption": "Aur naive kyun? Naive matlab bhola! Yeh maan leta hai, ki suraag aapas mein jude nahi hain. Jabki free aur link aksar saath aate hain.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Naive = bhola",
+     "color": "yellow",
+     "at": "Naive matlab"
+    },
+    {
+     "text": "Maanta hai: suraag jude nahi",
+     "color": "white",
+     "at": "Yeh maan"
+    }
+   ],
+   "doodle": {
+    "kind": "smile",
+    "at": "bhola",
+    "where": [
+     1080,
+     190
+    ],
+    "size": 80
+   }
+  },
+  {
+   "say": "फिर भी काम अक्सर चल जाता है, क्योंकि बस सही ग्रुप का स्कोर बड़ा होना चाहिए. पर इसके चांस पर आँख बंद करके भरोसा मत करना.",
+   "caption": "Phir bhi kaam aksar chal jaata hai, kyunki bas sahi group ka score bada hona chahiye. Par iske chance par aankh band karke bharosa mat karna.",
+   "add": [
+    {
+     "text": "Group aksar sahi",
+     "color": "green",
+     "at": "bas sahi"
+    },
+    {
+     "text": "Chance par poora bharosa nahi",
+     "color": "pink",
+     "at": "Par iske"
+    }
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! स्पैम का स्कोर है ज़ीरो पॉइंट तीन, आम का ज़ीरो पॉइंट एक. स्पैम का चांस कितना?",
+   "caption": "Ab tumhari baari! Spam ka score hai 0.3, aam ka 0.1. Spam ka chance kitna?",
+   "clear": true,
+   "pause": 1.5,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Spam 0.3, aam 0.1",
+     "color": "yellow",
+     "at": "Spam ka score"
+    },
+    {
+     "text": "Spam ka chance = ?",
+     "color": "white",
+     "at": "Spam ka chance"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "chance kitna",
+    "where": "right"
+   }
+  },
+  {
+   "say": "पहले जोड़ो, ज़ीरो पॉइंट चार. अब तीन भाग चार... पचहत्तर परसेंट! शाबाश!",
+   "caption": "Pehle jodo, 0.4. Ab 3 bhaag 4... 75%! Shabaash!",
+   "good": true,
+   "add": [
+    {
+     "text": "0.3 + 0.1 = 0.4",
+     "color": "white",
+     "at": "Pehle jodo"
+    },
+    {
+     "text": "0.3 / 0.4 = 0.75",
+     "color": "green",
+     "at": "Ab 3"
+    }
+   ]
+  },
+  {
+   "say": "रुको, यहाँ एक जाल है! मैसेज में मम्मी भी लिखा है. और ये शब्द बीस पुराने स्पैम में एक बार भी नहीं आया था.",
+   "caption": "Ruko, yahan ek jaal hai! Message mein mummy bhi likha hai. Aur yeh shabd 20 purane spam mein ek baar bhi nahi aaya tha.",
+   "clear": true,
+   "chapter": "Zero ka jaal",
+   "mood": "surprised",
+   "film": "naive-bayes/zero-ka-jaal#1",
+   "film_at": "Message mein",
+   "add": [
+    {
+     "text": "Zero ka jaal",
+     "color": "pink"
+    }
+   ]
+  },
+  {
+   "say": "ज़ीरो से गुना किया... और पूरा स्कोर ज़ीरो! फ्री और लिंक की बात भी मिट गई. एक शब्द इतना बड़ा फैसला क्यों करे?",
+   "caption": "0 se guna kiya... aur poora score 0! Free aur link ki baat bhi mit gayi. Ek shabd itna bada faisla kyun kare?",
+   "mood": "confused",
+   "film": "naive-bayes/zero-ka-jaal#2",
+   "film_at": "aur poora"
+  },
+  {
+   "say": "इलाज आसान है. हर गिनती में ऊपर एक जोड़ो, और नीचे दो. स्कोर छोटा है, पर ज़ीरो नहीं. इसे स्मूदिंग कहते हैं.",
+   "caption": "Ilaaj aasaan hai. Har ginti mein upar 1 jodo, aur neeche 2. Score chhota hai, par 0 nahi. Ise smoothing kehte hain.",
+   "film": "naive-bayes/zero-ka-jaal#3",
+   "film_at": "Har ginti",
+   "extend": [
+    {
+     "line": 0,
+     "text": "smoothing",
+     "color": "green",
+     "at": "smoothing"
+    }
+   ]
+  },
+  {
+   "say": "और सुराग अगर नंबर हो? ये बारह मैसेज हैं. नीचे लिखा है, किसमें फ्री कितनी बार आया. आम बाईं तरफ़, स्पैम दाईं तरफ़.",
+   "caption": "Aur suraag agar number ho? Yeh 12 message hain. Neeche likha hai, kismein free kitni baar aaya. Aam baayin taraf, spam daayin taraf.",
+   "clear": true,
+   "chapter": "Number wale suraag",
+   "film": "naive-bayes/do-pahaadi#0",
+   "film_at": "Yeh 12",
+   "add": [
+    {
+     "text": "Suraag number ho toh?",
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "say": "हर ग्रुप की एक पहाड़ी बना दो. बीच में उसका एवरेज, और चौड़ाई में फैलाव. इसे गॉशियन नाइव बेज़ कहते हैं.",
+   "caption": "Har group ki ek pahaadi bana do. Beech mein uska average, aur chaudai mein failaav. Ise Gaussian Naive Bayes kehte hain.",
+   "film": "naive-bayes/do-pahaadi#1",
+   "film_at": "Har group"
+  },
+  {
+   "say": "नए मैसेज में फ्री दो बार है. देखो, वहाँ स्पैम की पहाड़ी ऊँची है, आम की लगभग खत्म. तो शक स्पैम पर!",
+   "caption": "Naye message mein free 2 baar hai. Dekho, wahan spam ki pahaadi oonchi hai, aam ki lagbhag khatam. Toh shak spam par!",
+   "film": "naive-bayes/do-pahaadi#3",
+   "film_at": "free 2"
+  },
+  {
+   "say": "टेक्स्ट के काम में ये बहुत तेज़ है. स्पैम, खबर, रिव्यू. पर सुराग आपस में गहरे जुड़े हों, तो कमज़ोर पड़ता है.",
+   "caption": "Text ke kaam mein yeh bahut tez hai. Spam, khabar, review. Par suraag aapas mein gehre jude hon, toh kamzor padta hai.",
+   "clear": true,
+   "chapter": "Use aur practice",
+   "add": [
+    {
+     "text": "Achha: spam, khabar, review",
+     "color": "green",
+     "at": "Spam, khabar"
+    },
+    {
+     "text": "Kamzor: suraag gehre jude hon",
+     "color": "orange",
+     "at": "Par suraag"
+    }
+   ]
+  },
+  {
+   "say": "अब प्रैक्टिस! वीडियो रोको, और तीनों हल करो.",
+   "caption": "Ab practice! Video roko, aur teeno hal karo.",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "0.5 × 0.8 =",
+     "color": "yellow"
+    },
+    {
+     "text": "Spam 0.08, aam 0.02: chance =",
+     "color": "yellow"
+    },
+    {
+     "text": "0/20 ka ilaaj?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "teeno",
+    "where": [
+     1090,
+     300
+    ],
+    "size": 70
+   }
+  },
+  {
+   "say": "पहला, ज़ीरो पॉइंट चार. दूसरा, आठ भाग दस... ज़ीरो पॉइंट आठ. और ज़ीरो का इलाज? स्मूदिंग!",
+   "caption": "Pehla, 0.4. Doosra, 8 bhaag 10... 0.8. Aur 0 ka ilaaj? Smoothing!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "0.4",
+     "color": "green",
+     "at": "0.4",
+     "arrow": false
+    },
+    {
+     "line": 1,
+     "text": "0.8",
+     "color": "green",
+     "at": "0.8",
+     "arrow": false
+    },
+    {
+     "line": 2,
+     "text": "smoothing",
+     "color": "green",
+     "at": "Smoothing",
+     "arrow": false
+    }
+   ]
+  },
+  {
+   "say": "वाह जासूस! अगले वीडियो में दो ग्रुप के बीच सड़क बनाएँगे, सबसे चौड़ी वाली. यानी, एस वी एम.",
+   "caption": "Waah jaasoos! Agle video mein 2 group ke beech sadak banayenge, sabse chaudi wali. Yaani, SVM.",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: SVM",
+     "color": "yellow",
+     "at": "SVM"
+    }
+   ]
+  },
+  {
+   "say": "तब तक... बाय बाय!",
+   "caption": "Tab tak... bye bye!",
+   "clear": true,
+   "hop": true,
+   "doodle": {
+    "kind": "star",
+    "where": "center"
+   }
+  }
+ ],
+ "youtube": {
+  "search": "naive bayes in hindi",
+  "title": "Naive Bayes in Hindi: spam kaise pakda jaata hai, haath se hisaab | Machine Learning",
+  "description": "Naive Bayes in Hindi (नाइव बेज़): 50 purane message, free aur link ke suraag, zero ka jaal aur uska ilaaj smoothing.\n\n#NaiveBayes #MachineLearning #MLinHindi",
+  "tags": [
+   "naive bayes in hindi",
+   "naive bayes",
+   "naive bayes classifier",
+   "naive bayes algorithm in machine learning",
+   "bayes theorem in hindi",
+   "machine learning in hindi"
+  ]
+ }
+}

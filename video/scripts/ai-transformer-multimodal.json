@@ -1,0 +1,398 @@
+{
+ "title": "Transformer, Multimodal AI aur OCR",
+ "subtitle": "AI Engineer · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "14 * 14",
+   "answer": "196"
+  },
+  {
+   "calc": "28 * 28",
+   "answer": "784"
+  },
+  {
+   "calc": "1880 - 1380",
+   "answer": "500"
+  },
+  {
+   "calc": "1 / 8 * 100",
+   "answer": "12.5"
+  },
+  {
+   "calc": "2 * 2",
+   "answer": "4"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! बिल की फोटो खींचो, और ए आई बता दे, कुल कितने पैसे हुए. फोटो को वो पढ़ता कैसे है?",
+   "caption": "Namaste dosto! Bill ki photo kheencho, aur AI bata de, kul kitne paise hue. Photo ko woh padhta kaise hai?",
+   "chapter": "Bill ki photo",
+   "mood": "homeEager",
+   "doodle": {
+    "kind": "bill",
+    "where": [
+     640,
+     350
+    ],
+    "at": "Bill ki",
+    "size": 95
+   },
+   "add": [
+    {
+     "text": "Photo ko AI kaise padhta hai?",
+     "color": "yellow",
+     "at": "Photo ko"
+    }
+   ]
+  },
+  {
+   "say": "राज़ ये है. जो मॉडल टेक्स्ट पढ़ता है, उसी को फोटो के टुकड़े दे दो! पहले देखते हैं, वो टेक्स्ट कैसे समझता है.",
+   "caption": "Raaz yeh hai. Jo model text padhta hai, usi ko photo ke tukde de do! Pehle dekhte hain, woh text kaise samajhta hai.",
+   "clear": true,
+   "doodle": {
+    "kind": "bulb",
+    "where": [
+     640,
+     350
+    ],
+    "at": "usi ko",
+    "size": 90
+   },
+   "hop": "usi ko",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Text + photo, ek hi model",
+     "color": "green",
+     "at": "Jo model"
+    }
+   ]
+  },
+  {
+   "say": "आशा ने चाय पी, वो खुश है. यहाँ वो अकेला कुछ नहीं बताता. तो वो पूछता है, मैं किसकी बात कर रहा हूँ?",
+   "caption": "Asha ne chai pi, woh khush hai. Yahan woh akela kuch nahi batata. Toh woh poochhta hai, main kiski baat kar raha hoon?",
+   "chapter": "Attention: woh kaun?",
+   "clear": true,
+   "film": "ai-transformer-multimodal/woh-ka-vector#0",
+   "film_at": "Yahan woh",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "हर शब्द से मिलान हुआ, और स्कोर आए. आशा को दो, चाय को एक, और पी को ज़ीरो.",
+   "caption": "Har shabd se milaan hua, aur score aaye. Asha ko 2, chai ko 1, aur pi ko 0.",
+   "film": "ai-transformer-multimodal/woh-ka-vector#1",
+   "look": true,
+   "film_at": "Har shabd",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "सॉफ्टमैक्स ने स्कोर को ध्यान बना दिया. सबसे मोटी लकीर आशा पर, करीब सड़सठ परसेंट.",
+   "caption": "Softmax ne score ko dhyaan bana diya. Sabse moti lakeer Asha par, kareeb 67%.",
+   "film": "ai-transformer-multimodal/woh-ka-vector#2",
+   "film_at": "Sabse moti",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब वो का मतलब बदल गया! उसमें सबसे ज़्यादा आशा है, थोड़ी चाय भी. बस, यही है अटेंशन.",
+   "caption": "Ab woh ka matlab badal gaya! Usme sabse zyada Asha hai, thodi chai bhi. Bas, yahi hai attention.",
+   "film": "ai-transformer-multimodal/woh-ka-vector#3",
+   "hop": "Bas",
+   "film_at": "Usme",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "पर ट्रेनिंग में एक दिक्कत है. कैसे को बताना है, अगला शब्द क्या है. और बनती तो सामने ही लिखा है. नकल हो जाएगी!",
+   "caption": "Par training mein ek dikkat hai. Kaise ko batana hai, agla shabd kya hai. Aur banti toh saamne hi likha hai. Nakal ho jaayegi!",
+   "clear": true,
+   "film": "ai-transformer-multimodal/mask#1",
+   "mood": "surprised",
+   "film_at": "Kaise ko"
+  },
+  {
+   "say": "इसलिए कॉज़ल मास्क लगाते हैं. आगे वाले सारे स्कोर बंद! माइनस इनफिनिटी.",
+   "caption": "Isliye causal mask lagate hain. Aage wale saare score band! Minus infinity.",
+   "film": "ai-transformer-multimodal/mask#2",
+   "film_at": "Aage wale",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब आगे का ध्यान ज़ीरो है. और एक ही लाइन से चार सवाल, एक साथ ट्रेन हो गए!",
+   "caption": "Ab aage ka dhyaan 0 hai. Aur ek hi line se 4 sawaal, ek saath train ho gaye!",
+   "film": "ai-transformer-multimodal/mask#4",
+   "look": true,
+   "film_at": "Ab aage",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब मज़ेदार हिस्सा, फोटो! ये छोटी सी फोटो है. आसमान, सूरज, घर और घास. पर मॉडल को तो टोकन की लाइन चाहिए.",
+   "caption": "Ab mazedaar hissa, photo! Yeh chhoti si photo hai. Aasmaan, suraj, ghar aur ghaas. Par model ko toh token ki line chahiye.",
+   "chapter": "Photo ke token",
+   "clear": true,
+   "film": "ai-transformer-multimodal/photo-ke-tukde#0",
+   "film_at": "Yeh chhoti",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "तो फोटो को बराबर टुकड़ों में काट दो! चार गुणा चार, सोलह टुकड़े. हर टुकड़े को पैच कहते हैं.",
+   "caption": "Toh photo ko barabar tukdon mein kaat do! 4 guna 4, 16 tukde. Har tukde ko patch kehte hain.",
+   "film": "ai-transformer-multimodal/photo-ke-tukde#1",
+   "film_at": "Toh photo",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब सबको एक लाइन में रख दो. लो, हर टुकड़ा एक टोकन बन गया!",
+   "caption": "Ab sabko ek line mein rakh do. Lo, har tukda ek token ban gaya!",
+   "film": "ai-transformer-multimodal/photo-ke-tukde#2",
+   "look": true,
+   "film_at": "Ab sabko",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "हर टुकड़े के नंबरों से एक वेक्टर बनता है. साथ में जगह भी जोड़ते हैं, नहीं तो सूरज नीचे भी हो सकता था!",
+   "caption": "Har tukde ke numbers se ek vector banta hai. Saath mein jagah bhi jodte hain, nahi toh suraj neeche bhi ho sakta tha!",
+   "film": "ai-transformer-multimodal/photo-ke-tukde#3",
+   "film_at": "Har tukde",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "असली साइज़ में, एक तरफ चौदह टुकड़े. चौदह गुणा चौदह... एक सौ छियानवे टोकन.",
+   "caption": "Asli size mein, ek taraf 14 tukde. 14 guna 14... 196 tokens.",
+   "film": "ai-transformer-multimodal/photo-ke-tukde#4",
+   "film_at": "Asli size",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब तुम्हारी बारी! फोटो की हर साइड दोगुनी कर दी. तो टोकन भी दोगुने होंगे, या उससे भी ज़्यादा?",
+   "caption": "Ab tumhari baari! Photo ki har side dugni kar di. Toh token bhi dugne honge, ya usse bhi zyada?",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 1.5,
+   "doodle": {
+    "kind": "dots",
+    "where": [
+     640,
+     380
+    ],
+    "at": "ya usse",
+    "size": 85
+   },
+   "add": [
+    {
+     "text": "14 × 14 = 196",
+     "color": "white",
+     "at": "Ab tumhari"
+    },
+    {
+     "text": "Side dugni: tokens kitne?",
+     "color": "yellow",
+     "at": "Toh token"
+    }
+   ]
+  },
+  {
+   "say": "चार गुना! सात सौ चौरासी टोकन. इसीलिए बड़ी फोटो ज़्यादा टाइम लेती है. शाबाश!",
+   "caption": "4 guna! 784 tokens. Isiliye badi photo zyada time leti hai. Shabaash!",
+   "good": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "28 × 28 = 784",
+     "color": "green",
+     "at": "784"
+    }
+   ]
+  },
+  {
+   "say": "अब सब जोड़ो. एक हिस्सा फोटो को वेक्टर बनाता है. छोटा नेटवर्क उसको टेक्स्ट के साइज़ में लाता है. फिर एल एल एम दोनों पढ़ता है.",
+   "caption": "Ab sab jodo. Ek hissa photo ko vector banata hai. Chhota network usko text ke size mein laata hai. Phir LLM dono padhta hai.",
+   "chapter": "Multimodal AI aur OCR",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "1. Photo se vector",
+     "color": "blue",
+     "at": "Ek hissa"
+    },
+    {
+     "text": "2. Text ke size mein lao",
+     "color": "orange",
+     "at": "Chhota network"
+    },
+    {
+     "text": "3. LLM dono saath padhe",
+     "color": "green",
+     "at": "Phir LLM"
+    }
+   ]
+  },
+  {
+   "say": "इसी को मल्टीमोडल ए आई कहते हैं. और सिर्फ लिखा हुआ पढ़ना हो, तो उसको कहते हैं ओ सी आर.",
+   "caption": "Isi ko multimodal AI kehte hain. Aur sirf likha hua padhna ho, toh usko kehte hain OCR.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "OCR: photo se likha text",
+     "color": "yellow",
+     "at": "Aur sirf"
+    }
+   ]
+  },
+  {
+   "say": "अब ध्यान से! बिल में था, तेरह सौ अस्सी. मशीन ने पढ़ा, अठारह सौ अस्सी. सिर्फ एक अंक गलत, पर फर्क पाँच सौ का!",
+   "caption": "Ab dhyaan se! Bill mein tha, 1380. Machine ne padha, 1880. Sirf ek ank galat, par farak 500 ka!",
+   "chapter": "Kahan galti hoti hai",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "Bill: 1380",
+     "color": "white",
+     "at": "Bill mein"
+    },
+    {
+     "text": "Machine: 1880",
+     "color": "pink",
+     "at": "Machine ne"
+    },
+    {
+     "text": "1880 − 1380 = 500",
+     "color": "yellow",
+     "at": "par farak"
+    }
+   ]
+  },
+  {
+   "say": "इसलिए सामान का जोड़ कुल से मिलाओ. ना मिले, तो इंसान को दिखाओ. मॉडल गलत भी पूरे यकीन से बोलता है.",
+   "caption": "Isliye saamaan ka jod kul se milao. Na mile, toh insaan ko dikhao. Model galat bhi poore yakeen se bolta hai.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Jod milao, phir bharosa karo",
+     "color": "green",
+     "at": "Isliye"
+    }
+   ]
+  },
+  {
+   "say": "कब क्या चुनें? साफ छपे, बहुत सारे फॉर्म, तो आम ओ सी आर. उल्टा पुल्टा बिल, जहाँ मतलब समझना हो, तो मल्टीमोडल.",
+   "caption": "Kab kya chunein? Saaf chhape, bahut saare form, toh aam OCR. Ulta-pulta bill, jahan matlab samajhna ho, toh multimodal.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Saaf form: aam OCR",
+     "color": "blue",
+     "at": "Saaf chhape"
+    },
+    {
+     "text": "Ulta-pulta bill: multimodal",
+     "color": "green",
+     "at": "Ulta-pulta"
+    }
+   ]
+  },
+  {
+   "say": "आखिरी प्रैक्टिस! आठ में से एक अक्षर गलत पढ़ा. गलती कितने परसेंट? वीडियो रोको, सोचो!",
+   "caption": "Aakhri practice! 8 mein se 1 akshar galat padha. Galti kitne percent? Video roko, socho!",
+   "chapter": "Practice",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 2,
+   "doodle": {
+    "kind": "dots",
+    "where": [
+     640,
+     380
+    ],
+    "at": "Video roko",
+    "size": 85
+   },
+   "add": [
+    {
+     "text": "1 / 8 × 100 =",
+     "color": "yellow",
+     "at": "8 mein"
+    },
+    {
+     "text": "Photo 32, patch 16: kitne tokens?",
+     "color": "yellow",
+     "at": "Video roko"
+    }
+   ]
+  },
+  {
+   "say": "पहला, बारह पॉइंट पाँच परसेंट. दूसरा, एक तरफ दो टुकड़े, तो दो गुणा दो... चार टोकन!",
+   "caption": "Pehla, 12.5%. Doosra, ek taraf 2 tukde, toh 2 guna 2... 4 tokens!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "12.5%",
+     "color": "green",
+     "arrow": false,
+     "at": "12.5%"
+    }
+   ],
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "2 × 2 = 4 tokens",
+     "color": "green",
+     "at": "toh 2"
+    }
+   ]
+  },
+  {
+   "say": "तालियाँ! ये ए आई इंजीनियर ट्रैक का आखिरी वीडियो था. और एम एल लैब का भी. तुमने सफर पूरा कर लिया!",
+   "caption": "Taaliyan! Yeh AI Engineer track ka aakhri video tha. Aur ML Lab ka bhi. Tumne safar poora kar liya!",
+   "clear": true,
+   "mood": "homeEager",
+   "doodle": {
+    "kind": "confetti",
+    "where": [
+     640,
+     350
+    ],
+    "at": "Taaliyan",
+    "size": 95
+   },
+   "add": [
+    {
+     "text": "Poora safar, tumne kiya!",
+     "color": "green",
+     "at": "Tumne safar"
+    }
+   ]
+  },
+  {
+   "say": "अब अपना कुछ बनाओ. और जब मन करे, वापस आना... बाय बाय!",
+   "caption": "Ab apna kuch banao. Aur jab mann kare, wapas aana... bye bye!",
+   "hop": true,
+   "clear": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "mood": "homeHappy"
+  }
+ ],
+ "youtube": {
+  "search": "multimodal ai in hindi",
+  "title": "Multimodal AI in Hindi: photo token kaise banti hai | Vision Transformer aur OCR",
+  "description": "Multimodal AI in Hindi (मल्टीमोडल एआई): attention, causal mask, photo ke tukdon se token, aur OCR ki ek galti jo bill mein 500 ka farak laati hai.\n\n#MultimodalAI #VisionTransformer #AIinHindi",
+  "tags": [
+   "multimodal ai in hindi",
+   "multimodal ai",
+   "vision transformer in hindi",
+   "ocr in hindi",
+   "transformer in hindi",
+   "image tokens",
+   "computer vision in hindi",
+   "ai in hindi"
+  ]
+ }
+}

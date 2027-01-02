@@ -40,6 +40,9 @@ class CodeLab(
     /** Opens the file for a name in the manifest, or null: nothing else in the folder is ever served. */
     fun open(name: String): InputStream? = files.find { it.name == name }?.let { f -> if (bundled != null) bundled.invoke(f.name) else file(f).takeIf { it.exists() }?.inputStream() }
 
+    /** The downloaded file itself, or null. */
+    fun path(name: String): File? = files.find { it.name == name }?.let { f -> file(f).takeIf { it.length() == f.size } }
+
     private fun file(f: LabFile) = File(dir, f.name)
     private fun part(f: LabFile) = File(dir, f.name + ".part")
 

@@ -1,0 +1,385 @@
+{
+ "title": "CNN ko train karo",
+ "subtitle": "PyTorch aur Deep Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "102 / 255",
+   "answer": "0.4"
+  },
+  {
+   "calc": "(5 * 5 * 1 + 1) * 8",
+   "answer": "208"
+  },
+  {
+   "calc": "204 / 255",
+   "answer": "0.8"
+  },
+  {
+   "calc": "8 * 2 + 2",
+   "answer": "18"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! बैंक का फॉर्म सोचो. हर इंसान टिक अलग जगह लगाता है, अलग तरीके से. मशीन उसको कैसे पहचाने?",
+   "caption": "Namaste dosto! Bank ka form socho. Har insaan tick alag jagah lagata hai, alag tareeke se. Machine usko kaise pehchane?",
+   "chapter": "Bank ka form",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Tick kahin bhi ho sakta hai",
+     "color": "yellow",
+     "at": "Har insaan"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Machine",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "हमारा खेल भी ऐसा ही है. छोटी सी फोटो में प्लस है या क्रॉस? और निशान हर बार अलग जगह!",
+   "caption": "Hamara khel bhi aisa hi hai. Chhoti si photo mein plus hai ya cross? Aur nishaan har baar alag jagah!",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "9 × 9 photo: plus ya cross?",
+     "color": "white",
+     "at": "Chhoti si"
+    }
+   ]
+  },
+  {
+   "say": "हम फिल्टर को नहीं बताएँगे कि क्या ढूँढना है. फिल्टर के नंबर भी वेट्स ही हैं, तो वो ट्रेनिंग से... खुद सीखेगा!",
+   "caption": "Hum filter ko nahi batayenge ki kya dhoondhna hai. Filter ke number bhi weights hi hain, toh woh training se... khud seekhega!",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Filter ke numbers = weights",
+     "color": "green",
+     "at": "Filter ke"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "toh woh",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   },
+   "hop": "khud seekhega"
+  },
+  {
+   "say": "पहले देखो, सीखा हुआ फिल्टर क्या करता है. फोटो में एक प्लस है, और थोड़ा शोर. ये फिल्टर प्लस ढूँढना जानता है.",
+   "caption": "Pehle dekho, seekha hua filter kya karta hai. Photo mein ek plus hai, aur thoda shor. Yeh filter plus dhoondhna jaanta hai.",
+   "clear": true,
+   "chapter": "Nishaan kahin bhi ho",
+   "mood": "homeHappy",
+   "film": "torch-cnn-train/nishaan-kahin#0",
+   "film_at": "Photo mein"
+  },
+  {
+   "say": "फिल्टर पूरी फोटो पर घूमा. जहाँ प्लस से पूरा मेल हुआ, वहीं सबसे बड़ा नंबर आया... नौ!",
+   "caption": "Filter poori photo par ghooma. Jahan plus se poora mel hua, wahin sabse bada number aaya... 9!",
+   "mood": "homeHappy",
+   "film": "torch-cnn-train/nishaan-kahin#1",
+   "film_at": "Jahan",
+   "look": true
+  },
+  {
+   "say": "मैक्स पूल पूरे मैप का बस वही एक नंबर रखता है. प्लस मिला, ये याद. कहाँ मिला, ये भूल जाओ!",
+   "caption": "MaxPool poore map ka bas wahi ek number rakhta hai. Plus mila, yeh yaad. Kahan mila, yeh bhool jaao!",
+   "mood": "homeHappy",
+   "film": "torch-cnn-train/nishaan-kahin#2",
+   "film_at": "bas wahi"
+  },
+  {
+   "say": "अब निशान नीचे खिसका दिया. नंबर भी साथ खिसका, पर मैक्स पूल का जवाब लगभग वही रहा. नौ पॉइंट चार.",
+   "caption": "Ab nishaan neeche khiska diya. Number bhi saath khiska, par MaxPool ka jawab lagbhag wahi raha. 9.4.",
+   "mood": "homeHappy",
+   "film": "torch-cnn-train/nishaan-kahin#3",
+   "film_at": "neeche"
+  },
+  {
+   "say": "और क्रॉस रखा तो? कहीं पूरा मेल नहीं बैठा, नंबर सिर्फ एक पॉइंट चार. इसी फर्क से फैसला होता है!",
+   "caption": "Aur cross rakha toh? Kahin poora mel nahi baitha, number sirf 1.4. Isi fark se faisla hota hai!",
+   "mood": "homeHappy",
+   "film": "torch-cnn-train/nishaan-kahin#4",
+   "film_at": "Kahin",
+   "hop": "Isi fark"
+  },
+  {
+   "say": "अब डेटा तैयार करो. शेप में चार नंबर चाहिए. कितनी फोटो, कितने चैनल, ऊँचाई, और चौड़ाई.",
+   "caption": "Ab data taiyaar karo. Shape mein 4 number chahiye. Kitni photos, kitne channel, oonchai, aur chaudai.",
+   "clear": true,
+   "chapter": "Data taiyaar karo",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Shape: (240, 1, 9, 9)",
+     "color": "yellow",
+     "at": "Shape mein"
+    },
+    {
+     "text": "photos, channel, oonchai, chaudai",
+     "color": "white",
+     "at": "Kitni photos"
+    }
+   ]
+  },
+  {
+   "say": "असली फोटो में पिक्सल दो सौ पचपन तक जाता है. तो सबको दो सौ पचपन से भाग दो. सब ज़ीरो से एक के बीच आ जाएँगे.",
+   "caption": "Asli photo mein pixel 255 tak jaata hai. Toh sabko 255 se bhaag do. Sab 0 se 1 ke beech aa jaayenge.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "102 / 255 = 0.4",
+     "color": "green",
+     "at": "Toh sabko"
+    }
+   ],
+   "doodle": {
+    "kind": "tick",
+    "at": "Sab 0",
+    "where": [
+     1085,
+     325
+    ],
+    "size": 82
+   }
+  },
+  {
+   "say": "अब असली मज़ा! शुरू में दोनों फिल्टर के नंबर रैंडम हैं. कोई पैटर्न नहीं. सौ में से तीस ही सही.",
+   "caption": "Ab asli maza! Shuru mein dono filter ke number random hain. Koi pattern nahi. 100 mein se 30 hi sahi.",
+   "clear": true,
+   "chapter": "Filter khud seekhta hai",
+   "mood": "homeHappy",
+   "film": "torch-cnn-train/filter-seekhe#0",
+   "film_at": "Shuru mein"
+  },
+  {
+   "say": "हर चक्कर में वही कदम. अंदाज़ा, लॉस, बैकवर्ड, स्टेप. हर गलती फिल्टर के हर नंबर को थोड़ा खिसकाती है.",
+   "caption": "Har chakkar mein wahi kadam. Andaza, loss, backward, step. Har galti filter ke har number ko thoda khiskati hai.",
+   "mood": "homeHappy",
+   "film": "torch-cnn-train/filter-seekhe#1",
+   "film_at": "Har galti"
+  },
+  {
+   "say": "बीस चक्कर बाद ध्यान से देखो. पहले फिल्टर में प्लस बन रहा है, और दूसरे में... क्रॉस!",
+   "caption": "20 chakkar baad dhyan se dekho. Pehle filter mein plus ban raha hai, aur doosre mein... cross!",
+   "mood": "homeHappy",
+   "film": "torch-cnn-train/filter-seekhe#2",
+   "film_at": "Pehle filter",
+   "look": true
+  },
+  {
+   "say": "दो सौ चक्कर, और तस्वीर साफ! फिल्टर ने खुद सीखा कि क्या ढूँढना है. हमने कहीं लिखा ही नहीं था.",
+   "caption": "200 chakkar, aur tasveer saaf! Filter ne khud seekha ki kya dhoondhna hai. Humne kahin likha hi nahi tha.",
+   "mood": "homeHappy",
+   "film": "torch-cnn-train/filter-seekhe#3",
+   "film_at": "200 chakkar",
+   "hop": "khud seekha"
+  },
+  {
+   "say": "यही काम लीनियर नेटवर्क को दिया, तो नई फोटो पर नब्बे परसेंट तक ही सही. और सी एन एन? पूरे सौ! वो भी बहुत कम नंबरों से.",
+   "caption": "Yahi kaam Linear network ko diya, toh nayi photos par 90% tak hi sahi. Aur CNN? Poore 100! Woh bhi bahut kam numbers se.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Linear: 2690 numbers, 87 se 90%",
+     "color": "pink",
+     "at": "Linear network"
+    },
+    {
+     "text": "CNN: 226 numbers, 100%",
+     "color": "green",
+     "at": "Aur CNN"
+    }
+   ]
+  },
+  {
+   "say": "क्यों? लीनियर के लिए ऊपर वाला प्लस और नीचे वाला प्लस, दो अलग चीज़ें हैं. सी एन एन का फिल्टर हर जगह वही रहता है.",
+   "caption": "Kyun? Linear ke liye upar wala plus aur neeche wala plus, 2 alag cheezein hain. CNN ka filter har jagah wahi rehta hai.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "CNN: har jagah wahi filter",
+     "color": "yellow",
+     "at": "CNN ka"
+    }
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! आठ फिल्टर हैं, हर एक पाँच गुणा पाँच का. चैनल एक, और हर फिल्टर का एक बायस. कुल नंबर?",
+   "caption": "Ab tumhari baari! 8 filter hain, har ek 5 guna 5 ka. Channel 1, aur har filter ka 1 bias. Kul number?",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 1.5,
+   "add": [
+    {
+     "text": "8 filter, 5 × 5, channel 1",
+     "color": "white",
+     "at": "8 filter"
+    },
+    {
+     "text": "Kul =",
+     "color": "yellow",
+     "at": "Kul number"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Kul number",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "पाँच गुणा पाँच, पच्चीस. बायस मिलाकर छब्बीस. आठ फिल्टर के... दो सौ आठ! शाबाश!",
+   "caption": "5 guna 5, 25. Bias milakar 26. 8 filter ke... 208! Shabaash!",
+   "mood": "homeHappy",
+   "extend": [
+    {
+     "line": 1,
+     "text": "(5 × 5 × 1 + 1) × 8 = 208",
+     "color": "green",
+     "arrow": false,
+     "at": "8 filter"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "एक और खतरा. ज़्यादा देर ट्रेन किया, तो ट्रेन का लॉस गिरता रहा, पर वैलिडेशन बढ़ने लगा. यानी रट्टा शुरू!",
+   "caption": "Ek aur khatra. Zyada der train kiya, toh train ka loss girta raha, par validation badhne laga. Yaani ratta shuru!",
+   "clear": true,
+   "chapter": "Kahan rukna hai",
+   "mood": "surprised",
+   "film": "torch-cnn-train/kahan-ruko#2",
+   "film_at": "toh train"
+  },
+  {
+   "say": "जहाँ वैलिडेशन सबसे कम था, वहीं के वेट्स रखो. और ये चुनते वक्त टेस्ट फोटो मत देखना, वरना टेस्ट बेकार हो जाएगा.",
+   "caption": "Jahan validation sabse kam tha, wahin ke weights rakho. Aur yeh chunte waqt test photos mat dekhna, warna test bekaar ho jaayega.",
+   "mood": "homeHappy",
+   "film": "torch-cnn-train/kahan-ruko#3",
+   "film_at": "Jahan",
+   "film_hide": [
+    "nv"
+   ]
+  },
+  {
+   "say": "प्रैक्टिस करो! वीडियो रोको, कागज़ पर हल करो.",
+   "caption": "Practice karo! Video roko, kaagaz par hal karo.",
+   "clear": true,
+   "chapter": "Practice",
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "204 / 255 =",
+     "color": "yellow"
+    },
+    {
+     "text": "Linear(8, 2) ke numbers =",
+     "color": "yellow"
+    },
+    {
+     "text": "Test photos kab dekhein?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Video",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "पहला, ज़ीरो पॉइंट आठ. दूसरा, सोलह वेट्स और दो बायस, अठारह. और टेस्ट फोटो... अंत में, एक ही बार!",
+   "caption": "Pehla, 0.8. Doosra, 16 weights aur 2 bias, 18. Aur test photos... ant mein, ek hi baar!",
+   "mood": "homeHappy",
+   "extend": [
+    {
+     "line": 0,
+     "text": "0.8",
+     "color": "green",
+     "arrow": false,
+     "at": "0.8"
+    },
+    {
+     "line": 1,
+     "text": "18",
+     "color": "green",
+     "arrow": false,
+     "at": "18"
+    },
+    {
+     "line": 2,
+     "text": "ant mein",
+     "color": "green",
+     "arrow": false,
+     "at": "ant mein"
+    }
+   ],
+   "hop": "ant mein"
+  },
+  {
+   "say": "बढ़िया! पर फोटो सिर्फ दो सौ हों तो? तब किसी सीखे हुए मॉडल से मदद लेंगे. वो है ट्रांसफर लर्निंग, अगले वीडियो में!",
+   "caption": "Badhiya! Par photos sirf 200 hon toh? Tab kisi seekhe hue model se madad lenge. Woh hai transfer learning, agle video mein!",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: transfer learning",
+     "color": "yellow",
+     "at": "Woh hai"
+    }
+   ]
+  },
+  {
+   "say": "तब तक प्लस और क्रॉस बनाते रहो... बाय बाय!",
+   "caption": "Tab tak plus aur cross banate raho... bye bye!",
+   "clear": true,
+   "mood": "homeHappy",
+   "doodle": {
+    "kind": "star",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "training cnn model pytorch",
+  "title": "Training CNN Model in PyTorch, Hindi: + ya x, filter khud seekhe",
+  "description": "Training CNN model in PyTorch, Hindi mein (सी एन एन ट्रेनिंग): filter ke numbers khud + aur x dhoondhna kaise seekhte hain, aur training kahan rokni hai.\n\n#CNN #PyTorch #MLinHindi",
+  "tags": [
+   "training cnn model pytorch",
+   "train cnn in pytorch in hindi",
+   "cnn in hindi",
+   "cnn model training",
+   "early stopping deep learning",
+   "deep learning in hindi",
+   "pytorch in hindi"
+  ]
+ }
+}

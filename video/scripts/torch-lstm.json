@@ -1,0 +1,450 @@
+{
+ "title": "LSTM aur GRU",
+ "subtitle": "PyTorch aur Deep Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "0.1 * 0.9",
+   "answer": "0.09"
+  },
+  {
+   "calc": "0.8 * 0.7",
+   "answer": "0.56"
+  },
+  {
+   "calc": "0.56 - 0.09",
+   "answer": "0.47"
+  },
+  {
+   "calc": "0.2 * 0.5",
+   "answer": "0.1"
+  },
+  {
+   "calc": "0.5 * 0.8",
+   "answer": "0.4"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! दोस्त का लंबा मैसेज आया. पहली लाइन, मेरी ट्रेन पटना से है. फिर बीस लाइनें... शादी की बातें!",
+   "caption": "Namaste dosto! Dost ka lamba message aaya. Pehli line, meri train Patna se hai. Phir 20 lines... shaadi ki baatein!",
+   "chapter": "Lamba message",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Meri train Patna se hai",
+     "color": "yellow",
+     "at": "Pehli line"
+    },
+    {
+     "text": "...20 lines shaadi ki baatein",
+     "color": "white",
+     "at": "Phir 20"
+    }
+   ]
+  },
+  {
+   "say": "आखिर में पूछा, तो मैं कहाँ से चढ़ूँगा? आर एन एन तब तक पटना भूल चुका होता है!",
+   "caption": "Aakhir mein poochha, toh main kahan se chadhunga? RNN tab tak Patna bhool chuka hota hai!",
+   "mood": "confused",
+   "add": [
+    {
+     "text": "Main kahan se chadhunga?",
+     "color": "pink",
+     "at": "toh main"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "RNN tab",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "एल एस टी एम के पास एक और याद है, एक डायरी! थोड़ा मिटाओ, थोड़ा जोड़ो, बाकी वैसा ही रहने दो.",
+   "caption": "LSTM ke paas ek aur yaad hai, ek diary! Thoda mitao, thoda jodo, baaki waisa hi rehne do.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "LSTM = yaad + diary",
+     "color": "green",
+     "at": "ek aur yaad"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "ek diary",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   },
+   "hop": "ek diary"
+  },
+  {
+   "say": "डायरी की रखवाली करते हैं गेट. गेट का जवाब ज़ीरो से एक के बीच होता है. ज़ीरो मतलब बंद. एक मतलब पूरा खुला.",
+   "caption": "Diary ki rakhwali karte hain gate. Gate ka jawab 0 se 1 ke beech hota hai. 0 matlab band. 1 matlab poora khula.",
+   "clear": true,
+   "chapter": "Teen gate",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "0 = band",
+     "color": "pink",
+     "at": "0 matlab"
+    },
+    {
+     "text": "1 = poora khula",
+     "color": "green",
+     "at": "1 matlab"
+    }
+   ]
+  },
+  {
+   "say": "गेट तीन हैं. फॉरगेट, यानी पुराना कितना रखें. इनपुट, यानी नया कितना लिखें. आउटपुट, यानी अभी कितना बताएँ.",
+   "caption": "Gate 3 hain. Forget, yaani purana kitna rakhein. Input, yaani naya kitna likhein. Output, yaani abhi kitna batayein.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Forget: purana kitna rakhein",
+     "color": "pink",
+     "at": "Forget"
+    },
+    {
+     "text": "Input: naya kitna likhein",
+     "color": "green",
+     "at": "Input"
+    },
+    {
+     "text": "Output: abhi kitna batayein",
+     "color": "orange",
+     "at": "Output"
+    }
+   ]
+  },
+  {
+   "say": "मान लो डायरी का एक नंबर शहर याद रखता है. ज़ीरो पॉइंट नौ मतलब पटना. अब नई लाइन आई, अब मैं गया में रहता हूँ.",
+   "caption": "Maan lo diary ka ek number sheher yaad rakhta hai. 0.9 matlab Patna. Ab nayi line aayi, ab main Gaya mein rehta hoon.",
+   "clear": true,
+   "chapter": "Diary ka ek step",
+   "mood": "homeHappy",
+   "film": "torch-lstm/diary#0",
+   "film_at": "0.9 matlab"
+  },
+  {
+   "say": "फॉरगेट गेट बोला, पुराने का सिर्फ दस परसेंट रखो. बचा ज़ीरो पॉइंट ज़ीरो नौ. पटना लगभग मिट गया!",
+   "caption": "Forget gate bola, purane ka sirf 10% rakho. Bacha 0.09. Patna lagbhag mit gaya!",
+   "mood": "homeHappy",
+   "film": "torch-lstm/diary#1",
+   "film_at": "purane ka",
+   "look": true
+  },
+  {
+   "say": "इनपुट गेट बोला, नई बात का अस्सी परसेंट लिखो. नई बात माइनस में है, तो मिला माइनस ज़ीरो पॉइंट पाँच छह.",
+   "caption": "Input gate bola, nayi baat ka 80% likho. Nayi baat minus mein hai, toh mila -0.56.",
+   "mood": "homeHappy",
+   "film": "torch-lstm/diary#2",
+   "film_at": "toh mila"
+  },
+  {
+   "say": "दोनों जोड़ो. नई डायरी है माइनस ज़ीरो पॉइंट चार सात. थोड़ा मिटाया, थोड़ा जोड़ा. बस!",
+   "caption": "Dono jodo. Nayi diary hai -0.47. Thoda mitaya, thoda joda. Bas!",
+   "mood": "homeHappy",
+   "film": "torch-lstm/diary#3",
+   "film_at": "Nayi diary"
+  },
+  {
+   "say": "आउटपुट गेट तय करता है, डायरी में से अभी कितना बताना है. वही अभी के काम की याद बनती है.",
+   "caption": "Output gate tay karta hai, diary mein se abhi kitna batana hai. Wahi abhi ke kaam ki yaad banti hai.",
+   "mood": "homeHappy",
+   "film": "torch-lstm/diary#4",
+   "film_at": "Output gate"
+  },
+  {
+   "say": "और आगे शहर की बात ना हो? तो डायरी बिना बदले चलती रह सकती है. यही इसकी ताकत है!",
+   "caption": "Aur aage sheher ki baat na ho? Toh diary bina badle chalti reh sakti hai. Yahi iski taakat hai!",
+   "mood": "homeHappy",
+   "film": "torch-lstm/diary#5",
+   "film_at": "Toh diary",
+   "hop": "Yahi iski"
+  },
+  {
+   "say": "हिसाब एक साथ देखो. पुराने का बचा हिस्सा, ज़ीरो पॉइंट ज़ीरो नौ. नए का चुना हिस्सा जोड़ो. बस यही फॉर्मूला है.",
+   "caption": "Hisaab ek saath dekho. Purane ka bacha hissa, 0.09. Naye ka chuna hissa jodo. Bas yahi formula hai.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Purana: 0.1 × 0.9 = 0.09",
+     "color": "blue",
+     "at": "Purane ka"
+    },
+    {
+     "text": "Naya: 0.8 × (−0.7) = −0.56",
+     "color": "green",
+     "at": "Naye ka"
+    },
+    {
+     "text": "Diary: 0.09 − 0.56 = −0.47",
+     "color": "yellow",
+     "at": "Bas yahi"
+    }
+   ]
+  },
+  {
+   "say": "अब मुकाबला! मान लो आर एन एन की याद हर कदम पर ज़ीरो पॉइंट आठ से गुणा होती है. दस कदम में वो सबसे नीचे है.",
+   "caption": "Ab muqabla! Maan lo RNN ki yaad har kadam par 0.8 se guna hoti hai. 10 kadam mein woh sabse neeche hai.",
+   "clear": true,
+   "chapter": "Yaad tikti kyun hai",
+   "mood": "homeHappy",
+   "film": "torch-lstm/kitna-bacha#0",
+   "film_at": "Maan lo",
+   "film_hide": [
+    "rn",
+    "mn",
+    "kn",
+    "m",
+    "md"
+   ],
+   "add": [
+    {
+     "text": "Pink: RNN, hara: forget 0.99",
+     "color": "white",
+     "at": "Maan lo"
+    }
+   ]
+  },
+  {
+   "say": "पचास कदम बाद आर एन एन की याद लगभग खत्म. पर फॉरगेट गेट लगभग खुला रहा, तो इकसठ परसेंट याद बची!",
+   "caption": "50 kadam baad RNN ki yaad lagbhag khatam. Par forget gate lagbhag khula raha, toh 61% yaad bachi!",
+   "mood": "homeHappy",
+   "film": "torch-lstm/kitna-bacha#2",
+   "film_at": "50 kadam",
+   "film_hide": [
+    "rn",
+    "mn",
+    "kn",
+    "m",
+    "md"
+   ],
+   "extend": [
+    {
+     "line": 0,
+     "text": "61%",
+     "color": "green",
+     "at": "toh 61%"
+    }
+   ],
+   "look": true
+  },
+  {
+   "say": "अब इसका हल्का भाई, जी आर यू. अलग डायरी नहीं, एक ही याद. गेट भी दो. एक तरफ पुरानी याद, एक तरफ नई बात.",
+   "caption": "Ab iska halka bhai, GRU. Alag diary nahi, ek hi yaad. Gate bhi 2. Ek taraf purani yaad, ek taraf nayi baat.",
+   "clear": true,
+   "chapter": "GRU",
+   "mood": "homeHappy",
+   "film": "torch-lstm/gru-z#0",
+   "film_at": "Ek taraf"
+  },
+  {
+   "say": "अपडेट गेट, यानी ज़ेड, ज़ीरो पॉइंट नौ हो, तो पुरानी याद का नब्बे परसेंट रहा. नई याद पुरानी के पास ही है.",
+   "caption": "Update gate, yaani z, 0.9 ho, toh purani yaad ka 90% raha. Nayi yaad purani ke paas hi hai.",
+   "mood": "homeHappy",
+   "film": "torch-lstm/gru-z#1",
+   "film_at": "toh purani"
+  },
+  {
+   "say": "और ज़ेड छोटा हो, ज़ीरो पॉइंट दो? तो नई बात जीत गई! कुछ जगह ज़ेड उल्टा लिखते हैं, तो फॉर्मूला देख लेना.",
+   "caption": "Aur z chhota ho, 0.2? Toh nayi baat jeet gayi! Kuch jagah z ulta likhte hain, toh formula dekh lena.",
+   "mood": "homeHappy",
+   "film": "torch-lstm/gru-z#3",
+   "film_at": "Toh nayi"
+  },
+  {
+   "say": "अब तुम्हारी बारी! पुरानी डायरी ज़ीरो पॉइंट पाँच है, और फॉरगेट गेट ज़ीरो पॉइंट दो. पुराने में से कितना बचा?",
+   "caption": "Ab tumhari baari! Purani diary 0.5 hai, aur forget gate 0.2. Purane mein se kitna bacha?",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 1.5,
+   "add": [
+    {
+     "text": "Diary 0.5, forget gate 0.2",
+     "color": "white",
+     "at": "Purani diary"
+    },
+    {
+     "text": "Bacha =",
+     "color": "yellow",
+     "at": "Purane mein"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Purane mein",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "ज़ीरो पॉइंट दो गुणा ज़ीरो पॉइंट पाँच... ज़ीरो पॉइंट एक! शाबाश!",
+   "caption": "0.2 guna 0.5... 0.1! Shabaash!",
+   "mood": "homeHappy",
+   "extend": [
+    {
+     "line": 1,
+     "text": "0.2 × 0.5 = 0.1",
+     "color": "green",
+     "arrow": false,
+     "at": "0.2 guna"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "यहाँ नाम धोखा देता है! फॉरगेट गेट एक हो, तो सब भूल जाओ? नहीं! एक मतलब, पुराना पूरा रखो.",
+   "caption": "Yahan naam dhokha deta hai! Forget gate 1 ho, toh sab bhool jaao? Nahi! 1 matlab, purana poora rakho.",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "Forget gate = 1: sab bhoolo?",
+     "color": "pink",
+     "at": "Forget gate 1"
+    },
+    {
+     "text": "Nahi! Purana poora rakho",
+     "color": "green",
+     "at": "Nahi!"
+    }
+   ]
+  },
+  {
+   "say": "कौन सा चुनें? दोनों अक्सर पास-पास रहते हैं. डेटा कम या डिवाइस छोटा हो, तो जी आर यू से शुरू करो. फिर एल एस टी एम भी आज़माओ.",
+   "caption": "Kaunsa chunein? Dono aksar paas-paas rehte hain. Data kam ya device chhota ho, toh GRU se shuru karo. Phir LSTM bhi aazmao.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Data kam, chhota device: GRU",
+     "color": "green",
+     "at": "Data kam"
+    },
+    {
+     "text": "Phir LSTM bhi aazmao",
+     "color": "blue",
+     "at": "Phir LSTM"
+    }
+   ]
+  },
+  {
+   "say": "आखिरी प्रैक्टिस! तीन सवाल, वीडियो रोककर करो.",
+   "caption": "Aakhri practice! 3 sawaal, video rokkar karo.",
+   "clear": true,
+   "chapter": "Practice",
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "Diary 0.8, forget 0.5: bacha =",
+     "color": "yellow"
+    },
+    {
+     "text": "LSTM mein kitne gate?",
+     "color": "yellow"
+    },
+    {
+     "text": "GRU mein kitne gate?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "video",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "पहला, ज़ीरो पॉइंट चार. एल एस टी एम में तीन गेट. और जी आर यू में... दो!",
+   "caption": "Pehla, 0.4. LSTM mein 3 gate. Aur GRU mein... 2!",
+   "mood": "homeHappy",
+   "extend": [
+    {
+     "line": 0,
+     "text": "0.4",
+     "color": "green",
+     "arrow": false,
+     "at": "0.4"
+    },
+    {
+     "line": 1,
+     "text": "3",
+     "color": "green",
+     "arrow": false,
+     "at": "3 gate"
+    },
+    {
+     "line": 2,
+     "text": "2",
+     "color": "green",
+     "arrow": false,
+     "at": "2!"
+    }
+   ],
+   "hop": "2!"
+  },
+  {
+   "say": "बहुत अच्छे! अब हिंदी की लाइन को इंग्लिश में कैसे बदलें? उसके लिए दो नेटवर्क जोड़ेंगे, एनकोडर डिकोडर. अगले वीडियो में!",
+   "caption": "Bahut achhe! Ab Hindi ki line ko English mein kaise badlein? Uske liye 2 network jodenge, encoder-decoder. Agle video mein!",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: encoder-decoder",
+     "color": "yellow",
+     "at": "Uske liye"
+    }
+   ]
+  },
+  {
+   "say": "डायरी में लिख लेना... बाय बाय!",
+   "caption": "Diary mein likh lena... bye bye!",
+   "clear": true,
+   "mood": "homeHappy",
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "lstm in hindi",
+  "title": "LSTM in Hindi: diary, forget gate, input gate aur GRU",
+  "description": "LSTM in Hindi (एल एस टी एम): lambi yaad kaise tikti hai, teen gate kya karte hain, ek step haath se, aur GRU kaise alag hai.\n\n#LSTM #DeepLearning #MLinHindi",
+  "tags": [
+   "lstm in hindi",
+   "lstm in deep learning",
+   "lstm gates explained",
+   "gru in hindi",
+   "lstm vs gru",
+   "rnn lstm in hindi",
+   "deep learning in hindi"
+  ]
+ }
+}

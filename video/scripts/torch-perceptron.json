@@ -1,0 +1,357 @@
+{
+ "title": "Perceptron se network tak",
+ "subtitle": "PyTorch aur Deep Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "1 + 1 - 1.5",
+   "answer": "0.5"
+  },
+  {
+   "calc": "1 - 0.5 * 0.2",
+   "answer": "0.9"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! चाय बनानी है. दूध है, पर पत्ती नहीं. चाय बनेगी? नहीं ना! दोनों चाहिए.",
+   "caption": "Namaste dosto! Chai banani hai. Doodh hai, par patti nahi. Chai banegi? Nahi na! Dono chahiye.",
+   "chapter": "Chai wala faisla",
+   "add": [
+    {
+     "text": "Chai = doodh aur patti dono",
+     "color": "yellow",
+     "at": "Dono"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Chai banegi",
+    "where": [
+     640,
+     370
+    ],
+    "size": 90
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "इतना सा फैसला एक अकेला न्यूरॉन भी कर सकता है. ये सबसे छोटा नेटवर्क है. नाम है... परसेप्ट्रॉन!",
+   "caption": "Itna sa faisla ek akela neuron bhi kar sakta hai. Yeh sabse chhota network hai. Naam hai... perceptron!",
+   "add": [
+    {
+     "text": "Perceptron: 1 neuron",
+     "color": "green",
+     "at": "perceptron"
+    }
+   ],
+   "hop": "perceptron"
+  },
+  {
+   "say": "वो हर इनपुट को उसके वेट से गुणा करता है. सब जोड़ता है, बायस के साथ. टोटल ज़ीरो से ऊपर आया, तो हाँ. वरना ना.",
+   "caption": "Woh har input ko uske weight se guna karta hai. Sab jodta hai, bias ke saath. Total 0 se upar aaya, toh haan. Warna na.",
+   "clear": true,
+   "add": [
+    {
+     "text": "1. Input × weight",
+     "color": "blue",
+     "at": "Woh har"
+    },
+    {
+     "text": "2. Sab jodo, bias bhi",
+     "color": "orange",
+     "at": "Sab jodta"
+    },
+    {
+     "text": "3. 0 se upar? Haan!",
+     "color": "green",
+     "at": "Total"
+    }
+   ]
+  },
+  {
+   "say": "वेट एक और एक, बायस माइनस एक पॉइंट पाँच. दूध भी है, पत्ती भी. एक और एक, दो. उसमें से एक पॉइंट पाँच गया... ज़ीरो पॉइंट पाँच. चाय बनेगी!",
+   "caption": "Weight 1 aur 1, bias −1.5. Doodh bhi hai, patti bhi. 1 aur 1, 2. Usmein se 1.5 gaya... 0.5. Chai banegi!",
+   "clear": true,
+   "add": [
+    {
+     "text": "Dono: 1 + 1 − 1.5 = 0.5",
+     "color": "green",
+     "at": "1 aur 1, 2"
+    }
+   ]
+  },
+  {
+   "say": "अब सिर्फ़ दूध हो, तो टोटल माइनस में चला जाता है. ज़ीरो से नीचे... तो चाय नहीं!",
+   "caption": "Ab sirf doodh ho, toh total minus mein chala jaata hai. 0 se neeche... toh chai nahi!",
+   "add": [
+    {
+     "text": "Sirf doodh: 1 + 0 − 1.5 = −0.5",
+     "color": "pink",
+     "at": "toh total"
+    }
+   ]
+  },
+  {
+   "say": "पर ये वेट आए कहाँ से? परसेप्ट्रॉन इन्हें खुद सीखता है! देखो, चार हालत हैं. चाय सिर्फ़ वहाँ बनेगी, जहाँ दोनों हैं.",
+   "caption": "Par yeh weight aaye kahan se? Perceptron inhe khud seekhta hai! Dekho, 4 haalat hain. Chai sirf wahan banegi, jahan dono hain.",
+   "clear": true,
+   "chapter": "Perceptron kaise seekhta hai",
+   "film": "torch-perceptron/line-seekhe#0",
+   "film_at": "Dekho"
+  },
+  {
+   "say": "नियम आसान है. जवाब सही, तो कुछ मत बदलो. गलत, तो वेट को सही तरफ़ खिसकाओ. अभी तीन जवाब गलत हैं.",
+   "caption": "Niyam aasaan hai. Jawab sahi, toh kuch mat badlo. Galat, toh weight ko sahi taraf khiskao. Abhi 3 jawab galat hain.",
+   "film": "torch-perceptron/line-seekhe#1",
+   "film_at": "Abhi 3",
+   "mood": "confused"
+  },
+  {
+   "say": "लाइन खिसकती गई, घूमती गई. और पाँच चक्कर के बाद... एक भी गलत नहीं! परसेप्ट्रॉन सीख गया!",
+   "caption": "Line khisakti gayi, ghoomti gayi. Aur 5 chakkar ke baad... ek bhi galat nahi! Perceptron seekh gaya!",
+   "film": "torch-perceptron/line-seekhe#5",
+   "film_at": "Aur 5",
+   "mood": "proud",
+   "hop": "Perceptron"
+  },
+  {
+   "say": "पर एक जगह ये हार जाता है. सीढ़ी की लाइट सोचो. दो स्विच हैं. सिर्फ़ एक दबा हो, तभी लाइट जलती है.",
+   "caption": "Par ek jagah yeh haar jaata hai. Seedhi ki light socho. 2 switch hain. Sirf ek daba ho, tabhi light jalti hai.",
+   "clear": true,
+   "chapter": "Jahan ek line haar gayi",
+   "film": "torch-perceptron/xor#0",
+   "film_at": "2 switch"
+  },
+  {
+   "say": "अब एक सीधी लाइन से ऑन और ऑफ अलग करो. कैसे भी घुमाओ... कोई ना कोई गलत रह ही जाता है!",
+   "caption": "Ab ek seedhi line se on aur off alag karo. Kaise bhi ghumao... koi na koi galat reh hi jaata hai!",
+   "film": "torch-perceptron/xor#1",
+   "film_at": "Kaise bhi",
+   "mood": "surprised"
+  },
+  {
+   "say": "इलाज? दो न्यूरॉन लो, यानी दो लाइन. एक पूछता है, कोई भी दबा? दूसरा पूछता है, दोनों दबे?",
+   "caption": "Ilaaj? 2 neuron lo, yaani 2 line. Ek poochta hai, koi bhi daba? Doosra poochta hai, dono dabe?",
+   "film": "torch-perceptron/xor#3",
+   "film_at": "2 neuron",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "पहला हाँ बोले, और दूसरा ना, तो लाइट ऑन. चारों सही! बीच के इन न्यूरॉन को कहते हैं... हिडन लेयर.",
+   "caption": "Pehla haan bole, aur doosra na, toh light on. Chaaron sahi! Beech ke in neuron ko kehte hain... hidden layer.",
+   "film": "torch-perceptron/xor#4",
+   "look": true
+  },
+  {
+   "say": "अब एक छोटा नेटवर्क चलाते हैं. इनपुट हैं एक और दो. हर लाइन पर उसका वेट लिखा है. सही जवाब एक होना चाहिए.",
+   "caption": "Ab ek chhota network chalate hain. Input hain 1 aur 2. Har line par uska weight likha hai. Sahi jawab 1 hona chahiye.",
+   "clear": true,
+   "chapter": "Aage aur peeche",
+   "film": "torch-perceptron/aage-peeche#0",
+   "film_at": "Input hain"
+  },
+  {
+   "say": "आगे चलो. इनपुट गुणा वेट, सब जोड़ो, फिर सिग्मॉइड से ज़ीरो और एक के बीच लाओ. बीच के दोनों न्यूरॉन बन गए.",
+   "caption": "Aage chalo. Input guna weight, sab jodo, phir sigmoid se 0 aur 1 ke beech lao. Beech ke dono neuron ban gaye.",
+   "film": "torch-perceptron/aage-peeche#1",
+   "film_at": "phir sigmoid"
+  },
+  {
+   "say": "वही काम एक बार और. जवाब आया... ज़ीरो पॉइंट पाँच छह. चाहिए था एक. तो लॉस, यानी गलती का नंबर, ज़ीरो पॉइंट पाँच आठ.",
+   "caption": "Wahi kaam ek baar aur. Jawab aaya... 0.56. Chahiye tha 1. Toh loss, yaani galti ka number, 0.58.",
+   "film": "torch-perceptron/aage-peeche#2",
+   "film_at": "Jawab aaya"
+  },
+  {
+   "say": "अब पीछे चलो. जवाब में से सही जवाब घटाया, तो गलती मिली, माइनस ज़ीरो पॉइंट चार चार. इसे पीछे वाले वेट तक भेजो.",
+   "caption": "Ab peeche chalo. Jawab mein se sahi jawab ghataya, toh galti mili, −0.44. Ise peeche wale weight tak bhejo.",
+   "film": "torch-perceptron/aage-peeche#3",
+   "film_at": "toh galti"
+  },
+  {
+   "say": "वही गलती और पीछे गई, हर वेट तक. अब सबका ग्रेडिएंट पता है, यानी किसका कितना हाथ था. यही है बैकप्रोपेगेशन!",
+   "caption": "Wahi galti aur peeche gayi, har weight tak. Ab sabka gradient pata hai, yaani kiska kitna haath tha. Yahi hai backpropagation!",
+   "film": "torch-perceptron/aage-peeche#4",
+   "look": true
+  },
+  {
+   "say": "अब एक कदम. सारे वेट एक साथ थोड़े थोड़े बदले. दोबारा आगे चले, तो जवाब आया... ज़ीरो पॉइंट छह आठ! एक के और पास!",
+   "caption": "Ab ek kadam. Saare weight ek saath thode-thode badle. Dobara aage chale, toh jawab aaya... 0.68! 1 ke aur paas!",
+   "film": "torch-perceptron/aage-peeche#5",
+   "film_at": "Saare weight",
+   "mood": "proud",
+   "hop": "1 ke aur"
+  },
+  {
+   "say": "वेट बदलने का नियम, पुराना वेट माइनस लर्निंग रेट गुणा ग्रेडिएंट. लर्निंग रेट मतलब, कदम कितना बड़ा.",
+   "caption": "Weight badalne ka niyam, purana weight minus learning rate guna gradient. Learning rate matlab, kadam kitna bada.",
+   "clear": true,
+   "chapter": "Tumhari baari",
+   "add": [
+    {
+     "text": "naya weight =",
+     "color": "yellow"
+    },
+    {
+     "text": "purana − rate × gradient",
+     "color": "yellow",
+     "at": "purana weight"
+    }
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! वेट एक है, ग्रेडिएंट ज़ीरो पॉइंट दो, और लर्निंग रेट ज़ीरो पॉइंट पाँच. नया वेट कितना?",
+   "caption": "Ab tumhari baari! Weight 1 hai, gradient 0.2, aur learning rate 0.5. Naya weight kitna?",
+   "add": [
+    {
+     "text": "1 − 0.5 × 0.2 = ?",
+     "color": "white",
+     "at": "Naya weight"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Naya weight",
+    "where": "right"
+   },
+   "pause": 1.5,
+   "mood": "homeEager"
+  },
+  {
+   "say": "ज़ीरो पॉइंट पाँच गुणा ज़ीरो पॉइंट दो, ज़ीरो पॉइंट एक. एक में से घटाया... ज़ीरो पॉइंट नौ! शाबाश!",
+   "caption": "0.5 guna 0.2, 0.1. 1 mein se ghataya... 0.9! Shabaash!",
+   "add": [
+    {
+     "text": "naya weight = 0.9",
+     "color": "green",
+     "at": "0.9"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "रुको! बैकप्रोपेगेशन वेट नहीं बदलता. वो सिर्फ़ ग्रेडिएंट निकालता है. वेट बदलता है अगला कदम, जिसे ऑप्टिमाइज़र करता है.",
+   "caption": "Ruko! Backpropagation weight nahi badalta. Woh sirf gradient nikaalta hai. Weight badalta hai agla kadam, jise optimizer karta hai.",
+   "clear": true,
+   "chapter": "Galti aur practice",
+   "add": [
+    {
+     "text": "Backprop: sirf gradient",
+     "color": "pink",
+     "at": "Woh sirf"
+    },
+    {
+     "text": "Optimizer: weight badle",
+     "color": "green",
+     "at": "Weight badalta hai"
+    }
+   ],
+   "mood": "surprised"
+  },
+  {
+   "say": "अब प्रैक्टिस! वीडियो रोको, और सोचकर बोलो.",
+   "caption": "Ab practice! Video roko, aur sochkar bolo.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Total −2 aaya: haan ya na?",
+     "color": "yellow"
+    },
+    {
+     "text": "2 switch ki light: ek line kaafi?",
+     "color": "yellow"
+    },
+    {
+     "text": "Galti kis taraf chalti hai?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "clock",
+    "at": "Video",
+    "where": [
+     1085,
+     190
+    ],
+    "size": 60
+   },
+   "pause": 2,
+   "mood": "homeEager"
+  },
+  {
+   "say": "माइनस दो ज़ीरो से नीचे है, तो जवाब ना. दो स्विच वाली लाइट को, एक लाइन काफ़ी नहीं. और गलती चलती है... पीछे की तरफ़!",
+   "caption": "Minus 2 zero se neeche hai, toh jawab na. 2 switch wali light ko, ek line kaafi nahi. Aur galti chalti hai... peeche ki taraf!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "na",
+     "color": "green",
+     "arrow": false,
+     "at": "na. 2"
+    },
+    {
+     "line": 1,
+     "text": "nahi",
+     "color": "green",
+     "arrow": false,
+     "at": "nahi. Aur"
+    },
+    {
+     "line": 2,
+     "text": "peeche",
+     "color": "green",
+     "arrow": false,
+     "at": "peeche"
+    }
+   ]
+  },
+  {
+   "say": "कमाल! नेटवर्क का दिल तुमने हाथ से चला लिया. अगले वीडियो में, लेगो जैसे टुकड़े जोड़कर बड़ा नेटवर्क बनाएँगे!",
+   "caption": "Kamaal! Network ka dil tumne haath se chala liya. Agle video mein, Lego jaise tukde jodkar bada network banayenge!",
+   "clear": true,
+   "add": [
+    {
+     "text": "Agla: nn.Module",
+     "color": "yellow",
+     "at": "Agle"
+    }
+   ],
+   "doodle": {
+    "kind": "stars",
+    "at": "Kamaal",
+    "where": [
+     640,
+     370
+    ],
+    "size": 90
+   }
+  },
+  {
+   "say": "तब तक, चाय पीते रहो... बाय बाय!",
+   "caption": "Tab tak, chai peete raho... bye bye!",
+   "clear": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "perceptron in hindi",
+  "title": "Perceptron in Hindi: 1 neuron se network tak | Backpropagation haath se",
+  "description": "Perceptron in Hindi (परसेप्ट्रॉन): ek neuron faisla kaise karta hai, XOR par kyun haarta hai, aur forward aur backpropagation ek chhote network par number ke saath.\n\n#DeepLearning #NeuralNetwork #MLinHindi",
+  "tags": [
+   "perceptron in hindi",
+   "perceptron in deep learning in hindi",
+   "multilayer perceptron in hindi",
+   "backpropagation in hindi",
+   "xor problem neural network",
+   "neural network in hindi",
+   "deep learning in hindi"
+  ]
+ }
+}

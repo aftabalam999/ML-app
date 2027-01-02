@@ -1,0 +1,440 @@
+{
+ "title": "Imbalanced Data",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "1470/1500",
+   "answer": "0.98"
+  },
+  {
+   "calc": "3430/70",
+   "answer": "49"
+  },
+  {
+   "calc": "3500/(2*70)",
+   "answer": "25"
+  },
+  {
+   "calc": "100/(100+900)",
+   "answer": "0.1"
+  },
+  {
+   "calc": "24/30",
+   "answer": "0.8"
+  },
+  {
+   "calc": "100/(100+300)",
+   "answer": "0.25"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! एक मॉडल कहता है, मैं अट्ठानवे परसेंट सही हूँ. उसको इनाम दोगे? रुको, पहले पूरी बात सुन लो!",
+   "caption": "Namaste dosto! Ek model kehta hai, main 98% sahi hoon. Usko inaam doge? Ruko, pehle poori baat sun lo!",
+   "chapter": "98% sahi, phir bhi bekaar",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "98% sahi. Inaam?",
+     "color": "yellow",
+     "at": "main 98%"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Usko inaam",
+    "where": "right"
+   }
+  },
+  {
+   "say": "एक हज़ार पाँच सौ पेमेंट थे, उनमें बस तीस फ्रॉड. इस आलसी मॉडल ने सबको ठीक बोल दिया. एक भी फ्रॉड नहीं पकड़ा!",
+   "caption": "1500 payment the, unmein bas 30 fraud. Is aalsi model ne sabko theek bol diya. Ek bhi fraud nahi pakda!",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "1470 / 1500 = 0.98 sahi",
+     "color": "white",
+     "at": "Is aalsi"
+    },
+    {
+     "text": "Fraud pakde: 0 / 30",
+     "color": "pink",
+     "at": "Ek bhi"
+    }
+   ]
+  },
+  {
+   "say": "जब एक ग्रुप बहुत छोटा हो, तो वो इम्बैलेंस्ड डेटा है. और अक्सर वही छोटा ग्रुप सबसे ज़रूरी होता है.",
+   "caption": "Jab ek group bahut chhota ho, toh woh imbalanced data hai. Aur aksar wahi chhota group sabse zaroori hota hai.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Imbalanced: ek group bahut chhota",
+     "color": "green",
+     "at": "Jab ek"
+    },
+    {
+     "text": "Fraud, rare beemari...",
+     "color": "yellow",
+     "at": "Aur aksar"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "sabse zaroori",
+    "where": [
+     640,
+     390
+    ],
+    "size": 85
+   },
+   "mood": "homeHappy"
+  },
+  {
+   "say": "मॉडल ऐसा क्यों करता है? सीखते समय, एक फ्रॉड के सामने उनचास ठीक पेमेंट थे. तो फ्रॉड वाली गलती भीड़ में खो गई.",
+   "caption": "Model aisa kyun karta hai? Seekhte samay, 1 fraud ke saamne 49 theek payment the. Toh fraud wali galti bheed mein kho gayi.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Theek 3430, fraud 70",
+     "color": "white",
+     "at": "1 fraud"
+    },
+    {
+     "text": "3430 / 70 = 49",
+     "color": "yellow",
+     "at": "49"
+    }
+   ]
+  },
+  {
+   "say": "चलो, देखते हैं. छोटे नीले डॉट ठीक पेमेंट हैं, बड़े वाले फ्रॉड हैं. दोनों थोड़े मिले हुए हैं, है ना?",
+   "caption": "Chalo, dekhte hain. Chhote neele dot theek payment hain, bade wale fraud hain. Dono thode mile hue hain, hai na?",
+   "chapter": "Ilaaj 1: class weight",
+   "clear": true,
+   "film": "imbalance/line-jhuki#0",
+   "film_at": "Chhote neele"
+  },
+  {
+   "say": "आम मॉडल की लाइन भीड़ से दूर रही. तीस में से बस पंद्रह फ्रॉड पकड़े. आधे छूट गए!",
+   "caption": "Aam model ki line bheed se door rahi. 30 mein se bas 15 fraud pakde. Aadhe chhoot gaye!",
+   "mood": "confused",
+   "film": "imbalance/line-jhuki#1"
+  },
+  {
+   "say": "पहला इलाज, क्लास वेट. फ्रॉड वाली गलती को भारी कर दो. अब एक फ्रॉड, उनचास ठीक पेमेंट के बराबर है.",
+   "caption": "Pehla ilaaj, class weight. Fraud wali galti ko bhaari kar do. Ab 1 fraud, 49 theek payment ke barabar hai.",
+   "look": true,
+   "film": "imbalance/line-jhuki#2",
+   "film_at": "Fraud wali",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "लाइन खिसक गई! अब पच्चीस फ्रॉड पकड़े. पर झूठे अलार्म तीन से बढ़कर... एक सौ चार हो गए.",
+   "caption": "Line khisak gayi! Ab 25 fraud pakde. Par jhoothe alarm 3 se badhkar... 104 ho gaye.",
+   "film": "imbalance/line-jhuki#3"
+  },
+  {
+   "say": "वेट का हिसाब आसान है. कुल पेमेंट को भाग दो, दो गुणा उस ग्रुप की गिनती से. फ्रॉड का वेट आया... पच्चीस.",
+   "caption": "Weight ka hisaab aasaan hai. Kul payment ko bhaag do, 2 guna us group ki ginti se. Fraud ka weight aaya... 25.",
+   "clear": true,
+   "add": [
+    {
+     "text": "weight = kul / (2 × ginti)",
+     "color": "yellow",
+     "at": "Kul payment"
+    },
+    {
+     "text": "Fraud: 3500 / (2 × 70) = 25",
+     "color": "green",
+     "at": "Fraud ka"
+    }
+   ]
+  },
+  {
+   "say": "दूसरा इलाज, मॉडल को मत छेड़ो, बस हद खिसकाओ. पर कितनी? मान लो, छूटा फ्रॉड पाँच हज़ार का है, और झूठा अलार्म सौ का.",
+   "caption": "Doosra ilaaj, model ko mat chhedo, bas had khiskao. Par kitni? Maan lo, chhoota fraud 5000 ka hai, aur jhootha alarm 100 ka.",
+   "chapter": "Ilaaj 2: had khiskao",
+   "clear": true,
+   "add": [
+    {
+     "text": "Had khiskao, par kitni?",
+     "color": "yellow",
+     "at": "bas had"
+    },
+    {
+     "text": "Chhoota fraud: Rs 5000",
+     "color": "pink",
+     "at": "chhoota fraud"
+    },
+    {
+     "text": "Jhootha alarm: Rs 100",
+     "color": "orange",
+     "at": "aur jhootha"
+    }
+   ],
+   "doodle": {
+    "kind": "coin",
+    "at": "Maan lo",
+    "where": [
+     1060,
+     300
+    ],
+    "size": 80
+   }
+  },
+  {
+   "say": "हद आधी पर रखी, तो पंद्रह फ्रॉड छूट गए. कुल खर्च... पचहत्तर हज़ार रुपये से भी ज़्यादा!",
+   "caption": "Had aadhi par rakhi, toh 15 fraud chhoot gaye. Kul kharch... 75 hazaar rupaye se bhi zyada!",
+   "clear": true,
+   "film": "imbalance/kharch-u#0",
+   "film_hide": [
+    "l0",
+    "l1"
+   ]
+  },
+  {
+   "say": "हद नीचे लाए, तो झूठे अलार्म बढ़े. पर वो सस्ते हैं. फ्रॉड कम छूटे, तो कुल खर्च गिरता गया!",
+   "caption": "Had neeche laaye, toh jhoothe alarm badhe. Par woh saste hain. Fraud kam chhoote, toh kul kharch girta gaya!",
+   "film": "imbalance/kharch-u#2",
+   "film_hide": [
+    "l0",
+    "l1"
+   ]
+  },
+  {
+   "say": "और नीचे चलो. ज़ीरो पॉइंट ज़ीरो दो पर खर्च सबसे कम था. उसके भी नीचे गए, तो खर्च फिर बढ़ने लगा!",
+   "caption": "Aur neeche chalo. 0.02 par kharch sabse kam tha. Uske bhi neeche gaye, toh kharch phir badhne laga!",
+   "look": true,
+   "film": "imbalance/kharch-u#4",
+   "film_hide": [
+    "l0",
+    "l1"
+   ]
+  },
+  {
+   "say": "और देखो, फ़ॉर्मूला भी यही हद देता है! झूठे अलार्म का खर्च, भाग दोनों खर्चों का जोड़.",
+   "caption": "Aur dekho, formula bhi yahi had deta hai! Jhoothe alarm ka kharch, bhaag dono kharchon ka jod.",
+   "hop": "yahi had",
+   "film": "imbalance/kharch-u#5",
+   "film_at": "formula",
+   "film_hide": [
+    "l0",
+    "l1"
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! छूटा फ्रॉड नौ सौ का है, और झूठा अलार्म सौ का. हद कितनी रखोगे?",
+   "caption": "Ab tumhari baari! Chhoota fraud 900 ka hai, aur jhootha alarm 100 ka. Had kitni rakhoge?",
+   "chapter": "Tumhari baari",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 1.5,
+   "add": [
+    {
+     "text": "Fraud 900, alarm 100",
+     "color": "yellow",
+     "at": "Chhoota"
+    },
+    {
+     "text": "Had =",
+     "color": "white",
+     "at": "Had kitni"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Had kitni",
+    "where": "right"
+   }
+  },
+  {
+   "say": "सौ बटा एक हज़ार... ज़ीरो पॉइंट एक! शाबाश! तो आधी वाली हद कोई पक्का नियम नहीं है.",
+   "caption": "100 bata 1000... 0.1! Shabaash! Toh aadhi wali had koi pakka niyam nahi hai.",
+   "extend": [
+    {
+     "line": 1,
+     "text": "100 / (100 + 900) = 0.1",
+     "color": "green",
+     "at": "0.1",
+     "arrow": false
+    }
+   ]
+  },
+  {
+   "say": "गलती यहाँ होती है. कुछ लोग पहले फ्रॉड की कॉपियाँ बनाते हैं, फिर डेटा बाँटते हैं. तो वही फ्रॉड ट्रेन में भी, टेस्ट में भी!",
+   "caption": "Galti yahan hoti hai. Kuch log pehle fraud ki copy banate hain, phir data baantte hain. Toh wahi fraud train mein bhi, test mein bhi!",
+   "chapter": "Kahan galti hoti hai",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "Pehle copy, phir baanto",
+     "color": "pink",
+     "at": "pehle fraud"
+    }
+   ]
+  },
+  {
+   "say": "ऐसे में स्कोर झूठा अच्छा आता है. सही तरीका... पहले बाँटो, फिर सिर्फ़ ट्रेन में कॉपी बनाओ.",
+   "caption": "Aise mein score jhootha achha aata hai. Sahi tareeka... pehle baanto, phir sirf train mein copy banao.",
+   "draw": [
+    {
+     "strike": 0,
+     "at": "score"
+    }
+   ],
+   "add": [
+    {
+     "text": "Pehle baanto, phir copy (sirf train)",
+     "color": "green",
+     "at": "pehle baanto"
+    }
+   ],
+   "doodle": {
+    "kind": "tick",
+    "at": "phir sirf",
+    "where": [
+     1000,
+     310
+    ],
+    "size": 80
+   },
+   "mood": "homeHappy"
+  },
+  {
+   "say": "तो क्रम याद रखो. पहले नाप बदलो, रिकॉल और प्रिसिज़न देखो. फिर हद खिसकाओ. फिर क्लास वेट आज़माओ. और हो सके, तो असली डेटा बढ़ाओ.",
+   "caption": "Toh kram yaad rakho. Pehle naap badlo, recall aur precision dekho. Phir had khiskao. Phir class weight aazmao. Aur ho sake, toh asli data badhao.",
+   "clear": true,
+   "add": [
+    {
+     "text": "1. Naap: recall, precision",
+     "color": "blue",
+     "at": "Pehle naap"
+    },
+    {
+     "text": "2. Had khiskao",
+     "color": "yellow",
+     "at": "Phir had"
+    },
+    {
+     "text": "3. Class weight",
+     "color": "orange",
+     "at": "Phir class"
+    },
+    {
+     "text": "4. Aur asli data",
+     "color": "green",
+     "at": "Aur ho"
+    }
+   ]
+  },
+  {
+   "say": "प्रैक्टिस करोगे ना? वीडियो रोको, और तीनों सवाल हल करो.",
+   "caption": "Practice karoge na? Video roko, aur teeno sawaal hal karo.",
+   "chapter": "Practice",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "30 mein 24 pakde. Recall =",
+     "color": "yellow"
+    },
+    {
+     "text": "Had: 100 / (100 + 300) =",
+     "color": "yellow"
+    },
+    {
+     "text": "98% sahi. Hamesha achha?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "aur teeno",
+    "where": [
+     1060,
+     190
+    ],
+    "size": 75
+   }
+  },
+  {
+   "say": "पहला, ज़ीरो पॉइंट आठ. दूसरा, ज़ीरो पॉइंट दो पाँच. और तीसरा... नहीं! पहले छोटा ग्रुप देखो.",
+   "caption": "Pehla, 0.8. Doosra, 0.25. Aur teesra... nahi! Pehle chhota group dekho.",
+   "extend": [
+    {
+     "line": 0,
+     "text": "0.8",
+     "color": "green",
+     "at": "0.8",
+     "arrow": false
+    },
+    {
+     "line": 1,
+     "text": "0.25",
+     "color": "green",
+     "at": "0.25",
+     "arrow": false
+    },
+    {
+     "line": 2,
+     "text": "Nahi!",
+     "color": "green",
+     "at": "nahi!",
+     "arrow": false
+    }
+   ]
+  },
+  {
+   "say": "तुम तो कमाल कर रहे हो! अब तक डेटा नंबर था. अगले वीडियो में शब्दों को नंबर बनाएँगे!",
+   "caption": "Tum toh kamaal kar rahe ho! Ab tak data number tha. Agle video mein shabdon ko number banayenge!",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: text se number",
+     "color": "yellow",
+     "at": "Agle"
+    }
+   ],
+   "doodle": {
+    "kind": "burst",
+    "at": "shabdon",
+    "where": [
+     1000,
+     300
+    ],
+    "size": 80
+   }
+  },
+  {
+   "say": "तब तक... बाय बाय!",
+   "caption": "Tab tak... bye bye!",
+   "clear": true,
+   "hop": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   }
+  }
+ ],
+ "youtube": {
+  "search": "imbalanced dataset in hindi",
+  "title": "Imbalanced Dataset in Hindi: 98% sahi model bhi bekaar kyun ho sakta hai | Machine Learning",
+  "description": "Imbalanced dataset in Hindi (इम्बैलेंस्ड डेटा): accuracy dhokha kyun deti hai, class weight kya karta hai, aur had ko galti ke kharch se kaise chunte hain.\n\n#MachineLearning #ImbalancedData #MLinHindi",
+  "tags": [
+   "imbalanced dataset in hindi",
+   "imbalanced data",
+   "class weight",
+   "fraud detection in hindi",
+   "precision recall",
+   "machine learning in hindi"
+  ]
+ }
+}

@@ -1,0 +1,423 @@
+{
+ "title": "Loss",
+ "subtitle": "PyTorch aur Deep Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "(1 + 3) / 2",
+   "answer": "2"
+  },
+  {
+   "calc": "(1 * 1 + 3 * 3) / 2",
+   "answer": "5"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! खाना ऑर्डर किया. एक दिन दो मिनट गलत आया, एक दिन बीस मिनट. कंप्यूटर को कैसे बताएँ, कितना गलत?",
+   "caption": "Namaste dosto! Khaana order kiya. Ek din 2 minute galat aaya, ek din 20 minute. Computer ko kaise batayein, kitna galat?",
+   "chapter": "Kitna galat?",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "2 minute galat",
+     "color": "white",
+     "at": "Ek din 2"
+    },
+    {
+     "text": "20 minute galat",
+     "color": "pink",
+     "at": "ek din 20"
+    }
+   ],
+   "doodle": {
+    "kind": "clock",
+    "at": "Computer",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "उसको चाहिए बस एक नंबर. यही है... लॉस! ज़ीरो मतलब एकदम सही. जितना बड़ा, उतना गलत.",
+   "caption": "Usko chahiye bas ek number. Yahi hai... loss! 0 matlab ekdum sahi. Jitna bada, utna galat.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Loss = kitna galat",
+     "color": "green",
+     "at": "Yahi hai"
+    },
+    {
+     "text": "0 = ekdum sahi",
+     "color": "white",
+     "at": "0 matlab"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Yahi hai",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   },
+   "hop": "loss"
+  },
+  {
+   "say": "पर एक्युरेसी भी तो है! वो सीढ़ी जैसी चलती है. वेट ज़रा सा हिलाओ, तो अक्सर वहीं रहती है. लॉस छोटा सुधार भी दिखाता है.",
+   "caption": "Par accuracy bhi toh hai! Woh seedhi jaisi chalti hai. Weight zara sa hilao, toh aksar wahin rehti hai. Loss chhota sudhaar bhi dikhata hai.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Accuracy: seedhi jaisi",
+     "color": "pink",
+     "at": "Woh seedhi"
+    },
+    {
+     "text": "Loss: chhota sudhaar bhi dikhe",
+     "color": "green",
+     "at": "Loss chhota"
+    }
+   ]
+  },
+  {
+   "say": "अब चार दिन की गलती देखो. दो मिनट, एक मिनट, तीन मिनट. और जाम वाले दिन... बीस!",
+   "caption": "Ab 4 din ki galti dekho. 2 minute, 1 minute, 3 minute. Aur jaam wale din... 20!",
+   "clear": true,
+   "chapter": "L1 aur MSE",
+   "mood": "homeHappy",
+   "film": "torch-loss/jaam-ka-din#0",
+   "film_at": "2 minute"
+  },
+  {
+   "say": "पहला तरीका, एल वन. सारी गलतियाँ जोड़ो, चार से भाग दो. मिला... छह पॉइंट पाँच मिनट.",
+   "caption": "Pehla tareeka, L1. Saari galtiyan jodo, 4 se bhaag do. Mila... 6.5 minute.",
+   "mood": "homeHappy",
+   "film": "torch-loss/jaam-ka-din#1",
+   "film_at": "Mila"
+  },
+  {
+   "say": "दूसरा तरीका, एम एस ई. हर गलती को उसी से गुणा करो. बीस गुणा बीस... चार सौ! देखो कितना बड़ा डब्बा.",
+   "caption": "Doosra tareeka, MSE. Har galti ko usi se guna karo. 20 guna 20... 400! Dekho kitna bada dabba.",
+   "mood": "surprised",
+   "film": "torch-loss/jaam-ka-din#2",
+   "film_at": "20 guna"
+  },
+  {
+   "say": "एवरेज आया एक सौ तीन पॉइंट पाँच. और लगभग सारा का सारा, उसी एक जाम वाले दिन से!",
+   "caption": "Average aaya 103.5. Aur lagbhag saara ka saara, usi ek jaam wale din se!",
+   "mood": "homeHappy",
+   "film": "torch-loss/jaam-ka-din#3",
+   "film_at": "Average"
+  },
+  {
+   "say": "वो दिन हटाओ, तो एल वन हुआ दो. पर एम एस ई सीधा पाँच से भी नीचे आ गया! अजीब दिन उसको बहुत हिलाता है.",
+   "caption": "Woh din hatao, toh L1 hua 2. Par MSE seedha 5 se bhi neeche aa gaya! Ajeeb din usko bahut hilata hai.",
+   "mood": "homeHappy",
+   "film": "torch-loss/jaam-ka-din#4",
+   "film_at": "Woh din"
+  },
+  {
+   "say": "तो बड़ी गलती बहुत बुरी हो, तब एम एस ई. डेटा में अजीब नंबर हों, तब एल वन. दोनों का मेल चाहिए, तो ह्यूबर.",
+   "caption": "Toh badi galti bahut buri ho, tab MSE. Data mein ajeeb number hon, tab L1. Dono ka mel chahiye, toh Huber.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Badi galti bahut buri: MSE",
+     "color": "blue",
+     "at": "Toh badi"
+    },
+    {
+     "text": "Ajeeb numbers: L1",
+     "color": "orange",
+     "at": "Data mein"
+    },
+    {
+     "text": "Dono ka mel: Huber",
+     "color": "green",
+     "at": "Dono ka"
+    }
+   ]
+  },
+  {
+   "say": "अब हाँ या ना वाला काम. मेल सच में स्पैम है. मॉडल ने ज़ीरो पॉइंट नौ भरोसे से स्पैम बोला. लॉस बहुत छोटा!",
+   "caption": "Ab haan ya naa wala kaam. Mail sach mein spam hai. Model ne 0.9 bharose se spam bola. Loss bahut chhota!",
+   "clear": true,
+   "chapter": "Haan ya naa: BCE",
+   "mood": "homeHappy",
+   "film": "torch-loss/bharosa#0",
+   "film_at": "Mail sach"
+  },
+  {
+   "say": "अब मॉडल स्पैम का चांस सिर्फ ज़ीरो पॉइंट एक बताए? लाइन चढ़ने लगी. लॉस हुआ दो पॉइंट तीन.",
+   "caption": "Ab model spam ka chance sirf 0.1 bataye? Line chadhne lagi. Loss hua 2.3.",
+   "mood": "homeHappy",
+   "film": "torch-loss/bharosa#2",
+   "film_at": "Line chadhne",
+   "look": true
+  },
+  {
+   "say": "और गलत होकर भी पूरा भरोसा? लॉस चार पॉइंट छह! मतलब, बिना वजह पक्का मत बोलो. इस लॉस का नाम है बी सी ई.",
+   "caption": "Aur galat hokar bhi poora bharosa? Loss 4.6! Matlab, bina wajah pakka mat bolo. Is loss ka naam hai BCE.",
+   "mood": "surprised",
+   "film": "torch-loss/bharosa#3",
+   "film_at": "Loss 4.6"
+  },
+  {
+   "say": "अब कई में से एक. फोटो में बिल्ली है, कुत्ता या गाय? नेटवर्क ने तीनों को एक-एक स्कोर दिया.",
+   "caption": "Ab kai mein se ek. Photo mein billi hai, kutta ya gaay? Network ne teeno ko ek-ek score diya.",
+   "clear": true,
+   "chapter": "Kai mein se ek: CrossEntropy",
+   "mood": "homeHappy",
+   "film": "torch-loss/score-se-loss#0",
+   "film_at": "Network ne"
+  },
+  {
+   "say": "स्कोर माइनस भी हो सकता है. तो पहले ई की पावर लगाओ. अब सब प्लस हो गए!",
+   "caption": "Score minus bhi ho sakta hai. Toh pehle e ki power lagao. Ab sab plus ho gaye!",
+   "mood": "homeHappy",
+   "film": "torch-loss/score-se-loss#1",
+   "film_at": "Ab sab"
+  },
+  {
+   "say": "फिर हर एक को कुल जोड़ से भाग दो. तीनों हिस्से मिलकर पूरा एक बनाते हैं. यही है सॉफ्टमैक्स.",
+   "caption": "Phir har ek ko kul jod se bhaag do. Teeno hisse milkar poora 1 banate hain. Yahi hai softmax.",
+   "mood": "homeHappy",
+   "film": "torch-loss/score-se-loss#2",
+   "film_at": "Teeno hisse",
+   "film_hide": [
+    "n1",
+    "v1"
+   ]
+  },
+  {
+   "say": "सही जवाब बिल्ली था, और उसका हिस्सा सबसे बड़ा है. तो लॉस छोटा सा, ज़ीरो पॉइंट दो चार.",
+   "caption": "Sahi jawab billi tha, aur uska hissa sabse bada hai. Toh loss chhota sa, 0.24.",
+   "mood": "homeHappy",
+   "film": "torch-loss/score-se-loss#3",
+   "film_at": "Toh loss",
+   "film_hide": [
+    "n1",
+    "v1"
+   ]
+  },
+  {
+   "say": "अगर सही जवाब गाय होता? उसका हिस्सा बहुत छोटा था, तो लॉस तीन पॉइंट दो चार! यही है क्रॉस एंट्रॉपी.",
+   "caption": "Agar sahi jawab gaay hota? Uska hissa bahut chhota tha, toh loss 3.24! Yahi hai CrossEntropy.",
+   "mood": "homeHappy",
+   "film": "torch-loss/score-se-loss#4",
+   "film_at": "toh loss",
+   "film_hide": [
+    "n1",
+    "v1"
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! दो गलतियाँ हैं, एक और तीन. एल वन कितना? और एम एस ई कितना?",
+   "caption": "Ab tumhari baari! 2 galtiyan hain, 1 aur 3. L1 kitna? Aur MSE kitna?",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 1.5,
+   "add": [
+    {
+     "text": "Galti: 1 aur 3",
+     "color": "white",
+     "at": "2 galtiyan"
+    },
+    {
+     "text": "L1 =",
+     "color": "yellow",
+     "at": "L1 kitna"
+    },
+    {
+     "text": "MSE =",
+     "color": "yellow",
+     "at": "MSE kitna"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "L1 kitna",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "एल वन, एक जोड़ तीन, भाग दो. मिला दो. एम एस ई, एक जोड़ नौ, भाग दो. मिला... पाँच! शाबाश!",
+   "caption": "L1, 1 jod 3, bhaag 2. Mila 2. MSE, 1 jod 9, bhaag 2. Mila... 5! Shabaash!",
+   "mood": "homeHappy",
+   "extend": [
+    {
+     "line": 1,
+     "text": "(1 + 3) / 2 = 2",
+     "color": "green",
+     "arrow": false,
+     "at": "1 jod 3"
+    },
+    {
+     "line": 2,
+     "text": "(1 + 9) / 2 = 5",
+     "color": "green",
+     "arrow": false,
+     "at": "1 jod 9"
+    }
+   ]
+  },
+  {
+   "say": "रुको! एक गलती बहुत आम है. मॉडल के आखिर में सॉफ्टमैक्स, और फिर क्रॉस एंट्रॉपी लॉस. ये मत करना!",
+   "caption": "Ruko! Ek galti bahut aam hai. Model ke aakhir mein softmax, aur phir CrossEntropyLoss. Yeh mat karna!",
+   "clear": true,
+   "chapter": "Do baar softmax",
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "softmax + CrossEntropyLoss",
+     "color": "pink",
+     "at": "softmax, aur"
+    }
+   ],
+   "draw": [
+    {
+     "strike": 0,
+     "at": "Yeh mat"
+    }
+   ]
+  },
+  {
+   "say": "ये लॉस सॉफ्टमैक्स खुद अंदर लगाता है. दो बार लगा, तो ज़ीरो पॉइंट दो चार की जगह ज़ीरो पॉइंट सात आएगा. सीधे स्कोर दो.",
+   "caption": "Yeh loss softmax khud andar lagata hai. Do baar laga, toh 0.24 ki jagah 0.7 aayega. Seedhe score do.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "0.24 ki jagah 0.7",
+     "color": "white",
+     "at": "toh 0.24"
+    },
+    {
+     "text": "Seedhe score do",
+     "color": "green",
+     "at": "Seedhe"
+    }
+   ],
+   "doodle": {
+    "kind": "tick",
+    "at": "Seedhe",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "अब प्रैक्टिस! हर काम के लिए लॉस चुनो. वीडियो रोको, और सोचो.",
+   "caption": "Ab practice! Har kaam ke liye loss chuno. Video roko, aur socho.",
+   "clear": true,
+   "chapter": "Practice",
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "Ghar ka daam:",
+     "color": "yellow"
+    },
+    {
+     "text": "Spam ya nahi:",
+     "color": "yellow"
+    },
+    {
+     "text": "10 digits mein se ek:",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Video roko",
+    "where": [
+     1080,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "घर का दाम, तो एम एस ई या एल वन. स्पैम है या नहीं, तो बी सी ई. दस में से एक, तो क्रॉस एंट्रॉपी!",
+   "caption": "Ghar ka daam, toh MSE ya L1. Spam hai ya nahi, toh BCE. 10 mein se ek, toh CrossEntropy!",
+   "mood": "homeHappy",
+   "extend": [
+    {
+     "line": 0,
+     "text": "MSE ya L1",
+     "color": "green",
+     "arrow": false,
+     "at": "MSE ya"
+    },
+    {
+     "line": 1,
+     "text": "BCE",
+     "color": "green",
+     "arrow": false,
+     "at": "BCE"
+    },
+    {
+     "line": 2,
+     "text": "CrossEntropy",
+     "color": "green",
+     "arrow": false,
+     "at": "CrossEntropy"
+    }
+   ],
+   "hop": "CrossEntropy"
+  },
+  {
+   "say": "कमाल! अब गलती पता है, तो वेट्स सुधारेगा कौन? वो काम है ऑप्टिमाइज़र का. अगले वीडियो में.",
+   "caption": "Kamaal! Ab galti pata hai, toh weights sudhaarega kaun? Woh kaam hai optimizer ka. Agle video mein.",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: optimizer",
+     "color": "yellow",
+     "at": "Woh kaam"
+    }
+   ]
+  },
+  {
+   "say": "अपना ख्याल रखना... बाय बाय!",
+   "caption": "Apna khayal rakhna... bye bye!",
+   "clear": true,
+   "mood": "homeHappy",
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "loss function in deep learning",
+  "title": "Loss Function in Deep Learning, Hindi: MSE, L1, CrossEntropy",
+  "description": "Loss function in deep learning, Hindi mein (लॉस फंक्शन): MSE, L1, BCE aur CrossEntropy, asli numbers ke saath, aur kaunsa kab lagana hai.\n\n#DeepLearning #LossFunction #MLinHindi",
+  "tags": [
+   "loss function in deep learning",
+   "loss function in hindi",
+   "cross entropy loss",
+   "mse loss function",
+   "binary cross entropy",
+   "pytorch loss function",
+   "deep learning in hindi"
+  ]
+ }
+}

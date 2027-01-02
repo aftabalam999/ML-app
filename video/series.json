@@ -1,0 +1,404 @@
+{
+ "app": "ML Lab",
+ "channel": "",
+ "footer": "Aawaaz NavGurukul ki AI Hindi voice ki hai, ek asli insaan ki recording se, unki ijaazat ke saath.\nApp: ML Lab (NavGurukul)",
+ "owner_answers": {"voice": "Publishing with the navgurukul/hindi-english-voice Hindi voice was agreed with the team (2 Jan 2027)"},
+ "videos": [
+  {
+   "topic": "ml-kya-hai",
+   "title": "Machine learning kya hai?",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "data-features-labels",
+   "title": "Data: features aur label",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "linear-regression",
+   "title": "Linear regression",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "multiple-regression",
+   "title": "Kai features wala regression",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "polynomial-regression",
+   "title": "Polynomial regression: tedhi line",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "gradient-descent",
+   "title": "Gradient descent: model seekhta kaise hai",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "regression-metrics",
+   "title": "Model kitna sahi hai? MAE, MSE, R2",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "ridge-lasso",
+   "title": "Ridge aur Lasso: model ko seedha rakhna",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "train-test-split",
+   "title": "Train aur test: model ka imtihaan",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "overfitting",
+   "title": "Overfitting aur underfitting",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "feature-scaling",
+   "title": "Feature scaling: sabko ek naap par laana",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "data-cleaning",
+   "title": "Data saaf karna",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "eda",
+   "title": "Data ko pehle dekho: EDA",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "feature-engineering",
+   "title": "Naye features banao, sahi features chuno",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "cross-validation",
+   "title": "Cross-validation: ek se zyada imtihaan",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "logistic-regression",
+   "title": "Logistic regression: haan ya na",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "knn",
+   "title": "KNN: padosi dekh kar faisla",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "naive-bayes",
+   "title": "Naive Bayes: chance ka hisaab",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "svm",
+   "title": "SVM: sabse chaudi sadak",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "confusion-matrix",
+   "title": "Confusion matrix, precision aur recall",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "decision-tree",
+   "title": "Decision tree: sawaalon ka ped",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "random-forest",
+   "title": "Random forest: kai pedon ki rai",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "gradient-boosting",
+   "title": "Boosting: galtiyon se seekhna",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "voting-stacking",
+   "title": "Kai models ki panchayat: voting aur stacking",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "neural-network",
+   "title": "Chhota neural network",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "hyperparameter-tuning",
+   "title": "Sahi settings dhoondhna",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "roc-auc",
+   "title": "ROC curve aur AUC",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "imbalance",
+   "title": "Jab ek group bahut kam ho",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "text-tfidf",
+   "title": "Text se number: TF-IDF",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "time-series",
+   "title": "Time series: kal ka andaza",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "project-house-price",
+   "title": "Project 1: ghar ki keemat",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "project-pass-fail",
+   "title": "Project 2: pass hoga ya nahi?",
+   "track": "Supervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "unsup-kya-hai",
+   "title": "Unsupervised learning kya hai?",
+   "track": "Unsupervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "kmeans",
+   "title": "K-Means: K doston ke adde",
+   "track": "Unsupervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "sahi-k",
+   "title": "Sahi K: elbow aur silhouette",
+   "track": "Unsupervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "kmeans-behtar",
+   "title": "K-Means ko behtar banana",
+   "track": "Unsupervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "hierarchical",
+   "title": "Hierarchical clustering: rishton ka ped",
+   "track": "Unsupervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "dbscan",
+   "title": "DBSCAN: bheed dekho",
+   "track": "Unsupervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "pca",
+   "title": "PCA: sahi kone se photo",
+   "track": "Unsupervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "pca-kitne",
+   "title": "PCA: kitne components rakhein?",
+   "track": "Unsupervised Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "torch-kya-hai",
+   "title": "PyTorch kya hai?",
+   "track": "PyTorch aur Deep Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "torch-tensor",
+   "title": "Tensor: numbers ka dabba",
+   "track": "PyTorch aur Deep Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "torch-shape",
+   "title": "Shape badalna aur jodna",
+   "track": "PyTorch aur Deep Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "torch-autograd",
+   "title": "Autograd: galti ka hisaab khud",
+   "track": "PyTorch aur Deep Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "torch-perceptron",
+   "title": "Perceptron se network tak: aage aur peeche",
+   "track": "PyTorch aur Deep Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "torch-nn-module",
+   "title": "nn.Module: Lego se network",
+   "track": "PyTorch aur Deep Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "torch-activation",
+   "title": "Activation functions: kaunsa kahan",
+   "track": "PyTorch aur Deep Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "torch-loss",
+   "title": "Loss: kitna galat?",
+   "track": "PyTorch aur Deep Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "torch-optimizer",
+   "title": "Optimizer: weights kaise sudhrein",
+   "track": "PyTorch aur Deep Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "torch-training",
+   "title": "Poori training, shuru se aakhir",
+   "track": "PyTorch aur Deep Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "torch-dataloader",
+   "title": "Dataset aur DataLoader",
+   "track": "PyTorch aur Deep Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "torch-cnn",
+   "title": "CNN: photo samajhne wala network",
+   "track": "PyTorch aur Deep Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "torch-cnn-train",
+   "title": "CNN ko train karo: + ya x?",
+   "track": "PyTorch aur Deep Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "torch-transfer",
+   "title": "Computer vision aur transfer learning",
+   "track": "PyTorch aur Deep Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "torch-rnn",
+   "title": "RNN: yaaddasht wala network",
+   "track": "PyTorch aur Deep Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "torch-lstm",
+   "title": "LSTM aur GRU: lambi yaaddasht",
+   "track": "PyTorch aur Deep Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "torch-encoder-decoder",
+   "title": "Encoder-decoder: ek bhasha se doosri",
+   "track": "PyTorch aur Deep Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "torch-attention",
+   "title": "Transformer aur attention",
+   "track": "PyTorch aur Deep Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "torch-transformer",
+   "title": "Transformer poora: ek-ek purza",
+   "track": "PyTorch aur Deep Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "torch-genai",
+   "title": "Generative AI: naya banane wala",
+   "track": "PyTorch aur Deep Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "project-caption",
+   "title": "Project: photo dekhkar line likho",
+   "track": "PyTorch aur Deep Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "torch-revision",
+   "title": "PyTorch: interview revision",
+   "track": "PyTorch aur Deep Learning",
+   "youtube": ""
+  },
+  {
+   "topic": "ai-ml-dl",
+   "title": "AI, ML aur Deep Learning",
+   "track": "AI Engineer",
+   "youtube": ""
+  },
+  {
+   "topic": "ai-llm",
+   "title": "Generative AI, LLM aur SLM",
+   "track": "AI Engineer",
+   "youtube": ""
+  },
+  {
+   "topic": "ai-nlp",
+   "title": "NLP: shabdon se numbers tak",
+   "track": "AI Engineer",
+   "youtube": ""
+  },
+  {
+   "topic": "ai-transformer-multimodal",
+   "title": "Transformer, multimodal AI, vision aur OCR",
+   "track": "AI Engineer",
+   "youtube": ""
+  }
+ ]
+}

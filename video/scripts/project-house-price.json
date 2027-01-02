@@ -1,0 +1,410 @@
+{
+ "title": "Project: Ghar ki Keemat",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "2+3+7",
+   "answer": "12"
+  },
+  {
+   "calc": "12/3",
+   "answer": "4"
+  },
+  {
+   "calc": "(1+2+6)/3",
+   "answer": "3"
+  },
+  {
+   "calc": "9/3",
+   "answer": "3"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! तुम्हारा एक दोस्त घर बेचने का काम करता है. घर देखते ही उसको दाम बताना होता है. उसकी मदद करोगे?",
+   "caption": "Namaste dosto! Tumhara ek dost ghar bechne ka kaam karta hai. Ghar dekhte hi usko daam batana hota hai. Uski madad karoge?",
+   "chapter": "Dost ka sawaal",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Is ghar ka daam kitna?",
+     "color": "yellow",
+     "at": "Ghar dekhte"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Uski madad",
+    "where": "right"
+   }
+  },
+  {
+   "say": "तो आज पूरा प्रोजेक्ट करेंगे, शुरू से आखिर तक! और याद रखो, प्रोजेक्ट कोड से नहीं... सवाल से शुरू होता है.",
+   "caption": "Toh aaj poora project karenge, shuru se aakhir tak! Aur yaad rakho, project code se nahi... sawaal se shuru hota hai.",
+   "hop": "poora project",
+   "add": [
+    {
+     "text": "Pehle sawaal, phir code",
+     "color": "green",
+     "at": "sawaal se"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Aur yaad",
+    "where": [
+     640,
+     370
+    ],
+    "size": 95
+   }
+  },
+  {
+   "say": "तीन बातें लिख लो. क्या बताना है? उस समय क्या पता होगा? और कितनी गलती चलेगी? दोस्त बोला, पाँच लाख तक.",
+   "caption": "Teen baatein likh lo. Kya batana hai? Us samay kya pata hoga? Aur kitni galti chalegi? Dost bola, 5 lakh tak.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Batana hai: keemat, lakh mein",
+     "color": "yellow",
+     "at": "Kya batana"
+    },
+    {
+     "text": "Pata hai: size, kamre, umar",
+     "color": "blue",
+     "at": "Us samay"
+    },
+    {
+     "text": "Galti chalegi: 5 lakh tak",
+     "color": "green",
+     "at": "Dost bola"
+    }
+   ]
+  },
+  {
+   "say": "अब डेटा से दोस्ती करो. सबसे छोटा, सबसे बड़ा, खाली जगह, सब देखो. घर की उम्र माइनस तीन साल? ये तो टाइपिंग की गलती है!",
+   "caption": "Ab data se dosti karo. Sabse chhota, sabse bada, khaali jagah, sab dekho. Ghar ki umar minus 3 saal? Yeh toh typing ki galti hai!",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "Data dekho, phir saaf karo",
+     "color": "yellow",
+     "at": "Ab data"
+    },
+    {
+     "text": "Umar: −3 saal ?!",
+     "color": "pink",
+     "at": "Ghar ki umar"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Yeh toh",
+    "where": [
+     1040,
+     300
+    ],
+    "size": 80
+   }
+  },
+  {
+   "say": "हमारे पास अस्सी घर हैं, समझाने के लिए बनाए हुए. सब सिखाने में लगा दिए, तो इम्तिहान किस पर लोगे?",
+   "caption": "Hamare paas 80 ghar hain, samjhane ke liye banaye hue. Sab sikhane mein laga diye, toh imtihaan kis par loge?",
+   "chapter": "Baanto aur naapo",
+   "clear": true,
+   "film": "project-house-price/bantwara#0",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "इसलिए बीस घर अलग डिब्बे में बंद. ये टेस्ट है, आखिरी दिन ही खुलेगा. बाकी साठ पर सारा काम होगा.",
+   "caption": "Isliye 20 ghar alag dabbe mein band. Yeh test hai, aakhri din hi khulega. Baaki 60 par saara kaam hoga.",
+   "look": true,
+   "film": "project-house-price/bantwara#1"
+  },
+  {
+   "say": "मॉडल से पहले आलसी अंदाज़ा नापो. हर घर का एक ही दाम बोलो, एवरेज. गलती आई लगभग... चौबीस लाख! मॉडल को इसे हराना है.",
+   "caption": "Model se pehle aalsi andaza naapo. Har ghar ka ek hi daam bolo, average. Galti aayi lagbhag... 24 lakh! Model ko ise harana hai.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Aalsi andaza: sabka average",
+     "color": "white",
+     "at": "Har ghar"
+    },
+    {
+     "text": "Galti: lagbhag 24 lakh",
+     "color": "pink",
+     "at": "24 lakh"
+    },
+    {
+     "text": "Model ko ise harana hai",
+     "color": "green",
+     "at": "Model ko"
+    }
+   ]
+  },
+  {
+   "say": "अब साठ घरों के पाँच हिस्से करो. एक हिस्सा इम्तिहान बना, और बाकी चार से मॉडल ने सीखा.",
+   "caption": "Ab 60 gharon ke 5 hisse karo. Ek hissa imtihaan bana, aur baaki 4 se model ne seekha.",
+   "clear": true,
+   "film": "project-house-price/bantwara#2"
+  },
+  {
+   "say": "फिर बारी बारी, पाँचों हिस्से इम्तिहान बने. गलती का एवरेज आया, तीन लाख से थोड़ा ऊपर. यही है क्रॉस वैलिडेशन, यानी सी वी.",
+   "caption": "Phir baari baari, paanchon hisse imtihaan bane. Galti ka average aaya, 3 lakh se thoda upar. Yahi hai cross-validation, yaani CV.",
+   "film": "project-house-price/bantwara#5",
+   "film_at": "Galti ka"
+  },
+  {
+   "say": "अब दो मॉडल का मुकाबला! जो घर देखे हुए थे, उन पर फॉरेस्ट की गलती लगभग आधी है. तो क्या फॉरेस्ट जीत गया?",
+   "caption": "Ab do model ka muqabla! Jo ghar dekhe hue the, un par Forest ki galti lagbhag aadhi hai. Toh kya Forest jeet gaya?",
+   "chapter": "Kaun jeeta?",
+   "clear": true,
+   "mood": "homeEager",
+   "film": "project-house-price/kaun-jeeta#0",
+   "film_at": "Jo ghar"
+  },
+  {
+   "say": "रुको! अनजाने घरों पर देखो. लीनियर लगभग वैसा ही रहा. पर फॉरेस्ट की गलती उछल गई! उसने काफ़ी कुछ रट लिया था.",
+   "caption": "Ruko! Anjaane gharon par dekho. Linear lagbhag waisa hi raha. Par Forest ki galti uchhal gayi! Usne kaafi kuch rat liya tha.",
+   "mood": "surprised",
+   "film": "project-house-price/kaun-jeeta#2",
+   "film_at": "Linear lagbhag"
+  },
+  {
+   "say": "चुनाव हमेशा अनजाने घरों वाले स्कोर से करो. वहाँ छोटी गलती किसकी है? तो हमने चुना... लीनियर!",
+   "caption": "Chunaav hamesha anjaane gharon wale score se karo. Wahan chhoti galti kiski hai? Toh humne chuna... Linear!",
+   "hop": "Linear!",
+   "film": "project-house-price/kaun-jeeta#3",
+   "film_at": "Toh humne",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब वो बंद डिब्बा खोलो, बस एक बार. टेस्ट पर गलती... तीन लाख के आसपास! दोस्त की पाँच लाख वाली हद के अंदर.",
+   "caption": "Ab woh band dabba kholo, bas ek baar. Test par galti... 3 lakh ke aas-paas! Dost ki 5 lakh wali had ke andar.",
+   "clear": true,
+   "film": "project-house-price/bantwara#6"
+  },
+  {
+   "say": "पर एवरेज के पीछे झाँको ज़रूर. हर डॉट एक घर है. हरी लाइन पर बैठा, मतलब एकदम सही अंदाज़ा.",
+   "caption": "Par average ke peeche jhaanko zaroor. Har dot ek ghar hai. Hari line par baitha, matlab ekdum sahi andaza.",
+   "chapter": "Average ke peeche",
+   "clear": true,
+   "film": "project-house-price/badi-galti#1",
+   "film_at": "Har dot"
+  },
+  {
+   "say": "अब हर घर की गलती पास से देखो. अरे! एक छोटे, पुराने घर पर मॉडल पंद्रह लाख चूक गया. रिपोर्ट में ये भी लिखो.",
+   "caption": "Ab har ghar ki galti paas se dekho. Arre! Ek chhote, purane ghar par model 15 lakh chook gaya. Report mein yeh bhi likho.",
+   "mood": "surprised",
+   "look": true,
+   "film": "project-house-price/badi-galti#3"
+  },
+  {
+   "say": "अब तुम्हारी बारी! तीन घरों पर गलती है दो, तीन, और सात लाख. एवरेज गलती कितनी?",
+   "caption": "Ab tumhari baari! 3 gharon par galti hai 2, 3, aur 7 lakh. Average galti kitni?",
+   "chapter": "Tumhari baari",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 1.5,
+   "add": [
+    {
+     "text": "Galti: 2, 3, 7 lakh",
+     "color": "yellow",
+     "at": "galti hai"
+    },
+    {
+     "text": "Average =",
+     "color": "white",
+     "at": "Average"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Average",
+    "where": "right"
+   }
+  },
+  {
+   "say": "जोड़ हुआ बारह. तीन से भाग दो... चार लाख! शाबाश! ये भी दोस्त की हद के अंदर है.",
+   "caption": "Jod hua 12. 3 se bhaag do... 4 lakh! Shabaash! Yeh bhi dost ki had ke andar hai.",
+   "extend": [
+    {
+     "line": 1,
+     "text": "12 / 3 = 4 lakh",
+     "color": "green",
+     "at": "4 lakh",
+     "arrow": false
+    }
+   ]
+  },
+  {
+   "say": "एक गलती बहुत लोग करते हैं. टेस्ट का स्कोर पसंद नहीं आया, तो मॉडल बदलकर फिर वही टेस्ट! ऐसे टेस्ट भी ट्रेन बन जाता है.",
+   "caption": "Ek galti bahut log karte hain. Test ka score pasand nahi aaya, toh model badalkar phir wahi test! Aise test bhi train ban jaata hai.",
+   "clear": true,
+   "mood": "confused",
+   "add": [
+    {
+     "text": "Test baar baar: galat",
+     "color": "pink",
+     "at": "Test ka"
+    },
+    {
+     "text": "Chuno CV se, test ek baar",
+     "color": "green",
+     "at": "Aise test"
+    }
+   ]
+  },
+  {
+   "say": "और स्केलर पूरे डेटा पर मत चलाना. उसको और मॉडल को एक पाइपलाइन में रखो. वही पूरी पाइपलाइन सेव करके, ऐप में लगाओ.",
+   "caption": "Aur scaler poore data par mat chalana. Usko aur model ko ek pipeline mein rakho. Wahi poori pipeline save karke, app mein lagao.",
+   "add": [
+    {
+     "text": "Scaler + model = pipeline",
+     "color": "yellow",
+     "at": "Usko aur"
+    },
+    {
+     "text": "Save karo, app banao",
+     "color": "blue",
+     "at": "save karke"
+    }
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "और हाँ, डेटा कम हो और रिश्ता सीधा हो, तो लीनियर अक्सर काफ़ी है. मॉडल बड़ा होने से बेहतर नहीं हो जाता!",
+   "caption": "Aur haan, data kam ho aur rishta seedha ho, toh Linear aksar kaafi hai. Model bada hone se behtar nahi ho jaata!",
+   "clear": true,
+   "add": [
+    {
+     "text": "Kam data, seedha rishta: Linear",
+     "color": "green",
+     "at": "toh Linear"
+    },
+    {
+     "text": "Bada model = behtar? Nahi!",
+     "color": "yellow",
+     "at": "Model bada"
+    }
+   ],
+   "doodle": {
+    "kind": "star",
+    "at": "Model bada",
+    "where": [
+     1040,
+     310
+    ],
+    "size": 80
+   }
+  },
+  {
+   "say": "अब थोड़ी प्रैक्टिस. वीडियो रोको, और तीनों का जवाब दो!",
+   "caption": "Ab thodi practice. Video roko, aur teeno ka jawab do!",
+   "chapter": "Practice",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "Galti 1, 2, 6 lakh: average =",
+     "color": "yellow"
+    },
+    {
+     "text": "Train 1.6, CV 4.5: kya hua?",
+     "color": "yellow"
+    },
+    {
+     "text": "Test kitni baar kholein?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "aur teeno",
+    "where": [
+     480,
+     400
+    ],
+    "size": 75
+   }
+  },
+  {
+   "say": "पहला, तीन लाख. दूसरा, मॉडल ने रट लिया. तीसरा, बस एक बार! वाह, तुम तो प्रोजेक्ट के लिए तैयार हो!",
+   "caption": "Pehla, 3 lakh. Doosra, model ne rat liya. Teesra, bas ek baar! Waah, tum toh project ke liye taiyaar ho!",
+   "clear": true,
+   "add": [
+    {
+     "text": "9 / 3 = 3 lakh",
+     "color": "green",
+     "at": "3 lakh"
+    },
+    {
+     "text": "Ratta maar liya",
+     "color": "green",
+     "at": "rat liya"
+    },
+    {
+     "text": "Bas ek baar",
+     "color": "green",
+     "at": "bas ek"
+    }
+   ],
+   "doodle": {
+    "kind": "confetti",
+    "at": "Waah",
+    "where": "right"
+   }
+  },
+  {
+   "say": "अगले प्रोजेक्ट में जवाब नंबर नहीं होगा. स्टूडेंट पास होगा, या नहीं? मिलते हैं वहीं!",
+   "caption": "Agle project mein jawab number nahi hoga. Student pass hoga, ya nahi? Milte hain wahin!",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: pass hoga ya nahi?",
+     "color": "yellow",
+     "at": "Student pass"
+    }
+   ],
+   "doodle": {
+    "kind": "burst",
+    "at": "Milte",
+    "where": [
+     1000,
+     300
+    ],
+    "size": 80
+   }
+  },
+  {
+   "say": "तब तक... बाय बाय!",
+   "caption": "Tab tak... bye bye!",
+   "clear": true,
+   "hop": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   }
+  }
+ ],
+ "youtube": {
+  "search": "house price prediction project in hindi",
+  "title": "House Price Prediction Project in Hindi: sawaal se app tak, poora raasta | Machine Learning",
+  "description": "House price prediction project in Hindi (घर की कीमत): data saaf karna, train aur test, cross-validation, Linear aur Random Forest ka muqabla, aur average ke peeche chhupi badi galti.\n\n#MachineLearning #HousePricePrediction #MLinHindi",
+  "tags": [
+   "house price prediction project in hindi",
+   "house price prediction",
+   "machine learning project in hindi",
+   "linear regression project",
+   "cross validation in hindi",
+   "machine learning in hindi"
+  ]
+ }
+}

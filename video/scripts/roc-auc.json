@@ -1,0 +1,429 @@
+{
+ "title": "ROC Curve aur AUC",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "0.08 + 0.12 + 0.16 + 0.2 + 0.2",
+   "answer": "0.76"
+  },
+  {
+   "calc": "19/25",
+   "answer": "0.76"
+  },
+  {
+   "calc": "3/4",
+   "answer": "0.75"
+  },
+  {
+   "calc": "8/10",
+   "answer": "0.8"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! घर में चोर वाला अलार्म लगाया. ज़रा सी आहट पर बजे, तो चोर पकड़ा जाएगा... पर बिल्ली आई, तब भी बजेगा!",
+   "caption": "Namaste dosto! Ghar mein chor wala alarm lagaya. Zara si aahat par baje, toh chor pakda jaayega... par billi aayi, tab bhi bajega!",
+   "chapter": "Chor ya billi?",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Alarm: chor ya billi?",
+     "color": "yellow",
+     "at": "chor wala"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "par billi",
+    "where": "right"
+   }
+  },
+  {
+   "say": "मॉडल के साथ भी यही होता है. हद नीचे करो, तो ज़्यादा बीमार पकड़े जाते हैं, पर झूठे अलार्म भी बढ़ते हैं. यही सौदा दिखाता है आर ओ सी कर्व.",
+   "caption": "Model ke saath bhi yahi hota hai. Had neeche karo, toh zyada beemar pakde jaate hain, par jhoothe alarm bhi badhte hain. Yahi sauda dikhata hai ROC curve.",
+   "hop": "ROC curve",
+   "add": [
+    {
+     "text": "ROC curve: har had ka sauda",
+     "color": "green",
+     "at": "Yahi sauda"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Had neeche",
+    "where": [
+     640,
+     370
+    ],
+    "size": 95
+   }
+  },
+  {
+   "say": "दो नाप याद रखो. टी पी आर, यानी बीमारों में से कितने पकड़े. एफ पी आर, यानी ठीक लोगों में से कितनों पर झूठा अलार्म.",
+   "caption": "Do naap yaad rakho. TPR, yaani beemaron mein se kitne pakde. FPR, yaani theek logon mein se kitnon par jhootha alarm.",
+   "clear": true,
+   "add": [
+    {
+     "text": "TPR = pakde beemar / saare beemar",
+     "color": "green",
+     "at": "TPR"
+    },
+    {
+     "text": "FPR = jhoothe alarm / saare theek",
+     "color": "pink",
+     "at": "FPR"
+    }
+   ]
+  },
+  {
+   "say": "ये दस लोग हैं. बी मतलब बीमार, टी मतलब ठीक. स्कोर बड़े से छोटा लगा है. हद अभी सबसे ऊपर है, तो कोई बीमार नहीं बोला गया.",
+   "caption": "Yeh 10 log hain. B matlab beemar, t matlab theek. Score bade se chhota laga hai. Had abhi sabse upar hai, toh koi beemar nahi bola gaya.",
+   "chapter": "Curve kaise banta hai",
+   "clear": true,
+   "film": "roc-auc/curve-bane#0"
+  },
+  {
+   "say": "अब हद दो कदम नीचे लाओ. दोनों सच में बीमार निकले! हर बीमार पर कर्व एक कदम ऊपर जाता है.",
+   "caption": "Ab had do kadam neeche lao. Dono sach mein beemar nikle! Har beemar par curve ek kadam upar jaata hai.",
+   "look": true,
+   "film": "roc-auc/curve-bane#1",
+   "film_at": "Dono sach"
+  },
+  {
+   "say": "अगला इंसान तो ठीक था. ओहो, झूठा अलार्म! ठीक इंसान पर कर्व दाईं तरफ़ जाता है.",
+   "caption": "Agla insaan toh theek tha. Oho, jhootha alarm! Theek insaan par curve daayi taraf jaata hai.",
+   "mood": "surprised",
+   "film": "roc-auc/curve-bane#2",
+   "film_at": "Oho"
+  },
+  {
+   "say": "ऐसे ही नीचे चलते जाओ. यहाँ तक पाँचों बीमार पकड़े गए. पर कीमत देखो, तीन झूठे अलार्म भी बजे.",
+   "caption": "Aise hi neeche chalte jao. Yahan tak paanchon beemar pakde gaye. Par keemat dekho, 3 jhoothe alarm bhi baje.",
+   "film": "roc-auc/curve-bane#4",
+   "film_at": "Yahan tak",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "आखिर में सबको बीमार बोल दिया, और कर्व कोने तक पहुँच गया. ये टूटी हुई तिरछी लाइन, सिक्का उछालने वाला मॉडल है.",
+   "caption": "Aakhir mein sabko beemar bol diya, aur curve kone tak pahunch gaya. Yeh tooti hui tirchhi line, sikka uchhalne wala model hai.",
+   "film": "roc-auc/curve-bane#6",
+   "film_at": "aur curve"
+  },
+  {
+   "say": "कर्व जितना इस लाइन के ऊपर, मॉडल उतना अच्छा. पर इसे एक नंबर में कैसे बताएँ? कर्व के नीचे की जगह नापो. यही है ए यू सी!",
+   "caption": "Curve jitna is line ke upar, model utna achha. Par ise ek number mein kaise batayein? Curve ke neeche ki jagah naapo. Yahi hai AUC!",
+   "chapter": "AUC ka asli matlab",
+   "clear": true,
+   "hop": "Yahi hai",
+   "add": [
+    {
+     "text": "Curve jitna upar, utna achha",
+     "color": "white",
+     "at": "Curve jitna"
+    },
+    {
+     "text": "AUC = curve ke neeche ki jagah",
+     "color": "green",
+     "at": "Curve ke neeche"
+    }
+   ]
+  },
+  {
+   "say": "चलो, उसी कर्व की जगह नापते हैं. हर दाएँ कदम के नीचे एक पट्टी बनी. पाँच पट्टियाँ हैं, इनको जोड़ना है.",
+   "caption": "Chalo, usi curve ki jagah naapte hain. Har daayein kadam ke neeche ek patti bani. 5 pattiyan hain, inko jodna hai.",
+   "clear": true,
+   "film": "roc-auc/area-jode#1",
+   "film_at": "Har daayein"
+  },
+  {
+   "say": "पाँचों पट्टियाँ जोड़ी तो आया... ज़ीरो पॉइंट सात छह. ये है हमारे मॉडल का ए यू सी.",
+   "caption": "Paanchon pattiyan jodi toh aaya... 0.76. Yeh hai hamare model ka AUC.",
+   "clear": true,
+   "good": true,
+   "add": [
+    {
+     "text": "0.08 + 0.12 + 0.16 + 0.2 + 0.2",
+     "color": "white"
+    },
+    {
+     "text": "= 0.76",
+     "color": "green",
+     "at": "0.76"
+    }
+   ]
+  },
+  {
+   "say": "पर इसका असली मतलब और मज़ेदार है! इस डिब्बे में पच्चीस खाने हैं. हर खाना एक जोड़ी है, एक बीमार और एक ठीक इंसान.",
+   "caption": "Par iska asli matlab aur mazedaar hai! Is dabbe mein 25 khaane hain. Har khaana ek jodi hai, ek beemar aur ek theek insaan.",
+   "clear": true,
+   "film": "roc-auc/area-jode#2",
+   "film_at": "Is dabbe"
+  },
+  {
+   "say": "बीमार का स्कोर बड़ा है, तो जोड़ी जीती. ठीक वाला आगे निकल गया, तो जोड़ी हारी.",
+   "caption": "Beemar ka score bada hai, toh jodi jeeti. Theek wala aage nikal gaya, toh jodi haari.",
+   "look": true,
+   "film": "roc-auc/area-jode#3"
+  },
+  {
+   "say": "गिनो तो पच्चीस में से उन्नीस जोड़ियाँ जीतीं. और सब की सब कर्व के नीचे हैं!",
+   "caption": "Gino toh 25 mein se 19 jodiyan jeetin. Aur sab ki sab curve ke neeche hain!",
+   "mood": "surprised",
+   "film": "roc-auc/area-jode#4"
+  },
+  {
+   "say": "उन्नीस बटा पच्चीस... फिर वही ज़ीरो पॉइंट सात छह! यानी छिहत्तर परसेंट बार, मॉडल बीमार को ठीक इंसान से ऊपर रखता है.",
+   "caption": "19 bata 25... phir wahi 0.76! Yaani 76% baar, model beemar ko theek insaan se upar rakhta hai.",
+   "clear": true,
+   "add": [
+    {
+     "text": "19 / 25 = 0.76",
+     "color": "green",
+     "at": "phir wahi"
+    },
+    {
+     "text": "76% jodiyon mein beemar aage",
+     "color": "yellow",
+     "at": "Yaani"
+    }
+   ],
+   "doodle": {
+    "kind": "stars",
+    "at": "model beemar",
+    "where": [
+     1040,
+     320
+    ],
+    "size": 85
+   },
+   "mood": "homeHappy"
+  },
+  {
+   "say": "ए यू सी आधा आए, तो मॉडल बस सिक्का उछाल रहा है. पूरा एक आए, तो हर बीमार हर ठीक इंसान से ऊपर है.",
+   "caption": "AUC aadha aaye, toh model bas sikka uchhal raha hai. Poora 1 aaye, toh har beemar har theek insaan se upar hai.",
+   "clear": true,
+   "add": [
+    {
+     "text": "AUC 0.5: sikka uchhalna",
+     "color": "pink",
+     "at": "AUC aadha"
+    },
+    {
+     "text": "AUC 1: sab sahi kram mein",
+     "color": "green",
+     "at": "Poora 1"
+    }
+   ],
+   "doodle": {
+    "kind": "coin",
+    "at": "sikka",
+    "where": [
+     1060,
+     300
+    ],
+    "size": 80
+   }
+  },
+  {
+   "say": "अब तुम्हारी बारी! चार जोड़ियाँ हैं. तीन में बीमार का स्कोर बड़ा है, एक में छोटा. ए यू सी कितना होगा?",
+   "caption": "Ab tumhari baari! 4 jodiyan hain. 3 mein beemar ka score bada hai, 1 mein chhota. AUC kitna hoga?",
+   "chapter": "Tumhari baari",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 1.5,
+   "add": [
+    {
+     "text": "4 jodi, 3 jeeti",
+     "color": "yellow",
+     "at": "3 mein"
+    },
+    {
+     "text": "AUC =",
+     "color": "white",
+     "at": "AUC kitna"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "AUC kitna",
+    "where": "right"
+   }
+  },
+  {
+   "say": "तीन बटा चार... ज़ीरो पॉइंट सात पाँच! शाबाश, एकदम सही!",
+   "caption": "3 bata 4... 0.75! Shabaash, ekdum sahi!",
+   "extend": [
+    {
+     "line": 1,
+     "text": "3 / 4 = 0.75",
+     "color": "green",
+     "at": "0.75",
+     "arrow": false
+    }
+   ]
+  },
+  {
+   "say": "अब सावधान! दस हज़ार लोग, सिर्फ़ सौ बीमार. ए यू सी आया ज़ीरो पॉइंट नौ तीन, वाह! पर सौ अलार्म में से बस पाँच सही!",
+   "caption": "Ab saavdhaan! 10000 log, sirf 100 beemar. AUC aaya 0.93, waah! Par 100 alarm mein se bas 5 sahi!",
+   "chapter": "Kahan galti hoti hai",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "10000 log, 100 beemar",
+     "color": "white",
+     "at": "10000"
+    },
+    {
+     "text": "AUC 0.93",
+     "color": "green",
+     "at": "AUC aaya"
+    },
+    {
+     "text": "100 alarm, sirf 5 sahi",
+     "color": "pink",
+     "at": "Par 100"
+    }
+   ]
+  },
+  {
+   "say": "इसलिए बीमार बहुत कम हों, तो प्रिसिज़न और रिकॉल वाला कर्व भी देखो. और याद रखो, हद कहाँ रखनी है, ये ए यू सी नहीं बताता.",
+   "caption": "Isliye beemar bahut kam hon, toh precision aur recall wala curve bhi dekho. Aur yaad rakho, had kahan rakhni hai, yeh AUC nahi batata.",
+   "add": [
+    {
+     "text": "Precision-recall bhi dekho",
+     "color": "yellow",
+     "at": "toh precision"
+    }
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "दो मॉडल की तुलना करनी हो, तो ए यू सी बढ़िया है. हद पहले से तय हो, तो उसी हद का प्रिसिज़न और रिकॉल देखो.",
+   "caption": "Do model ki tulna karni ho, toh AUC badhiya hai. Had pehle se tay ho, toh usi had ka precision aur recall dekho.",
+   "clear": true,
+   "add": [
+    {
+     "text": "2 model ki tulna: AUC",
+     "color": "green",
+     "at": "toh AUC"
+    },
+    {
+     "text": "Had tay hai: precision, recall",
+     "color": "blue",
+     "at": "toh usi"
+    }
+   ]
+  },
+  {
+   "say": "अब प्रैक्टिस! वीडियो रोको, और तीनों के जवाब सोचो.",
+   "caption": "Ab practice! Video roko, aur teeno ke jawab socho.",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "10 jodi, 8 jeeti. AUC =",
+     "color": "yellow"
+    },
+    {
+     "text": "Theek insaan: upar ya daayein?",
+     "color": "yellow"
+    },
+    {
+     "text": "Sikka uchhalne wala AUC =",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "teeno",
+    "where": [
+     480,
+     400
+    ],
+    "size": 75
+   }
+  },
+  {
+   "say": "पहला, ज़ीरो पॉइंट आठ. दूसरा, दाईं तरफ़. तीसरा, ज़ीरो पॉइंट पाँच. कितने सही हुए?",
+   "caption": "Pehla, 0.8. Doosra, daayi taraf. Teesra, 0.5. Kitne sahi hue?",
+   "clear": true,
+   "add": [
+    {
+     "text": "8 / 10 = 0.8",
+     "color": "green",
+     "at": "0.8"
+    },
+    {
+     "text": "Theek insaan: daayein",
+     "color": "green",
+     "at": "daayi"
+    },
+    {
+     "text": "Sikka: 0.5",
+     "color": "green",
+     "at": "0.5"
+    }
+   ],
+   "doodle": {
+    "kind": "tick",
+    "at": "Kitne",
+    "where": [
+     1040,
+     300
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "वाह भई! अब एक मुश्किल सवाल. जब फ्रॉड सौ में बस दो हों, तब क्या करें? वो अगले वीडियो में.",
+   "caption": "Waah bhai! Ab ek mushkil sawaal. Jab fraud 100 mein bas 2 hon, tab kya karein? Woh agle video mein.",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: jab ek group bahut kam ho",
+     "color": "yellow",
+     "at": "Jab fraud"
+    }
+   ],
+   "doodle": {
+    "kind": "star",
+    "at": "Woh agle",
+    "where": [
+     1000,
+     300
+    ],
+    "size": 80
+   }
+  },
+  {
+   "say": "तब तक... बाय बाय!",
+   "caption": "Tab tak... bye bye!",
+   "clear": true,
+   "hop": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   }
+  }
+ ],
+ "youtube": {
+  "search": "roc auc curve in hindi",
+  "title": "ROC AUC Curve in Hindi: 10 logon se curve banao, AUC haath se nikalo | Machine Learning",
+  "description": "ROC AUC curve in Hindi (आर ओ सी कर्व और ए यू सी): 10 logon ke score se curve kaise banta hai, AUC do tarah se kaise nikalta hai, aur AUC kya nahi batata.\n\n#MachineLearning #ROCAUC #MLinHindi",
+  "tags": [
+   "roc auc curve in hindi",
+   "roc curve",
+   "auc roc curve",
+   "auc in machine learning",
+   "tpr fpr",
+   "machine learning in hindi"
+  ]
+ }
+}

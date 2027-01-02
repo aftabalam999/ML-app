@@ -1,0 +1,365 @@
+{
+ "title": "DBSCAN: bheed dekho",
+ "subtitle": "Unsupervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! मेले में भीड़ कहाँ है, ये कैसे पता चलता है? जहाँ लोग पास पास खड़े हों, वहीं भीड़!",
+   "caption": "Namaste dosto! Mele mein bheed kahan hai, yeh kaise pata chalta hai? Jahan log paas-paas khade hon, wahin bheed!",
+   "chapter": "Bheed hi group hai",
+   "add": [
+    {
+     "text": "Bheed kahan hai?",
+     "color": "yellow",
+     "at": "Mele"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "yeh kaise",
+    "where": "right"
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "डीबी स्कैन भी यही देखता है. जहाँ पॉइंट घने हैं, वहाँ ग्रुप. और जो अकेला है, वो किसी ग्रुप में नहीं!",
+   "caption": "DBSCAN bhi yahi dekhta hai. Jahan points ghane hain, wahan group. Aur jo akela hai, woh kisi group mein nahi!",
+   "add": [
+    {
+     "text": "DBSCAN: ghani bheed = group",
+     "color": "green",
+     "at": "Jahan"
+    },
+    {
+     "text": "akela point = noise",
+     "color": "pink",
+     "at": "Aur jo"
+    }
+   ]
+  },
+  {
+   "say": "ये देखो, चाँद जैसे दो झुंड, और तीन अकेले पॉइंट. तुम तो आँख से तुरंत पहचान लोगे.",
+   "caption": "Yeh dekho, chaand jaise 2 jhund, aur 3 akele points. Tum toh aankh se turant pehchaan loge.",
+   "clear": true,
+   "film": "dbscan/do-chaand#0",
+   "add": [
+    {
+     "text": "Kaun alag karega?",
+     "color": "yellow",
+     "at": "pehchaan"
+    }
+   ]
+  },
+  {
+   "say": "पर के मीन्स ने क्या किया? दोनों चाँद बीच से काट दिए! क्योंकि वो बस इतना देखता है, कि कौन सा सेंटर पास है.",
+   "caption": "Par K-Means ne kya kiya? Dono chaand beech se kaat diye! Kyunki woh bas itna dekhta hai, ki kaunsa centre paas hai.",
+   "film": "dbscan/do-chaand#1",
+   "film_at": "Dono",
+   "extend": [
+    {
+     "line": 0,
+     "text": "K-Means: galat",
+     "color": "pink",
+     "at": "Dono"
+    }
+   ],
+   "mood": "confused"
+  },
+  {
+   "say": "अब डीबी स्कैन की बारी. वो किसी एक पॉइंट से शुरू करता है, और घेरे के अंदर वाले पड़ोसियों को जोड़ लेता है.",
+   "caption": "Ab DBSCAN ki baari. Woh kisi ek point se shuru karta hai, aur ghere ke andar wale padosiyon ko jod leta hai.",
+   "clear": true,
+   "film": "dbscan/do-chaand#2",
+   "film_at": "Woh kisi",
+   "add": [
+    {
+     "text": "DBSCAN: padosi jodo",
+     "color": "yellow"
+    }
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "फिर पड़ोसियों के पड़ोसी, और उनके भी पड़ोसी! ग्रुप भीड़ के साथ साथ मुड़ता जाता है.",
+   "caption": "Phir padosiyon ke padosi, aur unke bhi padosi! Group bheed ke saath-saath mudta jaata hai.",
+   "film": "dbscan/do-chaand#3",
+   "look": true
+  },
+  {
+   "say": "खाली जगह आई, तो ज़ंजीर रुक गई. दो चाँद, दो ग्रुप! और के तो हमने बताया भी नहीं था.",
+   "caption": "Khaali jagah aayi, toh zanjeer ruk gayi. 2 chaand, 2 group! Aur K toh humne bataya bhi nahi tha.",
+   "film": "dbscan/do-chaand#4",
+   "doodle": {
+    "kind": "tick",
+    "at": "2 chaand",
+    "where": [
+     1090,
+     190
+    ],
+    "size": 75
+   },
+   "mood": "proud"
+  },
+  {
+   "say": "बस दो सेटिंग देनी पड़ती हैं. एप्स, यानी हाथ की लंबाई. और मिन सैंपल्स, यानी कितने पॉइंट हों तो भीड़ मानें.",
+   "caption": "Bas 2 setting deni padti hain. Eps, yaani haath ki lambai. Aur min samples, yaani kitne points hon toh bheed maanein.",
+   "clear": true,
+   "chapter": "Core, border, noise",
+   "add": [
+    {
+     "text": "eps = haath ki lambai",
+     "color": "blue",
+     "at": "Eps"
+    },
+    {
+     "text": "min_samples = kitne ki bheed",
+     "color": "orange",
+     "at": "min samples"
+    }
+   ]
+  },
+  {
+   "say": "चलो, हाथ से करते हैं. एक सड़क पर आठ दुकानें हैं. घेरा एक किलोमीटर का, और भीड़ मतलब कम से कम तीन.",
+   "caption": "Chalo, haath se karte hain. Ek sadak par 8 dukaanein hain. Ghera 1 kilometre ka, aur bheed matlab kam se kam 3.",
+   "clear": true,
+   "film": "dbscan/sadak#0"
+  },
+  {
+   "say": "दुकान एक के घेरे में सिर्फ़ दो हैं, खुद को गिनकर. तीन से कम... तो ये कोर नहीं है.",
+   "caption": "Dukaan 1 ke ghere mein sirf 2 hain, khud ko ginkar. 3 se kam... toh yeh core nahi hai.",
+   "film": "dbscan/sadak#1"
+  },
+  {
+   "say": "दुकान दो के घेरे में पूरे तीन हैं! ये कोर पॉइंट है. ग्रुप ए शुरू, और एक नंबर वाली भी अंदर आ गई.",
+   "caption": "Dukaan 2 ke ghere mein poore 3 hain! Yeh core point hai. Group A shuru, aur 1 number wali bhi andar aa gayi.",
+   "film": "dbscan/sadak#2",
+   "look": true
+  },
+  {
+   "say": "तीन नंबर भी कोर है. तो ज़ंजीर आगे बढ़ी, और चार नंबर भी जुड़ गई.",
+   "caption": "3 number bhi core hai. Toh zanjeer aage badhi, aur 4 number bhi jud gayi.",
+   "film": "dbscan/sadak#3"
+  },
+  {
+   "say": "पर चार के घेरे में सिर्फ़ दो हैं. ये बॉर्डर पॉइंट है. ग्रुप में तो है, पर ग्रुप को आगे नहीं बढ़ाता.",
+   "caption": "Par 4 ke ghere mein sirf 2 hain. Yeh border point hai. Group mein toh hai, par group ko aage nahi badhata.",
+   "film": "dbscan/sadak#4"
+  },
+  {
+   "say": "दुकान नौ भी कोर निकली. आठ और दस उसके बॉर्डर बन गए. नई भीड़, नया ग्रुप बी!",
+   "caption": "Dukaan 9 bhi core nikli. 8 aur 10 uske border ban gaye. Nayi bheed, naya group B!",
+   "film": "dbscan/sadak#5"
+  },
+  {
+   "say": "और दुकान बीस? बेचारी बिलकुल अकेली है! ना कोर, ना किसी कोर के पास. इसे कहते हैं... नॉइज़.",
+   "caption": "Aur dukaan 20? Bechari bilkul akeli hai! Na core, na kisi core ke paas. Ise kehte hain... noise.",
+   "film": "dbscan/sadak#6",
+   "film_at": "Bechari",
+   "mood": "surprised"
+  },
+  {
+   "say": "अब तुम्हारी बारी! एप्स को एक से बढ़ाकर चार कर दो. सड़क वही, दुकानें वही. अब कितने ग्रुप बनेंगे?",
+   "caption": "Ab tumhari baari! Eps ko 1 se badhakar 4 kar do. Sadak wahi, dukaanein wahi. Ab kitne group banenge?",
+   "chapter": "Tumhari baari",
+   "film": "dbscan/sadak#6",
+   "film_hide": [
+    "s",
+    "e",
+    "h"
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Ab kitne",
+    "where": [
+     640,
+     480
+    ],
+    "size": 50
+   },
+   "pause": 1.5,
+   "mood": "homeEager"
+  },
+  {
+   "say": "चार और आठ अब पड़ोसी बन गए! तो दोनों ग्रुप जुड़कर... एक ही रह गया. सही सोचा तो, शाबाश!",
+   "caption": "4 aur 8 ab padosi ban gaye! Toh dono group judkar... ek hi reh gaya. Sahi socha toh, Shabaash!",
+   "film": "dbscan/sadak#7",
+   "film_at": "Toh dono"
+  },
+  {
+   "say": "देखा? एप्स से पूरा जवाब बदल जाता है. बहुत छोटा रखा, तो किसी के पास भीड़ नहीं. सब नॉइज़!",
+   "caption": "Dekha? Eps se poora jawab badal jaata hai. Bahut chhota rakha, toh kisi ke paas bheed nahi. Sab noise!",
+   "clear": true,
+   "chapter": "Sahi eps chunna",
+   "film": "dbscan/eps#0",
+   "film_at": "Bahut chhota",
+   "add": [
+    {
+     "text": "eps bahut chhota: sab noise",
+     "color": "pink",
+     "at": "Bahut chhota"
+    }
+   ]
+  },
+  {
+   "say": "बहुत बड़ा रखा, तो सब जुड़कर एक ही ग्रुप. अकेले वाले भी अंदर आ गए!",
+   "caption": "Bahut bada rakha, toh sab judkar ek hi group. Akele wale bhi andar aa gaye!",
+   "clear": true,
+   "film": "dbscan/eps#4",
+   "add": [
+    {
+     "text": "eps bahut bada: sab ek group",
+     "color": "pink"
+    }
+   ]
+  },
+  {
+   "say": "और बीच में, सही एप्स पर, दोनों चाँद पूरे. सिर्फ़ तीन अकेले पॉइंट बाहर. यही चाहिए था!",
+   "caption": "Aur beech mein, sahi eps par, dono chaand poore. Sirf 3 akele points bahar. Yahi chahiye tha!",
+   "clear": true,
+   "film": "dbscan/eps#2",
+   "add": [
+    {
+     "text": "Sahi eps: 2 group, 3 noise",
+     "color": "green"
+    }
+   ],
+   "hop": "Yahi"
+  },
+  {
+   "say": "रुको! ये मत सोचना, कि डीबी स्कैन में कुछ देना ही नहीं पड़ता. के नहीं, पर दोनों सेटिंग देनी हैं. और पहले डेटा को स्केल करो!",
+   "caption": "Ruko! Yeh mat sochna, ki DBSCAN mein kuch dena hi nahi padta. K nahi, par dono setting deni hain. Aur pehle data ko scale karo!",
+   "clear": true,
+   "add": [
+    {
+     "text": "K nahi, par 2 setting chahiye",
+     "color": "pink",
+     "at": "K nahi"
+    },
+    {
+     "text": "Pehle data scale karo",
+     "color": "green",
+     "at": "Aur pehle"
+    }
+   ],
+   "mood": "surprised"
+  },
+  {
+   "say": "एक और दिक्कत. शहर में दुकानें पचास मीटर पर हैं, और गाँव में दो किलोमीटर पर. तो एक ही एप्स दोनों के लिए सही नहीं बैठेगा.",
+   "caption": "Ek aur dikkat. Sheher mein dukaanein 50 metre par hain, aur gaon mein 2 kilometre par. Toh ek hi eps dono ke liye sahi nahi baithega.",
+   "add": [
+    {
+     "text": "Alag ghanapan: mushkil",
+     "color": "orange",
+     "at": "Toh ek"
+    }
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "थोड़ी प्रैक्टिस हो जाए! भीड़ के लिए चार पॉइंट चाहिए. वीडियो रोको, और सोचो.",
+   "caption": "Thodi practice ho jaaye! Bheed ke liye 4 points chahiye. Video roko, aur socho.",
+   "clear": true,
+   "chapter": "Practice",
+   "add": [
+    {
+     "text": "Ghere mein 5 points: core?",
+     "color": "yellow"
+    },
+    {
+     "text": "Na core, na core ke paas?",
+     "color": "yellow"
+    },
+    {
+     "text": "Chaand jaise jhund:",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "clock",
+    "at": "Video",
+    "where": [
+     1085,
+     190
+    ],
+    "size": 65
+   },
+   "pause": 2,
+   "mood": "homeEager"
+  },
+  {
+   "say": "पाँच हैं, चार से ज़्यादा. तो हाँ, कोर है. जो किसी के पास नहीं, वो नॉइज़. और चाँद जैसे झुंड पर... डीबी स्कैन!",
+   "caption": "5 hain, 4 se zyada. Toh haan, core hai. Jo kisi ke paas nahi, woh noise. Aur chaand jaise jhund par... DBSCAN!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "haan",
+     "color": "green",
+     "arrow": false,
+     "at": "haan"
+    },
+    {
+     "line": 1,
+     "text": "noise",
+     "color": "green",
+     "arrow": false,
+     "at": "woh noise"
+    },
+    {
+     "line": 2,
+     "text": "DBSCAN",
+     "color": "green",
+     "arrow": false,
+     "at": "DBSCAN"
+    }
+   ]
+  },
+  {
+   "say": "मज़ा आया ना? अगले वीडियो में पीसीए. बहुत सारे कॉलम को, कम कैसे करें!",
+   "caption": "Maza aaya na? Agle video mein PCA. Bahut saare column ko, kam kaise karein!",
+   "clear": true,
+   "add": [
+    {
+     "text": "Agla: PCA",
+     "color": "yellow",
+     "at": "Agle"
+    }
+   ],
+   "doodle": {
+    "kind": "stars",
+    "at": "Maza",
+    "where": [
+     640,
+     370
+    ],
+    "size": 90
+   }
+  },
+  {
+   "say": "तब तक, भीड़ में पड़ोसी गिनते रहो... बाय बाय!",
+   "caption": "Tab tak, bheed mein padosi ginte raho... bye bye!",
+   "clear": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "dbscan clustering in hindi",
+  "title": "DBSCAN Clustering in Hindi: bheed dekho, group banao | Core, Border, Noise",
+  "description": "DBSCAN clustering in Hindi (डीबीस्कैन): eps aur min_samples kya hain, core, border aur noise points, 8 dukaanon ke saath haath se, aur sahi eps kaise chunein.\n\n#MachineLearning #DBSCAN #MLinHindi",
+  "tags": [
+   "dbscan clustering in hindi",
+   "dbscan clustering",
+   "dbscan algorithm",
+   "dbscan in machine learning",
+   "core point border point noise",
+   "dbscan vs k means",
+   "machine learning in hindi"
+  ]
+ }
+}

@@ -1,0 +1,430 @@
+{
+ "title": "Train aur test: model ka imtihaan",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "20 * 25 / 100",
+   "answer": "5"
+  },
+  {
+   "calc": "20 - 5",
+   "answer": "15"
+  },
+  {
+   "calc": "100 * 20 / 100",
+   "answer": "20"
+  },
+  {
+   "calc": "100 - 20",
+   "answer": "80"
+  },
+  {
+   "calc": "40 * 25 / 100",
+   "answer": "10"
+  },
+  {
+   "calc": "20 * 10 / 100",
+   "answer": "2"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! सोचो, एग्ज़ाम का पेपर पहले ही लीक हो जाए, और तुम्हारे सौ में सौ आ जाएँ. तो क्या सच में सब आता है?",
+   "caption": "Namaste dosto! Socho, exam ka paper pehle hi leak ho jaaye, aur tumhare 100 mein 100 aa jaayein. Toh kya sach mein sab aata hai?",
+   "chapter": "Leak paper",
+   "add": [
+    {
+     "text": "100 / 100",
+     "color": "yellow",
+     "at": "100 mein"
+    },
+    {
+     "text": "par paper leak tha!",
+     "color": "pink",
+     "at": "Toh kya"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Toh kya",
+    "where": "right"
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "नहीं ना! मॉडल के साथ भी यही है. जिस डेटा से सीखा, उसी पर जाँचो, तो वो रटा हुआ सुना देगा.",
+   "caption": "Nahi na! Model ke saath bhi yahi hai. Jis data se seekha, usi par jaancho, toh woh rata hua suna dega.",
+   "add": [
+    {
+     "text": "Wahi data = leak paper",
+     "color": "white",
+     "at": "Jis data"
+    }
+   ]
+  },
+  {
+   "say": "यकीन नहीं? हमने ऐसा डेटा बनाया, जिसमें सीखने को कुछ था ही नहीं. फिर भी ट्रेन स्कोर आया... एकदम पूरा!",
+   "caption": "Yakeen nahi? Humne aisa data banaya, jismein seekhne ko kuch tha hi nahi. Phir bhi train score aaya... ekdum poora!",
+   "clear": true,
+   "add": [
+    {
+     "text": "Random data, K = 1 wala KNN",
+     "color": "yellow",
+     "at": "Humne"
+    },
+    {
+     "text": "Train score: 1.00",
+     "color": "green",
+     "at": "ekdum poora"
+    }
+   ],
+   "mood": "surprised"
+  },
+  {
+   "say": "और नए डेटा पर? बस ज़ीरो पॉइंट पाँच तीन. इतना तो सिक्का उछालकर भी आ जाता! मॉडल ने सिर्फ़ रटा था.",
+   "caption": "Aur naye data par? Bas 0.53. Itna toh sikka uchhaalkar bhi aa jaata! Model ne sirf rata tha.",
+   "add": [
+    {
+     "text": "Test score: 0.53",
+     "color": "pink",
+     "at": "0.53"
+    }
+   ],
+   "doodle": {
+    "kind": "coin",
+    "at": "Itna toh",
+    "where": [
+     1090,
+     250
+    ],
+    "size": 75
+   }
+  },
+  {
+   "say": "इसलिए डेटा के दो हिस्से करो. ट्रेन, जिससे मॉडल सीखे. और टेस्ट, जो उससे छुपाकर रखो, इम्तिहान के लिए.",
+   "caption": "Isliye data ke 2 hisse karo. Train, jisse model seekhe. Aur test, jo usse chhupakar rakho, imtihaan ke liye.",
+   "clear": true,
+   "chapter": "Phento aur baanto",
+   "add": [
+    {
+     "text": "Train: yahan se seekho",
+     "color": "blue",
+     "at": "Train"
+    },
+    {
+     "text": "Test: chhupa kar, imtihaan ke liye",
+     "color": "orange",
+     "at": "Aur test"
+    }
+   ]
+  },
+  {
+   "say": "ये बीस घर हैं, छोटे से बड़े, लाइन में खड़े. जितना ऊँचा बार, उतना बड़ा घर.",
+   "caption": "Yeh 20 ghar hain, chhote se bade, line mein khade. Jitna ooncha bar, utna bada ghar.",
+   "clear": true,
+   "film": "train-test-split/phento-baanto#0",
+   "film_at": "Yeh 20"
+  },
+  {
+   "say": "अगर सीधे आखिरी पाँच काट दो, तो टेस्ट में सिर्फ़ बड़े घर आएँगे! ऐसे घर मॉडल ने देखे ही नहीं.",
+   "caption": "Agar seedhe aakhri 5 kaat do, toh test mein sirf bade ghar aayenge! Aise ghar model ne dekhe hi nahi.",
+   "film": "train-test-split/phento-baanto#1",
+   "film_at": "aakhri 5",
+   "film_hide": [
+    "no"
+   ],
+   "mood": "confused"
+  },
+  {
+   "say": "तो पहले फेंटो, जैसे ताश के पत्ते! अब छोटे बड़े सब मिल गए.",
+   "caption": "Toh pehle phento, jaise taash ke patte! Ab chhote bade sab mil gaye.",
+   "film": "train-test-split/phento-baanto#2",
+   "film_at": "jaise taash",
+   "look": true
+  },
+  {
+   "say": "अब काटो. पंद्रह घर ट्रेन में, और पाँच टेस्ट में. टेस्ट वाले छुपा दो!",
+   "caption": "Ab kaato. 15 ghar train mein, aur 5 test mein. Test wale chhupa do!",
+   "film": "train-test-split/phento-baanto#3",
+   "film_at": "15 ghar"
+  },
+  {
+   "say": "मॉडल सिर्फ़ ट्रेन के पंद्रह घरों से सीखता है. टेस्ट को वो देखता भी नहीं.",
+   "caption": "Model sirf train ke 15 gharon se seekhta hai. Test ko woh dekhta bhi nahi.",
+   "film": "train-test-split/phento-baanto#4",
+   "film_at": "Model sirf"
+  },
+  {
+   "say": "अब इम्तिहान! टेस्ट के घर दो, बिना कीमत बताए. फिर अंदाज़े असली कीमत से मिलाओ. आर स्क्वेयर आया... ज़ीरो पॉइंट नौ आठ!",
+   "caption": "Ab imtihaan! Test ke ghar do, bina keemat bataye. Phir andaze asli keemat se milao. R2 aaya... 0.98!",
+   "film": "train-test-split/phento-baanto#5",
+   "film_at": "R2 aaya",
+   "hop": "R2 aaya"
+  },
+  {
+   "say": "कितना बाँटें? अक्सर सत्तर से अस्सी परसेंट ट्रेन में, बाकी टेस्ट में. हमने पच्चीस परसेंट टेस्ट रखा, यानी पाँच घर.",
+   "caption": "Kitna baantein? Aksar 70 se 80% train mein, baaki test mein. Humne 25% test rakha, yaani 5 ghar.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Train: 70 se 80%",
+     "color": "blue",
+     "at": "Aksar"
+    },
+    {
+     "text": "Test: 20 se 30%",
+     "color": "orange",
+     "at": "baaki test"
+    },
+    {
+     "text": "20 × 25 / 100 = 5 test",
+     "color": "white",
+     "at": "Humne"
+    },
+    {
+     "text": "20 − 5 = 15 train",
+     "color": "white",
+     "at": "yaani 5"
+    }
+   ]
+  },
+  {
+   "say": "पर एक बँटवारे में किस्मत भी होती है. देखो, बड़े नारंगी डॉट टेस्ट वाले घर हैं. स्कोर बढ़िया है.",
+   "caption": "Par ek batware mein kismat bhi hoti hai. Dekho, bade naarangi dot test wale ghar hain. Score badhiya hai.",
+   "clear": true,
+   "chapter": "Batware ki kismat",
+   "film": "train-test-split/batware-ki-kismat#0",
+   "film_at": "Dekho"
+  },
+  {
+   "say": "मॉडल वही, डेटा वही, बस बँटवारा बदला. स्कोर और ऊपर चला गया!",
+   "caption": "Model wahi, data wahi, bas batwara badla. Score aur upar chala gaya!",
+   "film": "train-test-split/batware-ki-kismat#1",
+   "film_at": "bas batwara"
+  },
+  {
+   "say": "फिर बँटवारा बदला... और स्कोर गिर गया, ज़ीरो पॉइंट आठ दो! इस बार सबसे छोटे घर टेस्ट में चले गए थे.",
+   "caption": "Phir batwara badla... aur score gir gaya, 0.82! Is baar sabse chhote ghar test mein chale gaye the.",
+   "film": "train-test-split/batware-ki-kismat#2",
+   "film_at": "aur score",
+   "mood": "surprised"
+  },
+  {
+   "say": "दस बँटवारे, दस अलग स्कोर! इसलिए छोटे डेटा में, एक स्कोर को आखिरी सच मत मानो.",
+   "caption": "10 batware, 10 alag score! Isliye chhote data mein, ek score ko aakhri sach mat maano.",
+   "film": "train-test-split/batware-ki-kismat#3",
+   "film_at": "10 batware"
+  },
+  {
+   "say": "अब तुम्हारी बारी! सौ रो हैं, और बीस परसेंट टेस्ट में. तो टेस्ट में कितनी, और ट्रेन में कितनी?",
+   "caption": "Ab tumhari baari! 100 rows hain, aur 20% test mein. Toh test mein kitni, aur train mein kitni?",
+   "clear": true,
+   "chapter": "Tumhari baari",
+   "add": [
+    {
+     "text": "100 rows, 20% test",
+     "color": "white",
+     "at": "100 rows"
+    },
+    {
+     "text": "test = ?  train = ?",
+     "color": "yellow",
+     "at": "Toh test"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Toh test",
+    "where": [
+     1090,
+     250
+    ],
+    "size": 75
+   },
+   "mood": "homeEager",
+   "pause": 1.5
+  },
+  {
+   "say": "सौ का बीस परसेंट, बीस. ये टेस्ट. बाकी बची अस्सी, ये ट्रेन. शाबाश!",
+   "caption": "100 ka 20%, 20. Yeh test. Baaki bachi 80, yeh train. Shabaash!",
+   "add": [
+    {
+     "text": "test: 100 × 20 / 100 = 20",
+     "color": "orange",
+     "at": "100 ka"
+    },
+    {
+     "text": "train: 100 − 20 = 80",
+     "color": "green",
+     "at": "Baaki"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "अब छुपी हुई गलती. पूरे डेटा का एवरेज निकाला, और फिर बाँटा. टेस्ट की खबर ट्रेन तक पहुँच गई! ये भी लीक है.",
+   "caption": "Ab chhupi hui galti. Poore data ka average nikaala, aur phir baanta. Test ki khabar train tak pahunch gayi! Yeh bhi leak hai.",
+   "clear": true,
+   "chapter": "Kahan galti hoti hai",
+   "add": [
+    {
+     "text": "Pehle average, phir baanta",
+     "color": "pink",
+     "at": "Poore data"
+    },
+    {
+     "text": "Yeh bhi leak hai!",
+     "color": "pink",
+     "at": "Yeh bhi"
+    }
+   ],
+   "mood": "surprised"
+  },
+  {
+   "say": "सही क्रम याद रखो. पहले बाँटो. फिर सिर्फ़ ट्रेन से सीखो. और टेस्ट को खोलो, आखिर में, बस एक बार.",
+   "caption": "Sahi kram yaad rakho. Pehle baanto. Phir sirf train se seekho. Aur test ko kholo, aakhir mein, bas 1 baar.",
+   "clear": true,
+   "add": [
+    {
+     "text": "1. Pehle baanto",
+     "color": "green",
+     "at": "Pehle baanto"
+    },
+    {
+     "text": "2. Sirf train se seekho",
+     "color": "green",
+     "at": "Phir sirf"
+    },
+    {
+     "text": "3. Test aakhir mein, 1 baar",
+     "color": "green",
+     "at": "Aur test"
+    }
+   ]
+  },
+  {
+   "say": "और कल की बिक्री बतानी हो, तो फेंटो मत! पुराने दिन ट्रेन में, नए दिन टेस्ट में. वरना मॉडल आने वाला कल देख लेगा.",
+   "caption": "Aur kal ki bikri batani ho, toh phento mat! Purane din train mein, naye din test mein. Warna model aane wala kal dekh lega.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Time wala data: phento mat",
+     "color": "yellow",
+     "at": "toh phento"
+    },
+    {
+     "text": "Purane din train, naye din test",
+     "color": "white",
+     "at": "Purane"
+    }
+   ]
+  },
+  {
+   "say": "प्रैक्टिस टाइम! वीडियो रोको, और तीनों का जवाब दो.",
+   "caption": "Practice time! Video roko, aur teeno ka jawab do.",
+   "clear": true,
+   "chapter": "Practice",
+   "add": [
+    {
+     "text": "40 rows, 25% test. Kitni rows?",
+     "color": "yellow"
+    },
+    {
+     "text": "Train 1.00, test 0.53. Kya hua?",
+     "color": "yellow"
+    },
+    {
+     "text": "Jaanch kis par, train ya test?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "aur teeno",
+    "where": [
+     1090,
+     370
+    ],
+    "size": 45
+   },
+   "mood": "homeEager",
+   "pause": 2
+  },
+  {
+   "say": "चालीस का पच्चीस परसेंट, दस रो. दूसरे में, मॉडल ने रट लिया. और जाँच हमेशा... टेस्ट पर! ज़बरदस्त!",
+   "caption": "40 ka 25%, 10 rows. Doosre mein, model ne rat liya. Aur jaanch hamesha... test par! Zabardast!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "10",
+     "color": "green",
+     "arrow": false,
+     "at": "10 rows"
+    },
+    {
+     "line": 1,
+     "text": "rata",
+     "color": "green",
+     "arrow": false,
+     "at": "rat liya"
+    },
+    {
+     "line": 2,
+     "text": "test",
+     "color": "green",
+     "arrow": false,
+     "at": "test par"
+    }
+   ],
+   "hop": "Zabardast"
+  },
+  {
+   "say": "मॉडल रटता क्यों है, और उसे रोकें कैसे? ये है अगला वीडियो, ओवरफ़िटिंग!",
+   "caption": "Model ratta kyun hai, aur usse rokein kaise? Yeh hai agla video, overfitting!",
+   "clear": true,
+   "add": [
+    {
+     "text": "Agla: overfitting",
+     "color": "yellow",
+     "at": "Yeh hai"
+    }
+   ],
+   "doodle": {
+    "kind": "burst",
+    "at": "Yeh hai",
+    "where": [
+     640,
+     330
+    ],
+    "size": 80
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "तब तक... बाय बाय!",
+   "caption": "Tab tak... bye bye!",
+   "clear": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "train test split in machine learning",
+  "title": "Train Test Split in Machine Learning: model ka asli imtihaan, Hindi mein",
+  "description": "Train test split in machine learning, Hindi mein (ट्रेन टेस्ट स्प्लिट): data ko phent kar kaise baantein, score batware se kyun badalta hai, aur data leak se kaise bachein.\n\n#MachineLearning #MLinHindi #TrainTestSplit",
+  "tags": [
+   "train test split in machine learning",
+   "train test split",
+   "train test split in hindi",
+   "train and test data in hindi",
+   "data leakage in hindi",
+   "machine learning in hindi"
+  ]
+ }
+}

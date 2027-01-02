@@ -1,0 +1,421 @@
+{
+ "title": "Linear regression",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "(1 + 2 + 3) / 3",
+   "answer": "2"
+  },
+  {
+   "calc": "(40 + 50 + 66) / 3",
+   "answer": "52"
+  },
+  {
+   "calc": "12 + 0 + 14",
+   "answer": "26"
+  },
+  {
+   "calc": "26 / 2",
+   "answer": "13"
+  },
+  {
+   "calc": "52 - 13 * 2",
+   "answer": "26"
+  },
+  {
+   "calc": "13 * 3 + 26",
+   "answer": "65"
+  },
+  {
+   "calc": "3.7 * 2",
+   "answer": "7.4"
+  },
+  {
+   "calc": "2 * 5 + 3",
+   "answer": "13"
+  },
+  {
+   "calc": "(0 + 0 + 9) / 3",
+   "answer": "3"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! आशा को अपना घर बेचना है. साइज़ है चौदह सौ स्क्वेयर फ़ुट. बताओ, कितने में बेचे?",
+   "caption": "Namaste dosto! Asha ko apna ghar bechna hai. Size hai 1400 sq ft. Batao, kitne mein beche?",
+   "chapter": "Asha ka ghar",
+   "add": [
+    {
+     "text": "1400 sq ft = kitne lakh?",
+     "color": "yellow",
+     "at": "Size hai"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Batao",
+    "where": "right"
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "पास में दस घर बिक चुके हैं. पर चौदह सौ वाला एक भी नहीं! तो एक सीधी लाइन खींचो, और उस पर जवाब पढ़ लो.",
+   "caption": "Paas mein 10 ghar bik chuke hain. Par 1400 wala ek bhi nahi! Toh ek seedhi line kheencho, aur us par jawab padh lo.",
+   "add": [
+    {
+     "text": "Linear regression =",
+     "color": "green",
+     "at": "Toh ek"
+    },
+    {
+     "text": "seedhi line se number batana",
+     "color": "white",
+     "at": "aur us"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Toh ek",
+    "where": [
+     1090,
+     330
+    ],
+    "size": 55
+   }
+  },
+  {
+   "say": "ये रहे वो दस घर. दाएँ जाओ तो साइज़ बढ़ता है. ऊपर जाओ तो कीमत बढ़ती है.",
+   "caption": "Yeh rahe woh 10 ghar. Daayein jaao toh size badhta hai. Upar jaao toh keemat badhti hai.",
+   "clear": true,
+   "chapter": "Line se jawab padho",
+   "film": "linear-regression/line-padhna#0",
+   "film_at": "Yeh rahe"
+  },
+  {
+   "say": "आशा का घर यहाँ आएगा, चौदह सौ पर. पर देखो, इस जगह कोई डॉट है ही नहीं!",
+   "caption": "Asha ka ghar yahan aayega, 1400 par. Par dekho, is jagah koi dot hai hi nahi!",
+   "film": "linear-regression/line-padhna#1",
+   "film_at": "Asha ka",
+   "mood": "confused"
+  },
+  {
+   "say": "तो मॉडल डॉट्स के बीच से एक सीधी लाइन निकालता है. अब हर साइज़ के लिए एक कीमत है, खाली जगह पर भी!",
+   "caption": "Toh model dots ke beech se ek seedhi line nikaalta hai. Ab har size ke liye ek keemat hai, khaali jagah par bhi!",
+   "film": "linear-regression/line-padhna#2",
+   "film_at": "ek seedhi"
+  },
+  {
+   "say": "चौदह सौ से ऊपर जाओ, लाइन तक. फिर बाएँ मुड़ो... चौवन पॉइंट छह लाख! मिल गया जवाब.",
+   "caption": "1400 se upar jaao, line tak. Phir baayein mudo... 54.6 lakh! Mil gaya jawab.",
+   "film": "linear-regression/line-padhna#3",
+   "film_at": "1400 se",
+   "hop": "Mil gaya"
+  },
+  {
+   "say": "अब सौ स्क्वेयर फ़ुट और बढ़ाओ. कीमत बढ़ी लगभग तीन पॉइंट सात लाख. लाइन की इसी चढ़ाई को स्लोप कहते हैं.",
+   "caption": "Ab 100 sq ft aur badhao. Keemat badhi lagbhag 3.7 lakh. Line ki isi chadhai ko slope kehte hain.",
+   "film": "linear-regression/line-padhna#4",
+   "film_at": "Ab 100",
+   "look": true
+  },
+  {
+   "say": "लाइन का फ़ॉर्मूला छोटा सा है. स्लोप गुना एक्स, प्लस इंटरसेप्ट. एक्स मतलब घर का साइज़.",
+   "caption": "Line ka formula chhota sa hai. Slope × x, plus intercept. x matlab ghar ka size.",
+   "clear": true,
+   "chapter": "Formula aur error",
+   "add": [
+    {
+     "text": "andaza = slope × x + intercept",
+     "color": "yellow",
+     "at": "Slope"
+    },
+    {
+     "text": "x: ghar ka size",
+     "color": "white",
+     "at": "x matlab"
+    }
+   ]
+  },
+  {
+   "say": "स्लोप बताता है, लाइन कितनी चढ़ती है. इंटरसेप्ट बताता है, एक्स ज़ीरो हो तब लाइन कहाँ है.",
+   "caption": "Slope batata hai, line kitni chadhti hai. Intercept batata hai, x zero ho tab line kahan hai.",
+   "add": [
+    {
+     "text": "Slope: line ki chadhai",
+     "color": "blue",
+     "at": "Slope"
+    },
+    {
+     "text": "Intercept: x = 0 par line",
+     "color": "orange",
+     "at": "Intercept"
+    }
+   ]
+  },
+  {
+   "say": "पर डॉट्स के बीच से तो ढेर सारी लाइनें निकलेंगी! सबसे अच्छी कौन सी? तीन स्टूडेंट से समझते हैं.",
+   "caption": "Par dots ke beech se toh dher saari lines niklengi! Sabse achhi kaunsi? 3 student se samajhte hain.",
+   "clear": true,
+   "film": "linear-regression/square-chhote#0",
+   "film_at": "3 student"
+  },
+  {
+   "say": "पहले एक सपाट लाइन. हर डॉट की गलती का स्क्वेयर बनाओ. इन स्क्वेयर का एवरेज है एम एस ई. अभी एक सौ से भी ज़्यादा!",
+   "caption": "Pehle ek sapaat line. Har dot ki galti ka square banao. In square ka average hai MSE. Abhi 100 se bhi zyada!",
+   "film": "linear-regression/square-chhote#1",
+   "film_at": "Pehle ek",
+   "mood": "surprised"
+  },
+  {
+   "say": "अब ये लाइन, दो डॉट्स को छू रही है. पर तीसरे पर गलती छह है. तो एम एस ई आया... बारह.",
+   "caption": "Ab yeh line, 2 dots ko chhoo rahi hai. Par teesre par galti 6 hai. Toh MSE aaya... 12.",
+   "film": "linear-regression/square-chhote#2",
+   "film_at": "Ab yeh"
+  },
+  {
+   "say": "और ये लाइन किसी डॉट को नहीं छूती. फिर भी सारे स्क्वेयर छोटे हैं. एम एस ई सिर्फ़ दो. यही जीती!",
+   "caption": "Aur yeh line kisi dot ko nahi chhooti. Phir bhi saare square chhote hain. MSE sirf 2. Yahi jeeti!",
+   "film": "linear-regression/square-chhote#3",
+   "film_at": "Aur yeh",
+   "hop": "Yahi jeeti"
+  },
+  {
+   "say": "ये लाइन मिली कैसे? चलो हाथ से निकालें. पहले एवरेज. घंटों का एवरेज दो, और नंबर का बावन.",
+   "caption": "Yeh line mili kaise? Chalo haath se nikaalein. Pehle average. Ghanton ka average 2, aur marks ka 52.",
+   "clear": true,
+   "chapter": "Haath se line nikalo",
+   "add": [
+    {
+     "text": "Ghante 1, 2, 3: average 2",
+     "color": "white",
+     "at": "Ghanton"
+    },
+    {
+     "text": "Marks 40, 50, 66: average 52",
+     "color": "white",
+     "at": "aur marks"
+    }
+   ]
+  },
+  {
+   "say": "अब हर स्टूडेंट एवरेज से कितना दूर है, ये देखो. घंटे की दूरी गुना नंबर की दूरी. सब जोड़ो, तो छब्बीस.",
+   "caption": "Ab har student average se kitna door hai, yeh dekho. Ghante ki doori × marks ki doori. Sab jodo, toh 26.",
+   "add": [
+    {
+     "text": "Doori: 12 + 0 + 14 = 26",
+     "color": "blue",
+     "at": "Ghante ki"
+    }
+   ]
+  },
+  {
+   "say": "घंटों की दूरी के स्क्वेयर जोड़ो, तो दो. छब्बीस को दो से भाग दो... स्लोप आया... तेरह!",
+   "caption": "Ghanton ki doori ke square jodo, toh 2. 26 ko 2 se bhaag do... slope aaya... 13!",
+   "add": [
+    {
+     "text": "slope = 26 / 2 = 13",
+     "color": "yellow",
+     "at": "26 ko"
+    }
+   ]
+  },
+  {
+   "say": "अब इंटरसेप्ट. बावन में से तेरह गुना दो घटाओ... छब्बीस. लो, लाइन तैयार!",
+   "caption": "Ab intercept. 52 mein se 13 × 2 ghatao... 26. Lo, line taiyaar!",
+   "add": [
+    {
+     "text": "intercept = 52 − 13 × 2 = 26",
+     "color": "yellow",
+     "at": "52 mein"
+    }
+   ],
+   "good": true,
+   "hop": "Lo, line"
+  },
+  {
+   "say": "अब तुम्हारी बारी! लाइन है, तेरह गुना घंटे, प्लस छब्बीस. तो तीन घंटे पढ़ने पर कितने नंबर?",
+   "caption": "Ab tumhari baari! Line hai, 13 × ghante, plus 26. Toh 3 ghante padhne par kitne marks?",
+   "clear": true,
+   "add": [
+    {
+     "text": "marks = 13 × ghante + 26",
+     "color": "white",
+     "at": "Line hai"
+    },
+    {
+     "text": "3 ghante: kitne marks?",
+     "color": "yellow",
+     "at": "Toh 3"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Toh 3",
+    "where": [
+     1090,
+     250
+    ],
+    "size": 75
+   },
+   "mood": "homeEager",
+   "pause": 1.5
+  },
+  {
+   "say": "तेरह गुना तीन, उनतालीस. उसमें छब्बीस जोड़ो... पैंसठ! असली नंबर छियासठ थे, कितना पास! शाबाश!",
+   "caption": "13 × 3, hua 39. Usmein 26 jodo... 65! Asli marks 66 the, kitna paas! Shabaash!",
+   "add": [
+    {
+     "text": "13 × 3 + 26 = 65",
+     "color": "green",
+     "at": "13 × 3"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "रुको, एक खतरा भी है. किसी ने आखिरी घर की कीमत अस्सी की जगह... सिर्फ़ आठ लिख दी!",
+   "caption": "Ruko, ek khatra bhi hai. Kisi ne aakhri ghar ki keemat 80 ki jagah... sirf 8 likh di!",
+   "clear": true,
+   "chapter": "Ek galat entry",
+   "film": "linear-regression/galat-entry#1",
+   "film_at": "Kisi ne",
+   "mood": "surprised"
+  },
+  {
+   "say": "बेचारी लाइन नीचे झुक गई! आशा का घर दस लाख सस्ता हो गया. इसलिए, पहले डेटा देखो.",
+   "caption": "Bechari line neeche jhuk gayi! Asha ka ghar 10 lakh sasta ho gaya. Isliye, pehle data dekho.",
+   "film": "linear-regression/galat-entry#2",
+   "film_at": "Bechari",
+   "mood": "confused"
+  },
+  {
+   "say": "तो कब लें? जब रिश्ता लगभग सीधा हो. डेटा मुड़ता हो, तो नहीं. और जो साइज़ डेटा में था ही नहीं, वहाँ भरोसा मत करो.",
+   "caption": "Toh kab lein? Jab rishta lagbhag seedha ho. Data mudta ho, toh nahi. Aur jo size data mein tha hi nahi, wahan bharosa mat karo.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Lo: rishta lagbhag seedha",
+     "color": "green",
+     "at": "Jab rishta"
+    },
+    {
+     "text": "Mat lo: data mudta ho",
+     "color": "pink",
+     "at": "Data mudta"
+    },
+    {
+     "text": "Data ke bahar bharosa nahi",
+     "color": "white",
+     "at": "Aur jo"
+    }
+   ]
+  },
+  {
+   "say": "अब प्रैक्टिस! तीन सवाल हैं. वीडियो रोको, और खुद करके देखो.",
+   "caption": "Ab practice! 3 sawaal hain. Video roko, aur khud karke dekho.",
+   "clear": true,
+   "chapter": "Practice",
+   "add": [
+    {
+     "text": "200 sq ft zyada: kitne lakh?",
+     "color": "yellow"
+    },
+    {
+     "text": "slope 2, intercept 3, x = 5:",
+     "color": "yellow"
+    },
+    {
+     "text": "Galtiyan 0, 0, 3. MSE =",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "khud",
+    "where": [
+     1090,
+     190
+    ],
+    "size": 75
+   },
+   "mood": "homeEager",
+   "pause": 2
+  },
+  {
+   "say": "दो बार तीन पॉइंट सात, यानी सात पॉइंट चार लाख. दूसरा, दस प्लस तीन... तेरह. तीसरा, नौ भाग तीन... तीन! वाह!",
+   "caption": "2 baar 3.7, yaani 7.4 lakh. Doosra, 10 plus 3... 13. Teesra, 9 bhaag 3... 3! Waah!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "7.4",
+     "color": "green",
+     "arrow": false,
+     "at": "7.4"
+    },
+    {
+     "line": 1,
+     "text": "13",
+     "color": "green",
+     "arrow": false,
+     "at": "13. Teesra"
+    },
+    {
+     "line": 2,
+     "text": "3",
+     "color": "green",
+     "arrow": false,
+     "at": "3! Waah"
+    }
+   ],
+   "hop": "Waah"
+  },
+  {
+   "say": "पर घर की कीमत सिर्फ़ साइज़ से तय होती है क्या? अगले वीडियो में कई फ़ीचर्स साथ लेंगे.",
+   "caption": "Par ghar ki keemat sirf size se tay hoti hai kya? Agle video mein kai features saath lenge.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Agla: kai features",
+     "color": "yellow",
+     "at": "Agle"
+    }
+   ],
+   "doodle": {
+    "kind": "star",
+    "at": "Agle",
+    "where": [
+     640,
+     330
+    ],
+    "size": 90
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "तब तक... बाय बाय!",
+   "caption": "Tab tak... bye bye!",
+   "clear": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "linear regression in hindi",
+  "title": "Linear Regression in Hindi: seedhi line se ghar ki keemat, haath se hisaab | ML",
+  "description": "Linear regression in Hindi (लीनियर रिग्रेशन): slope aur intercept kya hain, sabse achhi line MSE se kaise chunte hain, aur 3 students ka poora hisaab haath se.\n\n#LinearRegression #MachineLearning #MLinHindi",
+  "tags": [
+   "linear regression in hindi",
+   "linear regression",
+   "simple linear regression in hindi",
+   "linear regression machine learning in hindi",
+   "slope and intercept in hindi",
+   "machine learning in hindi"
+  ]
+ }
+}

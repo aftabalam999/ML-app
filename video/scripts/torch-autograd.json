@@ -1,0 +1,406 @@
+{
+ "title": "Autograd: galti ka hisaab khud",
+ "subtitle": "PyTorch aur Deep Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "14 * 2",
+   "answer": "28"
+  },
+  {
+   "calc": "14 * 3",
+   "answer": "42"
+  },
+  {
+   "calc": "2 * 5",
+   "answer": "10"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! क्रिकेट मैच हार गए. अब पता करना है, किसकी गलती कितनी थी. तो आखिरी बॉल से पीछे की तरफ़ चलो!",
+   "caption": "Namaste dosto! Cricket match haar gaye. Ab pata karna hai, kiski galti kitni thi. Toh aakhri ball se peeche ki taraf chalo!",
+   "chapter": "Kiski galti kitni?",
+   "add": [
+    {
+     "text": "Kiski galti kitni?",
+     "color": "yellow",
+     "at": "kiski galti"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Ab pata",
+    "where": "right"
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "न्यूरल नेटवर्क में यही काम ऑटोग्रैड करता है. लॉस, यानी गलती से, पीछे चलता है. और हर वेट का हिस्सा निकाल देता है.",
+   "caption": "Neural network mein yahi kaam autograd karta hai. Loss, yaani galti se, peeche chalta hai. Aur har weight ka hissa nikaal deta hai.",
+   "add": [
+    {
+     "text": "Autograd: galti se peeche chalo",
+     "color": "green",
+     "at": "Loss"
+    }
+   ]
+  },
+  {
+   "say": "इसके बिना क्या होता? एक लाख वेट हों, तो हर कदम के लिए एक लाख बार मॉडल चलाओ. ये तो कभी खत्म ही नहीं होगा!",
+   "caption": "Iske bina kya hota? 1 lakh weight hon, toh har kadam ke liye 1 lakh baar model chalao. Yeh toh kabhi khatam hi nahi hoga!",
+   "clear": true,
+   "add": [
+    {
+     "text": "1 lakh weight = 1 lakh baar model",
+     "color": "pink",
+     "at": "toh har"
+    }
+   ],
+   "doodle": {
+    "kind": "clock",
+    "at": "Yeh toh",
+    "where": [
+     640,
+     370
+    ],
+    "size": 90
+   },
+   "mood": "confused"
+  },
+  {
+   "say": "ऑटोग्रैड हर वेट का ग्रेडिएंट देता है. मतलब, वेट ज़रा सा बढ़ा, तो लॉस उसका कितने गुना बढ़ेगा?",
+   "caption": "Autograd har weight ka gradient deta hai. Matlab, weight zara sa badha, toh loss uska kitne guna badhega?",
+   "clear": true,
+   "add": [
+    {
+     "text": "Gradient: weight zara sa badha,",
+     "color": "yellow",
+     "at": "Matlab"
+    },
+    {
+     "text": "toh loss kitne guna badhega?",
+     "color": "yellow",
+     "at": "toh loss"
+    }
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "चलो, करके देखते हैं. तीन नंबर हैं. वेट तीन, इनपुट दो, और बायस एक. पहले आगे चलेंगे.",
+   "caption": "Chalo, karke dekhte hain. 3 number hain. Weight 3, input 2, aur bias 1. Pehle aage chalenge.",
+   "clear": true,
+   "chapter": "Aage, phir peeche",
+   "film": "torch-autograd/peeche-chalo#0",
+   "film_hide": [
+    "gx"
+   ]
+  },
+  {
+   "say": "तीन गुणा दो, छह. उसमें एक जोड़ा... सात. और पाई टॉर्च हर कदम चुपचाप लिखता जा रहा है.",
+   "caption": "3 guna 2, 6. Usmein 1 joda... 7. Aur PyTorch har kadam chup-chaap likhta ja raha hai.",
+   "film": "torch-autograd/peeche-chalo#1",
+   "film_hide": [
+    "gx"
+   ]
+  },
+  {
+   "say": "लॉस है सात का स्क्वेयर... उनचास. अब उल्टा चलो, और पूछो, इसमें किसका कितना हाथ था?",
+   "caption": "Loss hai 7 ka square... 49. Ab ulta chalo, aur poochho, ismein kiska kitna haath tha?",
+   "film": "torch-autograd/peeche-chalo#2",
+   "film_hide": [
+    "gx"
+   ]
+  },
+  {
+   "say": "पहला कदम पीछे. स्क्वेयर का नियम है, नंबर का दोगुना. सात का दोगुना, चौदह. तो वाई का ग्रेडिएंट चौदह.",
+   "caption": "Pehla kadam peeche. Square ka niyam hai, number ka doguna. 7 ka doguna, 14. Toh y ka gradient 14.",
+   "film": "torch-autograd/peeche-chalo#3",
+   "film_at": "7 ka doguna",
+   "film_hide": [
+    "gx"
+   ]
+  },
+  {
+   "say": "अगला कदम, जोड़. जोड़ में ग्रेडिएंट बिना बदले आगे चला जाता है. तो बायस को भी मिला... चौदह!",
+   "caption": "Agla kadam, jod. Jod mein gradient bina badle aage chala jaata hai. Toh bias ko bhi mila... 14!",
+   "film": "torch-autograd/peeche-chalo#4",
+   "film_at": "Toh bias",
+   "film_hide": [
+    "gx"
+   ],
+   "look": true
+  },
+  {
+   "say": "अब गुणा. गुणा में हर एक को, दूसरा वाला नंबर मिलता है. वेट को मिला इनपुट वाला दो. चौदह गुणा दो... अट्ठाईस!",
+   "caption": "Ab guna. Guna mein har ek ko, doosra wala number milta hai. Weight ko mila input wala 2. 14 guna 2... 28!",
+   "film": "torch-autograd/peeche-chalo#5",
+   "film_at": "Weight ko",
+   "film_hide": [
+    "gx"
+   ],
+   "mood": "proud"
+  },
+  {
+   "say": "जाँच लें? वेट को ज़रा सा बढ़ाया. और लॉस सच में, उसका लगभग अट्ठाईस गुना बढ़ा. हिसाब सही निकला!",
+   "caption": "Jaanch lein? Weight ko zara sa badhaya. Aur loss sach mein, uska lagbhag 28 guna badha. Hisaab sahi nikla!",
+   "film": "torch-autograd/peeche-chalo#6",
+   "film_at": "Weight ko",
+   "film_hide": [
+    "gx"
+   ],
+   "hop": "Hisaab"
+  },
+  {
+   "say": "रास्ते के हर कदम का असर, आपस में गुणा कर दो. बस, इसी को चेन रूल कहते हैं!",
+   "caption": "Raaste ke har kadam ka asar, aapas mein guna kar do. Bas, isi ko chain rule kehte hain!",
+   "clear": true,
+   "add": [
+    {
+     "text": "Chain rule: 14 × 2 = 28",
+     "color": "green",
+     "at": "Bas, isi"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Bas, isi",
+    "where": [
+     640,
+     370
+    ],
+    "size": 90
+   }
+  },
+  {
+   "say": "अब ग्रेडिएंट का करें क्या? प्लस आया, तो वेट घटाओ. माइनस आया, तो वेट बढ़ाओ. गलती कम होने लगेगी.",
+   "caption": "Ab gradient ka karein kya? Plus aaya, toh weight ghatao. Minus aaya, toh weight badhao. Galti kam hone lagegi.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Gradient +  : weight ghatao",
+     "color": "blue",
+     "at": "Plus"
+    },
+    {
+     "text": "Gradient −  : weight badhao",
+     "color": "orange",
+     "at": "Minus"
+    }
+   ]
+  },
+  {
+   "say": "कोड में बस दो बातें. वेट बनाते वक्त लिखो, रिक्वायर्स ग्रैड ट्रू. फिर लॉस डॉट बैकवर्ड. ग्रेडिएंट मिलेगा, वेट डॉट ग्रैड में.",
+   "caption": "Code mein bas 2 baatein. Weight banate waqt likho, requires_grad=True. Phir loss.backward(). Gradient milega, weight.grad mein.",
+   "clear": true,
+   "add": [
+    {
+     "text": "requires_grad=True",
+     "color": "yellow",
+     "at": "requires"
+    },
+    {
+     "text": "loss.backward()",
+     "color": "blue",
+     "at": "loss.backward"
+    },
+    {
+     "text": "w.grad",
+     "color": "green",
+     "at": "weight.grad"
+    }
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! वेट तीन था, इनपुट दो. गुणा तक चौदह पहुँचा था. तो इनपुट का ग्रेडिएंट कितना होगा?",
+   "caption": "Ab tumhari baari! Weight 3 tha, input 2. Guna tak 14 pahuncha tha. Toh input ka gradient kitna hoga?",
+   "clear": true,
+   "chapter": "Tumhari baari",
+   "add": [
+    {
+     "text": "weight 3, input 2",
+     "color": "white",
+     "at": "Weight 3"
+    },
+    {
+     "text": "guna tak pahuncha: 14",
+     "color": "white",
+     "at": "Guna tak"
+    },
+    {
+     "text": "input ka gradient = ?",
+     "color": "yellow",
+     "at": "Toh input"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "kitna",
+    "where": "right"
+   },
+   "pause": 1.5,
+   "mood": "homeEager"
+  },
+  {
+   "say": "इनपुट को मिलेगा दूसरा नंबर, यानी वेट वाला तीन. चौदह गुणा तीन... बयालीस! शाबाश!",
+   "caption": "Input ko milega doosra number, yaani weight wala 3. 14 guna 3... 42! Shabaash!",
+   "add": [
+    {
+     "text": "14 × 3 = 42",
+     "color": "green",
+     "at": "14 guna"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "रुको, अब सबसे आम गलती! बैकवर्ड नया ग्रेडिएंट पुराने में जोड़ देता है. बाईं तरफ़ हम पुराना साफ़ करेंगे. दाईं तरफ़ भूल जाएँगे.",
+   "caption": "Ruko, ab sabse aam galti! backward naya gradient purane mein jod deta hai. Baayein taraf hum purana saaf karenge. Daayein taraf bhool jaayenge.",
+   "clear": true,
+   "chapter": "zero_grad mat bhoolna",
+   "film": "torch-autograd/jama-gradient#0",
+   "film_at": "Baayein",
+   "mood": "surprised"
+  },
+  {
+   "say": "पहले कदम में दोनों का ग्रेडिएंट अट्ठाईस. अभी कोई फर्क नहीं.",
+   "caption": "Pehle kadam mein dono ka gradient 28. Abhi koi farq nahi.",
+   "film": "torch-autograd/jama-gradient#1",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "दूसरा कदम. बाईं तरफ़ नया ग्रेडिएंट, सोलह पॉइंट आठ. पर दाईं तरफ़ पुराना भी जुड़ गया... चवालीस पॉइंट आठ!",
+   "caption": "Doosra kadam. Baayein taraf naya gradient, 16.8. Par daayein taraf purana bhi jud gaya... 44.8!",
+   "film": "torch-autograd/jama-gradient#2",
+   "film_at": "Baayein"
+  },
+  {
+   "say": "और तीसरे कदम में, दाईं वाली गेंद घाटी के पार निकल गई! इसलिए हर कदम से पहले, ज़ीरो ग्रैड से सफ़ाई करो.",
+   "caption": "Aur teesre kadam mein, daayein wali gend ghaati ke paar nikal gayi! Isliye har kadam se pehle, zero_grad se safai karo.",
+   "film": "torch-autograd/jama-gradient#3",
+   "film_at": "daayein wali",
+   "mood": "confused"
+  },
+  {
+   "say": "और जब सीखना नहीं, सिर्फ़ जाँच करनी हो, तो नक्शा मत बनाओ. वहाँ नो ग्रैड लगाओ. मेमोरी बचेगी.",
+   "caption": "Aur jab seekhna nahi, sirf jaanch karni ho, toh naksha mat banao. Wahan no_grad lagao. Memory bachegi.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Seekhna: zero_grad, backward",
+     "color": "blue"
+    },
+    {
+     "text": "Sirf jaanch: no_grad",
+     "color": "green",
+     "at": "Wahan"
+    }
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "थोड़ी प्रैक्टिस! वीडियो रोको, और सोचो.",
+   "caption": "Thodi practice! Video roko, aur socho.",
+   "clear": true,
+   "add": [
+    {
+     "text": "y = 5, loss = y². y ka gradient?",
+     "color": "yellow"
+    },
+    {
+     "text": "Gradient −4: weight ka kya?",
+     "color": "yellow"
+    },
+    {
+     "text": "Har kadam se pehle kya?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Video",
+    "where": [
+     1085,
+     350
+    ],
+    "size": 60
+   },
+   "pause": 2,
+   "mood": "homeEager"
+  },
+  {
+   "say": "पाँच का दोगुना... दस. ग्रेडिएंट माइनस है, तो वेट बढ़ाओ. और हर कदम से पहले, ज़ीरो ग्रैड!",
+   "caption": "5 ka doguna... 10. Gradient minus hai, toh weight badhao. Aur har kadam se pehle, zero_grad!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "10",
+     "color": "green",
+     "arrow": false,
+     "at": "10. Gradient"
+    },
+    {
+     "line": 1,
+     "text": "badhao",
+     "color": "green",
+     "arrow": false,
+     "at": "badhao"
+    },
+    {
+     "line": 2,
+     "text": "zero_grad",
+     "color": "green",
+     "arrow": false,
+     "at": "zero_grad"
+    }
+   ]
+  },
+  {
+   "say": "वाह, चेन रूल हाथ से कर लिया! अगले वीडियो में पूरा नेटवर्क बनाएँगे, एक छोटे से न्यूरॉन से शुरू करके.",
+   "caption": "Waah, chain rule haath se kar liya! Agle video mein poora network banayenge, ek chhote se neuron se shuru karke.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Agla: neuron se network",
+     "color": "yellow",
+     "at": "Agle"
+    }
+   ],
+   "doodle": {
+    "kind": "burst",
+    "at": "Waah",
+    "where": [
+     640,
+     370
+    ],
+    "size": 90
+   }
+  },
+  {
+   "say": "तब तक, पीछे मुड़कर देखते रहो... बाय बाय!",
+   "caption": "Tab tak, peeche mudkar dekhte raho... bye bye!",
+   "clear": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "pytorch autograd in hindi",
+  "title": "PyTorch Autograd in Hindi: gradient haath se nikaalo | backward, zero_grad",
+  "description": "PyTorch autograd in Hindi (ऑटोग्रैड): loss se peeche chalkar har weight ka gradient kaise nikalta hai, chain rule haath se, aur zero_grad kyun zaroori hai.\n\n#PyTorch #DeepLearning #MLinHindi",
+  "tags": [
+   "pytorch autograd in hindi",
+   "pytorch autograd",
+   "backpropagation in hindi",
+   "chain rule deep learning",
+   "zero_grad pytorch",
+   "pytorch tutorial in hindi",
+   "deep learning in hindi"
+  ]
+ }
+}

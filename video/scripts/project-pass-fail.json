@@ -1,0 +1,454 @@
+{
+ "title": "Project: Pass ya Fail?",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "4+9",
+   "answer": "13"
+  },
+  {
+   "calc": "4/5",
+   "answer": "0.8"
+  },
+  {
+   "calc": "7/10",
+   "answer": "0.7"
+  },
+  {
+   "calc": "12/15",
+   "answer": "0.8"
+  },
+  {
+   "calc": "6/8",
+   "answer": "0.75"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! सोचो, रिज़ल्ट आने से पहले ही पता चल जाए कि किसे मदद चाहिए. तब टीचर समय पर पढ़ा पाएँगे, है ना?",
+   "caption": "Namaste dosto! Socho, result aane se pehle hi pata chal jaaye ki kise madad chahiye. Tab teacher time par padha paayenge, hai na?",
+   "chapter": "Kise madad chahiye?",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Kise madad chahiye?",
+     "color": "yellow",
+     "at": "kise madad"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Tab teacher",
+    "where": "right"
+   }
+  },
+  {
+   "say": "यही है हमारा दूसरा प्रोजेक्ट. स्टूडेंट पास होगा, या फेल? जवाब दो ग्रुप में से एक है, तो ये क्लासिफ़िकेशन है.",
+   "caption": "Yahi hai hamara doosra project. Student pass hoga, ya fail? Jawab 2 group mein se ek hai, toh yeh classification hai.",
+   "hop": "toh yeh",
+   "add": [
+    {
+     "text": "Pass ya fail: classification",
+     "color": "green",
+     "at": "Student pass"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "toh yeh",
+    "where": [
+     640,
+     370
+    ],
+    "size": 95
+   }
+  },
+  {
+   "say": "पहले गलती की कीमत सोचो. पास वाले को फेल बोला, तो बस एक एक्स्ट्रा क्लास. पर फेल वाले को पास बोला, तो मदद पहुँची ही नहीं!",
+   "caption": "Pehle galti ki keemat socho. Pass wale ko fail bola, toh bas ek extra class. Par fail wale ko pass bola, toh madad pahunchi hi nahi!",
+   "clear": true,
+   "add": [
+    {
+     "text": "Pass ko fail bola: extra class",
+     "color": "yellow",
+     "at": "Pass wale"
+    },
+    {
+     "text": "Fail ko pass bola: madad nahi!",
+     "color": "pink",
+     "at": "Par fail"
+    }
+   ]
+  },
+  {
+   "say": "अब साठ स्टूडेंट का डेटा देखो, समझाने के लिए बनाया हुआ. पास वालों ने घंटे बहुत ज़्यादा पढ़े. पर नींद में फ़र्क ही नहीं!",
+   "caption": "Ab 60 student ka data dekho, samjhane ke liye banaya hua. Pass walon ne ghante bahut zyada padhe. Par neend mein farq hi nahi!",
+   "clear": true,
+   "add": [
+    {
+     "text": "Roz ka average",
+     "color": "white",
+     "at": "Ab 60"
+    },
+    {
+     "text": "Ghante: pass 6.7, fail 2.3",
+     "color": "green",
+     "at": "Pass walon"
+    },
+    {
+     "text": "Neend: pass 6.7, fail 6.6",
+     "color": "yellow",
+     "at": "Par neend"
+    }
+   ]
+  },
+  {
+   "say": "अब आलसी मॉडल. सबको पास बोल दो, तो भी लगभग अट्ठावन परसेंट सही! असली मॉडल को इससे बहुत आगे जाना है.",
+   "caption": "Ab aalsi model. Sabko pass bol do, toh bhi lagbhag 58% sahi! Asli model ko isse bahut aage jaana hai.",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "Sabko pass bolo: 58% sahi",
+     "color": "pink",
+     "at": "Sabko"
+    },
+    {
+     "text": "Model ko isse aage jaana hai",
+     "color": "green",
+     "at": "Asli model"
+    }
+   ]
+  },
+  {
+   "say": "पहले के एन एन लेते हैं, वो दूरी नापता है. पर घंटे दस तक जाते हैं, अटेंडेंस सौ तक. तो सब एक पतली पट्टी में फँस गए!",
+   "caption": "Pehle KNN lete hain, woh doori naapta hai. Par ghante 10 tak jaate hain, attendance 100 tak. Toh sab ek patli patti mein phans gaye!",
+   "chapter": "KNN aur scaling",
+   "clear": true,
+   "film": "project-pass-fail/padosi#0",
+   "film_at": "Par ghante",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "ये आया एक नया स्टूडेंट. पाँच पड़ोसियों में तीन पास निकले, तो जवाब पास! पर ये सही पड़ोसी नहीं हैं.",
+   "caption": "Yeh aaya ek naya student. 5 padosiyon mein 3 pass nikle, toh jawab pass! Par yeh sahi padosi nahi hain.",
+   "mood": "confused",
+   "film": "project-pass-fail/padosi#2"
+  },
+  {
+   "say": "अब स्केलर लगाओ. वो दोनों फ़ीचर को एक बराबर नाप पर ले आता है. देखो, पतली पट्टी खुल गई!",
+   "caption": "Ab scaler lagao. Woh dono feature ko ek barabar naap par le aata hai. Dekho, patli patti khul gayi!",
+   "look": true,
+   "film": "project-pass-fail/padosi#3",
+   "film_at": "Dekho",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "और अब असली मिलते जुलते पड़ोसी मिले. पाँचों के पाँचों फेल! और सच में भी ये स्टूडेंट फेल ही हुआ था.",
+   "caption": "Aur ab asli milte julte padosi mile. Paanchon ke paanchon fail! Aur sach mein bhi yeh student fail hi hua tha.",
+   "film": "project-pass-fail/padosi#4"
+  },
+  {
+   "say": "तीन मॉडल का मुकाबला हुआ, क्रॉस वैलिडेशन से. के एन एन सबसे आगे! पर दूसरे से बस तीन स्टूडेंट का फ़र्क है, तो ज़्यादा मत उछलो.",
+   "caption": "3 model ka muqabla hua, cross-validation se. KNN sabse aage! Par doosre se bas 3 student ka farq hai, toh zyada mat uchhlo.",
+   "chapter": "Kitne fail pakde?",
+   "clear": true,
+   "add": [
+    {
+     "text": "Logistic: 0.822",
+     "color": "white",
+     "at": "3 model"
+    },
+    {
+     "text": "Tree: 0.8",
+     "color": "white",
+     "at": "cross"
+    },
+    {
+     "text": "KNN: 0.889",
+     "color": "green",
+     "at": "KNN sabse"
+    }
+   ],
+   "doodle": {
+    "kind": "star",
+    "at": "KNN sabse",
+    "where": [
+     1040,
+     300
+    ],
+    "size": 80
+   }
+  },
+  {
+   "say": "फिर टेस्ट खोला, पंद्रह स्टूडेंट. चार फेल सही पकड़े, नौ पास सही बताए. यानी पंद्रह में से तेरह सही!",
+   "caption": "Phir test khola, 15 student. 4 fail sahi pakde, 9 pass sahi bataye. Yaani 15 mein se 13 sahi!",
+   "clear": true,
+   "add": [
+    {
+     "text": "Test: 15 student",
+     "color": "yellow",
+     "at": "Phir test"
+    },
+    {
+     "text": "4 + 9 = 13 sahi",
+     "color": "green",
+     "at": "Yaani"
+    }
+   ]
+  },
+  {
+   "say": "पर असली सवाल ये है. जितने सच में फेल थे, उनमें से कितने पकड़े? पाँच में से चार. इसे रिकॉल कहते हैं.",
+   "caption": "Par asli sawaal yeh hai. Jitne sach mein fail the, unmein se kitne pakde? 5 mein se 4. Ise recall kehte hain.",
+   "good": true,
+   "add": [
+    {
+     "text": "Fail ka recall: 4 / 5 = 0.8",
+     "color": "orange",
+     "at": "5 mein"
+    }
+   ]
+  },
+  {
+   "say": "और ज़्यादा फेल पकड़ने हैं? तो सीमा खिसकाओ! ऊपर वो हैं जो सच में फेल हुए, और नीचे जो पास हुए.",
+   "caption": "Aur zyada fail pakadne hain? Toh seema khiskao! Upar woh hain jo sach mein fail hue, aur neeche jo pass hue.",
+   "clear": true,
+   "film": "project-pass-fail/seema#0",
+   "film_at": "Upar woh"
+  },
+  {
+   "say": "सीमा बीच में रखी. उससे बाईं तरफ़ सबको फेल बोला. उन्नीस में से पंद्रह पकड़े, पर चार छूट गए.",
+   "caption": "Seema beech mein rakhi. Usse baayi taraf sabko fail bola. 19 mein se 15 pakde, par 4 chhoot gaye.",
+   "film": "project-pass-fail/seema#1"
+  },
+  {
+   "say": "सीमा और आगे की, तो सारे उन्नीस पकड़ लिए! पर दस पास वालों को झूठी चिंता भी हो गई.",
+   "caption": "Seema aur aage ki, toh saare 19 pakad liye! Par 10 pass walon ko jhoothi chinta bhi ho gayi.",
+   "look": true,
+   "film": "project-pass-fail/seema#3"
+  },
+  {
+   "say": "तो सीमा कहाँ रखें? सोचो, स्कूल कितनी एक्स्ट्रा क्लास दे सकता है. और ये सीमा ट्रेन डेटा पर चुनो, टेस्ट पर नहीं.",
+   "caption": "Toh seema kahan rakhein? Socho, school kitni extra class de sakta hai. Aur yeh seema train data par chuno, test par nahi.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Seema = kitni class de sakte ho",
+     "color": "yellow",
+     "at": "Socho"
+    },
+    {
+     "text": "Train data par chuno",
+     "color": "green",
+     "at": "Aur yeh"
+    }
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! दस स्टूडेंट फेल होने वाले थे. मॉडल ने सात को पकड़ा. रिकॉल कितना हुआ?",
+   "caption": "Ab tumhari baari! 10 student fail hone wale the. Model ne 7 ko pakda. Recall kitna hua?",
+   "chapter": "Tumhari baari",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 1.5,
+   "add": [
+    {
+     "text": "10 fail, 7 pakde",
+     "color": "yellow",
+     "at": "10 student"
+    },
+    {
+     "text": "Recall =",
+     "color": "white",
+     "at": "Recall"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Recall",
+    "where": "right"
+   }
+  },
+  {
+   "say": "सात बटा दस... ज़ीरो पॉइंट सात! शाबाश! पर सबको फेल बोल दो, तो रिकॉल पूरा आ जाएगा. तो प्रिसिज़न भी देखो.",
+   "caption": "7 bata 10... 0.7! Shabaash! Par sabko fail bol do, toh recall poora aa jaayega. Toh precision bhi dekho.",
+   "add": [
+    {
+     "text": "Precision bhi dekho",
+     "color": "orange",
+     "at": "Toh precision"
+    }
+   ],
+   "extend": [
+    {
+     "line": 1,
+     "text": "7 / 10 = 0.7",
+     "color": "green",
+     "at": "0.7",
+     "arrow": false
+    }
+   ]
+  },
+  {
+   "say": "बड़ी गलती से बचो! इम्तिहान के बाद वाली चीज़ फ़ीचर मत बनाओ, जैसे फ़ाइनल ग्रेड. ये तो मॉडल को नकल कराना हुआ!",
+   "caption": "Badi galti se bacho! Imtihaan ke baad wali cheez feature mat banao, jaise final grade. Yeh toh model ko nakal karana hua!",
+   "chapter": "Galti aur samajhdari",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "Feature: final grade",
+     "color": "pink",
+     "at": "jaise final"
+    },
+    {
+     "text": "Exam se pehle pata ho, wahi lo",
+     "color": "green",
+     "at": "Yeh toh"
+    }
+   ]
+  },
+  {
+   "say": "और स्क्रीन पर ये कभी मत लिखो, कि तुम फेल होगे. लिखो, थोड़ी मदद काम आएगी. आखिरी फैसला टीचर का!",
+   "caption": "Aur screen par yeh kabhi mat likho, ki tum fail hoge. Likho, thodi madad kaam aayegi. Aakhri faisla teacher ka!",
+   "clear": true,
+   "add": [
+    {
+     "text": "Thodi madad kaam aayegi",
+     "color": "green",
+     "at": "thodi madad"
+    },
+    {
+     "text": "Aakhri faisla: teacher",
+     "color": "yellow",
+     "at": "Aakhri"
+    }
+   ],
+   "doodle": {
+    "kind": "smile",
+    "at": "Aakhri",
+    "where": [
+     1040,
+     310
+    ],
+    "size": 85
+   },
+   "mood": "homeHappy"
+  },
+  {
+   "say": "प्रैक्टिस का टाइम! वीडियो रोको, और तीनों सवाल करो.",
+   "caption": "Practice ka time! Video roko, aur teeno sawaal karo.",
+   "chapter": "Practice",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "15 mein 12 sahi. Accuracy =",
+     "color": "yellow"
+    },
+    {
+     "text": "KNN se pehle kya lagao?",
+     "color": "yellow"
+    },
+    {
+     "text": "8 fail, 6 pakde. Recall =",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "aur teeno",
+    "where": [
+     480,
+     400
+    ],
+    "size": 75
+   }
+  },
+  {
+   "say": "पहला, ज़ीरो पॉइंट आठ. दूसरा, स्केलर. तीसरा, ज़ीरो पॉइंट सात पाँच. क्या बात है!",
+   "caption": "Pehla, 0.8. Doosra, scaler. Teesra, 0.75. Kya baat hai!",
+   "clear": true,
+   "add": [
+    {
+     "text": "12 / 15 = 0.8",
+     "color": "green",
+     "at": "0.8"
+    },
+    {
+     "text": "Scaler",
+     "color": "green",
+     "at": "scaler"
+    },
+    {
+     "text": "6 / 8 = 0.75",
+     "color": "green",
+     "at": "0.75"
+    }
+   ],
+   "doodle": {
+    "kind": "tick",
+    "at": "Kya baat",
+    "where": [
+     1040,
+     290
+    ],
+    "size": 90
+   }
+  },
+  {
+   "say": "और इसी के साथ, सुपरवाइज़्ड लर्निंग का पूरा सफ़र खत्म! अब नया सफ़र, अनसुपरवाइज़्ड लर्निंग. वहाँ जवाब होगा ही नहीं!",
+   "caption": "Aur isi ke saath, Supervised Learning ka poora safar khatam! Ab naya safar, Unsupervised Learning. Wahan jawab hoga hi nahi!",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Supervised Learning: poora!",
+     "color": "green",
+     "at": "Supervised"
+    },
+    {
+     "text": "Agla: Unsupervised Learning",
+     "color": "yellow",
+     "at": "Ab naya"
+    }
+   ],
+   "doodle": {
+    "kind": "confetti",
+    "at": "khatam",
+    "where": [
+     1000,
+     320
+    ],
+    "size": 90
+   }
+  },
+  {
+   "say": "तुम पर गर्व है मुझे! तब तक... बाय बाय!",
+   "caption": "Tum par garv hai mujhe! Tab tak... bye bye!",
+   "clear": true,
+   "hop": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   }
+  }
+ ],
+ "youtube": {
+  "search": "student pass fail prediction in hindi",
+  "title": "Student Pass Fail Prediction in Hindi: KNN, scaling aur recall ka project | ML",
+  "description": "Student pass fail prediction in Hindi (पास या फेल): KNN ko scaling kyun chahiye, fail pakadne ke liye recall kyun dekhein, aur seema khiskane se kya badalta hai.\n\n#MachineLearning #Classification #MLinHindi",
+  "tags": [
+   "student pass fail prediction in hindi",
+   "machine learning project in hindi",
+   "classification project",
+   "knn project",
+   "precision recall in hindi",
+   "machine learning in hindi"
+  ]
+ }
+}

@@ -1,0 +1,390 @@
+{
+ "title": "Confusion matrix",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "95 / 100 * 100",
+   "answer": "95"
+  },
+  {
+   "calc": "30 / 50",
+   "answer": "0.6"
+  },
+  {
+   "calc": "30 / 40",
+   "answer": "0.75"
+  },
+  {
+   "calc": "8 / 10",
+   "answer": "0.8"
+  },
+  {
+   "calc": "(1 + 0.1) / 2",
+   "answer": "0.55"
+  },
+  {
+   "calc": "2 * 1 * 0.1",
+   "answer": "0.2"
+  },
+  {
+   "calc": "9 / (9 + 1)",
+   "answer": "0.9"
+  },
+  {
+   "calc": "6 / (6 + 4)",
+   "answer": "0.6"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! सौ लोगों में पाँच बीमार हैं. एक मॉडल सबसे कह देता है, तुम ठीक हो! वो कितनी बार सही हुआ?",
+   "caption": "Namaste dosto! 100 logon mein 5 beemar hain. Ek model sabse keh deta hai, tum theek ho! Woh kitni baar sahi hua?",
+   "chapter": "95% ka dhokha",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "100 log, 5 beemar",
+     "color": "yellow",
+     "at": "100 log"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Woh kitni",
+    "where": "right"
+   }
+  },
+  {
+   "say": "पचानवे परसेंट! सुनने में बढ़िया है ना? पर बीमार तो एक भी नहीं पकड़ा! इसलिए अकेली एक्यूरेसी काफ़ी नहीं.",
+   "caption": "95%! Sunne mein badhiya hai na? Par beemar toh ek bhi nahi pakda! Isliye akeli accuracy kaafi nahi.",
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "Accuracy = 95 / 100 = 95%",
+     "color": "green",
+     "at": "95%"
+    },
+    {
+     "text": "Beemar pakde: 0",
+     "color": "pink",
+     "at": "Par beemar"
+    }
+   ]
+  },
+  {
+   "say": "गलतियाँ भी दो तरह की हैं. ठीक इंसान को बीमार बोला, तो एक टेस्ट ज़्यादा होगा. बीमार को ठीक बोला... तो इलाज ही शुरू नहीं होगा!",
+   "caption": "Galtiyan bhi 2 tarah ki hain. Theek insaan ko beemar bola, toh ek test zyada hoga. Beemar ko theek bola... toh ilaaj hi shuru nahi hoga!",
+   "clear": true,
+   "add": [
+    {
+     "text": "Theek ko beemar: ek aur test",
+     "color": "orange",
+     "at": "Theek insaan"
+    },
+    {
+     "text": "Beemar ko theek: ilaaj nahi!",
+     "color": "pink",
+     "at": "Beemar ko"
+    }
+   ]
+  },
+  {
+   "say": "चलो, दो सौ लोगों की जाँच करते हैं. सच में चालीस बीमार हैं, और एक सौ साठ ठीक.",
+   "caption": "Chalo, 200 logon ki jaanch karte hain. Sach mein 40 beemar hain, aur 160 theek.",
+   "clear": true,
+   "chapter": "Chaar khaane",
+   "film": "confusion-matrix/chaar-khaane#0"
+  },
+  {
+   "say": "मॉडल ने सबको देखा, और लोग चार खानों में बँट गए. हरे खाने सही, गुलाबी खाने गलत. यही है कन्फ्यूज़न मैट्रिक्स!",
+   "caption": "Model ne sabko dekha, aur log 4 khaanon mein bant gaye. Hare khaane sahi, gulaabi khaane galat. Yahi hai confusion matrix!",
+   "film": "confusion-matrix/chaar-khaane#1",
+   "film_at": "aur log"
+  },
+  {
+   "say": "नाम ऐसे पढ़ो. दूसरा अक्षर है मॉडल की बात. पी मतलब बीमार बोला, एन मतलब ठीक बोला. पहला अक्षर, सही या गलत.",
+   "caption": "Naam aise padho. Doosra akshar hai model ki baat. P matlab beemar bola, N matlab theek bola. Pehla akshar, sahi ya galat.",
+   "look": true
+  },
+  {
+   "say": "तो एफ एन क्या हुआ? मॉडल ने ठीक बोला, और गलत बोला. यानी बीमार छूट गया! ऐसे दस लोग हैं.",
+   "caption": "Toh FN kya hua? Model ne theek bola, aur galat bola. Yaani beemar chhoot gaya! Aise 10 log hain.",
+   "mood": "surprised"
+  },
+  {
+   "say": "एक्यूरेसी दोनों हरे खाने जोड़ती है. एक सौ सत्तर भाग दो सौ, ज़ीरो पॉइंट आठ पाँच. पर देखो, ज़्यादातर तो ठीक वाले ही हैं!",
+   "caption": "Accuracy dono hare khaane jodti hai. 170 bhaag 200, 0.85. Par dekho, zyadatar toh theek wale hi hain!",
+   "film": "confusion-matrix/chaar-khaane#2"
+  },
+  {
+   "say": "प्रिसिज़न सिर्फ़ ये कॉलम देखती है. पचास को बीमार बोला, उनमें तीस सच में थे. यानी हर दस अलार्म में चार झूठे!",
+   "caption": "Precision sirf yeh column dekhti hai. 50 ko beemar bola, unmein 30 sach mein the. Yaani har 10 alarm mein 4 jhoothe!",
+   "chapter": "Precision aur recall",
+   "film": "confusion-matrix/chaar-khaane#3"
+  },
+  {
+   "say": "रिकॉल नीचे वाली रो देखता है. चालीस सच में बीमार थे, उनमें तीस पकड़े. यानी हर चार में से एक छूट गया.",
+   "caption": "Recall neeche wali row dekhta hai. 40 sach mein beemar the, unmein 30 pakde. Yaani har 4 mein se ek chhoot gaya.",
+   "film": "confusion-matrix/chaar-khaane#4"
+  },
+  {
+   "say": "फ़र्क याद रखो. प्रिसिज़न पूछती है, जिन्हें बीमार बोला, उनमें सही कितने? रिकॉल पूछता है, जो बीमार थे, उनमें पकड़े कितने?",
+   "caption": "Farq yaad rakho. Precision poochhti hai, jinhe beemar bola, unmein sahi kitne? Recall poochhta hai, jo beemar the, unmein pakde kitne?",
+   "clear": true,
+   "add": [
+    {
+     "text": "Precision: bole hue mein sahi",
+     "color": "orange",
+     "at": "Precision"
+    },
+    {
+     "text": "30 / 50 = 0.6",
+     "color": "orange",
+     "at": "unmein sahi"
+    },
+    {
+     "text": "Recall: beemaron mein pakde",
+     "color": "green",
+     "at": "Recall"
+    },
+    {
+     "text": "30 / 40 = 0.75",
+     "color": "green",
+     "at": "unmein pakde"
+    }
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! मॉडल ने दस लोगों को बीमार बोला. उनमें आठ सच में बीमार निकले. प्रिसिज़न कितनी?",
+   "caption": "Ab tumhari baari! Model ne 10 logon ko beemar bola. Unmein 8 sach mein beemar nikle. Precision kitni?",
+   "clear": true,
+   "pause": 1.5,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Beemar bola: 10",
+     "color": "yellow",
+     "at": "10 logon"
+    },
+    {
+     "text": "Sach mein beemar: 8",
+     "color": "yellow",
+     "at": "8 sach"
+    },
+    {
+     "text": "Precision = ?",
+     "color": "white",
+     "at": "Precision kitni"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Precision kitni",
+    "where": "right"
+   }
+  },
+  {
+   "say": "आठ भाग दस... ज़ीरो पॉइंट आठ! शाबाश!",
+   "caption": "8 bhaag 10... 0.8! Shabaash!",
+   "good": true,
+   "add": [
+    {
+     "text": "8 / 10 = 0.8",
+     "color": "green",
+     "at": "8 bhaag"
+    }
+   ]
+  },
+  {
+   "say": "दोनों को मिलाकर एक नंबर चाहिए? एक मॉडल की प्रिसिज़न एक है, पर रिकॉल बस ज़ीरो पॉइंट एक. सीधा एवरेज ठीक ठाक लगता है.",
+   "caption": "Dono ko milakar ek number chahiye? Ek model ki precision 1 hai, par recall bas 0.1. Seedha average theek-thaak lagta hai.",
+   "clear": true,
+   "chapter": "F1 aur had",
+   "add": [
+    {
+     "text": "Precision 1, recall 0.1",
+     "color": "yellow",
+     "at": "Ek model"
+    },
+    {
+     "text": "Average: 1.1 / 2 = 0.55",
+     "color": "white",
+     "at": "Seedha"
+    }
+   ]
+  },
+  {
+   "say": "पर ये मॉडल दस में से नौ बीमार छोड़ देता है! एफ वन सच बताता है, बहुत ही कम. वो छोटे नंबर की तरफ़ झुकता है.",
+   "caption": "Par yeh model 10 mein se 9 beemar chhod deta hai! F1 sach bataata hai, bahut hi kam. Woh chhote number ki taraf jhukta hai.",
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "F1 = 2 × P × R / (P + R)",
+     "color": "blue",
+     "at": "F1 sach"
+    },
+    {
+     "text": "0.2 / 1.1 = 0.18",
+     "color": "green",
+     "at": "bahut hi"
+    }
+   ]
+  },
+  {
+   "say": "अब हद का खेल. बी मतलब बीमार, टी मतलब ठीक. हद के दाईं तरफ़ सबको बीमार बोला. दो बी पकड़े, दो छूट गए.",
+   "caption": "Ab had ka khel. B matlab beemar, t matlab theek. Had ke daayin taraf sabko beemar bola. 2 B pakde, 2 chhoot gaye.",
+   "clear": true,
+   "film": "confusion-matrix/had-ka-sauda#0"
+  },
+  {
+   "say": "हद नीचे लाओ. चारों बी पकड़े गए, रिकॉल पूरा एक! पर अब हर दूसरा अलार्म झूठा है.",
+   "caption": "Had neeche laao. Chaaron B pakde gaye, recall poora 1! Par ab har doosra alarm jhootha hai.",
+   "film": "confusion-matrix/had-ka-sauda#2",
+   "film_at": "Had neeche"
+  },
+  {
+   "say": "हद बहुत ऊपर ले जाओ, तो प्रिसिज़न पूरी एक. पर चार में से तीन बीमार छूट गए! अक्सर एक बढ़े, तो दूसरा घटता है.",
+   "caption": "Had bahut upar le jaao, toh precision poori 1. Par 4 mein se 3 beemar chhoot gaye! Aksar ek badhe, toh doosra ghatta hai.",
+   "film": "confusion-matrix/had-ka-sauda#3",
+   "film_at": "Had bahut"
+  },
+  {
+   "say": "तो पहले पूछो, कौन सी गलती महँगी है? बीमारी की जाँच में रिकॉल देखो. स्पैम फ़िल्टर में प्रिसिज़न, ताकि ज़रूरी मेल ना खोए.",
+   "caption": "Toh pehle poocho, kaunsi galti mehengi hai? Beemari ki jaanch mein recall dekho. Spam filter mein precision, taaki zaroori mail na khoye.",
+   "clear": true,
+   "chapter": "Kab kaunsa naap",
+   "add": [
+    {
+     "text": "Kaunsi galti mehengi hai?",
+     "color": "yellow",
+     "at": "kaunsi"
+    },
+    {
+     "text": "Beemari: recall",
+     "color": "green",
+     "at": "Beemari"
+    },
+    {
+     "text": "Spam filter: precision",
+     "color": "orange",
+     "at": "Spam"
+    }
+   ]
+  },
+  {
+   "say": "एक आम गलती, खाने उल्टे पढ़ लेना. साइकिट लर्न में रो असली जवाब हैं, और कॉलम मॉडल के. टी पी नीचे दाईं तरफ़ मिलता है.",
+   "caption": "Ek aam galti, khaane ulte padh lena. Scikit-learn mein row asli jawab hain, aur column model ke. TP neeche daayin taraf milta hai.",
+   "clear": true,
+   "mood": "surprised",
+   "add": [
+    {
+     "text": "Row: asli, column: model",
+     "color": "white",
+     "at": "row asli"
+    },
+    {
+     "text": "TP: neeche, daayin taraf",
+     "color": "pink",
+     "at": "TP neeche"
+    }
+   ]
+  },
+  {
+   "say": "अब प्रैक्टिस! वीडियो रोको, और तीनों निकालो.",
+   "caption": "Ab practice! Video roko, aur teeno nikaalo.",
+   "clear": true,
+   "chapter": "Practice",
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "TP 9, FP 1: precision =",
+     "color": "yellow"
+    },
+    {
+     "text": "TP 6, FN 4: recall =",
+     "color": "yellow"
+    },
+    {
+     "text": "Spam filter: kaunsa naap?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "teeno",
+    "where": [
+     1080,
+     190
+    ],
+    "size": 75
+   }
+  },
+  {
+   "say": "प्रिसिज़न, नौ भाग दस, ज़ीरो पॉइंट नौ. रिकॉल, छह भाग दस, ज़ीरो पॉइंट छह. और स्पैम में प्रिसिज़न!",
+   "caption": "Precision, 9 bhaag 10, 0.9. Recall, 6 bhaag 10, 0.6. Aur spam mein precision!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "0.9",
+     "color": "green",
+     "at": "0.9",
+     "arrow": false
+    },
+    {
+     "line": 1,
+     "text": "0.6",
+     "color": "green",
+     "at": "0.6",
+     "arrow": false
+    },
+    {
+     "line": 2,
+     "text": "precision",
+     "color": "green",
+     "at": "precision!",
+     "arrow": false
+    }
+   ]
+  },
+  {
+   "say": "मान गए तुम्हें! अगला मॉडल बस सवाल पूछता जाता है, हाँ या ना. नाम है, डिसीज़न ट्री.",
+   "caption": "Maan gaye tumhein! Agla model bas sawaal poochhta jaata hai, haan ya na. Naam hai, decision tree.",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: decision tree",
+     "color": "yellow",
+     "at": "decision"
+    }
+   ]
+  },
+  {
+   "say": "तब तक... बाय बाय!",
+   "caption": "Tab tak... bye bye!",
+   "clear": true,
+   "hop": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   }
+  }
+ ],
+ "youtube": {
+  "search": "confusion matrix in hindi",
+  "title": "Confusion Matrix in Hindi: precision, recall aur F1 haath se | Machine Learning",
+  "description": "Confusion matrix in Hindi (कन्फ्यूज़न मैट्रिक्स): 200 log 4 khaanon mein, TP FP FN TN ka matlab, phir precision, recall aur F1 ka hisaab.\n\n#ConfusionMatrix #MachineLearning #MLinHindi",
+  "tags": [
+   "confusion matrix in hindi",
+   "confusion matrix",
+   "precision and recall in hindi",
+   "f1 score in hindi",
+   "confusion matrix in machine learning",
+   "machine learning in hindi"
+  ]
+ }
+}

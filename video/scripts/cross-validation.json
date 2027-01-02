@@ -1,0 +1,415 @@
+{
+ "title": "Cross-validation",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "4.69 / 5",
+   "answer": "0.938"
+  },
+  {
+   "calc": "0.975 + 0.953 + 0.895 + 0.973 + 0.894",
+   "answer": "4.69"
+  },
+  {
+   "calc": "100 / 5",
+   "answer": "20"
+  },
+  {
+   "calc": "100 - 20",
+   "answer": "80"
+  },
+  {
+   "calc": "50 / 5",
+   "answer": "10"
+  },
+  {
+   "calc": "(0.8 + 0.9 + 0.7) / 3",
+   "answer": "0.8"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! किसी ने एक ओवर में बीस रन बना दिए. बस इतना देखकर... उसे टीम में ले लोगे?",
+   "caption": "Namaste dosto! Kisi ne ek over mein 20 run bana diye. Bas itna dekhkar... usse team mein le loge?",
+   "chapter": "Ek over ya kai",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "1 over, 20 run",
+     "color": "yellow",
+     "at": "ek over"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "usse team",
+    "where": "right"
+   }
+  },
+  {
+   "say": "नहीं ना! कई ओवर देखोगे, फिर एवरेज लगाओगे. मॉडल के साथ यही काम करता है... क्रॉस वैलिडेशन!",
+   "caption": "Nahi na! Kai over dekhoge, phir average lagaoge. Model ke saath yahi kaam karta hai... cross-validation!",
+   "hop": "cross",
+   "add": [
+    {
+     "text": "Kai imtihaan, phir average",
+     "color": "green",
+     "at": "Kai over"
+    }
+   ]
+  },
+  {
+   "say": "टेस्ट एक ही बार लिया, तो स्कोर में किस्मत भी मिल जाती है. आसान घर टेस्ट में आ गए, तो स्कोर अच्छा!",
+   "caption": "Test ek hi baar liya, toh score mein kismat bhi mil jaati hai. Aasaan ghar test mein aa gaye, toh score achha!",
+   "clear": true,
+   "add": [
+    {
+     "text": "1 score = model + kismat",
+     "color": "pink",
+     "at": "toh score mein"
+    }
+   ],
+   "doodle": {
+    "kind": "coin",
+    "at": "Aasaan",
+    "where": [
+     640,
+     330
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "तो ऐसा करो. तीस घर लो, और उनके पाँच बराबर हिस्से बना दो. हर हिस्से को फोल्ड कहते हैं. एक में छह घर.",
+   "caption": "Toh aisa karo. 30 ghar lo, aur unke 5 barabar hisse bana do. Har hisse ko fold kehte hain. Ek mein 6 ghar.",
+   "clear": true,
+   "chapter": "5 baari, 5 score",
+   "film": "cross-validation/paanch-baari#0",
+   "film_at": "aur unke"
+  },
+  {
+   "say": "पहली बारी. पहला फोल्ड टेस्ट बना, बाकी चौबीस घर से मॉडल ने सीखा. स्कोर आया ज़ीरो पॉइंट नौ सात पाँच.",
+   "caption": "Pehli baari. Pehla fold test bana, baaki 24 ghar se model ne seekha. Score aaya 0.975.",
+   "film": "cross-validation/paanch-baari#1",
+   "film_at": "Pehla fold",
+   "film_hide": [
+    "sl"
+   ]
+  },
+  {
+   "say": "दूसरी बारी. अब दूसरा फोल्ड टेस्ट है. पुराना मॉडल हटाओ, नया मॉडल खाली दिमाग से सीखेगा.",
+   "caption": "Doosri baari. Ab doosra fold test hai. Purana model hatao, naya model khaali dimaag se seekhega.",
+   "film": "cross-validation/paanch-baari#2",
+   "film_at": "Ab doosra",
+   "film_hide": [
+    "sl"
+   ]
+  },
+  {
+   "say": "तीसरी बारी, टेस्ट फिर एक कदम आगे. इस बार स्कोर थोड़ा गिर गया. यानी ये छह घर मुश्किल निकले.",
+   "caption": "Teesri baari, test phir ek kadam aage. Is baar score thoda gir gaya. Yaani yeh 6 ghar mushkil nikle.",
+   "film": "cross-validation/paanch-baari#3",
+   "film_at": "test phir",
+   "film_hide": [
+    "sl"
+   ]
+  },
+  {
+   "say": "पाँचों बारी पूरी! तिरछी लाइन में टेस्ट देखो. हर घर ठीक एक बार टेस्ट बना... और चार बार ट्रेन.",
+   "caption": "Paanchon baari poori! Tirchhi line mein test dekho. Har ghar theek ek baar test bana... aur 4 baar train.",
+   "look": true,
+   "film": "cross-validation/paanch-baari#4",
+   "film_hide": [
+    "sl"
+   ]
+  },
+  {
+   "say": "अब पाँचों स्कोर का एवरेज लो. और साथ में ये भी देखो, कि स्कोर कितने बिखरे हैं.",
+   "caption": "Ab paanchon score ka average lo. Aur saath mein yeh bhi dekho, ki score kitne bikhre hain.",
+   "film": "cross-validation/paanch-baari#5",
+   "film_at": "average lo",
+   "film_hide": [
+    "sl"
+   ]
+  },
+  {
+   "say": "हिसाब देखो. पाँचों का जोड़ है चार पॉइंट छह नौ. पाँच से भाग दो... ज़ीरो पॉइंट नौ तीन आठ!",
+   "caption": "Hisaab dekho. Paanchon ka jod hai 4.69. 5 se bhaag do... 0.938!",
+   "clear": true,
+   "chapter": "Average aur bikhraav",
+   "good": true,
+   "add": [
+    {
+     "text": "0.975 + 0.953 + 0.895",
+     "color": "white",
+     "at": "Hisaab"
+    },
+    {
+     "text": "+ 0.973 + 0.894 = 4.69",
+     "color": "white",
+     "at": "Paanchon"
+    },
+    {
+     "text": "4.69 / 5 = 0.938",
+     "color": "yellow",
+     "at": "5 se"
+    }
+   ]
+  },
+  {
+   "say": "सिर्फ़ पहली बारी देखते, तो स्कोर ज़्यादा बताते. सिर्फ़ आखिरी देखते, तो कम. जबकि तरीका वही है!",
+   "caption": "Sirf pehli baari dekhte, toh score zyada bataate. Sirf aakhiri dekhte, toh kam. Jabki tareeka wahi hai!",
+   "clear": true,
+   "add": [
+    {
+     "text": "Sirf pehli: 0.975",
+     "color": "orange",
+     "at": "Sirf pehli"
+    },
+    {
+     "text": "Sirf aakhiri: 0.894",
+     "color": "blue",
+     "at": "Sirf aakhiri"
+    },
+    {
+     "text": "Average: 0.938",
+     "color": "green",
+     "at": "Jabki"
+    }
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! सौ रो हैं, और पाँच फोल्ड. हर बारी में टेस्ट में कितनी रो होंगी? और ट्रेन में?",
+   "caption": "Ab tumhari baari! 100 row hain, aur 5 fold. Har baari mein test mein kitni row hongi? Aur train mein?",
+   "clear": true,
+   "pause": 1.5,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "100 row, 5 fold",
+     "color": "yellow",
+     "at": "100 row"
+    },
+    {
+     "text": "Test = ?  Train = ?",
+     "color": "white",
+     "at": "Har baari"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Aur train",
+    "where": "right"
+   }
+  },
+  {
+   "say": "सौ भाग पाँच... बीस रो टेस्ट में. बाकी अस्सी ट्रेन में. शाबाश!",
+   "caption": "100 bhaag 5... 20 row test mein. Baaki 80 train mein. Shabaash!",
+   "add": [
+    {
+     "text": "100 / 5 = 20 test",
+     "color": "green",
+     "at": "100 bhaag"
+    },
+    {
+     "text": "100 − 20 = 80 train",
+     "color": "green",
+     "at": "Baaki"
+    }
+   ]
+  },
+  {
+   "say": "फोल्ड कितने रखें? पाँच या दस से शुरू करो. ज़्यादा फोल्ड, तो ज़्यादा मॉडल बनाने पड़ेंगे. और हर टेस्ट छोटा हो जाएगा.",
+   "caption": "Fold kitne rakhein? 5 ya 10 se shuru karo. Zyada fold, toh zyada model banane padenge. Aur har test chhota ho jaayega.",
+   "clear": true,
+   "add": [
+    {
+     "text": "5 ya 10 fold se shuru",
+     "color": "green",
+     "at": "5 ya"
+    },
+    {
+     "text": "Zyada fold: zyada time",
+     "color": "white",
+     "at": "Zyada fold"
+    },
+    {
+     "text": "aur chhota test",
+     "color": "white",
+     "at": "Aur har"
+    }
+   ]
+  },
+  {
+   "say": "रुको, यहाँ गलती होती है! बीस स्टूडेंट की फ़ाइल है. पहले सारे फेल, फिर सारे पास.",
+   "caption": "Ruko, yahan galti hoti hai! 20 student ki file hai. Pehle saare fail, phir saare pass.",
+   "clear": true,
+   "chapter": "Kahan galti hoti hai",
+   "mood": "surprised",
+   "film": "cross-validation/barabar-hissa#0",
+   "film_at": "20 student",
+   "add": [
+    {
+     "text": "Galti yahan hoti hai",
+     "color": "pink"
+    }
+   ]
+  },
+  {
+   "say": "सीधा काट दिया, तो पहले फोल्ड में सारे फेल आ गए! अब मॉडल पास वालों को पहचानता है या नहीं, कैसे पता चलेगा?",
+   "caption": "Seedha kaat diya, toh pehle fold mein saare fail aa gaye! Ab model pass walon ko pehchanta hai ya nahi, kaise pata chalega?",
+   "mood": "confused",
+   "film": "cross-validation/barabar-hissa#2",
+   "film_at": "Seedha"
+  },
+  {
+   "say": "इलाज है स्ट्रैटिफाइड फोल्ड. हर फोल्ड में फेल भी रखो, और पास भी. लगभग बराबर हिस्से में.",
+   "caption": "Ilaaj hai stratified fold. Har fold mein fail bhi rakho, aur pass bhi. Lagbhag barabar hisse mein.",
+   "film": "cross-validation/barabar-hissa#3",
+   "film_at": "Har fold"
+  },
+  {
+   "say": "दूसरी गलती. पूरे डेटा पर स्केलिंग की, फिर फोल्ड बनाए. इससे टेस्ट की झलक पहले ही मिल गई! स्केलिंग हर बार सिर्फ़ ट्रेन से सीखो.",
+   "caption": "Doosri galti. Poore data par scaling ki, phir fold banaye. Isse test ki jhalak pehle hi mil gayi! Scaling har baar sirf train se seekho.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Scaling, phir fold: galat",
+     "color": "pink",
+     "at": "Poore data"
+    },
+    {
+     "text": "Scaling sirf train se: sahi",
+     "color": "green",
+     "at": "Scaling har baar"
+    }
+   ]
+  },
+  {
+   "say": "दो मॉडल में से एक चुनना हो, या डेटा छोटा हो, तो ये करो. लाखों रो हों, तो एक अच्छा टेस्ट हिस्सा भी अक्सर काफ़ी है.",
+   "caption": "2 model mein se ek chunna ho, ya data chhota ho, toh yeh karo. Laakhon row hon, toh ek achha test hissa bhi aksar kaafi hai.",
+   "clear": true,
+   "chapter": "Kab karein",
+   "add": [
+    {
+     "text": "Karo: chhota data, model chunna",
+     "color": "green",
+     "at": "2 model"
+    },
+    {
+     "text": "Laakhon row: 1 hissa kaafi",
+     "color": "white",
+     "at": "Laakhon"
+    }
+   ]
+  },
+  {
+   "say": "और एक टेस्ट सेट फिर भी अलग रखना. उसे बस एक बार देखना, सबसे आखिर में.",
+   "caption": "Aur ek test set phir bhi alag rakhna. Usse bas ek baar dekhna, sabse aakhir mein.",
+   "add": [
+    {
+     "text": "Aakhiri test: bas ek baar",
+     "color": "yellow",
+     "at": "Usse bas"
+    }
+   ]
+  },
+  {
+   "say": "अब थोड़ी प्रैक्टिस! वीडियो रोको, और सोचो.",
+   "caption": "Ab thodi practice! Video roko, aur socho.",
+   "clear": true,
+   "chapter": "Practice",
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "50 row, 5 fold: test mein =",
+     "color": "yellow"
+    },
+    {
+     "text": "10 fold: kitne model?",
+     "color": "yellow"
+    },
+    {
+     "text": "0.8, 0.9, 0.7 ka average =",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "aur socho",
+    "where": [
+     1090,
+     300
+    ],
+    "size": 70
+   }
+  },
+  {
+   "say": "पचास रो में से दस टेस्ट में. दस फोल्ड, तो दस मॉडल. और एवरेज... ज़ीरो पॉइंट आठ!",
+   "caption": "50 row mein se 10 test mein. 10 fold, toh 10 model. Aur average... 0.8!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "10",
+     "color": "green",
+     "at": "10 test",
+     "arrow": false
+    },
+    {
+     "line": 1,
+     "text": "10",
+     "color": "green",
+     "at": "10 model",
+     "arrow": false
+    },
+    {
+     "line": 2,
+     "text": "0.8",
+     "color": "green",
+     "at": "0.8",
+     "arrow": false
+    }
+   ]
+  },
+  {
+   "say": "वाह, सब सही! अब तक हम नंबर बता रहे थे. अगली बार हाँ या ना बताएँगे, लॉजिस्टिक रिग्रेशन से.",
+   "caption": "Waah, sab sahi! Ab tak hum number bata rahe the. Agli baar haan ya na batayenge, logistic regression se.",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: logistic regression",
+     "color": "yellow",
+     "at": "logistic"
+    }
+   ]
+  },
+  {
+   "say": "तब तक... बाय बाय!",
+   "caption": "Tab tak... bye bye!",
+   "clear": true,
+   "hop": true,
+   "doodle": {
+    "kind": "star",
+    "where": "center"
+   }
+  }
+ ],
+ "youtube": {
+  "search": "cross validation in hindi",
+  "title": "Cross Validation in Hindi: K-Fold 5 baari mein samjho | Machine Learning",
+  "description": "Cross validation in Hindi (क्रॉस वैलिडेशन): 30 ghar, 5 fold, 5 score aur unka average, phir stratified fold aur scaling wali galti.\n\n#CrossValidation #MachineLearning #MLinHindi",
+  "tags": [
+   "cross validation in hindi",
+   "cross validation",
+   "k fold cross validation",
+   "k fold cross validation in hindi",
+   "stratified k fold",
+   "machine learning in hindi"
+  ]
+ }
+}

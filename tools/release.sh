@@ -19,6 +19,9 @@ name=$(grep '^appVersionName=' gradle.properties | cut -d= -f2)
 repo=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
 if gh release view "v$code" >/dev/null 2>&1; then echo "Version $code is already released. Raise appVersionCode."; exit 1; fi
 
+videos=$(python3 -I -c 'import json; print(json.load(open("app/src/main/assets/videos.json"))["baseUrl"].split("/")[-2])')
+[ "$(gh release view "$videos" --json assets --jq '.assets | length')" -ge "$(python3 -I -c 'import json; print(len(json.load(open("app/src/main/assets/videos.json"))["videos"]))')" ] || { echo "The lesson videos are not public yet: tools/videos.py upload"; exit 1; }
+
 tools/check_all.sh
 ./gradlew testDirectDebugUnitTest assembleDirectRelease lintDirectRelease --console=plain -q
 apk="app/build/ML-Lab-$name.apk"

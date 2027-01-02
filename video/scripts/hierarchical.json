@@ -1,0 +1,401 @@
+{
+ "title": "Hierarchical clustering: rishton ka ped",
+ "subtitle": "Unsupervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "(10 + 15 + 8 + 13) / 4",
+   "answer": "11.5"
+  },
+  {
+   "calc": "5 - 2",
+   "answer": "3"
+  },
+  {
+   "calc": "(3 + 5) / 2",
+   "answer": "4"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! तुम्हारा गाँव एक ब्लॉक में है. ब्लॉक एक ज़िले में. और ज़िला एक राज्य में. है ना?",
+   "caption": "Namaste dosto! Tumhara gaon ek block mein hai. Block ek zile mein. Aur zila ek state mein. Hai na?",
+   "chapter": "Group ke andar group",
+   "add": [
+    {
+     "text": "gaon",
+     "color": "yellow",
+     "at": "gaon"
+    },
+    {
+     "text": "block",
+     "color": "blue",
+     "at": "Block"
+    },
+    {
+     "text": "zila",
+     "color": "orange",
+     "at": "zila"
+    },
+    {
+     "text": "state",
+     "color": "green",
+     "at": "state"
+    }
+   ],
+   "mood": "homeEager"
+  },
+  {
+   "say": "तो बताओ, कुल ग्रुप कितने हुए? ये इस पर है, कि तुम कितनी दूर से देख रहे हो! ग्रुप के अंदर ग्रुप हैं.",
+   "caption": "Toh batao, kul group kitne hue? Yeh is par hai, ki tum kitni door se dekh rahe ho! Group ke andar group hain.",
+   "add": [
+    {
+     "text": "Group ke andar group",
+     "color": "white",
+     "at": "Group ke andar"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Toh batao",
+    "where": "right"
+   }
+  },
+  {
+   "say": "हायरार्किकल क्लस्टरिंग ऐसा ही एक पेड़ बनाती है. के पहले से नहीं बताना पड़ता. पेड़ बनाओ, फिर जहाँ चाहो काट लो!",
+   "caption": "Hierarchical clustering aisa hi ek ped banati hai. K pehle se nahi batana padta. Ped banao, phir jahan chaho kaat lo!",
+   "clear": true,
+   "add": [
+    {
+     "text": "Hierarchical clustering",
+     "color": "yellow"
+    },
+    {
+     "text": "1. Ped banao",
+     "color": "blue",
+     "at": "Ped banao"
+    },
+    {
+     "text": "2. Jahan chaho, kaato",
+     "color": "orange",
+     "at": "jahan chaho"
+    }
+   ]
+  },
+  {
+   "say": "पाँच दुकानों पर एक ही चीज़ के दाम हैं. दस, बारह, बीस, पच्चीस, और चालीस. शुरू में सब अकेले हैं.",
+   "caption": "5 dukaanon par ek hi cheez ke daam hain. 10, 12, 20, 25, aur 40. Shuru mein sab akele hain.",
+   "clear": true,
+   "chapter": "Ped kaise banta hai",
+   "film": "hierarchical/ped-banna#0"
+  },
+  {
+   "say": "हर बार बस एक काम. सबसे पास वाले दो ग्रुप जोड़ो! दस और बारह जुड़े, दूरी है दो.",
+   "caption": "Har baar bas ek kaam. Sabse paas wale 2 group jodo! 10 aur 12 jude, doori hai 2.",
+   "film": "hierarchical/ped-banna#1",
+   "film_at": "10 aur"
+  },
+  {
+   "say": "अब सबसे पास कौन? बीस और पच्चीस, दूरी पाँच. देखो, ये पुल थोड़ा ऊपर बना.",
+   "caption": "Ab sabse paas kaun? 20 aur 25, doori 5. Dekho, yeh pul thoda upar bana.",
+   "film": "hierarchical/ped-banna#2",
+   "film_at": "20 aur",
+   "look": true
+  },
+  {
+   "say": "अब बीच वाला ग्रुप किससे जुड़े? बाईं तरफ़ से एवरेज दूरी ग्यारह पॉइंट पाँच है. चालीस से... सत्रह पॉइंट पाँच.",
+   "caption": "Ab beech wala group kisse jude? Baayein taraf se average doori 11.5 hai. 40 se... 17.5.",
+   "film": "hierarchical/ped-banna#3",
+   "film_at": "Baayein"
+  },
+  {
+   "say": "छोटी दूरी जीत गई! दोनों जोड़ियाँ मिल गईं. बेचारा चालीस अब भी अकेला है.",
+   "caption": "Chhoti doori jeet gayi! Dono jodiyan mil gayi. Bechara 40 ab bhi akela hai.",
+   "film": "hierarchical/ped-banna#4",
+   "film_at": "Dono"
+  },
+  {
+   "say": "आखिर में चालीस भी जुड़ गया. लो, पेड़ पूरा! इस तस्वीर को कहते हैं... डेंड्रोग्राम.",
+   "caption": "Aakhir mein 40 bhi jud gaya. Lo, ped poora! Is tasveer ko kehte hain... dendrogram.",
+   "film": "hierarchical/ped-banna#5",
+   "hop": "Lo, ped"
+  },
+  {
+   "say": "इसे पढ़ना आसान है. जो नीचे मिले, वो एक जैसे. जो ऊपर जाकर मिले, वो बहुत अलग.",
+   "caption": "Ise padhna aasaan hai. Jo neeche mile, woh ek jaise. Jo upar jaakar mile, woh bahut alag.",
+   "clear": true,
+   "add": [
+    {
+     "text": "neeche mile: milte-julte",
+     "color": "blue",
+     "at": "Jo neeche"
+    },
+    {
+     "text": "upar mile: alag",
+     "color": "orange",
+     "at": "Jo upar"
+    }
+   ]
+  },
+  {
+   "say": "अब एक सवाल. दो ग्रुप की दूरी किस पॉइंट से नापें? यहाँ चार जोड़ियाँ बनती हैं, तो चार दूरियाँ. इसी नियम को लिंकेज कहते हैं.",
+   "caption": "Ab ek sawaal. 2 group ki doori kis point se naapein? Yahan 4 jodiyan banti hain, toh 4 dooriyan. Isi niyam ko linkage kehte hain.",
+   "clear": true,
+   "chapter": "Linkage: doori ka niyam",
+   "film": "hierarchical/linkage#1",
+   "film_at": "Yahan",
+   "add": [
+    {
+     "text": "Linkage",
+     "color": "yellow",
+     "at": "Isi niyam"
+    }
+   ]
+  },
+  {
+   "say": "सिंगल लिंकेज सबसे पास वाली जोड़ी लेता है. बारह और बीस, दूरी आठ.",
+   "caption": "Single linkage sabse paas wali jodi leta hai. 12 aur 20, doori 8.",
+   "film": "hierarchical/linkage#2",
+   "film_at": "sabse paas"
+  },
+  {
+   "say": "कंप्लीट लिंकेज सबसे दूर वाली जोड़ी लेता है. दस और पच्चीस, दूरी पंद्रह.",
+   "caption": "Complete linkage sabse door wali jodi leta hai. 10 aur 25, doori 15.",
+   "film": "hierarchical/linkage#3",
+   "film_at": "sabse door"
+  },
+  {
+   "say": "और एवरेज लिंकेज? चारों को जोड़ो, छियालीस. चार से भाग दो... ग्यारह पॉइंट पाँच! यही हमने पेड़ में लिया था.",
+   "caption": "Aur average linkage? Chaaron ko jodo, 46. 4 se bhaag do... 11.5! Yahi humne ped mein liya tha.",
+   "film": "hierarchical/linkage#4",
+   "film_at": "Chaaron",
+   "extend": [
+    {
+     "line": 0,
+     "text": "46 / 4 = 11.5",
+     "color": "green",
+     "at": "4 se bhaag"
+    }
+   ]
+  },
+  {
+   "say": "एक और है, वार्ड. वो देखता है कि जोड़ने से बिखराव कितना बढ़ा. नंबर वाले डेटा पर लोग अक्सर इसी से शुरू करते हैं.",
+   "caption": "Ek aur hai, Ward. Woh dekhta hai ki jodne se bikhraav kitna badha. Number wale data par log aksar isi se shuru karte hain.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Ward: bikhraav kam badhe",
+     "color": "yellow",
+     "at": "Woh dekhta"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "Number",
+    "where": [
+     1060,
+     200
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "अब पेड़ को काटते हैं! तीन की ऊँचाई पर एक सीधी लाइन खींची. नीचे जो जुड़ा है, वो एक ग्रुप. हो गए चार ग्रुप.",
+   "caption": "Ab ped ko kaatte hain! 3 ki oonchai par ek seedhi line kheenchi. Neeche jo juda hai, woh ek group. Ho gaye 4 group.",
+   "clear": true,
+   "chapter": "Ped ko kaatna",
+   "film": "hierarchical/ped-kaatna#1"
+  },
+  {
+   "say": "लाइन ऊपर करो, आठ पर. अब तीन ग्रुप. पेड़ वही है, बस काटने की जगह बदली!",
+   "caption": "Line upar karo, 8 par. Ab 3 group. Ped wahi hai, bas kaatne ki jagah badli!",
+   "film": "hierarchical/ped-kaatna#2",
+   "look": true
+  },
+  {
+   "say": "कहाँ काटें? अक्सर वहाँ, जहाँ दो जोड़ के बीच सबसे लंबा खाली फासला हो. यहाँ वो बोलता है... दो ग्रुप.",
+   "caption": "Kahan kaatein? Aksar wahan, jahan 2 jod ke beech sabse lamba khaali faasla ho. Yahan woh bolta hai... 2 group.",
+   "film": "hierarchical/ped-kaatna#4",
+   "film_at": "Aksar"
+  },
+  {
+   "say": "अब तुम्हारी बारी! इस पेड़ में जोड़ बने दो, पाँच, ग्यारह पॉइंट पाँच, और लगभग तेईस पर. दस पर काटो, तो कितने ग्रुप?",
+   "caption": "Ab tumhari baari! Is ped mein jod bane 2, 5, 11.5, aur lagbhag 23 par. 10 par kaato, toh kitne group?",
+   "clear": true,
+   "chapter": "Tumhari baari",
+   "add": [
+    {
+     "text": "Jod: 2, 5, 11.5, 23.25",
+     "color": "white",
+     "at": "2, 5"
+    },
+    {
+     "text": "10 par kaato: kitne group?",
+     "color": "yellow",
+     "at": "10 par"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "toh kitne",
+    "where": [
+     1090,
+     250
+    ],
+    "size": 70
+   },
+   "pause": 1.5,
+   "mood": "homeEager"
+  },
+  {
+   "say": "दस से नीचे सिर्फ़ दो जोड़ हुए. पाँच पॉइंट थे, हर जोड़ से एक ग्रुप कम. तो पाँच में से दो गए... तीन! शाबाश!",
+   "caption": "10 se neeche sirf 2 jod hue. 5 point the, har jod se ek group kam. Toh 5 mein se 2 gaye... 3! Shabaash!",
+   "add": [
+    {
+     "text": "5 − 2 = 3 group",
+     "color": "green",
+     "at": "Toh 5"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "रुको! एक बात ध्यान रखना. जो दो ग्रुप जुड़ गए, वो बाद में अलग नहीं होते. शुरू का गलत जोड़, आखिर तक साथ चलता है.",
+   "caption": "Ruko! Ek baat dhyan rakhna. Jo 2 group jud gaye, woh baad mein alag nahi hote. Shuru ka galat jod, aakhir tak saath chalta hai.",
+   "clear": true,
+   "chapter": "Galti aur practice",
+   "add": [
+    {
+     "text": "Juda, toh juda hi rahega",
+     "color": "pink",
+     "at": "Jo 2"
+    }
+   ],
+   "mood": "surprised"
+  },
+  {
+   "say": "और नया पॉइंट आए, तो प्रेडिक्ट मत ढूँढना. पेड़ सिर्फ़ पुराने पॉइंट का बना है. उसको दोबारा बनाना पड़ेगा.",
+   "caption": "Aur naya point aaye, toh predict mat dhoondna. Ped sirf purane points ka bana hai. Usko dobara banana padega.",
+   "add": [
+    {
+     "text": "Naya point: ped dobara banao",
+     "color": "pink",
+     "at": "Usko dobara"
+    }
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "छोटा डेटा हो, और रिश्ते समझने हों, तो ये बढ़िया है. पर दस हज़ार पॉइंट में लगभग पाँच करोड़ जोड़ियाँ बनती हैं! वहाँ के मीन्स लो.",
+   "caption": "Chhota data ho, aur rishte samajhne hon, toh yeh badhiya hai. Par 10,000 points mein lagbhag 5 crore jodiyan banti hain! Wahan K-Means lo.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Chhota data: ped",
+     "color": "green",
+     "at": "Chhota"
+    },
+    {
+     "text": "Bada data: K-Means",
+     "color": "orange",
+     "at": "Wahan"
+    }
+   ]
+  },
+  {
+   "say": "अब प्रैक्टिस का टाइम! रोको, और सोचो.",
+   "caption": "Ab practice ka time! Roko, aur socho.",
+   "clear": true,
+   "add": [
+    {
+     "text": "3 aur 5 ka average =",
+     "color": "yellow"
+    },
+    {
+     "text": "Sabse paas wali jodi =",
+     "color": "yellow"
+    },
+    {
+     "text": "6 points, 1 jod: kitne group?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Roko",
+    "where": [
+     1085,
+     350
+    ],
+    "size": 65
+   },
+   "pause": 2,
+   "mood": "homeEager"
+  },
+  {
+   "say": "तीन और पाँच का एवरेज चार. सबसे पास वाली जोड़ी, सिंगल. और छह पॉइंट में एक जोड़... तो पाँच ग्रुप!",
+   "caption": "3 aur 5 ka average 4. Sabse paas wali jodi, single. Aur 6 points mein ek jod... toh 5 group!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "4",
+     "color": "green",
+     "arrow": false,
+     "at": "average 4"
+    },
+    {
+     "line": 1,
+     "text": "single",
+     "color": "green",
+     "arrow": false,
+     "at": "single"
+    },
+    {
+     "line": 2,
+     "text": "5",
+     "color": "green",
+     "arrow": false,
+     "at": "toh 5"
+    }
+   ]
+  },
+  {
+   "say": "क्या बात है! अगले वीडियो में डीबी स्कैन, जो भीड़ देखकर ग्रुप बनाता है. तब तक... बाय बाय!",
+   "caption": "Kya baat hai! Agle video mein DBSCAN, jo bheed dekhkar group banata hai. Tab tak... bye bye!",
+   "clear": true,
+   "add": [
+    {
+     "text": "Agla: DBSCAN",
+     "color": "yellow",
+     "at": "Agle"
+    }
+   ],
+   "doodle": {
+    "kind": "smile",
+    "at": "Tab tak",
+    "where": [
+     640,
+     370
+    ],
+    "size": 90
+   },
+   "hop": "Tab tak"
+  }
+ ],
+ "youtube": {
+  "search": "hierarchical clustering in hindi",
+  "title": "Hierarchical Clustering in Hindi: ped banao, phir kaato | Dendrogram, Linkage",
+  "description": "Hierarchical clustering in Hindi (हायरार्किकल क्लस्टरिंग): 5 daam se haath se ped banao, dendrogram padho, linkage samjho, aur ped ko kaat kar group lo.\n\n#MachineLearning #Clustering #MLinHindi",
+  "tags": [
+   "hierarchical clustering in hindi",
+   "hierarchical clustering",
+   "dendrogram",
+   "agglomerative clustering",
+   "single linkage complete linkage",
+   "unsupervised learning in hindi",
+   "machine learning in hindi"
+  ]
+ }
+}

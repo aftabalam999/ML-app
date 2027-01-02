@@ -1,0 +1,351 @@
+{
+ "title": "Tensor: numbers ka dabba",
+ "subtitle": "PyTorch aur Deep Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "1 * 1 + 2 * 3",
+   "answer": "7"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! सिनेमा हॉल में अपनी सीट कैसे ढूँढते हो? पहले रो देखते हो... फिर सीट नंबर. यानी दो पते!",
+   "caption": "Namaste dosto! Cinema hall mein apni seat kaise dhoondte ho? Pehle row dekhte ho... phir seat number. Yaani 2 pate!",
+   "chapter": "Numbers ka dabba",
+   "add": [
+    {
+     "text": "Row",
+     "color": "blue",
+     "at": "Pehle row"
+    },
+    {
+     "text": "Seat number",
+     "color": "orange",
+     "at": "phir seat"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Cinema",
+    "where": "right"
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "कंप्यूटर भी नंबर ऐसे ही रखता है. एक डब्बा, और हर नंबर का अपना पता. पाई टॉर्च में इस डब्बे का नाम है... टेंसर!",
+   "caption": "Computer bhi number aise hi rakhta hai. Ek dabba, aur har number ka apna pata. PyTorch mein is dabbe ka naam hai... tensor!",
+   "clear": true,
+   "add": [
+    {
+     "text": "Tensor = numbers ka dabba",
+     "color": "green",
+     "at": "tensor"
+    }
+   ],
+   "hop": "tensor"
+  },
+  {
+   "say": "आज का तापमान, इकतीस. बस एक अकेला नंबर. इसे ढूँढने के लिए कोई पता नहीं चाहिए. ये है ज़ीरो डायमेंशन.",
+   "caption": "Aaj ka taapmaan, 31. Bas ek akela number. Ise dhoondne ke liye koi pata nahi chahiye. Yeh hai 0 dimension.",
+   "clear": true,
+   "chapter": "Dimension ginna",
+   "film": "torch-tensor/kitne-pate#0"
+  },
+  {
+   "say": "अब चार दिन का तापमान, एक लाइन में. एक पता चाहिए, कौन सा दिन? और गिनती... ज़ीरो से शुरू होती है!",
+   "caption": "Ab 4 din ka taapmaan, ek line mein. Ek pata chahiye, kaunsa din? Aur ginti... 0 se shuru hoti hai!",
+   "film": "torch-tensor/kitne-pate#1"
+  },
+  {
+   "say": "तीन शहर, हर शहर के चार दिन. लो, टेबल बन गई! अब दो पते चाहिए. पहले रो, फिर कॉलम.",
+   "caption": "3 sheher, har sheher ke 4 din. Lo, table ban gayi! Ab 2 pate chahiye. Pehle row, phir column.",
+   "film": "torch-tensor/kitne-pate#2",
+   "film_at": "Lo, table"
+  },
+  {
+   "say": "दो महीने हों, तो दो टेबल, एक के पीछे एक. अब तीन पते लगेंगे. याद रखो... जितने पते, उतने डायमेंशन!",
+   "caption": "2 mahine hon, toh 2 table, ek ke peeche ek. Ab 3 pate lagenge. Yaad rakho... jitne pate, utne dimension!",
+   "film": "torch-tensor/kitne-pate#3",
+   "film_hide": [
+    "v0_1_2",
+    "v0_1_3",
+    "v0_2_2",
+    "v0_2_3"
+   ]
+  },
+  {
+   "say": "एक रंगीन फोटो में तीन रंग होते हैं. मान लो, हर रंग में बत्तीस रो और बत्तीस कॉलम. तो शेप है तीन, बत्तीस, बत्तीस.",
+   "caption": "Ek rangeen photo mein 3 rang hote hain. Maan lo, har rang mein 32 row aur 32 column. Toh shape hai 3, 32, 32.",
+   "clear": true,
+   "add": [
+    {
+     "text": "1 photo: (3, 32, 32)",
+     "color": "yellow",
+     "at": "Toh shape"
+    }
+   ]
+  },
+  {
+   "say": "आठ फोटो का पैकेट हो, तो आगे बस एक आठ और लग जाता है. हो गए चार डायमेंशन!",
+   "caption": "8 photo ka packet ho, toh aage bas ek 8 aur lag jaata hai. Ho gaye 4 dimension!",
+   "add": [
+    {
+     "text": "8 photo: (8, 3, 32, 32)",
+     "color": "green",
+     "at": "toh aage"
+    }
+   ]
+  },
+  {
+   "say": "टेंसर के सारे नंबर एक ही टाइप के होते हैं. एक लिखो, तो इंट. एक पॉइंट ज़ीरो लिखो, तो फ्लोट. वेट हमेशा फ्लोट होते हैं.",
+   "caption": "Tensor ke saare number ek hi type ke hote hain. 1 likho, toh int. 1.0 likho, toh float. Weight hamesha float hote hain.",
+   "clear": true,
+   "chapter": "Type, jagah aur dim",
+   "add": [
+    {
+     "text": "1 = int64",
+     "color": "blue",
+     "at": "1 likho"
+    },
+    {
+     "text": "1.0 = float32",
+     "color": "orange",
+     "at": "1.0 likho"
+    }
+   ]
+  },
+  {
+   "say": "और जगह का ध्यान रखो. सी पी यू और जी पी यू दो अलग कमरे हैं. मॉडल और डेटा एक ही कमरे में होने चाहिए, वरना एरर!",
+   "caption": "Aur jagah ka dhyan rakho. CPU aur GPU 2 alag kamre hain. Model aur data ek hi kamre mein hone chahiye, warna error!",
+   "add": [
+    {
+     "text": "Model aur data: ek hi jagah",
+     "color": "green",
+     "at": "Model aur"
+    }
+   ]
+  },
+  {
+   "say": "अब डिम, जिसमें सबसे ज़्यादा उलझन होती है. दो स्टूडेंट हैं, और तीन सब्जेक्ट के मार्क्स. शेप है दो, तीन.",
+   "caption": "Ab dim, jismein sabse zyada uljhan hoti hai. 2 student hain, aur 3 subject ke marks. Shape hai 2, 3.",
+   "clear": true,
+   "film": "torch-tensor/dim-gayab#0",
+   "film_at": "2 student"
+  },
+  {
+   "say": "डिम एक पर एवरेज लेना है. डिम एक मतलब कॉलम. तो हर रो, दाईं तरफ़ मिलती जाएगी.",
+   "caption": "Dim 1 par average lena hai. Dim 1 matlab column. Toh har row, daayein taraf milti jaayegi.",
+   "film": "torch-tensor/dim-gayab#1"
+  },
+  {
+   "say": "लो, तीन कॉलम गायब! हर स्टूडेंट का एवरेज बचा. सत्तर और साठ.",
+   "caption": "Lo, 3 column gayab! Har student ka average bacha. 70 aur 60.",
+   "film": "torch-tensor/dim-gayab#2",
+   "mood": "surprised"
+  },
+  {
+   "say": "और डिम ज़ीरो पर लो, तो दोनों रो गायब. हर सब्जेक्ट का एवरेज बचेगा. याद रखो... जो डिम लिखोगे, वही गायब होगा!",
+   "caption": "Aur dim 0 par lo, toh dono row gayab. Har subject ka average bachega. Yaad rakho... jo dim likhoge, wahi gayab hoga!",
+   "film": "torch-tensor/dim-gayab#4",
+   "film_at": "toh dono",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब टेंसर का गुणा, जो हर नेटवर्क में चलता है. पहले वाले की एक रो, दूसरे वाले के एक कॉलम से मिलती है.",
+   "caption": "Ab tensor ka guna, jo har network mein chalta hai. Pehle wale ki ek row, doosre wale ke ek column se milti hai.",
+   "clear": true,
+   "chapter": "Matrix ka guna",
+   "film": "torch-tensor/matrix-guna#0"
+  },
+  {
+   "say": "एक गुणा एक, एक. दो गुणा तीन, छह. दोनों को जोड़ा... सात!",
+   "caption": "1 guna 1, 1. 2 guna 3, 6. Dono ko joda... 7!",
+   "film": "torch-tensor/matrix-guna#1",
+   "look": true
+  },
+  {
+   "say": "बाकी तीन भी ऐसे ही निकले. हर जवाब एक रो और एक कॉलम से बना.",
+   "caption": "Baaki 3 bhi aise hi nikle. Har jawab ek row aur ek column se bana.",
+   "film": "torch-tensor/matrix-guna#4"
+  },
+  {
+   "say": "पर स्टार वाला गुणा बिलकुल अलग है! उसमें हर नंबर, बस अपनी जगह वाले साथी से गुणा होता है.",
+   "caption": "Par star wala guna bilkul alag hai! Usmein har number, bas apni jagah wale saathi se guna hota hai.",
+   "film": "torch-tensor/matrix-guna#5",
+   "mood": "surprised"
+  },
+  {
+   "say": "मैट्रिक्स गुणा का नियम. बीच वाले दोनों नंबर बराबर होने चाहिए. और बाहर वाले नंबर, जवाब की शेप बनाते हैं.",
+   "caption": "Matrix guna ka niyam. Beech wale dono number barabar hone chahiye. Aur baahar wale number, jawab ki shape banate hain.",
+   "clear": true,
+   "add": [
+    {
+     "text": "(64, 784) @ (784, 128)",
+     "color": "white",
+     "at": "Beech wale"
+    },
+    {
+     "text": "jawab: (64, 128)",
+     "color": "green",
+     "at": "Aur baahar"
+    }
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब तुम्हारी बारी! दो, तीन वाले टेंसर को, तीन, चार वाले से गुणा किया. जवाब की शेप क्या होगी?",
+   "caption": "Ab tumhari baari! 2, 3 wale tensor ko, 3, 4 wale se guna kiya. Jawab ki shape kya hogi?",
+   "clear": true,
+   "chapter": "Tumhari baari",
+   "add": [
+    {
+     "text": "(2, 3) @ (3, 4) = ?",
+     "color": "yellow",
+     "at": "2, 3 wale"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Jawab",
+    "where": "right"
+   },
+   "pause": 1.5,
+   "mood": "homeEager"
+  },
+  {
+   "say": "बीच में तीन और तीन, बराबर हैं. तो चलेगा! बाहर बचे दो और चार. शेप है... दो, चार. शाबाश!",
+   "caption": "Beech mein 3 aur 3, barabar hain. Toh chalega! Baahar bache 2 aur 4. Shape hai... 2, 4. Shabaash!",
+   "add": [
+    {
+     "text": "Shape: (2, 4)",
+     "color": "green",
+     "at": "Shape hai"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "रुको, एक आम गलती! पूरे नंबर वाले टेंसर पर एवरेज माँगोगे, तो एरर आएगा. नंबर के बाद पॉइंट लगाओ, तो वो फ्लोट बन जाता है.",
+   "caption": "Ruko, ek aam galti! Poore number wale tensor par average maangoge, toh error aayega. Number ke baad point lagao, toh woh float ban jaata hai.",
+   "clear": true,
+   "add": [
+    {
+     "text": "[1, 2] ka mean: error",
+     "color": "pink",
+     "at": "Poore number"
+    },
+    {
+     "text": "[1., 2.] ka mean: chalega",
+     "color": "green",
+     "at": "Number ke"
+    }
+   ],
+   "mood": "surprised"
+  },
+  {
+   "say": "प्रैक्टिस करें? वीडियो रोको, और तीनों सोचो.",
+   "caption": "Practice karein? Video roko, aur teenon socho.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Shape (5, 7): kitne dimension?",
+     "color": "yellow"
+    },
+    {
+     "text": "(4, 6), dim 0 gayab: kya bacha?",
+     "color": "yellow"
+    },
+    {
+     "text": "(2, 3) @ (2, 3) chalega?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "clock",
+    "at": "Video",
+    "where": [
+     1085,
+     350
+    ],
+    "size": 60
+   },
+   "pause": 2,
+   "mood": "homeEager"
+  },
+  {
+   "say": "दो पते, तो दो डायमेंशन. चार गायब, तो बचे छह नंबर. और तीसरा? बीच में तीन और दो हैं... तो नहीं चलेगा!",
+   "caption": "2 pate, toh 2 dimension. 4 gayab, toh bache 6 number. Aur teesra? Beech mein 3 aur 2 hain... toh nahi chalega!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "2",
+     "color": "green",
+     "arrow": false,
+     "at": "2 dimension"
+    },
+    {
+     "line": 1,
+     "text": "6",
+     "color": "green",
+     "arrow": false,
+     "at": "6 number"
+    },
+    {
+     "line": 2,
+     "text": "nahi",
+     "color": "green",
+     "arrow": false,
+     "at": "nahi chalega"
+    }
+   ]
+  },
+  {
+   "say": "बढ़िया, टेंसर पक्का हो गया! अगले वीडियो में इसी डब्बे की शेप बदलेंगे, और डब्बे जोड़ेंगे.",
+   "caption": "Badhiya, tensor pakka ho gaya! Agle video mein isi dabbe ki shape badlenge, aur dabbe jodenge.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Agla: shape badalna",
+     "color": "yellow",
+     "at": "Agle"
+    }
+   ],
+   "doodle": {
+    "kind": "star",
+    "at": "Badhiya",
+    "where": [
+     640,
+     370
+    ],
+    "size": 90
+   }
+  },
+  {
+   "say": "तब तक, अपने पते याद रखना... बाय बाय!",
+   "caption": "Tab tak, apne pate yaad rakhna... bye bye!",
+   "clear": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "pytorch tensor in hindi",
+  "title": "PyTorch Tensor in Hindi: shape, dim aur matrix guna | Deep Learning",
+  "description": "PyTorch tensor in Hindi (टेंसर): dimension kaise ginte hain, dim 0 aur dim 1 mein kya gayab hota hai, aur matrix ka guna step by step.\n\n#PyTorch #DeepLearning #MLinHindi",
+  "tags": [
+   "pytorch tensor in hindi",
+   "pytorch tensor",
+   "pytorch tensor dimensions",
+   "pytorch tutorial in hindi",
+   "matrix multiplication pytorch",
+   "pytorch for beginners",
+   "deep learning in hindi"
+  ]
+ }
+}

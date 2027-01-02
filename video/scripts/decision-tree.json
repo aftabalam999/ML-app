@@ -1,0 +1,449 @@
+{
+ "title": "Decision tree",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "0.48 - 0.317",
+   "answer": "0.163"
+  },
+  {
+   "calc": "0.6 ** 2 + 0.4 ** 2",
+   "answer": "0.52"
+  },
+  {
+   "calc": "1 - 0.52",
+   "answer": "0.48"
+  },
+  {
+   "calc": "1 - 1",
+   "answer": "0"
+  },
+  {
+   "calc": "1 - (0.5 ** 2 + 0.5 ** 2)",
+   "answer": "0.5"
+  },
+  {
+   "calc": "0.5 - 0.3",
+   "answer": "0.2"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! चाय वाला सुबह सोचता है, आज स्टॉल चलेगा या नहीं? वो कोई फॉर्मूला नहीं लगाता. बस सवाल पूछता है!",
+   "caption": "Namaste dosto! Chai wala subah sochta hai, aaj stall chalega ya nahi? Woh koi formula nahi lagaata. Bas sawaal poochhta hai!",
+   "chapter": "Sawaalon ka ped",
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Baarish hai kya?",
+     "color": "blue",
+     "at": "Bas sawaal"
+    },
+    {
+     "text": "Weekend hai kya?",
+     "color": "orange",
+     "at": 0.9
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "aaj stall",
+    "where": "right"
+   }
+  },
+  {
+   "say": "डिसीज़न ट्री भी यही करता है. एक सवाल, हाँ या ना... फिर अगला सवाल. और सबसे नीचे, जवाब!",
+   "caption": "Decision tree bhi yahi karta hai. Ek sawaal, haan ya na... phir agla sawaal. Aur sabse neeche, jawab!",
+   "add": [
+    {
+     "text": "Sawaal, haan ya na, jawab",
+     "color": "green",
+     "at": "Ek sawaal"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "phir agla",
+    "where": [
+     640,
+     410
+    ],
+    "size": 75
+   }
+  },
+  {
+   "say": "ये पेड़ उल्टा है. सबसे ऊपर वाला सवाल है रूट, यानी जड़. और जहाँ जवाब मिल जाए, वो है लीफ, यानी पत्ता.",
+   "caption": "Yeh ped ulta hai. Sabse upar wala sawaal hai root, yaani jad. Aur jahan jawab mil jaaye, woh hai leaf, yaani patta.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Root: pehla sawaal",
+     "color": "yellow",
+     "at": "Sabse upar"
+    },
+    {
+     "text": "Leaf: jawab",
+     "color": "green",
+     "at": "Aur jahan"
+    }
+   ],
+   "doodle": {
+    "kind": "smile",
+    "at": "ulta",
+    "where": [
+     1060,
+     190
+    ],
+    "size": 85
+   }
+  },
+  {
+   "say": "असली मुश्किल है, पहला सवाल कौन सा हो? ये दस दिन देखो. छह दिन स्टॉल खूब चला, और चार दिन नहीं.",
+   "caption": "Asli mushkil hai, pehla sawaal kaunsa ho? Yeh 10 din dekho. 6 din stall khoob chala, aur 4 din nahi.",
+   "clear": true,
+   "chapter": "Pehla sawaal",
+   "film": "decision-tree/pehla-sawaal#0",
+   "film_at": "Yeh 10",
+   "film_hide": [
+    "g"
+   ],
+   "add": [
+    {
+     "text": "Pehla sawaal?",
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "say": "ग्रुप कितना मिला जुला है, ये नापती है गिनी. पूरा साफ ग्रुप हो, तो ज़ीरो. यहाँ है ज़ीरो पॉइंट चार आठ.",
+   "caption": "Group kitna mila-jula hai, yeh naapti hai Gini. Poora saaf group ho, toh 0. Yahan hai 0.48.",
+   "film": "decision-tree/pehla-sawaal#0",
+   "film_at": "Yahan hai"
+  },
+  {
+   "say": "पहले वीकेंड से बाँटकर देखो. दोनों तरफ़ वही, तीन अच्छे और दो खराब दिन. गिनी ज़रा भी नहीं घटी. बेकार सवाल!",
+   "caption": "Pehle weekend se baantkar dekho. Dono taraf wahi, 3 achhe aur 2 kharab din. Gini zara bhi nahi ghati. Bekaar sawaal!",
+   "mood": "confused",
+   "film": "decision-tree/pehla-sawaal#1",
+   "film_at": "Dono taraf"
+  },
+  {
+   "say": "अब बारिश से बाँटो. एक तरफ़ ज़्यादातर खराब दिन, दूसरी तरफ़ ज़्यादातर अच्छे. ग्रुप साफ हो गए!",
+   "caption": "Ab baarish se baanto. Ek taraf zyadatar kharab din, doosri taraf zyadatar achhe. Group saaf ho gaye!",
+   "look": true,
+   "film": "decision-tree/pehla-sawaal#3",
+   "film_at": "Ek taraf",
+   "film_hide": [
+    "r"
+   ]
+  },
+  {
+   "say": "गिनी घट गई! जितनी घटी, उसे गेन कहते हैं. वीकेंड से गेन ज़ीरो था. तो बारिश जीती, वही रूट बन गई!",
+   "caption": "Gini ghat gayi! Jitni ghati, usse gain kehte hain. Weekend se gain 0 tha. Toh baarish jeeti, wahi root ban gayi!",
+   "hop": "baarish jeeti",
+   "film": "decision-tree/pehla-sawaal#4",
+   "film_at": "baarish jeeti",
+   "film_hide": [
+    "r"
+   ],
+   "extend": [
+    {
+     "line": 0,
+     "text": "0.48 − 0.317 = 0.163",
+     "color": "green",
+     "at": "Jitni"
+    }
+   ]
+  },
+  {
+   "say": "गिनी निकालें कैसे? छह अच्छे, चार खराब, यानी हिस्से ज़ीरो पॉइंट छह और ज़ीरो पॉइंट चार. दोनों के स्क्वेयर जोड़ो, और एक में से घटा दो.",
+   "caption": "Gini nikaalein kaise? 6 achhe, 4 kharab, yaani hisse 0.6 aur 0.4. Dono ke square jodo, aur 1 mein se ghata do.",
+   "clear": true,
+   "chapter": "Gini ka hisaab",
+   "good": true,
+   "add": [
+    {
+     "text": "6 achhe, 4 kharab",
+     "color": "yellow",
+     "at": "6 achhe"
+    },
+    {
+     "text": "0.6² + 0.4² = 0.52",
+     "color": "white",
+     "at": "Dono ke"
+    },
+    {
+     "text": "Gini = 1 − 0.52 = 0.48",
+     "color": "green",
+     "at": "aur 1 mein"
+    }
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! एक डिब्बे में पाँच स्टूडेंट हैं, और सब के सब पास. इसकी गिनी कितनी?",
+   "caption": "Ab tumhari baari! Ek dabbe mein 5 student hain, aur sab ke sab pass. Iski Gini kitni?",
+   "clear": true,
+   "pause": 1.5,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "5 pass, 0 fail",
+     "color": "yellow",
+     "at": "aur sab"
+    },
+    {
+     "text": "Gini = ?",
+     "color": "white",
+     "at": "Iski"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Iski",
+    "where": "right"
+   }
+  },
+  {
+   "say": "पूरा हिस्सा पास का है, यानी एक. एक में से एक घटाया... ज़ीरो! बिल्कुल साफ ग्रुप. शाबाश!",
+   "caption": "Poora hissa pass ka hai, yaani 1. 1 mein se 1 ghataya... 0! Bilkul saaf group. Shabaash!",
+   "good": true,
+   "add": [
+    {
+     "text": "1 − 1² = 0",
+     "color": "green",
+     "at": "1 mein se"
+    }
+   ]
+  },
+  {
+   "say": "और सवाल अगर नंबर का हो? ये छह स्टूडेंट हैं, पढ़ाई के घंटों के हिसाब से लाइन में. एफ मतलब फेल, पी मतलब पास.",
+   "caption": "Aur sawaal agar number ka ho? Yeh 6 student hain, padhai ke ghanton ke hisaab se line mein. F matlab fail, P matlab pass.",
+   "clear": true,
+   "chapter": "Number par sawaal",
+   "film": "decision-tree/had-khiske#0",
+   "film_at": "Yeh 6",
+   "film_hide": [
+    "axn"
+   ],
+   "add": [
+    {
+     "text": "Ghante: had kahan?",
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "say": "पहली हद लगाई. बाईं तरफ़ तो साफ है, पर दाईं तरफ़ आधे फेल, आधे पास. अच्छा नहीं!",
+   "caption": "Pehli had lagayi. Baayin taraf toh saaf hai, par daayin taraf aadhe fail, aadhe pass. Achha nahi!",
+   "film": "decision-tree/had-khiske#1",
+   "film_hide": [
+    "axn"
+   ]
+  },
+  {
+   "say": "अब हद चार पर लाओ. देखो, नीचे वाली पट्टी छोटी हो गई. यानी गिनी कम, ग्रुप ज़्यादा साफ.",
+   "caption": "Ab had 4 par laao. Dekho, neeche wali patti chhoti ho gayi. Yaani Gini kam, group zyada saaf.",
+   "film": "decision-tree/had-khiske#2",
+   "film_at": "had 4",
+   "film_hide": [
+    "axn"
+   ]
+  },
+  {
+   "say": "सात पर भी देखा, पर गिनी फिर बढ़ गई. तो चार जीता! सवाल बना, घंटे चार या उससे कम हैं क्या?",
+   "caption": "7 par bhi dekha, par Gini phir badh gayi. Toh 4 jeeta! Sawaal bana, ghante 4 ya usse kam hain kya?",
+   "film": "decision-tree/had-khiske#4",
+   "film_hide": [
+    "axn"
+   ],
+   "extend": [
+    {
+     "line": 0,
+     "text": "4 par!",
+     "color": "green",
+     "at": "4 jeeta"
+    }
+   ]
+  },
+  {
+   "say": "फिर हर डिब्बे के अंदर यही खेल दोहराओ. जब तक ग्रुप साफ ना हो जाए... या हम खुद रोक ना दें.",
+   "caption": "Phir har dabbe ke andar yahi khel dohrao. Jab tak group saaf na ho jaaye... ya hum khud rok na dein.",
+   "clear": true,
+   "add": [
+    {
+     "text": "1. Sab sawaal aazmao",
+     "color": "white",
+     "at": "Phir har"
+    },
+    {
+     "text": "2. Sabse saaf wala chuno",
+     "color": "orange",
+     "at": 0.25
+    },
+    {
+     "text": "3. Har dabbe mein dohrao",
+     "color": "green",
+     "at": 0.45
+    }
+   ]
+  },
+  {
+   "say": "पर रोका नहीं, तो क्या होगा? ये बयालीस स्टूडेंट देखो. पेड़ का हर सवाल इस जगह में एक दीवार खड़ी करेगा.",
+   "caption": "Par roka nahi, toh kya hoga? Yeh 42 student dekho. Ped ka har sawaal is jagah mein ek deewar khadi karega.",
+   "clear": true,
+   "chapter": "Ratna: badi galti",
+   "mood": "surprised",
+   "film": "decision-tree/kamre#0",
+   "film_at": "Yeh 42"
+  },
+  {
+   "say": "तीन सवाल की गहराई तक जाने दिया, तो छह कमरे बने. टेस्ट स्कोर ज़ीरो पॉइंट आठ नौ. बढ़िया!",
+   "caption": "3 sawaal ki gehrai tak jaane diya, toh 6 kamre bane. Test score 0.89. Badhiya!",
+   "film": "decision-tree/kamre#2",
+   "film_at": "toh 6"
+  },
+  {
+   "say": "अब रोक हटा दी. एक दो स्टूडेंट के लिए भी अलग कमरा! ट्रेन स्कोर पूरा एक... पर टेस्ट स्कोर गिर गया. ये है रटना!",
+   "caption": "Ab rok hata di. 1-2 student ke liye bhi alag kamra! Train score poora 1... par test score gir gaya. Yeh hai ratna!",
+   "mood": "confused",
+   "film": "decision-tree/kamre#3",
+   "film_at": "1-2"
+  },
+  {
+   "say": "तो पेड़ पर रोक लगाओ. गहराई कम रखो, या हर पत्ते पर कम से कम कुछ रो रखो. सही नंबर क्रॉस वैलिडेशन से चुनो.",
+   "caption": "Toh ped par rok lagao. Gehrai kam rakho, ya har patte par kam se kam kuch row rakho. Sahi number cross-validation se chuno.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Gehrai par rok",
+     "color": "green",
+     "at": "Gehrai"
+    },
+    {
+     "text": "Patte par kam se kam rows",
+     "color": "green",
+     "at": "ya har"
+    }
+   ]
+  },
+  {
+   "say": "फैसला समझाना हो, तो पेड़ बहुत अच्छा है. स्केलिंग भी नहीं चाहिए. पर डेटा थोड़ा बदला, तो पूरा पेड़ बदल सकता है.",
+   "caption": "Faisla samjhana ho, toh ped bahut achha hai. Scaling bhi nahi chahiye. Par data thoda badla, toh poora ped badal sakta hai.",
+   "clear": true,
+   "chapter": "Use aur practice",
+   "add": [
+    {
+     "text": "Achha: samajhna aasaan",
+     "color": "green",
+     "at": "Faisla"
+    },
+    {
+     "text": "Scaling nahi chahiye",
+     "color": "white",
+     "at": "Scaling"
+    },
+    {
+     "text": "Kamzor: jaldi badal jaata hai",
+     "color": "pink",
+     "at": "Par data"
+    }
+   ]
+  },
+  {
+   "say": "अब प्रैक्टिस! वीडियो रोको, और दिमाग चलाओ.",
+   "caption": "Ab practice! Video roko, aur dimaag chalao.",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 2,
+   "add": [
+    {
+     "text": "2 pass, 2 fail: Gini =",
+     "color": "yellow"
+    },
+    {
+     "text": "Gini 0.5 se 0.3 hui: gain =",
+     "color": "yellow"
+    },
+    {
+     "text": "Scaling chahiye?",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "aur dimaag",
+    "where": [
+     1080,
+     190
+    ],
+    "size": 75
+   }
+  },
+  {
+   "say": "आधा आधा मिला है, तो गिनी ज़ीरो पॉइंट पाँच. गेन, ज़ीरो पॉइंट दो. और स्केलिंग? नहीं चाहिए!",
+   "caption": "Aadha aadha mila hai, toh Gini 0.5. Gain, 0.2. Aur scaling? Nahi chahiye!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "0.5",
+     "color": "green",
+     "at": "0.5",
+     "arrow": false
+    },
+    {
+     "line": 1,
+     "text": "0.2",
+     "color": "green",
+     "at": "0.2",
+     "arrow": false
+    },
+    {
+     "line": 2,
+     "text": "nahi!",
+     "color": "green",
+     "at": "Nahi chahiye",
+     "arrow": false
+    }
+   ]
+  },
+  {
+   "say": "बहुत अच्छे! एक पेड़ जल्दी बदल जाता है. तो क्यों ना सौ पेड़ लगा दें? अगला वीडियो, रैंडम फॉरेस्ट!",
+   "caption": "Bahut achhe! Ek ped jaldi badal jaata hai. Toh kyun na 100 ped laga dein? Agla video, random forest!",
+   "clear": true,
+   "mood": "homeEager",
+   "add": [
+    {
+     "text": "Agla: random forest",
+     "color": "yellow",
+     "at": "random"
+    }
+   ]
+  },
+  {
+   "say": "तब तक... बाय बाय!",
+   "caption": "Tab tak... bye bye!",
+   "clear": true,
+   "hop": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   }
+  }
+ ],
+ "youtube": {
+  "search": "decision tree in hindi",
+  "title": "Decision Tree in Hindi: sahi sawaal, Gini aur ratna | Machine Learning",
+  "description": "Decision tree in Hindi (डिसीज़न ट्री): pehla sawaal kaise chunte hain, Gini aur gain ka hisaab haath se, aur ped ko ratne se kaise rokein.\n\n#DecisionTree #MachineLearning #MLinHindi",
+  "tags": [
+   "decision tree in hindi",
+   "decision tree",
+   "decision tree in machine learning",
+   "gini index in hindi",
+   "information gain in hindi",
+   "machine learning in hindi"
+  ]
+ }
+}

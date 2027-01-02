@@ -23,7 +23,8 @@ class MainActivity : ComponentActivity() {
                 BackHandler(!vm.atRoot) { vm.back() }
                 // A lesson list keeps its place while a lesson is open. Home does not: it opens at the streak.
                 val places = rememberSaveableStateHolder()
-                when (val screen = vm.screen) {
+                // In place of the lesson, not over it: the lesson must not be read out or tapped behind the video.
+                if (vm.watching != null) VideoScreen(vm) else when (val screen = vm.screen) {
                     Screen.Login -> LoginScreen(vm)
                     Screen.Start -> StartScreen(vm)
                     Screen.Home -> HomeScreen(vm)

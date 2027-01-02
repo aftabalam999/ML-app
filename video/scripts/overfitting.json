@@ -1,0 +1,432 @@
+{
+ "title": "Overfitting aur underfitting",
+ "subtitle": "Supervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "99 - 60",
+   "answer": "39"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! एक स्टूडेंट ने पुराने पेपर के सारे जवाब रट लिए. नया पेपर आया... और वो फ़ेल! ऐसा क्यों हुआ?",
+   "caption": "Namaste dosto! Ek student ne purane paper ke saare jawab rat liye. Naya paper aaya... aur woh fail! Aisa kyun hua?",
+   "chapter": "Rattu student",
+   "add": [
+    {
+     "text": "Purana paper: sab sahi",
+     "color": "white",
+     "at": "Ek student"
+    },
+    {
+     "text": "Naya paper: fail!",
+     "color": "pink",
+     "at": "aur woh"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Aisa kyun",
+    "where": "right"
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "क्योंकि उसने समझा नहीं, बस रटा. मॉडल भी यही गलती करता है. इसे कहते हैं ओवरफ़िटिंग.",
+   "caption": "Kyunki usne samjha nahi, bas rata. Model bhi yahi galti karta hai. Isse kehte hain overfitting.",
+   "add": [
+    {
+     "text": "Overfitting = data ko rat lena",
+     "color": "yellow",
+     "at": "Isse kehte"
+    }
+   ]
+  },
+  {
+   "say": "डेटा में दो चीज़ें होती हैं. पैटर्न, जो नए डेटा में भी होगा. और शोर, जो बस इसी डेटा में है. शोर रटना ही गलती है.",
+   "caption": "Data mein 2 cheezein hoti hain. Pattern, jo naye data mein bhi hoga. Aur shor, jo bas isi data mein hai. Shor ratna hi galti hai.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Pattern: naye data mein bhi",
+     "color": "green",
+     "at": "Pattern"
+    },
+    {
+     "text": "Shor: bas isi data mein",
+     "color": "pink",
+     "at": "Aur shor"
+    }
+   ]
+  },
+  {
+   "say": "ये बारह डॉट्स हैं. असली रूल मुड़ता हुआ है, और ऊपर से थोड़ा शोर. तीन मॉडल इससे सीखेंगे.",
+   "caption": "Yeh 12 dots hain. Asli rule mudta hua hai, aur upar se thoda shor. 3 model isse seekhenge.",
+   "clear": true,
+   "chapter": "Teen model",
+   "film": "overfitting/teen-model#0",
+   "film_at": "Yeh 12",
+   "film_hide": [
+    "y20"
+   ]
+  },
+  {
+   "say": "पहला, आलसी मॉडल. सीधी लाइन, जो मुड़ ही नहीं सकती. ट्रेन पर भी बड़ी गलती! इसे कहते हैं अंडरफ़िटिंग.",
+   "caption": "Pehla, aalsi model. Seedhi line, jo mud hi nahi sakti. Train par bhi badi galti! Isse kehte hain underfitting.",
+   "film": "overfitting/teen-model#1",
+   "film_at": "Seedhi line",
+   "film_hide": [
+    "y20"
+   ]
+  },
+  {
+   "say": "दूसरा, समझदार मॉडल. लाइन एक बार मुड़ी, पैटर्न पकड़ लिया, और छोटे मोटे शोर को छोड़ दिया.",
+   "caption": "Doosra, samajhdaar model. Line ek baar mudi, pattern pakad liya, aur chhote mote shor ko chhod diya.",
+   "film": "overfitting/teen-model#2",
+   "film_at": "Line ek",
+   "film_hide": [
+    "y20"
+   ],
+   "look": true
+  },
+  {
+   "say": "तीसरा, रट्टू मॉडल! लगभग हर डॉट के पीछे भागा. गलती सिर्फ़ ज़ीरो पॉइंट तीन. तो ये सबसे अच्छा? रुको ज़रा...",
+   "caption": "Teesra, rattu model! Lagbhag har dot ke peeche bhaaga. Galti sirf 0.3. Toh yeh sabse achha? Ruko zara...",
+   "film": "overfitting/teen-model#3",
+   "film_at": "Lagbhag",
+   "film_hide": [
+    "y20"
+   ],
+   "mood": "confused"
+  },
+  {
+   "say": "अब नए डॉट्स आए, ये खाली गोल. एक जगह असली जवाब सोलह था. इसने बोला माइनस सत्तासी! टेस्ट गलती नौ सौ के पार.",
+   "caption": "Ab naye dots aaye, yeh khaali gol. Ek jagah asli jawab 16 tha. Isne bola minus 87! Test galti 900 ke paar.",
+   "film": "overfitting/teen-model#4",
+   "film_at": "Ab naye",
+   "film_hide": [
+    "y20"
+   ],
+   "mood": "surprised"
+  },
+  {
+   "say": "वही नए डॉट्स समझदार मॉडल को दो. ट्रेन और टेस्ट, दोनों गलतियाँ छोटी, और पास पास. यही चाहिए!",
+   "caption": "Wahi naye dots samajhdaar model ko do. Train aur test, dono galtiyan chhoti, aur paas paas. Yahi chahiye!",
+   "film": "overfitting/teen-model#5",
+   "film_at": "Wahi naye",
+   "film_hide": [
+    "y20"
+   ],
+   "hop": "Yahi chahiye"
+  },
+  {
+   "say": "रट्टू ने ऐसा किया क्यों? उसके पास घुमाने को दस नंबर थे, और डॉट्स सिर्फ़ बारह. इतनी आज़ादी में शोर भी याद हो गया.",
+   "caption": "Rattu ne aisa kiya kyun? Uske paas ghumane ko 10 number the, aur dots sirf 12. Itni azaadi mein shor bhi yaad ho gaya.",
+   "clear": true,
+   "chapter": "Kaise pehchanein",
+   "add": [
+    {
+     "text": "Ghumane ko 10 numbers",
+     "color": "white",
+     "at": "Uske paas"
+    },
+    {
+     "text": "Dots sirf 12",
+     "color": "white",
+     "at": "aur dots"
+    },
+    {
+     "text": "Zyada azaadi, kam data: ratna",
+     "color": "pink",
+     "at": "Itni azaadi"
+    }
+   ]
+  },
+  {
+   "say": "पहचानना आसान है, दोनों स्कोर साथ देखो. ट्रेन नाइंटी फ़ाइव, टेस्ट सिक्सटी एट? बीच में बड़ा गैप... ओवरफ़िटिंग!",
+   "caption": "Pehchanna aasaan hai, dono score saath dekho. Train 95, test 68? Beech mein bada gap... overfitting!",
+   "clear": true,
+   "add": [
+    {
+     "text": "Train 95%, test 68%: overfit",
+     "color": "pink",
+     "at": "Train 95"
+    }
+   ]
+  },
+  {
+   "say": "ट्रेन छियासठ, टेस्ट चौंसठ? दोनों नीचे, अंडरफ़िटिंग. ट्रेन नब्बे, टेस्ट अट्ठासी? दोनों ऊपर, और पास पास. बढ़िया!",
+   "caption": "Train 66, test 64? Dono neeche, underfitting. Train 90, test 88? Dono upar, aur paas paas. Badhiya!",
+   "add": [
+    {
+     "text": "Train 66%, test 64%: underfit",
+     "color": "orange",
+     "at": "Train 66"
+    },
+    {
+     "text": "Train 90%, test 88%: achha",
+     "color": "green",
+     "at": "Train 90"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "अब दो नाम सीखो, बायस और वेरिएंस. हर मॉडल को बारह बार नया डेटा दिया. सही जवाब था चार.",
+   "caption": "Ab 2 naam seekho, bias aur variance. Har model ko 12 baar naya data diya. Sahi jawab tha 4.",
+   "clear": true,
+   "chapter": "Bias aur variance",
+   "film": "overfitting/bias-variance#0",
+   "film_at": "Har model",
+   "film_hide": [
+    "x10"
+   ]
+  },
+  {
+   "say": "सीधी लाइन के सारे जवाब पास पास हैं, पर सच से हटकर. हर बार एक ही तरफ़ की गलती. ये है बायस.",
+   "caption": "Seedhi line ke saare jawab paas paas hain, par sach se hatkar. Har baar ek hi taraf ki galti. Yeh hai bias.",
+   "film": "overfitting/bias-variance#1",
+   "film_at": "Seedhi line",
+   "film_hide": [
+    "x10"
+   ]
+  },
+  {
+   "say": "समझदार मॉडल सच के आस पास रहा. और रट्टू? डेटा ज़रा बदला, और जवाब दूर तक बिखर गए! ये है वेरिएंस.",
+   "caption": "Samajhdaar model sach ke aas paas raha. Aur rattu? Data zara badla, aur jawab door tak bikhar gaye! Yeh hai variance.",
+   "film": "overfitting/bias-variance#3",
+   "film_at": "Samajhdaar",
+   "film_hide": [
+    "x10"
+   ],
+   "mood": "surprised"
+  },
+  {
+   "say": "अब इलाज! रट्टू मॉडल, सिर्फ़ बारह रो. जहाँ डॉट नहीं, वहाँ लाइन झूल रही है.",
+   "caption": "Ab ilaaj! Rattu model, sirf 12 rows. Jahan dot nahi, wahan line jhool rahi hai.",
+   "clear": true,
+   "chapter": "Ilaaj",
+   "film": "overfitting/zyada-rows#0",
+   "film_at": "Rattu",
+   "film_hide": [
+    "y20"
+   ]
+  },
+  {
+   "say": "तीस रो दीं. झूलने की जगह कम हो गई. टेस्ट गलती नौ सौ से गिरकर... लगभग दो!",
+   "caption": "30 rows di. Jhoolne ki jagah kam ho gayi. Test galti 900 se girkar... lagbhag 2!",
+   "film": "overfitting/zyada-rows#1",
+   "film_at": "30 rows",
+   "film_hide": [
+    "y20"
+   ],
+   "hop": "lagbhag 2"
+  },
+  {
+   "say": "सौ रो पर गलती बस एक. मॉडल वही है, पर अब उसने पैटर्न सीख लिया.",
+   "caption": "100 rows par galti bas 1. Model wahi hai, par ab usne pattern seekh liya.",
+   "film": "overfitting/zyada-rows#2",
+   "film_at": "100 rows",
+   "film_hide": [
+    "y20"
+   ]
+  },
+  {
+   "say": "और डेटा ना मिले तो? मॉडल को सीधा करो. बेकार फ़ीचर्स हटाओ. या रिज जैसी सज़ा लगाओ.",
+   "caption": "Aur data na mile toh? Model ko seedha karo. Bekaar features hatao. Ya ridge jaisi saza lagao.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Zyada data, ya...",
+     "color": "green",
+     "at": "Aur data"
+    },
+    {
+     "text": "Model seedha karo",
+     "color": "white",
+     "at": "Model ko"
+    },
+    {
+     "text": "Bekaar features hatao",
+     "color": "white",
+     "at": "Bekaar"
+    },
+    {
+     "text": "Ridge jaisi saza lagao",
+     "color": "white",
+     "at": "Ya ridge"
+    }
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! ट्रेन स्कोर निन्यानवे परसेंट, टेस्ट साठ परसेंट. क्या हुआ, और क्या करोगे?",
+   "caption": "Ab tumhari baari! Train score 99%, test 60%. Kya hua, aur kya karoge?",
+   "clear": true,
+   "add": [
+    {
+     "text": "Train 99%, test 60%",
+     "color": "white",
+     "at": "Train score"
+    },
+    {
+     "text": "Kya hua? Kya karoge?",
+     "color": "yellow",
+     "at": "Kya hua"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Kya hua",
+    "where": [
+     1090,
+     250
+    ],
+    "size": 75
+   },
+   "mood": "homeEager",
+   "pause": 1.5
+  },
+  {
+   "say": "गैप है थर्टी नाइन का, तो ओवरफ़िटिंग! ज़्यादा डेटा दो, या मॉडल को सीधा करो. शाबाश!",
+   "caption": "Gap hai 39 ka, toh overfitting! Zyada data do, ya model ko seedha karo. Shabaash!",
+   "add": [
+    {
+     "text": "99 − 60 = 39 ka gap: overfit",
+     "color": "pink",
+     "at": "Gap hai"
+    },
+    {
+     "text": "Zyada data, ya seedha model",
+     "color": "green",
+     "at": "Zyada data"
+    }
+   ],
+   "good": true
+  },
+  {
+   "say": "एक गलती मत करना. अंडरफ़िटिंग में ज़्यादा रो से खास फ़र्क नहीं पड़ता. लाखों रो दो, सीधी लाइन सीधी ही रहेगी!",
+   "caption": "Ek galti mat karna. Underfitting mein zyada rows se khaas farq nahi padta. Lakhon rows do, seedhi line seedhi hi rahegi!",
+   "clear": true,
+   "chapter": "Galti aur practice",
+   "add": [
+    {
+     "text": "Underfit: rows se khaas farq nahi",
+     "color": "pink",
+     "at": "Underfitting"
+    },
+    {
+     "text": "Naye features, ya tedha model do",
+     "color": "green",
+     "at": "Lakhon"
+    }
+   ],
+   "mood": "confused"
+  },
+  {
+   "say": "प्रैक्टिस करते हैं! वीडियो रोको, और तीनों पहचानो.",
+   "caption": "Practice karte hain! Video roko, aur teeno pehchano.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Train 60%, test 58%:",
+     "color": "yellow"
+    },
+    {
+     "text": "Train 92%, test 90%:",
+     "color": "yellow"
+    },
+    {
+     "text": "Jawab door tak bikhre hain:",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "aur teeno",
+    "where": [
+     1090,
+     190
+    ],
+    "size": 75
+   },
+   "mood": "homeEager",
+   "pause": 2
+  },
+  {
+   "say": "पहला, अंडरफ़िटिंग. दूसरा, अच्छा मॉडल. और जवाब बिखरे हों, तो वेरिएंस ज़्यादा. कमाल कर दिया!",
+   "caption": "Pehla, underfitting. Doosra, achha model. Aur jawab bikhre hon, toh variance zyada. Kamaal kar diya!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "underfit",
+     "color": "green",
+     "arrow": false,
+     "at": "underfitting"
+    },
+    {
+     "line": 1,
+     "text": "achha",
+     "color": "green",
+     "arrow": false,
+     "at": "achha"
+    },
+    {
+     "line": 2,
+     "text": "variance",
+     "color": "green",
+     "arrow": false,
+     "at": "variance"
+    }
+   ],
+   "hop": "Kamaal"
+  },
+  {
+   "say": "अगले वीडियो में एक मज़ेदार सवाल. पाँच किलो बड़ा, या चार हज़ार ग्राम? मिलते हैं, फ़ीचर स्केलिंग में.",
+   "caption": "Agle video mein ek mazedaar sawaal. 5 kilo bada, ya 4000 gram? Milte hain, feature scaling mein.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Agla: feature scaling",
+     "color": "yellow",
+     "at": "Milte"
+    }
+   ],
+   "doodle": {
+    "kind": "star",
+    "at": "Milte",
+    "where": [
+     640,
+     330
+    ],
+    "size": 90
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "तब तक... बाय बाय!",
+   "caption": "Tab tak... bye bye!",
+   "clear": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "overfitting and underfitting in hindi",
+  "title": "Overfitting and Underfitting in Hindi: rattu model ko kaise pakdein | ML",
+  "description": "Overfitting and underfitting in Hindi (ओवरफ़िटिंग और अंडरफ़िटिंग): aalsi, samajhdaar aur rattu model, bias aur variance ka matlab, aur dono ka ilaaj.\n\n#Overfitting #MachineLearning #MLinHindi",
+  "tags": [
+   "overfitting and underfitting in hindi",
+   "overfitting and underfitting",
+   "overfitting and underfitting in machine learning",
+   "bias and variance in hindi",
+   "overfitting in hindi",
+   "machine learning in hindi"
+  ]
+ }
+}

@@ -1,0 +1,405 @@
+{
+ "title": "Sahi K: elbow aur silhouette",
+ "subtitle": "Unsupervised Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "2500 - 100",
+   "answer": "2400"
+  },
+  {
+   "calc": "100 - 62.5",
+   "answer": "37.5"
+  },
+  {
+   "calc": "(8 - 2) / 8",
+   "answer": "0.75"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! मान लो, तुम टी शर्ट बनाते हो. कितने साइज़ रखोगे? दो, पाँच... या बीस?",
+   "caption": "Namaste dosto! Maan lo, tum T-shirt banate ho. Kitne size rakhoge? 2, 5... ya 20?",
+   "chapter": "Kitne group?",
+   "add": [
+    {
+     "text": "Kitne size?",
+     "color": "yellow",
+     "at": "Kitne size"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "2, 5",
+    "where": "right"
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "दो रखे, तो बहुत लोगों को फिट नहीं आएगी. बीस रखे, तो काम बहुत बढ़ जाएगा. के मीन्स में भी यही उलझन है... के कितना रखें?",
+   "caption": "2 rakhe, toh bahut logon ko fit nahi aayegi. 20 rakhe, toh kaam bahut badh jaayega. K-Means mein bhi yahi uljhan hai... K kitna rakhein?",
+   "add": [
+    {
+     "text": "K kitna rakhein?",
+     "color": "green",
+     "at": "K kitna"
+    }
+   ]
+  },
+  {
+   "say": "गलत के दोगे, तो भी कोई एरर नहीं आएगा! तो हमें ग्रुप को नापना पड़ेगा. दो आम तरीके हैं. एल्बो... और सिलुएट.",
+   "caption": "Galat K doge, toh bhi koi error nahi aayega! Toh humein group ko naapna padega. 2 aam tareeke hain. Elbow... aur silhouette.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Galat K: koi error nahi!",
+     "color": "pink",
+     "at": "koi error"
+    },
+    {
+     "text": "1. Elbow",
+     "color": "blue",
+     "at": "Elbow"
+    },
+    {
+     "text": "2. Silhouette",
+     "color": "orange",
+     "at": "aur silhouette"
+    }
+   ]
+  },
+  {
+   "say": "पहले एक नंबर समझो, इनर्शिया. हर पॉइंट की अपने सेंटर से दूरी लो, स्क्वेयर करो, और सब जोड़ दो. यानी, कितना बिखराव बचा.",
+   "caption": "Pehle ek number samjho, inertia. Har point ki apne centre se doori lo, square karo, aur sab jod do. Yaani, kitna bikhraav bacha.",
+   "clear": true,
+   "chapter": "Elbow: kohni dhoondo",
+   "add": [
+    {
+     "text": "Inertia = doori² ka jod",
+     "color": "yellow",
+     "at": "Har point"
+    },
+    {
+     "text": "kam inertia = kasa hua group",
+     "color": "white",
+     "at": "Yaani"
+    }
+   ]
+  },
+  {
+   "say": "अब करके देखते हैं. ये छह लोगों की उम्र है. के बराबर एक, यानी सब एक ही ग्रुप में.",
+   "caption": "Ab karke dekhte hain. Yeh 6 logon ki umar hai. K = 1, yaani sab ek hi group mein.",
+   "clear": true,
+   "film": "sahi-k/kohni#0",
+   "film_hide": [
+    "v1",
+    "e1"
+   ]
+  },
+  {
+   "say": "ग्रुप कितना लंबा है, देखो! तो इनर्शिया भी बहुत बड़ा आया... पच्चीस सौ!",
+   "caption": "Group kitna lamba hai, dekho! Toh inertia bhi bahut bada aaya... 2500!",
+   "film": "sahi-k/kohni#0",
+   "film_at": "2500",
+   "mood": "surprised"
+  },
+  {
+   "say": "अब के बराबर दो. दो छोटे, कसे हुए ग्रुप बने. और इनर्शिया सीधा गिरकर... सौ पर आ गया!",
+   "caption": "Ab K = 2. 2 chhote, kase hue group bane. Aur inertia seedha girkar... 100 par aa gaya!",
+   "film": "sahi-k/kohni#1",
+   "film_at": "2 chhote",
+   "look": true,
+   "mood": "homeHappy"
+  },
+  {
+   "say": "के बराबर तीन किया, तो एक अच्छा ग्रुप बेवजह टूट गया. और इनर्शिया? बस थोड़ा सा घटा.",
+   "caption": "K = 3 kiya, toh ek achha group bewajah toot gaya. Aur inertia? Bas thoda sa ghata.",
+   "film": "sahi-k/kohni#2",
+   "film_at": "toh ek"
+  },
+  {
+   "say": "छह कर दो, तो हर उम्र अकेली. इनर्शिया ज़ीरो! सबसे कम है... पर किसी काम का नहीं.",
+   "caption": "6 kar do, toh har umar akeli. Inertia 0! Sabse kam hai... par kisi kaam ka nahi.",
+   "film": "sahi-k/kohni#4",
+   "film_at": "toh har",
+   "mood": "confused"
+  },
+  {
+   "say": "अब इस लाइन को देखो. जहाँ ये मुड़ती है, वो मुड़ी हुई कोहनी जैसी है. इसीलिए नाम है एल्बो! तो हमारा के है... दो.",
+   "caption": "Ab is line ko dekho. Jahan yeh mudti hai, woh mudi hui kohni jaisi hai. Isiliye naam hai elbow! Toh humara K hai... 2.",
+   "film": "sahi-k/kohni#5",
+   "film_at": "Jahan yeh",
+   "look": true,
+   "mood": "homeHappy"
+  },
+  {
+   "say": "नंबर से भी देख लो. एक से दो पर, इनर्शिया चौबीस सौ घटा. दो से तीन पर, सिर्फ़ सैंतीस पॉइंट पाँच!",
+   "caption": "Number se bhi dekh lo. 1 se 2 par, inertia 2400 ghata. 2 se 3 par, sirf 37.5!",
+   "clear": true,
+   "add": [
+    {
+     "text": "K 1 se 2: 2500 − 100 = 2400",
+     "color": "green",
+     "at": "1 se 2"
+    },
+    {
+     "text": "K 2 se 3: 100 − 62.5 = 37.5",
+     "color": "white",
+     "at": "2 se 3"
+    }
+   ]
+  },
+  {
+   "say": "पर असली डेटा में लाइन कई बार धीरे धीरे मुड़ती है. तब काम आता है सिलुएट. चलो, बीस वाले पॉइंट को जाँचते हैं.",
+   "caption": "Par asli data mein line kai baar dheere-dheere mudti hai. Tab kaam aata hai silhouette. Chalo, 20 wale point ko jaanchte hain.",
+   "clear": true,
+   "chapter": "Silhouette score",
+   "film": "sahi-k/silhouette#0",
+   "film_at": "Chalo",
+   "add": [
+    {
+     "text": "Silhouette",
+     "color": "orange",
+     "at": "Tab kaam"
+    }
+   ]
+  },
+  {
+   "say": "पहला सवाल. अपने ग्रुप के लोग कितने पास हैं? एवरेज दूरी है... सात पॉइंट पाँच. इसे ए कहते हैं.",
+   "caption": "Pehla sawaal. Apne group ke log kitne paas hain? Average doori hai... 7.5. Ise a kehte hain.",
+   "film": "sahi-k/silhouette#1",
+   "film_at": "Average"
+  },
+  {
+   "say": "दूसरा सवाल. सबसे पास वाला दूसरा ग्रुप कितना दूर है? एवरेज दूरी... पैंतालीस. ये है बी.",
+   "caption": "Doosra sawaal. Sabse paas wala doosra group kitna door hai? Average doori... 45. Yeh hai b.",
+   "film": "sahi-k/silhouette#2",
+   "film_at": "Average"
+  },
+  {
+   "say": "अब बी में से ए घटाओ, और जो बड़ा है उससे भाग दो. स्कोर आया... ज़ीरो पॉइंट आठ तीन. एक के पास, यानी बिलकुल सही जगह!",
+   "caption": "Ab b mein se a ghatao, aur jo bada hai usse bhaag do. Score aaya... 0.83. 1 ke paas, yaani bilkul sahi jagah!",
+   "film": "sahi-k/silhouette#3",
+   "film_at": "Score",
+   "extend": [
+    {
+     "line": 0,
+     "text": "(b − a) / bada wala",
+     "color": "white",
+     "at": "Ab b"
+    }
+   ]
+  },
+  {
+   "say": "अगर वो पॉइंट बीच में होता, तो स्कोर ज़ीरो के पास आता. मतलब, दो ग्रुप की सरहद पर खड़ा है.",
+   "caption": "Agar woh point beech mein hota, toh score 0 ke paas aata. Matlab, 2 group ki sarhad par khada hai.",
+   "film": "sahi-k/silhouette#4"
+  },
+  {
+   "say": "और यहाँ? दूसरा ग्रुप ज़्यादा पास है, तो स्कोर माइनस में चला गया! शायद ये गलत ग्रुप में है.",
+   "caption": "Aur yahan? Doosra group zyada paas hai, toh score minus mein chala gaya! Shayad yeh galat group mein hai.",
+   "film": "sahi-k/silhouette#5",
+   "mood": "surprised"
+  },
+  {
+   "say": "सब पॉइंट के स्कोर का एवरेज लो. जिस के पर ये सबसे बड़ा हो, वो के अच्छा है.",
+   "caption": "Sab points ke score ka average lo. Jis K par yeh sabse bada ho, woh K achha hai.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Elbow: mod dhoondo",
+     "color": "blue"
+    },
+    {
+     "text": "Silhouette: sabse bada score",
+     "color": "orange",
+     "at": "sabse bada"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "woh K",
+    "where": [
+     640,
+     370
+    ],
+    "size": 90
+   },
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब तुम्हारी बारी! ग्राहकों का इनर्शिया देखो. पंद्रह सौ पचास, पाँच सौ पचास, पचपन, चालीस. कोहनी किस के पर है?",
+   "caption": "Ab tumhari baari! Grahakon ka inertia dekho. 1550, 550, 55, 40. Kohni kis K par hai?",
+   "clear": true,
+   "chapter": "Tumhari baari",
+   "add": [
+    {
+     "text": "K = 1: 1550",
+     "color": "white",
+     "at": "1550"
+    },
+    {
+     "text": "K = 2: 550",
+     "color": "white",
+     "at": "550, 55"
+    },
+    {
+     "text": "K = 3: 55",
+     "color": "white",
+     "at": "55, 40"
+    },
+    {
+     "text": "K = 4: 40",
+     "color": "white",
+     "at": "40. Kohni"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Kohni",
+    "where": "right"
+   },
+   "mood": "homeEager",
+   "pause": 1.5
+  },
+  {
+   "say": "के बराबर तीन पर! उसके बाद तो बस थोड़ा सा घटा. शाबाश!",
+   "caption": "K = 3 par! Uske baad toh bas thoda sa ghata. Shabaash!",
+   "extend": [
+    {
+     "line": 2,
+     "text": "kohni yahan!",
+     "color": "green",
+     "at": "K = 3"
+    }
+   ]
+  },
+  {
+   "say": "रुको! एक आम गलती. सबसे कम इनर्शिया वाला के मत चुनना. के बढ़ाओगे, तो वो घटता ही जाएगा. मोड़ ढूँढो, सबसे नीचे वाला पॉइंट नहीं.",
+   "caption": "Ruko! Ek aam galti. Sabse kam inertia wala K mat chunna. K badhaoge, toh woh ghatta hi jaayega. Mod dhoondo, sabse neeche wala point nahi.",
+   "clear": true,
+   "chapter": "Galti aur practice",
+   "add": [
+    {
+     "text": "Sabse kam inertia? Nahi!",
+     "color": "pink",
+     "at": "Sabse kam"
+    },
+    {
+     "text": "Mod dhoondo",
+     "color": "green",
+     "at": "Mod"
+    }
+   ],
+   "mood": "surprised"
+  },
+  {
+   "say": "और दोनों तरीके अलग बोलें तो? अपना काम देखो. दुकान तीन ही ऑफर चला सकती है, तो तीन या कम रखो.",
+   "caption": "Aur dono tareeke alag bolein toh? Apna kaam dekho. Dukaan 3 hi offer chala sakti hai, toh 3 ya kam rakho.",
+   "add": [
+    {
+     "text": "Kaam bhi dekho: 3 offer, 3 group",
+     "color": "yellow",
+     "at": "Apna kaam"
+    }
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "चलो, प्रैक्टिस! वीडियो रोको, और खुद करो.",
+   "caption": "Chalo, practice! Video roko, aur khud karo.",
+   "clear": true,
+   "add": [
+    {
+     "text": "a = 2, b = 8. Score =",
+     "color": "yellow"
+    },
+    {
+     "text": "Score −0.5 ka matlab?",
+     "color": "yellow"
+    },
+    {
+     "text": "Har point akela: inertia =",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "clock",
+    "at": "Video",
+    "where": [
+     1090,
+     190
+    ],
+    "size": 70
+   },
+   "mood": "homeEager",
+   "pause": 2
+  },
+  {
+   "say": "आठ में से दो गए छह. छह भाग आठ... ज़ीरो पॉइंट सात पाँच. माइनस मतलब, शायद गलत ग्रुप. और सब अकेले, तो इनर्शिया ज़ीरो!",
+   "caption": "8 mein se 2 gaye 6. 6 bhaag 8... 0.75. Minus matlab, shayad galat group. Aur sab akele, toh inertia 0!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "0.75",
+     "color": "green",
+     "arrow": false,
+     "at": "0.75"
+    },
+    {
+     "line": 1,
+     "text": "galat group",
+     "color": "green",
+     "arrow": false,
+     "at": "shayad"
+    },
+    {
+     "line": 2,
+     "text": "0",
+     "color": "green",
+     "arrow": false,
+     "at": "inertia 0"
+    }
+   ]
+  },
+  {
+   "say": "बहुत बढ़िया! पर के मीन्स कभी कभी गलत जगह अटक भी जाता है. उसको बेहतर कैसे बनाएँ? अगले वीडियो में!",
+   "caption": "Bahut badhiya! Par K-Means kabhi-kabhi galat jagah atak bhi jaata hai. Usko behtar kaise banayein? Agle video mein!",
+   "clear": true,
+   "add": [
+    {
+     "text": "K-Means ko behtar banana",
+     "color": "yellow",
+     "at": "Usko behtar"
+    }
+   ],
+   "mood": "homeEager"
+  },
+  {
+   "say": "तब तक, कोहनी ढूँढते रहो... बाय बाय!",
+   "caption": "Tab tak, kohni dhoondte raho... bye bye!",
+   "clear": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "elbow method in hindi",
+  "title": "Elbow Method in Hindi: K kitna rakhein? Silhouette score bhi | K-Means",
+  "description": "Elbow method in Hindi (एल्बो मेथड): K-Means mein sahi K kaise chunein. Inertia ki kohni, silhouette score, aur haath se hisaab, 6 umar ke saath.\n\n#MachineLearning #ElbowMethod #MLinHindi",
+  "tags": [
+   "elbow method in hindi",
+   "elbow method in machine learning",
+   "elbow method k means",
+   "silhouette score",
+   "k means clustering",
+   "how to choose k",
+   "machine learning in hindi"
+  ]
+ }
+}

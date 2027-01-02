@@ -1,0 +1,446 @@
+{
+ "title": "Transformer poora",
+ "subtitle": "PyTorch aur Deep Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "512 / 8",
+   "answer": "64"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! एक गाड़ी सोचो. इंजन बढ़िया है, पर ना पहिए हैं, ना ब्रेक. चलेगी क्या?",
+   "caption": "Namaste dosto! Ek gaadi socho. Engine badhiya hai, par na pahiye hain, na brake. Chalegi kya?",
+   "chapter": "Engine aur baaki purze",
+   "mood": "homeEager",
+   "doodle": {
+    "kind": "question",
+    "where": [
+     640,
+     340
+    ],
+    "at": "Chalegi",
+    "size": 95
+   },
+   "add": [
+    {
+     "text": "Sirf engine? Gaadi nahi chalegi",
+     "color": "yellow",
+     "at": "na pahiye"
+    }
+   ]
+  },
+  {
+   "say": "ट्रांसफॉर्मर भी ऐसा ही है. अटेंशन उसका इंजन है. आज बाकी पुर्ज़े भी जोड़ते हैं, एक एक करके!",
+   "caption": "Transformer bhi aisa hi hai. Attention uska engine hai. Aaj baaki purze bhi jodte hain, ek-ek karke!",
+   "clear": true,
+   "hop": "Aaj baaki",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Attention = engine",
+     "color": "orange",
+     "at": "Attention uska"
+    },
+    {
+     "text": "+ jagah ka nishaan",
+     "color": "blue",
+     "at": "Aaj baaki"
+    },
+    {
+     "text": "+ jodo, normalize",
+     "color": "blue",
+     "at": "purze bhi"
+    },
+    {
+     "text": "+ FFN, mask",
+     "color": "blue",
+     "at": "ek-ek"
+    }
+   ]
+  },
+  {
+   "say": "पहला पुर्ज़ा. सब शब्द एक साथ अंदर जाते हैं, तो मॉडल को पता नहीं कौन पहले है. इसलिए हर जगह का निशान बनाते हैं, घड़ी जैसा.",
+   "caption": "Pehla purza. Sab shabd ek saath andar jaate hain, toh model ko pata nahi kaun pehle hai. Isliye har jagah ka nishaan banate hain, ghadi jaisa.",
+   "chapter": "Jagah ka nishaan",
+   "clear": true,
+   "film": "torch-transformer/ghadi#0",
+   "film_at": "Isliye har",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "1. Jagah ka nishaan",
+     "color": "blue",
+     "at": "Pehla purza"
+    }
+   ]
+  },
+  {
+   "say": "इसमें दो सुइयाँ हैं. एक तेज़, एक धीमी. अगले शब्द पर गए, तो तेज़ वाली घूम गई!",
+   "caption": "Isme 2 suiyaan hain. Ek tez, ek dheemi. Agle shabd par gaye, toh tez wali ghoom gayi!",
+   "film": "torch-transformer/ghadi#1",
+   "look": true,
+   "film_at": "Agle shabd",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "जगह छह पर तेज़ सुई घूमकर लगभग वापस ऊपर आ गई! अकेली होती, तो ये जगह ज़ीरो जैसी लगती.",
+   "caption": "Jagah 6 par tez sui ghoomkar lagbhag wapas upar aa gayi! Akeli hoti, toh yeh jagah 0 jaisi lagti.",
+   "film": "torch-transformer/ghadi#3",
+   "mood": "surprised",
+   "film_at": "Jagah 6"
+  },
+  {
+   "say": "इसीलिए धीमी सुई भी चाहिए. जगह सौ पर वो भी हिल चुकी है. दोनों मिलकर हर जगह का अलग निशान बनाती हैं.",
+   "caption": "Isiliye dheemi sui bhi chahiye. Jagah 100 par woh bhi hil chuki hai. Dono milkar har jagah ka alag nishaan banati hain.",
+   "film": "torch-transformer/ghadi#4",
+   "look": true,
+   "film_at": "Jagah 100",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब असली ब्लॉक. तीन शब्द तैयार हैं. आशा, चाय, पीती. निशान पहले ही जुड़ चुका है.",
+   "caption": "Ab asli block. 3 shabd taiyaar hain. Asha, chai, peeti. Nishaan pehle hi jud chuka hai.",
+   "chapter": "Ek block ke andar",
+   "clear": true,
+   "film": "torch-transformer/block#0",
+   "film_at": "3 shabd",
+   "film_hide": [
+    "n1",
+    "n2"
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "सबसे पहले अटेंशन. यहाँ शब्द आपस में बात करते हैं. पीती ने अपना आधा ध्यान आशा पर दिया, यानी पीने वाले पर!",
+   "caption": "Sabse pehle attention. Yahan shabd aapas mein baat karte hain. Peeti ne apna aadha dhyaan Asha par diya, yaani peene wale par!",
+   "film": "torch-transformer/block#1",
+   "look": true,
+   "film_at": "Yahan shabd",
+   "film_hide": [
+    "n1",
+    "n2",
+    "l01",
+    "l02",
+    "l10",
+    "l12",
+    "l21"
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अगला पुर्ज़ा, शॉर्टकट! देखो, पुराना शब्द बगल के रास्ते से आकर जुड़ गया. इसे रेज़िड्युअल कहते हैं.",
+   "caption": "Agla purza, shortcut! Dekho, purana shabd bagal ke raaste se aakar jud gaya. Ise residual kehte hain.",
+   "film": "torch-transformer/block#2",
+   "film_at": "Dekho",
+   "film_hide": [
+    "n1",
+    "n2"
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "फायदा? असली बात बची रहती है, खोती नहीं. फिर नॉर्मलाइज़, जो नंबरों को बहुत बड़ा या बहुत छोटा होने से रोकता है.",
+   "caption": "Fayda? Asli baat bachi rehti hai, khoti nahi. Phir normalize, jo numbers ko bahut bada ya bahut chhota hone se rokta hai.",
+   "look": true,
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब आता है एफ एफ एन. यहाँ हर शब्द अपने कमरे में अकेला सोचता है. जैसे ग्रुप में बात के बाद, सब अपनी कॉपी में लिखते हैं.",
+   "caption": "Ab aata hai FFN. Yahan har shabd apne kamre mein akela sochta hai. Jaise group mein baat ke baad, sab apni copy mein likhte hain.",
+   "film": "torch-transformer/block#3",
+   "film_at": "Yahan har",
+   "film_hide": [
+    "n1",
+    "n2"
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "फिर से जोड़ो और नॉर्मलाइज़. लो, एक ब्लॉक पूरा! पहले सबकी सुनी, फिर अकेले सोचा.",
+   "caption": "Phir se jodo aur normalize. Lo, ek block poora! Pehle sabki suni, phir akele socha.",
+   "film": "torch-transformer/block#4",
+   "hop": "Lo",
+   "film_at": "Phir se",
+   "film_hide": [
+    "n1",
+    "n2"
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब यही नतीजा अगले ब्लॉक में जाता है. पहले वाले पेपर में ऐसे छह ब्लॉक थे. ढाँचा एक जैसा, पर हर ब्लॉक के वेट अपने.",
+   "caption": "Ab yahi nateeja agle block mein jaata hai. Pehle wale paper mein aise 6 block the. Dhaancha ek jaisa, par har block ke weights apne.",
+   "film": "torch-transformer/block#5",
+   "film_at": "Ab yahi",
+   "film_hide": [
+    "n1",
+    "n2"
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब लिखने वाला हिस्सा, यानी डिकोडर. ट्रेनिंग में उसको पूरी सही लाइन एक साथ मिलती है. तो वो आगे के शब्द झाँक सकता है!",
+   "caption": "Ab likhne wala hissa, yaani decoder. Training mein usko poori sahi line ek saath milti hai. Toh woh aage ke shabd jhaank sakta hai!",
+   "chapter": "Mask: nakal band",
+   "clear": true,
+   "film": "torch-transformer/mask#1",
+   "mood": "surprised",
+   "film_at": "Training mein",
+   "add": [
+    {
+     "text": "Aage jhaankna = nakal",
+     "color": "pink",
+     "at": "Toh woh"
+    }
+   ]
+  },
+  {
+   "say": "ये तो नकल हुई! इलाज है मास्क. सॉफ्टमैक्स से पहले, आगे वाले खानों को माइनस इनफिनिटी कर दो.",
+   "caption": "Yeh toh nakal hui! Ilaaj hai mask. Softmax se pehle, aage wale khaanon ko minus infinity kar do.",
+   "clear": true,
+   "film": "torch-transformer/mask#2",
+   "film_at": "Softmax se",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Mask: aage wale khaane band",
+     "color": "green",
+     "at": "Ilaaj hai"
+    }
+   ]
+  },
+  {
+   "say": "अब उनका ध्यान ज़ीरो हो गया, और हर रो का जोड़ फिर भी एक. हर शब्द सिर्फ खुद को और पीछे देखता है.",
+   "caption": "Ab unka dhyaan 0 ho gaya, aur har row ka jod phir bhi 1. Har shabd sirf khud ko aur peeche dekhta hai.",
+   "film": "torch-transformer/mask#3",
+   "look": true,
+   "film_at": "Ab unka",
+   "mood": "homeHappy"
+  },
+  {
+   "say": "डिकोडर एक काम और करता है. वो एनकोडर से पूछता है, असली लाइन में मेरे काम का शब्द कौन सा है? ये है क्रॉस अटेंशन.",
+   "caption": "Decoder ek kaam aur karta hai. Woh encoder se poochhta hai, asli line mein mere kaam ka shabd kaunsa hai? Yeh hai cross-attention.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Cross-attention",
+     "color": "yellow",
+     "at": "Woh encoder"
+    },
+    {
+     "text": "Query: decoder se",
+     "color": "orange",
+     "at": "mere kaam"
+    },
+    {
+     "text": "Key, Value: encoder se",
+     "color": "blue",
+     "at": "Yeh hai"
+    }
+   ]
+  },
+  {
+   "say": "अब तुम्हारी बारी! दूसरा शब्द है चाय. मास्क लगा है. तो चाय किन शब्दों को देख सकती है? आशा, चाय, या पीती?",
+   "caption": "Ab tumhari baari! Doosra shabd hai chai. Mask laga hai. Toh chai kin shabdon ko dekh sakti hai? Asha, chai, ya peeti?",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 1.5,
+   "doodle": {
+    "kind": "dots",
+    "where": [
+     600,
+     400
+    ],
+    "at": "Asha, chai",
+    "size": 80
+   },
+   "add": [
+    {
+     "text": "Asha,  chai,  peeti",
+     "color": "white",
+     "at": "Doosra"
+    },
+    {
+     "text": "Mask ke saath, chai kise dekhe?",
+     "color": "yellow",
+     "at": "Toh chai"
+    }
+   ]
+  },
+  {
+   "say": "आशा को, और खुद को! पीती आगे है, वो छुपी हुई है. सही जवाब, शाबाश!",
+   "caption": "Asha ko, aur khud ko! Peeti aage hai, woh chhupi hui hai. Sahi jawab, Shabaash!",
+   "good": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Asha aur chai. Peeti chhupi hai",
+     "color": "green",
+     "at": "Asha ko"
+    }
+   ]
+  },
+  {
+   "say": "एक गलती से बचना. लोग कहते हैं, शॉर्टकट जगह याद रखने के लिए है. नहीं! जगह का निशान तो शुरू में ही जुड़ जाता है.",
+   "caption": "Ek galti se bachna. Log kehte hain, shortcut jagah yaad rakhne ke liye hai. Nahi! Jagah ka nishaan toh shuru mein hi jud jaata hai.",
+   "chapter": "Galti, aur kya kab",
+   "clear": true,
+   "mood": "confused",
+   "add": [
+    {
+     "text": "Shortcut: asli baat bachao",
+     "color": "green",
+     "at": "Nahi!"
+    },
+    {
+     "text": "Jagah: shuru mein ek baar",
+     "color": "blue",
+     "at": "Jagah ka"
+    }
+   ]
+  },
+  {
+   "say": "अब तीन परिवार. सिर्फ एनकोडर, पढ़कर समझने के लिए. सिर्फ डिकोडर, लिखने और चैट के लिए. दोनों, ट्रांसलेशन के लिए.",
+   "caption": "Ab 3 parivaar. Sirf encoder, padhkar samajhne ke liye. Sirf decoder, likhne aur chat ke liye. Dono, translation ke liye.",
+   "clear": true,
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Encoder: samajhna",
+     "color": "blue",
+     "at": "Sirf encoder"
+    },
+    {
+     "text": "Decoder: likhna, chat",
+     "color": "orange",
+     "at": "Sirf decoder"
+    },
+    {
+     "text": "Dono: translation",
+     "color": "green",
+     "at": "Dono"
+    }
+   ]
+  },
+  {
+   "say": "शुरू से सिखाने को बहुत डेटा चाहिए. इसलिए अक्सर तैयार मॉडल लो, और थोड़ा अपना काम सिखाओ. छोटी टेबल हो, तो छोटा मॉडल ही ठीक.",
+   "caption": "Shuru se sikhane ko bahut data chahiye. Isliye aksar taiyaar model lo, aur thoda apna kaam sikhao. Chhoti table ho, toh chhota model hi theek.",
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "Taiyaar model + thoda sikhao",
+     "color": "yellow",
+     "at": "Isliye aksar"
+    },
+    {
+     "text": "Chhoti table: chhota model",
+     "color": "white",
+     "at": "Chhoti table"
+    }
+   ]
+  },
+  {
+   "say": "अब दो सवाल. वीडियो रोको, पेपर में पाँच सौ बारह नंबर और आठ हेड थे. याद करके बताओ!",
+   "caption": "Ab 2 sawaal. Video roko, paper mein 512 numbers aur 8 heads the. Yaad karke batao!",
+   "chapter": "Practice",
+   "clear": true,
+   "mood": "homeEager",
+   "pause": 2,
+   "doodle": {
+    "kind": "dots",
+    "where": [
+     600,
+     400
+    ],
+    "at": "batao",
+    "size": 80
+   },
+   "add": [
+    {
+     "text": "512 / 8 =",
+     "color": "yellow",
+     "at": "512"
+    },
+    {
+     "text": "Shabd akela kahan sochta hai?",
+     "color": "yellow",
+     "at": "Yaad karke"
+    }
+   ]
+  },
+  {
+   "say": "हर हेड के पास चौंसठ नंबर. और शब्द अकेला सोचता है... एफ एफ एन में!",
+   "caption": "Har head ke paas 64 numbers. Aur shabd akela sochta hai... FFN mein!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "64",
+     "color": "green",
+     "arrow": false,
+     "at": "64"
+    }
+   ],
+   "mood": "homeHappy",
+   "add": [
+    {
+     "text": "FFN mein",
+     "color": "green",
+     "at": "FFN mein"
+    }
+   ]
+  },
+  {
+   "say": "पूरा इंजन जोड़ दिया तुमने, मज़ा आया? अब इसी से नई चीज़ें बनवाएँगे. अगला वीडियो, जनरेटिव ए आई!",
+   "caption": "Poora engine jod diya tumne, mazaa aaya? Ab isi se nayi cheezein banwaayenge. Agla video, Generative AI!",
+   "clear": true,
+   "mood": "homeEager",
+   "doodle": {
+    "kind": "confetti",
+    "where": [
+     640,
+     340
+    ],
+    "at": "Poora engine",
+    "size": 95
+   },
+   "add": [
+    {
+     "text": "Agla: Generative AI",
+     "color": "yellow",
+     "at": "Agla video"
+    }
+   ]
+  },
+  {
+   "say": "जल्दी मिलते हैं... बाय बाय!",
+   "caption": "Jaldi milte hain... bye bye!",
+   "hop": true,
+   "clear": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "mood": "homeHappy"
+  }
+ ],
+ "youtube": {
+  "search": "transformer architecture in hindi",
+  "title": "Transformer Architecture in Hindi: ek-ek purza, chitr ke saath | Encoder, Decoder, Mask",
+  "description": "Transformer architecture in Hindi (ट्रांसफॉर्मर): positional encoding, attention, residual, normalize, FFN, mask aur cross-attention, sab ek hi line par chala kar dekho.\n\n#Transformer #DeepLearning #MLinHindi",
+  "tags": [
+   "transformer architecture in hindi",
+   "transformer architecture",
+   "transformer in deep learning",
+   "positional encoding",
+   "causal mask",
+   "cross attention",
+   "encoder decoder transformer",
+   "deep learning in hindi"
+  ]
+ }
+}

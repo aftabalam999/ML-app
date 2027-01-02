@@ -1,0 +1,415 @@
+{
+ "title": "PyTorch kya hai?",
+ "subtitle": "PyTorch aur Deep Learning · ML Lab",
+ "title_card": false,
+ "voice_tempo": 0.96,
+ "gap": 0.5,
+ "checks": [
+  {
+   "calc": "100 / 4",
+   "answer": "25"
+  },
+  {
+   "calc": "100 / 50",
+   "answer": "2"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "नमस्ते दोस्तों! सोचो, एक मशीन में एक लाख बटन हैं. हर बटन को ज़रा ज़रा घुमाना है, ताकि जवाब सही आए. हाथ से कर पाओगे?",
+   "caption": "Namaste dosto! Socho, ek machine mein 1 lakh button hain. Har button ko zara-zara ghumana hai, taaki jawab sahi aaye. Haath se kar paoge?",
+   "chapter": "1 lakh button",
+   "add": [
+    {
+     "text": "1 lakh button!",
+     "color": "yellow",
+     "at": "1 lakh"
+    }
+   ],
+   "doodle": {
+    "kind": "question",
+    "at": "Haath se",
+    "where": "right"
+   },
+   "mood": "homeEager"
+  },
+  {
+   "say": "न्यूरल नेटवर्क ऐसी ही मशीन है, और उसके बटन को वेट कहते हैं. कौन सा वेट कितना घुमाना है, ये बताता है... पाई टॉर्च!",
+   "caption": "Neural network aisi hi machine hai, aur uske button ko weight kehte hain. Kaunsa weight kitna ghumana hai, yeh batata hai... PyTorch!",
+   "add": [
+    {
+     "text": "PyTorch: Python ki free library",
+     "color": "green",
+     "at": "PyTorch"
+    }
+   ],
+   "doodle": {
+    "kind": "bulb",
+    "at": "yeh batata",
+    "where": [
+     640,
+     380
+    ],
+    "size": 90
+   }
+  },
+  {
+   "say": "नेटवर्क दो काम बार बार करता है. पहला, ढेर सारा गुणा और जोड़. दूसरा ये हिसाब, कि हर वेट को कितना बदलें.",
+   "caption": "Network 2 kaam baar-baar karta hai. Pehla, dher saara guna aur jod. Doosra yeh hisaab, ki har weight ko kitna badlein.",
+   "clear": true,
+   "add": [
+    {
+     "text": "1. Guna aur jod",
+     "color": "blue",
+     "at": "Pehla"
+    },
+    {
+     "text": "2. Weight kitna badlein",
+     "color": "orange",
+     "at": "Doosra"
+    }
+   ]
+  },
+  {
+   "say": "पाई टॉर्च में दोनों के लिए एक एक सुपरपावर है. गुणा जोड़ के लिए जी पी यू. और वेट के हिसाब के लिए... ऑटोग्रैड!",
+   "caption": "PyTorch mein dono ke liye ek-ek superpower hai. Guna-jod ke liye GPU. Aur weight ke hisaab ke liye... autograd!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "GPU",
+     "color": "green",
+     "at": "GPU"
+    },
+    {
+     "line": 1,
+     "text": "autograd",
+     "color": "green",
+     "at": "autograd"
+    }
+   ],
+   "hop": "autograd"
+  },
+  {
+   "say": "पहले ऑटोग्रैड देखते हैं. बाईं तरफ़ तुम्हारा कोड है. दाईं तरफ़ पाई टॉर्च का नक्शा... जो अभी खाली है.",
+   "caption": "Pehle autograd dekhte hain. Baayein taraf tumhara code hai. Daayein taraf PyTorch ka naksha... jo abhi khaali hai.",
+   "clear": true,
+   "chapter": "Superpower 1: autograd",
+   "film": "torch-kya-hai/naksha-banta-hai#0"
+  },
+  {
+   "say": "पहली लाइन चली. तीन गुणा दो, छह. पाई टॉर्च ने चुपचाप लिख लिया, कि ये छह किससे बना.",
+   "caption": "Pehli line chali. 3 guna 2, 6. PyTorch ne chup-chaap likh liya, ki yeh 6 kisse bana.",
+   "film": "torch-kya-hai/naksha-banta-hai#1",
+   "film_at": "3 guna",
+   "look": true
+  },
+  {
+   "say": "दूसरी लाइन चली. छह में एक जोड़ा, सात. नक्शा एक कदम और बढ़ गया.",
+   "caption": "Doosri line chali. 6 mein 1 joda, 7. Naksha ek kadam aur badh gaya.",
+   "film": "torch-kya-hai/naksha-banta-hai#2",
+   "film_at": "6 mein"
+  },
+  {
+   "say": "सात ज़ीरो से बड़ा है, तो इफ़ वाला रास्ता चला. सात गुणा सात... उनचास! यही लॉस है, यानी गलती.",
+   "caption": "7 zero se bada hai, toh if wala raasta chala. 7 guna 7... 49! Yahi loss hai, yaani galti.",
+   "film": "torch-kya-hai/naksha-banta-hai#3",
+   "film_at": "toh if"
+  },
+  {
+   "say": "अब असली मज़ा! बस बोलो, लॉस डॉट बैकवर्ड. नक्शा उल्टा चला, और वेट का ग्रेडिएंट निकल आया... अट्ठाईस!",
+   "caption": "Ab asli maza! Bas bolo, loss.backward(). Naksha ulta chala, aur weight ka gradient nikal aaya... 28!",
+   "film": "torch-kya-hai/naksha-banta-hai#4",
+   "film_at": "Naksha ulta",
+   "mood": "proud"
+  },
+  {
+   "say": "अट्ठाईस का मतलब? वेट ज़रा सा बढ़ेगा, तो गलती उसका अट्ठाईस गुना बढ़ेगी. तो वेट को घटाना है!",
+   "caption": "28 ka matlab? Weight zara sa badhega, toh galti uska 28 guna badhegi. Toh weight ko ghatana hai!"
+  },
+  {
+   "say": "अब इनपुट को माइनस दो कर दो. इस बार एल्स वाला रास्ता चला, और नक्शा भी नया बना! इसे डायनामिक ग्राफ कहते हैं.",
+   "caption": "Ab input ko minus 2 kar do. Is baar else wala raasta chala, aur naksha bhi naya bana! Ise dynamic graph kehte hain.",
+   "film": "torch-kya-hai/naksha-banta-hai#5",
+   "film_at": "Is baar"
+  },
+  {
+   "say": "हाथ से ये सब करते, तो हर लेयर का हिसाब कागज़ पर करना पड़ता. यहाँ बस एक लाइन लिखनी है!",
+   "caption": "Haath se yeh sab karte, toh har layer ka hisaab kaagaz par karna padta. Yahan bas ek line likhni hai!",
+   "clear": true,
+   "add": [
+    {
+     "text": "loss.backward()",
+     "color": "yellow",
+     "at": "bas ek line"
+    }
+   ],
+   "doodle": {
+    "kind": "smile",
+    "at": "bas ek line",
+    "where": [
+     640,
+     370
+    ],
+    "size": 90
+   }
+  },
+  {
+   "say": "अब दूसरी सुपरपावर, जी पी यू. हर डब्बा एक गुणा है, दोनों तरफ़ चौंसठ. बाईं तरफ़ सी पी यू, दाईं तरफ़ जी पी यू.",
+   "caption": "Ab doosri superpower, GPU. Har dabba ek guna hai, dono taraf 64. Baayein taraf CPU, daayein taraf GPU.",
+   "clear": true,
+   "chapter": "Superpower 2: GPU",
+   "film": "torch-kya-hai/cpu-gpu#0"
+  },
+  {
+   "say": "पहली बारी. सी पी यू के चार तेज़ कोर ने चार गुणा किए. और जी पी यू के बत्तीस छोटे कोर ने... बत्तीस!",
+   "caption": "Pehli baari. CPU ke 4 tez core ne 4 guna kiye. Aur GPU ke 32 chhote core ne... 32!",
+   "film": "torch-kya-hai/cpu-gpu#1",
+   "film_at": "CPU ke"
+  },
+  {
+   "say": "दूसरी बारी में जी पी यू का काम खत्म! सी पी यू अभी सिर्फ़ आठ पर है. ये गिनती बस समझाने के लिए है.",
+   "caption": "Doosri baari mein GPU ka kaam khatam! CPU abhi sirf 8 par hai. Yeh ginti bas samjhane ke liye hai.",
+   "film": "torch-kya-hai/cpu-gpu#2",
+   "mood": "surprised"
+  },
+  {
+   "say": "असली जी पी यू में हज़ारों कोर होते हैं. पर छोटे काम में वो धीमा भी पड़ सकता है. डेटा वहाँ भेजने में भी टाइम लगता है.",
+   "caption": "Asli GPU mein hazaaron core hote hain. Par chhote kaam mein woh dheema bhi pad sakta hai. Data wahan bhejne mein bhi time lagta hai.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Bada kaam: GPU",
+     "color": "green",
+     "at": "Asli GPU"
+    },
+    {
+     "text": "Chhota kaam: CPU bhi theek",
+     "color": "orange",
+     "at": "Par chhote"
+    }
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "अब तुम्हारी बारी! सौ गुणा करने हैं. मान लो सी पी यू में चार कोर हैं, और जी पी यू में पचास. किसको कितनी बारी लगेंगी?",
+   "caption": "Ab tumhari baari! 100 guna karne hain. Maan lo CPU mein 4 core hain, aur GPU mein 50. Kisko kitni baari lagengi?",
+   "clear": true,
+   "chapter": "Tumhari baari",
+   "add": [
+    {
+     "text": "CPU, 4 core: 100 / 4 =",
+     "color": "blue",
+     "at": "CPU mein"
+    },
+    {
+     "text": "GPU, 50 core: 100 / 50 =",
+     "color": "orange",
+     "at": "aur GPU"
+    }
+   ],
+   "doodle": {
+    "kind": "dots",
+    "at": "Kisko",
+    "where": [
+     1100,
+     350
+    ],
+    "size": 65
+   },
+   "pause": 1.5,
+   "mood": "homeEager"
+  },
+  {
+   "say": "सी पी यू को पच्चीस बारी. और जी पी यू को... सिर्फ़ दो! शाबाश!",
+   "caption": "CPU ko 25 baari. Aur GPU ko... sirf 2! Shabaash!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "25",
+     "color": "green",
+     "arrow": false,
+     "at": "25 baari"
+    },
+    {
+     "line": 1,
+     "text": "2",
+     "color": "green",
+     "arrow": false,
+     "at": "sirf 2"
+    }
+   ]
+  },
+  {
+   "say": "तो पाई टॉर्च में पूरी ट्रेनिंग कैसे चलती है? मॉडल से जवाब लो. गलती नापो. ग्रेडिएंट निकालो. और वेट सुधारो. यही बार बार!",
+   "caption": "Toh PyTorch mein poori training kaise chalti hai? Model se jawab lo. Galti naapo. Gradient nikaalo. Aur weight sudhaaro. Yahi baar-baar!",
+   "clear": true,
+   "add": [
+    {
+     "text": "1. Model se jawab lo",
+     "color": "blue",
+     "at": "Model se"
+    },
+    {
+     "text": "2. Galti naapo (loss)",
+     "color": "pink",
+     "at": "Galti"
+    },
+    {
+     "text": "3. Gradient nikaalo",
+     "color": "orange",
+     "at": "Gradient"
+    },
+    {
+     "text": "4. Weight sudhaaro",
+     "color": "green",
+     "at": "Aur weight"
+    }
+   ]
+  },
+  {
+   "say": "रुको, एक मज़ेदार गलती! नाम तो पाई टॉर्च है, पर कोड में इम्पोर्ट पाई टॉर्च नहीं चलता. वहाँ लिखते हैं सिर्फ़... टॉर्च!",
+   "caption": "Ruko, ek mazedaar galti! Naam toh PyTorch hai, par code mein import pytorch nahi chalta. Wahan likhte hain sirf... torch!",
+   "clear": true,
+   "chapter": "Galti aur practice",
+   "add": [
+    {
+     "text": "import pytorch",
+     "color": "white",
+     "at": "import pytorch"
+    },
+    {
+     "text": "import torch",
+     "color": "green",
+     "at": "torch!"
+    }
+   ],
+   "draw": [
+    {
+     "strike": 0,
+     "at": "nahi chalta"
+    }
+   ],
+   "mood": "surprised"
+  },
+  {
+   "say": "कब लेना है? फोटो, टेक्स्ट या आवाज़ हो, तो पाई टॉर्च. छोटी सी टेबल हो, तो साइकिट लर्न कम कोड में काम कर देता है.",
+   "caption": "Kab lena hai? Photo, text ya aawaaz ho, toh PyTorch. Chhoti si table ho, toh scikit-learn kam code mein kaam kar deta hai.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Photo, text, aawaaz: PyTorch",
+     "color": "green",
+     "at": "Photo"
+    },
+    {
+     "text": "Chhoti table: scikit-learn",
+     "color": "orange",
+     "at": "Chhoti"
+    }
+   ],
+   "mood": "homeHappy"
+  },
+  {
+   "say": "छोटी सी प्रैक्टिस! वीडियो रोको, और तीनों का जवाब सोचो.",
+   "caption": "Chhoti si practice! Video roko, aur teenon ka jawab socho.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Gradient kaun nikaalta hai?",
+     "color": "yellow"
+    },
+    {
+     "text": "Guna-jod kaun tez karta hai?",
+     "color": "yellow"
+    },
+    {
+     "text": "Code mein: import ...",
+     "color": "yellow"
+    }
+   ],
+   "doodle": {
+    "kind": "clock",
+    "at": "Video",
+    "where": [
+     1085,
+     190
+    ],
+    "size": 65
+   },
+   "pause": 2,
+   "mood": "homeEager"
+  },
+  {
+   "say": "ग्रेडिएंट निकालता है ऑटोग्रैड. गुणा जोड़ तेज़ करता है जी पी यू. और इम्पोर्ट... टॉर्च!",
+   "caption": "Gradient nikaalta hai autograd. Guna-jod tez karta hai GPU. Aur import... torch!",
+   "extend": [
+    {
+     "line": 0,
+     "text": "autograd",
+     "color": "green",
+     "arrow": false,
+     "at": "autograd"
+    },
+    {
+     "line": 1,
+     "text": "GPU",
+     "color": "green",
+     "arrow": false,
+     "at": "GPU"
+    },
+    {
+     "line": 2,
+     "text": "torch",
+     "color": "green",
+     "arrow": false,
+     "at": "torch!"
+    }
+   ]
+  },
+  {
+   "say": "ज़बरदस्त! ये पूरे सफ़र की शुरुआत थी. अगला वीडियो है टेंसर पर, यानी नंबरों का डब्बा.",
+   "caption": "Zabardast! Yeh poore safar ki shuruaat thi. Agla video hai tensor par, yaani numbers ka dabba.",
+   "clear": true,
+   "add": [
+    {
+     "text": "Agla: tensor",
+     "color": "yellow",
+     "at": "Agla"
+    }
+   ],
+   "doodle": {
+    "kind": "stars",
+    "at": "Zabardast",
+    "where": [
+     640,
+     370
+    ],
+    "size": 90
+   }
+  },
+  {
+   "say": "तब तक, बटन घुमाते रहो... बाय बाय!",
+   "caption": "Tab tak, button ghumate raho... bye bye!",
+   "clear": true,
+   "doodle": {
+    "kind": "smile",
+    "where": "center"
+   },
+   "hop": true
+  }
+ ],
+ "youtube": {
+  "search": "what is pytorch in hindi",
+  "title": "What is PyTorch in Hindi? Autograd aur GPU, aasaan bhasha mein",
+  "description": "What is PyTorch in Hindi (पाई टॉर्च क्या है): neural network ke liye PyTorch kyun chahiye, autograd naksha kaise banata hai, aur GPU kaam tez kaise karta hai.\n\n#PyTorch #DeepLearning #MLinHindi",
+  "tags": [
+   "what is pytorch in hindi",
+   "pytorch in hindi",
+   "pytorch tutorial in hindi",
+   "pytorch for beginners",
+   "deep learning in hindi",
+   "autograd",
+   "gpu vs cpu"
+  ]
+ }
+}

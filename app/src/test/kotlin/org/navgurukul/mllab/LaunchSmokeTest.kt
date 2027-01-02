@@ -133,6 +133,29 @@ class LaunchSmokeTest {
         }
     }
 
+    @Test fun theSameDrawingAgainIsToldSo() {
+        letIn()
+        val vm = androidx.lifecycle.ViewModelProvider(rule.activity)[LessonViewModel::class.java]
+        rule.runOnUiThread { vm.createOwn("Lines", listOf("khadi", "leti")) }
+        fun told() = rule.onAllNodesWithText("Bilkul aisi drawing", substring = true).fetchSemanticsNodes().isNotEmpty()
+        fun count() = vm.own.mine.single().examples.size
+        fun teach(thing: String, line: String) { draw(line); rule.onNodeWithText("Sikha do: yeh $thing hai").performScrollTo().performClick(); rule.waitForIdle() }
+        teach("khadi", "5,1 5,9")
+        teach("leti", "1,5 9,5")
+        assertEquals(2, count())
+        assertTrue(!told())
+        teach("khadi", "4,1 4,9") // elsewhere on the board, but the same to the model
+        assertEquals(2, count())
+        assertTrue("the learner is told why the count stands still", told())
+        shot("own-9-same")
+        draw("3,1 6,9")
+        assertTrue("gone with the next line", !told())
+        rule.onNodeWithText("Sikha do: yeh khadi hai").performScrollTo().performClick()
+        rule.waitForIdle()
+        assertEquals(3, count())
+        assertTrue(!told())
+    }
+
     private fun letIn() = listOf("Abhi nahi, pehle app dekhna hai").forEach { text ->
         rule.onAllNodesWithText(text).let { if (it.fetchSemanticsNodes().isNotEmpty()) it.onFirst().performScrollTo().performClick() }
         rule.waitForIdle()

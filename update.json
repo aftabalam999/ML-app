@@ -1,8 +1,8 @@
 {
-  "versionCode": 28,
-  "versionName": "0.28",
-  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v28/ML-Lab-0.28.apk",
-  "sha256": "3134d546144dc4c10ad160c070f43fa595d79e45b274e849e364703c501b436d",
-  "size": 3725914,
-  "notes": "Video rokne par ab phone ki screen band ho sakti hai, isliye battery bachegi. Headphone nikalte hi video ruk jaata hai. Bahut saari lines print karne wala code ab phone ko kam dheema karta hai."
+  "versionCode": 29,
+  "versionName": "0.29",
+  "apk": "https://github.com/aftabalam999/ML-app/releases/download/v29/ML-Lab-0.29.apk",
+  "sha256": "a184eeea3d27f33e3b6f36178dbbcfbd84d36b1d4c32b51a8de709a59f6efdc6",
+  "size": 3801622,
+  "notes": "Video band karne par screen ab phir se seedhi ho jaati hai. Code ab har phone par saaf dikhta hai, aur 0 aur O alag dikhte hain."
 }

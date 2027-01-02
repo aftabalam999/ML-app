@@ -412,6 +412,9 @@ class LessonViewModel(private val app: Application) : AndroidViewModel(app), Run
         watching = video?.let(videos::file)
     }
 
+    /** Was the phone upright when the video began? Then the app goes back to that when it closes. */
+    var uprightBefore = true
+
     fun closeVideo() { watching = null; videoPlaying = false }
 
     /** Puts [lesson] on the table: nothing run yet, and a clean Python. */

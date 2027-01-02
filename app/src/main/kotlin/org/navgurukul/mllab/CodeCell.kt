@@ -39,7 +39,6 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.OffsetMapping
@@ -49,7 +48,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private val mono = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 14.sp, lineHeight = 21.sp, color = Ink.text)
+private val mono = TextStyle(fontFamily = CodeFont, fontSize = 14.sp, lineHeight = 21.sp, color = Ink.text)
 private val editor = mono.copy(color = Ink.codeText)
 private val KEYS = listOf("    " to "Tab", "(" to "(", ")" to ")", "=" to "=", ":" to ":", "[" to "[", "]" to "]", "\"" to "\"", "." to ".", "," to ",", "_" to "_", "#" to "#")
 

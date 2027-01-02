@@ -19,7 +19,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.json.JSONArray
@@ -97,7 +96,7 @@ private fun BlockView(block: Detail.Block) {
         is Detail.Block.Words -> Text(withCode(block.text), style = body)
         is Detail.Block.Formula -> Tinted(Ink.brandSoft) {
             // It wraps: what runs off the edge, nobody looks for.
-            Text(block.text, color = Ink.brandDeep, style = body.copy(fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold))
+            Text(block.text, color = Ink.brandDeep, style = body.copy(fontFamily = CodeFont, fontWeight = FontWeight.Bold))
             block.where.forEach { (sign, meaning) -> Text(withCode("`$sign` : $meaning"), style = MaterialTheme.typography.bodyMedium) }
         }
         is Detail.Block.Example -> Tinted(Ink.goodSoft) { Label("Example", Ink.good); Text(withCode(block.text), style = body) }
